@@ -24,6 +24,7 @@ export default function CtaBar() {
     {
       key: "visit",
       label: t.common.bookVisit,
+      short: t.common.bookVisitShort,
       icon: CalendarCheck,
       to: "/contact?intent=visit",
       testid: "cta-book-visit-button",
@@ -32,6 +33,7 @@ export default function CtaBar() {
     {
       key: "info",
       label: t.common.requestInfo,
+      short: t.common.requestInfoShort,
       icon: FileText,
       to: "/contact?intent=info",
       testid: "cta-request-info-button",
@@ -54,7 +56,8 @@ export default function CtaBar() {
           const content = (
             <>
               <Icon className="h-4 w-4 shrink-0" />
-              <span className="truncate">{a.label}</span>
+              <span className="truncate md:hidden">{a.short || a.label}</span>
+              <span className="hidden truncate md:inline">{a.label}</span>
             </>
           );
           return a.to ? (

@@ -6,25 +6,34 @@ import { useLanguage } from "@/context/LanguageContext";
 import { FullLogo } from "@/components/Logo";
 
 const LINKS = [
-  { to: "/", k: "home" },
-  { to: "/legacy", k: "legacy" },
   { to: "/estate", k: "estate" },
+  { to: "/masterplan", k: "masterplan" },
+  { to: "/residences", k: "residences" },
   { to: "/developments", k: "developments" },
   { to: "/amenities", k: "amenities" },
+  { to: "/contact", k: "contact" },
+];
+
+const MOBILE_LINKS = [
+  { to: "/", k: "home" },
+  { to: "/estate", k: "estate" },
+  { to: "/masterplan", k: "masterplan" },
+  { to: "/residences", k: "residences" },
+  { to: "/legacy", k: "legacy" },
+  { to: "/developments", k: "developments" },
+  { to: "/amenities", k: "amenities" },
+  { to: "/experience", k: "experience" },
   { to: "/contact", k: "contact" },
 ];
 
 function LangToggle({ compact = false }) {
   const { lang, setLang } = useLanguage();
   return (
-    <div
-      className="flex items-center rounded-full border border-ink/15 bg-white/60 p-0.5"
-      data-testid="language-switcher"
-    >
+    <div className="flex items-center rounded-full border border-ink/15 bg-white/60 p-0.5" data-testid="language-switcher">
       {["en", "th"].map((l) => (
         <button
           key={l}
-          data-testid={`lang-${l}-button`}
+          data-testid={compact ? `lang-${l}-button-mobile` : `lang-${l}-button`}
           onClick={() => setLang(l)}
           className={`rounded-full px-3 ${compact ? "py-1 text-[10px]" : "py-1.5 text-[11px]"} font-bold uppercase tracking-[0.18em] transition-colors duration-300 ${
             lang === l ? "bg-ink text-cream" : "text-mist hover:text-ink"
@@ -66,14 +75,14 @@ export default function Navbar() {
           <Link to="/" aria-label="The Creston Hill — Home">
             <FullLogo />
           </Link>
-          <nav className="hidden items-center gap-8 lg:flex" data-testid="desktop-nav">
+          <nav className="hidden items-center gap-6 xl:flex" data-testid="desktop-nav">
             {LINKS.map((l) => (
               <NavLink
                 key={l.k}
                 to={l.to}
                 data-testid={`nav-${l.k}-link`}
                 className={({ isActive }) =>
-                  `text-[13px] font-semibold tracking-wide transition-colors duration-300 ${
+                  `whitespace-nowrap text-[12px] font-semibold tracking-wide transition-colors duration-300 ${
                     isActive ? "text-gold" : "text-ink/70 hover:text-ink"
                   }`
                 }
@@ -82,13 +91,13 @@ export default function Navbar() {
               </NavLink>
             ))}
           </nav>
-          <div className="hidden items-center gap-4 lg:flex">
+          <div className="hidden items-center gap-4 xl:flex">
             <LangToggle />
             <Link to="/contact?intent=visit" className="btn-primary !px-5 !py-2.5 !text-xs" data-testid="nav-book-visit-button">
               {t.common.bookVisit}
             </Link>
           </div>
-          <div className="flex items-center gap-3 lg:hidden">
+          <div className="flex items-center gap-3 xl:hidden">
             <LangToggle compact />
             <button
               onClick={() => setOpen(true)}
@@ -105,14 +114,14 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[60] flex flex-col bg-cream"
+            className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-cream"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
             data-testid="mobile-menu"
           >
-            <div className="container-x flex h-20 items-center justify-between">
+            <div className="container-x flex h-20 shrink-0 items-center justify-between">
               <FullLogo />
               <button
                 onClick={() => setOpen(false)}
@@ -123,19 +132,19 @@ export default function Navbar() {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <nav className="container-x mt-8 flex flex-1 flex-col gap-2">
-              {LINKS.map((l, i) => (
+            <nav className="container-x mt-4 flex flex-1 flex-col">
+              {MOBILE_LINKS.map((l, i) => (
                 <motion.div
                   key={l.k}
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.08 + i * 0.06, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ delay: 0.05 + i * 0.045, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <NavLink
                     to={l.to}
                     data-testid={`mobile-nav-${l.k}-link`}
                     className={({ isActive }) =>
-                      `block border-b border-ink/8 py-4 font-display text-3xl font-medium ${
+                      `block border-b border-ink/8 py-3.5 font-display text-2xl font-medium md:text-3xl ${
                         isActive ? "text-gold" : "text-ink"
                       }`
                     }
@@ -145,7 +154,7 @@ export default function Navbar() {
                 </motion.div>
               ))}
             </nav>
-            <div className="container-x pb-10">
+            <div className="container-x shrink-0 pb-8 pt-6">
               <a href="tel:+66807773636" className="btn-outline w-full justify-center" data-testid="mobile-call-button">
                 <Phone className="h-4 w-4" /> {t.common.phone}
               </a>

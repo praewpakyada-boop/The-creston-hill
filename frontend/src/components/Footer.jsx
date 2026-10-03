@@ -6,12 +6,14 @@ import { LogoMark } from "@/components/Logo";
 export default function Footer() {
   const { t } = useLanguage();
   const links = [
-    { to: "/", label: t.nav.home },
-    { to: "/legacy", label: t.nav.legacy },
-    { to: "/estate", label: t.nav.estate },
-    { to: "/developments", label: t.nav.developments },
-    { to: "/amenities", label: t.nav.amenities },
-    { to: "/contact", label: t.nav.contact },
+    { to: "/estate", label: t.nav.estate, id: "estate" },
+    { to: "/masterplan", label: t.nav.masterplan, id: "masterplan" },
+    { to: "/residences", label: t.nav.residences, id: "residences" },
+    { to: "/legacy", label: t.nav.legacy, id: "legacy" },
+    { to: "/developments", label: t.nav.developments, id: "developments" },
+    { to: "/amenities", label: t.nav.amenities, id: "amenities" },
+    { to: "/experience", label: t.nav.experience, id: "experience" },
+    { to: "/contact", label: t.nav.contact, id: "contact" },
   ];
 
   return (
@@ -34,13 +36,13 @@ export default function Footer() {
         </div>
         <div className="lg:col-span-3">
           <h4 className="overline !text-cream/50">{t.footer.explore}</h4>
-          <ul className="mt-6 space-y-3">
+          <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 lg:grid-cols-1">
             {links.map((l) => (
               <li key={l.to}>
                 <Link
                   to={l.to}
                   className="text-sm text-cream/70 transition-colors duration-300 hover:text-honey"
-                  data-testid={`footer-${l.label}-link`}
+                  data-testid={`footer-${l.id}-link`}
                 >
                   {l.label}
                 </Link>

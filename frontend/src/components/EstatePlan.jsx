@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion";
 
 export default function EstatePlan() {
   const { t } = useLanguage();
-  const p = t.estate.plan;
+  const p = t.masterplan.schematic;
 
   return (
     <Reveal>

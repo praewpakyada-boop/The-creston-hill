@@ -10,8 +10,12 @@ import { Toaster } from "@/components/ui/sonner";
 import Home from "@/pages/Home";
 import Legacy from "@/pages/Legacy";
 import Estate from "@/pages/Estate";
+import Masterplan from "@/pages/Masterplan";
+import Residences from "@/pages/Residences";
+import ResidenceDetail from "@/pages/ResidenceDetail";
 import Developments from "@/pages/Developments";
 import Amenities from "@/pages/Amenities";
+import Experience from "@/pages/Experience";
 import Contact from "@/pages/Contact";
 
 function ScrollToTop() {
@@ -48,8 +52,12 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/legacy" element={<Legacy />} />
               <Route path="/estate" element={<Estate />} />
+              <Route path="/masterplan" element={<Masterplan />} />
+              <Route path="/residences" element={<Residences />} />
+              <Route path="/residences/:key" element={<ResidenceDetail />} />
               <Route path="/developments" element={<Developments />} />
               <Route path="/amenities" element={<Amenities />} />
+              <Route path="/experience" element={<Experience />} />
               <Route path="/contact" element={<Contact />} />
             </Routes>
           </main>

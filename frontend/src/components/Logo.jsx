@@ -26,7 +26,7 @@ export function FullLogo({ className = "", dark = false }) {
   return (
     <div className={`flex items-center gap-3 ${className}`} data-testid="brand-logo">
       <LogoMark className={`h-9 w-auto ${dark ? "text-cream" : "text-ink"}`} />
-      <div className="leading-none">
+      <div className="hidden leading-none sm:block">
         <span className={`block font-display text-lg md:text-xl font-medium tracking-[0.08em] ${dark ? "text-cream" : "text-ink"}`}>
           THE CRESTON HILL
         </span>
