@@ -26,6 +26,14 @@ Premium bilingual ENG/TH website for The Creston Hill, a privately held, master-
 - 360° drag panorama preview on Experience page
 - Responsive verified at 375/768/1366; fixed mobile logo wrap + CTA truncation
 
+## Implemented (2026-10-26) — Auth + AI layer
+- Emergent-managed Google sign-in (session_token cookie, AuthCallback via location.hash, /api/auth/google/session)
+- Email/password auth: register/login/logout/me/refresh, bcrypt hashes, JWT httpOnly cookies, brute-force lockout (5 attempts / 15 min), custom user_id UUID pattern, {"_id": 0} projections
+- /private Private Access area (ProtectedRoute): residence dossiers A–D, estate info-set request, concierge shortcut, sign out → home
+- AI Estate Concierge (floating panel, all pages, optional layer): visitor-selectable ChatGPT gpt-5.6-terra / Claude claude-sonnet-5-5 / Gemini gemini-3.1-pro-preview via EMERGENT_LLM_KEY + emergentintegrations; streaming (X-Accel-Buffering: no), history persisted per session in concierge_messages, bilingual estate-facts system prompt
+- Login page /login (Google + email + register toggle); Navbar auth states (Sign in ↔ Private Access)
+- Testing playbook saved at /app/auth_testing.md; test accounts in /app/memory/test_credentials.md
+
 ## Backlog
 - P0: Real LINE official account URL (currently placeholder); PDF "Presents No.1" content (artifact link was AccessDenied — re-upload needed)
 - P1: True 360° equirectangular tour (needs real 360 imagery), privacy/terms pages, hreflang SEO, enquiry email notifications (Resend)

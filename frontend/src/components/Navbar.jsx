@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, User } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useAuth } from "@/context/AuthContext";
 import { FullLogo } from "@/components/Logo";
 
 const LINKS = [
@@ -48,6 +49,7 @@ function LangToggle({ compact = false }) {
 
 export default function Navbar() {
   const { t } = useLanguage();
+  const { user } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
@@ -92,6 +94,25 @@ export default function Navbar() {
             ))}
           </nav>
           <div className="hidden items-center gap-4 xl:flex">
+            {user ? (
+              <Link
+                to="/private"
+                className="flex items-center gap-2 rounded-full border border-ink/15 bg-white/60 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-ink transition-colors duration-300 hover:border-gold"
+                data-testid="nav-private-access-link"
+              >
+                <User className="h-3.5 w-3.5 text-gold" />
+                {t.auth.privateAccess}
+              </Link>
+            ) : (
+              <Link
+                to="/login"
+                className="flex items-center gap-2 rounded-full border border-ink/15 bg-white/60 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-ink transition-colors duration-300 hover:border-gold"
+                data-testid="nav-signin-link"
+              >
+                <User className="h-3.5 w-3.5 text-gold" />
+                {t.auth.signIn}
+              </Link>
+            )}
             <LangToggle />
             <Link to="/contact?intent=visit" className="btn-primary !px-5 !py-2.5 !text-xs" data-testid="nav-book-visit-button">
               {t.common.bookVisit}
@@ -154,10 +175,18 @@ export default function Navbar() {
                 </motion.div>
               ))}
             </nav>
-            <div className="container-x shrink-0 pb-8 pt-6">
+            <div className="container-x shrink-0 space-y-3 pb-8 pt-6">
               <a href="tel:+66807773636" className="btn-outline w-full justify-center" data-testid="mobile-call-button">
                 <Phone className="h-4 w-4" /> {t.common.phone}
               </a>
+              <Link
+                to={user ? "/private" : "/login"}
+                className="flex w-full items-center justify-center gap-2 rounded-full border border-ink/15 py-3.5 text-sm font-semibold text-ink"
+                data-testid="mobile-auth-link"
+              >
+                <User className="h-4 w-4 text-gold" />
+                {user ? t.auth.privateAccess : t.auth.signIn}
+              </Link>
             </div>
           </motion.div>
         )}
