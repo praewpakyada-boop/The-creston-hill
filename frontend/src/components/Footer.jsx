@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, Clock, MapPin, Facebook } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { LogoMark } from "@/components/Logo";
+import { PrimaryLogo } from "@/components/Logo";
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -20,17 +20,7 @@ export default function Footer() {
     <footer className="bg-ink text-cream/80" data-testid="site-footer">
       <div className="container-x grid gap-12 py-16 md:py-24 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="flex items-center gap-3">
-            <LogoMark className="h-10 w-auto text-cream" />
-            <div className="leading-none">
-              <span className="block font-display text-xl font-medium tracking-[0.08em] text-cream">
-                THE CRESTON HILL
-              </span>
-              <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.42em] text-cream/50">
-                Khao Yai · Mu Si
-              </span>
-            </div>
-          </div>
+          <PrimaryLogo dark className="h-24 w-auto" />
           <p className="mt-6 max-w-md text-sm leading-relaxed text-cream/60">{t.footer.tagline}</p>
           <p className="mt-6 max-w-md text-xs leading-relaxed text-cream/40">{t.footer.banyanNote}</p>
         </div>

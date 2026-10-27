@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useAuth } from "@/context/AuthContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import { FullLogo } from "@/components/Logo";
+import { PrimaryLogo } from "@/components/Logo";
 import { Reveal } from "@/components/motion";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -61,7 +61,7 @@ export default function Login() {
       <Reveal className="w-full max-w-md">
         <div className="rounded-3xl border border-ink/8 bg-white p-8 shadow-soft md:p-10">
           <div className="flex justify-center">
-            <FullLogo />
+            <PrimaryLogo className="h-24 w-auto" />
           </div>
           <h1 className="mt-8 text-center font-display text-2xl font-medium md:text-3xl">{t.auth.loginTitle}</h1>
           <p className="mt-3 text-center text-sm leading-relaxed text-mist">{t.auth.loginLead}</p>

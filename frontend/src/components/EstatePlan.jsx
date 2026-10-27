@@ -1,5 +1,4 @@
 import { useLanguage } from "@/context/LanguageContext";
-import { LogoMark } from "@/components/Logo";
 import { Reveal } from "@/components/motion";
 
 export default function EstatePlan() {
@@ -51,15 +50,7 @@ export default function EstatePlan() {
           {/* Full logo over overall estate */}
           <g transform="translate(310, 300)">
             <rect x="-18" y="-46" width="196" height="118" rx="12" fill="#FAFAF8" fillOpacity="0.88" />
-            <g transform="translate(52, -34)">
-              <LogoMarkSvg />
-            </g>
-            <text x="80" y="42" textAnchor="middle" fontSize="17" fontWeight="600" letterSpacing="3" fill="#1A1A1A">
-              THE CRESTON HILL
-            </text>
-            <text x="80" y="60" textAnchor="middle" fontSize="8.5" letterSpacing="4" fill="#6B705C">
-              KHAO YAI · MU SI
-            </text>
+            <image href="/assets/brand/logo-primary-espresso.png" x="22" y="-38" width="116" height="102" preserveAspectRatio="xMidYMid meet" />
           </g>
 
           {/* Estate boundary label */}
@@ -88,15 +79,5 @@ export default function EstatePlan() {
         </figcaption>
       </figure>
     </Reveal>
-  );
-}
-
-function LogoMarkSvg() {
-  return (
-    <g stroke="#1A1A1A" fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="45" cy="6" r="4.5" strokeWidth="1.4" />
-      <path d="M0 38 L22 8 L34 26 L42 16 L62 38" strokeWidth="1.6" />
-      <path d="M10 38 L26 19 L42 38" strokeWidth="1" opacity="0.55" />
-    </g>
   );
 }

@@ -27,7 +27,7 @@ export default function AuthCallback() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-cream" data-testid="auth-callback">
-      <LogoMark className="h-12 w-auto animate-pulse text-ink" />
+      <LogoMark className="h-10 w-auto animate-pulse" />
       <p className="overline mt-6">The Creston Hill</p>
     </div>
   );
