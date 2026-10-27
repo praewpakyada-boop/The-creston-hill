@@ -32,14 +32,19 @@ export default function ResidenceDetail() {
   const nextKey = ORDER[(ORDER.indexOf(key) + 1) % ORDER.length];
   const nextData = t.residencesData.find((r) => r.key === nextKey);
   const interestParam = `type${key.toUpperCase()}`;
+  const photos = media.photos || [];
+  const heroSrc = photos.length ? photos[0].src : media.exterior;
+  const renderings = photos.length ? [media.exterior, ...media.interiors] : media.interiors;
 
   return (
     <div data-testid={`residence-${key}-page`}>
       {/* EXTERIOR HERO */}
       <section ref={heroRef} className="relative flex min-h-[88vh] items-end overflow-hidden" data-testid={`residence-${key}-hero`}>
         <motion.div style={{ y }} className="absolute inset-0 will-change-transform">
-          <img src={media.exterior} alt={`${data.type} exterior`} className="h-full w-full scale-105 object-cover" />
+          <img src={heroSrc} alt={`${data.type} exterior`} className="h-full w-full scale-105 object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-cream/60 via-transparent to-cream" />
+          <div className="absolute inset-0 bg-gradient-to-r from-cream/90 via-cream/45 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-cream via-cream/70 to-transparent" />
         </motion.div>
         <div className="container-x relative pb-16 pt-44 md:pb-24">
           <motion.p
@@ -54,7 +59,7 @@ export default function ResidenceDetail() {
             <MaskedLines lines={[data.type]} delay={0.35} />
           </h1>
           <motion.p
-            className="mt-4 font-display text-2xl font-light text-sage md:text-3xl"
+            className="mt-4 font-display text-2xl font-normal text-ink/80 md:text-3xl"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8 }}
@@ -62,7 +67,7 @@ export default function ResidenceDetail() {
             {data.area} <span className="text-base uppercase tracking-[0.2em]">{t.common.sqm}</span>
           </motion.p>
           <motion.p
-            className="mt-5 max-w-xl text-base leading-relaxed text-mist md:text-lg"
+            className="mt-5 max-w-xl text-base font-medium leading-relaxed text-ink/75 md:text-lg"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.95 }}
@@ -93,7 +98,7 @@ export default function ResidenceDetail() {
           <div className="lg:col-span-6">
             <Reveal delay={0.15}>
               <button
-                onClick={() => setLightbox({ src: media.plan, caption: `${data.type} · ${t.residenceDetail.floorPlan}` })}
+                onClick={() => setLightbox({ src: media.plan, caption: `${data.type} · ${t.residenceDetail.floorPlan} — ${data.planCaption}` })}
                 className="group relative block w-full overflow-hidden rounded-3xl border border-ink/8 bg-white p-4 shadow-soft"
                 data-testid={`residence-${key}-plan-button`}
               >
@@ -107,20 +112,67 @@ export default function ResidenceDetail() {
                   <Expand className="h-3.5 w-3.5" /> {t.residenceDetail.floorPlan} · {t.residenceDetail.viewFull}
                 </span>
               </button>
+              <p className="mt-4 text-xs uppercase tracking-[0.18em] text-stone" data-testid={`residence-${key}-plan-caption`}>
+                {data.planCaption}
+              </p>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* INTERIOR GALLERY */}
+      {/* COMPLETED RESIDENCE PHOTOGRAPHS */}
+      {photos.length > 0 && (
+        <section className="container-x pb-20 md:pb-28" data-testid={`residence-${key}-photos`}>
+          <Reveal>
+            <p className="overline">{t.residenceDetail.photosOverline}</p>
+            <h2 className="mt-4 font-display text-3xl font-medium md:text-4xl">{t.residenceDetail.photosTitle}</h2>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-mist">{t.residenceDetail.photosNote}</p>
+          </Reveal>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+            {photos.map((p, i) => {
+              const cap = t.residenceDetail.photoCaps[p.cap];
+              const lead = i === 0;
+              // Desktop: the lead tile fills 4×2 of a 6-column grid beside two thirds; the rest run in thirds,
+              // and any remainder that would leave a gap is laid out in halves instead.
+              const rest = photos.length - 3;
+              const halves = rest % 3 === 1 ? 4 : rest % 3 === 2 ? 2 : 0;
+              const half = !lead && i >= photos.length - halves;
+              const span = lead ? "sm:col-span-2 lg:col-span-4 lg:row-span-2" : half ? "lg:col-span-3" : "lg:col-span-2";
+              const aspect = lead ? "aspect-[4/3] lg:aspect-auto lg:h-full" : half ? "aspect-[4/3] lg:aspect-[16/9]" : "aspect-[4/3]";
+              return (
+                <Reveal key={p.src} delay={(i % 3) * 0.08} className={span}>
+                  <figure className="flex h-full flex-col">
+                    <button
+                      onClick={() => setLightbox({ src: p.src, caption: `${data.type} · ${cap}` })}
+                      className="group relative block w-full flex-1 overflow-hidden rounded-2xl"
+                      data-testid={`residence-${key}-photo-${i}`}
+                    >
+                      <img
+                        src={p.src}
+                        alt={`${data.type} — ${cap}`}
+                        loading="lazy"
+                        className={`${aspect} w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]`}
+                      />
+                    </button>
+                    <figcaption className="mt-3 text-xs uppercase tracking-[0.18em] text-stone">{cap}</figcaption>
+                  </figure>
+                </Reveal>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* RENDERINGS GALLERY */}
       <section className="bg-parch/70 py-20 md:py-28" data-testid={`residence-${key}-gallery`}>
         <div className="container-x">
           <Reveal>
-            <p className="overline">{t.residenceDetail.galleryOverline}</p>
+            <p className="overline">{photos.length ? t.residenceDetail.renderingsOverline : t.residenceDetail.galleryOverline}</p>
             <h2 className="mt-4 font-display text-3xl font-medium md:text-4xl">{data.type}</h2>
+            <p className="mt-4 text-sm leading-relaxed text-mist">{t.residenceDetail.renderingsNote}</p>
           </Reveal>
-          <div className={`mt-12 grid gap-5 ${media.interiors.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-            {media.interiors.map((src, i) => (
+          <div className={`mt-12 grid gap-5 ${renderings.length % 2 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+            {renderings.map((src, i) => (
               <Reveal key={i} delay={i * 0.08}>
                 <button
                   onClick={() => setLightbox({ src, caption: `${data.type} · ${t.residenceDetail.galleryOverline} ${i + 1}` })}
@@ -129,9 +181,9 @@ export default function ResidenceDetail() {
                 >
                   <img
                     src={src}
-                    alt={`${data.type} interior ${i + 1}`}
+                    alt={`${data.type} rendering ${i + 1}`}
                     loading="lazy"
-                    className="aspect-[4/5] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
                   />
                   <span className="absolute bottom-4 right-4 rounded-full bg-ink/70 p-2.5 text-cream opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
                     <Expand className="h-3.5 w-3.5" />

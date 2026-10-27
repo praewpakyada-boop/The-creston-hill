@@ -99,7 +99,7 @@ export default function Home() {
       <section className="bg-parch/70 py-24 md:py-32" data-testid="home-estate-teaser">
         <div className="container-x grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <FadeImage src={IMG.aerial} alt="Aerial view of The Creston Hill estate" className="rounded-3xl shadow-soft" imgClassName="aspect-[4/3]" />
+            <FadeImage src={IMG.lakeside} alt="Residences along the estate lagoon at The Creston Hill" className="rounded-3xl shadow-soft" imgClassName="aspect-[4/3]" />
           </div>
           <div className="lg:col-span-5">
             <Reveal>
@@ -121,6 +121,35 @@ export default function Home() {
               </Link>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* LIFESTYLE */}
+      <section className="container-x pt-24 md:pt-36" data-testid="home-lifestyle">
+        <Reveal>
+          <p className="overline">{t.home.lifestyle.overline}</p>
+          <h2 className="mt-4 max-w-2xl font-display text-3xl font-medium leading-tight md:text-5xl">{t.home.lifestyle.title}</h2>
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-mist">{t.home.lifestyle.lead}</p>
+        </Reveal>
+        <div className="mt-14 grid gap-5 md:grid-cols-3">
+          {t.home.lifestyle.items.map((item, i) => (
+            <Reveal key={item.title} delay={i * 0.08}>
+              <figure data-testid={`home-lifestyle-${i}`}>
+                <div className="overflow-hidden rounded-3xl">
+                  <img
+                    src={IMG.lifestyle[i]}
+                    alt={item.title}
+                    loading="lazy"
+                    className="aspect-[4/5] w-full object-cover transition-transform duration-[1400ms] ease-out hover:scale-[1.05]"
+                  />
+                </div>
+                <figcaption className="mt-5">
+                  <h3 className="font-display text-xl font-medium md:text-2xl">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-mist">{item.text}</p>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
         </div>
       </section>
 

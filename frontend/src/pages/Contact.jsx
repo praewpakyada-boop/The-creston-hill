@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { toast } from "sonner";
 import { MapPin, Phone, Mail, Clock, Send, Navigation } from "lucide-react";
@@ -144,6 +144,16 @@ export default function Contact() {
                   </label>
                   <textarea id="enq-message" rows={4} maxLength={2000} value={form.message} onChange={set("message")} className={inputCls} data-testid="enquiry-message-input" />
                 </div>
+                <label className="mt-5 flex items-start gap-3 text-sm text-ink/80">
+                  <input type="checkbox" required className="mt-1 h-4 w-4 accent-gold" data-testid="enquiry-consent-checkbox" />
+                  <span>
+                    {t.contact.form.consentPre}{" "}
+                    <Link to="/privacy" target="_blank" className="link-underline font-semibold">
+                      {t.contact.form.consentLink}
+                    </Link>
+                    {t.contact.form.consentPost}
+                  </span>
+                </label>
                 <button type="submit" disabled={sending} className="btn-primary mt-7 disabled:opacity-60" data-testid="enquiry-submit-button">
                   {sending ? t.contact.form.sending : t.contact.form.submit} <Send className="h-4 w-4" />
                 </button>
@@ -201,7 +211,7 @@ export default function Contact() {
                 />
               </div>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=The+Creston+Hill+Khao+Yai"
+                href="https://maps.app.goo.gl/XourNEePexq2GCku7"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-outline mt-5"
