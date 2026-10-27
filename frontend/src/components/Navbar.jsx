@@ -73,8 +73,8 @@ export default function Navbar() {
         }`}
         data-testid="main-navbar"
       >
-        <div className="container-x flex h-20 items-center justify-between">
-          <Link to="/" aria-label="The Creston Hill — Home">
+        <div className="container-x flex h-20 items-center justify-between gap-8">
+          <Link to="/" aria-label="The Creston Hill — Home" className="shrink-0">
             <FullLogo />
           </Link>
           <nav className="hidden items-center gap-6 xl:flex" data-testid="desktop-nav">

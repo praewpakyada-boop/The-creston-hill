@@ -121,7 +121,7 @@ export default function Concierge() {
           >
             <div className="flex items-center justify-between border-b border-ink/8 bg-white px-5 py-4">
               <div className="flex items-center gap-3">
-                <LogoMark className="h-7 w-auto text-ink" />
+                <LogoMark className="h-5 w-auto" />
                 <div>
                   <p className="font-display text-lg font-medium leading-none">{t.concierge.title}</p>
                   <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-stone">{t.concierge.subtitle}</p>
