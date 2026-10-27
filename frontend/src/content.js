@@ -64,6 +64,16 @@ export const CONTENT = {
           },
         ],
       },
+      lifestyle: {
+        overline: "Life at the Estate",
+        title: "Nature's finest. Yours to call home.",
+        lead: "Mornings on the lagoon, long tables by the fire, evenings as the ridgeline turns gold.",
+        items: [
+          { title: "Lakeside living", text: "Residences set along the water's edge, framed by pine and the forested hills." },
+          { title: "Private entertaining", text: "Rooms composed for long dinners with family and friends." },
+          { title: "Evenings by the water", text: "The lagoon at dusk, as the estate settles into quiet." },
+        ],
+      },
       estateTeaser: {
         overline: "The Estate",
         title: "Quietly established. Rooted in landscape.",
@@ -238,7 +248,7 @@ export const CONTENT = {
         planCaption: "Ground floor (left) · roof plan (right)",
         type: "Type B",
         area: "600",
-        desc: "Balanced family living wrapped in green, moments from the estate's quiet internal lanes.",
+        desc: "A single-storey plan lifted by natural light and cross-ventilation, with high ceilings and high windows for comfort and privacy — and a fireplace at its heart for time with family.",
         features: [
           "Single-Storey Plan",
           "1 Master Bedroom w/ En Suite Bath",
@@ -662,6 +672,16 @@ export const CONTENT = {
           },
         ],
       },
+      lifestyle: {
+        overline: "ชีวิตในเอสเตท",
+        title: "ธรรมชาติที่ดีที่สุด ในที่ที่คุณเรียกว่าบ้าน",
+        lead: "เช้าริมทะเลสาบ มื้อค่ำยาวๆ ข้างเตาผิง และยามเย็นที่แนวเขาเปลี่ยนเป็นสีทอง",
+        items: [
+          { title: "ชีวิตริมทะเลสาบ", text: "บ้านเรียงรายริมน้ำ โอบล้อมด้วยต้นสนและแนวเขาเขียวขจี" },
+          { title: "ต้อนรับแขกอย่างเป็นส่วนตัว", text: "ห้องที่ออกแบบมาเพื่อมื้อค่ำยาวๆ กับครอบครัวและเพื่อนสนิท" },
+          { title: "ยามเย็นริมน้ำ", text: "ทะเลสาบยามพลบค่ำ เมื่อทั้งเอสเตทค่อยๆ เงียบสงบลง" },
+        ],
+      },
       estateTeaser: {
         overline: "ดิ เอสเตท",
         title: "สงบเงียบมานาน หยั่งรากในภูมิทัศน์",
@@ -836,7 +856,7 @@ export const CONTENT = {
         planCaption: "ชั้นล่าง (ซ้าย) · แปลนหลังคา (ขวา)",
         type: "แบบ B",
         area: "600",
-        desc: "ชีวิตครอบครัวที่สมดุล ห่อหุ้มด้วยสีเขียว เพียงไม่กี่ก้าวจากคลองถนนอันเงียบสงบของเอสเตท",
+        desc: "บ้านชั้นเดียวที่รับแสงธรรมชาติและลมผ่านตลอดวัน เพดานสูงและหน้าต่างสูงให้ทั้งความโปร่งสบายและความเป็นส่วนตัว พร้อมเตาผิงเป็นหัวใจของช่วงเวลาครอบครัว",
         features: [
           "แปลนชั้นเดียว",
           "1 ห้องนอนมาสเตอร์พร้อมห้องน้ำในตัว",

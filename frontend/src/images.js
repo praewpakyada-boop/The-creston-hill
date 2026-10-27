@@ -5,6 +5,11 @@ export const IMG = {
   masterplan: "/assets/masterplan.webp",
   routeMap: "/assets/route-map.webp",
   lakeside: "/assets/estate-lakeside.webp",
+  lifestyle: [
+    "/assets/type-a-photo-lakeside.webp",
+    "/assets/lifestyle-private-dining.webp",
+    "/assets/type-c-photo-dusk.webp",
+  ],
   golden:
     "https://images.unsplash.com/photo-1604223190546-a43e4c7f29d7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwxfHxtb3VudGFpbiUyMGdvbGRlbiUyMG1vcm5pbmclMjBzdW5saWdodHxlbnwwfHx8fDE3ODc1Mzg1Njd8MA&ixlib=rb-4.1.0&q=85",
   spa: "https://images.pexels.com/photos/31090083/pexels-photo-31090083.jpeg?auto=compress&cs=tinysrgb&w=1600",
