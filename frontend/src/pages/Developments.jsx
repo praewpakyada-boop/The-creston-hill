@@ -1,86 +1,86 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Award, ConciergeBell, Leaf, Sparkles } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import { IMG } from "@/images";
 import PageHero from "@/components/PageHero";
-import CtaSection from "@/components/CtaSection";
-import { Reveal, FadeImage } from "@/components/motion";
+import { Reveal } from "@/components/motion";
+import { BANYAN } from "@/data/estate";
 
-const PILLAR_ICONS = [Award, ConciergeBell, Sparkles, Leaf];
-
+// The partnered development is presented in type only: no imagery of it is authorised for this site.
 export default function Developments() {
-  const { t } = useLanguage();
-  usePageMeta(t.developments.metaTitle, t.developments.metaDesc);
-  const b = t.developments.banyan;
+  const { t, to } = useLanguage();
+  const d = t.developments;
+  const b = d.banyan;
+  usePageMeta(d.metaTitle, d.metaDesc);
 
   return (
     <div data-testid="developments-page">
-      <PageHero
-        image={IMG.spa}
-        overline={t.developments.heroOverline}
-        lines={t.developments.heroLines}
-        lead={t.developments.heroLead}
-        testid="developments-hero"
-      />
+      <PageHero eyebrow={d.hero.eyebrow} lines={d.hero.lines} lead={d.hero.lead} testid="developments-hero" />
 
-      {/* BANYAN WHITE ZONE */}
-      <section className="container-x py-20 md:py-28" data-testid="banyan-zone">
-        <Reveal>
-          <div className="overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-soft">
-            <div className="border-b border-ink/8 px-8 py-10 md:px-14 md:py-14">
-              <p className="overline !text-gold">{b.label}</p>
-              <h2 className="mt-4 font-display text-3xl font-medium leading-tight md:text-5xl">{b.title}</h2>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <span className="rounded-full bg-parch px-4 py-2 text-xs font-semibold text-ink" data-testid="banyan-developed-by">
-                  {b.developedBy}
-                </span>
-                <span className="rounded-full bg-parch px-4 py-2 text-xs font-semibold text-ink" data-testid="banyan-managed-by">
-                  {b.managedBy}
-                </span>
-              </div>
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-mist">{b.text}</p>
-            </div>
-            <div className="grid md:grid-cols-2">
-              {b.pillars.map((p, i) => {
-                const Icon = PILLAR_ICONS[i % PILLAR_ICONS.length];
-                return (
-                  <Reveal
-                    key={i}
-                    delay={i * 0.06}
-                    className={`p-8 md:p-12 ${i % 2 === 0 ? "md:border-r" : ""} ${i < 2 ? "border-b" : ""} border-ink/8`}
-                    data-testid={`banyan-pillar-${i}`}
-                  >
-                    <span className="inline-flex rounded-full bg-parch p-3 text-gold">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <h3 className="mt-5 font-display text-2xl font-medium">{p.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-mist md:text-base">{p.text}</p>
-                  </Reveal>
-                );
-              })}
-            </div>
-            <div className="border-t border-ink/8 bg-parch/50 px-8 py-8 md:px-14">
-              <p className="text-xs leading-relaxed text-stone md:text-sm" data-testid="banyan-distinction-note">
-                {b.note}
-              </p>
-              <Link to="/contact?intent=banyan" className="btn-primary mt-6" data-testid="banyan-enquire-button">
-                {b.cta} <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
+      <section className="container-x pb-24 md:pb-36" data-testid="developments-banyan">
+        <div className="border-t border-walnut/12 pt-16 md:pt-24">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-6">
+              <p className="eyebrow">{b.eyebrow}</p>
+              <h2 className="display-lg mt-6">{b.name}</h2>
+              <dl className="mt-10 grid grid-cols-2 border-t border-walnut/12">
+                {b.roles.map((role, i) => (
+                  <div key={role.label} className={`py-6 ${i ? "border-l border-walnut/12 pl-6" : "pr-6"}`}>
+                    <dt className="eyebrow">{role.label}</dt>
+                    <dd className="mt-2 font-display text-2xl font-light">{role.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+            <Reveal delay={0.12} className="lg:col-span-5 lg:col-start-8 lg:pt-16">
+              <p className="lead">{b.text}</p>
+              <h3 className="eyebrow mt-12">{b.distinctTitle}</h3>
+              <ul className="mt-5 border-t border-walnut/12">
+                {b.distinct.map((item) => (
+                  <li key={item} className="border-b border-walnut/12 py-4 text-[15px] text-walnut">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
-        </Reveal>
-      </section>
-
-      {/* IMAGE BAND */}
-      <section className="container-x pb-24 md:pb-32" data-testid="developments-image-band">
-        <div className="grid gap-5 md:grid-cols-12">
-          <FadeImage src={IMG.spa} alt="Banyan Tree wellness setting" className="rounded-3xl shadow-soft md:col-span-7" imgClassName="aspect-[16/9]" />
-          <FadeImage src={IMG.golden} alt="Golden morning over the Khao Yai foothills" className="rounded-3xl shadow-soft md:col-span-5" imgClassName="aspect-[16/9] md:aspect-auto md:h-full" delay={0.12} />
         </div>
       </section>
 
-      <CtaSection />
+      <section className="bg-walnut py-24 text-porcelain md:py-32" data-testid="developments-contact">
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <h2 className="display-md">{b.contactTitle}</h2>
+            <p className="mt-6 text-[15px] leading-[1.75] text-porcelain/70">{b.contactText}</p>
+          </Reveal>
+          <Reveal delay={0.12} className="lg:col-span-6 lg:col-start-7">
+            <ul className="border-t border-porcelain/15">
+              {[
+                { href: BANYAN.web, label: BANYAN.webLabel, external: true },
+                { href: `mailto:${BANYAN.email}`, label: BANYAN.email },
+                { href: `tel:${BANYAN.tel}`, label: BANYAN.phone },
+              ].map((c) => (
+                <li key={c.href} className="border-b border-porcelain/15">
+                  <a
+                    href={c.href}
+                    {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="flex items-center justify-between gap-6 break-all py-5 font-display text-xl font-light transition-colors hover:text-champagne sm:text-2xl"
+                  >
+                    {c.label}
+                    <span aria-hidden="true" className="shrink-0 text-sm">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-sm leading-relaxed text-porcelain/50">{b.note}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="container-x py-20 text-center md:py-28">
+        <Link to={to("/legacy")} className="link-line">
+          {t.nav.legacy}
+        </Link>
+      </section>
     </div>
   );
 }

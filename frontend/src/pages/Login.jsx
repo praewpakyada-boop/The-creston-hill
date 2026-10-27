@@ -1,14 +1,13 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { ArrowLeft } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useAuth } from "@/context/AuthContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import { PrimaryLogo } from "@/components/Logo";
 import { Reveal } from "@/components/motion";
 
-const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const API = `${process.env.REACT_APP_BACKEND_URL || ""}/api`;
 
 function formatApiErrorDetail(detail) {
   if (detail == null) return "Something went wrong. Please try again.";
@@ -20,7 +19,7 @@ function formatApiErrorDetail(detail) {
 }
 
 export default function Login() {
-  const { t } = useLanguage();
+  const { t, to } = useLanguage();
   const { setUser } = useAuth();
   const navigate = useNavigate();
   const [mode, setMode] = useState("login");
@@ -28,7 +27,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  usePageMeta(t.auth.loginTitle, t.auth.loginLead);
+  usePageMeta(t.auth.loginTitle, t.auth.loginLead, { noindex: true });
 
   const googleLogin = () => {
     // REMINDER: DO NOT HARDCODE THE URL, OR ADD ANY FALLBACKS OR REDIRECT URLS, THIS BREAKS THE AUTH
@@ -45,7 +44,7 @@ export default function Login() {
       const payload = mode === "login" ? { email: form.email, password: form.password } : form;
       const { data } = await axios.post(`${API}/auth/${endpoint}`, payload, { withCredentials: true });
       setUser(data);
-      navigate("/private", { replace: true, state: { user: data } });
+      navigate(to("/private"), { replace: true, state: { user: data } });
     } catch (err) {
       setError(formatApiErrorDetail(err.response?.data?.detail) || err.message);
     } finally {
@@ -54,21 +53,21 @@ export default function Login() {
   };
 
   const inputCls =
-    "w-full rounded-xl border border-ink/12 bg-white px-4 py-3.5 text-sm text-ink outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-stone focus:border-gold focus:ring-2 focus:ring-gold/20";
+    "w-full border-0 border-b border-walnut/25 bg-transparent px-0 py-3 text-[16px] text-walnut outline-none transition-colors placeholder:text-walnut-muted focus:border-walnut";
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-cream px-6 pb-28 pt-28" data-testid="login-page">
+    <div className="flex min-h-screen items-center justify-center bg-ivory px-5 pb-24 pt-32" data-testid="login-page">
       <Reveal className="w-full max-w-md">
-        <div className="rounded-3xl border border-ink/8 bg-white p-8 shadow-soft md:p-10">
+        <div className="border border-walnut/12 bg-porcelain p-8 md:p-12">
           <div className="flex justify-center">
-            <PrimaryLogo className="h-24 w-auto" />
+            <PrimaryLogo className="h-20 w-auto" />
           </div>
-          <h1 className="mt-8 text-center font-display text-2xl font-medium md:text-3xl">{t.auth.loginTitle}</h1>
-          <p className="mt-3 text-center text-sm leading-relaxed text-mist">{t.auth.loginLead}</p>
+          <h1 className="display-md mt-10 text-center">{t.auth.loginTitle}</h1>
+          <p className="mt-4 text-center text-[15px] leading-relaxed text-walnut-soft">{t.auth.loginLead}</p>
 
           <button
             onClick={googleLogin}
-            className="mt-8 flex w-full items-center justify-center gap-3 rounded-full border border-ink/15 bg-white px-6 py-3.5 text-sm font-semibold text-ink transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-gold"
+            className="btn-line mt-10 w-full"
             data-testid="google-signin-button"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
@@ -81,12 +80,12 @@ export default function Login() {
           </button>
 
           <div className="my-6 flex items-center gap-4">
-            <span className="h-px flex-1 bg-ink/10" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-stone">{t.auth.orContinue}</span>
-            <span className="h-px flex-1 bg-ink/10" />
+            <span className="h-px flex-1 bg-walnut/12" />
+            <span className="eyebrow">{t.auth.orContinue}</span>
+            <span className="h-px flex-1 bg-walnut/12" />
           </div>
 
-          <form onSubmit={submit} className="space-y-4" data-testid="login-form">
+          <form onSubmit={submit} className="space-y-6" data-testid="login-form">
             {mode === "register" && (
               <input
                 required
@@ -94,6 +93,8 @@ export default function Login() {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder={t.auth.name}
+                aria-label={t.auth.name}
+                autoComplete="name"
                 className={inputCls}
                 data-testid="login-name-input"
               />
@@ -104,6 +105,8 @@ export default function Login() {
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               placeholder={t.auth.email}
+              aria-label={t.auth.email}
+              autoComplete="email"
               className={inputCls}
               data-testid="login-email-input"
             />
@@ -114,27 +117,29 @@ export default function Login() {
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
               placeholder={t.auth.password}
+              aria-label={t.auth.password}
+              autoComplete={mode === "login" ? "current-password" : "new-password"}
               className={inputCls}
               data-testid="login-password-input"
             />
             {error && (
-              <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" data-testid="login-error">
+              <p className="border border-[#8C2F1B]/30 bg-[#8C2F1B]/5 px-4 py-3 text-sm text-[#8C2F1B]" role="alert" data-testid="login-error">
                 {error}
               </p>
             )}
-            <button type="submit" disabled={busy} className="btn-primary w-full justify-center disabled:opacity-60" data-testid="login-submit-button">
+            <button type="submit" disabled={busy} className="btn-solid w-full disabled:opacity-60" data-testid="login-submit-button">
               {mode === "login" ? t.auth.signInBtn : t.auth.createBtn}
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-mist">
+          <p className="mt-8 text-center text-sm text-walnut-soft">
             {mode === "login" ? t.auth.noAccount : t.auth.haveAccount}{" "}
             <button
               onClick={() => {
                 setMode(mode === "login" ? "register" : "login");
                 setError("");
               }}
-              className="font-semibold text-gold hover:underline"
+              className="text-walnut underline decoration-walnut/30 underline-offset-4 hover:text-bronze"
               data-testid="login-mode-toggle"
             >
               {mode === "login" ? t.auth.createOne : t.auth.signInInstead}
@@ -142,8 +147,8 @@ export default function Login() {
           </p>
         </div>
         <div className="mt-6 text-center">
-          <Link to="/" className="link-underline inline-flex items-center gap-2" data-testid="login-back-home-link">
-            <ArrowLeft className="h-4 w-4" /> The Creston Hill
+          <Link to={to("/")} className="link-line" data-testid="login-back-home-link">
+            ← The Creston Hill
           </Link>
         </div>
       </Reveal>

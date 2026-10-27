@@ -1,150 +1,75 @@
-import { Shield, Trees, Footprints, Waves, Building2, Leaf, Sparkles, ConciergeBell, UtensilsCrossed, KeyRound, Home, Award, Compass, Binoculars, Grape, Flag, Coffee, Flower2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import { IMG } from "@/images";
 import PageHero from "@/components/PageHero";
-import CtaSection from "@/components/CtaSection";
-import { Reveal, FadeImage } from "@/components/motion";
+import Img from "@/components/Img";
+import { Reveal } from "@/components/motion";
+import { IMG } from "@/data/estate";
 
-const ESTATE_ICONS = [Shield, Trees, Footprints, Waves, Building2, Leaf];
-const BANYAN_ICONS = [Award, Sparkles, UtensilsCrossed, ConciergeBell, Home, KeyRound];
-const NEARBY_ICONS = [Trees, Binoculars, Grape, Flag, Coffee, Flower2];
+function Group({ group, tone = "light", testid }) {
+  const dark = tone === "dark";
+  return (
+    <div className="grid gap-12 lg:grid-cols-12 lg:gap-16" data-testid={testid}>
+      <Reveal className="lg:col-span-4">
+        <p className={`eyebrow ${dark ? "!text-porcelain/55" : ""}`}>{group.eyebrow}</p>
+        <h2 className="display-lg mt-6">{group.title}</h2>
+      </Reveal>
+      <div className="lg:col-span-7 lg:col-start-6">
+        <ul className={`border-t ${dark ? "border-porcelain/15" : "border-walnut/12"}`}>
+          {group.items.map((item, i) => (
+            <Reveal as="li" key={item.title} delay={i * 0.05} className={`grid gap-2 border-b py-6 sm:grid-cols-2 sm:gap-8 ${dark ? "border-porcelain/15" : "border-walnut/12"}`}>
+              <h3 className="font-display text-2xl font-light">{item.title}</h3>
+              <p className={`text-[15px] leading-relaxed ${dark ? "text-porcelain/70" : "text-walnut-soft"}`}>{item.text}</p>
+            </Reveal>
+          ))}
+        </ul>
+        {group.note && <p className={`mt-6 text-sm leading-relaxed ${dark ? "text-porcelain/50" : "text-walnut-muted"}`}>{group.note}</p>}
+      </div>
+    </div>
+  );
+}
 
 export default function Amenities() {
   const { t } = useLanguage();
-  usePageMeta(t.amenities.metaTitle, t.amenities.metaDesc);
   const a = t.amenities;
+  usePageMeta(a.metaTitle, a.metaDesc, { image: a.gallery[0].src });
 
   return (
     <div data-testid="amenities-page">
-      <PageHero
-        image={IMG.golden}
-        overline={a.heroOverline}
-        lines={a.heroLines}
-        lead={a.heroLead}
-        testid="amenities-hero"
-      />
+      <PageHero eyebrow={a.hero.eyebrow} lines={a.hero.lines} lead={a.hero.lead} testid="amenities-hero" />
 
-      {/* ESTATE AMENITIES */}
-      <section className="container-x py-20 md:py-28" data-testid="amenities-estate">
-        <Reveal>
-          <p className="overline">{a.estate.overline}</p>
-          <h2 className="mt-4 max-w-2xl font-display text-3xl font-medium leading-tight md:text-5xl">{a.estate.title}</h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-mist">{a.estate.lead}</p>
-        </Reveal>
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {a.estate.items.map((item, i) => {
-            const Icon = ESTATE_ICONS[i % ESTATE_ICONS.length];
-            return (
-              <Reveal
-                key={i}
-                delay={(i % 3) * 0.08}
-                className="rounded-3xl border border-ink/6 bg-parch/60 p-8 transition-shadow duration-500 hover:shadow-soft"
-                data-testid={`amenity-estate-${i}`}
-              >
-                <span className="inline-flex rounded-full bg-white p-3 text-sage">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-5 font-display text-xl font-medium md:text-2xl">{item.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-mist">{item.text}</p>
-              </Reveal>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* BANYAN OWNER PRIVILEGES — WHITE ZONE */}
-      <section className="container-x pb-20 md:pb-28" data-testid="amenities-banyan">
-        <Reveal>
-          <div className="rounded-3xl border border-ink/10 bg-white p-8 shadow-soft md:p-14">
-            <div className="grid gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <p className="overline !text-gold">{a.banyan.overline}</p>
-                <h2 className="mt-4 font-display text-3xl font-medium leading-tight md:text-4xl">{a.banyan.title}</h2>
-                <p className="mt-4 text-sm leading-relaxed text-mist md:text-base">{a.banyan.lead}</p>
-                <FadeImage src={IMG.spa} alt="Banyan Tree spa entrance" className="mt-8 hidden rounded-2xl lg:block" imgClassName="aspect-[4/3]" />
+      <section className="container-x pb-24 md:pb-36">
+        <div className="grid gap-5 md:grid-cols-3">
+          {a.gallery.map((g, i) => (
+            <Reveal as="figure" key={g.src} delay={i * 0.08} className={i === 1 ? "md:mt-20" : ""}>
+              <div className="aspect-[4/5] overflow-hidden bg-limestone">
+                <Img src={g.src} alt={g.cap} sizes="(min-width: 768px) 32vw, 100vw" className="h-full w-full object-cover" />
               </div>
-              <div className="lg:col-span-8">
-                <div className="grid gap-px overflow-hidden rounded-2xl border border-ink/8 bg-ink/8 sm:grid-cols-2">
-                  {a.banyan.items.map((item, i) => {
-                    const Icon = BANYAN_ICONS[i % BANYAN_ICONS.length];
-                    return (
-                      <div key={i} className="bg-white p-7" data-testid={`amenity-banyan-${i}`}>
-                        <span className="inline-flex rounded-full bg-parch p-2.5 text-gold">
-                          <Icon className="h-4 w-4" />
-                        </span>
-                        <h3 className="mt-4 font-display text-lg font-medium">{item.title}</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-mist">{item.text}</p>
-                      </div>
-                    );
-                  })}
-                </div>
-                <p className="mt-6 text-xs leading-relaxed text-stone">{a.banyan.note}</p>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* PLANNED FACILITIES */}
-      <section className="bg-parch/70 py-20 md:py-28" data-testid="amenities-planned">
-        <div className="container-x grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Reveal>
-              <p className="overline">{a.planned.overline}</p>
-              <h2 className="mt-4 font-display text-3xl font-medium leading-tight md:text-4xl">{a.planned.title}</h2>
-              <p className="mt-4 text-base leading-relaxed text-mist">{a.planned.lead}</p>
-              <p className="mt-6 text-xs leading-relaxed text-stone">{a.planned.note}</p>
+              <figcaption className="caption mt-3">{g.cap}</figcaption>
             </Reveal>
-          </div>
-          <div className="lg:col-span-7">
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {a.planned.items.map((item, i) => (
-                <Reveal key={i} delay={i * 0.06}>
-                  <li
-                    className="flex items-center gap-3 rounded-2xl border border-ink/8 bg-cream px-6 py-5 text-sm font-semibold text-ink"
-                    data-testid={`amenity-planned-${i}`}
-                  >
-                    <Compass className="h-4 w-4 shrink-0 text-gold" />
-                    {item}
-                  </li>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* NEARBY KHAO YAI */}
-      <section className="container-x py-20 md:py-28" data-testid="amenities-nearby">
-        <Reveal>
-          <p className="overline">{a.nearby.overline}</p>
-          <h2 className="mt-4 max-w-2xl font-display text-3xl font-medium leading-tight md:text-5xl">{a.nearby.title}</h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-mist">{a.nearby.lead}</p>
+      <section className="container-x pb-24 md:pb-36">
+        <Group group={a.residence} testid="amenities-residence" />
+      </section>
+
+      <section className="bg-ivory py-24 md:py-36">
+        <div className="container-x">
+          <Group group={a.estate} testid="amenities-estate" />
+        </div>
+      </section>
+
+      <section className="bg-walnut text-porcelain">
+        <Reveal as="figure">
+          <div className="aspect-[16/9] overflow-hidden md:aspect-[2.5/1]">
+            <Img src={IMG.lake} alt={t.home.vision.caption} className="h-full w-full object-cover opacity-90" />
+          </div>
         </Reveal>
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {a.nearby.items.map((item, i) => {
-            const Icon = NEARBY_ICONS[i % NEARBY_ICONS.length];
-            return (
-              <Reveal
-                key={i}
-                delay={(i % 3) * 0.08}
-                className="group rounded-3xl border border-ink/6 bg-white p-8 transition-shadow duration-500 hover:shadow-soft"
-                data-testid={`amenity-nearby-${i}`}
-              >
-                <span className="inline-flex rounded-full bg-parch p-3 text-sage transition-colors duration-300 group-hover:text-gold">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-5 font-display text-xl font-medium">{item.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-mist">{item.text}</p>
-              </Reveal>
-            );
-          })}
+        <div className="container-x py-24 md:py-32">
+          <Group group={a.beyond} tone="dark" testid="amenities-beyond" />
         </div>
-        <FadeImage src={IMG.road} alt="Forest road near Khao Yai" className="mt-14 rounded-3xl shadow-soft" imgClassName="aspect-[16/7] w-full" />
       </section>
-
-      <CtaSection />
     </div>
   );
 }

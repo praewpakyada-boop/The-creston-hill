@@ -1,11 +1,65 @@
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { localePath, stripLocale } from "@/context/LanguageContext";
 
-export default function usePageMeta(title, description) {
+export const SITE_URL = "https://www.thecrestonhill.com";
+const DEFAULT_IMAGE = "/og-image.jpg";
+
+function setMeta(attr, key, content) {
+  let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement("meta");
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute("content", content);
+}
+
+function setLink(rel, href, hreflang) {
+  const selector = hreflang ? `link[rel="${rel}"][hreflang="${hreflang}"]` : `link[rel="${rel}"]:not([hreflang])`;
+  let el = document.head.querySelector(selector);
+  if (!el) {
+    el = document.createElement("link");
+    el.setAttribute("rel", rel);
+    if (hreflang) el.setAttribute("hreflang", hreflang);
+    document.head.appendChild(el);
+  }
+  el.setAttribute("href", href);
+}
+
+/**
+ * Title, description, canonical, hreflang alternates and Open Graph / Twitter tags
+ * for the current route. `options.image` is a site-relative image path.
+ */
+export default function usePageMeta(title, description, options = {}) {
+  const { pathname } = useLocation();
+  const { image = DEFAULT_IMAGE, noindex = false } = options;
+
   useEffect(() => {
+    const base = stripLocale(pathname);
+    const lang = pathname === "/th" || pathname.startsWith("/th/") ? "th" : "en";
+    const url = `${SITE_URL}${localePath(lang, base)}`;
+    const imageUrl = image.startsWith("http") ? image : `${SITE_URL}${image}`;
+
     if (title) document.title = title;
-    if (description) {
-      const d = document.querySelector('meta[name="description"]');
-      if (d) d.setAttribute("content", description);
-    }
-  }, [title, description]);
+    if (description) setMeta("name", "description", description);
+    setMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow");
+
+    setLink("canonical", url);
+    setLink("alternate", `${SITE_URL}${localePath("en", base)}`, "en");
+    setLink("alternate", `${SITE_URL}${localePath("th", base)}`, "th");
+    setLink("alternate", `${SITE_URL}${localePath("en", base)}`, "x-default");
+
+    setMeta("property", "og:type", "website");
+    setMeta("property", "og:site_name", "The Creston Hill");
+    setMeta("property", "og:locale", lang === "th" ? "th_TH" : "en_GB");
+    setMeta("property", "og:url", url);
+    setMeta("property", "og:image", imageUrl);
+    if (title) setMeta("property", "og:title", title);
+    if (description) setMeta("property", "og:description", description);
+    setMeta("name", "twitter:card", "summary_large_image");
+    if (title) setMeta("name", "twitter:title", title);
+    if (description) setMeta("name", "twitter:description", description);
+    setMeta("name", "twitter:image", imageUrl);
+  }, [title, description, image, noindex, pathname]);
 }

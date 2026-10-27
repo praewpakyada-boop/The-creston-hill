@@ -1,18 +1,183 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.thecrestonhill.com/</loc></url>
-  <url><loc>https://www.thecrestonhill.com/estate</loc></url>
-  <url><loc>https://www.thecrestonhill.com/masterplan</loc></url>
-  <url><loc>https://www.thecrestonhill.com/residences</loc></url>
-  <url><loc>https://www.thecrestonhill.com/residences/a</loc></url>
-  <url><loc>https://www.thecrestonhill.com/residences/b</loc></url>
-  <url><loc>https://www.thecrestonhill.com/residences/c</loc></url>
-  <url><loc>https://www.thecrestonhill.com/residences/d</loc></url>
-  <url><loc>https://www.thecrestonhill.com/legacy</loc></url>
-  <url><loc>https://www.thecrestonhill.com/developments</loc></url>
-  <url><loc>https://www.thecrestonhill.com/amenities</loc></url>
-  <url><loc>https://www.thecrestonhill.com/experience</loc></url>
-  <url><loc>https://www.thecrestonhill.com/contact</loc></url>
-  <url><loc>https://www.thecrestonhill.com/privacy</loc></url>
-  <url><loc>https://www.thecrestonhill.com/terms</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.thecrestonhill.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/estate</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/estate" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/estate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/estate" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/estate</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/estate" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/estate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/estate" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/masterplan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/masterplan" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/masterplan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/masterplan" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/masterplan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/masterplan" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/masterplan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/masterplan" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/residences</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/residences" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/residences" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/residences" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/residences</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/residences" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/residences" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/residences" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/residences/a</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/residences/a" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/residences/a" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/residences/a" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/residences/a</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/residences/a" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/residences/a" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/residences/a" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/residences/b</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/residences/b" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/residences/b" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/residences/b" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/residences/b</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/residences/b" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/residences/b" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/residences/b" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/residences/c</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/residences/c" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/residences/c" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/residences/c" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/residences/c</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/residences/c" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/residences/c" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/residences/c" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/residences/d</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/residences/d" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/residences/d" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/residences/d" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/residences/d</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/residences/d" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/residences/d" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/residences/d" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/legacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/legacy" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/legacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/legacy" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/legacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/legacy" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/legacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/legacy" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/developments</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/developments" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/developments" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/developments" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/developments</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/developments" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/developments" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/developments" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/amenities</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/amenities" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/amenities" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/amenities" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/amenities</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/amenities" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/amenities" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/amenities" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/experience</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/experience" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/experience" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/experience" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/experience</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/experience" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/experience" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/experience" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/contact" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/contact" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/contact" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/contact" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/privacy" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/privacy" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/terms" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/terms" />
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/terms" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/terms" />
+  </url>
 </urlset>

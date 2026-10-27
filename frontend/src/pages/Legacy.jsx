@@ -1,89 +1,87 @@
+import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import { IMG } from "@/images";
 import PageHero from "@/components/PageHero";
-import CtaSection from "@/components/CtaSection";
-import { Reveal, FadeImage } from "@/components/motion";
+import Img from "@/components/Img";
+import { Reveal } from "@/components/motion";
 
 export default function Legacy() {
-  const { t } = useLanguage();
-  usePageMeta(t.legacy.metaTitle, t.legacy.metaDesc);
+  const { t, to } = useLanguage();
+  const l = t.legacy;
+  const [lead, ...gallery] = l.gallery;
+  usePageMeta(l.metaTitle, l.metaDesc, { image: lead.src });
 
   return (
     <div data-testid="legacy-page">
-      <PageHero
-        image={IMG.golden}
-        overline={t.legacy.heroOverline}
-        lines={t.legacy.heroLines}
-        lead={t.legacy.heroLead}
-        testid="legacy-hero"
-      />
+      <PageHero eyebrow={l.hero.eyebrow} lines={l.hero.lines} lead={l.hero.lead} testid="legacy-hero" />
 
-      {/* PULL QUOTE */}
-      <section className="container-x py-20 md:py-28" data-testid="legacy-quote">
-        <Reveal>
-          <blockquote className="mx-auto max-w-3xl text-center">
-            <p className="font-display text-2xl font-light italic leading-snug text-ink md:text-4xl">
-              {t.legacy.quote}
-            </p>
-            <cite className="mt-6 block text-xs font-semibold uppercase not-italic tracking-[0.24em] text-sage">
-              {t.legacy.quoteBy}
-            </cite>
-          </blockquote>
-        </Reveal>
-      </section>
+      <Reveal as="figure" data-testid="legacy-panorama">
+        <div className="aspect-[16/9] overflow-hidden bg-limestone md:aspect-[2.5/1]">
+          <Img src={lead.src} alt={lead.cap} priority className="h-full w-full object-cover" />
+        </div>
+        <figcaption className="container-x caption mt-3">{lead.cap}</figcaption>
+      </Reveal>
 
-      {/* CHAPTERS */}
-      <section className="bg-parch/70 py-24 md:py-32" data-testid="legacy-chapters">
-        <div className="container-x">
-          <Reveal>
-            <p className="overline">{t.legacy.chaptersOverline}</p>
-            <h2 className="mt-4 max-w-2xl font-display text-3xl font-medium leading-tight md:text-5xl">
-              {t.legacy.chaptersTitle}
-            </h2>
+      <section className="container-x py-24 md:py-36" data-testid="legacy-built">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <p className="eyebrow">{l.built.eyebrow}</p>
+            <h2 className="display-lg mt-6">{l.built.title}</h2>
           </Reveal>
-          <div className="mt-16 grid gap-14 md:grid-cols-2 md:gap-x-16 md:gap-y-20">
-            {t.legacy.chapters.map((c, i) => (
-              <Reveal key={c.num} delay={(i % 2) * 0.12} className="relative" data-testid={`legacy-chapter-${c.num}`}>
-                <span className="pointer-events-none absolute -top-12 left-0 select-none font-display text-[6rem] font-light leading-none text-sage/15 md:text-[7.5rem]">
-                  {c.num}
-                </span>
-                <h3 className="relative font-display text-2xl font-medium md:text-3xl">{c.title}</h3>
-                <p className="relative mt-4 text-sm leading-relaxed text-mist md:text-base">{c.text}</p>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal delay={0.12} className="lg:col-span-6 lg:col-start-7 lg:pt-16">
+            <p className="lead">{l.built.text}</p>
+          </Reveal>
+        </div>
+        <div className="mt-16 grid gap-x-5 gap-y-10 sm:grid-cols-2">
+          {gallery.map((g, i) => (
+            <Reveal as="figure" key={g.src} delay={(i % 2) * 0.1} className={i % 2 ? "sm:mt-16" : ""}>
+              <div className="aspect-[4/3] overflow-hidden bg-limestone">
+                <Img src={g.src} alt={g.cap} sizes="(min-width: 640px) 48vw, 100vw" className="h-full w-full object-cover" />
+              </div>
+              <figcaption className="caption mt-3">{g.cap}</figcaption>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      {/* TIMELINE */}
-      <section className="container-x py-24 md:py-32" data-testid="legacy-timeline">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Reveal>
-              <p className="overline">{t.legacy.timelineOverline}</p>
-              <h2 className="mt-4 font-display text-3xl font-medium leading-tight md:text-4xl">
-                {t.legacy.timelineTitle}
-              </h2>
-            </Reveal>
-            <FadeImage src={IMG.lake} alt="The estate lake at The Creston Hill" className="mt-10 hidden rounded-3xl shadow-soft lg:block" imgClassName="aspect-[3/4]" />
-          </div>
-          <div className="lg:col-span-8">
-            <ol className="relative border-l border-ink/10 pl-8 md:pl-12">
-              {t.legacy.timeline.map((m, i) => (
-                <Reveal key={i} as="li" delay={i * 0.1} className="relative pb-12 last:pb-0" data-testid={`timeline-item-${i}`}>
-                  <span className="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-gold bg-cream md:-left-[53px]" />
-                  <p className="overline !text-gold">{m.year}</p>
-                  <h3 className="mt-2 font-display text-xl font-medium md:text-2xl">{m.title}</h3>
-                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-mist md:text-base">{m.text}</p>
+      <section className="bg-ivory py-24 md:py-36" data-testid="legacy-archive">
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <p className="eyebrow">{l.archive.eyebrow}</p>
+            <h2 className="display-lg mt-6">{l.archive.title}</h2>
+            <p className="lead mt-6">{l.archive.text}</p>
+          </Reveal>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <ul className="border-t border-walnut/12">
+              {l.archive.items.map((item, i) => (
+                <Reveal as="li" key={item.title} delay={i * 0.06} className="grid gap-2 border-b border-walnut/12 py-6 sm:grid-cols-5 sm:gap-6">
+                  <h3 className="font-display text-2xl font-light sm:col-span-2">{item.title}</h3>
+                  <p className="text-[15px] leading-relaxed text-walnut-soft sm:col-span-3">{item.text}</p>
                 </Reveal>
               ))}
-            </ol>
+            </ul>
+            <p className="mt-8 text-sm italic leading-relaxed text-walnut-muted">{l.archive.name}</p>
           </div>
         </div>
       </section>
 
-      <CtaSection />
+      <section className="border-b border-walnut/12">
+        <div className="container-x grid md:grid-cols-2">
+          {[
+            { label: l.next.residences, path: "/residences", num: "03" },
+            { label: l.next.masterplan, path: "/masterplan", num: "02" },
+          ].map((n, i) => (
+            <Link
+              key={n.path}
+              to={to(n.path)}
+              className={`group flex items-baseline justify-between gap-6 py-12 md:py-16 ${i ? "border-t border-walnut/12 md:border-l md:border-t-0 md:pl-12" : "md:pr-12"}`}
+            >
+              <span className="font-display text-3xl font-light transition-colors duration-500 group-hover:text-bronze md:text-4xl">{n.label}</span>
+              <span className="font-display text-sm text-walnut-muted">{n.num}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

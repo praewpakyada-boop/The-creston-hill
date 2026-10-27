@@ -13,16 +13,18 @@ export default function Lightbox({ image, onClose }) {
     <AnimatePresence>
       {image && (
         <motion.div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/85 p-4 backdrop-blur-sm md:p-10"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-walnut/92 p-4 md:p-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
+          role="dialog"
+          aria-modal="true"
           data-testid="lightbox"
         >
           <button
             onClick={onClose}
-            className="absolute right-5 top-5 rounded-full bg-cream/10 p-3 text-cream transition-colors hover:bg-cream/25"
+            className="absolute right-4 top-4 p-3 text-porcelain transition-colors hover:text-champagne"
             aria-label="Close"
             data-testid="lightbox-close-button"
           >
@@ -39,10 +41,10 @@ export default function Lightbox({ image, onClose }) {
             <img
               src={image.src}
               alt={image.caption || ""}
-              className="max-h-[78vh] w-auto max-w-full rounded-lg object-contain shadow-lift"
+              className="max-h-[80vh] w-auto max-w-full bg-porcelain object-contain"
             />
             {image.caption && (
-              <figcaption className="mt-4 text-center text-xs uppercase tracking-[0.22em] text-cream/70">
+              <figcaption className="mt-4 text-center text-xs uppercase tracking-[0.2em] text-porcelain/70">
                 {image.caption}
               </figcaption>
             )}

@@ -1,95 +1,80 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, Clock, MapPin, Facebook } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { PrimaryLogo } from "@/components/Logo";
+import { SECTIONS } from "@/data/nav";
+import { CONTACT } from "@/data/estate";
 
 export default function Footer() {
-  const { t } = useLanguage();
-  const links = [
-    { to: "/estate", label: t.nav.estate, id: "estate" },
-    { to: "/masterplan", label: t.nav.masterplan, id: "masterplan" },
-    { to: "/residences", label: t.nav.residences, id: "residences" },
-    { to: "/legacy", label: t.nav.legacy, id: "legacy" },
-    { to: "/developments", label: t.nav.developments, id: "developments" },
-    { to: "/amenities", label: t.nav.amenities, id: "amenities" },
-    { to: "/experience", label: t.nav.experience, id: "experience" },
-    { to: "/contact", label: t.nav.contact, id: "contact" },
-  ];
+  const { t, to, alternate } = useLanguage();
 
   return (
-    <footer className="bg-ink text-cream/80" data-testid="site-footer">
-      <div className="container-x grid gap-12 py-16 md:py-24 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <PrimaryLogo dark className="h-24 w-auto" />
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-cream/60">{t.footer.tagline}</p>
-          <p className="mt-6 max-w-md text-xs leading-relaxed text-cream/40">{t.footer.banyanNote}</p>
+    <footer className="bg-walnut text-porcelain/75" data-testid="site-footer">
+      <div className="container-x grid gap-14 pb-14 pt-20 md:pt-28 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-4">
+          <PrimaryLogo dark className="h-20 w-auto md:h-24" />
+          <p className="mt-8 max-w-xs font-display text-2xl font-light leading-snug text-porcelain">{t.footer.tagline}</p>
         </div>
-        <div className="lg:col-span-3">
-          <h4 className="overline !text-cream/50">{t.footer.explore}</h4>
-          <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 lg:grid-cols-1">
-            {links.map((l) => (
-              <li key={l.to}>
-                <Link
-                  to={l.to}
-                  className="text-sm text-cream/70 transition-colors duration-300 hover:text-honey"
-                  data-testid={`footer-${l.id}-link`}
-                >
-                  {l.label}
+
+        <nav aria-label={t.footer.explore} className="lg:col-span-4">
+          <p className="eyebrow !text-porcelain/45">{t.footer.explore}</p>
+          <ul className="mt-6 grid grid-cols-1 gap-y-3 sm:grid-cols-2 sm:gap-x-8">
+            {SECTIONS.map((s) => (
+              <li key={s.key}>
+                <Link to={to(s.path)} className="text-sm transition-colors duration-300 hover:text-porcelain" data-testid={`footer-${s.key}-link`}>
+                  {t.nav[s.key]}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link to={to("/private")} className="text-sm transition-colors duration-300 hover:text-porcelain" data-testid="footer-private-link">
+                {t.nav.private}
+              </Link>
+            </li>
           </ul>
-        </div>
+        </nav>
+
         <div className="lg:col-span-4">
-          <h4 className="overline !text-cream/50">{t.footer.contact}</h4>
-          <ul className="mt-6 space-y-4 text-sm text-cream/70">
-            <li className="flex gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-honey" />
-              <span>{t.contact.address}</span>
-            </li>
-            <li className="flex gap-3">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-honey" />
-              <a href="tel:+66807773636" className="hover:text-honey" data-testid="footer-phone-link">
-                {t.common.phone}
+          <p className="eyebrow !text-porcelain/45">{t.footer.contact}</p>
+          <address className="mt-6 space-y-3 text-sm not-italic">
+            <p className="max-w-xs leading-relaxed">{t.contact.details.address}</p>
+            <p>
+              <a href={`tel:${CONTACT.tel}`} className="hover:text-porcelain" data-testid="footer-phone-link">
+                {CONTACT.phone}
               </a>
-            </li>
-            <li className="flex gap-3">
-              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-honey" />
-              <a href="mailto:info@thecrestonhill.com" className="hover:text-honey" data-testid="footer-email-link">
-                {t.common.email}
+            </p>
+            <p>
+              <a href={`mailto:${CONTACT.email}`} className="hover:text-porcelain" data-testid="footer-email-link">
+                {CONTACT.email}
               </a>
-            </li>
-            <li className="flex gap-3">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-honey" />
-              <span>{t.common.hours}</span>
-            </li>
-            <li className="flex gap-3">
-              <Facebook className="mt-0.5 h-4 w-4 shrink-0 text-honey" />
-              <a
-                href="https://www.facebook.com/share/1CL4gweMe2/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-honey"
-                data-testid="footer-facebook-link"
-              >
-                {t.legal.facebook}
-              </a>
-            </li>
-          </ul>
+            </p>
+            <p className="max-w-xs leading-relaxed text-porcelain/55">{t.common.hours}</p>
+          </address>
+          <div className="mt-7 flex flex-wrap gap-x-7 gap-y-3 text-[11px] uppercase tracking-[0.22em]">
+            <a href={CONTACT.maps} target="_blank" rel="noopener noreferrer" className="hover:text-porcelain">
+              Google Maps
+            </a>
+            <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-porcelain" data-testid="footer-facebook-link">
+              Facebook
+            </a>
+            <Link to={alternate} className="hover:text-porcelain" aria-label={t.nav.switchLabel}>
+              {t.nav.switchTo}
+            </Link>
+          </div>
         </div>
       </div>
-      <div className="border-t border-cream/10">
-        <div className="container-x flex flex-col gap-3 py-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-cream/40">
+
+      <div className="border-t border-porcelain/10">
+        <div className="container-x flex flex-col gap-5 py-8 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-porcelain/45">
             <p data-testid="footer-legal">{t.footer.legal}</p>
-            <Link to="/privacy" className="hover:text-honey" data-testid="footer-privacy-link">
+            <Link to={to("/privacy")} className="hover:text-porcelain" data-testid="footer-privacy-link">
               {t.legal.privacy}
             </Link>
-            <Link to="/terms" className="hover:text-honey" data-testid="footer-terms-link">
+            <Link to={to("/terms")} className="hover:text-porcelain" data-testid="footer-terms-link">
               {t.legal.terms}
             </Link>
           </div>
-          <p className="max-w-xl text-[11px] leading-relaxed text-cream/30">{t.footer.disclaimer}</p>
+          <p className="max-w-2xl text-[11px] leading-relaxed text-porcelain/35">{t.footer.disclaimer}</p>
         </div>
       </div>
     </footer>

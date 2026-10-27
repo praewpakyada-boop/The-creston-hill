@@ -1,58 +1,83 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { MaskedLines } from "@/components/motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import Img from "@/components/Img";
+import { Lines, Reveal, EASE } from "@/components/motion";
+import { useOverlayHeader } from "@/components/HeaderTone";
 
-export default function PageHero({ image, overline, lines, lead, tall = false, children, testid = "page-hero" }) {
+/**
+ * Page opening. With `image`: a full-bleed photograph with light type over a walnut
+ * shade (the header switches to light). Without: a typographic opening on porcelain.
+ */
+export default function PageHero({ eyebrow, lines, lead, image, caption, children, height = "tall", testid = "page-hero" }) {
+  useOverlayHeader(Boolean(image));
   const ref = useRef(null);
+  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1.04, 1.16]);
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "14%"]);
+
+  if (!image) {
+    return (
+      <section className="container-x pb-14 pt-36 md:pb-20 md:pt-48 lg:pt-56" data-testid={testid}>
+        <Reveal>
+          <p className="eyebrow">{eyebrow}</p>
+        </Reveal>
+        <h1 className="display-xl mt-7 max-w-5xl text-walnut">
+          <Lines lines={lines} />
+        </h1>
+        {lead && (
+          <Reveal delay={0.35}>
+            <p className="lead mt-8 max-w-2xl">{lead}</p>
+          </Reveal>
+        )}
+        {children && <Reveal delay={0.45}>{children}</Reveal>}
+      </section>
+    );
+  }
 
   return (
     <section
       ref={ref}
-      className={`relative flex items-end overflow-hidden ${tall ? "min-h-[96vh]" : "min-h-[68vh] md:min-h-[74vh]"}`}
+      className={`relative flex items-end overflow-hidden bg-walnut ${height === "full" ? "min-h-[100svh]" : "min-h-[88svh] md:min-h-[92svh]"}`}
       data-testid={testid}
     >
-      <motion.div style={{ y, scale }} className="absolute inset-0 will-change-transform">
-        <img src={image} alt="" className="h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-cream/70 via-cream/15 to-cream" />
-        <div className="absolute inset-0 bg-gradient-to-r from-cream/55 via-transparent to-transparent" />
+      <motion.div style={{ y }} className="absolute inset-0 will-change-transform">
+        <Img src={image} alt="" priority className="h-full w-full animate-slow-zoom object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-walnut/80 via-walnut/25 to-walnut/10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-walnut/40 via-transparent to-transparent" />
       </motion.div>
-      <div className="container-x relative pb-16 pt-40 md:pb-24">
-        {overline && (
-          <motion.p
-            className="overline mb-5"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25 }}
-          >
-            {overline}
-          </motion.p>
-        )}
-        <h1 className="font-display text-5xl font-medium leading-[1.04] tracking-tight text-ink sm:text-6xl lg:text-7xl">
-          <MaskedLines lines={lines} delay={0.35} />
+
+      <div className="container-x relative pb-14 pt-40 text-porcelain md:pb-20">
+        <motion.p
+          className="eyebrow !text-porcelain/80"
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.2, ease: EASE, delay: 0.15 }}
+        >
+          {eyebrow}
+        </motion.p>
+        <h1 className="display-xl mt-6 max-w-5xl">
+          <Lines lines={lines} delay={0.3} />
         </h1>
         {lead && (
           <motion.p
-            className="mt-6 max-w-xl text-base leading-relaxed text-mist md:text-lg"
-            initial={{ opacity: 0, y: 20 }}
+            className="mt-7 max-w-xl text-[15px] leading-[1.75] text-porcelain/85 md:text-[17px]"
+            initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.85 }}
+            transition={{ duration: 1.2, ease: EASE, delay: 0.75 }}
           >
             {lead}
           </motion.p>
         )}
         {children && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 1.05 }}
-            className="mt-9"
+            transition={{ duration: 1.2, ease: EASE, delay: 0.95 }}
           >
             {children}
           </motion.div>
         )}
+        {caption && <p className="caption absolute bottom-6 right-5 hidden !text-porcelain/60 sm:right-8 md:block lg:right-14 xl:right-20">{caption}</p>}
       </div>
     </section>
   );
