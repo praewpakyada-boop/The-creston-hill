@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, Clock, MapPin } from "lucide-react";
+import { Phone, Mail, Clock, MapPin, Facebook } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { LogoMark } from "@/components/Logo";
 
@@ -73,12 +73,32 @@ export default function Footer() {
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-honey" />
               <span>{t.common.hours}</span>
             </li>
+            <li className="flex gap-3">
+              <Facebook className="mt-0.5 h-4 w-4 shrink-0 text-honey" />
+              <a
+                href="https://www.facebook.com/share/1CL4gweMe2/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-honey"
+                data-testid="footer-facebook-link"
+              >
+                {t.legal.facebook}
+              </a>
+            </li>
           </ul>
         </div>
       </div>
       <div className="border-t border-cream/10">
         <div className="container-x flex flex-col gap-3 py-8 md:flex-row md:items-center md:justify-between">
-          <p className="text-xs text-cream/40" data-testid="footer-legal">{t.footer.legal}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-cream/40">
+            <p data-testid="footer-legal">{t.footer.legal}</p>
+            <Link to="/privacy" className="hover:text-honey" data-testid="footer-privacy-link">
+              {t.legal.privacy}
+            </Link>
+            <Link to="/terms" className="hover:text-honey" data-testid="footer-terms-link">
+              {t.legal.terms}
+            </Link>
+          </div>
           <p className="max-w-xl text-[11px] leading-relaxed text-cream/30">{t.footer.disclaimer}</p>
         </div>
       </div>

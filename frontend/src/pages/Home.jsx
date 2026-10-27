@@ -99,7 +99,7 @@ export default function Home() {
       <section className="bg-parch/70 py-24 md:py-32" data-testid="home-estate-teaser">
         <div className="container-x grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <FadeImage src={IMG.aerial} alt="Aerial view of The Creston Hill estate" className="rounded-3xl shadow-soft" imgClassName="aspect-[4/3]" />
+            <FadeImage src={IMG.lakeside} alt="Residences along the estate lagoon at The Creston Hill" className="rounded-3xl shadow-soft" imgClassName="aspect-[4/3]" />
           </div>
           <div className="lg:col-span-5">
             <Reveal>

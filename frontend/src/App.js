@@ -22,6 +22,7 @@ import Experience from "@/pages/Experience";
 import Contact from "@/pages/Contact";
 import Login from "@/pages/Login";
 import PrivateAccess from "@/pages/PrivateAccess";
+import { Privacy, Terms, NotFound } from "@/pages/Legal";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -60,6 +61,8 @@ function AppRoutes() {
       <Route path="/amenities" element={<Amenities />} />
       <Route path="/experience" element={<Experience />} />
       <Route path="/contact" element={<Contact />} />
+      <Route path="/privacy" element={<Privacy />} />
+      <Route path="/terms" element={<Terms />} />
       <Route path="/login" element={<Login />} />
       <Route
         path="/private"
@@ -69,6 +72,7 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }
