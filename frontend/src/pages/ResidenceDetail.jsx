@@ -1,161 +1,136 @@
-import { useRef, useState } from "react";
-import { Link, useParams, Navigate } from "react-router-dom";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowLeft, ArrowRight, Expand, Check } from "lucide-react";
+import { useState } from "react";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import { RESIDENCE_MEDIA } from "@/images";
-import { MaskedLines, Reveal } from "@/components/motion";
+import PageHero from "@/components/PageHero";
+import Img from "@/components/Img";
 import Lightbox from "@/components/Lightbox";
-import CtaSection from "@/components/CtaSection";
+import { Reveal } from "@/components/motion";
+import { RESIDENCES, coverOf } from "@/data/estate";
 
-const ORDER = ["a", "b", "c", "d"];
+function Tile({ src, caption, onOpen, className = "", aspect = "aspect-[4/3]", sizes = "(min-width: 1024px) 33vw, 100vw", testid }) {
+  return (
+    <figure className={`flex flex-col ${className}`}>
+      <button type="button" onClick={onOpen} className="group relative block flex-1 overflow-hidden bg-limestone" data-testid={testid}>
+        <Img src={src} alt={caption} sizes={sizes} className={`${aspect} w-full object-cover transition-transform duration-[1600ms] ease-estate group-hover:scale-[1.04]`} />
+      </button>
+      <figcaption className="caption mt-3">{caption}</figcaption>
+    </figure>
+  );
+}
 
 export default function ResidenceDetail() {
   const { key } = useParams();
-  const { t } = useLanguage();
-  const data = t.residencesData.find((r) => r.key === key);
-  const media = RESIDENCE_MEDIA[key];
-  const [lightbox, setLightbox] = useState(null);
-
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
+  const { t, to } = useLanguage();
+  const [open, setOpen] = useState(null);
+  const residence = RESIDENCES.find((r) => r.key === key);
+  const data = residence ? t.residencesData[key] : null;
+  const r = t.residence;
 
   usePageMeta(
-    data ? `${data.type} · ${data.area} ${t.common.sqm} — The Creston Hill` : "The Creston Hill",
-    data ? data.desc : undefined
+    data ? `${data.type} · ${residence.area} ${t.common.sqm} — The Creston Hill` : "The Creston Hill",
+    data?.desc,
+    { image: residence ? coverOf(residence).src : undefined }
   );
 
-  if (!data || !media) return <Navigate to="/residences" replace />;
+  if (!residence) return <Navigate to={to("/residences")} replace />;
 
-  const nextKey = ORDER[(ORDER.indexOf(key) + 1) % ORDER.length];
-  const nextData = t.residencesData.find((r) => r.key === nextKey);
-  const interestParam = `type${key.toUpperCase()}`;
-  const photos = media.photos || [];
-  const heroSrc = photos.length ? photos[0].src : media.exterior;
-  const renderings = photos.length ? [media.exterior, ...media.interiors] : media.interiors;
+  const cover = coverOf(residence);
+  const index = RESIDENCES.indexOf(residence);
+  const next = RESIDENCES[(index + 1) % RESIDENCES.length];
+  const renderings = [residence.exterior, ...residence.renderings];
+  const photos = residence.photos;
+  // The lead photograph spans 4×2 of a six-column grid; leftovers that would leave a gap run in halves.
+  const rest = photos.length - 3;
+  const halves = rest % 3 === 1 ? 4 : rest % 3 === 2 ? 2 : 0;
 
   return (
     <div data-testid={`residence-${key}-page`}>
-      {/* EXTERIOR HERO */}
-      <section ref={heroRef} className="relative flex min-h-[88vh] items-end overflow-hidden" data-testid={`residence-${key}-hero`}>
-        <motion.div style={{ y }} className="absolute inset-0 will-change-transform">
-          <img src={heroSrc} alt={`${data.type} exterior`} className="h-full w-full scale-105 object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-b from-cream/60 via-transparent to-cream" />
-          <div className="absolute inset-0 bg-gradient-to-r from-cream/90 via-cream/45 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-cream via-cream/70 to-transparent" />
-        </motion.div>
-        <div className="container-x relative pb-16 pt-44 md:pb-24">
-          <motion.p
-            className="overline"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25 }}
-          >
-            {t.residenceDetail.exteriorLabel} · {t.common.ref} {data.code}
-          </motion.p>
-          <h1 className="mt-4 font-display text-6xl font-medium leading-none tracking-tight text-ink md:text-8xl">
-            <MaskedLines lines={[data.type]} delay={0.35} />
-          </h1>
-          <motion.p
-            className="mt-4 font-display text-2xl font-normal text-ink/80 md:text-3xl"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-          >
-            {data.area} <span className="text-base uppercase tracking-[0.2em]">{t.common.sqm}</span>
-          </motion.p>
-          <motion.p
-            className="mt-5 max-w-xl text-base font-medium leading-relaxed text-ink/75 md:text-lg"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.95 }}
-          >
-            {data.desc}
-          </motion.p>
-        </div>
+      <PageHero
+        image={cover.src}
+        eyebrow={`${t.nav.residences} — ${t.common.ref} ${residence.code}`}
+        lines={[data.type]}
+        lead={data.desc}
+        caption={cover.rendering ? t.common.rendering : t.common.photograph}
+        testid={`residence-${key}-hero`}
+      />
+
+      <section className="border-b border-walnut/12" data-testid={`residence-${key}-facts`}>
+        <dl className="container-x grid grid-cols-3">
+          {[
+            { label: r.facts.area, value: residence.area, unit: t.common.sqm },
+            { label: r.facts.storeys, value: t.common.storeys[residence.storeys] },
+            { label: r.facts.ref, value: residence.code },
+          ].map((f, i) => (
+            <div key={f.label} className={`py-8 md:py-12 ${i ? "border-l border-walnut/12 pl-4 sm:pl-8" : "pr-4"}`}>
+              <dt className="eyebrow">{f.label}</dt>
+              <dd className="mt-3 font-display text-2xl font-light sm:text-4xl lg:text-5xl">
+                {f.value} {f.unit && <span className="text-base sm:text-xl">{f.unit}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      {/* SPEC + FLOOR PLAN */}
-      <section className="container-x py-20 md:py-28" data-testid={`residence-${key}-spec`}>
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <Reveal>
-              <p className="overline">{t.residenceDetail.specOverline}</p>
-              <h2 className="mt-4 font-display text-3xl font-medium md:text-4xl">{data.type}.</h2>
-              <ul className="mt-8 space-y-3.5">
-                {data.features.map((f, i) => (
-                  <li key={i} className="flex items-start gap-3 border-b border-ink/6 pb-3.5 text-sm font-medium text-ink/85 md:text-base">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-7 text-xs leading-relaxed text-stone">{t.residenceDetail.archiveNote}</p>
-            </Reveal>
+      <section className="container-x grid gap-14 py-24 md:py-32 lg:grid-cols-12 lg:gap-16" data-testid={`residence-${key}-spec`}>
+        <Reveal className="lg:col-span-5">
+          <p className="eyebrow">{r.specEyebrow}</p>
+          <h2 className="display-md mt-6">{data.type}</h2>
+          <ul className="mt-10 border-t border-walnut/12">
+            {data.features.map((f) => (
+              <li key={f} className="border-b border-walnut/12 py-3.5 text-[15px] text-walnut">
+                {f}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-xs leading-relaxed text-walnut-muted">{r.specNote}</p>
+        </Reveal>
+        <Reveal delay={0.12} className="lg:col-span-7">
+          <p className="eyebrow">{r.floorPlan}</p>
+          <button
+            type="button"
+            onClick={() => setOpen({ src: residence.plan, caption: `${data.type} · ${r.floorPlan} — ${data.planCaption}` })}
+            className="group mt-6 block w-full border border-walnut/12 bg-white p-4 sm:p-8"
+            data-testid={`residence-${key}-plan-button`}
+          >
+            <Img src={residence.plan} alt={`${data.type} ${r.floorPlan}`} sizes="(min-width: 1024px) 55vw, 100vw" className="w-full object-contain" />
+          </button>
+          <div className="mt-4 flex flex-wrap items-baseline justify-between gap-4">
+            <p className="caption" data-testid={`residence-${key}-plan-caption`}>
+              {data.planCaption}
+            </p>
+            <button type="button" onClick={() => setOpen({ src: residence.plan, caption: `${data.type} · ${r.floorPlan} — ${data.planCaption}` })} className="link-line">
+              {t.common.viewFull}
+            </button>
           </div>
-          <div className="lg:col-span-6">
-            <Reveal delay={0.15}>
-              <button
-                onClick={() => setLightbox({ src: media.plan, caption: `${data.type} · ${t.residenceDetail.floorPlan} — ${data.planCaption}` })}
-                className="group relative block w-full overflow-hidden rounded-3xl border border-ink/8 bg-white p-4 shadow-soft"
-                data-testid={`residence-${key}-plan-button`}
-              >
-                <img
-                  src={media.plan}
-                  alt={`${data.type} floor plan`}
-                  loading="lazy"
-                  className="w-full rounded-2xl object-contain transition-transform duration-[1400ms] ease-out group-hover:scale-[1.02]"
-                />
-                <span className="absolute bottom-8 right-8 inline-flex items-center gap-2 rounded-full bg-ink/80 px-4 py-2 text-xs font-semibold text-cream backdrop-blur">
-                  <Expand className="h-3.5 w-3.5" /> {t.residenceDetail.floorPlan} · {t.residenceDetail.viewFull}
-                </span>
-              </button>
-              <p className="mt-4 text-xs uppercase tracking-[0.18em] text-stone" data-testid={`residence-${key}-plan-caption`}>
-                {data.planCaption}
-              </p>
-            </Reveal>
-          </div>
-        </div>
+        </Reveal>
       </section>
 
-      {/* COMPLETED RESIDENCE PHOTOGRAPHS */}
       {photos.length > 0 && (
-        <section className="container-x pb-20 md:pb-28" data-testid={`residence-${key}-photos`}>
-          <Reveal>
-            <p className="overline">{t.residenceDetail.photosOverline}</p>
-            <h2 className="mt-4 font-display text-3xl font-medium md:text-4xl">{t.residenceDetail.photosTitle}</h2>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-mist">{t.residenceDetail.photosNote}</p>
+        <section className="container-x pb-24 md:pb-32" data-testid={`residence-${key}-photos`}>
+          <Reveal className="max-w-2xl">
+            <p className="eyebrow">{r.photosEyebrow}</p>
+            <h2 className="display-lg mt-6">{r.photosTitle}</h2>
+            <p className="lead mt-5">{r.photosNote}</p>
           </Reveal>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+          <div className="mt-14 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-6">
             {photos.map((p, i) => {
-              const cap = t.residenceDetail.photoCaps[p.cap];
               const lead = i === 0;
-              // Desktop: the lead tile fills 4×2 of a 6-column grid beside two thirds; the rest run in thirds,
-              // and any remainder that would leave a gap is laid out in halves instead.
-              const rest = photos.length - 3;
-              const halves = rest % 3 === 1 ? 4 : rest % 3 === 2 ? 2 : 0;
               const half = !lead && i >= photos.length - halves;
               const span = lead ? "sm:col-span-2 lg:col-span-4 lg:row-span-2" : half ? "lg:col-span-3" : "lg:col-span-2";
               const aspect = lead ? "aspect-[4/3] lg:aspect-auto lg:h-full" : half ? "aspect-[4/3] lg:aspect-[16/9]" : "aspect-[4/3]";
+              const caption = r.photoCaps[p.cap];
               return (
-                <Reveal key={p.src} delay={(i % 3) * 0.08} className={span}>
-                  <figure className="flex h-full flex-col">
-                    <button
-                      onClick={() => setLightbox({ src: p.src, caption: `${data.type} · ${cap}` })}
-                      className="group relative block w-full flex-1 overflow-hidden rounded-2xl"
-                      data-testid={`residence-${key}-photo-${i}`}
-                    >
-                      <img
-                        src={p.src}
-                        alt={`${data.type} — ${cap}`}
-                        loading="lazy"
-                        className={`${aspect} w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]`}
-                      />
-                    </button>
-                    <figcaption className="mt-3 text-xs uppercase tracking-[0.18em] text-stone">{cap}</figcaption>
-                  </figure>
+                <Reveal key={p.src} delay={(i % 3) * 0.06} className={span}>
+                  <Tile
+                    src={p.src}
+                    caption={caption}
+                    aspect={aspect}
+                    className={lead ? "h-full" : ""}
+                    sizes={lead ? "(min-width: 1024px) 64vw, 100vw" : "(min-width: 1024px) 32vw, 50vw"}
+                    onOpen={() => setOpen({ src: p.src, caption: `${data.type} · ${caption}` })}
+                    testid={`residence-${key}-photo-${i}`}
+                  />
                 </Reveal>
               );
             })}
@@ -163,55 +138,56 @@ export default function ResidenceDetail() {
         </section>
       )}
 
-      {/* RENDERINGS GALLERY */}
-      <section className="bg-parch/70 py-20 md:py-28" data-testid={`residence-${key}-gallery`}>
+      <section className="bg-ivory py-24 md:py-32" data-testid={`residence-${key}-renderings`}>
         <div className="container-x">
-          <Reveal>
-            <p className="overline">{photos.length ? t.residenceDetail.renderingsOverline : t.residenceDetail.galleryOverline}</p>
-            <h2 className="mt-4 font-display text-3xl font-medium md:text-4xl">{data.type}</h2>
-            <p className="mt-4 text-sm leading-relaxed text-mist">{t.residenceDetail.renderingsNote}</p>
+          <Reveal className="max-w-2xl">
+            <p className="eyebrow">{r.renderingsEyebrow}</p>
+            <h2 className="display-md mt-6">{data.type}</h2>
+            <p className="lead mt-5">{r.renderingsNote}</p>
           </Reveal>
-          <div className={`mt-12 grid gap-5 ${renderings.length % 2 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+          <div className={`mt-12 grid gap-5 sm:grid-cols-2 ${renderings.length % 2 ? "lg:grid-cols-3" : ""}`}>
             {renderings.map((src, i) => (
-              <Reveal key={i} delay={i * 0.08}>
-                <button
-                  onClick={() => setLightbox({ src, caption: `${data.type} · ${t.residenceDetail.galleryOverline} ${i + 1}` })}
-                  className="group relative block w-full overflow-hidden rounded-2xl"
-                  data-testid={`residence-${key}-gallery-${i}`}
-                >
-                  <img
-                    src={src}
-                    alt={`${data.type} rendering ${i + 1}`}
-                    loading="lazy"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
-                  />
-                  <span className="absolute bottom-4 right-4 rounded-full bg-ink/70 p-2.5 text-cream opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
-                    <Expand className="h-3.5 w-3.5" />
-                  </span>
-                </button>
+              <Reveal key={src} delay={(i % 3) * 0.06}>
+                <Tile
+                  src={src}
+                  caption={`${t.common.renderingShort} ${i + 1}`}
+                  aspect="aspect-[16/10]"
+                  onOpen={() => setOpen({ src, caption: `${data.type} · ${t.common.rendering}` })}
+                  testid={`residence-${key}-rendering-${i}`}
+                />
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* NEXT / ENQUIRE */}
-      <section className="container-x flex flex-wrap items-center justify-between gap-6 py-16 md:py-20" data-testid={`residence-${key}-nav`}>
-        <Link to="/residences" className="link-underline inline-flex items-center gap-2" data-testid={`residence-${key}-back-link`}>
-          <ArrowLeft className="h-4 w-4" /> {t.residenceDetail.backAll}
-        </Link>
-        <div className="flex flex-wrap items-center gap-4">
-          <Link to={`/residences/${nextKey}`} className="btn-outline" data-testid={`residence-${key}-next-link`}>
-            {t.residenceDetail.next}: {nextData.type} <ArrowRight className="h-4 w-4" />
+      <section className="container-x grid gap-px border-b border-walnut/12 md:grid-cols-2" data-testid={`residence-${key}-nav`}>
+        <div className="flex flex-col items-start justify-center gap-6 py-16 md:pr-12">
+          <Link to={to("/residences")} className="link-line" data-testid={`residence-${key}-back-link`}>
+            ← {r.all}
           </Link>
-          <Link to={`/contact?interest=${interestParam}`} className="btn-primary" data-testid={`residence-${key}-enquire-button`}>
-            {t.residenceDetail.enquire} {data.type}
+          <Link to={to(`/contact?interest=type${key.toUpperCase()}`)} className="btn-solid" data-testid={`residence-${key}-enquire-button`}>
+            {r.enquire} {data.type}
           </Link>
         </div>
+        <Link
+          to={to(`/residences/${next.key}`)}
+          className="group flex items-center justify-between gap-6 border-t border-walnut/12 py-16 md:border-l md:border-t-0 md:pl-12"
+          data-testid={`residence-${key}-next-link`}
+        >
+          <span>
+            <span className="eyebrow block">{r.next}</span>
+            <span className="mt-3 block font-display text-4xl font-light transition-colors duration-500 group-hover:text-bronze md:text-5xl">
+              {t.residencesData[next.key].type}
+            </span>
+          </span>
+          <span className="w-28 shrink-0 overflow-hidden bg-limestone md:w-40">
+            <Img src={coverOf(next).src} alt="" sizes="160px" className="aspect-[4/5] w-full object-cover" />
+          </span>
+        </Link>
       </section>
 
-      <CtaSection />
-      <Lightbox image={lightbox} onClose={() => setLightbox(null)} />
+      <Lightbox image={open} onClose={() => setOpen(null)} />
     </div>
   );
 }

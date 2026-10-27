@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
+import PageHero from "@/components/PageHero";
 import { Reveal } from "@/components/motion";
 
 function LegalPage({ kind }) {
@@ -12,21 +12,13 @@ function LegalPage({ kind }) {
 
   return (
     <div data-testid={`${kind}-page`}>
-      <section className="container-x pb-12 pt-40 md:pt-48">
-        <Reveal>
-          <p className="overline">{L[`${kind}Overline`]}</p>
-          <h1 className="mt-5 font-display text-5xl font-medium leading-[1.04] tracking-tight md:text-6xl">{L[`${kind}Title`]}</h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-mist md:text-lg">{L[`${kind}Lead`]}</p>
-        </Reveal>
-      </section>
-      <section className="container-x pb-20 md:pb-28">
-        <div className="max-w-3xl divide-y divide-ink/8 border-y border-ink/8">
+      <PageHero eyebrow={L[`${kind}Overline`]} lines={[L[`${kind}Title`]]} lead={L[`${kind}Lead`]} testid={`${kind}-hero`} />
+      <section className="container-x pb-24 md:pb-36">
+        <div className="max-w-4xl border-t border-walnut/12">
           {sections.map((sec, i) => (
-            <Reveal key={sec.title} delay={i * 0.04}>
-              <div className="grid gap-3 py-7 md:grid-cols-3 md:gap-8" data-testid={`${kind}-section-${i}`}>
-                <h2 className="text-[11px] font-bold uppercase tracking-[0.22em] text-sage">{sec.title}</h2>
-                <p className="text-sm leading-relaxed text-ink/85 md:col-span-2 md:text-base">{sec.text}</p>
-              </div>
+            <Reveal key={sec.title} delay={i * 0.04} className="grid gap-3 border-b border-walnut/12 py-8 md:grid-cols-3 md:gap-10" data-testid={`${kind}-section-${i}`}>
+              <h2 className="eyebrow pt-1">{sec.title}</h2>
+              <p className="text-[15px] leading-[1.8] text-walnut-soft md:col-span-2">{sec.text}</p>
             </Reveal>
           ))}
         </div>
@@ -44,17 +36,17 @@ export function Terms() {
 }
 
 export function NotFound() {
-  const { t } = useLanguage();
+  const { t, to } = useLanguage();
   const L = t.legal;
-  usePageMeta(L.notFoundMeta, L.notFoundLead);
+  usePageMeta(L.notFoundMeta, L.notFoundLead, { noindex: true });
   return (
-    <section className="container-x flex min-h-[70vh] flex-col justify-end pb-20 pt-40" data-testid="not-found-page">
-      <p className="overline">{L.notFoundOverline}</p>
-      <h1 className="mt-5 font-display text-5xl font-medium leading-[1.04] tracking-tight md:text-6xl">{L.notFoundTitle}</h1>
-      <p className="mt-6 max-w-xl text-base leading-relaxed text-mist md:text-lg">{L.notFoundLead}</p>
-      <Link to="/" className="btn-primary mt-9 self-start" data-testid="not-found-home-link">
-        <ArrowLeft className="h-4 w-4" /> {L.notFoundHome}
-      </Link>
-    </section>
+    <div data-testid="not-found-page">
+      <PageHero eyebrow={L.notFoundOverline} lines={[L.notFoundTitle]} lead={L.notFoundLead} testid="not-found-hero">
+        <Link to={to("/")} className="btn-solid mt-10" data-testid="not-found-home-link">
+          {L.notFoundHome}
+        </Link>
+      </PageHero>
+      <div className="pb-24" />
+    </div>
   );
 }

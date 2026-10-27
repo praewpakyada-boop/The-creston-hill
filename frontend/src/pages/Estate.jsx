@@ -1,156 +1,132 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import { IMG } from "@/images";
 import PageHero from "@/components/PageHero";
-import CtaSection from "@/components/CtaSection";
-import { Reveal, FadeImage } from "@/components/motion";
+import Img from "@/components/Img";
+import { Reveal } from "@/components/motion";
+import { IMG } from "@/data/estate";
 
 export default function Estate() {
-  const { t } = useLanguage();
-  usePageMeta(t.estate.metaTitle, t.estate.metaDesc);
+  const { t, to } = useLanguage();
+  const e = t.estate;
+  usePageMeta(e.metaTitle, e.metaDesc, { image: IMG.lake });
 
   return (
     <div data-testid="estate-page">
-      <PageHero
-        image={IMG.lake}
-        overline={t.estate.heroOverline}
-        lines={t.estate.heroLines}
-        lead={t.estate.heroLead}
-        testid="estate-hero"
-      />
+      <PageHero image={IMG.lake} eyebrow={e.hero.eyebrow} lines={e.hero.lines} lead={e.hero.lead} caption={t.home.vision.caption} testid="estate-hero" />
 
-      {/* STATS */}
-      <section className="container-x py-20 md:py-28" data-testid="estate-stats">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Reveal>
-              <p className="overline">{t.estate.factsOverline}</p>
-              <h2 className="mt-4 font-display text-3xl font-medium leading-tight md:text-4xl">
-                {t.estate.factsTitle}
-              </h2>
-            </Reveal>
-          </div>
-          <div className="lg:col-span-7">
-            <div className="grid grid-cols-3 gap-6">
-              {t.estate.stats.map((s, i) => (
-                <Reveal key={i} delay={i * 0.1} data-testid={`estate-stat-${i}`}>
-                  <p className="font-display text-5xl font-light text-ink md:text-7xl">{s.value}</p>
-                  <p className="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-mist">{s.label}</p>
-                </Reveal>
-              ))}
-            </div>
-            <Reveal delay={0.3}>
-              <p className="mt-8 text-xs leading-relaxed text-stone">{t.estate.statsNote}</p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* AERIAL */}
-      <section className="container-x" data-testid="estate-aerial">
-        <FadeImage src={IMG.aerial} alt="Aerial view of The Creston Hill estate" className="rounded-3xl shadow-soft" imgClassName="aspect-[16/8] w-full" />
-      </section>
-
-      {/* EDITORIAL */}
-      <section className="container-x py-24 md:py-32" data-testid="estate-editorial">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <Reveal>
-              <p className="overline">{t.estate.editorialOverline}</p>
-              <h2 className="mt-4 font-display text-3xl font-medium leading-tight md:text-5xl">
-                {t.estate.editorialTitle}
-              </h2>
-              <p className="mt-6 max-w-lg text-base leading-relaxed text-mist">{t.estate.editorialText}</p>
-              <div className="mt-10 flex flex-wrap gap-4">
-                <Link to="/masterplan" className="btn-primary" data-testid="estate-masterplan-link">
-                  {t.estate.masterplanCta} <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link to="/residences" className="btn-outline" data-testid="estate-residences-link">
-                  {t.estate.residencesCta}
-                </Link>
-              </div>
-            </Reveal>
-          </div>
-          <div className="lg:col-span-6">
-            <div className="grid gap-px overflow-hidden rounded-3xl border border-ink/8 bg-ink/8 sm:grid-cols-2">
-              {t.estate.facts.map((f, i) => (
-                <Reveal key={i} delay={i * 0.06} className="bg-white p-7" data-testid={`estate-fact-${i}`}>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-sage">{f.label}</p>
-                  <p className="mt-2 text-sm font-medium leading-relaxed text-ink">{f.value}</p>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PRINCIPLES */}
-      <section className="bg-parch/70 py-24 md:py-32" data-testid="estate-principles">
-        <div className="container-x">
-          <Reveal>
-            <p className="overline">{t.estate.principlesOverline}</p>
-            <h2 className="mt-4 max-w-2xl font-display text-3xl font-medium leading-tight md:text-5xl">
-              {t.estate.principlesTitle}
-            </h2>
-          </Reveal>
-          <div className="mt-14 grid gap-5 md:grid-cols-2">
-            {t.estate.principles.map((p, i) => (
-              <Reveal
-                key={i}
-                delay={i * 0.08}
-                className="group rounded-3xl border border-ink/6 bg-cream p-8 transition-shadow duration-500 hover:shadow-soft md:p-10"
-                data-testid={`estate-principle-${i}`}
-              >
-                <span className="font-display text-4xl font-light text-gold/60">0{i + 1}</span>
-                <h3 className="mt-4 font-display text-2xl font-medium">{p.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-mist md:text-base">{p.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* RESIDENCE TEASER STRIP */}
-      <section className="container-x py-24 md:py-32" data-testid="estate-residence-strip">
-        <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="overline">{t.residencesPage.overline}</p>
-            <h2 className="mt-4 max-w-xl font-display text-3xl font-medium leading-tight md:text-4xl">
-              {t.home.residences.title}
-            </h2>
-          </div>
-          <Link to="/residences" className="link-underline inline-flex items-center gap-2" data-testid="estate-residences-strip-link">
-            {t.home.residences.cta} <ArrowUpRight className="h-4 w-4" />
-          </Link>
+      <section className="container-x grid gap-10 py-24 md:py-36 lg:grid-cols-12 lg:gap-16" data-testid="estate-philosophy">
+        <Reveal className="lg:col-span-5">
+          <p className="eyebrow">{e.philosophy.eyebrow}</p>
+          <h2 className="display-lg mt-6">{e.philosophy.title}</h2>
         </Reveal>
-        <div className="mt-12 grid grid-cols-2 gap-5 lg:grid-cols-4">
-          {t.residencesData.map((r, i) => (
-            <Reveal key={r.key} delay={i * 0.08}>
-              <Link to={`/residences/${r.key}`} className="group block" data-testid={`estate-residence-${r.key}-card`}>
-                <div className="overflow-hidden rounded-2xl">
-                  <img
-                    src={`/assets/type-${r.key}-exterior.webp`}
-                    alt={`${r.type} exterior`}
-                    loading="lazy"
-                    className="aspect-[4/5] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
-                  />
-                </div>
-                <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.22em] text-sage">
-                  {t.common.ref} {r.code}
-                </p>
-                <h3 className="mt-1 font-display text-xl font-medium">{r.type}</h3>
-                <p className="text-sm text-mist">
-                  {r.area} {t.common.sqm}
-                </p>
-              </Link>
+        <Reveal delay={0.12} className="space-y-6 lg:col-span-6 lg:col-start-7 lg:pt-16">
+          {e.philosophy.paragraphs.map((p) => (
+            <p key={p} className="lead">
+              {p}
+            </p>
+          ))}
+        </Reveal>
+      </section>
+
+      <section className="bg-ivory py-24 md:py-36" data-testid="estate-facts">
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <figure>
+              <div className="aspect-[4/5] overflow-hidden bg-limestone">
+                <Img src="/assets/type-c-photo-lakeside.webp" alt={`${t.residencesData.c.type} — ${t.residence.photoCaps.lakeside}`} sizes="(min-width: 1024px) 40vw, 100vw" className="h-full w-full object-cover" />
+              </div>
+              <figcaption className="caption mt-3">{t.residencesData.c.type} — {t.residence.photoCaps.lakeside}</figcaption>
+            </figure>
+          </Reveal>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <Reveal>
+              <h2 className="display-md">{e.factsTitle}</h2>
             </Reveal>
+            <dl className="mt-10 border-t border-walnut/12">
+              {e.facts.map((f, i) => (
+                <Reveal key={f.label} delay={i * 0.04} className="grid gap-1 border-b border-walnut/12 py-5 sm:grid-cols-5 sm:gap-6">
+                  <dt className="eyebrow pt-1 sm:col-span-2">{f.label}</dt>
+                  <dd className="text-[15px] leading-relaxed text-walnut sm:col-span-3">{f.value}</dd>
+                </Reveal>
+              ))}
+            </dl>
+            <p className="mt-6 text-xs text-walnut-muted">{t.common.sourceNote}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 md:py-36" data-testid="estate-architecture">
+        <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-4">
+            <p className="eyebrow">{e.architecture.eyebrow}</p>
+            <h2 className="display-lg mt-6">{e.architecture.title}</h2>
+            <p className="lead mt-6">{e.architecture.text}</p>
+          </Reveal>
+          <Reveal delay={0.12} className="lg:col-span-8">
+            <figure>
+              <div className="aspect-[3/2] overflow-hidden bg-limestone">
+                <Img src="/assets/type-d-photo-exterior.webp" alt={e.architecture.caption} sizes="(min-width: 1024px) 64vw, 100vw" className="h-full w-full object-cover" />
+              </div>
+              <figcaption className="caption mt-3">{e.architecture.caption}</figcaption>
+            </figure>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="container-x pb-24 md:pb-36" data-testid="estate-components">
+        <Reveal className="max-w-2xl">
+          <p className="eyebrow">{e.components.eyebrow}</p>
+          <h2 className="display-lg mt-6">{e.components.title}</h2>
+        </Reveal>
+        <ol className="mt-14 grid border-t border-walnut/12 md:grid-cols-3">
+          {e.components.items.map((c, i) => {
+            const body = (
+              <>
+                <span className="font-display text-sm text-walnut-muted">0{i + 1}</span>
+                <h3 className="mt-6 font-display text-[28px] font-light leading-tight">{c.name}</h3>
+                <p className="mt-4 text-[15px] leading-[1.75] text-walnut-soft">{c.text}</p>
+              </>
+            );
+            return (
+              <Reveal
+                key={c.name}
+                as="li"
+                delay={i * 0.08}
+                className={`border-b border-walnut/12 py-10 md:border-b-0 md:px-8 md:py-12 ${i ? "md:border-l" : "md:pl-0"} ${i === 2 ? "md:pr-0" : ""}`}
+              >
+                {c.to ? (
+                  <Link to={to(c.to)} className="group block">
+                    {body}
+                    <span className="link-line mt-8">{t.nav[c.to.slice(1)]}</span>
+                  </Link>
+                ) : (
+                  body
+                )}
+              </Reveal>
+            );
+          })}
+        </ol>
+        <p className="mt-8 max-w-2xl text-sm leading-relaxed text-walnut-muted">{e.components.note}</p>
+      </section>
+
+      <section className="border-t border-walnut/12" data-testid="estate-next">
+        <div className="container-x grid md:grid-cols-2">
+          {[
+            { label: e.next.masterplan, path: "/masterplan", num: "02" },
+            { label: e.next.residences, path: "/residences", num: "03" },
+          ].map((n, i) => (
+            <Link
+              key={n.path}
+              to={to(n.path)}
+              className={`group flex items-baseline justify-between gap-6 py-12 md:py-16 ${i ? "border-t border-walnut/12 md:border-l md:border-t-0 md:pl-12" : "md:pr-12"}`}
+            >
+              <span className="font-display text-3xl font-light transition-colors duration-500 group-hover:text-bronze md:text-4xl">{n.label}</span>
+              <span className="font-display text-sm text-walnut-muted">{n.num}</span>
+            </Link>
           ))}
         </div>
       </section>
-
-      <CtaSection />
     </div>
   );
 }
