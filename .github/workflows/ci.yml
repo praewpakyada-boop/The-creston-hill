@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack enable
+      # Emergent's visual-edits plugin is an optional dev tool served from Emergent's own host;
+      # craco runs without it, so CI does not depend on that host being reachable.
+      - name: Drop optional Emergent dev plugin
+        run: node -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("package.json"));delete p.devDependencies["@emergentbase/visual-edits"];fs.writeFileSync("package.json",JSON.stringify(p,null,2))'
+      - run: yarn install --non-interactive --network-timeout 600000
+      - name: Build (warnings fail the build)
+        run: yarn build
+        env:
+          CI: "true"
+
+  backend:
+    name: Backend checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install fastapi motor "pydantic[email]" bcrypt pyjwt httpx python-dotenv mongomock-motor pytest
+      - run: python -m py_compile backend/server.py
+      - run: pytest -q tests/test_enquiries_access.py

@@ -94,8 +94,20 @@ async def create_enquiry(input: EnquiryCreate):
     return enquiry
 
 
+def require_admin(request: Request) -> None:
+    """Enquiries hold visitors' personal data: only callers presenting ADMIN_TOKEN may read them."""
+    expected = os.environ.get("ADMIN_TOKEN")
+    if not expected:
+        # No token configured: the listing is switched off rather than left open.
+        raise HTTPException(status_code=404, detail="Not Found")
+    supplied = request.headers.get("X-Admin-Token", "")
+    if not secrets.compare_digest(supplied.encode(), expected.encode()):
+        raise HTTPException(status_code=401, detail="Unauthorized")
+
+
 @api_router.get("/enquiries", response_model=List[Enquiry])
-async def list_enquiries():
+async def list_enquiries(request: Request):
+    require_admin(request)
     docs = await db.enquiries.find({}).sort("created_at", -1).to_list(200)
     return [Enquiry.from_mongo(d) for d in docs]
 

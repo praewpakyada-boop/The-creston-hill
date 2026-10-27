@@ -74,4 +74,4 @@ is either absent from the site or shown with an explicit caveat.
 - The logo is a raster trace of the supplied artwork; a vector master is needed for print and very large display.
 - The site is a client-rendered React app. Crawlers that do not run JavaScript see the default English metadata in `index.html`; pre-rendering would give them per-page metadata.
 - The enquiry form posts to the existing `POST /api/enquiries` endpoint (MongoDB). It was exercised against a stub in this session (validation, sending, failure states), not against the live backend.
-- `GET /api/enquiries` in `backend/server.py` returns all stored enquiries without authentication. The rebuilt site does not use it; it should be protected or removed before launch.
+- `GET /api/enquiries` (the list of stored enquiries) now requires an `X-Admin-Token` header matching the server's `ADMIN_TOKEN` environment variable. Without `ADMIN_TOKEN` set, the listing is switched off (404). Covered by `tests/test_enquiries_access.py`.
