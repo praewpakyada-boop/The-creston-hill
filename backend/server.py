@@ -6,6 +6,7 @@ import logging
 import uuid
 import secrets
 from pathlib import Path
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone, timedelta
 
 import bcrypt
@@ -25,7 +26,19 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-app = FastAPI()
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    await db.users.create_index("email", unique=True)
+    await db.user_sessions.create_index("session_token")
+    await db.login_attempts.create_index("identifier")
+    await db.concierge_messages.create_index("session_id")
+    yield
+    client.close()
+
+
+app = FastAPI(lifespan=lifespan)
 api_router = APIRouter(prefix="/api")
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
@@ -419,16 +432,3 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
-@app.on_event("startup")
-async def startup_indexes():
-    await db.users.create_index("email", unique=True)
-    await db.user_sessions.create_index("session_token")
-    await db.login_attempts.create_index("identifier")
-    await db.concierge_messages.create_index("session_id")
-
-
-@app.on_event("shutdown")
-async def shutdown_db_client():
-    client.close()

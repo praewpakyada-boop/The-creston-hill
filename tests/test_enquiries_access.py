@@ -50,3 +50,12 @@ def test_listing_works_with_admin_token(monkeypatch):
     response = run(_request("GET", "/api/enquiries", headers={"X-Admin-Token": "correct-token"}))
     assert response.status_code == 200
     assert response.json() and response.json()[0]["email"] == ENQUIRY["email"]
+
+
+def test_startup_creates_indexes():
+    async def start_and_stop():
+        async with server.app.router.lifespan_context(server.app):
+            return await server.db.users.index_information()
+
+    indexes = run(start_and_stop())
+    assert any(info.get("key") == [("email", 1)] and info.get("unique") for info in indexes.values())
