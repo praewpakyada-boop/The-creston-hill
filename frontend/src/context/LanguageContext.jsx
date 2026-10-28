@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo } from "reac
 import { useLocation } from "react-router-dom";
 import { CONTENT } from "@/content";
 
-// English lives at the root ("/estate"), Thai under a "/th" prefix ("/th/estate").
+// English lives at the root ("/legacy"), Thai under a "/th" prefix ("/th/legacy").
 export const LOCALES = ["en", "th"];
 
 const LanguageContext = createContext(null);

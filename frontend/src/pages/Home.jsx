@@ -5,7 +5,6 @@ import PageHero from "@/components/PageHero";
 import Img from "@/components/Img";
 import { Reveal } from "@/components/motion";
 import ResidenceCard from "@/components/ResidenceCard";
-import MasterplanExplorer from "@/components/MasterplanExplorer";
 import { CONTACT, IMG, RESIDENCES } from "@/data/estate";
 
 // Direction A — "Timeless Estate": ivory and limestone grounds, editorial serif, framed photography.
@@ -18,10 +17,10 @@ export default function Home({ preview = false }) {
     <div data-testid="home-page">
       <PageHero image={IMG.aerial} eyebrow={h.hero.eyebrow} lines={h.hero.lines} lead={h.hero.lead} caption={h.hero.caption} height="full" testid="home-hero">
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <Link to={to("/estate")} className="btn-light" data-testid="home-hero-primary">
+          <Link to={to("/legacy")} className="btn-light" data-testid="home-hero-primary">
             {h.hero.primary}
           </Link>
-          <Link to={to("/contact")} className="link-line !text-porcelain after:!bg-porcelain/50" data-testid="home-hero-secondary">
+          <Link to={to("/enquiry")} className="link-line !text-porcelain after:!bg-porcelain/50" data-testid="home-hero-secondary">
             {h.hero.secondary}
           </Link>
         </div>
@@ -67,7 +66,7 @@ export default function Home({ preview = false }) {
             <p className="eyebrow">{h.vision.eyebrow}</p>
             <h2 className="display-lg mt-6">{h.vision.title}</h2>
             <p className="lead mt-6">{h.vision.text}</p>
-            <Link to={to("/estate")} className="link-line mt-10" data-testid="home-vision-link">
+            <Link to={to("/legacy")} className="link-line mt-10" data-testid="home-vision-link">
               {h.vision.cta}
             </Link>
           </Reveal>
@@ -86,8 +85,12 @@ export default function Home({ preview = false }) {
                 {h.masterplan.cta}
               </Link>
             </Reveal>
-            <Reveal delay={0.15} className="lg:col-span-8">
-              <MasterplanExplorer compact />
+            <Reveal as="figure" delay={0.15} className="lg:col-span-8">
+              <Link to={to("/masterplan")} className="group relative block aspect-[1672/941] overflow-hidden bg-limestone" data-testid="home-aerial-link">
+                <Img src={IMG.estateAerial} alt={t.masterplan.aerial.alt} sizes="(min-width: 1024px) 64vw, 100vw" className="h-full w-full object-cover transition-transform duration-[1600ms] ease-estate group-hover:scale-[1.03]" />
+                <span className="absolute left-3 top-3 bg-porcelain/90 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-walnut-soft">{t.masterplan.aerial.badge}</span>
+              </Link>
+              <figcaption className="caption mt-3">{t.masterplan.aerial.caption}</figcaption>
             </Reveal>
           </div>
         </div>
@@ -102,7 +105,7 @@ export default function Home({ preview = false }) {
             <p className="lead mt-6">{h.collections.text}</p>
           </Reveal>
           <Reveal delay={0.1}>
-            <Link to={to("/residences")} className="btn-line" data-testid="home-residences-link">
+            <Link to={to("/collections")} className="btn-line" data-testid="home-residences-link">
               {h.collections.cta}
             </Link>
           </Reveal>
@@ -164,7 +167,7 @@ export default function Home({ preview = false }) {
               <p className="eyebrow !text-porcelain/60">{h.nature.eyebrow}</p>
               <h2 className="display-lg mt-6">{h.nature.title}</h2>
               <p className="mt-6 text-[15px] leading-[1.75] text-porcelain/75 lg:text-[17px]">{h.nature.text}</p>
-              <Link to={to("/amenities")} className="link-line mt-10 !text-porcelain after:!bg-porcelain/40" data-testid="home-nature-link">
+              <Link to={to("/lifestyles")} className="link-line mt-10 !text-porcelain after:!bg-porcelain/40" data-testid="home-nature-link">
                 {h.nature.cta}
               </Link>
             </Reveal>
@@ -179,7 +182,7 @@ export default function Home({ preview = false }) {
           <h2 className="display-lg mt-6">{h.enquiry.title}</h2>
           <p className="lead mx-auto mt-6 max-w-xl">{h.enquiry.text}</p>
           <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
-            <Link to={to("/contact")} className="btn-solid" data-testid="home-enquiry-link">
+            <Link to={to("/enquiry")} className="btn-solid" data-testid="home-enquiry-link">
               {h.enquiry.cta}
             </Link>
             <a href={`tel:${CONTACT.tel}`} className="btn-line" data-testid="home-call-link">

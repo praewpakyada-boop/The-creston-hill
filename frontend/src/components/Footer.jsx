@@ -26,6 +26,11 @@ export default function Footer() {
               </li>
             ))}
             <li>
+              <Link to={to("/developments")} className="text-sm transition-colors duration-300 hover:text-porcelain" data-testid="footer-developments-link">
+                {t.nav.developments}
+              </Link>
+            </li>
+            <li>
               <Link to={to("/private")} className="text-sm transition-colors duration-300 hover:text-porcelain" data-testid="footer-private-link">
                 {t.nav.private}
               </Link>

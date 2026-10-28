@@ -5,7 +5,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { BANYAN } from "@/data/estate";
 
 const API = `${process.env.REACT_APP_BACKEND_URL || ""}/api`;
-export const INTERESTS = ["visit", "info", "typeA", "typeB", "typeC", "typeD", "legacy", "banyan", "general"];
+export const INTERESTS = ["visit", "info", "land", "typeA", "typeB", "typeC", "typeD", "legacy", "banyan", "general"];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE = /^[+()\d\s-]{6,40}$/;
 

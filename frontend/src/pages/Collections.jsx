@@ -4,17 +4,18 @@ import usePageMeta from "@/hooks/usePageMeta";
 import PageHero from "@/components/PageHero";
 import ResidenceCard from "@/components/ResidenceCard";
 import { Reveal } from "@/components/motion";
-import { RESIDENCES } from "@/data/estate";
+import Img from "@/components/Img";
+import { IMG, RESIDENCES } from "@/data/estate";
 
-export default function Residences() {
+export default function Collections() {
   const { t, to } = useLanguage();
   const r = t.residences;
   const c = r.compare.cols;
   usePageMeta(r.metaTitle, r.metaDesc, { image: "/assets/type-a-photo-exterior.webp" });
 
   return (
-    <div data-testid="residences-page">
-      <PageHero eyebrow={r.hero.eyebrow} lines={r.hero.lines} lead={r.hero.lead} testid="residences-hero" />
+    <div data-testid="collections-page">
+      <PageHero eyebrow={r.hero.eyebrow} lines={r.hero.lines} lead={r.hero.lead} testid="collections-hero" />
 
       <section className="container-x pb-20 md:pb-28">
         <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2">
@@ -25,6 +26,30 @@ export default function Residences() {
           ))}
         </div>
         <p className="mt-14 max-w-2xl text-sm leading-relaxed text-walnut-muted">{r.imageryNote}</p>
+      </section>
+
+      {/* Land is a separate collection, not a fifth residence type */}
+      <section className="border-t border-walnut/12 py-24 md:py-32" data-testid="collections-land">
+        <Link to={to("/collections/land")} className="container-x group grid items-center gap-10 lg:grid-cols-12 lg:gap-16" data-testid="collections-land-link">
+          <div className="lg:col-span-7">
+            <div className="relative aspect-[16/10] overflow-hidden bg-limestone">
+              <Img
+                src={IMG.estateAerial}
+                alt={r.land.alt}
+                sizes="(min-width: 1024px) 58vw, 100vw"
+                className="h-full w-full scale-[1.9] object-cover object-[63%_80%] transition-transform duration-[1600ms] ease-estate group-hover:scale-[1.96]"
+                style={{ transformOrigin: "63% 80%" }}
+              />
+              <span className="absolute left-3 top-3 bg-porcelain/90 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-walnut-soft">{t.masterplan.aerial.badge}</span>
+            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="eyebrow">{r.land.eyebrow}</p>
+            <h2 className="display-lg mt-6 transition-colors duration-500 group-hover:text-bronze">{r.land.title}</h2>
+            <p className="lead mt-6">{r.land.text}</p>
+            <span className="link-line mt-10">{r.land.cta}</span>
+          </div>
+        </Link>
       </section>
 
       {/* The four types side by side — an index read across, not a spreadsheet */}
@@ -49,7 +74,7 @@ export default function Residences() {
                 {RESIDENCES.map((res) => (
                   <tr key={res.key} className="border-b border-walnut/15 text-[15px] text-walnut-soft">
                     <th scope="row" className="py-6 pr-6 font-normal">
-                      <Link to={to(`/residences/${res.key}`)} className="font-display text-4xl font-light text-walnut transition-colors hover:text-bronze">
+                      <Link to={to(`/collections/${res.key}`)} className="font-display text-4xl font-light text-walnut transition-colors hover:text-bronze">
                         {res.key.toUpperCase()}
                       </Link>
                     </th>

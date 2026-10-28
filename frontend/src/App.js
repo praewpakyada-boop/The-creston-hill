@@ -1,6 +1,6 @@
 import "@/App.css";
 import { Suspense, lazy, useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, useParams, Navigate } from "react-router-dom";
 import Lenis from "lenis";
 import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
@@ -13,17 +13,19 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import PageLoader from "@/components/PageLoader";
 import { Toaster } from "@/components/ui/sonner";
 import { setLenis } from "@/lib/scroll";
+import { MOVED } from "@/data/nav";
 
 const Home = lazy(() => import("@/pages/Home"));
-const Estate = lazy(() => import("@/pages/Estate"));
 const Masterplan = lazy(() => import("@/pages/Masterplan"));
-const Residences = lazy(() => import("@/pages/Residences"));
-const ResidenceDetail = lazy(() => import("@/pages/ResidenceDetail"));
+const Collections = lazy(() => import("@/pages/Collections"));
+const CollectionDetail = lazy(() => import("@/pages/CollectionDetail"));
+const LandPlots = lazy(() => import("@/pages/LandPlots"));
 const Legacy = lazy(() => import("@/pages/Legacy"));
 const Developments = lazy(() => import("@/pages/Developments"));
-const Amenities = lazy(() => import("@/pages/Amenities"));
-const Experience = lazy(() => import("@/pages/Experience"));
-const Contact = lazy(() => import("@/pages/Contact"));
+const Lifestyles = lazy(() => import("@/pages/Lifestyles"));
+const Experiences = lazy(() => import("@/pages/Experiences"));
+const Location = lazy(() => import("@/pages/Location"));
+const Enquiry = lazy(() => import("@/pages/Enquiry"));
 const Login = lazy(() => import("@/pages/Login"));
 const PrivateAccess = lazy(() => import("@/pages/PrivateAccess"));
 const HomeContemporary = lazy(() => import("@/pages/design/HomeContemporary"));
@@ -37,6 +39,14 @@ function ScrollToTop() {
     window.scrollTo(0, 0);
   }, [pathname]);
   return null;
+}
+
+// Sends an earlier address to its new destination, keeping any query (e.g. ?interest=visit).
+function Moved({ path }) {
+  const { to } = useLanguage();
+  const { key } = useParams();
+  const { search, hash } = useLocation();
+  return <Navigate to={to(path + (key ? `/${key}` : "")) + search + hash} replace />;
 }
 
 function ProtectedRoute({ children }) {
@@ -66,15 +76,20 @@ function LocaleSite({ lang }) {
             <Suspense fallback={<PageLoader />}>
               <Routes>
                 <Route index element={<Home />} />
-                <Route path="estate" element={<Estate />} />
-                <Route path="masterplan" element={<Masterplan />} />
-                <Route path="residences" element={<Residences />} />
-                <Route path="residences/:key" element={<ResidenceDetail />} />
                 <Route path="legacy" element={<Legacy />} />
+                <Route path="masterplan" element={<Masterplan />} />
+                <Route path="collections" element={<Collections />} />
+                <Route path="collections/land" element={<LandPlots />} />
+                <Route path="collections/:key" element={<CollectionDetail />} />
+                <Route path="experiences" element={<Experiences />} />
+                <Route path="lifestyles" element={<Lifestyles />} />
+                <Route path="location" element={<Location />} />
+                <Route path="enquiry" element={<Enquiry />} />
                 <Route path="developments" element={<Developments />} />
-                <Route path="amenities" element={<Amenities />} />
-                <Route path="experience" element={<Experience />} />
-                <Route path="contact" element={<Contact />} />
+                {Object.entries(MOVED).map(([from, path]) => (
+                  <Route key={from} path={from} element={<Moved path={path} />} />
+                ))}
+                <Route path="residences/:key" element={<Moved path="/collections" />} />
                 <Route path="privacy" element={<Privacy />} />
                 <Route path="terms" element={<Terms />} />
                 <Route path="login" element={<Login />} />

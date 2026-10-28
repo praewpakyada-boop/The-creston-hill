@@ -33,7 +33,7 @@ export default function ResidenceDetail() {
     { image: residence ? coverOf(residence).src : undefined }
   );
 
-  if (!residence) return <Navigate to={to("/residences")} replace />;
+  if (!residence) return <Navigate to={to("/collections")} replace />;
 
   const cover = coverOf(residence);
   const index = RESIDENCES.indexOf(residence);
@@ -48,7 +48,7 @@ export default function ResidenceDetail() {
     <div data-testid={`residence-${key}-page`}>
       <PageHero
         image={cover.src}
-        eyebrow={`${t.nav.residences} — ${t.common.ref} ${residence.code}`}
+        eyebrow={`${r.reference} — ${t.common.ref} ${residence.code}`}
         lines={[data.type]}
         lead={data.desc}
         caption={cover.rendering ? t.common.rendering : t.common.photograph}
@@ -85,23 +85,14 @@ export default function ResidenceDetail() {
           </ul>
           <p className="mt-6 text-xs leading-relaxed text-walnut-muted">{r.specNote}</p>
         </Reveal>
-        <Reveal delay={0.12} className="lg:col-span-7">
-          <p className="eyebrow">{r.floorPlan}</p>
-          <button
-            type="button"
-            onClick={() => setOpen({ src: residence.plan, caption: `${data.type} · ${r.floorPlan} — ${data.planCaption}` })}
-            className="group mt-6 block w-full border border-walnut/12 bg-white p-4 sm:p-8"
-            data-testid={`residence-${key}-plan-button`}
-          >
-            <Img src={residence.plan} alt={`${data.type} ${r.floorPlan}`} sizes="(min-width: 1024px) 55vw, 100vw" className="w-full object-contain" />
-          </button>
-          <div className="mt-4 flex flex-wrap items-baseline justify-between gap-4">
-            <p className="caption" data-testid={`residence-${key}-plan-caption`}>
-              {data.planCaption}
-            </p>
-            <button type="button" onClick={() => setOpen({ src: residence.plan, caption: `${data.type} · ${r.floorPlan} — ${data.planCaption}` })} className="link-line">
-              {t.common.viewFull}
-            </button>
+        <Reveal delay={0.12} className="lg:col-span-6 lg:col-start-7" data-testid={`residence-${key}-plans-note`}>
+          <div className="border border-walnut/12 bg-ivory p-8 sm:p-10">
+            <p className="eyebrow">{r.plansEyebrow}</p>
+            <p className="mt-4 font-display text-2xl font-light leading-snug">{r.plansTitle}</p>
+            <p className="mt-4 text-[15px] leading-relaxed text-walnut-soft">{r.plansText}</p>
+            <Link to={to(`/enquiry?interest=type${key.toUpperCase()}`)} className="link-line mt-8">
+              {r.plansCta}
+            </Link>
           </div>
         </Reveal>
       </section>
@@ -163,15 +154,15 @@ export default function ResidenceDetail() {
 
       <section className="container-x grid gap-px border-b border-walnut/12 md:grid-cols-2" data-testid={`residence-${key}-nav`}>
         <div className="flex flex-col items-start justify-center gap-6 py-16 md:pr-12">
-          <Link to={to("/residences")} className="link-line" data-testid={`residence-${key}-back-link`}>
+          <Link to={to("/collections")} className="link-line" data-testid={`residence-${key}-back-link`}>
             ← {r.all}
           </Link>
-          <Link to={to(`/contact?interest=type${key.toUpperCase()}`)} className="btn-solid" data-testid={`residence-${key}-enquire-button`}>
+          <Link to={to(`/enquiry?interest=type${key.toUpperCase()}`)} className="btn-solid" data-testid={`residence-${key}-enquire-button`}>
             {r.enquire} {data.type}
           </Link>
         </div>
         <Link
-          to={to(`/residences/${next.key}`)}
+          to={to(`/collections/${next.key}`)}
           className="group flex items-center justify-between gap-6 border-t border-walnut/12 py-16 md:border-l md:border-t-0 md:pl-12"
           data-testid={`residence-${key}-next-link`}
         >

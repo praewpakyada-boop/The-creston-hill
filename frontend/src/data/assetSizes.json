@@ -1,308 +1,297 @@
 {
-"/assets/brand/logo-mark-espresso.png": {
-"w": 480,
-"h": 113
-},
-"/assets/brand/logo-mark-parchment.png": {
-"w": 480,
-"h": 113
-},
-"/assets/brand/logo-primary-espresso.png": {
-"w": 800,
-"h": 545
-},
-"/assets/brand/logo-primary-parchment.png": {
-"w": 800,
-"h": 545
-},
-"/assets/brand/logo-signature-espresso.png": {
-"w": 1688,
-"h": 120
-},
-"/assets/brand/logo-signature-parchment.png": {
-"w": 1688,
-"h": 120
-},
-"/assets/estate-lake.webp": {
-"w": 1590,
-"h": 691,
-"s": "/assets/estate-lake-760.webp"
-},
-"/assets/estate-lakeside.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/estate-lakeside-760.webp"
-},
-"/assets/hero-estate.webp": {
-"w": 1590,
-"h": 691,
-"s": "/assets/hero-estate-760.webp"
-},
-"/assets/lifestyle-private-dining.webp": {
-"w": 870,
-"h": 660
-},
-"/assets/masterplan.webp": {
-"w": 1160,
-"h": 825,
-"s": "/assets/masterplan-760.webp"
-},
-"/assets/masterplan/zone-a.png": {
-"w": 1160,
-"h": 825
-},
-"/assets/masterplan/zone-b.png": {
-"w": 1160,
-"h": 825
-},
-"/assets/masterplan/zone-c.png": {
-"w": 1160,
-"h": 825
-},
-"/assets/masterplan/zone-d.png": {
-"w": 1160,
-"h": 825
-},
-"/assets/masterplan/zone-e1.png": {
-"w": 1160,
-"h": 825
-},
-"/assets/masterplan/zone-e2.png": {
-"w": 1160,
-"h": 825
-},
-"/assets/masterplan/zone-f.png": {
-"w": 1160,
-"h": 825
-},
-"/assets/masterplan/zone-g.png": {
-"w": 1160,
-"h": 825
-},
-"/assets/project-aerial.webp": {
-"w": 1068,
-"h": 691,
-"s": "/assets/project-aerial-760.webp"
-},
-"/assets/route-map.webp": {
-"w": 1310,
-"h": 820,
-"s": "/assets/route-map-760.webp"
-},
-"/assets/type-a-exterior.webp": {
-"w": 1068,
-"h": 691,
-"s": "/assets/type-a-exterior-760.webp"
-},
-"/assets/type-a-interior-1.webp": {
-"w": 1590,
-"h": 691,
-"s": "/assets/type-a-interior-1-760.webp"
-},
-"/assets/type-a-interior-2.webp": {
-"w": 1590,
-"h": 691,
-"s": "/assets/type-a-interior-2-760.webp"
-},
-"/assets/type-a-interior-3.webp": {
-"w": 1590,
-"h": 691,
-"s": "/assets/type-a-interior-3-760.webp"
-},
-"/assets/type-a-photo-bathroom.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/type-a-photo-bathroom-760.webp"
-},
-"/assets/type-a-photo-bedroom-1.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/type-a-photo-bedroom-1-760.webp"
-},
-"/assets/type-a-photo-bedroom-2.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/type-a-photo-bedroom-2-760.webp"
-},
-"/assets/type-a-photo-exterior.webp": {
-"w": 1072,
-"h": 594,
-"s": "/assets/type-a-photo-exterior-760.webp"
-},
-"/assets/type-a-photo-kitchen.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/type-a-photo-kitchen-760.webp"
-},
-"/assets/type-a-photo-lakeside.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/type-a-photo-lakeside-760.webp"
-},
-"/assets/type-a-photo-living.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/type-a-photo-living-760.webp"
-},
-"/assets/type-a-photo-pavilion.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/type-a-photo-pavilion-760.webp"
-},
-"/assets/type-a-photo-pool.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/type-a-photo-pool-760.webp"
-},
-"/assets/type-a-plan.webp": {
-"w": 980,
-"h": 590
-},
-"/assets/type-b-exterior.webp": {
-"w": 1068,
-"h": 691,
-"s": "/assets/type-b-exterior-760.webp"
-},
-"/assets/type-b-interior-1.webp": {
-"w": 1590,
-"h": 691,
-"s": "/assets/type-b-interior-1-760.webp"
-},
-"/assets/type-b-interior-2.webp": {
-"w": 1590,
-"h": 691,
-"s": "/assets/type-b-interior-2-760.webp"
-},
-"/assets/type-b-plan.webp": {
-"w": 980,
-"h": 590
-},
-"/assets/type-c-exterior.webp": {
-"w": 1068,
-"h": 691,
-"s": "/assets/type-c-exterior-760.webp"
-},
-"/assets/type-c-interior-1.webp": {
-"w": 1590,
-"h": 691,
-"s": "/assets/type-c-interior-1-760.webp"
-},
-"/assets/type-c-interior-2.webp": {
-"w": 1590,
-"h": 691,
-"s": "/assets/type-c-interior-2-760.webp"
-},
-"/assets/type-c-interior-3.webp": {
-"w": 1590,
-"h": 691,
-"s": "/assets/type-c-interior-3-760.webp"
-},
-"/assets/type-c-photo-bathroom.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/type-c-photo-bathroom-760.webp"
-},
-"/assets/type-c-photo-bedroom-1.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/type-c-photo-bedroom-1-760.webp"
-},
-"/assets/type-c-photo-bedroom-2.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/type-c-photo-bedroom-2-760.webp"
-},
-"/assets/type-c-photo-bedroom-3.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/type-c-photo-bedroom-3-760.webp"
-},
-"/assets/type-c-photo-dusk.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/type-c-photo-dusk-760.webp"
-},
-"/assets/type-c-photo-exterior.webp": {
-"w": 1072,
-"h": 594,
-"s": "/assets/type-c-photo-exterior-760.webp"
-},
-"/assets/type-c-photo-lakeside.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/type-c-photo-lakeside-760.webp"
-},
-"/assets/type-c-photo-living-dining.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/type-c-photo-living-dining-760.webp"
-},
-"/assets/type-c-photo-pool.webp": {
-"w": 1492,
-"h": 594,
-"s": "/assets/type-c-photo-pool-760.webp"
-},
-"/assets/type-c-plan.webp": {
-"w": 980,
-"h": 590
-},
-"/assets/type-d-exterior.webp": {
-"w": 1068,
-"h": 691,
-"s": "/assets/type-d-exterior-760.webp"
-},
-"/assets/type-d-interior-1.webp": {
-"w": 1590,
-"h": 691,
-"s": "/assets/type-d-interior-1-760.webp"
-},
-"/assets/type-d-interior-2.webp": {
-"w": 1590,
-"h": 691,
-"s": "/assets/type-d-interior-2-760.webp"
-},
-"/assets/type-d-interior-3.webp": {
-"w": 1590,
-"h": 691,
-"s": "/assets/type-d-interior-3-760.webp"
-},
-"/assets/type-d-photo-arrival.webp": {
-"w": 1280,
-"h": 853,
-"s": "/assets/type-d-photo-arrival-760.webp"
-},
-"/assets/type-d-photo-bedroom.webp": {
-"w": 1600,
-"h": 1067,
-"s": "/assets/type-d-photo-bedroom-760.webp"
-},
-"/assets/type-d-photo-dining.webp": {
-"w": 1280,
-"h": 960,
-"s": "/assets/type-d-photo-dining-760.webp"
-},
-"/assets/type-d-photo-exterior.webp": {
-"w": 1280,
-"h": 854,
-"s": "/assets/type-d-photo-exterior-760.webp"
-},
-"/assets/type-d-photo-family.webp": {
-"w": 1600,
-"h": 1175,
-"s": "/assets/type-d-photo-family-760.webp"
-},
-"/assets/type-d-photo-living.webp": {
-"w": 1600,
-"h": 1196,
-"s": "/assets/type-d-photo-living-760.webp"
-},
-"/assets/type-d-photo-rear.webp": {
-"w": 1280,
-"h": 854,
-"s": "/assets/type-d-photo-rear-760.webp"
-},
-"/assets/type-d-plan.webp": {
-"w": 980,
-"h": 590
-}
+  "/assets/brand/logo-mark-espresso.png": {
+    "w": 480,
+    "h": 113
+  },
+  "/assets/brand/logo-mark-parchment.png": {
+    "w": 480,
+    "h": 113
+  },
+  "/assets/brand/logo-primary-espresso.png": {
+    "w": 800,
+    "h": 545
+  },
+  "/assets/brand/logo-primary-parchment.png": {
+    "w": 800,
+    "h": 545
+  },
+  "/assets/brand/logo-signature-espresso.png": {
+    "w": 1688,
+    "h": 120
+  },
+  "/assets/brand/logo-signature-parchment.png": {
+    "w": 1688,
+    "h": 120
+  },
+  "/assets/estate-lake.webp": {
+    "w": 1590,
+    "h": 691,
+    "s": "/assets/estate-lake-760.webp"
+  },
+  "/assets/estate-lakeside.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/estate-lakeside-760.webp"
+  },
+  "/assets/hero-estate.webp": {
+    "w": 1590,
+    "h": 691,
+    "s": "/assets/hero-estate-760.webp"
+  },
+  "/assets/lifestyle-private-dining.webp": {
+    "w": 870,
+    "h": 660
+  },
+  "/assets/masterplan.webp": {
+    "w": 1160,
+    "h": 825,
+    "s": "/assets/masterplan-760.webp"
+  },
+  "/assets/masterplan/zone-a.png": {
+    "w": 1160,
+    "h": 825
+  },
+  "/assets/masterplan/zone-b.png": {
+    "w": 1160,
+    "h": 825
+  },
+  "/assets/masterplan/zone-c.png": {
+    "w": 1160,
+    "h": 825
+  },
+  "/assets/masterplan/zone-d.png": {
+    "w": 1160,
+    "h": 825
+  },
+  "/assets/masterplan/zone-e1.png": {
+    "w": 1160,
+    "h": 825
+  },
+  "/assets/masterplan/zone-e2.png": {
+    "w": 1160,
+    "h": 825
+  },
+  "/assets/masterplan/zone-f.png": {
+    "w": 1160,
+    "h": 825
+  },
+  "/assets/masterplan/zone-g.png": {
+    "w": 1160,
+    "h": 825
+  },
+  "/assets/project-aerial.webp": {
+    "w": 1068,
+    "h": 691,
+    "s": "/assets/project-aerial-760.webp"
+  },
+  "/assets/route-map.webp": {
+    "w": 1310,
+    "h": 820,
+    "s": "/assets/route-map-760.webp"
+  },
+  "/assets/type-a-exterior.webp": {
+    "w": 1068,
+    "h": 691,
+    "s": "/assets/type-a-exterior-760.webp"
+  },
+  "/assets/type-a-interior-1.webp": {
+    "w": 1590,
+    "h": 691,
+    "s": "/assets/type-a-interior-1-760.webp"
+  },
+  "/assets/type-a-interior-2.webp": {
+    "w": 1590,
+    "h": 691,
+    "s": "/assets/type-a-interior-2-760.webp"
+  },
+  "/assets/type-a-interior-3.webp": {
+    "w": 1590,
+    "h": 691,
+    "s": "/assets/type-a-interior-3-760.webp"
+  },
+  "/assets/type-a-photo-bathroom.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/type-a-photo-bathroom-760.webp"
+  },
+  "/assets/type-a-photo-bedroom-1.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/type-a-photo-bedroom-1-760.webp"
+  },
+  "/assets/type-a-photo-bedroom-2.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/type-a-photo-bedroom-2-760.webp"
+  },
+  "/assets/type-a-photo-exterior.webp": {
+    "w": 1072,
+    "h": 594,
+    "s": "/assets/type-a-photo-exterior-760.webp"
+  },
+  "/assets/type-a-photo-kitchen.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/type-a-photo-kitchen-760.webp"
+  },
+  "/assets/type-a-photo-lakeside.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/type-a-photo-lakeside-760.webp"
+  },
+  "/assets/type-a-photo-living.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/type-a-photo-living-760.webp"
+  },
+  "/assets/type-a-photo-pavilion.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/type-a-photo-pavilion-760.webp"
+  },
+  "/assets/type-a-photo-pool.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/type-a-photo-pool-760.webp"
+  },
+  "/assets/type-b-exterior.webp": {
+    "w": 1068,
+    "h": 691,
+    "s": "/assets/type-b-exterior-760.webp"
+  },
+  "/assets/type-b-interior-1.webp": {
+    "w": 1590,
+    "h": 691,
+    "s": "/assets/type-b-interior-1-760.webp"
+  },
+  "/assets/type-b-interior-2.webp": {
+    "w": 1590,
+    "h": 691,
+    "s": "/assets/type-b-interior-2-760.webp"
+  },
+  "/assets/type-c-exterior.webp": {
+    "w": 1068,
+    "h": 691,
+    "s": "/assets/type-c-exterior-760.webp"
+  },
+  "/assets/type-c-interior-1.webp": {
+    "w": 1590,
+    "h": 691,
+    "s": "/assets/type-c-interior-1-760.webp"
+  },
+  "/assets/type-c-interior-2.webp": {
+    "w": 1590,
+    "h": 691,
+    "s": "/assets/type-c-interior-2-760.webp"
+  },
+  "/assets/type-c-interior-3.webp": {
+    "w": 1590,
+    "h": 691,
+    "s": "/assets/type-c-interior-3-760.webp"
+  },
+  "/assets/type-c-photo-bathroom.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/type-c-photo-bathroom-760.webp"
+  },
+  "/assets/type-c-photo-bedroom-1.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/type-c-photo-bedroom-1-760.webp"
+  },
+  "/assets/type-c-photo-bedroom-2.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/type-c-photo-bedroom-2-760.webp"
+  },
+  "/assets/type-c-photo-bedroom-3.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/type-c-photo-bedroom-3-760.webp"
+  },
+  "/assets/type-c-photo-dusk.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/type-c-photo-dusk-760.webp"
+  },
+  "/assets/type-c-photo-exterior.webp": {
+    "w": 1072,
+    "h": 594,
+    "s": "/assets/type-c-photo-exterior-760.webp"
+  },
+  "/assets/type-c-photo-lakeside.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/type-c-photo-lakeside-760.webp"
+  },
+  "/assets/type-c-photo-living-dining.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/type-c-photo-living-dining-760.webp"
+  },
+  "/assets/type-c-photo-pool.webp": {
+    "w": 1492,
+    "h": 594,
+    "s": "/assets/type-c-photo-pool-760.webp"
+  },
+  "/assets/type-d-exterior.webp": {
+    "w": 1068,
+    "h": 691,
+    "s": "/assets/type-d-exterior-760.webp"
+  },
+  "/assets/type-d-interior-1.webp": {
+    "w": 1590,
+    "h": 691,
+    "s": "/assets/type-d-interior-1-760.webp"
+  },
+  "/assets/type-d-interior-2.webp": {
+    "w": 1590,
+    "h": 691,
+    "s": "/assets/type-d-interior-2-760.webp"
+  },
+  "/assets/type-d-interior-3.webp": {
+    "w": 1590,
+    "h": 691,
+    "s": "/assets/type-d-interior-3-760.webp"
+  },
+  "/assets/type-d-photo-arrival.webp": {
+    "w": 1280,
+    "h": 853,
+    "s": "/assets/type-d-photo-arrival-760.webp"
+  },
+  "/assets/type-d-photo-bedroom.webp": {
+    "w": 1600,
+    "h": 1067,
+    "s": "/assets/type-d-photo-bedroom-760.webp"
+  },
+  "/assets/type-d-photo-dining.webp": {
+    "w": 1280,
+    "h": 960,
+    "s": "/assets/type-d-photo-dining-760.webp"
+  },
+  "/assets/type-d-photo-exterior.webp": {
+    "w": 1280,
+    "h": 854,
+    "s": "/assets/type-d-photo-exterior-760.webp"
+  },
+  "/assets/type-d-photo-family.webp": {
+    "w": 1600,
+    "h": 1175,
+    "s": "/assets/type-d-photo-family-760.webp"
+  },
+  "/assets/type-d-photo-living.webp": {
+    "w": 1600,
+    "h": 1196,
+    "s": "/assets/type-d-photo-living-760.webp"
+  },
+  "/assets/type-d-photo-rear.webp": {
+    "w": 1280,
+    "h": 854,
+    "s": "/assets/type-d-photo-rear-760.webp"
+  },
+  "/assets/estate-aerial.webp": {
+    "w": 1672,
+    "h": 941,
+    "s": "/assets/estate-aerial-760.webp"
+  }
 }

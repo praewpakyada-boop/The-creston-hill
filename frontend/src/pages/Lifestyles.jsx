@@ -2,6 +2,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import PageHero from "@/components/PageHero";
 import Img from "@/components/Img";
+import NextLinks from "@/components/NextLinks";
 import { Reveal } from "@/components/motion";
 import { IMG } from "@/data/estate";
 
@@ -28,13 +29,13 @@ function Group({ group, tone = "light", testid }) {
   );
 }
 
-export default function Amenities() {
+export default function Lifestyles() {
   const { t } = useLanguage();
   const a = t.amenities;
   usePageMeta(a.metaTitle, a.metaDesc, { image: a.gallery[0].src });
 
   return (
-    <div data-testid="amenities-page">
+    <div data-testid="lifestyles-page">
       <PageHero eyebrow={a.hero.eyebrow} lines={a.hero.lines} lead={a.hero.lead} testid="amenities-hero" />
 
       <section className="container-x pb-24 md:pb-36">
@@ -70,6 +71,8 @@ export default function Amenities() {
           <Group group={a.beyond} tone="dark" testid="amenities-beyond" />
         </div>
       </section>
+
+      <NextLinks keys={["location", "enquiry"]} />
     </div>
   );
 }

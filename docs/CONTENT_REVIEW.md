@@ -66,7 +66,18 @@ is either absent from the site or shown with an explicit caveat.
 7. **Private dining photograph** (Amenities): the house it was taken in is not identified, so it carries a generic caption.
 8. **Estate services and shared facilities** (security, management, clubhouse) — none are published until confirmed.
 9. **LINE official account** — not shown until a real account is supplied.
-10. **360° material** — none supplied. The Experience page shows a panoramic photograph and says so.
+10. **360° material** — none supplied. The 360° Experiences page labels every walkthrough "Not a 360° tour" and states that no verified capture exists. Interactive tours need verified 2:1 equirectangular panoramas.
+11. **Aerial visualisation** (`/assets/estate-aerial.webp`) — the owner-supplied illustration with the Banyan Tree Residences, The Creston Hill and Veya labels and The Creston Hill outline burned in. It is shown as "Illustrative visualisation". The outline is indicative, not a survey, title or subdivision plan. No boundary is drawn for Banyan Tree Residences or Veya. The v7 package's polygons were not used, because its own README says they are unverified and that their hotspots should stay off until the plan is checked.
+12. **Land Plot Sale** — which plots are offered, boundaries, tenure and price. The page states only archive facts (57 plots, 8 zones, residential area) and sends everything else to private enquiry.
+13. **Veya** — shown for orientation only; any relationship to The Creston Hill must be confirmed before it is described.
+14. **Visitor entrance** — the Location map marks the estate address and says it is not a confirmed visitor entrance.
+
+## Website v7 structure
+
+- Seven destinations: Estate Legacy `/legacy` (formerly The Estate and Legacy Estate) · Masterplan `/masterplan` (`?view=banyan|creston|veya`) · The Collections `/collections`, `/collections/a`–`d`, `/collections/land` · 360° Experiences `/experiences` · Lifestyles `/lifestyles` · Location `/location` · Enquiry `/enquiry`. Partnered Developments `/developments` stays, linked from the masterplan, Estate Legacy and footer.
+- Earlier addresses redirect, keeping their query: `/estate`, `/residences`, `/residences/:key`, `/amenities`, `/experience` and `/contact`.
+- Residence Types A–D are presented as **Creston A–D architectural references**.
+- **Floor plans are not public.** The plan images were deleted from `public/assets`, the image manifest, the residence pages and the Private Access API response. Each reference page offers "Request floor plans" through the enquiry form.
 
 ## Known limitations
 

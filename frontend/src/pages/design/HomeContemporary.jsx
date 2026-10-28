@@ -30,7 +30,7 @@ export default function HomeContemporary() {
           </h1>
           <p className="mt-8 max-w-sm text-[15px] leading-[1.75] text-porcelain/65">{h.hero.lead}</p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <Link to={to("/estate")} className="btn-light">
+            <Link to={to("/legacy")} className="btn-light">
               {h.hero.primary}
             </Link>
           </div>
@@ -91,7 +91,7 @@ export default function HomeContemporary() {
           <ul className="border-t border-walnut/15 lg:col-span-7" onMouseLeave={() => setHovered(RESIDENCES[0].key)}>
             {RESIDENCES.map((r) => (
               <li key={r.key} className="border-b border-walnut/15">
-                <Link to={to(`/residences/${r.key}`)} onMouseEnter={() => setHovered(r.key)} onFocus={() => setHovered(r.key)} className="group grid grid-cols-12 items-baseline gap-4 py-7">
+                <Link to={to(`/collections/${r.key}`)} onMouseEnter={() => setHovered(r.key)} onFocus={() => setHovered(r.key)} className="group grid grid-cols-12 items-baseline gap-4 py-7">
                   <span className="col-span-3 font-display text-6xl font-light leading-none transition-colors group-hover:text-bronze lg:text-8xl">{r.key.toUpperCase()}</span>
                   <span className="col-span-5 text-sm uppercase tracking-[0.2em] text-walnut-soft">{t.common.storeys[r.storeys]}</span>
                   <span className="col-span-4 text-right font-display text-3xl font-light">
@@ -137,7 +137,7 @@ export default function HomeContemporary() {
           <p className="eyebrow !text-porcelain/50">{h.enquiry.eyebrow}</p>
           <h2 className="display-md mt-6">{h.enquiry.title}</h2>
           <div className="mt-10 flex flex-wrap gap-4">
-            <Link to={to("/contact")} className="btn-light">
+            <Link to={to("/enquiry")} className="btn-light">
               {h.enquiry.cta}
             </Link>
             <a href={`tel:${CONTACT.tel}`} className="link-line !text-porcelain after:!bg-porcelain/40">
