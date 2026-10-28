@@ -89,14 +89,14 @@ is either absent from the site or shown with an explicit caveat.
 | 4 | Arrival stays enquiry-led | "Open in Google Maps" directions links are removed (Location, Enquiry, footer). The map shows the Mu Si area and says it marks no entrance. Route steps are labelled regional and lead to "Request arrival details". |
 | 5 | Quality gates | See the PR checklist: CI, responsive checks, EN/TH parity, asset integrity, content review. |
 | 6 | Brand lock | Logo files and the palette are unchanged by this work. |
-| 7 | Public restrictions | No floor plans, no financial figures, no national-park links, and no 360° photography claims. The 3D scene opens only after a disclosure that it is a generic illustration, not a model of Creston A. |
+| 7 | Public restrictions | No floor plans, no financial figures, no national-park links, and no 360° photography claims. No 3D scene is published (the generic v7.1 scene was removed at the owner's request). |
 
 ## Pending factual approvals (separate from implementation)
 
 - **Plot count reconciliation:** 57 (archive masterplan) vs 34 remaining (historical documentation).
 - **Authorised visitor access point** and estate correspondence address.
 - **Original approved logo vector.** The site's `/assets/brand/*.png` are rasters derived from the supplied artwork; replace them with the approved master without altering geometry.
-- **3D concept scene** (Creston A only): owner approval to publish a generic illustrative scene at all. Shown only behind its disclosure; B–D show "not available".
+- **3D scene:** the v7.1 generic Type A scene was removed at the owner's request (28 Oct). A 3D view returns only when a model is built from approved Creston drawings and its publication is approved.
 - **Veya:** confirm it may be named on the site.
 
 ## Known limitations

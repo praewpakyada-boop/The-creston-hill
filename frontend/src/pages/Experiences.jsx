@@ -5,7 +5,6 @@ import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import PageHero from "@/components/PageHero";
 import PanoramaViewer from "@/components/PanoramaViewer";
-import ConceptViewer from "@/components/ConceptViewer";
 import Img from "@/components/Img";
 import { Reveal, EASE } from "@/components/motion";
 import { IMG, RESIDENCES, coverOf } from "@/data/estate";
@@ -158,16 +157,6 @@ export default function Experiences() {
             </div>
           </div>
         </div>
-      </section>
-
-      <section className="container-x pt-24 md:pt-36" data-testid="experience-concept">
-        <Reveal className="mb-10 max-w-2xl">
-          <p className="eyebrow">{x.concept.eyebrow}</p>
-          <h2 className="display-md mt-5">
-            {x.concept.title} {name}
-          </h2>
-        </Reveal>
-        <ConceptViewer residenceKey={ref} name={name} />
       </section>
 
       <section className="container-x pt-24 md:pt-36" data-testid="experience-panorama">
