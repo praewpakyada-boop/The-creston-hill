@@ -48,7 +48,7 @@ const en = {
   home: {
     metaTitle: "The Creston Hill — A Private Estate in the Foothills of Khao Yai",
     metaDesc:
-      "A private, master-planned estate of approximately 200 rai in Mu Si, Pak Chong, near Khao Yai National Park — 57 land plots, four architectural references and a partnered Banyan Tree Residences development.",
+      "A private, master-planned estate of approximately 200 rai in Mu Si, Pak Chong, near Khao Yai National Park — four architectural references, a separate land collection and a partnered Banyan Tree Residences development.",
     hero: {
       eyebrow: "Mu Si · Pak Chong · Khao Yai",
       lines: ["A private estate", "in the foothills", "of Khao Yai."],
@@ -65,7 +65,7 @@ const en = {
     },
     facts: [
       { value: "≈200", label: "rai in total" },
-      { value: "57", label: "land plots" },
+      { value: "1", label: "central lagoon" },
       { value: "8", label: "planning zones" },
       { value: "4", label: "architectural references" },
     ],
@@ -79,7 +79,7 @@ const en = {
     masterplan: {
       eyebrow: "Masterplan",
       title: "One destination, seen whole.",
-      text: "Find The Creston Hill, Banyan Tree Residences and the wider valley on an illustrative aerial view — then explore the 57 plots of the archive masterplan, zone by zone.",
+      text: "Find The Creston Hill, Banyan Tree Residences and the wider valley on an illustrative aerial view — then explore the archive masterplan, zone by zone.",
       cta: "Explore the masterplan",
     },
     collections: {
@@ -117,7 +117,7 @@ const en = {
 
   estate: {
     metaTitle: "The Estate — The Creston Hill, Khao Yai",
-    metaDesc: "A master-planned estate of approximately 200 rai and 57 land plots in Mu Si, Pak Chong, organised around a central lagoon near Khao Yai National Park.",
+    metaDesc: "A master-planned estate of approximately 200 rai in Mu Si, Pak Chong, organised around a central lagoon near Khao Yai National Park.",
     hero: {
       eyebrow: "01 — The Estate",
       lines: ["Rooted in", "landscape."],
@@ -137,7 +137,6 @@ const en = {
       { label: "Setting", value: "Near the entrance to Khao Yai National Park" },
       { label: "Total project area", value: "Approximately 200 rai" },
       { label: "Residential area", value: "99 rai 2 ngan 3 sq wah" },
-      { label: "Land plots", value: "57" },
       { label: "Planning zones", value: "A, B, C, D, E-1, E-2, F and G" },
       { label: "Architectural references", value: "Creston A, B, C and D" },
     ],
@@ -166,11 +165,11 @@ const en = {
 
   masterplan: {
     metaTitle: "Masterplan — The Creston Hill, Khao Yai",
-    metaDesc: "Explore The Creston Hill as one destination on an illustrative aerial view, then the archive masterplan: 57 land plots across Zones A, B, C, D, E-1, E-2, F and G.",
+    metaDesc: "Explore The Creston Hill as one destination on an illustrative aerial view, then the archive masterplan with Zones A, B, C, D, E-1, E-2, F and G.",
     hero: {
       eyebrow: "02 — Masterplan",
       lines: ["One destination,", "seen whole."],
-      lead: "The Creston Hill, Banyan Tree Residences and the valley around them — then the 57 plots of the archive masterplan, zone by zone.",
+      lead: "The Creston Hill, Banyan Tree Residences and the valley around them — then the archive masterplan, zone by zone.",
     },
     aerial: {
       eyebrow: "One destination",
@@ -207,7 +206,7 @@ const en = {
     },
     explorer: {
       eyebrow: "Archive masterplan",
-      heading: "Fifty-seven plots across eight zones.",
+      heading: "Eight zones around the lagoon.",
       lead: "The archive masterplan sets out Zones A, B, C, D, E-1, E-2, F and G around the lagoon, with recreational parks between them.",
       title: "Explore by zone",
       hint: "Select a zone to highlight it on the plan. Zoom with the controls, then drag to move around.",
@@ -219,7 +218,7 @@ const en = {
       zoomIn: "Zoom in",
       zoomOut: "Zoom out",
       reset: "Reset view",
-      caption: "Archive masterplan — “Residence Total 57 Land Plots”. Zone highlights follow the colours of the original plan.",
+      caption: "Archive masterplan, as originally planned. Zone highlights follow the colours of the original plan; plot labels are reference only, not current inventory.",
     },
     archive: {
       eyebrow: "Archive",
@@ -392,7 +391,7 @@ const en = {
       text: "The Estate Legacy is presented from the developer's archive. It describes the estate as planned and built; it is not a statement of current ownership, availability or price.",
       items: [
         { title: "Project brochure", text: "Project information, estate photography and residence specifications." },
-        { title: "Archive masterplan", text: "57 land plots across Zones A to G." },
+        { title: "Archive masterplan", text: "The planned layout of Zones A to G." },
         { title: "Route map", text: "A historical map of the road to Mu Si." },
       ],
       name: "Earlier brochures name the project “The Creston Hills Residence”. The estate is known today as The Creston Hill.",
@@ -508,6 +507,28 @@ const en = {
       step: "Step",
       of: "of",
     },
+    concept: {
+      eyebrow: "3D concept scene",
+      title: "A concept scene for",
+      disclosureEyebrow: "Before you open it",
+      disclosureTitle: "An illustrative 3D scene — not a model of the residence.",
+      disclosure: [
+        "It is a generic interior and garden built from simple shapes, to suggest mood and scale.",
+        "It was not modelled from Creston A's drawings. Rooms, sizes, finishes, furniture and views do not represent the residence.",
+        "It is not photography and not a 360° capture.",
+      ],
+      open: "Open the 3D concept scene",
+      badge: "Illustrative 3D concept",
+      roledescription: "3D scene",
+      loading: "Loading the 3D scene",
+      failed: "The 3D scene could not start on this device. The photographs above show the completed residence.",
+      hint: "Drag to look around · click a gold marker or a viewpoint to move · Ctrl/⌘ + scroll or pinch to zoom · arrow keys on the keyboard",
+      viewpoints: "Viewpoints",
+      views: { living: "Living", dining: "Dining", kitchen: "Kitchen", bedroom: "Bedroom", bathroom: "Bathroom", terrace: "Terrace", pool: "Pool", garden: "Garden" },
+      unavailableEyebrow: "Not available",
+      unavailableTitle: "No 3D scene for",
+      unavailableText: "There is no 3D material for this reference. The walkthrough above shows what has been supplied.",
+    },
     closing: { title: "The full experience is in person.", text: "Private visits are arranged by appointment." },
   },
 
@@ -576,7 +597,7 @@ const en = {
         "Leave at the Pak Chong interchange toward Khao Yai.",
         "Follow Kudkla–Thamaprang Road into the Mu Si valley.",
       ],
-      note: "Based on the developer's historical route map. Roads change — check the current route before travelling.",
+      note: "Regional route, based on the developer's historical route map. It leads to the Mu Si valley, not to an entrance — the estate team gives arrival details with each confirmed appointment.",
       mapTitle: "Map — Mu Si, Pak Chong",
       routeCaption: "Historical route map from the developer's brochure",
     },
@@ -597,12 +618,12 @@ const en = {
       title: "Planned around the lagoon.",
       text: "The developer's archive masterplan sets out the estate's land plots by zone. It describes the estate as planned, not what is offered today.",
       items: [
-        { label: "Land plots", value: "57, on the archive masterplan" },
         { label: "Planning zones", value: "A, B, C, D, E-1, E-2, F and G" },
         { label: "Residential area", value: "99 rai 2 ngan 3 sq wah" },
         { label: "Total project area", value: "Approximately 200 rai" },
       ],
-      zonesLabel: "Plots per zone",
+      zonesLabel: "Planning zones",
+      countNote: "Historical documents give different plot numbers. No plot count is published until the figures are reconciled and confirmed by the estate team.",
       cta: "Explore the plots by zone",
     },
     verify: {
@@ -624,12 +645,13 @@ const en = {
     hero: {
       eyebrow: "06 — Location",
       lines: ["A distinctive address", "in Khao Yai."],
-      lead: "In the Mu Si valley, Pak Chong, in the foothills of Khao Yai — about three hours by road from Bangkok, depending on route and traffic.",
+      lead: "In the Mu Si valley, Pak Chong, in the foothills of Khao Yai.",
     },
     map: {
       eyebrow: "The estate address",
       hint: "Zoom and move the map to explore the surroundings",
-      note: "The map marks the estate address for reference. It is not a confirmed visitor entrance — the estate team will confirm arrival details with your appointment.",
+      note: "The map shows the Mu Si area for orientation only. It does not mark a visitor entrance. Arrival details are given by the estate team when your visit is confirmed.",
+      cta: "Request arrival details",
     },
     setting: {
       eyebrow: "The setting",

@@ -49,11 +49,14 @@ export default function LandPlots() {
           <ul className="mt-8 flex flex-wrap gap-2" aria-label={l.facts.zonesLabel}>
             {ZONES.map((z) => (
               <li key={z.key} className="border border-walnut/15 px-3 py-1.5 text-xs tracking-[0.12em] text-walnut-soft">
-                {t.masterplan.explorer.zone} {z.label} · {z.plots}
+                {t.masterplan.explorer.zone} {z.label}
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-xs text-walnut-muted">{t.common.sourceNote}</p>
+          <p className="mt-6 border-l border-bronze/50 pl-4 text-sm leading-relaxed text-walnut-soft" data-testid="land-count-note">
+            {l.facts.countNote}
+          </p>
+          <p className="mt-4 text-xs text-walnut-muted">{t.common.sourceNote}</p>
           <Link to={to("/masterplan")} className="link-line mt-8" data-testid="land-masterplan-link">
             {l.facts.cta}
           </Link>

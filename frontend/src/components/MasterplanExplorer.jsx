@@ -23,7 +23,6 @@ export default function MasterplanExplorer({ compact = false, onOpenFull }) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const shown = hover ?? active;
-  const total = ZONES.reduce((n, z) => n + z.plots, 0);
 
   // Keep the plan inside the frame for the current zoom.
   const bounds = useCallback(
@@ -161,8 +160,7 @@ export default function MasterplanExplorer({ compact = false, onOpenFull }) {
                     <span className={`font-display ${compact ? "text-2xl" : "text-3xl"} font-light`}>{z.label}</span>
                   </span>
                   <span className={`${compact ? "text-[11px]" : "text-right text-sm"} text-walnut-muted`}>
-                    {z.plots} {e.plots}
-                    {!compact && <span className="block text-xs text-walnut-muted/75">{z.range}</span>}
+                    {z.range}
                   </span>
                 </button>
               </li>
@@ -170,13 +168,10 @@ export default function MasterplanExplorer({ compact = false, onOpenFull }) {
           })}
         </ul>
         {!compact && (
-          <div className="mt-6 flex items-baseline justify-between">
+          <div className="mt-6">
             <button type="button" onClick={() => setActive(null)} className="link-line" disabled={!active} data-testid="zone-all-button">
               {e.all}
             </button>
-            <p className="text-sm text-walnut-soft">
-              {e.total}: <span className="font-display text-2xl text-walnut">{total}</span> {e.plots}
-            </p>
           </div>
         )}
       </div>
