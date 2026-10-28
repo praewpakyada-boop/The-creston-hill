@@ -1,19 +1,16 @@
-import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import PageHero from "@/components/PageHero";
 import EnquiryForm, { INTERESTS } from "@/components/EnquiryForm";
-import Img from "@/components/Img";
-import Lightbox from "@/components/Lightbox";
+import NextLinks from "@/components/NextLinks";
 import { Reveal } from "@/components/motion";
-import { CONTACT, IMG } from "@/data/estate";
+import { CONTACT } from "@/data/estate";
 
-export default function Contact() {
+export default function Enquiry() {
   const { t } = useLanguage();
   const c = t.contact;
   const [params] = useSearchParams();
-  const [open, setOpen] = useState(null);
   const asked = params.get("interest") || params.get("intent");
   const initialInterest = INTERESTS.includes(asked) ? asked : "visit";
   usePageMeta(c.metaTitle, c.metaDesc, { image: "/assets/type-d-photo-arrival.webp" });
@@ -26,7 +23,7 @@ export default function Contact() {
   ];
 
   return (
-    <div data-testid="contact-page">
+    <div data-testid="enquiry-page">
       <PageHero eyebrow={c.hero.eyebrow} lines={c.hero.lines} lead={c.hero.lead} testid="contact-hero" />
 
       <section className="container-x grid gap-16 pb-24 md:pb-36 lg:grid-cols-12 lg:gap-16" data-testid="contact-enquiry">
@@ -61,36 +58,8 @@ export default function Contact() {
         </Reveal>
       </section>
 
-      <section className="border-t border-walnut/12 py-24 md:py-36" data-testid="contact-location">
-        <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
-            <p className="eyebrow">{c.location.eyebrow}</p>
-            <h2 className="display-lg mt-6">{c.location.title}</h2>
-            <ol className="mt-10 border-t border-walnut/12">
-              {c.location.steps.map((s, i) => (
-                <li key={s} className="flex gap-6 border-b border-walnut/12 py-5 text-[15px] leading-relaxed text-walnut-soft">
-                  <span className="font-display text-lg text-walnut">{i + 1}</span>
-                  {s}
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 text-xs leading-relaxed text-walnut-muted">{c.location.note}</p>
-          </Reveal>
-          <Reveal delay={0.12} className="space-y-10 lg:col-span-7">
-            <div className="aspect-[4/3] overflow-hidden bg-limestone sm:aspect-[16/10]" data-testid="contact-map">
-              <iframe title={c.location.mapTitle} src={CONTACT.mapEmbed} className="h-full w-full grayscale-[35%]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-            </div>
-            <figure>
-              <button type="button" onClick={() => setOpen({ src: IMG.routeMap, caption: c.location.routeCaption })} className="block w-full border border-walnut/12 bg-white p-3" data-testid="contact-route-button">
-                <Img src={IMG.routeMap} alt={c.location.routeCaption} sizes="(min-width: 1024px) 55vw, 100vw" className="w-full" />
-              </button>
-              <figcaption className="caption mt-3">{c.location.routeCaption}</figcaption>
-            </figure>
-          </Reveal>
-        </div>
-      </section>
+      <NextLinks keys={["location", "masterplan"]} />
 
-      <Lightbox image={open} onClose={() => setOpen(null)} />
     </div>
   );
 }

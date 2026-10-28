@@ -132,7 +132,7 @@ export default function MenuOverlay({ open, onClose }) {
                   </a>
                 </div>
                 <div className="flex flex-col items-start gap-3">
-                  <Link to={to("/contact")} onClick={onClose} className="btn-solid" data-testid="menu-enquire-link">
+                  <Link to={to("/enquiry")} onClick={onClose} className="btn-solid" data-testid="menu-enquire-link">
                     {t.nav.enquire}
                   </Link>
                   <div className="flex gap-6 pt-1">

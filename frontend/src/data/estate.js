@@ -1,5 +1,5 @@
 // Language-neutral estate data. Every figure here is taken from the developer's
-// archive material (brochures, masterplan, floor plans) or the estate's own contact
+// archive material (brochures, masterplan) or the estate's own contact
 // details; see docs/CONTENT_REVIEW.md for sources and items awaiting approval.
 
 export const CONTACT = {
@@ -22,6 +22,8 @@ export const BANYAN = {
 
 export const IMG = {
   aerial: "/assets/hero-estate.webp",
+  // Illustrative aerial visualisation supplied by the owner, with destination labels.
+  estateAerial: "/assets/estate-aerial.webp",
   lake: "/assets/estate-lake.webp",
   lakeside: "/assets/estate-lakeside.webp",
   masterplan: "/assets/masterplan.webp",
@@ -59,7 +61,6 @@ export const RESIDENCES = [
     masters: 1,
     garage: "2 + 1",
     staff: 1,
-    plan: "/assets/type-a-plan.webp",
     exterior: "/assets/type-a-exterior.webp",
     renderings: ["/assets/type-a-interior-1.webp", "/assets/type-a-interior-2.webp", "/assets/type-a-interior-3.webp"],
     photos: [
@@ -82,7 +83,6 @@ export const RESIDENCES = [
     masters: 1,
     garage: "2 + 1",
     staff: 1,
-    plan: "/assets/type-b-plan.webp",
     exterior: "/assets/type-b-exterior.webp",
     renderings: ["/assets/type-b-interior-1.webp", "/assets/type-b-interior-2.webp"],
     photos: [],
@@ -95,7 +95,6 @@ export const RESIDENCES = [
     masters: 2,
     garage: "2 + 2",
     staff: 2,
-    plan: "/assets/type-c-plan.webp",
     exterior: "/assets/type-c-exterior.webp",
     renderings: ["/assets/type-c-interior-1.webp", "/assets/type-c-interior-2.webp", "/assets/type-c-interior-3.webp"],
     photos: [
@@ -118,7 +117,6 @@ export const RESIDENCES = [
     masters: 2,
     garage: "3 + 2",
     staff: 2,
-    plan: "/assets/type-d-plan.webp",
     exterior: "/assets/type-d-exterior.webp",
     renderings: ["/assets/type-d-interior-1.webp", "/assets/type-d-interior-2.webp", "/assets/type-d-interior-3.webp"],
     photos: [

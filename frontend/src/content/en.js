@@ -3,14 +3,14 @@ import account from "./account.json";
 const en = {
   nav: {
     home: "Home",
-    estate: "The Estate",
+    legacy: "Estate Legacy",
     masterplan: "Masterplan",
-    residences: "Residences",
-    legacy: "Legacy Estate",
+    collections: "The Collections",
+    experiences: "360° Experiences",
+    lifestyles: "Lifestyles",
+    location: "Location",
+    enquiry: "Enquiry",
     developments: "Partnered Developments",
-    amenities: "Amenities & Lifestyle",
-    experience: "360° Experience",
-    contact: "Contact & Location",
     private: "Private Access",
     menu: "Menu",
     close: "Close",
@@ -48,7 +48,7 @@ const en = {
   home: {
     metaTitle: "The Creston Hill — A Private Estate in the Foothills of Khao Yai",
     metaDesc:
-      "A private, master-planned estate of approximately 200 rai in Mu Si, Pak Chong, near Khao Yai National Park — 57 land plots, four residence types and a partnered Banyan Tree Residences development.",
+      "A private, master-planned estate of approximately 200 rai in Mu Si, Pak Chong, near Khao Yai National Park — 57 land plots, four architectural references and a partnered Banyan Tree Residences development.",
     hero: {
       eyebrow: "Mu Si · Pak Chong · Khao Yai",
       lines: ["A private estate", "in the foothills", "of Khao Yai."],
@@ -67,7 +67,7 @@ const en = {
       { value: "≈200", label: "rai in total" },
       { value: "57", label: "land plots" },
       { value: "8", label: "planning zones" },
-      { value: "4", label: "residence types" },
+      { value: "4", label: "architectural references" },
     ],
     vision: {
       eyebrow: "The Estate",
@@ -78,34 +78,34 @@ const en = {
     },
     masterplan: {
       eyebrow: "Masterplan",
-      title: "Fifty-seven plots across eight zones.",
-      text: "The archive masterplan sets out Zones A, B, C, D, E-1, E-2, F and G around the lagoon, with recreational parks between them.",
+      title: "One destination, seen whole.",
+      text: "Find The Creston Hill, Banyan Tree Residences and the wider valley on an illustrative aerial view — then explore the 57 plots of the archive masterplan, zone by zone.",
       cta: "Explore the masterplan",
     },
     collections: {
-      eyebrow: "Residences",
-      title: "Four residence types.",
-      text: "From the single-storey Type B to the 800 sq m Type D — each presented with its own floor plan, specification and imagery.",
-      cta: "View the residences",
+      eyebrow: "The Collections",
+      title: "Creston A to D, and land.",
+      text: "Four architectural references, from the single-storey Creston B to the 800 sq m Creston D — and a separate collection of land plots.",
+      cta: "View the collections",
     },
     legacy: {
-      eyebrow: "Legacy Estate",
+      eyebrow: "Estate Legacy",
       title: "An estate already built.",
-      text: "Completed residences of Types A, C and D stand along the lagoon. They are shown here as photographed — alongside the archive plans that shaped them.",
-      cta: "The Legacy Estate",
-      caption: "Type A (left) and Type C (right) across the lagoon",
+      text: "Completed residences of Creston A, C and D stand along the lagoon. They are shown here as photographed, alongside the developer's archive material.",
+      cta: "Estate Legacy",
+      caption: "Creston A (left) and Creston C (right) across the lagoon",
     },
     partner: {
       eyebrow: "Partnered Development",
       title: "Banyan Tree Residences Creston Hill",
-      text: "A separately branded development, developed by Creston Holding Ltd. and managed by Banyan Group. It is presented on its own terms, distinct from the Legacy Estate.",
+      text: "A separately branded development, developed by Creston Holding Ltd. and managed by Banyan Group. It is presented on its own terms, distinct from the Estate Legacy.",
       cta: "About the partnership",
     },
     nature: {
       eyebrow: "Destination",
       title: "Beside a World Heritage forest.",
       text: "Khao Yai National Park forms part of the Dong Phayayen–Khao Yai Forest Complex, inscribed on the UNESCO World Heritage List in 2005. The estate lies in the Mu Si valley, near the park's entrance.",
-      cta: "Amenities & lifestyle",
+      cta: "Lifestyles",
     },
     enquiry: {
       eyebrow: "Private Enquiry",
@@ -139,40 +139,76 @@ const en = {
       { label: "Residential area", value: "99 rai 2 ngan 3 sq wah" },
       { label: "Land plots", value: "57" },
       { label: "Planning zones", value: "A, B, C, D, E-1, E-2, F and G" },
-      { label: "Residence types", value: "Type A, B, C and D" },
+      { label: "Architectural references", value: "Creston A, B, C and D" },
     ],
     architecture: {
       eyebrow: "Architecture",
       title: "Stone, timber and deep roofs.",
       text: "The completed residences share a vocabulary of pitched tiled roofs, stone and rendered walls, timber detailing and generous terraces that open toward the garden and the water.",
-      caption: "Type D, front elevation",
+      caption: "Creston D, front elevation",
     },
     components: {
       eyebrow: "Within The Creston Hill",
       title: "One destination, distinct parts.",
       items: [
-        { name: "The Creston Hill", text: "The estate and destination as a whole — its landscape, lagoon and setting in the Khao Yai foothills." },
-        { name: "Legacy Estate", text: "The established residential estate: 57 land plots across eight zones, with residence Types A–D.", to: "/legacy" },
+        { name: "The Creston Hill", text: "The estate and destination as a whole — its landscape, lagoon and setting in the Khao Yai foothills.", to: "/masterplan", cta: "Masterplan" },
+        { name: "The Collections", text: "Four architectural references, Creston A to D, and a separate collection of land plots across eight zones.", to: "/collections", cta: "The Collections" },
         {
           name: "Banyan Tree Residences Creston Hill",
           text: "A partnered, separately branded development — developed by Creston Holding Ltd. and managed by Banyan Group.",
           to: "/developments",
+          cta: "Partnered Developments",
         },
       ],
       note: "Each part has its own offer and terms. Ownership, management and availability differ and should be confirmed with the relevant team.",
     },
-    next: { masterplan: "Explore the masterplan", residences: "View the residences" },
   },
 
   masterplan: {
     metaTitle: "Masterplan — The Creston Hill, Khao Yai",
-    metaDesc: "Explore the archive masterplan of The Creston Hill: 57 land plots across Zones A, B, C, D, E-1, E-2, F and G around a central lagoon.",
+    metaDesc: "Explore The Creston Hill as one destination on an illustrative aerial view, then the archive masterplan: 57 land plots across Zones A, B, C, D, E-1, E-2, F and G.",
     hero: {
       eyebrow: "02 — Masterplan",
-      lines: ["A plan shaped", "by the lagoon."],
-      lead: "The archive masterplan identifies 57 land plots across eight zones, arranged around the lagoon with recreational parks between them.",
+      lines: ["One destination,", "seen whole."],
+      lead: "The Creston Hill, Banyan Tree Residences and the valley around them — then the 57 plots of the archive masterplan, zone by zone.",
+    },
+    aerial: {
+      eyebrow: "One destination",
+      title: "Explore the valley.",
+      directory: "Destination directory",
+      badge: "Illustrative visualisation",
+      alt: "Illustrative aerial visualisation of the Mu Si valley, labelled Banyan Tree Residences, The Creston Hill and Veya",
+      caption: "Illustrative aerial visualisation supplied by the estate. Labels and the outlined area are indicative only.",
+      note: "This view is an illustration, not a survey. No boundary is drawn for Banyan Tree Residences or Veya, and the outlined area of The Creston Hill is indicative — it is not a cadastral, ownership or subdivision plan. Confirm boundaries, plots and status with the estate team.",
+      places: {
+        overview: {
+          name: "One Destination",
+          label: "The valley",
+          text: "The Creston Hill sits in the Mu Si valley in the Khao Yai foothills, beside the partnered Banyan Tree Residences development. Select a destination to move to it.",
+        },
+        banyan: {
+          name: "Banyan Tree Residences",
+          label: "Partnered development",
+          text: "A separately branded development, developed by Creston Holding Ltd. and managed by Banyan Group, with its own team and terms.",
+          cta: "Partnered Developments",
+        },
+        creston: {
+          name: "The Creston Hill · Land Plot Sale",
+          label: "The estate",
+          text: "The area outlined in the visualisation. Land plots are offered as a separate collection; plot divisions, availability and tenure are confirmed only through private enquiry.",
+          cta: "Land Plot Sale",
+        },
+        veya: {
+          name: "Veya",
+          label: "Landmark",
+          text: "Shown in the visualisation for orientation only. Its inclusion does not represent access, affiliation or any offer from The Creston Hill.",
+        },
+      },
     },
     explorer: {
+      eyebrow: "Archive masterplan",
+      heading: "Fifty-seven plots across eight zones.",
+      lead: "The archive masterplan sets out Zones A, B, C, D, E-1, E-2, F and G around the lagoon, with recreational parks between them.",
       title: "Explore by zone",
       hint: "Select a zone to highlight it on the plan. Zoom with the controls, then drag to move around.",
       all: "All zones",
@@ -194,33 +230,44 @@ const en = {
   },
 
   residences: {
-    metaTitle: "Residences — The Creston Hill, Khao Yai",
-    metaDesc: "Four residence types at The Creston Hill: Type A (635 sq m), Type B (600 sq m), Type C (749 sq m) and Type D (800 sq m), each with its own floor plan and specification.",
+    metaTitle: "The Collections — The Creston Hill, Khao Yai",
+    metaDesc: "The Collections at The Creston Hill: four architectural references, Creston A (635 sq m), B (600 sq m), C (749 sq m) and D (800 sq m), and a separate land plot collection.",
     hero: {
-      eyebrow: "03 — Residences",
-      lines: ["The residence", "collection."],
-      lead: "Four residence types, from 600 to 800 sq m. Each is presented with its own floor plan, specification and imagery — never mixed across types.",
+      eyebrow: "03 — The Collections",
+      lines: ["The", "Collections."],
+      lead: "Four architectural references, Creston A to D, from 600 to 800 sq m — each with its own specification and imagery — and a separate collection of land plots.",
     },
-    imageryNote: "Types A, C and D are shown in photographs of completed residences. Type B is shown in architectural renderings.",
+    imageryNote: "Creston A, C and D are shown in photographs of completed residences. Creston B is shown in architectural renderings. Floor plans are shared privately, on request.",
+    land: {
+      eyebrow: "A separate collection",
+      title: "Land Plot Sale.",
+      text: "Land within The Creston Hill, offered apart from the architectural references. Plot divisions, availability and tenure are confirmed only through private enquiry.",
+      cta: "Explore land plots",
+      alt: "Illustrative aerial visualisation of the area outlined as The Creston Hill",
+    },
     explore: "Explore",
     compare: {
       title: "At a glance",
-      cols: { type: "Type", ref: "Ref.", area: "Area", storeys: "Storeys", masters: "Master suites", garage: "Garage + parking", staff: "Maid's rooms" },
+      cols: { type: "Reference", ref: "Ref.", area: "Area", storeys: "Storeys", masters: "Master suites", garage: "Garage + parking", staff: "Maid's rooms" },
     },
   },
 
   residence: {
-    all: "All residences",
+    all: "The Collections",
     specEyebrow: "Specification",
     specNote: "As published in the developer's brochure and subject to change. Confirm current configuration, condition and availability with the estate team.",
-    floorPlan: "Floor plan",
+    reference: "Architectural reference",
+    plansEyebrow: "Floor plans",
+    plansTitle: "Shared privately, on request.",
+    plansText: "Floor plans are not published on this website. The estate team can share them with you directly, together with current configuration and condition.",
+    plansCta: "Request floor plans",
     photosEyebrow: "Completed residence",
     photosTitle: "Photographed as built.",
     photosNote: "Photographs of a completed residence of this type. Furniture and styling are not included.",
     renderingsEyebrow: "Architectural renderings",
     renderingsNote: "Design-stage illustrations. Not as built.",
     enquire: "Enquire about",
-    next: "Next residence",
+    next: "Next reference",
     facts: { area: "Area", ref: "Ref.", storeys: "Storeys" },
     photoCaps: {
       front: "Front elevation",
@@ -243,8 +290,7 @@ const en = {
 
   residencesData: {
     a: {
-      type: "Type A",
-      planCaption: "Ground floor (left) · first floor (right)",
+      type: "Creston A",
       desc: "Living, dining and both kitchens open to the pool terrace on the ground floor, together with the master suite. Two bedrooms and a meditation room are above.",
       features: [
         "1 master bedroom with en suite bath",
@@ -262,8 +308,7 @@ const en = {
       ],
     },
     b: {
-      type: "Type B",
-      planCaption: "Ground floor (left) · roof plan (right)",
+      type: "Creston B",
       desc: "A single-storey plan lifted by natural light and cross-ventilation, with high ceilings and high windows for comfort and privacy — and a fireplace at its heart for time with family.",
       features: [
         "Single-storey plan",
@@ -282,8 +327,7 @@ const en = {
       ],
     },
     c: {
-      type: "Type C",
-      planCaption: "Ground floor (left) · first floor (right)",
+      type: "Creston C",
       desc: "Two master suites, one on each level, with quarters for two staff — a two-storey plan of 749 sq m.",
       features: [
         "Lower master bedroom with en suite bath",
@@ -302,9 +346,8 @@ const en = {
       ],
     },
     d: {
-      type: "Type D",
-      planCaption: "Ground floor (left) · first floor (right)",
-      desc: "The largest of the four types at 800 sq m: two master suites, a three-car garage and quarters for two staff.",
+      type: "Creston D",
+      desc: "The largest of the four references at 800 sq m: two master suites, a three-car garage and quarters for two staff.",
       features: [
         "Lower master bedroom with en suite bath",
         "Upper master bedroom with en suite bath",
@@ -324,45 +367,43 @@ const en = {
   },
 
   legacy: {
-    metaTitle: "Legacy Estate — The Creston Hill, Khao Yai",
-    metaDesc: "The Legacy Estate of The Creston Hill: 57 land plots across eight zones and residence Types A–D, with completed residences photographed along the lagoon.",
+    metaTitle: "Estate Legacy — The Creston Hill, Khao Yai",
+    metaDesc: "The Creston Hill: a master-planned estate of approximately 200 rai in Mu Si, Pak Chong, organised around a central lagoon, with completed residences photographed as built.",
     hero: {
-      eyebrow: "04 — Legacy Estate",
-      lines: ["An estate", "already built."],
-      lead: "The established residential estate of The Creston Hill: 57 land plots across eight zones, and the four residence types A–D.",
+      eyebrow: "01 — Estate Legacy",
+      lines: ["Rooted in", "landscape."],
+      lead: "A master-planned estate in Mu Si, Pak Chong, Nakhon Ratchasima — organised around water, open landscape and the Khao Yai hills, with residences already built along its lagoon.",
     },
     built: {
       eyebrow: "As built",
       title: "Photographed, not imagined.",
-      text: "Completed residences of Types A, C and D stand along the lagoon. The photographs show them as they are; furniture and styling are not part of any offer.",
+      text: "Completed residences of Creston A, C and D stand along the lagoon. The photographs show them as they are; furniture and styling are not part of any offer.",
     },
     gallery: [
-      { src: "/assets/estate-lakeside.webp", cap: "Type A and Type C across the lagoon" },
-      { src: "/assets/type-c-photo-dusk.webp", cap: "Type C at dusk" },
-      { src: "/assets/type-d-photo-exterior.webp", cap: "Type D, front elevation" },
-      { src: "/assets/type-a-photo-pavilion.webp", cap: "Type A, pool and garden pavilion" },
-      { src: "/assets/type-d-photo-rear.webp", cap: "Type D, garden elevation" },
+      { src: "/assets/estate-lakeside.webp", cap: "Creston A and Creston C across the lagoon" },
+      { src: "/assets/type-c-photo-dusk.webp", cap: "Creston C at dusk" },
+      { src: "/assets/type-d-photo-exterior.webp", cap: "Creston D, front elevation" },
+      { src: "/assets/type-a-photo-pavilion.webp", cap: "Creston A, pool and garden pavilion" },
+      { src: "/assets/type-d-photo-rear.webp", cap: "Creston D, garden elevation" },
     ],
     archive: {
       eyebrow: "The archive",
       title: "From the developer's own material.",
-      text: "The Legacy Estate is presented from the developer's archive. It describes the estate as planned and built; it is not a statement of current ownership, availability or price.",
+      text: "The Estate Legacy is presented from the developer's archive. It describes the estate as planned and built; it is not a statement of current ownership, availability or price.",
       items: [
         { title: "Project brochure", text: "Project information, estate photography and residence specifications." },
         { title: "Archive masterplan", text: "57 land plots across Zones A to G." },
-        { title: "Floor plans", text: "Ground and upper floors for Types A to D." },
         { title: "Route map", text: "A historical map of the road to Mu Si." },
       ],
       name: "Earlier brochures name the project “The Creston Hills Residence”. The estate is known today as The Creston Hill.",
     },
-    next: { residences: "The residences", masterplan: "The masterplan" },
   },
 
   developments: {
     metaTitle: "Partnered Developments — The Creston Hill",
-    metaDesc: "Banyan Tree Residences Creston Hill — a partnered development developed by Creston Holding Ltd. and managed by Banyan Group, distinct from the Legacy Estate.",
+    metaDesc: "Banyan Tree Residences Creston Hill — a partnered development developed by Creston Holding Ltd. and managed by Banyan Group, distinct from the Estate Legacy.",
     hero: {
-      eyebrow: "05 — Partnered Developments",
+      eyebrow: "Partnered Developments",
       lines: ["One estate,", "distinct signatures."],
       lead: "Partnered developments associated with The Creston Hill carry their own brand, management and terms.",
     },
@@ -374,10 +415,10 @@ const en = {
         { label: "Managed by", value: "Banyan Group" },
       ],
       text: "Banyan Tree Residences Creston Hill is a separately branded residential development. Its residences, services and owner programmes are defined and offered by its own team, under Banyan Group management.",
-      distinctTitle: "How it differs from the Legacy Estate",
+      distinctTitle: "How it differs from the Estate Legacy",
       distinct: [
         "Its own brand, management and sales team.",
-        "Its own residences — not the Legacy Estate Types A–D.",
+        "Its own residences — not the Creston A–D architectural references.",
         "Its own terms, services and owner programmes.",
       ],
       contactTitle: "Official enquiries",
@@ -387,10 +428,10 @@ const en = {
   },
 
   amenities: {
-    metaTitle: "Amenities & Lifestyle — The Creston Hill, Khao Yai",
+    metaTitle: "Lifestyles — The Creston Hill, Khao Yai",
     metaDesc: "Residence amenities, the estate landscape and the Khao Yai beyond the gates at The Creston Hill, Mu Si, Pak Chong.",
     hero: {
-      eyebrow: "06 — Amenities & Lifestyle",
+      eyebrow: "05 — Lifestyles",
       lines: ["Days shaped", "by the mountain."],
       lead: "What the residences and the estate offer, as documented in the developer's material — and the Khao Yai that lies beyond.",
     },
@@ -402,7 +443,7 @@ const en = {
         { title: "Indoor and outdoor fireplaces", text: "For cool Khao Yai evenings, inside and on the terrace." },
         { title: "Meditation room", text: "A quiet room set apart, in every residence type." },
         { title: "Gourmet and Thai kitchens", text: "A show kitchen for gathering and a working Thai kitchen behind it." },
-        { title: "Staff quarters", text: "A maid's bedroom with bath; two in Types C and D." },
+        { title: "Staff quarters", text: "A maid's bedroom with bath; two in Creston C and D." },
       ],
     },
     estate: {
@@ -426,19 +467,28 @@ const en = {
       ],
     },
     gallery: [
-      { src: "/assets/type-a-photo-pool.webp", cap: "Pool terrace, Type A" },
+      { src: "/assets/type-a-photo-pool.webp", cap: "Pool terrace, Creston A" },
       { src: "/assets/lifestyle-private-dining.webp", cap: "Private dining" },
-      { src: "/assets/type-c-photo-pool.webp", cap: "Pool terrace, Type C" },
+      { src: "/assets/type-c-photo-pool.webp", cap: "Pool terrace, Creston C" },
     ],
   },
 
   experience: {
-    metaTitle: "360° Experience — The Creston Hill, Khao Yai",
-    metaDesc: "Look around The Creston Hill: a panoramic view across the estate lagoon and a photographic walk through a completed Type A residence.",
+    metaTitle: "360° Experiences — The Creston Hill, Khao Yai",
+    metaDesc: "Explore the Creston A–D architectural references through photographs of completed residences and design-stage renderings. A verified 360° capture is not yet available.",
     hero: {
-      eyebrow: "07 — Experience",
-      lines: ["Look around", "the estate."],
-      lead: "A panoramic view across the lagoon, and a walk through a completed residence — before you visit in person.",
+      eyebrow: "04 — 360° Experiences",
+      lines: ["Creston A to D,", "room by room."],
+      lead: "Walk through the four architectural references in photographs and renderings — before you visit in person.",
+    },
+    status: "Verified 360° capture not yet available",
+    refs: {
+      eyebrow: "Architectural references",
+      title: "Choose a reference.",
+      text: "Each walkthrough shows one reference only. Creston A, C and D are photographed as built; Creston B is shown in design-stage renderings.",
+      badge: "Not a 360° tour",
+      photos: "Photographs",
+      renderings: "Renderings",
     },
     pano: {
       eyebrow: "Panoramic view",
@@ -448,12 +498,13 @@ const en = {
       left: "Look left",
       right: "Look right",
       honesty:
-        "This is a wide-angle photograph, not a 360° capture. No 360° imagery of the estate has been supplied yet; a full 360° tour will be added when authorised 360° material is available.",
+        "This is a wide-angle photograph, not a 360° capture. No 360° imagery of the estate has been supplied yet; interactive 360° tours will be added only when verified 360° material is available.",
     },
     walk: {
       eyebrow: "Walkthrough",
-      title: "A walk through Type A.",
-      text: "Photographs of a completed Type A residence, in the order you would meet its spaces.",
+      title: "A walk through",
+      text: "Photographs of a completed residence of this reference, in the order you would meet its spaces.",
+      textRenderings: "Design-stage renderings of this reference. No completed residence of this reference has been photographed.",
       step: "Step",
       of: "of",
     },
@@ -461,10 +512,10 @@ const en = {
   },
 
   contact: {
-    metaTitle: "Contact & Location — The Creston Hill, Khao Yai",
-    metaDesc: "Arrange a private visit to The Creston Hill in Mu Si, Pak Chong, Nakhon Ratchasima. Telephone 080 777 3636.",
+    metaTitle: "Enquiry — The Creston Hill, Khao Yai",
+    metaDesc: "Send a private enquiry or arrange a visit to The Creston Hill in Mu Si, Pak Chong, Nakhon Ratchasima. Telephone 080 777 3636.",
     hero: {
-      eyebrow: "08 — Contact & Location",
+      eyebrow: "07 — Enquiry",
       lines: ["Begin with a", "conversation."],
       lead: "Private visits are arranged by appointment, Monday to Saturday, and on Sundays by arrangement.",
     },
@@ -494,11 +545,12 @@ const en = {
       interests: {
         visit: "A private visit",
         info: "Estate information",
-        typeA: "Type A — 635 sq m",
-        typeB: "Type B — 600 sq m",
-        typeC: "Type C — 749 sq m",
-        typeD: "Type D — 800 sq m",
-        legacy: "The Legacy Estate",
+        land: "Land Plot Sale",
+        typeA: "Creston A — 635 sq m",
+        typeB: "Creston B — 600 sq m",
+        typeC: "Creston C — 749 sq m",
+        typeD: "Creston D — 800 sq m",
+        legacy: "Estate Legacy",
         banyan: "Banyan Tree Residences Creston Hill",
         general: "Something else",
       },
@@ -527,6 +579,70 @@ const en = {
       note: "Based on the developer's historical route map. Roads change — check the current route before travelling.",
       mapTitle: "Map — Mu Si, Pak Chong",
       routeCaption: "Historical route map from the developer's brochure",
+    },
+  },
+
+  land: {
+    metaTitle: "Land Plot Sale — The Creston Hill, Khao Yai",
+    metaDesc: "Land plots at The Creston Hill, Mu Si, Pak Chong — a collection separate from the Creston A–D architectural references. Details by private enquiry.",
+    hero: {
+      eyebrow: "03 — The Collections · Land",
+      lines: ["Land Plot", "Sale."],
+      lead: "Land within The Creston Hill, offered as its own collection — apart from the Creston A–D architectural references and from Banyan Tree Residences.",
+    },
+    alt: "Illustrative aerial visualisation, closer view of the area outlined as The Creston Hill",
+    caption: "Illustrative aerial visualisation. The outline is indicative only — it is not a survey, title or subdivision plan.",
+    facts: {
+      eyebrow: "From the archive",
+      title: "Planned around the lagoon.",
+      text: "The developer's archive masterplan sets out the estate's land plots by zone. It describes the estate as planned, not what is offered today.",
+      items: [
+        { label: "Land plots", value: "57, on the archive masterplan" },
+        { label: "Planning zones", value: "A, B, C, D, E-1, E-2, F and G" },
+        { label: "Residential area", value: "99 rai 2 ngan 3 sq wah" },
+        { label: "Total project area", value: "Approximately 200 rai" },
+      ],
+      zonesLabel: "Plots per zone",
+      cta: "Explore the plots by zone",
+    },
+    verify: {
+      eyebrow: "Confirmed privately",
+      title: "Before any decision.",
+      items: [
+        "Which plots are offered, and their exact boundaries and sizes.",
+        "Title, tenure and any conditions attached to the land.",
+        "Access, utilities and any design guidelines that apply.",
+        "Price and terms — not published on this website.",
+      ],
+      cta: "Enquire about land plots",
+    },
+  },
+
+  location: {
+    metaTitle: "Location — The Creston Hill, Khao Yai",
+    metaDesc: "The Creston Hill is at 555 Moo 3, Ban Tha Maprang, Mu Si, Pak Chong, Nakhon Ratchasima — in the Khao Yai foothills. Map, route and private visits.",
+    hero: {
+      eyebrow: "06 — Location",
+      lines: ["A distinctive address", "in Khao Yai."],
+      lead: "In the Mu Si valley, Pak Chong, in the foothills of Khao Yai — about three hours by road from Bangkok, depending on route and traffic.",
+    },
+    map: {
+      eyebrow: "The estate address",
+      hint: "Zoom and move the map to explore the surroundings",
+      note: "The map marks the estate address for reference. It is not a confirmed visitor entrance — the estate team will confirm arrival details with your appointment.",
+    },
+    setting: {
+      eyebrow: "The setting",
+      title: "Nature, privacy and retreat.",
+      paragraphs: [
+        "The estate lies in the Mu Si valley, between forested ridgelines, near the entrance to Khao Yai National Park.",
+        "Khao Yai National Park is part of the Dong Phayayen–Khao Yai Forest Complex, inscribed on the UNESCO World Heritage List in 2005.",
+      ],
+    },
+    visit: {
+      eyebrow: "Private arrangements",
+      title: "Plan your visit.",
+      text: "Visits are arranged by appointment, Monday to Saturday, and on Sundays by arrangement.",
     },
   },
 

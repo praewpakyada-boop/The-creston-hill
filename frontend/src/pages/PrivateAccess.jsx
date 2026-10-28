@@ -59,7 +59,7 @@ export default function PrivateAccess() {
           <ul className="mt-10 border-t border-walnut/12">
             {(overview?.dossiers || []).map((d) => (
               <li key={d.key} className="border-b border-walnut/12">
-                <Link to={to(`/residences/${d.key}`)} className="group flex items-baseline justify-between gap-6 py-5" data-testid={`private-dossier-${d.key}`}>
+                <Link to={to(`/collections/${d.key}`)} className="group flex items-baseline justify-between gap-6 py-5" data-testid={`private-dossier-${d.key}`}>
                   <span className="font-display text-3xl font-light transition-colors group-hover:text-bronze">{d.type}</span>
                   <span className="text-sm text-walnut-muted">
                     {t.common.ref} {d.ref} · {d.area} {t.common.sqm}
@@ -73,7 +73,7 @@ export default function PrivateAccess() {
           <Reveal delay={0.08} className="bg-porcelain p-8 md:p-12" data-testid="private-infoset-card">
             <h2 className="display-md">{p.infoSet}</h2>
             <p className="mt-3 text-[15px] text-walnut-soft">{p.infoSetLead}</p>
-            <Link to={to("/contact?interest=info")} className="btn-line mt-8" data-testid="private-infoset-button">
+            <Link to={to("/enquiry?interest=info")} className="btn-line mt-8" data-testid="private-infoset-button">
               {p.infoSetCta}
             </Link>
           </Reveal>

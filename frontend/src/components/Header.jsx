@@ -4,7 +4,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useHeaderTone } from "@/components/HeaderTone";
 import { FullLogo } from "@/components/Logo";
 import MenuOverlay from "@/components/MenuOverlay";
-import { SECTIONS, PRIMARY } from "@/data/nav";
+import { SECTIONS } from "@/data/nav";
 
 export default function Header() {
   const { t, to, alternate } = useLanguage();
@@ -32,7 +32,6 @@ export default function Header() {
   useEffect(() => setOpen(false), [pathname]);
 
   const light = overlay && !scrolled && !open;
-  const primary = SECTIONS.filter((s) => PRIMARY.includes(s.key));
 
   return (
     <>
@@ -43,18 +42,18 @@ export default function Header() {
         data-testid="site-header"
       >
         {light && <div aria-hidden="true" className="pointer-events-none absolute inset-0 -bottom-10 bg-gradient-to-b from-walnut/45 to-transparent" />}
-        <div className="container-x relative flex h-[72px] items-center justify-between gap-8 lg:h-[84px]">
+        <div className="container-x relative flex h-[72px] items-center justify-between gap-6 lg:h-[84px]">
           <Link to={to("/")} aria-label="The Creston Hill — Home" className="shrink-0" data-testid="header-home-link">
             <FullLogo dark={light} className="h-[13px] w-auto sm:h-[15px] lg:h-4" />
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-9 lg:flex">
-            {primary.map((s) => (
+          <nav aria-label="Primary" className="hidden items-center gap-5 xl:flex 2xl:gap-8">
+            {SECTIONS.map((s) => (
               <NavLink
                 key={s.key}
                 to={to(s.path)}
                 className={({ isActive }) =>
-                  `relative py-2 text-[11px] font-medium uppercase tracking-[0.22em] transition-colors duration-300 ${
+                  `relative whitespace-nowrap py-2 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors duration-300 ${
                     light ? "text-porcelain/85 hover:text-porcelain" : "text-walnut-soft hover:text-walnut"
                   } ${isActive ? (light ? "text-porcelain" : "text-walnut") + " after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-current" : ""}`
                 }
@@ -76,8 +75,8 @@ export default function Header() {
               {t.nav.switchTo}
             </Link>
             <Link
-              to={to("/contact")}
-              className={`hidden xl:inline-flex ${light ? "btn-light" : "btn-line"} min-h-[42px] px-5`}
+              to={to("/enquiry")}
+              className={`hidden lg:inline-flex xl:hidden ${light ? "btn-light" : "btn-line"} min-h-[42px] px-5`}
               data-testid="header-enquire-link"
             >
               {t.nav.enquire}
@@ -91,7 +90,7 @@ export default function Header() {
               className={`group inline-flex min-h-[44px] items-center gap-3 pl-3 text-[11px] font-medium uppercase tracking-[0.22em] ${light ? "text-porcelain" : "text-walnut"}`}
               data-testid="header-menu-button"
             >
-              <span className="hidden sm:inline">{t.nav.menu}</span>
+              <span className="hidden sm:inline xl:sr-only">{t.nav.menu}</span>
               <span aria-hidden="true" className="flex w-7 flex-col gap-[7px]">
                 <span className="h-px w-full bg-current transition-transform duration-500 group-hover:translate-x-1" />
                 <span className="h-px w-2/3 bg-current transition-[width] duration-500 group-hover:w-full" />

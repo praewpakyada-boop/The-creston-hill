@@ -332,10 +332,10 @@ async def private_overview(request: Request):
     return {
         "user": public_user(user),
         "dossiers": [
-            {"key": "a", "type": "Type A", "ref": "5406", "area": 635, "plan": "/assets/type-a-plan.webp"},
-            {"key": "b", "type": "Type B", "ref": "5405", "area": 600, "plan": "/assets/type-b-plan.webp"},
-            {"key": "c", "type": "Type C", "ref": "5404", "area": 749, "plan": "/assets/type-c-plan.webp"},
-            {"key": "d", "type": "Type D", "ref": "5403", "area": 800, "plan": "/assets/type-d-plan.webp"},
+            {"key": "a", "type": "Creston A", "ref": "5406", "area": 635},
+            {"key": "b", "type": "Creston B", "ref": "5405", "area": 600},
+            {"key": "c", "type": "Creston C", "ref": "5404", "area": 749},
+            {"key": "d", "type": "Creston D", "ref": "5403", "area": 800},
         ],
         "contact": {"phone": "080 777 3636", "email": "info@thecrestonhill.com"},
     }
@@ -353,12 +353,12 @@ CONCIERGE_SYSTEM_PROMPT = """You are the Estate Concierge of The Creston Hill �
 
 Estate facts:
 - Approximately 200 rai with 57 land plots across Zones A, B, C, D, E-1, E-2, F and G, organised around a central lagoon.
-- Residence types: Type A (ref 5406, 635 sq.m.), Type B (ref 5405, 600 sq.m.), Type C (ref 5404, 749 sq.m.), Type D (ref 5403, 800 sq.m.).
-- Banyan Tree Residences Creston Hill is a branded residence zone developed by Creston Holding Ltd. and managed by Banyan Group, with Banyan Tree hospitality, wellness and Sanctuary Club owner privileges — distinct from the estate itself.
+- The Collections: four architectural references, Creston A (ref 5406, 635 sq.m.), Creston B (ref 5405, 600 sq.m.), Creston C (ref 5404, 749 sq.m.) and Creston D (ref 5403, 800 sq.m.), and a separate Land Plot collection. Plot divisions, availability and tenure are confirmed only through private enquiry.
+- Banyan Tree Residences Creston Hill is a separately branded development, developed by Creston Holding Ltd. and managed by Banyan Group — distinct from the estate itself, with its own sales team and terms.
 - Address: 555 Moo 3, Ban Tha Maprang, Mu Si, Pak Chong, Nakhon Ratchasima 30130, Thailand. Phone 080 777 3636, email info@thecrestonhill.com. Office hours Monday–Saturday 8:30 AM–5:30 PM ICT, Sunday by appointment.
 - Access from Bangkok: Highway 1 (Phahonyothin), Mittraphap Road (Highway 2) or available M6 motorway sections, Pak Chong interchange, then Kudkla–Thamaprang Road into Mu Si. Travel times are approximate and vary (Bangkok approx. 2.5–3.5 hrs).
 
-Rules: Answer in the same language the visitor uses (Thai or English). Be warm, concise and refined. Never invent prices, availability, discounts or legal commitments — for those, invite the visitor to book a private visit or contact the estate team by phone or email."""
+Rules: Answer in the same language the visitor uses (Thai or English). Be warm, concise and refined. Floor plans are not shared publicly; offer to arrange them through the estate team. No verified 360° capture of the estate exists yet. Never invent prices, availability, discounts or legal commitments — for those, invite the visitor to book a private visit or contact the estate team by phone or email."""
 
 
 class ConciergeChatInput(BaseModel):

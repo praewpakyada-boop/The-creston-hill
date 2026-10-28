@@ -10,7 +10,7 @@ export default function ResidenceCard({ residence, aspect = "aspect-[3/4]", size
   const cover = coverOf(residence);
 
   return (
-    <Link to={to(`/residences/${residence.key}`)} className="group block" data-testid={`residence-card-${residence.key}`}>
+    <Link to={to(`/collections/${residence.key}`)} className="group block" data-testid={`residence-card-${residence.key}`}>
       <div className={`relative overflow-hidden bg-limestone ${aspect}`}>
         <Img
           src={cover.src}

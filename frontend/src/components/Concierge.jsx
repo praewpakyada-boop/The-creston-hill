@@ -39,7 +39,7 @@ export default function Concierge() {
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
-  const hideOnPage = narrow && /\/contact$/.test(pathname);
+  const hideOnPage = narrow && /\/enquiry$/.test(pathname);
 
   useEffect(() => {
     const handler = () => setOpen(true);
