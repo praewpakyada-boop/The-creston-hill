@@ -42,8 +42,28 @@ for (const name of [
     errors.push("Missing/activated pending approval gate without review: " + name);
   }
 }
-if (errors.length) {
-  for (const error of errors) console.error("FAIL:", error);
-  process.exit(1);
+
+// 3D/360° registry: while the immersiveMediaVerified gate is closed, no entry may be marked
+// approved or publishable, and every entry must stay unattached to a collection.
+async function checkExperiences() {
+  // Imported as source text: the frontend package is not "type": "module".
+  const code = fs.readFileSync(path.join(root, "frontend", "src", "data", "experiences.js"), "utf8");
+  const reg = await import("data:text/javascript," + encodeURIComponent(code));
+  const gateOpen = /\bimmersiveMediaVerified\s*:\s*true\b/.test(config);
+  for (const e of reg.EXPERIENCE_3D) {
+    if (!gateOpen && (e.verificationStatus === "APPROVED" || e.publicationPermission === true || e.mediaReference)) {
+      errors.push(`3D experience ${e.id} is marked approved or has media while immersiveMediaVerified is closed`);
+    }
+    if (gateOpen && e.publicationPermission === true && reg.experienceProblems(e, true).length) {
+      errors.push(`3D experience ${e.id} is publishable but incomplete: ${reg.experienceProblems(e, true).join(", ")}`);
+    }
+  }
 }
-console.log("PASS: no obvious public floor-plan filenames; pending approval gates remain closed.");
+
+checkExperiences().then(() => {
+  if (errors.length) {
+    for (const error of errors) console.error("FAIL:", error);
+    process.exit(1);
+  }
+  console.log("PASS: no obvious public floor-plan filenames; pending approval gates remain closed; no unverified 3D experience is active.");
+});

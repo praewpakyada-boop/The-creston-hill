@@ -8,6 +8,8 @@ import PanoramaViewer from "@/components/PanoramaViewer";
 import Img from "@/components/Img";
 import { Reveal, EASE } from "@/components/motion";
 import { IMG, RESIDENCES } from "@/data/estate";
+import { EXPERIENCE_3D, isActiveExperience } from "@/data/experiences";
+import { PUBLICATION_GATES } from "@/data/publication";
 
 // A walkthrough per architectural reference: photographs of a completed residence where they
 // exist, otherwise the design-stage renderings (always labelled as such).
@@ -45,11 +47,36 @@ export default function Experiences() {
   return (
     <div data-testid="experience-page">
       <PageHero eyebrow={x.hero.eyebrow} lines={x.hero.lines} lead={x.hero.lead} testid="experience-hero">
-        <p className="mt-10 inline-flex items-center gap-3 border border-bronze/40 px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-bronze" data-testid="experience-status">
+        <p className="mt-10 inline-flex items-center gap-3 border border-bronze/40 px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-walnut-muted" data-testid="experience-status">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-bronze" />
           {x.status}
         </p>
       </PageHero>
+
+      <section className="container-x pb-24 md:pb-32" data-testid="experience-registry">
+        <Reveal className="max-w-2xl">
+          <p className="eyebrow">{x.gate.eyebrow}</p>
+          <h2 className="display-md mt-5">{x.gate.title}</h2>
+          <p className="lead mt-5">{x.gate.text}</p>
+        </Reveal>
+        <ul className="mt-10 border-t border-walnut/12">
+          {EXPERIENCE_3D.map((e) => {
+            const active = isActiveExperience(e, PUBLICATION_GATES.immersiveMediaVerified);
+            return (
+              <li key={e.id} className="flex min-h-[72px] flex-wrap items-center justify-between gap-4 border-b border-walnut/12 py-5" data-testid={`experience-3d-${e.id}`}>
+                <span className="font-display text-[26px] font-light leading-none">{e.label}</span>
+                {active ? (
+                  <a href={e.mediaReference} target="_blank" rel="noopener noreferrer" className="link-line">
+                    {x.gate.open}
+                  </a>
+                ) : (
+                  <span className="text-xs uppercase tracking-[0.16em] text-walnut-muted">{x.gate.pending}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       <section className="container-x pb-24 md:pb-32" data-testid="experience-references">
         <Reveal className="mb-10 max-w-2xl">
@@ -66,7 +93,7 @@ export default function Experiences() {
                   type="button"
                   onClick={() => choose(r.key)}
                   aria-pressed={on}
-                  className={`group block w-full text-left outline-offset-4 ${on ? "" : "opacity-80 hover:opacity-100"}`}
+                  className={`group block w-full text-left outline-offset-4 ${on ? "text-walnut" : "text-walnut-soft hover:text-walnut"}`}
                   data-testid={`experience-ref-${r.key}`}
                 >
                   <span className={`flex min-h-[80px] items-baseline justify-between gap-4 border-b py-6 ${on ? "border-bronze" : "border-walnut/12"}`}>

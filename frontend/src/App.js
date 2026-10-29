@@ -31,6 +31,7 @@ const Enquiry = lazy(() => import("@/pages/Enquiry"));
 const Login = lazy(() => import("@/pages/Login"));
 const PrivateAccess = lazy(() => import("@/pages/PrivateAccess"));
 const HomeContemporary = lazy(() => import("@/pages/design/HomeContemporary"));
+const IvoryComparison = lazy(() => import("@/pages/design/IvoryComparison"));
 const Privacy = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Privacy })));
 const Terms = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Terms })));
 const NotFound = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.NotFound })));
@@ -84,7 +85,7 @@ function LocaleSite({ lang }) {
                 <Route path="collections" element={<Collections />} />
                 <Route path="collections/land" element={<LandPlots />} />
                 {["creston-i", "creston-ii", "creston-iii", "creston-iv"].map((name) => (
-                  <Route key={name} path={`collections/${name}`} element={<CollectionPending />} />
+                  <Route key={name} path={`collections/${name}`} element={<CollectionPending reference={name} />} />
                 ))}
                 <Route path="collections/:key" element={<CollectionDetail />} />
                 <Route path="experiences" element={<Experiences />} />
@@ -111,6 +112,7 @@ function LocaleSite({ lang }) {
                 />
                 <Route path="design/a" element={<Home preview />} />
                 <Route path="design/b" element={<HomeContemporary />} />
+                <Route path="design/ivory" element={<IvoryComparison />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

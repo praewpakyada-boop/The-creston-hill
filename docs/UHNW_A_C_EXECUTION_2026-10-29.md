@@ -54,3 +54,29 @@ The source branch has not yet passed a local `yarn build` or real-browser test i
 2. Get explicit approval of Roman collection mappings, typography, section-band colour and official SVG.
 3. Implement and test real enquiry delivery, approved 360° assets and CAD-verified overlays.
 4. Run cross-device QA, security review, SEO and content-authorisation sign-off.
+
+## D — Verification and directive follow-through (2026-10-29, second pass)
+
+Run in the development container against a production build (`CI=true yarn build`):
+
+| Check | Result |
+|---|---|
+| `node scripts/check-publication-gates.cjs` | Pass (now also checks the 3D registry) |
+| `node frontend/scripts/check-i18n.mjs` (EN/TH key parity, in CI) | Pass |
+| `CI=true yarn build` | Pass |
+| `pytest -q tests/test_enquiries_access.py` | Pass |
+| `node frontend/scripts/site-check.mjs`: 15 directive routes + legal, legacy and internal routes × EN/TH × 375/768/1440 px — render, one h1, `lang`, overflow, console errors, "undefined" text, unnamed controls, axe WCAG 2 A/AA (no serious/critical), floor-plan exposure | Pass |
+
+Defects found and fixed:
+- `/collections/creston-i` … `creston-iv` rendered an empty page (fixed routes have no `:key`; the reference is now a prop).
+- Axe serious/critical: footer text contrast, unnamed menu button on phones, dimmed Experiences selector, small bronze status text.
+- Telephone number still in the enquiry meta description and error text despite `officialContactApproved: false`.
+
+Directive items implemented:
+- §05 Typography: DM Sans for interface/body (300/400/500), replacing Inter.
+- §04 Ivory: controlled A/B comparison at `/design/ivory` (internal, noindex, disallowed in robots.txt). The live token is unchanged.
+- §14 Location: "Khao Yai, Thailand", one landscape photograph, one Google Map of the Mu Si area that loads only on request; route steps, historical route map (asset deleted) and explanatory paragraphs removed.
+- §11 Experiences: `EXPERIENCE_3D` registry (`frontend/src/data/experiences.js`) with the required fields; entries stay inactive until verified, approved, permitted and gated.
+- §10 Claim register: `docs/CLAIM_REGISTER.md`.
+
+Still not done: archive audit of the five named ZIPs (not available in this environment), real-device and Safari/Firefox testing, performance measurement, CRESTON I–IV mapping, and every approval gate above.
