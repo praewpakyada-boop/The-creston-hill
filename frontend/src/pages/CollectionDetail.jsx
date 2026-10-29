@@ -40,9 +40,6 @@ export default function ResidenceDetail() {
   const next = RESIDENCES[(index + 1) % RESIDENCES.length];
   const renderings = [residence.exterior, ...residence.renderings];
   const photos = residence.photos;
-  // The lead photograph spans 4×2 of a six-column grid; leftovers that would leave a gap run in halves.
-  const rest = photos.length - 3;
-  const halves = rest % 3 === 1 ? 4 : rest % 3 === 2 ? 2 : 0;
 
   return (
     <div data-testid={`residence-${key}-page`}>
@@ -104,21 +101,16 @@ export default function ResidenceDetail() {
             <h2 className="display-lg mt-6">{r.photosTitle}</h2>
             <p className="lead mt-5">{r.photosNote}</p>
           </Reveal>
-          <div className="mt-14 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-6">
+          <div className="mt-14 grid gap-y-16 md:gap-y-24">
             {photos.map((p, i) => {
-              const lead = i === 0;
-              const half = !lead && i >= photos.length - halves;
-              const span = lead ? "sm:col-span-2 lg:col-span-4 lg:row-span-2" : half ? "lg:col-span-3" : "lg:col-span-2";
-              const aspect = lead ? "aspect-[4/3] lg:aspect-auto lg:h-full" : half ? "aspect-[4/3] lg:aspect-[16/9]" : "aspect-[4/3]";
               const caption = r.photoCaps[p.cap];
               return (
-                <Reveal key={p.src} delay={(i % 3) * 0.06} className={span}>
+                <Reveal key={p.src} delay={(i % 3) * 0.06} className="max-w-5xl">
                   <Tile
                     src={p.src}
                     caption={caption}
-                    aspect={aspect}
-                    className={lead ? "h-full" : ""}
-                    sizes={lead ? "(min-width: 1024px) 64vw, 100vw" : "(min-width: 1024px) 32vw, 50vw"}
+                    aspect="aspect-[16/10]"
+                    sizes="(min-width: 1024px) 70vw, 100vw"
                     onOpen={() => setOpen({ src: p.src, caption: `${data.type} · ${caption}` })}
                     testid={`residence-${key}-photo-${i}`}
                   />
@@ -136,7 +128,7 @@ export default function ResidenceDetail() {
             <h2 className="display-md mt-6">{data.type}</h2>
             <p className="lead mt-5">{r.renderingsNote}</p>
           </Reveal>
-          <div className={`mt-12 grid gap-5 sm:grid-cols-2 ${renderings.length % 2 ? "lg:grid-cols-3" : ""}`}>
+          <div className="mt-12 grid gap-y-16 md:gap-y-24">
             {renderings.map((src, i) => (
               <Reveal key={src} delay={(i % 3) * 0.06}>
                 <Tile

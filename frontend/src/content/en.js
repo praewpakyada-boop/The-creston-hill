@@ -31,7 +31,7 @@ const en = {
     next: "Next",
     call: "Call",
     write: "Email",
-    directions: "Search the area in Google Maps",
+    directions: "Open in Google Maps",
     enquire: "Private enquiry",
     bookVisit: "Arrange a private visit",
     rendering: "Architectural rendering — design stage, not as built",
@@ -48,7 +48,7 @@ const en = {
   home: {
     metaTitle: "The Creston Hill — A Private Estate in the Foothills of Khao Yai",
     metaDesc:
-      "A private, master-planned estate of approximately 200 rai in Mu Si, Pak Chong, near Khao Yai National Park — four architectural references, a separate land collection and a partnered Banyan Tree Residences development.",
+      "A landscape-led estate in Mu Si, Pak Chong, near Khao Yai National Park.",
     hero: {
       eyebrow: "Mu Si · Pak Chong · Khao Yai",
       lines: ["A private estate", "in the foothills", "of Khao Yai."],
@@ -64,7 +64,7 @@ const en = {
         "An estate composed around water, open lawns and the forested ridgelines of Khao Yai — with residences placed to answer the landscape rather than compete with it.",
     },
     facts: [
-      { value: "≈200", label: "rai in total" },
+      { value: "—", label: "Estate scale pending verification" },
       { value: "1", label: "central lagoon" },
       { value: "8", label: "planning zones" },
       { value: "4", label: "architectural references" },
@@ -117,7 +117,7 @@ const en = {
 
   estate: {
     metaTitle: "The Estate — The Creston Hill, Khao Yai",
-    metaDesc: "A master-planned estate of approximately 200 rai in Mu Si, Pak Chong, organised around a central lagoon near Khao Yai National Park.",
+    metaDesc: "A landscape-led estate in Mu Si, Pak Chong, near Khao Yai National Park.",
     hero: {
       eyebrow: "01 — The Estate",
       lines: ["Rooted in", "landscape."],
@@ -135,8 +135,8 @@ const en = {
     facts: [
       { label: "Location", value: "Ban Tha Maprang, Mu Si, Pak Chong, Nakhon Ratchasima 30130" },
       { label: "Setting", value: "Near the entrance to Khao Yai National Park" },
-      { label: "Total project area", value: "Approximately 200 rai" },
-      { label: "Residential area", value: "99 rai 2 ngan 3 sq wah" },
+      { label: "Total project area", value: "Pending CAD/GIS verification" },
+      { label: "Residential area", value: "Pending CAD/GIS verification" },
       { label: "Planning zones", value: "A, B, C, D, E-1, E-2, F and G" },
       { label: "Architectural references", value: "Creston A, B, C and D" },
     ],
@@ -367,7 +367,7 @@ const en = {
 
   legacy: {
     metaTitle: "Estate Legacy — The Creston Hill, Khao Yai",
-    metaDesc: "The Creston Hill: a master-planned estate of approximately 200 rai in Mu Si, Pak Chong, organised around a central lagoon, with completed residences photographed as built.",
+    metaDesc: "A landscape-led estate in Mu Si, Pak Chong, near Khao Yai National Park.",
     hero: {
       eyebrow: "01 — Estate Legacy",
       lines: ["Rooted in", "landscape."],
@@ -597,8 +597,8 @@ const en = {
       text: "The developer's archive masterplan sets out the estate's land plots by zone. It describes the estate as planned, not what is offered today.",
       items: [
         { label: "Planning zones", value: "A, B, C, D, E-1, E-2, F and G" },
-        { label: "Residential area", value: "99 rai 2 ngan 3 sq wah" },
-        { label: "Total project area", value: "Approximately 200 rai" },
+        { label: "Residential area", value: "Pending CAD/GIS verification" },
+        { label: "Total project area", value: "Pending CAD/GIS verification" },
       ],
       zonesLabel: "Planning zones",
       countNote: "Historical documents give different plot numbers. No plot count is published until the figures are reconciled and confirmed by the estate team.",
@@ -629,6 +629,7 @@ const en = {
       eyebrow: "The estate address",
       hint: "Zoom and move the map to explore the surroundings",
       note: "The map shows the Mu Si area for orientation only. It does not mark a visitor entrance. Arrival details are given by the estate team when your visit is confirmed.",
+      cta: "Request arrival details",
     },
     setting: {
       eyebrow: "The setting",

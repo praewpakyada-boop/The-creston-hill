@@ -6,6 +6,7 @@ import EnquiryForm, { INTERESTS } from "@/components/EnquiryForm";
 import NextLinks from "@/components/NextLinks";
 import { Reveal } from "@/components/motion";
 import { CONTACT } from "@/data/estate";
+import { PUBLICATION_GATES } from "@/data/publication";
 
 export default function Enquiry() {
   const { t } = useLanguage();
@@ -15,12 +16,13 @@ export default function Enquiry() {
   const initialInterest = INTERESTS.includes(asked) ? asked : "visit";
   usePageMeta(c.metaTitle, c.metaDesc, { image: "/assets/type-d-photo-arrival.webp" });
 
-  const details = [
+  const verifiedContact = PUBLICATION_GATES.officialContactApproved && PUBLICATION_GATES.developerLegalNameApproved;
+  const details = verifiedContact ? [
     { label: c.details.call, value: CONTACT.phone, href: `tel:${CONTACT.tel}`, testid: "contact-phone" },
     { label: c.details.write, value: CONTACT.email, href: `mailto:${CONTACT.email}`, testid: "contact-email" },
     { label: c.details.hours, value: t.common.hours, testid: "contact-hours" },
     { label: c.details.visit, value: c.details.address, testid: "contact-address" },
-  ];
+  ] : [];
 
   return (
     <div data-testid="enquiry-page">
@@ -28,6 +30,11 @@ export default function Enquiry() {
 
       <section className="container-x grid gap-16 pb-24 md:pb-36 lg:grid-cols-12 lg:gap-16" data-testid="contact-enquiry">
         <div className="lg:col-span-4">
+          {!verifiedContact && (
+            <p className="border-t border-walnut/12 py-6 text-sm leading-relaxed text-walnut-soft">
+              {t.nav.switchTo === "EN" ? "ช่องทางติดต่ออย่างเป็นทางการและนิติบุคคลอยู่ระหว่างการยืนยัน" : "Official contact information and the responsible legal entity are pending verification."}
+            </p>
+          )}
           <dl className="border-t border-walnut/12">
             {details.map((d) => (
               <div key={d.label} className="border-b border-walnut/12 py-6" data-testid={d.testid}>

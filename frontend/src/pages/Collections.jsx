@@ -18,9 +18,9 @@ export default function Collections() {
       <PageHero eyebrow={r.hero.eyebrow} lines={r.hero.lines} lead={r.hero.lead} testid="collections-hero" />
 
       <section className="container-x pb-20 md:pb-28">
-        <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2">
+        <div className="grid gap-y-20 md:gap-y-28">
           {RESIDENCES.map((res, i) => (
-            <Reveal key={res.key} delay={(i % 2) * 0.1} className={i % 2 ? "sm:mt-24" : ""}>
+            <Reveal key={res.key} delay={(i % 2) * 0.1} className="max-w-5xl">
               <ResidenceCard residence={res} aspect="aspect-[4/5]" sizes="(min-width: 640px) 45vw, 100vw" />
             </Reveal>
           ))}

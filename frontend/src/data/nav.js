@@ -11,7 +11,6 @@ export const SECTIONS = [
 
 // Earlier addresses, kept working as permanent redirects to their new destinations.
 export const MOVED = {
-  estate: "/legacy",
   residences: "/collections",
   amenities: "/lifestyles",
   experience: "/experiences",

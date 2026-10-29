@@ -39,11 +39,11 @@ export default function Lifestyles() {
       <PageHero eyebrow={a.hero.eyebrow} lines={a.hero.lines} lead={a.hero.lead} testid="amenities-hero" />
 
       <section className="container-x pb-24 md:pb-36">
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-y-20 md:gap-y-28">
           {a.gallery.map((g, i) => (
-            <Reveal as="figure" key={g.src} delay={i * 0.08} className={i === 1 ? "md:mt-20" : ""}>
-              <div className="aspect-[4/5] overflow-hidden bg-limestone">
-                <Img src={g.src} alt={g.cap} sizes="(min-width: 768px) 32vw, 100vw" className="h-full w-full object-cover" />
+            <Reveal as="figure" key={g.src} delay={i * 0.08} className="max-w-5xl">
+              <div className="aspect-[16/10] overflow-hidden bg-limestone">
+                <Img src={g.src} alt={g.cap} sizes="(min-width: 1024px) 70vw, 100vw" className="h-full w-full object-cover" />
               </div>
               <figcaption className="caption mt-3">{g.cap}</figcaption>
             </Reveal>

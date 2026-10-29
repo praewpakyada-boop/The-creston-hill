@@ -6,8 +6,6 @@ export const CONTACT = {
   phone: "080 777 3636",
   tel: "+66807773636",
   email: "info@thecrestonhill.com",
-  // Area search only: no verified visitor entrance is published, so the link drops no pin and plans no route.
-  maps: "https://www.google.com/maps/search/?api=1&query=Mu%20Si%2C%20Pak%20Chong%2C%20Nakhon%20Ratchasima",
   mapEmbed: "https://www.google.com/maps?q=Mu%20Si,%20Pak%20Chong%20District,%20Nakhon%20Ratchasima&output=embed",
   facebook: "https://www.facebook.com/share/1CL4gweMe2/",
 };

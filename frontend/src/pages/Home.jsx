@@ -6,6 +6,7 @@ import Img from "@/components/Img";
 import { Reveal } from "@/components/motion";
 import ResidenceCard from "@/components/ResidenceCard";
 import { CONTACT, IMG, RESIDENCES } from "@/data/estate";
+import { PUBLICATION_GATES } from "@/data/publication";
 
 // Direction A — "Timeless Estate": ivory and limestone grounds, editorial serif, framed photography.
 export default function Home({ preview = false }) {
@@ -33,7 +34,7 @@ export default function Home({ preview = false }) {
           <p className="mt-8 font-display text-[26px] font-light leading-[1.35] text-walnut sm:text-[34px] lg:text-[42px]">{h.intro.statement}</p>
           <span aria-hidden="true" className="mx-auto mt-12 block h-10 w-px bg-bronze/50" />
         </Reveal>
-        <dl className="mx-auto mt-12 grid max-w-5xl grid-cols-2 border-t border-walnut/12 md:grid-cols-4">
+        {PUBLICATION_GATES.cadastralGeometryApproved && <dl className="mx-auto mt-12 grid max-w-5xl grid-cols-2 border-t border-walnut/12 md:grid-cols-4">
           {h.facts.map((f, i) => (
             <Reveal
               key={f.label}
@@ -47,8 +48,8 @@ export default function Home({ preview = false }) {
               </dd>
             </Reveal>
           ))}
-        </dl>
-        <p className="mt-8 text-center text-xs text-walnut-muted">{t.common.sourceNote}</p>
+        </dl>}
+        {PUBLICATION_GATES.cadastralGeometryApproved && <p className="mt-8 text-center text-xs text-walnut-muted">{t.common.sourceNote}</p>}
       </section>
 
       {/* Estate vision */}
@@ -110,10 +111,10 @@ export default function Home({ preview = false }) {
             </Link>
           </Reveal>
         </div>
-        {/* Mobile: a swipeable row with the next card peeking; desktop: four columns. */}
-        <div className="mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:px-8 lg:mx-auto lg:grid lg:max-w-[1440px] lg:px-14 xl:px-20 lg:grid-cols-4 lg:gap-8 lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden">
+        {/* One dominant architectural photograph per section at every viewport. */}
+        <div className="container-x mt-14 grid gap-y-20 md:gap-y-28">
           {RESIDENCES.map((r, i) => (
-            <Reveal key={r.key} delay={i * 0.08} className="w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-auto">
+            <Reveal key={r.key} delay={i * 0.08} className="max-w-5xl">
               <ResidenceCard residence={r} />
             </Reveal>
           ))}
@@ -185,11 +186,13 @@ export default function Home({ preview = false }) {
             <Link to={to("/enquiry")} className="btn-solid" data-testid="home-enquiry-link">
               {h.enquiry.cta}
             </Link>
-            <a href={`tel:${CONTACT.tel}`} className="btn-line" data-testid="home-call-link">
-              {t.common.call} {CONTACT.phone}
-            </a>
+            {PUBLICATION_GATES.officialContactApproved && (
+              <a href={`tel:${CONTACT.tel}`} className="btn-line" data-testid="home-call-link">
+                {t.common.call} {CONTACT.phone}
+              </a>
+            )}
           </div>
-          <p className="mt-8 text-sm text-walnut-muted">{t.common.hours}</p>
+          {PUBLICATION_GATES.officialContactApproved && <p className="mt-8 text-sm text-walnut-muted">{t.common.hours}</p>}
         </Reveal>
       </section>
     </div>
