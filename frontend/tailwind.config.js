@@ -75,7 +75,7 @@ module.exports = {
       },
       fontFamily: {
         display: ['"Cormorant Garamond"', '"Noto Serif Thai"', 'serif'],
-        body: ['Inter', '"Noto Sans Thai"', 'system-ui', 'sans-serif']
+        body: ['"DM Sans"', '"Noto Sans Thai"', 'system-ui', 'sans-serif']
       },
       boxShadow: {
         soft: '0 24px 48px -12px rgba(47,36,29,0.06)',

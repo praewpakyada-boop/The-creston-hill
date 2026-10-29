@@ -8,6 +8,8 @@ import PanoramaViewer from "@/components/PanoramaViewer";
 import Img from "@/components/Img";
 import { Reveal, EASE } from "@/components/motion";
 import { IMG, RESIDENCES } from "@/data/estate";
+import { EXPERIENCE_3D, isActiveExperience } from "@/data/experiences";
+import { PUBLICATION_GATES } from "@/data/publication";
 
 // A walkthrough per architectural reference: photographs of a completed residence where they
 // exist, otherwise the design-stage renderings (always labelled as such).
@@ -50,6 +52,31 @@ export default function Experiences() {
           {x.status}
         </p>
       </PageHero>
+
+      <section className="container-x pb-24 md:pb-32" data-testid="experience-registry">
+        <Reveal className="max-w-2xl">
+          <p className="eyebrow">{x.gate.eyebrow}</p>
+          <h2 className="display-md mt-5">{x.gate.title}</h2>
+          <p className="lead mt-5">{x.gate.text}</p>
+        </Reveal>
+        <ul className="mt-10 border-t border-walnut/12">
+          {EXPERIENCE_3D.map((e) => {
+            const active = isActiveExperience(e, PUBLICATION_GATES.immersiveMediaVerified);
+            return (
+              <li key={e.id} className="flex min-h-[72px] flex-wrap items-center justify-between gap-4 border-b border-walnut/12 py-5" data-testid={`experience-3d-${e.id}`}>
+                <span className="font-display text-[26px] font-light leading-none">{e.label}</span>
+                {active ? (
+                  <a href={e.mediaReference} target="_blank" rel="noopener noreferrer" className="link-line">
+                    {x.gate.open}
+                  </a>
+                ) : (
+                  <span className="text-xs uppercase tracking-[0.16em] text-walnut-muted">{x.gate.pending}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       <section className="container-x pb-24 md:pb-32" data-testid="experience-references">
         <Reveal className="mb-10 max-w-2xl">

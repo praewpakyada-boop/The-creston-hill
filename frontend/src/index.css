@@ -47,14 +47,13 @@
     }
     body {
         @apply bg-porcelain text-walnut;
-        font-family: 'Inter', 'Noto Sans Thai', system-ui, sans-serif;
-        font-feature-settings: "ss01", "cv11";
+        font-family: 'DM Sans', 'Noto Sans Thai', system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         text-rendering: optimizeLegibility;
     }
     html[data-lang='th'] body {
-        font-family: 'Noto Sans Thai', 'Inter', system-ui, sans-serif;
+        font-family: 'Noto Sans Thai', 'DM Sans', system-ui, sans-serif;
         line-height: 1.75;
     }
     .font-display {

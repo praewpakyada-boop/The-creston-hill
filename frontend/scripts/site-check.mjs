@@ -18,7 +18,7 @@ const ROUTES = [
   "/", "/estate", "/legacy", "/masterplan", "/collections",
   "/collections/creston-i", "/collections/creston-ii", "/collections/creston-iii", "/collections/creston-iv",
   "/collections/land", "/experiences", "/lifestyles", "/partnered-developments", "/location", "/enquire",
-  "/privacy", "/terms", "/enquiry", "/collections/a",
+  "/privacy", "/terms", "/enquiry", "/collections/a", "/design/ivory",
 ];
 const VIEWPORTS = [
   { name: "phone", width: 375, height: 812 },

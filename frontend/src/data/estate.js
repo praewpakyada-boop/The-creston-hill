@@ -26,7 +26,6 @@ export const IMG = {
   lake: "/assets/estate-lake.webp",
   lakeside: "/assets/estate-lakeside.webp",
   masterplan: "/assets/masterplan.webp",
-  routeMap: "/assets/route-map.webp",
   dining: "/assets/lifestyle-private-dining.webp",
 };
 

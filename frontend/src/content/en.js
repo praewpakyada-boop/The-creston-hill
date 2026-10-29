@@ -499,6 +499,13 @@ const en = {
       honesty:
         "This is a wide-angle photograph, not a 360° capture. No 360° imagery of the estate has been supplied yet; interactive 360° tours will be added only when verified 360° material is available.",
     },
+    gate: {
+      eyebrow: "Verified 3D experiences",
+      title: "Opened only when authenticated.",
+      text: "A 3D or 360° experience appears here only once an original capture of that collection has been verified and approved. Until then, the walkthrough below shows the existing photographs and design-stage renderings.",
+      pending: "Awaiting verified capture",
+      open: "Open the experience",
+    },
     walk: {
       eyebrow: "Walkthrough",
       title: "A walk through",
@@ -512,7 +519,7 @@ const en = {
 
   contact: {
     metaTitle: "Enquiry — The Creston Hill, Khao Yai",
-    metaDesc: "Send a private enquiry or arrange a visit to The Creston Hill in Mu Si, Pak Chong, Nakhon Ratchasima. Telephone 080 777 3636.",
+    metaDesc: "Send a private enquiry or arrange a visit to The Creston Hill in Mu Si, Pak Chong, Nakhon Ratchasima.",
     hero: {
       eyebrow: "07 — Enquiry",
       lines: ["Begin with a", "conversation."],
@@ -564,20 +571,7 @@ const en = {
       successText: "Your enquiry has reached the estate team. An appointment is confirmed only when the team replies to you directly.",
       another: "Send another enquiry",
       failTitle: "Your enquiry could not be sent.",
-      failText: "Please try again in a moment, or call the estate team on 080 777 3636.",
-    },
-    location: {
-      eyebrow: "Getting here",
-      title: "The road to Mu Si.",
-      steps: [
-        "From Bangkok, take Highway 1 (Phahonyothin Road) north toward Saraburi.",
-        "Continue on Mittraphap Road (Highway 2) toward Pak Chong, or use the M6 motorway sections where open.",
-        "Leave at the Pak Chong interchange toward Khao Yai.",
-        "Follow Kudkla–Thamaprang Road into the Mu Si valley.",
-      ],
-      note: "Regional route, based on the developer's historical route map. It leads to the Mu Si valley, not to an entrance — the estate team gives arrival details with each confirmed appointment.",
-      mapTitle: "Map — Mu Si, Pak Chong",
-      routeCaption: "Historical route map from the developer's brochure",
+      failText: "Please try again in a moment.",
     },
   },
 
@@ -619,25 +613,21 @@ const en = {
 
   location: {
     metaTitle: "Location — The Creston Hill, Khao Yai",
-    metaDesc: "The Creston Hill is at 555 Moo 3, Ban Tha Maprang, Mu Si, Pak Chong, Nakhon Ratchasima — in the Khao Yai foothills. Map, route and private visits.",
+    metaDesc: "The Creston Hill lies in the Mu Si valley, Pak Chong, in the foothills of Khao Yai, Thailand. Area map and private visits by appointment.",
     hero: {
       eyebrow: "06 — Location",
-      lines: ["A distinctive address", "in Khao Yai."],
-      lead: "In the Mu Si valley, Pak Chong, in the foothills of Khao Yai.",
+      lines: ["Khao Yai,", "Thailand."],
+      lead: "In the Mu Si valley, Pak Chong, Nakhon Ratchasima — among the forested ridgelines of the Khao Yai foothills.",
+      caption: "The estate lagoon",
     },
     map: {
-      eyebrow: "The estate address",
-      hint: "Zoom and move the map to explore the surroundings",
+      eyebrow: "The Mu Si area",
+      title: "Google Map — Mu Si, Pak Chong, Nakhon Ratchasima",
+      hint: "Zoom and move the map to explore the area",
+      load: "Show the map",
+      consent: "The map is provided by Google and loads only when you choose to show it. Google may set cookies and receive your IP address.",
       note: "The map shows the Mu Si area for orientation only. It does not mark a visitor entrance. Arrival details are given by the estate team when your visit is confirmed.",
       cta: "Request arrival details",
-    },
-    setting: {
-      eyebrow: "The setting",
-      title: "Nature, privacy and retreat.",
-      paragraphs: [
-        "The estate lies in the Mu Si valley, between forested ridgelines, near the entrance to Khao Yai National Park.",
-        "Khao Yai National Park is part of the Dong Phayayen–Khao Yai Forest Complex, inscribed on the UNESCO World Heritage List in 2005.",
-      ],
     },
     visit: {
       eyebrow: "Private arrangements",
