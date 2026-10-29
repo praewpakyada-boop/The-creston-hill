@@ -26,8 +26,8 @@ is either absent from the site or shown with an explicit caveat.
 | Location | Ban Tha Maprang, Mu Si, Pak Chong, Nakhon Ratchasima 30130 | S2, S6 |
 | Total project area | approx. 200 rai | S2 p.18 |
 | Residential area | 99 rai 2 ngan 3 sq wah | S2 p.18 |
-| Land plots | 57 | S2 p.19, S5 |
-| Zones and plot counts | A 8 · B 5 · C 5 · D 7 · E-1 6 · E-2 4 · F 7 · G 15 (= 57) | S5 (counted from the plan) |
+| Land plots | 57 on the archive plan — **withdrawn from public copy** pending reconciliation with "34 remaining" | S2 p.19, S5 |
+| Zones and plot labels | Zones A–G with printed plot labels; per-zone counts (A 8 · B 5 · C 5 · D 7 · E-1 6 · E-2 4 · F 7 · G 15) **not published** | S5 (counted from the plan) |
 | Recreational parks | shown between zones | S5 |
 | Type A | Ref. 5406 · 635 sq m · two storeys | S1, S2 |
 | Type B | Ref. 5405 · 600 sq m · single storey | S1, S2 |
@@ -68,7 +68,7 @@ is either absent from the site or shown with an explicit caveat.
 9. **LINE official account** — not shown until a real account is supplied.
 10. **360° material** — none supplied. The 360° Experiences page labels every walkthrough "Not a 360° tour" and states that no verified capture exists. Interactive tours need verified 2:1 equirectangular panoramas.
 11. **Aerial visualisation** (`/assets/estate-aerial.webp`) — the owner-supplied illustration with the Banyan Tree Residences, The Creston Hill and Veya labels and The Creston Hill outline burned in. It is shown as "Illustrative visualisation". The outline is indicative, not a survey, title or subdivision plan. No boundary is drawn for Banyan Tree Residences or Veya. The v7 package's polygons were not used, because its own README says they are unverified and that their hotspots should stay off until the plan is checked.
-12. **Land Plot Sale** — which plots are offered, boundaries, tenure and price. The page states only archive facts (57 plots, 8 zones, residential area) and sends everything else to private enquiry.
+12. **Land Plot Sale** — which plots are offered, boundaries, tenure and price. The page states only archive facts (zones and residential area, no plot count) and sends everything else to private enquiry.
 13. **Veya** — shown for orientation only; any relationship to The Creston Hill must be confirmed before it is described.
 14. **Visitor entrance** — the Location map marks the estate address and says it is not a confirmed visitor entrance.
 
@@ -78,6 +78,26 @@ is either absent from the site or shown with an explicit caveat.
 - Earlier addresses redirect, keeping their query: `/estate`, `/residences`, `/residences/:key`, `/amenities`, `/experience` and `/contact`.
 - Residence Types A–D are presented as **Creston A–D architectural references**.
 - **Floor plans are not public.** The plan images were deleted from `public/assets`, the image manifest, the residence pages and the Private Access API response. Each reference page offers "Request floor plans" through the enquiry form.
+
+## Owner decisions applied (28 Oct 2026)
+
+| # | Decision | How the site follows it |
+| --- | --- | --- |
+| 1 | Aerial masterplan: keep the warm aerial; conceptual highlighting only | The supplied aerial is used unaltered and labelled "Illustrative visualisation". Selecting a destination zooms to it. No polygon is presented as a boundary. |
+| 2 | Land: Creston A–D and Land Plot Sale stay distinct; no unverified availability, ownership, title, price or counts | All plot counts are removed from public copy, the zone explorer and the concierge. This includes the archive "57", until it is reconciled with the "34 remaining plots" in historical documents. The Land page says why no count is shown. |
+| 3 | Veya is a contextual landmark only | Masterplan copy states its inclusion implies no access, affiliation or offer. The concierge is told the same. |
+| 4 | Arrival stays enquiry-led | "Open in Google Maps" directions links are removed (Location, Enquiry, footer). The map shows the Mu Si area and says it marks no entrance. Route steps are labelled regional and lead to "Request arrival details". |
+| 5 | Quality gates | See the PR checklist: CI, responsive checks, EN/TH parity, asset integrity, content review. |
+| 6 | Brand lock | Logo files and the palette are unchanged by this work. |
+| 7 | Public restrictions | No floor plans, no financial figures, no national-park links, and no 360° photography claims. No 3D scene is published (the generic v7.1 scene was removed at the owner's request). |
+
+## Pending factual approvals (separate from implementation)
+
+- **Plot count reconciliation:** 57 (archive masterplan) vs 34 remaining (historical documentation).
+- **Authorised visitor access point** and estate correspondence address.
+- **Original approved logo vector.** The site's `/assets/brand/*.png` are rasters derived from the supplied artwork; replace them with the approved master without altering geometry.
+- **3D scene:** the v7.1 generic Type A scene was removed at the owner's request (28 Oct). A 3D view returns only when a model is built from approved Creston drawings and its publication is approved.
+- **Veya:** confirm it may be named on the site.
 
 ## Known limitations
 

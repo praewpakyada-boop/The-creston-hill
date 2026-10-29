@@ -33,9 +33,9 @@ export default function Location() {
               <p className="mt-3 text-xs leading-relaxed text-walnut-muted">{l.map.note}</p>
             </div>
             <div className="md:col-span-4 md:text-right">
-              <a href={CONTACT.maps} target="_blank" rel="noopener noreferrer" className="btn-line" data-testid="location-maps-link">
-                {t.common.directions} ↗
-              </a>
+              <Link to={to("/enquiry?interest=visit")} className="btn-line" data-testid="location-arrival-link">
+                {l.map.cta}
+              </Link>
             </div>
           </div>
         </div>

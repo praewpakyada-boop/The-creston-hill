@@ -35,23 +35,17 @@ export const IMG = {
   dining: "/assets/lifestyle-private-dining.webp",
 };
 
-export const ESTATE_FACTS = {
-  rai: "≈200",
-  plots: 57,
-  zones: 8,
-  types: 4,
-};
-
-// Zones and plot labels as printed on the archive masterplan (57 plots in total).
+// Zones and plot labels as printed on the archive masterplan. Plot counts are not published:
+// historical documents disagree, see docs/CONTENT_REVIEW.md.
 export const ZONES = [
-  { key: "a", label: "A", plots: 8, range: "A1–A8" },
-  { key: "b", label: "B", plots: 5, range: "B1–B5" },
-  { key: "c", label: "C", plots: 5, range: "C1–C5" },
-  { key: "d", label: "D", plots: 7, range: "D1–D7" },
-  { key: "e1", label: "E-1", plots: 6, range: "E1-1–E1-6" },
-  { key: "e2", label: "E-2", plots: 4, range: "E2-1–E2-4" },
-  { key: "f", label: "F", plots: 7, range: "F1–F7" },
-  { key: "g", label: "G", plots: 15, range: "G1-1–G3-5" },
+  { key: "a", label: "A", range: "A1–A8" },
+  { key: "b", label: "B", range: "B1–B5" },
+  { key: "c", label: "C", range: "C1–C5" },
+  { key: "d", label: "D", range: "D1–D7" },
+  { key: "e1", label: "E-1", range: "E1-1–E1-6" },
+  { key: "e2", label: "E-2", range: "E2-1–E2-4" },
+  { key: "f", label: "F", range: "F1–F7" },
+  { key: "g", label: "G", range: "G1-1–G3-5" },
 ];
 
 const photo = (t, name, cap) => ({ src: `/assets/type-${t}-photo-${name}.webp`, cap });
