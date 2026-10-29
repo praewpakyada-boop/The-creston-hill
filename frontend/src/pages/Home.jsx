@@ -86,11 +86,11 @@ export default function Home({ preview = false }) {
               </Link>
             </Reveal>
             <Reveal as="figure" delay={0.15} className="lg:col-span-8">
-              <Link to={to("/masterplan")} className="group relative block aspect-[1672/941] overflow-hidden bg-limestone" data-testid="home-aerial-link">
-                <Img src={IMG.estateAerial} alt={t.masterplan.aerial.alt} sizes="(min-width: 1024px) 64vw, 100vw" className="h-full w-full object-cover transition-transform duration-[1600ms] ease-estate group-hover:scale-[1.03]" />
+              <Link to={to("/masterplan")} className="group relative block aspect-[16/9] overflow-hidden bg-limestone" data-testid="home-aerial-link">
+                <Img src={IMG.aerialClean} alt={h.hero.alt} sizes="(min-width: 1024px) 64vw, 100vw" className="h-full w-full object-cover transition-transform duration-[1600ms] ease-estate group-hover:scale-[1.03]" />
                 <span className="absolute left-3 top-3 bg-porcelain/90 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-walnut-soft">{t.masterplan.aerial.badge}</span>
               </Link>
-              <figcaption className="caption mt-3">{t.masterplan.aerial.caption}</figcaption>
+              <figcaption className="caption mt-3">{h.hero.aerialCaption}</figcaption>
             </Reveal>
           </div>
         </div>

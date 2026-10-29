@@ -2,6 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
+/* The Creston Hill semantic design tokens: canonical values from the approved brand palette (see the
+   Design System artifact), written as RGB channels so Tailwind opacity modifiers work. Components reach
+   them through the Tailwind colour names in tailwind.config.js, so a value changes here once. */
+@layer base {
+    :root {
+        /* Brand */
+        --tch-parchment: 247 243 232; /* Warm Parchment: page ground */
+        --tch-espresso: 53 23 18; /* Deep Espresso: brand ink */
+        --tch-bronze: 136 112 65; /* Heritage Bronze: accent, rules, large text only */
+        --tch-ivory: 242 236 205; /* Creston Ivory: alternate section ground */
+        /* Semantic roles */
+        --tch-ground: var(--tch-parchment);
+        --tch-surface: 252 249 243;
+        --tch-surface-sunken: 232 225 212;
+        --tch-ink: var(--tch-espresso);
+        --tch-ink-soft: 91 74 62;
+        --tch-ink-small: 104 91 81; /* small text where bronze/taupe fail 4.5:1 */
+        --tch-accent: var(--tch-bronze);
+        --tch-accent-soft: 184 164 125;
+        --tch-champagne: 220 203 174;
+        --tch-sand: 194 175 144;
+        --tch-line: 222 211 195;
+        --tch-focus: var(--tch-bronze);
+        /* Type */
+        --tch-font-display: "Cormorant Garamond", "Noto Serif Thai", Georgia, serif;
+        --tch-font-body: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+        --tch-font-thai: "Noto Sans Thai", "Inter", system-ui, sans-serif;
+    }
+}
+
+
 @layer base {
     :root {
         --background: 43 45% 97%;
@@ -47,18 +78,17 @@
     }
     body {
         @apply bg-porcelain text-walnut;
-        font-family: 'Inter', 'Noto Sans Thai', system-ui, sans-serif;
-        font-feature-settings: "ss01", "cv11";
+        font-family: var(--tch-font-body);
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         text-rendering: optimizeLegibility;
     }
     html[data-lang='th'] body {
-        font-family: 'Noto Sans Thai', 'Inter', system-ui, sans-serif;
+        font-family: var(--tch-font-thai);
         line-height: 1.75;
     }
     .font-display {
-        font-family: 'Cormorant Garamond', 'Noto Serif Thai', serif;
+        font-family: var(--tch-font-display);
     }
     html[data-lang='th'] .font-display {
         font-family: 'Noto Serif Thai', 'Cormorant Garamond', serif;
@@ -66,14 +96,14 @@
         line-height: 1.3;
     }
     ::selection {
-        background: #DCCBAE;
-        color: #2F241D;
+        background: rgb(var(--tch-champagne));
+        color: rgb(var(--tch-ink));
     }
     img {
         @apply select-none;
     }
     :focus-visible {
-        outline: 1px solid #8A6A43;
+        outline: 2px solid rgb(var(--tch-focus));
         outline-offset: 3px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -96,6 +126,13 @@
     }
     .eyebrow {
         @apply text-[10.5px] font-medium uppercase tracking-[0.32em] text-walnut-muted;
+    }
+    /* Page openings: a short bronze hairline above the eyebrow (champagne over photography). */
+    .eyebrow-rule {
+        @apply before:mb-6 before:block before:h-px before:w-16 before:bg-bronze before:content-[''];
+    }
+    .eyebrow-rule-light {
+        @apply before:bg-champagne;
     }
     html[data-lang='th'] .eyebrow {
         @apply text-xs tracking-[0.08em];

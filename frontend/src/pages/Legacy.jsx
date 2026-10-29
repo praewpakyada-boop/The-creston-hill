@@ -3,6 +3,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import PageHero from "@/components/PageHero";
 import Img from "@/components/Img";
+import FrameSequence from "@/components/FrameSequence";
 import NextLinks from "@/components/NextLinks";
 import { Reveal } from "@/components/motion";
 import { IMG } from "@/data/estate";
@@ -12,12 +13,11 @@ export default function Legacy() {
   const { t, to } = useLanguage();
   const e = t.estate;
   const l = t.legacy;
-  const [lead, ...gallery] = l.gallery;
-  usePageMeta(l.metaTitle, l.metaDesc, { image: IMG.lake });
+  usePageMeta(l.metaTitle, l.metaDesc, { image: IMG.legacy });
 
   return (
     <div data-testid="legacy-page">
-      <PageHero image={IMG.lake} eyebrow={l.hero.eyebrow} lines={l.hero.lines} lead={l.hero.lead} caption={t.home.vision.caption} testid="legacy-hero" />
+      <PageHero image={IMG.legacy} imagePosition="object-bottom" eyebrow={l.hero.eyebrow} lines={l.hero.lines} lead={l.hero.lead} caption={l.hero.caption} testid="legacy-hero" />
 
       <section className="container-x grid gap-10 py-24 md:py-36 lg:grid-cols-12 lg:gap-16" data-testid="legacy-philosophy">
         <Reveal className="lg:col-span-5">
@@ -72,22 +72,9 @@ export default function Legacy() {
             <p className="lead">{l.built.text}</p>
           </Reveal>
         </div>
-        <Reveal as="figure" className="mt-16" data-testid="legacy-panorama">
-          <div className="aspect-[16/9] overflow-hidden bg-limestone md:aspect-[2.5/1]">
-            <Img src={lead.src} alt={lead.cap} className="h-full w-full object-cover" />
-          </div>
-          <figcaption className="container-x caption mt-3">{lead.cap}</figcaption>
+        <Reveal className="mt-16">
+          <FrameSequence frames={l.gallery} label={l.built.title} testid="legacy-panorama" />
         </Reveal>
-        <div className="container-x mt-16 grid gap-x-5 gap-y-10 sm:grid-cols-2">
-          {gallery.map((g, i) => (
-            <Reveal as="figure" key={g.src} delay={(i % 2) * 0.1} className={i % 2 ? "sm:mt-16" : ""}>
-              <div className="aspect-[4/3] overflow-hidden bg-limestone">
-                <Img src={g.src} alt={g.cap} sizes="(min-width: 640px) 48vw, 100vw" className="h-full w-full object-cover" />
-              </div>
-              <figcaption className="caption mt-3">{g.cap}</figcaption>
-            </Reveal>
-          ))}
-        </div>
       </section>
 
       <section className="container-x pb-24 md:pb-36" data-testid="legacy-components">

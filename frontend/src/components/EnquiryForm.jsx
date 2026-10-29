@@ -145,7 +145,7 @@ export default function EnquiryForm({ initialInterest = "visit" }) {
             onChange={set("consent")}
             aria-invalid={!!errors.consent}
             aria-describedby={describedBy("consent")}
-            className="mt-0.5 h-5 w-5 shrink-0 accent-[#2F241D]"
+            className="mt-0.5 h-5 w-5 shrink-0 accent-walnut"
             data-testid="enquiry-consent-checkbox"
           />
           <span>

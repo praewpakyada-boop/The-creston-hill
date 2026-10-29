@@ -152,7 +152,7 @@ export default function MasterplanExplorer({ compact = false, onOpenFull }) {
                   aria-pressed={active === z.key}
                   className={`group flex w-full items-baseline transition-colors duration-300 ${
                     compact ? "flex-col gap-1 px-3 py-4 text-left" : "justify-between gap-4 py-4 text-left"
-                  } ${on ? "text-bronze" : "text-walnut hover:text-bronze"}`}
+                  } ${on ? "text-walnut" : "text-walnut-soft hover:text-walnut"}`}
                   data-testid={`zone-${z.key}-button`}
                 >
                   <span className="flex items-baseline gap-3">
@@ -160,7 +160,8 @@ export default function MasterplanExplorer({ compact = false, onOpenFull }) {
                     <span className={`font-display ${compact ? "text-2xl" : "text-3xl"} font-light`}>{z.label}</span>
                   </span>
                   <span className={`${compact ? "text-[11px]" : "text-right text-sm"} text-walnut-muted`}>
-                    {z.range}
+                    {z.plots} {e.plots}
+                    {!compact && <span className="block text-xs text-walnut-muted">{z.range}</span>}
                   </span>
                 </button>
               </li>
