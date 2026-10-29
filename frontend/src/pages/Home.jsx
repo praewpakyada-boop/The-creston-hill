@@ -110,10 +110,10 @@ export default function Home({ preview = false }) {
             </Link>
           </Reveal>
         </div>
-        {/* Mobile: a swipeable row with the next card peeking; desktop: four columns. */}
-        <div className="mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:px-8 lg:mx-auto lg:grid lg:max-w-[1440px] lg:px-14 xl:px-20 lg:grid-cols-4 lg:gap-8 lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden">
+        {/* One dominant architectural photograph per section at every viewport. */}
+        <div className="container-x mt-14 grid gap-y-20 md:gap-y-28">
           {RESIDENCES.map((r, i) => (
-            <Reveal key={r.key} delay={i * 0.08} className="w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-auto">
+            <Reveal key={r.key} delay={i * 0.08} className="max-w-5xl">
               <ResidenceCard residence={r} />
             </Reveal>
           ))}

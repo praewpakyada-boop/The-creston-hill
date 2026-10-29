@@ -7,7 +7,7 @@ import PageHero from "@/components/PageHero";
 import PanoramaViewer from "@/components/PanoramaViewer";
 import Img from "@/components/Img";
 import { Reveal, EASE } from "@/components/motion";
-import { IMG, RESIDENCES, coverOf } from "@/data/estate";
+import { IMG, RESIDENCES } from "@/data/estate";
 
 // A walkthrough per architectural reference: photographs of a completed residence where they
 // exist, otherwise the design-stage renderings (always labelled as such).
@@ -59,7 +59,6 @@ export default function Experiences() {
         </Reveal>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {RESIDENCES.map((r) => {
-            const cover = coverOf(r);
             const on = r.key === ref;
             return (
               <li key={r.key}>
@@ -70,11 +69,7 @@ export default function Experiences() {
                   className={`group block w-full text-left outline-offset-4 ${on ? "" : "opacity-80 hover:opacity-100"}`}
                   data-testid={`experience-ref-${r.key}`}
                 >
-                  <span className="relative block aspect-[4/3] overflow-hidden bg-limestone">
-                    <Img src={cover.src} alt="" sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw" className="h-full w-full object-cover transition-transform duration-[1600ms] ease-estate group-hover:scale-[1.04]" />
-                    <span className="absolute left-3 top-3 bg-porcelain/90 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-walnut-soft">{x.refs.badge}</span>
-                  </span>
-                  <span className={`mt-4 flex items-baseline justify-between gap-4 border-b pb-3 ${on ? "border-bronze" : "border-walnut/12"}`}>
+                  <span className={`flex min-h-[80px] items-baseline justify-between gap-4 border-b py-6 ${on ? "border-bronze" : "border-walnut/12"}`}>
                     <span className="font-display text-[26px] font-light leading-none">{t.residencesData[r.key].type}</span>
                     <span className="text-xs uppercase tracking-[0.16em] text-walnut-muted">{r.photos.length ? x.refs.photos : x.refs.renderings}</span>
                   </span>
