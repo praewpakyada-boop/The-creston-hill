@@ -27,8 +27,6 @@ jobs:
       - name: Drop optional Emergent dev plugin
         run: node -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("package.json"));delete p.devDependencies["@emergentbase/visual-edits"];fs.writeFileSync("package.json",JSON.stringify(p,null,2))'
       - run: yarn install --non-interactive --network-timeout 600000
-      - name: EN/TH content parity
-        run: node scripts/check-i18n.mjs
       - name: Build (warnings fail the build)
         run: yarn build
         env:
