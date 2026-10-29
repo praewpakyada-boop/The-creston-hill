@@ -7,6 +7,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const assets = path.join(root, "frontend", "public", "assets");
 const gateFile = path.join(root, "frontend", "src", "data", "publication.js");
+const publicHtml = fs.readFileSync(path.join(root, "frontend", "public", "index.html"), "utf8");
 let errors = [];
 
 function walk(dir) {
@@ -21,6 +22,9 @@ for (const file of walk(assets)) {
   if (/floor[-_ ]?plans?|residential[-_ ]?plans?|unit[-_ ]?plans?/i.test(path.basename(file))) {
     errors.push("Possible public residential floor plan: " + path.relative(root, file));
   }
+}
+for (const pattern of [/57\s+land\s+plots/i, /approximately\s+200\s+rai/i, /555\s+Moo\s+3/i, /"telephone"\s*:/i]) {
+  if (pattern.test(publicHtml)) errors.push("Unverified public HTML/SEO claim matches " + pattern);
 }
 const config = fs.readFileSync(gateFile, "utf8");
 for (const name of [
