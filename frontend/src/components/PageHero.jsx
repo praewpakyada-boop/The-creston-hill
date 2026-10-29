@@ -8,7 +8,7 @@ import { useOverlayHeader } from "@/components/HeaderTone";
  * Page opening. With `image`: a full-bleed photograph with light type over a walnut
  * shade (the header switches to light). Without: a typographic opening on porcelain.
  */
-export default function PageHero({ eyebrow, lines, lead, image, imagePosition = "object-center", caption, children, height = "tall", testid = "page-hero" }) {
+export default function PageHero({ eyebrow, lines, lead, image, caption, children, height = "tall", testid = "page-hero" }) {
   useOverlayHeader(Boolean(image));
   const ref = useRef(null);
   const reduce = useReducedMotion();
@@ -19,7 +19,7 @@ export default function PageHero({ eyebrow, lines, lead, image, imagePosition = 
     return (
       <section className="container-x pb-14 pt-36 md:pb-20 md:pt-48 lg:pt-56" data-testid={testid}>
         <Reveal>
-          <p className="eyebrow eyebrow-rule">{eyebrow}</p>
+          <p className="eyebrow">{eyebrow}</p>
         </Reveal>
         <h1 className="display-xl mt-7 max-w-5xl text-walnut">
           <Lines lines={lines} />
@@ -41,14 +41,14 @@ export default function PageHero({ eyebrow, lines, lead, image, imagePosition = 
       data-testid={testid}
     >
       <motion.div style={{ y }} className="absolute inset-0 will-change-transform">
-        <Img src={image} alt="" priority className={`h-full w-full animate-slow-zoom object-cover ${imagePosition}`} />
+        <Img src={image} alt="" priority className="h-full w-full animate-slow-zoom object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-walnut/80 via-walnut/25 to-walnut/10" />
         <div className="absolute inset-0 bg-gradient-to-r from-walnut/40 via-transparent to-transparent" />
       </motion.div>
 
       <div className="container-x relative pb-14 pt-40 text-porcelain md:pb-20">
         <motion.p
-          className="eyebrow eyebrow-rule eyebrow-rule-light !text-porcelain/80"
+          className="eyebrow !text-porcelain/80"
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2, ease: EASE, delay: 0.15 }}
