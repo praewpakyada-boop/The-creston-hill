@@ -84,7 +84,7 @@ function LocaleSite({ lang }) {
                 <Route path="collections" element={<Collections />} />
                 <Route path="collections/land" element={<LandPlots />} />
                 {["creston-i", "creston-ii", "creston-iii", "creston-iv"].map((name) => (
-                  <Route key={name} path={`collections/${name}`} element={<CollectionPending />} />
+                  <Route key={name} path={`collections/${name}`} element={<CollectionPending reference={name} />} />
                 ))}
                 <Route path="collections/:key" element={<CollectionDetail />} />
                 <Route path="experiences" element={<Experiences />} />

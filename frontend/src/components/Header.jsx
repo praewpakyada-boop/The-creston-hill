@@ -89,7 +89,7 @@ export default function Header() {
               className={`group inline-flex min-h-[44px] items-center gap-3 pl-3 text-[11px] font-medium uppercase tracking-[0.22em] ${light ? "text-porcelain" : "text-walnut"}`}
               data-testid="header-menu-button"
             >
-              <span className="hidden sm:inline xl:sr-only">{t.nav.menu}</span>
+              <span className="sr-only sm:not-sr-only xl:sr-only">{t.nav.menu}</span>
               <span aria-hidden="true" className="flex w-7 flex-col gap-[7px]">
                 <span className="h-px w-full bg-current transition-transform duration-500 group-hover:translate-x-1" />
                 <span className="h-px w-2/3 bg-current transition-[width] duration-500 group-hover:w-full" />

@@ -45,7 +45,7 @@ export default function Experiences() {
   return (
     <div data-testid="experience-page">
       <PageHero eyebrow={x.hero.eyebrow} lines={x.hero.lines} lead={x.hero.lead} testid="experience-hero">
-        <p className="mt-10 inline-flex items-center gap-3 border border-bronze/40 px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-bronze" data-testid="experience-status">
+        <p className="mt-10 inline-flex items-center gap-3 border border-bronze/40 px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-walnut-muted" data-testid="experience-status">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-bronze" />
           {x.status}
         </p>
@@ -66,7 +66,7 @@ export default function Experiences() {
                   type="button"
                   onClick={() => choose(r.key)}
                   aria-pressed={on}
-                  className={`group block w-full text-left outline-offset-4 ${on ? "" : "opacity-80 hover:opacity-100"}`}
+                  className={`group block w-full text-left outline-offset-4 ${on ? "text-walnut" : "text-walnut-soft hover:text-walnut"}`}
                   data-testid={`experience-ref-${r.key}`}
                 >
                   <span className={`flex min-h-[80px] items-baseline justify-between gap-4 border-b py-6 ${on ? "border-bronze" : "border-walnut/12"}`}>

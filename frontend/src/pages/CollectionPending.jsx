@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import PageHero from "@/components/PageHero";
@@ -13,8 +13,8 @@ const REFERENCES = Object.freeze({
   "creston-iv": "CRESTON IV",
 });
 
-export default function CollectionPending() {
-  const { key } = useParams();
+// The routes are fixed paths (no URL parameter), so App.js passes the reference in.
+export default function CollectionPending({ reference: key }) {
   const { lang, to } = useLanguage();
   const title = REFERENCES[key];
   // App.jsx only creates the four explicit routes. No unknown keys are accepted.
