@@ -34,7 +34,7 @@ export default function Home({ preview = false }) {
           <p className="mt-8 font-display text-[26px] font-light leading-[1.35] text-walnut sm:text-[34px] lg:text-[42px]">{h.intro.statement}</p>
           <span aria-hidden="true" className="mx-auto mt-12 block h-10 w-px bg-bronze/50" />
         </Reveal>
-        <dl className="mx-auto mt-12 grid max-w-5xl grid-cols-2 border-t border-walnut/12 md:grid-cols-4">
+        {PUBLICATION_GATES.cadastralGeometryApproved && <dl className="mx-auto mt-12 grid max-w-5xl grid-cols-2 border-t border-walnut/12 md:grid-cols-4">
           {h.facts.map((f, i) => (
             <Reveal
               key={f.label}
@@ -48,8 +48,8 @@ export default function Home({ preview = false }) {
               </dd>
             </Reveal>
           ))}
-        </dl>
-        <p className="mt-8 text-center text-xs text-walnut-muted">{t.common.sourceNote}</p>
+        </dl>}
+        {PUBLICATION_GATES.cadastralGeometryApproved && <p className="mt-8 text-center text-xs text-walnut-muted">{t.common.sourceNote}</p>}
       </section>
 
       {/* Estate vision */}

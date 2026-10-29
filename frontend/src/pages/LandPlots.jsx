@@ -6,6 +6,7 @@ import Img from "@/components/Img";
 import NextLinks from "@/components/NextLinks";
 import { Reveal } from "@/components/motion";
 import { IMG, ZONES } from "@/data/estate";
+import { PUBLICATION_GATES } from "@/data/publication";
 
 // Land Plot Sale: a collection of its own, separate from the Creston A–D architectural references.
 export default function LandPlots() {
@@ -31,7 +32,7 @@ export default function LandPlots() {
         <figcaption className="caption mt-3">{l.caption}</figcaption>
       </Reveal>
 
-      <section className="container-x grid gap-12 py-24 md:py-36 lg:grid-cols-12 lg:gap-16" data-testid="land-facts">
+      {PUBLICATION_GATES.cadastralGeometryApproved ? <section className="container-x grid gap-12 py-24 md:py-36 lg:grid-cols-12 lg:gap-16" data-testid="land-facts">
         <Reveal className="lg:col-span-5">
           <p className="eyebrow">{l.facts.eyebrow}</p>
           <h2 className="display-lg mt-6">{l.facts.title}</h2>
@@ -61,7 +62,12 @@ export default function LandPlots() {
             {l.facts.cta}
           </Link>
         </div>
-      </section>
+      </section> : (
+        <section className="container-x py-16 md:py-24" data-testid="land-verification-pending">
+          <h2 className="display-md">{l.facts.title}</h2>
+          <p className="lead mt-6 max-w-2xl">{l.facts.countNote}</p>
+        </section>
+      )}
 
       <section className="bg-ivory py-24 md:py-32" data-testid="land-verify">
         <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">

@@ -6,6 +6,7 @@ import Img from "@/components/Img";
 import NextLinks from "@/components/NextLinks";
 import { Reveal } from "@/components/motion";
 import { IMG } from "@/data/estate";
+import { PUBLICATION_GATES } from "@/data/publication";
 
 // Estate Legacy: the estate as a whole, then the residences already built within it.
 export default function Legacy() {
@@ -33,7 +34,7 @@ export default function Legacy() {
         </Reveal>
       </section>
 
-      <section className="bg-ivory py-24 md:py-36" data-testid="legacy-facts">
+      {PUBLICATION_GATES.cadastralGeometryApproved && <section className="bg-ivory py-24 md:py-36" data-testid="legacy-facts">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
             <figure>
@@ -60,7 +61,7 @@ export default function Legacy() {
             <p className="mt-6 text-xs text-walnut-muted">{t.common.sourceNote}</p>
           </div>
         </div>
-      </section>
+      </section>}
 
       <section className="py-24 md:py-36" data-testid="legacy-built">
         <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
