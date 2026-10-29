@@ -19,37 +19,25 @@ Borrowed from B: the A–D index (Residences "At a glance").
 
 ## Colour
 
-Canonical brand values (approved reconciliation, 2026-10-29) live once, as semantic tokens in
-`frontend/src/index.css` (`--tch-*`, written as RGB channels). `tailwind.config.js` binds every
-Tailwind colour name to a token, so existing classes such as `text-walnut` or `border-walnut/12`
-follow the brand values without each component being rewritten.
-
-| Tailwind name | Token | Value | Use |
-|---|---|---|---|
-| `porcelain`, `parchment` | `--tch-ground` → `--tch-parchment` | `#F7F3E8` Warm Parchment | Page ground |
-| `walnut`, `espresso` | `--tch-ink` → `--tch-espresso` | `#351712` Deep Espresso | Text, dark sections, primary button, logo |
-| `bronze` | `--tch-accent` → `--tch-bronze` | `#887041` Heritage Bronze | Hairlines, active rules, focus ring, display-size hover only |
-| `ivory` | `--tch-ivory` | `#F2ECCD` Creston Ivory | Alternate sections, form panel |
-| `walnut-soft` | `--tch-ink-soft` | `#5B4A3E` | Body copy |
-| `walnut-muted` | `--tch-ink-small` | `#685B51` | Small text, captions, labels (5.9:1 on parchment) |
-| `surface` | `--tch-surface` | `#FCF9F3` | Framed panels (map, 3D gate) |
-| `limestone` | `--tch-surface-sunken` | `#E8E1D4` | Image placeholders, hover fills |
-| `champagne` | `--tch-champagne` | `#DCCBAE` | Selection, hover on dark |
-| `sand` | `--tch-sand` | `#C2AF90` | Quiet accents |
-
-Bronze is 4.3:1 on parchment: it never sets small text. Small text that would have been bronze or
-taupe uses `walnut-muted` (#685B51). On espresso, light text stays at 65 % opacity or more.
+| Token | Hex | Use |
+|---|---|---|
+| `porcelain` | `#FBF9F4` | Page ground |
+| `ivory` | `#F5F1E9` | Alternate sections, form panel |
+| `limestone` | `#E8E1D4` | Image placeholders, hover fills |
+| `champagne` | `#DCCBAE` | Selection, hover on dark |
+| `sand` | `#C2AF90` | Quiet accents |
+| `walnut` | `#2F241D` | Text, dark sections, primary button |
+| `walnut-soft` | `#5B4A3E` | Body copy (8:1 on porcelain) |
+| `walnut-muted` | `#76675A` | Captions, labels (4.9:1 on porcelain) |
+| `bronze` | `#8A6A43` | Hover, active state, focus ring — sparingly |
+| `espresso` | `#351712` | Logo artwork only (Logo System) |
 
 No gradients beyond the photographic shade under light type; no gold fills; no ornamental borders.
 
 ## Type
 
 - Display: **Cormorant Garamond** 300 (Thai: **Noto Serif Thai**). Classes `display-xl / -lg / -md`, balanced wrapping.
-- Text and UI: **Inter** (Thai: **Noto Sans Thai**, line-height 1.75). Token `--tch-font-body`.
-- Page openings: a 64 px bronze hairline above the eyebrow (`eyebrow-rule`; champagne over photography).
-- Header (≥1280 px): stacked primary logo centred; Estate Legacy · Masterplan · The Collections to the left,
-  360° Experiences · Lifestyles · Location to the right, then EN/TH and the outlined "Private enquiry" (the seventh destination).
-- One photograph per frame: further photographs follow one at a time (`FrameSequence`), never tiled.
+- Text and UI: **Inter** (Thai: **Noto Sans Thai**, line-height 1.75).
 - Labels: `eyebrow` — 10.5 px, 0.32 em tracking, uppercase (Thai: 12 px, light tracking, no uppercase).
 - Thai words that must not split across lines are joined with U+2060 (e.g. ส่วน⁠ตัว).
 
