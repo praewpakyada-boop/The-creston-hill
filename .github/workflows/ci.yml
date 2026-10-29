@@ -10,6 +10,16 @@ permissions:
   contents: read
 
 jobs:
+  publication-gates:
+    name: Pre-publication restrictions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-publication-gates.cjs
+
   frontend:
     name: Frontend build
     runs-on: ubuntu-latest

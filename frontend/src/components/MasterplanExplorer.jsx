@@ -4,6 +4,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import Img from "@/components/Img";
 import { EASE } from "@/components/motion";
 import { IMG, ZONES } from "@/data/estate";
+import { PUBLICATION_GATES } from "@/data/publication";
 
 const MIN = 1;
 const MAX = 3;
@@ -61,6 +62,20 @@ export default function MasterplanExplorer({ compact = false, onOpenFull }) {
 
   const b = bounds(scale);
   const pick = (key) => setActive((cur) => (cur === key ? null : key));
+
+  if (!PUBLICATION_GATES.cadastralGeometryApproved) {
+    return (
+      <div className="border-y border-walnut/12 bg-ivory px-6 py-14 md:px-12" data-testid="masterplan-explorer" role="status">
+        <p className="eyebrow">{t.masterplan.explorer.eyebrow}</p>
+        <h3 className="display-md mt-5">{t.masterplan.explorer.title}</h3>
+        <p className="lead mt-6 max-w-2xl">
+          {t.nav.switchTo === "EN"
+            ? "แผนผังแปลงและขอบเขตอยู่ระหว่างการตรวจสอบกับ CAD/GIS จึงยังไม่เปิดใช้งานการไฮไลต์พื้นที่"
+            : "Plot and estate boundaries are being reconciled against CAD/GIS records. Interactive boundary highlights remain unavailable."}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className={compact ? "" : "grid gap-10 lg:grid-cols-12 lg:gap-14"} data-testid="masterplan-explorer">

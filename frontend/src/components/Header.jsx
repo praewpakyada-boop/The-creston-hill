@@ -38,10 +38,9 @@ export default function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-700 ease-estate ${
           hidden && !open ? "-translate-y-full" : "translate-y-0"
-        } ${light ? "border-b border-transparent bg-transparent" : "border-b border-walnut/10 bg-porcelain/92 backdrop-blur-md"}`}
+        } ${light ? "border-b border-transparent bg-transparent" : "border-b border-walnut/10 bg-porcelain"}`}
         data-testid="site-header"
       >
-        {light && <div aria-hidden="true" className="pointer-events-none absolute inset-0 -bottom-10 bg-gradient-to-b from-walnut/45 to-transparent" />}
         <div className="container-x relative flex h-[72px] items-center justify-between gap-6 lg:h-[84px]">
           <Link to={to("/")} aria-label="The Creston Hill — Home" className="shrink-0" data-testid="header-home-link">
             <FullLogo dark={light} className="h-[13px] w-auto sm:h-[15px] lg:h-4" />
