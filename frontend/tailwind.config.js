@@ -13,25 +13,28 @@ module.exports = {
         sm: 'calc(var(--radius) - 4px)'
       },
       colors: {
-        // The Creston Hill palette
-        porcelain: '#FBF9F4',
-        ivory: '#F5F1E9',
-        limestone: '#E8E1D4',
-        champagne: '#DCCBAE',
-        sand: '#C2AF90',
-        walnut: { DEFAULT: '#2F241D', soft: '#5B4A3E', muted: '#76675A' },
-        bronze: { DEFAULT: '#8A6A43', light: '#B39470' },
-        espresso: '#351712',
+        // The Creston Hill palette, bound to the semantic tokens in index.css
+        porcelain: 'rgb(var(--tch-ground) / <alpha-value>)',
+        ivory: 'rgb(var(--tch-ivory) / <alpha-value>)',
+        limestone: 'rgb(var(--tch-surface-sunken) / <alpha-value>)',
+        champagne: 'rgb(var(--tch-champagne) / <alpha-value>)',
+        sand: 'rgb(var(--tch-sand) / <alpha-value>)',
+        walnut: { DEFAULT: 'rgb(var(--tch-ink) / <alpha-value>)', soft: 'rgb(var(--tch-ink-soft) / <alpha-value>)', muted: 'rgb(var(--tch-ink-small) / <alpha-value>)' },
+        bronze: { DEFAULT: 'rgb(var(--tch-accent) / <alpha-value>)', light: 'rgb(var(--tch-accent-soft) / <alpha-value>)' },
+        espresso: 'rgb(var(--tch-espresso) / <alpha-value>)',
+        parchment: 'rgb(var(--tch-parchment) / <alpha-value>)',
+        surface: 'rgb(var(--tch-surface) / <alpha-value>)',
+        line: 'rgb(var(--tch-line) / <alpha-value>)',
         // Legacy aliases, mapped onto the palette for components not yet restyled
-        cream: '#FBF9F4',
-        parch: '#F5F1E9',
-        ink: '#2F241D',
-        mist: '#5B4A3E',
-        sage: '#76675A',
-        moss: '#C2AF90',
-        gold: '#8A6A43',
-        honey: '#DCCBAE',
-        stone: '#8C7D6E',
+        cream: 'rgb(var(--tch-ground) / <alpha-value>)',
+        parch: 'rgb(var(--tch-ivory) / <alpha-value>)',
+        ink: 'rgb(var(--tch-ink) / <alpha-value>)',
+        mist: 'rgb(var(--tch-ink-soft) / <alpha-value>)',
+        sage: 'rgb(var(--tch-ink-small) / <alpha-value>)',
+        moss: 'rgb(var(--tch-sand) / <alpha-value>)',
+        gold: 'rgb(var(--tch-accent) / <alpha-value>)',
+        honey: 'rgb(var(--tch-champagne) / <alpha-value>)',
+        stone: 'rgb(var(--tch-ink-small) / <alpha-value>)',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
@@ -74,8 +77,8 @@ module.exports = {
         }
       },
       fontFamily: {
-        display: ['"Cormorant Garamond"', '"Noto Serif Thai"', 'serif'],
-        body: ['Inter', '"Noto Sans Thai"', 'system-ui', 'sans-serif']
+        display: ['"Cormorant Garamond"', '"Noto Serif Thai"', 'Georgia', 'serif'],
+        body: ['"DM Sans"', '"Noto Sans Thai"', 'system-ui', 'sans-serif']
       },
       boxShadow: {
         soft: '0 24px 48px -12px rgba(47,36,29,0.06)',

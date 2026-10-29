@@ -139,7 +139,7 @@ export default function Login() {
                 setMode(mode === "login" ? "register" : "login");
                 setError("");
               }}
-              className="text-walnut underline decoration-walnut/30 underline-offset-4 hover:text-bronze"
+              className="text-walnut underline decoration-walnut/30 underline-offset-4 hover:decoration-bronze"
               data-testid="login-mode-toggle"
             >
               {mode === "login" ? t.auth.createOne : t.auth.signInInstead}

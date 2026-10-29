@@ -7,7 +7,7 @@ import PageHero from "@/components/PageHero";
 import PanoramaViewer from "@/components/PanoramaViewer";
 import Img from "@/components/Img";
 import { Reveal, EASE } from "@/components/motion";
-import { IMG, RESIDENCES, coverOf } from "@/data/estate";
+import { EXPERIENCE_3D, IMG, RESIDENCES } from "@/data/estate";
 
 // A walkthrough per architectural reference: photographs of a completed residence where they
 // exist, otherwise the design-stage renderings (always labelled as such).
@@ -26,6 +26,7 @@ export default function Experiences() {
   const residence = RESIDENCES.find((r) => r.key === ref);
   const WALK = walkOf(residence);
   const name = t.residencesData[ref].type;
+  const capture = EXPERIENCE_3D[ref];
   const choose = (key) => {
     setRef(key);
     setStep(0);
@@ -45,7 +46,7 @@ export default function Experiences() {
   return (
     <div data-testid="experience-page">
       <PageHero eyebrow={x.hero.eyebrow} lines={x.hero.lines} lead={x.hero.lead} testid="experience-hero">
-        <p className="mt-10 inline-flex items-center gap-3 border border-bronze/40 px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-bronze" data-testid="experience-status">
+        <p className="mt-10 inline-flex items-center gap-3 border border-bronze/40 px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-walnut-muted" data-testid="experience-status">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-bronze" />
           {x.status}
         </p>
@@ -57,32 +58,54 @@ export default function Experiences() {
           <h2 className="display-md mt-5">{x.refs.title}</h2>
           <p className="lead mt-5">{x.refs.text}</p>
         </Reveal>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div role="tablist" aria-label={x.refs.title} className="grid grid-cols-2 border-t border-walnut/12 sm:grid-cols-4">
           {RESIDENCES.map((r) => {
-            const cover = coverOf(r);
             const on = r.key === ref;
             return (
-              <li key={r.key}>
-                <button
-                  type="button"
-                  onClick={() => choose(r.key)}
-                  aria-pressed={on}
-                  className={`group block w-full text-left outline-offset-4 ${on ? "" : "opacity-80 hover:opacity-100"}`}
-                  data-testid={`experience-ref-${r.key}`}
-                >
-                  <span className="relative block aspect-[4/3] overflow-hidden bg-limestone">
-                    <Img src={cover.src} alt="" sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw" className="h-full w-full object-cover transition-transform duration-[1600ms] ease-estate group-hover:scale-[1.04]" />
-                    <span className="absolute left-3 top-3 bg-porcelain/90 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-walnut-soft">{x.refs.badge}</span>
-                  </span>
-                  <span className={`mt-4 flex items-baseline justify-between gap-4 border-b pb-3 ${on ? "border-bronze" : "border-walnut/12"}`}>
-                    <span className="font-display text-[26px] font-light leading-none">{t.residencesData[r.key].type}</span>
-                    <span className="text-xs uppercase tracking-[0.16em] text-walnut-muted">{r.photos.length ? x.refs.photos : x.refs.renderings}</span>
-                  </span>
-                </button>
-              </li>
+              <button
+                key={r.key}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                onClick={() => choose(r.key)}
+                className={`flex min-h-[88px] flex-col items-start justify-between gap-3 border-b-2 px-1 py-5 text-left transition-colors sm:px-4 ${
+                  on ? "border-bronze text-walnut" : "border-transparent text-walnut-soft hover:text-walnut"
+                }`}
+                data-testid={`experience-ref-${r.key}`}
+              >
+                <span className="font-display text-[28px] font-light leading-none">{t.residencesData[r.key].type}</span>
+                <span className="text-xs uppercase tracking-[0.16em] text-walnut-muted">
+                  {EXPERIENCE_3D[r.key] ? x.gate.availableShort : x.gate.gatedShort} · {r.photos.length ? x.refs.photos : x.refs.renderings}
+                </span>
+              </button>
             );
           })}
-        </ul>
+        </div>
+
+        <div className="mt-10 grid gap-8 border border-walnut/12 bg-surface p-6 sm:p-10 lg:grid-cols-12" aria-live="polite" data-testid="experience-gate">
+          <div className="lg:col-span-7">
+            <p className="eyebrow">{x.gate.eyebrow}</p>
+            <h3 className="display-md mt-4">
+              {name} — {x.gate.title}
+            </h3>
+            <p className="mt-5 text-[15px] leading-relaxed text-walnut-soft">{capture ? x.gate.availableText : x.gate.gatedText}</p>
+          </div>
+          <div className="flex flex-col items-start justify-end gap-4 lg:col-span-5 lg:items-end">
+            <p className="inline-flex items-center gap-3 border border-walnut/20 px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-walnut-muted" data-testid="experience-gate-status">
+              <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${capture ? "bg-walnut" : "bg-bronze"}`} />
+              {capture ? x.gate.available : x.gate.gated}
+            </p>
+            {capture ? (
+              <a href={capture.url} target="_blank" rel="noopener noreferrer" className="btn-solid" data-testid="experience-gate-open">
+                {x.gate.open} ↗
+              </a>
+            ) : (
+              <Link to={to(`/enquiry?interest=visit`)} className="btn-line" data-testid="experience-gate-visit">
+                {t.common.bookVisit}
+              </Link>
+            )}
+          </div>
+        </div>
       </section>
 
       <section className="bg-ivory py-24 md:py-36" data-testid="experience-walk">

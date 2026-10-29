@@ -6,7 +6,8 @@ export const CONTACT = {
   phone: "080 777 3636",
   tel: "+66807773636",
   email: "info@thecrestonhill.com",
-  maps: "https://maps.app.goo.gl/XourNEePexq2GCku7",
+  // Area search only: no verified visitor entrance is published, so neither link drops a pin or plans a route.
+  maps: "https://www.google.com/maps/search/?api=1&query=Mu%20Si%2C%20Pak%20Chong%2C%20Nakhon%20Ratchasima",
   mapEmbed: "https://www.google.com/maps?q=Mu%20Si,%20Pak%20Chong%20District,%20Nakhon%20Ratchasima&output=embed",
   facebook: "https://www.facebook.com/share/1CL4gweMe2/",
 };
@@ -22,12 +23,13 @@ export const BANYAN = {
 
 export const IMG = {
   aerial: "/assets/hero-estate.webp",
+  // The same visualisation without the champagne outline, for the homepage.
+  aerialClean: "/assets/estate-aerial-clean.webp",
   // Illustrative aerial visualisation supplied by the owner, with destination labels.
   estateAerial: "/assets/estate-aerial.webp",
   lake: "/assets/estate-lake.webp",
   lakeside: "/assets/estate-lakeside.webp",
   masterplan: "/assets/masterplan.webp",
-  routeMap: "/assets/route-map.webp",
   dining: "/assets/lifestyle-private-dining.webp",
 };
 
@@ -130,6 +132,11 @@ export const RESIDENCES = [
     ],
   },
 ];
+
+// Verified 3D / 360° experiences per architectural reference. A reference stays gated (null) until
+// an authentic capture has been supplied and approved; nothing is simulated in the meantime.
+// When one is approved, set { url, kind: "3d" | "360", source } for that reference only.
+export const EXPERIENCE_3D = { a: null, b: null, c: null, d: null };
 
 // Cover image for a type: a photograph of a completed residence where one exists.
 export const coverOf = (r) => (r.photos.length ? { src: r.photos[0].src, rendering: false } : { src: r.exterior, rendering: true });

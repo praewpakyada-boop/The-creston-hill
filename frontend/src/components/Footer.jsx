@@ -16,7 +16,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label={t.footer.explore} className="lg:col-span-4">
-          <p className="eyebrow !text-porcelain/45">{t.footer.explore}</p>
+          <p className="eyebrow !text-porcelain/70">{t.footer.explore}</p>
           <ul className="mt-6 grid grid-cols-1 gap-y-3 sm:grid-cols-2 sm:gap-x-8">
             {SECTIONS.map((s) => (
               <li key={s.key}>
@@ -39,7 +39,7 @@ export default function Footer() {
         </nav>
 
         <div className="lg:col-span-4">
-          <p className="eyebrow !text-porcelain/45">{t.footer.contact}</p>
+          <p className="eyebrow !text-porcelain/70">{t.footer.contact}</p>
           <address className="mt-6 space-y-3 text-sm not-italic">
             <p className="max-w-xs leading-relaxed">{t.contact.details.address}</p>
             <p>
@@ -52,7 +52,7 @@ export default function Footer() {
                 {CONTACT.email}
               </a>
             </p>
-            <p className="max-w-xs leading-relaxed text-porcelain/55">{t.common.hours}</p>
+            <p className="max-w-xs leading-relaxed text-porcelain/75">{t.common.hours}</p>
           </address>
           <div className="mt-7 flex flex-wrap gap-x-7 gap-y-3 text-[11px] uppercase tracking-[0.22em]">
             <a href={CONTACT.maps} target="_blank" rel="noopener noreferrer" className="hover:text-porcelain">
@@ -70,7 +70,7 @@ export default function Footer() {
 
       <div className="border-t border-porcelain/10">
         <div className="container-x flex flex-col gap-5 py-8 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-porcelain/45">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-porcelain/70">
             <p data-testid="footer-legal">{t.footer.legal}</p>
             <Link to={to("/privacy")} className="hover:text-porcelain" data-testid="footer-privacy-link">
               {t.legal.privacy}
@@ -79,7 +79,7 @@ export default function Footer() {
               {t.legal.terms}
             </Link>
           </div>
-          <p className="max-w-2xl text-[11px] leading-relaxed text-porcelain/35">{t.footer.disclaimer}</p>
+          <p className="max-w-2xl text-[11px] leading-relaxed text-porcelain/65">{t.footer.disclaimer}</p>
         </div>
       </div>
     </footer>

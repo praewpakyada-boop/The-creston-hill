@@ -31,7 +31,7 @@ const en = {
     next: "Next",
     call: "Call",
     write: "Email",
-    directions: "Open in Google Maps",
+    directions: "Search the area in Google Maps",
     enquire: "Private enquiry",
     bookVisit: "Arrange a private visit",
     rendering: "Architectural rendering — design stage, not as built",
@@ -57,6 +57,8 @@ const en = {
       secondary: "Private enquiry",
       scroll: "Scroll",
       caption: "The estate valley from the air",
+      alt: "Illustrative aerial visualisation of the Mu Si valley at sunrise, labelled Banyan Tree Residences, The Creston Hill and Veya",
+      aerialCaption: "Illustrative aerial visualisation supplied by the estate. Labels are for orientation only; no boundary is shown.",
     },
     intro: {
       eyebrow: "The Creston Hill",
@@ -486,7 +488,6 @@ const en = {
       eyebrow: "Architectural references",
       title: "Choose a reference.",
       text: "Each walkthrough shows one reference only. Creston A, C and D are photographed as built; Creston B is shown in design-stage renderings.",
-      badge: "Not a 360° tour",
       photos: "Photographs",
       renderings: "Renderings",
     },
@@ -499,6 +500,17 @@ const en = {
       right: "Look right",
       honesty:
         "This is a wide-angle photograph, not a 360° capture. No 360° imagery of the estate has been supplied yet; interactive 360° tours will be added only when verified 360° material is available.",
+    },
+    gate: {
+      eyebrow: "3D experience",
+      title: "3D experience",
+      gated: "Not yet available",
+      gatedShort: "3D not yet available",
+      available: "Verified capture",
+      availableShort: "3D available",
+      gatedText: "No verified 3D or 360° capture of this reference has been supplied, so none is shown. The walkthrough below uses its existing photographs or design-stage renderings; the full experience is in person.",
+      availableText: "A verified capture of this reference, approved by the estate. It opens in a new window.",
+      open: "Open the 3D experience",
     },
     walk: {
       eyebrow: "Walkthrough",
@@ -567,19 +579,6 @@ const en = {
       failTitle: "Your enquiry could not be sent.",
       failText: "Please try again in a moment, or call the estate team on 080 777 3636.",
     },
-    location: {
-      eyebrow: "Getting here",
-      title: "The road to Mu Si.",
-      steps: [
-        "From Bangkok, take Highway 1 (Phahonyothin Road) north toward Saraburi.",
-        "Continue on Mittraphap Road (Highway 2) toward Pak Chong, or use the M6 motorway sections where open.",
-        "Leave at the Pak Chong interchange toward Khao Yai.",
-        "Follow Kudkla–Thamaprang Road into the Mu Si valley.",
-      ],
-      note: "Based on the developer's historical route map. Roads change — check the current route before travelling.",
-      mapTitle: "Map — Mu Si, Pak Chong",
-      routeCaption: "Historical route map from the developer's brochure",
-    },
   },
 
   land: {
@@ -620,24 +619,17 @@ const en = {
 
   location: {
     metaTitle: "Location — The Creston Hill, Khao Yai",
-    metaDesc: "The Creston Hill is at 555 Moo 3, Ban Tha Maprang, Mu Si, Pak Chong, Nakhon Ratchasima — in the Khao Yai foothills. Map, route and private visits.",
+    metaDesc: "The Creston Hill is at 555 Moo 3, Ban Tha Maprang, Mu Si, Pak Chong, Nakhon Ratchasima — in the Khao Yai foothills. Area map and private visits.",
     hero: {
       eyebrow: "06 — Location",
       lines: ["A distinctive address", "in Khao Yai."],
-      lead: "In the Mu Si valley, Pak Chong, in the foothills of Khao Yai — about three hours by road from Bangkok, depending on route and traffic.",
+      lead: "In the Mu Si valley, Pak Chong, in the foothills of Khao Yai.",
     },
     map: {
       eyebrow: "The estate address",
-      hint: "Zoom and move the map to explore the surroundings",
-      note: "The map marks the estate address for reference. It is not a confirmed visitor entrance — the estate team will confirm arrival details with your appointment.",
-    },
-    setting: {
-      eyebrow: "The setting",
-      title: "Nature, privacy and retreat.",
-      paragraphs: [
-        "The estate lies in the Mu Si valley, between forested ridgelines, near the entrance to Khao Yai National Park.",
-        "Khao Yai National Park is part of the Dong Phayayen–Khao Yai Forest Complex, inscribed on the UNESCO World Heritage List in 2005.",
-      ],
+      title: "Google Map — Mu Si, Pak Chong, Nakhon Ratchasima",
+      hint: "Zoom and move the map to explore the area",
+      note: "The map shows the Mu Si area for reference only. It does not mark a visitor entrance — the estate team confirms arrival details with each appointment.",
     },
     visit: {
       eyebrow: "Private arrangements",

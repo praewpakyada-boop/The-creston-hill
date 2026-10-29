@@ -84,11 +84,6 @@
     "h": 691,
     "s": "/assets/project-aerial-760.webp"
   },
-  "/assets/route-map.webp": {
-    "w": 1310,
-    "h": 820,
-    "s": "/assets/route-map-760.webp"
-  },
   "/assets/type-a-exterior.webp": {
     "w": 1068,
     "h": 691,
@@ -293,5 +288,10 @@
     "w": 1672,
     "h": 941,
     "s": "/assets/estate-aerial-760.webp"
+  },
+  "/assets/estate-aerial-clean.webp": {
+    "w": 1920,
+    "h": 1080,
+    "s": "/assets/estate-aerial-clean-760.webp"
   }
 }
