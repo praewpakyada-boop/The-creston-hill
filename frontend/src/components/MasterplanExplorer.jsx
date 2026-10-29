@@ -160,8 +160,7 @@ export default function MasterplanExplorer({ compact = false, onOpenFull }) {
                     <span className={`font-display ${compact ? "text-2xl" : "text-3xl"} font-light`}>{z.label}</span>
                   </span>
                   <span className={`${compact ? "text-[11px]" : "text-right text-sm"} text-walnut-muted`}>
-                    {z.plots} {e.plots}
-                    {!compact && <span className="block text-xs text-walnut-muted">{z.range}</span>}
+                    {z.range}
                   </span>
                 </button>
               </li>

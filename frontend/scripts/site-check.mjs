@@ -64,11 +64,16 @@ for (const vp of VIEWPORTS) {
         h1: document.querySelectorAll("h1").length,
         lang: document.documentElement.lang,
         floor: [...document.querySelectorAll("img")].filter((i) => /floor[-_ ]?plan/i.test(i.src)).length,
+        // Copy or data keys that no longer exist render as "undefined"/"NaN"; empty buttons and links have no name.
+        broken: (document.body.innerText.match(/\b(undefined|NaN|\[object Object\])\b/g) || []).length,
+        empty: [...document.querySelectorAll("main a, main button")].filter((el) => !el.textContent.trim() && !el.getAttribute("aria-label") && !el.querySelector("img[alt]:not([alt=''])")).length,
       }));
       if (state.notFound) fail(`${label}: rendered Not Found`);
       if (state.overflow > 1) fail(`${label}: horizontal overflow of ${state.overflow}px`);
       if (state.h1 !== 1) fail(`${label}: ${state.h1} h1 elements`);
       if (state.floor) fail(`${label}: floor plan image on page`);
+      if (state.broken) fail(`${label}: "undefined"/"NaN" rendered in page text`);
+      if (state.empty) fail(`${label}: ${state.empty} link(s)/button(s) with no text or label`);
       if (lang && state.lang !== "th") fail(`${label}: html lang is "${state.lang}"`);
       errors.forEach((e) => fail(`${label}: console error: ${e}`));
 
