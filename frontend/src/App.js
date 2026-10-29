@@ -16,6 +16,8 @@ import { setLenis } from "@/lib/scroll";
 import { MOVED } from "@/data/nav";
 
 const Home = lazy(() => import("@/pages/Home"));
+const Estate = lazy(() => import("@/pages/Estate"));
+const CollectionPending = lazy(() => import("@/pages/CollectionPending"));
 const Masterplan = lazy(() => import("@/pages/Masterplan"));
 const Collections = lazy(() => import("@/pages/Collections"));
 const CollectionDetail = lazy(() => import("@/pages/CollectionDetail"));
@@ -76,16 +78,22 @@ function LocaleSite({ lang }) {
             <Suspense fallback={<PageLoader />}>
               <Routes>
                 <Route index element={<Home />} />
+                <Route path="estate" element={<Estate />} />
                 <Route path="legacy" element={<Legacy />} />
                 <Route path="masterplan" element={<Masterplan />} />
                 <Route path="collections" element={<Collections />} />
                 <Route path="collections/land" element={<LandPlots />} />
+                {["creston-i", "creston-ii", "creston-iii", "creston-iv"].map((name) => (
+                  <Route key={name} path={`collections/${name}`} element={<CollectionPending />} />
+                ))}
                 <Route path="collections/:key" element={<CollectionDetail />} />
                 <Route path="experiences" element={<Experiences />} />
                 <Route path="lifestyles" element={<Lifestyles />} />
                 <Route path="location" element={<Location />} />
                 <Route path="enquiry" element={<Enquiry />} />
+                <Route path="enquire" element={<Enquiry />} />
                 <Route path="developments" element={<Developments />} />
+                <Route path="partnered-developments" element={<Developments />} />
                 {Object.entries(MOVED).map(([from, path]) => (
                   <Route key={from} path={from} element={<Moved path={path} />} />
                 ))}

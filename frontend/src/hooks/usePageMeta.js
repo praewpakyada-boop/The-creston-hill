@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { localePath, stripLocale } from "@/context/LanguageContext";
+import { PUBLICATION_GATES } from "@/data/publication";
 
 export const SITE_URL = "https://www.thecrestonhill.com";
 const DEFAULT_IMAGE = "/og-image.jpg";
@@ -43,7 +44,8 @@ export default function usePageMeta(title, description, options = {}) {
 
     if (title) document.title = title;
     if (description) setMeta("name", "description", description);
-    setMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow");
+    const publicationApproved = PUBLICATION_GATES.canonicalLogoSvgApproved && PUBLICATION_GATES.cadastralGeometryApproved && PUBLICATION_GATES.developerLegalNameApproved && PUBLICATION_GATES.officialContactApproved && PUBLICATION_GATES.enquiryBackendVerified;
+    setMeta("name", "robots", noindex || !publicationApproved ? "noindex, nofollow" : "index, follow");
 
     setLink("canonical", url);
     setLink("alternate", `${SITE_URL}${localePath("en", base)}`, "en");

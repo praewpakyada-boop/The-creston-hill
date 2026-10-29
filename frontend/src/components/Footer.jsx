@@ -3,6 +3,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { PrimaryLogo } from "@/components/Logo";
 import { SECTIONS } from "@/data/nav";
 import { CONTACT } from "@/data/estate";
+import { PUBLICATION_GATES } from "@/data/publication";
 
 export default function Footer() {
   const { t, to, alternate } = useLanguage();
@@ -40,6 +41,7 @@ export default function Footer() {
 
         <div className="lg:col-span-4">
           <p className="eyebrow !text-porcelain/45">{t.footer.contact}</p>
+          {PUBLICATION_GATES.officialContactApproved && PUBLICATION_GATES.developerLegalNameApproved ? (
           <address className="mt-6 space-y-3 text-sm not-italic">
             <p className="max-w-xs leading-relaxed">{t.contact.details.address}</p>
             <p>
@@ -54,10 +56,15 @@ export default function Footer() {
             </p>
             <p className="max-w-xs leading-relaxed text-porcelain/55">{t.common.hours}</p>
           </address>
+          ) : (
+            <p className="mt-6 max-w-xs text-sm leading-relaxed text-porcelain/70">
+              {t.nav.switchTo === "EN" ? "ข้อมูลติดต่ออย่างเป็นทางการอยู่ระหว่างการยืนยัน" : "Official contact details are pending verification."}
+            </p>
+          )}
           <div className="mt-7 flex flex-wrap gap-x-7 gap-y-3 text-[11px] uppercase tracking-[0.22em]">
-            <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-porcelain" data-testid="footer-facebook-link">
-              Facebook
-            </a>
+            {PUBLICATION_GATES.officialContactApproved && (
+              <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-porcelain" data-testid="footer-facebook-link">Facebook</a>
+            )}
             <Link to={alternate} className="hover:text-porcelain" aria-label={t.nav.switchLabel}>
               {t.nav.switchTo}
             </Link>

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import { useLanguage } from "@/context/LanguageContext";
 import { BANYAN } from "@/data/estate";
+import { PUBLICATION_GATES } from "@/data/publication";
 
 const API = `${process.env.REACT_APP_BACKEND_URL || ""}/api`;
 export const INTERESTS = ["visit", "info", "land", "typeA", "typeB", "typeC", "typeD", "legacy", "banyan", "general"];
@@ -75,6 +76,21 @@ export default function EnquiryForm({ initialInterest = "visit" }) {
       setStatus("failed");
     }
   };
+
+  // Fail closed until the real backend delivery path and responsible legal entity
+  // have been verified. Preserve existing form implementation for later activation.
+  if (!PUBLICATION_GATES.enquiryBackendVerified || !PUBLICATION_GATES.developerLegalNameApproved || !PUBLICATION_GATES.officialContactApproved) {
+    return (
+      <div className="border-y border-walnut/12 py-8" data-testid="enquiry-pending" role="status">
+        <p className="eyebrow">PRIVATE ENQUIRY</p>
+        <p className="lead mt-5">
+          {lang === "th"
+            ? "ระบบส่งคำขอส่วนตัวอยู่ระหว่างการตรวจสอบข้อมูลติดต่อ นิติบุคคล และการรับส่งข้อมูลอย่างปลอดภัย จึงยังไม่เปิดรับข้อมูลผ่านแบบฟอร์ม"
+            : "Private enquiry is temporarily unavailable while the contact information, responsible entity and secure delivery are verified."}
+        </p>
+      </div>
+    );
+  }
 
   if (status === "sent") {
     return (
