@@ -55,9 +55,6 @@ export default function Footer() {
             <p className="max-w-xs leading-relaxed text-porcelain/75">{t.common.hours}</p>
           </address>
           <div className="mt-7 flex flex-wrap gap-x-7 gap-y-3 text-[11px] uppercase tracking-[0.22em]">
-            <a href={CONTACT.maps} target="_blank" rel="noopener noreferrer" className="hover:text-porcelain">
-              Google Maps
-            </a>
             <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-porcelain" data-testid="footer-facebook-link">
               Facebook
             </a>

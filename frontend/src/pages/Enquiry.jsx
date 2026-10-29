@@ -44,9 +44,6 @@ export default function Enquiry() {
               </div>
             ))}
           </dl>
-          <a href={CONTACT.maps} target="_blank" rel="noopener noreferrer" className="link-line mt-8" data-testid="contact-maps-link">
-            {t.common.directions} ↗
-          </a>
         </div>
         <Reveal className="bg-ivory p-6 sm:p-10 lg:col-span-7 lg:col-start-6 lg:p-14">
           <p className="eyebrow">{c.form.eyebrow}</p>
