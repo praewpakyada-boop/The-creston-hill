@@ -6,6 +6,7 @@ import Img from "@/components/Img";
 import { Reveal } from "@/components/motion";
 import ResidenceCard from "@/components/ResidenceCard";
 import { CONTACT, IMG, RESIDENCES } from "@/data/estate";
+import { PUBLICATION_GATES } from "@/data/publication";
 
 // Direction A — "Timeless Estate": ivory and limestone grounds, editorial serif, framed photography.
 export default function Home({ preview = false }) {
@@ -185,11 +186,13 @@ export default function Home({ preview = false }) {
             <Link to={to("/enquiry")} className="btn-solid" data-testid="home-enquiry-link">
               {h.enquiry.cta}
             </Link>
-            <a href={`tel:${CONTACT.tel}`} className="btn-line" data-testid="home-call-link">
-              {t.common.call} {CONTACT.phone}
-            </a>
+            {PUBLICATION_GATES.officialContactApproved && (
+              <a href={`tel:${CONTACT.tel}`} className="btn-line" data-testid="home-call-link">
+                {t.common.call} {CONTACT.phone}
+              </a>
+            )}
           </div>
-          <p className="mt-8 text-sm text-walnut-muted">{t.common.hours}</p>
+          {PUBLICATION_GATES.officialContactApproved && <p className="mt-8 text-sm text-walnut-muted">{t.common.hours}</p>}
         </Reveal>
       </section>
     </div>
