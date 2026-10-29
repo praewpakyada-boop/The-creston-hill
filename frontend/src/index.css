@@ -27,8 +27,8 @@
         --tch-focus: var(--tch-bronze);
         /* Type */
         --tch-font-display: "Cormorant Garamond", "Noto Serif Thai", Georgia, serif;
-        --tch-font-body: "DM Sans", "Noto Sans Thai", system-ui, sans-serif;
-        --tch-font-thai: "Noto Sans Thai", "DM Sans", system-ui, sans-serif;
+        --tch-font-body: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+        --tch-font-thai: "Noto Sans Thai", "Inter", system-ui, sans-serif;
     }
 }
 
@@ -126,6 +126,13 @@
     }
     .eyebrow {
         @apply text-[10.5px] font-medium uppercase tracking-[0.32em] text-walnut-muted;
+    }
+    /* Page openings: a short bronze hairline above the eyebrow (champagne over photography). */
+    .eyebrow-rule {
+        @apply before:mb-6 before:block before:h-px before:w-16 before:bg-bronze before:content-[''];
+    }
+    .eyebrow-rule-light {
+        @apply before:bg-champagne;
     }
     html[data-lang='th'] .eyebrow {
         @apply text-xs tracking-[0.08em];

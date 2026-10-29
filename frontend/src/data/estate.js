@@ -29,6 +29,8 @@ export const IMG = {
   estateAerial: "/assets/estate-aerial.webp",
   lake: "/assets/estate-lake.webp",
   lakeside: "/assets/estate-lakeside.webp",
+  // DJI_0179: the original aerial photograph of the estate, for Estate Legacy. Not to be altered.
+  legacy: "/assets/estate-legacy.webp",
   masterplan: "/assets/masterplan.webp",
   dining: "/assets/lifestyle-private-dining.webp",
 };

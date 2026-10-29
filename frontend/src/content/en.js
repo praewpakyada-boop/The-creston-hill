@@ -12,6 +12,7 @@ const en = {
     enquiry: "Enquiry",
     developments: "Partnered Developments",
     private: "Private Access",
+    secondary: "More destinations",
     menu: "Menu",
     close: "Close",
     enquire: "Private Enquiry",
@@ -375,6 +376,7 @@ const en = {
       eyebrow: "01 — Estate Legacy",
       lines: ["Rooted in", "landscape."],
       lead: "A master-planned estate in Mu Si, Pak Chong, Nakhon Ratchasima — organised around water, open landscape and the Khao Yai hills, with residences already built along its lagoon.",
+      caption: "The estate from the air — original photograph",
     },
     built: {
       eyebrow: "As built",

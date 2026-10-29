@@ -38,6 +38,24 @@ accessible name on phones.
 | axe-core WCAG 2 A/AA, phone and desktop | same | Pass: no serious/critical violations |
 | Floor-plan exposure: no plan files in `build/`, plan-like URLs resolve to Not Found | same | Pass |
 
+## 2026-10-29 — Canva Code package applied
+
+Judgement calls delegated by the stakeholder ("make it better"):
+
+| Item | Decision |
+|---|---|
+| Body typeface | **Inter** — named by the master directive, both Canva packages and the supplied CSS; sharper than DM Sans at small UI sizes. One token. |
+| Navigation | Seven destinations kept (approved architecture, existing routes and redirects). "The Estate" not added as an eighth item. |
+| Header | Canva layout: centred stacked logo, three destinations either side, EN/TH and outlined "Private enquiry" (≥1280 px). Smaller screens keep the signature logo and full-screen menu. |
+| Estate Legacy | Hero is the original DJI_0179 aerial photograph, unaltered; anchored to the bottom so the logo burned into its top-right corner is cropped by CSS, not edited. |
+| One photo per frame | Estate Legacy's two-column photo grid replaced by a one-at-a-time `FrameSequence`. |
+| Eyebrow hairline | Bronze 64 px rule above page-opening eyebrows, as in the Canva style. |
+
+Not taken from the Canva prototype: its non-sending enquiry form (the repo's form posts to the
+existing backend) and its hash routing (the repo has real routes per language).
+
+Re-verified after these changes: parity, `CI=true yarn build`, site check (13 routes × EN/TH × 3 widths, axe, floor plans) — all pass.
+
 Not verified here: the live Google Maps embed (blocked in the automated run so it is offline; check
 the map in a browser preview), real devices and screen readers, and production hosting.
 
@@ -49,5 +67,3 @@ the map in a browser preview), real devices and screen readers, and production h
 - Visitor entrance; developer legal name; contact details.
 - Section bands: `ivory` now renders Creston Ivory #F2ECCD, noticeably warmer/yellower than the
   previous #F5F1E9 on large areas. Review in the preview; the token can point elsewhere if preferred.
-- Body typeface: the 2026-10-29 master directive names Inter, the approved reconciliation names
-  DM Sans. DM Sans is implemented; switching is the `--tch-font-body` token and the font request.

@@ -45,7 +45,11 @@ No gradients beyond the photographic shade under light type; no gold fills; no o
 ## Type
 
 - Display: **Cormorant Garamond** 300 (Thai: **Noto Serif Thai**). Classes `display-xl / -lg / -md`, balanced wrapping.
-- Text and UI: **DM Sans** (Thai: **Noto Sans Thai**, line-height 1.75). Token `--tch-font-body`.
+- Text and UI: **Inter** (Thai: **Noto Sans Thai**, line-height 1.75). Token `--tch-font-body`.
+- Page openings: a 64 px bronze hairline above the eyebrow (`eyebrow-rule`; champagne over photography).
+- Header (≥1280 px): stacked primary logo centred; Estate Legacy · Masterplan · The Collections to the left,
+  360° Experiences · Lifestyles · Location to the right, then EN/TH and the outlined "Private enquiry" (the seventh destination).
+- One photograph per frame: further photographs follow one at a time (`FrameSequence`), never tiled.
 - Labels: `eyebrow` — 10.5 px, 0.32 em tracking, uppercase (Thai: 12 px, light tracking, no uppercase).
 - Thai words that must not split across lines are joined with U+2060 (e.g. ส่วน⁠ตัว).
 
