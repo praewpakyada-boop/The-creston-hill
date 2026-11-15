@@ -7,7 +7,7 @@ import usePageMeta from "@/hooks/usePageMeta";
 import { PrimaryLogo } from "@/components/Logo";
 import { Reveal } from "@/components/motion";
 
-const API = `${process.env.REACT_APP_BACKEND_URL || ""}/api`;
+const API = `${import.meta.env.VITE_BACKEND_URL || ""}/api`;
 
 function formatApiErrorDetail(detail) {
   if (detail == null) return "Something went wrong. Please try again.";
