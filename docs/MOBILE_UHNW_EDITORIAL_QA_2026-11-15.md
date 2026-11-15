@@ -31,13 +31,16 @@ Statuses marked PASS refer to a source-level check only, not live-browser verifi
 | Collection links | PASS (source) | LAND route and Creston I–IV explicit routes exist. Pending pages remain fail-closed. |
 | Enquiry functionality | NOT VERIFIED | Existing enquiry route retained without modification; submission backend not exercised. |
 | Reduced-motion fallback | PASS (source) | Existing CSS media query remains; new mobile hero adds no looping animation. Real-browser preference handling NOT VERIFIED. |
-| Production/build checks | NOT VERIFIED | No full npm build or end-to-end browser suite executed in this session. |
+| Production/build checks | FAIL (linked Vercel preview) / NOT VERIFIED (local or target site) | Vercel returned `BUILD_UTILS_SPAWN_1` / `npm run build` exit 1 on this branch. The same failure exists on the original `main` commit. Actual target-site build and end-to-end browser suite were not run. |
 | Release authorization | PASS | Changes isolated on a non-default branch; main and production left unchanged. |
+
+## Deployment linkage discrepancy
+The GitHub Vercel status for both the base `main` commit and this draft branch points to a deployment project named `wv-private-v4-staging` (not a confirmed THE CRESTON HILL Vercel project). Both are `ERROR`, with `BUILD_UTILS_SPAWN_1` and `npm run build` exit code 1. Build logs were not retrievable through the available event endpoint. This is a pre-existing environment/project-linkage issue and is **not evidence** that these changes caused the build failure. No release or production project configuration has been modified.
 
 ## Blocking review gates
 1. Confirm mobile crop at narrow portrait widths before any merge.
 2. Check official logo proportions and alignment, with both EN and TH routes.
 3. Confirm whether the approved Entrance Animation media exists outside `main`; preserve it before changing live media.
 4. Verify the actual Creston I–IV to archive photographic references mapping before assigning collection-specific photos.
-5. Run build, browser, menu, form, reduced-motion, and link smoke tests. Resolve any failures.
+5. Reconcile the repository-to-Vercel project linkage, run an isolated target-site build, then browser, menu, form, reduced-motion, and link smoke tests. Resolve any failures.
 6. Do not merge or deploy without explicit owner authorization.
