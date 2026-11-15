@@ -31,16 +31,25 @@ Statuses marked PASS refer to a source-level check only, not live-browser verifi
 | Collection links | PASS (source) | LAND route and Creston I–IV explicit routes exist. Pending pages remain fail-closed. |
 | Enquiry functionality | NOT VERIFIED | Existing enquiry route retained without modification; submission backend not exercised. |
 | Reduced-motion fallback | PASS (source) | Existing CSS media query remains; new mobile hero adds no looping animation. Real-browser preference handling NOT VERIFIED. |
-| Production/build checks | FAIL (linked Vercel preview) / NOT VERIFIED (local or target site) | Vercel returned `BUILD_UTILS_SPAWN_1` / `npm run build` exit 1 on this branch. The same failure exists on the original `main` commit. Actual target-site build and end-to-end browser suite were not run. |
+| Preview build | PASS (Vercel) | Commit `96eeed1d8eab14fdba2398504b7626d38b17e16e` READY after explicit PostCSS/Tailwind paths and `frontend/build` output; zero build-log errors. This confirms a preview build only. |
 | Release authorization | PASS | Changes isolated on a non-default branch; main and production left unchanged. |
 
 ## Deployment linkage discrepancy
-The GitHub Vercel status for both the base `main` commit and this draft branch points to a deployment project named `wv-private-v4-staging` (not a confirmed THE CRESTON HILL Vercel project). Both are `ERROR`, with `BUILD_UTILS_SPAWN_1` and `npm run build` exit code 1. Build logs were not retrievable through the available event endpoint. This is a pre-existing environment/project-linkage issue and is **not evidence** that these changes caused the build failure. No release or production project configuration has been modified.
+The GitHub Vercel status for both the base `main` commit and this draft branch points to a deployment project named `wv-private-v4-staging` (not a confirmed THE CRESTON HILL Vercel project). Earlier builds failed with `BUILD_UTILS_SPAWN_1` because Tailwind's config was not resolved from the monorepo root. A subsequent build reached deployment packaging but failed because Vercel expected `dist` instead of `frontend/build`. The latest preview is `READY` (no build errors) after fixing both issues. Despite a successful preview, the linked Vercel project is still misnamed for this repository; no account/project settings were changed. This preview is **not** evidence that the intended THE CRESTON HILL production hosting setup is configured correctly.
 
 ## Blocking review gates
 1. Confirm mobile crop at narrow portrait widths before any merge.
 2. Check official logo proportions and alignment, with both EN and TH routes.
 3. Confirm whether the approved Entrance Animation media exists outside `main`; preserve it before changing live media.
 4. Verify the actual Creston I–IV to archive photographic references mapping before assigning collection-specific photos.
-5. Reconcile the repository-to-Vercel project linkage, run an isolated target-site build, then browser, menu, form, reduced-motion, and link smoke tests. Resolve any failures.
+5. Reconcile the repository-to-Vercel project linkage; preview build now passes, but protected browser, menu, form, reduced-motion, and link smoke tests still need execution.
 6. Do not merge or deploy without explicit owner authorization.
+
+
+## Update — 16 November 2026 (Bangkok)
+- **PASS — Vercel preview build** at [commit 96eeed1](https://github.com/praewpakyada-boop/The-creston-hill/commit/96eeed1d8eab14fdba2398504b7626d38b17e16e), deployment `dpl_C1vekCMRbAP8z3HU2QzW7uPpyasX`, environment Preview, status READY.
+- Build settings are implemented in source: explicit PostCSS config path; Tailwind `content.relative = true`; `vercel.json` output directory `frontend/build` and SPA fallback.
+- Preview is associated with the **misnamed** Vercel project `wv-private-v4-staging`; it must not be treated as an approved Creston production target.
+- Build emitted **zero error-level log events**. Non-blocking warnings: unrecognized `.npmrc` env `cache-dir`, eslint v9.23.0 lifecycle warning, esbuild install script approval, ambiguous Tailwind `duration-[1600ms]`, a JavaScript bundle above 500 kB.
+- **NOT VERIFIED**: browser-rendered crop, fonts and contrast, user navigation tap targets, collection link click-throughs, reduced-motion device behavior, enquiry form delivery. The protected preview was not available for browser examination through the available inspection tools.
+- Production remains untouched; do not merge the branch or change hosting settings without owner approval.
