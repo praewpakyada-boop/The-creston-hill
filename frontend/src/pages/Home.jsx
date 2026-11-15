@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import PageHero from "@/components/PageHero";
+import MobileEstateHero from "@/components/MobileEstateHero";
 import Img from "@/components/Img";
 import { Reveal } from "@/components/motion";
 import ResidenceCard from "@/components/ResidenceCard";
@@ -16,6 +17,8 @@ export default function Home({ preview = false }) {
 
   return (
     <div data-testid="home-page">
+      <MobileEstateHero />
+      <div className="hidden md:block">
       <PageHero image={IMG.aerial} eyebrow={h.hero.eyebrow} lines={h.hero.lines} lead={h.hero.lead} caption={h.hero.caption} height="full" testid="home-hero">
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
           <Link to={to("/legacy")} className="btn-light" data-testid="home-hero-primary">
@@ -26,9 +29,10 @@ export default function Home({ preview = false }) {
           </Link>
         </div>
       </PageHero>
+      </div>
 
       {/* Introduction and figures */}
-      <section className="container-x py-24 md:py-36" data-testid="home-intro">
+      <section className="container-x bg-ivory py-16 md:bg-transparent md:py-36" data-testid="home-intro">
         <Reveal className="mx-auto max-w-4xl text-center">
           <p className="eyebrow">{h.intro.eyebrow}</p>
           <p className="mt-8 font-display text-[26px] font-light leading-[1.35] text-walnut sm:text-[34px] lg:text-[42px]">{h.intro.statement}</p>
@@ -53,11 +57,11 @@ export default function Home({ preview = false }) {
       </section>
 
       {/* Estate vision */}
-      <section className="container-x pb-24 md:pb-36" data-testid="home-vision">
+      <section className="container-x pb-16 pt-16 md:pb-36 md:pt-0" data-testid="home-vision">
         <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-7">
             <figure>
-              <div className="aspect-[4/3] overflow-hidden bg-limestone">
+              <div className="-mx-5 aspect-[4/3] overflow-hidden bg-limestone sm:mx-0">
                 <Img src="/assets/type-a-photo-lakeside.webp" alt={h.vision.caption} sizes="(min-width: 1024px) 58vw, 100vw" className="h-full w-full object-cover" />
               </div>
               <figcaption className="caption mt-3">{h.vision.caption}</figcaption>
@@ -75,7 +79,7 @@ export default function Home({ preview = false }) {
       </section>
 
       {/* Masterplan */}
-      <section className="bg-ivory py-24 md:py-36" data-testid="home-masterplan">
+      <section className="bg-ivory py-16 md:py-36" data-testid="home-masterplan">
         <div className="container-x">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-4">
@@ -98,7 +102,7 @@ export default function Home({ preview = false }) {
       </section>
 
       {/* Residences */}
-      <section className="py-24 md:py-36" data-testid="home-residences">
+      <section className="py-16 md:py-36" data-testid="home-residences">
         <div className="container-x flex flex-wrap items-end justify-between gap-8">
           <Reveal className="max-w-xl">
             <p className="eyebrow">{h.collections.eyebrow}</p>
@@ -111,8 +115,21 @@ export default function Home({ preview = false }) {
             </Link>
           </Reveal>
         </div>
+        {/* Featured land collection. Estate landscape is context, not a plot boundary. */}
+        <Link to={to("/collections/land")} className="container-x group mt-12 block" data-testid="home-featured-land">
+          <div className="relative aspect-[4/3] overflow-hidden bg-limestone sm:aspect-[16/9]">
+            <Img src={IMG.lakeside} alt={h.vision.caption} sizes="100vw" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+          </div>
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-5 border-b border-walnut/15 pb-5">
+            <div>
+              <p className="eyebrow">{t.residences.land.eyebrow}</p>
+              <h3 className="font-display mt-3 text-[36px] font-light leading-[1.05] text-walnut sm:text-[44px]">Creston LAND</h3>
+            </div>
+            <span className="link-line">{t.residences.land.cta}</span>
+          </div>
+        </Link>
         {/* One dominant architectural photograph per section at every viewport. */}
-        <div className="container-x mt-14 grid gap-y-20 md:gap-y-28">
+        <div className="container-x mt-12 grid gap-y-14 md:mt-20 md:gap-y-28">
           {RESIDENCES.map((r, i) => (
             <Reveal key={r.key} delay={i * 0.08} className="max-w-5xl">
               <ResidenceCard residence={r} />
@@ -122,7 +139,7 @@ export default function Home({ preview = false }) {
       </section>
 
       {/* Legacy Estate */}
-      <section className="pb-24 md:pb-36" data-testid="home-legacy">
+      <section className="pb-16 md:pb-36" data-testid="home-legacy">
         <Reveal>
           <figure>
             <div className="aspect-[4/3] overflow-hidden bg-limestone sm:aspect-[16/9] lg:aspect-[2.5/1]">
@@ -146,7 +163,7 @@ export default function Home({ preview = false }) {
       </section>
 
       {/* Partnered development — text only: no imagery of it has been authorised for this site */}
-      <section className="container-x pb-24 md:pb-36" data-testid="home-partner">
+      <section className="container-x pb-16 md:pb-36" data-testid="home-partner">
         <Reveal className="border-y border-walnut/12 py-16 text-center md:py-24">
           <p className="eyebrow">{h.partner.eyebrow}</p>
           <h2 className="display-md mx-auto mt-6 max-w-3xl">{h.partner.title}</h2>
@@ -177,7 +194,7 @@ export default function Home({ preview = false }) {
       </section>
 
       {/* Private enquiry */}
-      <section className="container-x py-28 text-center md:py-40" data-testid="home-enquiry">
+      <section className="container-x py-20 text-center md:py-40" data-testid="home-enquiry">
         <Reveal className="mx-auto max-w-3xl">
           <p className="eyebrow">{h.enquiry.eyebrow}</p>
           <h2 className="display-lg mt-6">{h.enquiry.title}</h2>
