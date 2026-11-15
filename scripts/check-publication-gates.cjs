@@ -7,7 +7,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const assets = path.join(root, "frontend", "public", "assets");
 const gateFile = path.join(root, "frontend", "src", "data", "publication.js");
-const publicHtml = fs.readFileSync(path.join(root, "frontend", "public", "index.html"), "utf8");
+const publicHtml = fs.readFileSync(path.join(root, "frontend", "index.html"), "utf8");
 let errors = [];
 
 function walk(dir) {

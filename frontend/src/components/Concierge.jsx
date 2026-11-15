@@ -6,7 +6,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useAuth } from "@/context/AuthContext";
 import { LogoMark } from "@/components/Logo";
 
-const API = `${process.env.REACT_APP_BACKEND_URL || ""}/api`;
+const API = `${import.meta.env.VITE_BACKEND_URL || ""}/api`;
 
 function getSessionId(user) {
   if (user && user.user_id) return user.user_id;

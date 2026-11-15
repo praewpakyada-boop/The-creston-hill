@@ -39,3 +39,7 @@ cd frontend && CI=true yarn build
 ```
 
 Serve `frontend/build` with a fallback to `index.html` for client-side routes (including `/th/*`).
+
+## AI Studio preview branch
+
+For this branch only, use the repository-root `package.json` with `npm run dev` and `npm run build`. See `AI_STUDIO_MIGRATION_NOTES.md`. The original CRA run instructions above describe the legacy baseline.

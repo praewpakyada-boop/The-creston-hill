@@ -6,7 +6,7 @@ import { useAuth } from "@/context/AuthContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import { Reveal } from "@/components/motion";
 
-const API = `${process.env.REACT_APP_BACKEND_URL || ""}/api`;
+const API = `${import.meta.env.VITE_BACKEND_URL || ""}/api`;
 
 export default function PrivateAccess() {
   const { t, to } = useLanguage();
