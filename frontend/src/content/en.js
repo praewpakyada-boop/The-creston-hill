@@ -84,8 +84,8 @@ const en = {
     },
     collections: {
       eyebrow: "The Collections",
-      title: "Creston A to D, and land.",
-      text: "Four architectural references, from the single-storey Creston B to the 800 sq m Creston D — and a separate collection of land plots.",
+      title: "Creston LAND and the architectural collections.",
+      text: "Explore the distinct land collection first, then Creston I–IV. Archived Creston A–D references remain separate until their naming correspondence is verified.",
       cta: "View the collections",
     },
     legacy: {
@@ -230,11 +230,11 @@ const en = {
 
   residences: {
     metaTitle: "The Collections — The Creston Hill, Khao Yai",
-    metaDesc: "The Collections at The Creston Hill: four architectural references, Creston A (635 sq m), B (600 sq m), C (749 sq m) and D (800 sq m), and a separate land plot collection.",
+    metaDesc: "Explore Creston LAND and the four Creston I–IV collection references within The Creston Hill. Archive architectural references remain separately identified.",
     hero: {
       eyebrow: "03 — The Collections",
       lines: ["The", "Collections."],
-      lead: "Four architectural references, Creston A to D, from 600 to 800 sq m — each with its own specification and imagery — and a separate collection of land plots.",
+      lead: "Discover the separately presented Creston LAND collection and Creston I–IV. Original Creston A–D archive references are retained without claiming an unverified correspondence.",
     },
     imageryNote: "Creston A, C and D are shown in photographs of completed residences. Creston B is shown in architectural renderings. Floor plans are shared privately, on request.",
     land: {
