@@ -188,8 +188,10 @@
 /* C+ mobile editorial refinement: non-destructive tonal treatment of approved
    estate image assets. Original photo files, crop sources and aspect metadata
    remain untouched. No architectural details are generated or replaced. */
-[data-testid="home-page"] img[src^="/assets/"],
-[data-testid="collections-page"] img[src^="/assets/"] {
+#main img[src*="photo-"],
+#main img[src*="estate-lake"],
+#main img[src*="hero-estate"],
+#main img[src*="lifestyle-private-dining"] {
     filter: saturate(0.88) contrast(0.985);
 }
 
