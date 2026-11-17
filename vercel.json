@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "frontend/build",
+  "rewrites": [
+    {
+      "source": "/((?!assets/|favicon.png|apple-touch-icon.png|og-image.jpg|robots.txt|sitemap.xml).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
