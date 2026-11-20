@@ -1,15 +1,10 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
     darkMode: ["class"],
-    // Resolve content patterns relative to this file, not process.cwd().
-    // The Vite command is launched from the monorepo root on Vercel.
-    content: {
-      relative: true,
-      files: [
-        "./src/**/*.{js,jsx,ts,tsx}",
-        "./index.html",
-      ],
-    },
+    content: [
+    "./src/**/*.{js,jsx,ts,tsx}",
+    "./index.html"
+  ],
   theme: {
     extend: {
       borderRadius: {

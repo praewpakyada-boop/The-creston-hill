@@ -8,7 +8,7 @@ import Img from "@/components/Img";
 import { IMG, RESIDENCES } from "@/data/estate";
 
 export default function Collections() {
-  const { t, to, lang } = useLanguage();
+  const { t, to } = useLanguage();
   const r = t.residences;
   const c = r.compare.cols;
   usePageMeta(r.metaTitle, r.metaDesc, { image: "/assets/type-a-photo-exterior.webp" });
@@ -17,20 +17,31 @@ export default function Collections() {
     <div data-testid="collections-page">
       <PageHero eyebrow={r.hero.eyebrow} lines={r.hero.lines} lead={r.hero.lead} testid="collections-hero" />
 
+      <section className="container-x pb-20 md:pb-28">
+        <div className="grid gap-y-20 md:gap-y-28">
+          {RESIDENCES.map((res, i) => (
+            <Reveal key={res.key} delay={(i % 2) * 0.1} className="max-w-5xl">
+              <ResidenceCard residence={res} aspect="aspect-[4/5]" sizes="(min-width: 640px) 45vw, 100vw" />
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-14 max-w-2xl text-sm leading-relaxed text-walnut-muted">{r.imageryNote}</p>
+      </section>
+
       {/* Land is a separate collection, not a fifth residence type */}
-      <section className="py-16 md:py-32" data-testid="collections-land">
+      <section className="border-t border-walnut/12 py-24 md:py-32" data-testid="collections-land">
         <Link to={to("/collections/land")} className="container-x group grid items-center gap-10 lg:grid-cols-12 lg:gap-16" data-testid="collections-land-link">
           <div className="lg:col-span-7">
             <div className="relative aspect-[16/10] overflow-hidden bg-limestone">
               <Img
-                src={IMG.lakeside}
-                alt={lang === "th" ? "ภาพถ่ายทิวทัศน์ทะเลสาบภายในเดอะ เครสตัน ฮิลล์" : "Authentic estate lakeside landscape; no plot boundaries shown"}
+                src={IMG.estateAerial}
+                alt={r.land.alt}
                 sizes="(min-width: 1024px) 58vw, 100vw"
-                className="h-full w-full object-cover transition-transform duration-700 ease-estate group-hover:scale-[1.02]"
+                className="h-full w-full scale-[1.9] object-cover object-[63%_80%] transition-transform duration-[1600ms] ease-estate group-hover:scale-[1.96]"
+                style={{ transformOrigin: "63% 80%" }}
               />
-
+              <span className="absolute left-3 top-3 bg-porcelain/90 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-walnut-soft">{t.masterplan.aerial.badge}</span>
             </div>
-            <p className="caption mt-3">{lang === "th" ? "ภาพภูมิทัศน์ของเอสเตท ไม่ใช่แผนผังหรือขอบเขตที่ดิน" : "Estate landscape context — not a plot boundary or inventory map"}</p>
           </div>
           <div className="lg:col-span-5">
             <p className="eyebrow">{r.land.eyebrow}</p>
@@ -39,45 +50,6 @@ export default function Collections() {
             <span className="link-line mt-10">{r.land.cta}</span>
           </div>
         </Link>
-      </section>
-
-      {/* Approved public collection names; detailed mappings stay fail-closed. */}
-      <section className="bg-ivory py-16 md:py-28" data-testid="collections-roman-index">
-        <div className="container-x">
-          <p className="eyebrow">{lang === "th" ? "คอลเลกชันสถาปัตยกรรม" : "ARCHITECTURAL COLLECTIONS"}</p>
-          <h2 className="display-lg mt-5">Creston I–IV</h2>
-          <p className="lead mt-6 max-w-2xl">
-            {lang === "th"
-              ? "ชื่อคอลเลกชันทั้งสี่ได้รับการจัดแสดงแยกจากแบบบ้านในเอกสารเดิม ภาพเฉพาะคอลเลกชันและรายละเอียดเพิ่มเติมจะแสดงเมื่อยืนยันข้อมูลแล้ว"
-              : "Four distinct collection references. Collection-specific photography and specifications will appear only after their source mapping is verified."}
-          </p>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {["I", "II", "III", "IV"].map((numeral) => (
-              <Link
-                key={numeral}
-                to={to(`/collections/creston-${numeral.toLowerCase()}`)}
-                className="group flex min-h-[116px] items-center justify-between border border-walnut/15 bg-porcelain px-6 py-7 transition-colors hover:bg-[#FAF9F6] focus-visible:outline-offset-2"
-                data-testid={`collection-creston-${numeral.toLowerCase()}-link`}
-              >
-                <span className="font-display text-[33px] leading-none text-walnut sm:text-[37px]">Creston {numeral}</span>
-                <span aria-hidden="true" className="text-xl text-walnut-soft transition-transform group-hover:translate-x-1">→</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="container-x py-16 md:py-28" data-testid="collections-archive">
-        <p className="eyebrow">{lang === "th" ? "แบบอ้างอิงในเอกสารเดิม" : "ARCHIVE ARCHITECTURAL REFERENCES"}</p>
-        <p className="mt-4 max-w-2xl text-sm leading-[1.75] text-walnut-muted">{lang === "th" ? "ภาพและข้อมูล Creston A–D มาจากเอกสารอ้างอิงเดิม ไม่ใช่การจับคู่ชื่อ Creston I–IV" : "Creston A–D retain their original archive designations. They are not presented as verified equivalents of Creston I–IV."}</p>
-        <div className="mt-10 grid gap-y-16 md:gap-y-28">
-          {RESIDENCES.map((res, i) => (
-            <Reveal key={res.key} delay={(i % 2) * 0.1} className="max-w-5xl">
-              <ResidenceCard residence={res} aspect="aspect-[4/5]" sizes="(min-width: 640px) 45vw, 100vw" />
-            </Reveal>
-          ))}
-        </div>
-        <p className="mt-14 max-w-2xl text-sm leading-relaxed text-walnut-muted">{r.imageryNote}</p>
       </section>
 
       {/* The four types side by side — an index read across, not a spreadsheet */}

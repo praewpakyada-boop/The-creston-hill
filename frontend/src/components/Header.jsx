@@ -38,13 +38,12 @@ export default function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-700 ease-estate ${
           hidden && !open ? "-translate-y-full" : "translate-y-0"
-        } ${light ? "border-b border-walnut/10 bg-[#FAF9F6] md:border-transparent md:bg-transparent" : "border-b border-walnut/10 bg-[#FAF9F6] md:bg-porcelain"}`}
+        } ${light ? "border-b border-transparent bg-transparent" : "border-b border-walnut/10 bg-porcelain"}`}
         data-testid="site-header"
       >
         <div className="container-x relative flex h-[72px] items-center justify-between gap-6 lg:h-[84px]">
           <Link to={to("/")} aria-label="The Creston Hill — Home" className="shrink-0" data-testid="header-home-link">
-            <FullLogo dark={false} className="h-[19px] w-auto sm:h-[21px] md:hidden" />
-            <FullLogo dark={light} className="hidden h-4 w-auto md:block" />
+            <FullLogo dark={light} className="h-[13px] w-auto sm:h-[15px] lg:h-4" />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-5 xl:flex 2xl:gap-8">
@@ -87,7 +86,7 @@ export default function Header() {
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-controls="site-menu"
-              className={`group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-3 px-2 text-[11px] font-medium uppercase tracking-[0.22em] text-[#351812] ${light ? "md:text-porcelain" : "md:text-walnut"}`}
+              className={`group inline-flex min-h-[44px] items-center gap-3 pl-3 text-[11px] font-medium uppercase tracking-[0.22em] ${light ? "text-porcelain" : "text-walnut"}`}
               data-testid="header-menu-button"
             >
               <span className="sr-only sm:not-sr-only xl:sr-only">{t.nav.menu}</span>

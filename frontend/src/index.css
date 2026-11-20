@@ -183,32 +183,3 @@
         border-bottom-color: inherit;
     }
 }
-
-
-/* C+ mobile editorial refinement: non-destructive tonal treatment of approved
-   estate image assets. Original photo files, crop sources and aspect metadata
-   remain untouched. No architectural details are generated or replaced. */
-#main img[src*="photo-"],
-#main img[src*="estate-lake"],
-#main img[src*="hero-estate"],
-#main img[src*="lifestyle-private-dining"] {
-    filter: saturate(0.88) contrast(0.985);
-}
-
-@media (max-width: 767px) {
-    [data-testid="home-hero-mobile"] h1 {
-        overflow-wrap: break-word;
-        text-wrap: balance;
-    }
-
-    html[data-lang='th'] [data-testid="home-page"] .display-lg,
-    html[data-lang='th'] [data-testid="home-page"] .display-md,
-    html[data-lang='th'] [data-testid="collections-page"] .display-lg,
-    html[data-lang='th'] [data-testid="collections-page"] .display-md {
-        font-family: 'Noto Sans Thai', system-ui, sans-serif;
-        font-weight: 600;
-        font-size: clamp(26px, 7vw, 32px);
-        line-height: 1.38;
-        letter-spacing: 0;
-    }
-}
