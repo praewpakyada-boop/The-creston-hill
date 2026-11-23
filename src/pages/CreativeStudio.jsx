@@ -279,51 +279,57 @@ export default function CreativeStudio() {
       ? ESTATE_ASSETS[selectedAsset]?.src || current.previewImg
       : current.previewImg;
 
-  const handleLaunchExpress = async () => {
+  const ensureCCEverywhere = async () => {
     const clientId = import.meta.env.VITE_ADOBE_CLIENT_ID;
     if (!clientId) {
-      setStatusMessage(
+      throw new Error(
         isThai
-          ? "พร้อมเชื่อมต่อ Adobe Express Embed SDK — ใส่ VITE_ADOBE_CLIENT_ID ใน .env เพื่อเปิดหน้าต่างแก้ไขสด"
-          : "Adobe Express Embed SDK ready — set VITE_ADOBE_CLIENT_ID in .env to launch the live modal editor.",
+          ? "ยังไม่ได้ตั้งค่า VITE_ADOBE_CLIENT_ID ใน Environment"
+          : "VITE_ADOBE_CLIENT_ID is not configured.",
       );
-      return;
     }
+    if (!window.CCEverywhere) {
+      await new Promise((resolve, reject) => {
+        const existing = document.querySelector(`script[src="${ADOBE_EXPRESS_SDK_URL}"]`);
+        if (existing) {
+          existing.addEventListener("load", resolve, { once: true });
+          existing.addEventListener(
+            "error",
+            () => reject(new Error("Failed to load CCEverywhere.js from Adobe CDN")),
+            { once: true },
+          );
+          return;
+        }
+        const s = document.createElement("script");
+        s.src = ADOBE_EXPRESS_SDK_URL;
+        s.async = true;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error("Failed to load CCEverywhere.js from Adobe CDN"));
+        document.head.appendChild(s);
+      });
+    }
+    if (!ccEverywhereRef.current) {
+      ccEverywhereRef.current = await window.CCEverywhere.initialize({
+        clientId,
+        appName: "The Creston Hill Studio",
+      });
+    }
+    return ccEverywhereRef.current;
+  };
+
+  const handleLaunchExpress = async () => {
     try {
       setSdkState("loading");
       setStatusMessage("");
-      if (!window.CCEverywhere) {
-        await new Promise((resolve, reject) => {
-          const existing = document.querySelector(`script[src="${ADOBE_EXPRESS_SDK_URL}"]`);
-          if (existing) {
-            existing.addEventListener("load", resolve, { once: true });
-            existing.addEventListener("error", () => reject(new Error("Failed to load CCEverywhere.js from Adobe CDN")), { once: true });
-            return;
-          }
-          const s = document.createElement("script");
-          s.src = ADOBE_EXPRESS_SDK_URL;
-          s.async = true;
-          s.onload = resolve;
-          s.onerror = () => reject(new Error("Failed to load CCEverywhere.js from Adobe CDN"));
-          document.head.appendChild(s);
-        });
-      }
-      if (!ccEverywhereRef.current) {
-        ccEverywhereRef.current = await window.CCEverywhere.initialize({
-          clientId,
-          appName: "The Creston Hill Studio",
-        });
-      }
+      const sdk = await ensureCCEverywhere();
       setSdkState("ready");
-      ccEverywhereRef.current.editor.create(
+      sdk.editor.create(
         {},
         {
           callbacks: {
             onCancel: () => {
               setStatusMessage(
-                isThai
-                  ? "ปิดหน้าต่าง Adobe Express Editor แล้ว"
-                  : "Adobe Express Editor closed.",
+                isThai ? "ปิดหน้าต่าง Adobe Express Editor แล้ว" : "Adobe Express Editor closed.",
               );
             },
             onPublish: () => {
@@ -341,8 +347,54 @@ export default function CreativeStudio() {
       const detail = err instanceof Error ? err.message : String(err || "Unknown SDK error");
       setStatusMessage(
         isThai
-          ? `Adobe Express SDK แจ้งข้อผิดพลาด: ${detail} (ตรวจสอบ API Key และเพิ่มโดเมน ${window.location.origin} ใน Adobe Developer Console)`
-          : `Adobe Express SDK error: ${detail} (verify API Key & allowlist ${window.location.origin} in Adobe Developer Console).`,
+          ? `Adobe Express SDK แจ้งข้อผิดพลาด: ${detail}`
+          : `Adobe Express SDK error: ${detail}`,
+      );
+    }
+  };
+
+  const handleLaunchFirefly = async () => {
+    try {
+      setSdkState("loading");
+      setStatusMessage(
+        isThai
+          ? "กำลังเปิด Adobe Firefly Generative Studio..."
+          : "Launching Adobe Firefly Generative Studio...",
+      );
+      const sdk = await ensureCCEverywhere();
+      setSdkState("ready");
+      const callbacks = {
+        onCancel: () => {
+          setStatusMessage(
+            isThai ? "ปิดหน้าต่าง Adobe Firefly แล้ว" : "Adobe Firefly studio closed.",
+          );
+        },
+        onPublish: () => {
+          setStatusMessage(
+            isThai
+              ? "สร้างและส่งออกภาพจาก Adobe Firefly เรียบร้อยแล้ว"
+              : "Generated asset exported from Adobe Firefly.",
+          );
+        },
+      };
+      if (sdk.module && typeof sdk.module.createImageFromText === "function") {
+        sdk.module.createImageFromText(
+          {
+            promptText:
+              "Golden-hour Khao Yai valley estate with low-density American Contemporary limestone residence, misty forested ridges, warm ivory twilight, architectural monograph photography",
+          },
+          { callbacks },
+        );
+      } else {
+        sdk.editor.create({}, { callbacks });
+      }
+    } catch (err) {
+      setSdkState("ready");
+      const detail = err instanceof Error ? err.message : String(err || "Unknown SDK error");
+      setStatusMessage(
+        isThai
+          ? `Adobe Firefly แจ้งข้อผิดพลาด: ${detail}`
+          : `Adobe Firefly error: ${detail}`,
       );
     }
   };
@@ -369,6 +421,10 @@ export default function CreativeStudio() {
       handleLaunchExpress();
       return;
     }
+    if (activeTab === "firefly") {
+      handleLaunchFirefly();
+      return;
+    }
     if (activeTab === "photoshop") {
       if (lrState.connected) {
         fetchLightroomCatalog(lrState.selectedAlbumId);
@@ -377,9 +433,14 @@ export default function CreativeStudio() {
       }
       return;
     }
-    setStatusMessage(
-      `${current.name} job prepared via server-side Adobe IMS OAuth (/api/adobe/photoshop/job).`,
-    );
+    if (activeTab === "acrobat") {
+      setStatusMessage(
+        isThai
+          ? "กำลังเปิดหน้าต่างบันทึกเอกสาร Private Client Dossier เป็น PDF..."
+          : "Opening print-ready PDF export for The Creston Hill Private Client Dossier...",
+      );
+      window.print();
+    }
   };
 
   return (
