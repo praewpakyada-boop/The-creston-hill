@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
-import { useCookieConsent } from "@/context/CookieConsentContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
 
 const HERO_POSTER = "/media/hero-valley.jpg?v=4";
@@ -28,7 +27,6 @@ function detectShouldUseVideo() {
 export default function HomeHero() {
   useOverlayHeader("light");
   const { lang, t, to } = useLanguage();
-  const { bannerVisible } = useCookieConsent();
   const hero = t.home.hero;
   const isThai = lang === "th";
 
@@ -282,14 +280,8 @@ export default function HomeHero() {
         </div>
       </div>
 
-      {/* Bottom Caption & Translucent Dark Glass Video Control Group (lifts above Cookie Bar when visible) */}
-      <div
-        className={`absolute left-[max(1.5rem,env(safe-area-inset-left))] z-10 flex flex-col items-start gap-2.5 transition-all duration-300 sm:left-8 md:left-auto md:right-8 md:items-end xl:right-12 ${
-          bannerVisible
-            ? "bottom-[max(9.5rem,env(safe-area-inset-bottom))] md:bottom-36"
-            : "bottom-[max(1.75rem,env(safe-area-inset-bottom))]"
-        }`}
-      >
+      {/* Bottom Caption & Translucent Dark Glass Video Control Group */}
+      <div className="absolute bottom-[max(1.75rem,env(safe-area-inset-bottom))] left-[max(1.5rem,env(safe-area-inset-left))] z-10 flex flex-col items-start gap-2.5 sm:left-8 md:left-auto md:right-8 md:items-end xl:right-12">
         <p
           className={`hidden border border-[#F5F0E3]/50 bg-[#1E1612]/25 px-3 py-1 font-editorial-sans text-[11px] font-medium text-[#F5F0E3] backdrop-blur-[8px] md:block ${
             isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.2em]"

@@ -181,7 +181,6 @@ export default function Legacy() {
             );
           })}
         </ol>
-        <p className="mt-8 max-w-2xl text-sm leading-relaxed text-walnut-muted">{e.components.note}</p>
       </section>
 
       <section id="consultation-notice" className="consultation-notice-section bg-ivory pt-16 md:pt-20" data-testid="legacy-archive">

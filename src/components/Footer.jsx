@@ -2,7 +2,6 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { MapPin, Globe } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
-import { useCookieConsent } from "@/context/CookieConsentContext";
 import { PrimaryLogo } from "@/components/Logo";
 import { Reveal } from "@/components/motion";
 import { EDITORIAL_EASE, EDITORIAL_VIEWPORT } from "@/lib/editorialMotion";
@@ -14,7 +13,6 @@ const FOOTER_LANDSCAPE_IMAGE = "/assets/footer-private-viewing.jpg";
 
 export default function Footer() {
   const { lang, t, to } = useLanguage();
-  const { openPreferences } = useCookieConsent();
   const { pathname } = useLocation();
   const reduce = useReducedMotion();
   const isThai = lang === "th";
@@ -246,14 +244,6 @@ export default function Footer() {
             <Link to={to("/terms")} className="luxury-colophon-link whitespace-nowrap" data-testid="footer-terms-link">
               {f.termsLabel}
             </Link>
-            <button
-              type="button"
-              onClick={openPreferences}
-              className="luxury-colophon-link cursor-pointer whitespace-nowrap"
-              data-testid="footer-cookie-settings"
-            >
-              {f.cookieSettings}
-            </button>
           </div>
         </div>
       </Reveal>

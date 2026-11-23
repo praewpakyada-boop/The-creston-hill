@@ -8,7 +8,6 @@ import { CookieConsentProvider } from "@/context/CookieConsentContext";
 import { HeaderToneProvider } from "@/components/HeaderTone";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CookieConsent from "@/components/CookieConsent";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import PageLoader from "@/components/PageLoader";
 import Preloader from "@/components/Preloader";
@@ -101,7 +100,6 @@ function LocaleSite({ lang }) {
           </ErrorBoundary>
         </main>
         <Footer />
-        <CookieConsent />
       </HeaderToneProvider>
     </LanguageProvider>
   );
