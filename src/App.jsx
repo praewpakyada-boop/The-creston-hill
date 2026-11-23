@@ -12,7 +12,6 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import PageLoader from "@/components/PageLoader";
 import Preloader from "@/components/Preloader";
 import SitePasswordGate from "@/components/SitePasswordGate";
-import CrestonCursor from "@/components/CrestonCursor";
 import { Toaster } from "@/components/ui/sonner";
 import { setLenis } from "@/lib/scroll";
 import { MOVED } from "@/data/nav";
@@ -132,7 +131,6 @@ function App() {
         <CookieConsentProvider>
           <BrowserRouter>
             <Preloader />
-        <CrestonCursor />
             <ScrollToTop />
             <div className="min-h-dvh w-full overflow-x-clip bg-canvas font-body text-walnut">
               <Routes>

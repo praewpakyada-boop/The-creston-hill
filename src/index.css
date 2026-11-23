@@ -1222,23 +1222,3 @@ input[type="date"].estate-date-input::-webkit-calendar-picker-indicator {
   height: 100%;
   cursor: pointer;
 }
-
-/* The Creston Hill Custom Cursor System (desktop fine pointers only; preserves native cursors in inputs/iframes) */
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html.creston-custom-cursor,
-  html.creston-custom-cursor body,
-  html.creston-custom-cursor a,
-  html.creston-custom-cursor button,
-  html.creston-custom-cursor [role="button"],
-  html.creston-custom-cursor [data-cursor] {
-    cursor: none !important;
-  }
-
-  html.creston-custom-cursor input,
-  html.creston-custom-cursor textarea,
-  html.creston-custom-cursor select,
-  html.creston-custom-cursor iframe,
-  html.creston-custom-cursor [data-native-cursor] {
-    cursor: auto !important;
-  }
-}
