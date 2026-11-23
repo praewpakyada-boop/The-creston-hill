@@ -79,13 +79,13 @@ const en = {
     "metaTitle": "The Creston Hill — Private Estate Land in Khao Yai",
     "metaDesc": "Private estate land in a secluded Khao Yai valley — unified by an American Contemporary architectural theme and estate design guidelines.",
     "hero": {
-      "eyebrow": "IN THE FOOTHILLS OF KHAO YAI",
-      "title": "Private Valley Land. Considered by Nature.",
+      "eyebrow": "THE CRESTON HILL · KHAO YAI",
+      "title": "Where Nature Meets American Contemporary Mastery.",
       "lines": [
-        "Private Valley Land.",
-        "Considered by Nature."
+        "Where Nature Meets",
+        "American Contemporary Mastery."
       ],
-      "lead": "Terrain, time, and quiet restraint each play their part in shaping this valley.",
+      "lead": "Fifty-seven private plots in an exclusive Khao Yai valley—crafted to uphold a unified American Contemporary architectural vision, tailored within to your way of living.",
       "primary": "DISCOVER MORE →",
       "secondary": "PRIVATE VIEWING →",
       "caption": "KHAO YAI · THE ESTATE"
@@ -95,8 +95,8 @@ const en = {
       "kicker": "01 · THE VISION",
       "eyebrow": "THE CRESTON HILL",
       "location": "Khao Yai, Thailand",
-      "statement": "Every Landscape Has Its Own Language.",
-      "body1": "Some speak through ridges, some through light, some through the contours of the earth. The story of this place begins by listening to them before any design is drawn.",
+      "statement": "A Dialogue Between Heritage and Vision.",
+      "body1": "Framed by the dramatic ridges of Khao Yai, The Creston Hill is envisioned as a private domain where unified American Contemporary architecture meets individual interior expression—allowing discerning owners to author a legacy of singular taste.",
       "body2": "“Read the land. Shape with restraint.”",
       "pillars": [
         {
@@ -104,7 +104,7 @@ const en = {
           "subtitle": "ONE ARCHITECTURAL LANGUAGE"
         },
         {
-          "title": "Governed Harmony",
+          "title": "The Signature",
           "subtitle": "THOUGHTFUL ESTATE GUIDELINES"
         },
         {
