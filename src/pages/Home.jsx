@@ -209,7 +209,7 @@ export default function Home({ preview = false }) {
                           src={cover.src}
                           alt={`${info.type} — ${t.residence.completedCaption}`}
                           sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw"
-                          className="h-full w-full object-cover contrast-[0.97] saturate-[0.96] transition-transform duration-[1400ms] ease-estate group-hover:scale-[1.03]"
+                          className="h-full w-full object-cover contrast-[0.97] saturate-[0.96] transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
                         />
                       </div>
                       <figcaption className="mt-3.5 text-[10.5px] uppercase tracking-[0.18em] text-[#7A6A58]">

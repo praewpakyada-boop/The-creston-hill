@@ -123,7 +123,7 @@ function ImagePageHero({ eyebrow, lines, lead, image, video, caption, children, 
       data-testid={testid}
     >
       <motion.div style={{ y }} className="absolute inset-0 will-change-transform">
-        <Img src={image} alt="" priority className="h-full w-full animate-slow-zoom object-cover" />
+        <Img src={image} alt="" priority className="h-full w-full object-cover contrast-[0.97] saturate-[0.96]" />
         {videoConfig && !reduce && (
           <video
             ref={videoRef}

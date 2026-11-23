@@ -32,7 +32,7 @@ function GalleryPlate({
           alt={caption}
           sizes={sizes}
           style={objectPosition ? { objectPosition } : undefined}
-          className={`${aspect} w-full object-cover transition-transform duration-[1400ms] ease-estate group-hover:scale-[1.03]`}
+          className={`${aspect} w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]`}
         />
         <span
           aria-hidden="true"
@@ -403,7 +403,7 @@ export default function ResidenceDetail() {
                       src={itemCover.src}
                       alt={itemData.type}
                       sizes="(min-width: 1024px) 22vw, 50vw"
-                      className="h-full w-full object-cover transition-transform duration-[1400ms] ease-estate group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
                     />
                   </div>
                   <p className="mt-5 font-editorial-sans text-[10.5px] uppercase tracking-[0.18em] text-[#7A6A58]">

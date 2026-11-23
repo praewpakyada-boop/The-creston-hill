@@ -24,12 +24,12 @@ export default function Footer() {
     : FOOTER_NAV;
 
   return (
-    <footer className="bg-espresso font-editorial-sans text-parchment/85" data-testid="site-footer">
-      {/* Full-bleed golden-hour valley appointment banner with warm Dark Walnut veil for high contrast */}
+    <footer className="bg-[#384238] font-editorial-sans text-[#F7F3E8]/88" data-testid="site-footer">
+      {/* Full-bleed golden-hour valley appointment banner with calm Khao Yai Forest veil */}
       {!hideAppointment && (
         <section
           id="private-viewing"
-          className="private-visit-banner flex w-full items-center justify-center overflow-hidden bg-[#4A3B34] px-5 text-center"
+          className="private-visit-banner flex w-full items-center justify-center overflow-hidden bg-[#384238] px-5 text-center"
           data-testid="footer-appointment-banner"
         >
           <motion.img
@@ -37,30 +37,30 @@ export default function Footer() {
             alt={f.appointment.alt}
             loading="lazy"
             decoding="async"
-            initial={reduce ? false : { opacity: 0, scale: 1.03 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={reduce ? false : { opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={EDITORIAL_VIEWPORT}
-            transition={reduce ? { duration: 0 } : { duration: 1.15, ease: EDITORIAL_EASE }}
+            transition={reduce ? { duration: 0 } : { duration: 0.6, ease: EDITORIAL_EASE }}
             className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center"
             data-testid="footer-landscape"
             data-motion-image={reduce ? "static" : "scroll-fade"}
           />
-          {/* Warm Dark Walnut scrim veil for effortless legibility over sunrise sky & lake */}
+          {/* Calm Khao Yai Forest / Deep Espresso scrim veil for effortless legibility */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(26,19,15,0.68) 0%, rgba(26,19,15,0.56) 50%, rgba(26,19,15,0.74) 100%), radial-gradient(ellipse at center, rgba(26,19,15,0.42) 0%, rgba(26,19,15,0.12) 75%)",
+                "linear-gradient(180deg, rgba(40,48,40,0.68) 0%, rgba(40,48,40,0.56) 50%, rgba(56,66,56,0.82) 100%)",
             }}
           />
           <Reveal
-            y={18}
-            duration={0.95}
+            y={16}
+            duration={0.55}
             className="relative z-10 mx-auto flex max-w-5xl flex-col items-center"
             style={{ textShadow: "0 2px 16px rgba(16, 11, 8, 0.55)" }}
           >
-            <span aria-hidden="true" className="h-px w-12 bg-[#D6BF99]" />
+            <span aria-hidden="true" className="h-px w-12 bg-[#887041]" />
             {isHome && f.appointment.homeTag && (
               <p
                 className={`mt-5 font-editorial-sans text-[14px] font-semibold text-[#FFFFFF] ${
@@ -95,8 +95,8 @@ export default function Footer() {
             )}
             <Link
               to={to("/enquiry?interest=viewing")}
-              className={`mt-8 inline-flex min-h-[48px] items-center justify-center border border-[#F7F2EA] bg-[#F7F2EA] px-9 py-3.5 font-editorial-sans text-[15px] font-medium text-[#3B2A22] shadow-[0_6px_24px_rgba(16,11,8,0.28)] transition-all duration-[400ms] ease-estate hover:-translate-y-[1.5px] hover:border-[#EFE7DC] hover:bg-[#EFE7DC] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F7F2EA] focus-visible:outline-offset-2 ${
-                isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.16em]"
+              className={`mt-8 inline-flex min-h-[48px] items-center justify-center border border-[#351712] bg-[#351712] px-9 py-3.5 font-editorial-sans text-[14px] font-medium text-[#F7F3E8] transition-colors duration-200 ease-estate hover:border-[#594034] hover:bg-[#594034] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#887041] focus-visible:outline-offset-2 ${
+                isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.14em]"
               }`}
               style={{ textShadow: "none" }}
               data-testid="footer-banner-cta"

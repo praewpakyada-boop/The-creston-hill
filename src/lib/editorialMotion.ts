@@ -37,11 +37,12 @@ export function getStaggerDelay(index: number, step = 0.08, maxDelay = 0.32): nu
 
 /**
  * Returns Framer Motion scroll-reveal props for editorial copy and content blocks.
+ * Design System V5: Fade + 16px upward movement, once only, 400-600ms calm pacing.
  */
 export function getContentRevealProps({
   delay = 0,
-  y = 20,
-  duration = 0.9,
+  y = 16,
+  duration = 0.55,
   reducedMotion = false,
 }: ContentRevealOptions = {}) {
   if (reducedMotion) {
@@ -67,13 +68,13 @@ export function getContentRevealProps({
 
 /**
  * Returns Framer Motion scroll-reveal props for framed photography containers.
- * Priority (above-the-fold hero) images bypass fade-in so LCP renders immediately.
+ * Design System V5: Fade + 16px upward movement, once only, zero zoom-scroll.
  */
 export function getImageRevealProps({
   delay = 0,
   y = 16,
-  scale = 1.02,
-  duration = 1.05,
+  scale = 1,
+  duration = 0.6,
   priority = false,
   reducedMotion = false,
 }: ImageRevealOptions = {}) {

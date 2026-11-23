@@ -1,43 +1,43 @@
 @import "tailwindcss";
 
 @theme {
-  /* THE CRESTON HILL — Canonical Palette */
-  --color-pearl-ivory: #F7F2EA;
-  --color-warm-ivory: #EFE7DC;
-  --color-limestone: #D8D0C5;
-  --color-champagne: #C4AD8A;
+  /* THE CRESTON HILL — Design System V5 Architectural Editorial Palette */
+  --color-pearl-ivory: #F7F3E8;
+  --color-warm-ivory: #F2ECCD;
+  --color-limestone: #DED3C3;
+  --color-champagne: #887041;
   --color-soft-taupe: #A49386;
-  --color-mushroom: #81736A;
-  --color-dark-walnut: #4A3B34;
-  --color-smoked-glass: #625D58;
-  --color-charcoal: #4A3B34;
-  --color-near-black: #4A3B34;
+  --color-mushroom: #594034;
+  --color-dark-walnut: #351712;
+  --color-smoked-glass: #594034;
+  --color-charcoal: #351712;
+  --color-near-black: #351712;
 
-  /* Semantic Aliases — Strictly Warm Walnut & Ivory (Zero Black) */
-  --color-canvas: #F7F2EA;
-  --color-creston-white: #F7F2EA;
-  --color-porcelain: #F7F2EA;
-  --color-parchment: #EFE7DC;
-  --color-creston-parchment: #EFE7DC;
-  --color-ivory: #EFE7DC;
-  --color-creston-ivory: #F7F2EA;
-  --color-editorial-border: #D8D0C5;
-  --color-creston-stone: #D8D0C5;
-  --color-hairline: #D8D0C5;
+  /* Semantic Aliases — Warm Parchment, Deep Espresso, Heritage Bronze & Khao Yai Forest */
+  --color-canvas: #F7F3E8;
+  --color-creston-white: #F7F3E8;
+  --color-porcelain: #F7F3E8;
+  --color-parchment: #F7F3E8;
+  --color-creston-parchment: #F7F3E8;
+  --color-ivory: #F2ECCD;
+  --color-creston-ivory: #F2ECCD;
+  --color-editorial-border: #DED3C3;
+  --color-creston-stone: #DED3C3;
+  --color-hairline: #DED3C3;
   --color-sand: #A49386;
-  --color-stone: #81736A;
-  --color-walnut: #4A3B34;
-  --color-walnut-rich: #5D4B43;
-  --color-walnut-soft: #625D58;
-  --color-walnut-muted: #625D58;
-  --color-brass: #C4AD8A;
-  --color-bronze: #4A3B34;
-  --color-creston-bronze: #4A3B34;
-  --color-bronze-dark: #4A3B34;
+  --color-stone: #594034;
+  --color-walnut: #351712;
+  --color-walnut-rich: #594034;
+  --color-walnut-soft: #594034;
+  --color-walnut-muted: #594034;
+  --color-brass: #887041;
+  --color-bronze: #887041;
+  --color-creston-bronze: #887041;
+  --color-bronze-dark: #351712;
   --color-bronze-light: #A49386;
-  --color-espresso: #4A3B34;
-  --color-creston-espresso: #4A3B34;
-  --color-forest: #23382C;
+  --color-espresso: #351712;
+  --color-creston-espresso: #351712;
+  --color-forest: #384238;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -60,62 +60,62 @@
   --color-ring: var(--ring);
 
   --font-display: "Cormorant Garamond", "IBM Plex Sans Thai", serif;
-  --font-body: "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
-  --font-editorial-sans: "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-body: "Acumin Pro Light", "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-editorial-sans: "Acumin Pro Light", "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
   --font-thai: "IBM Plex Sans Thai", system-ui, sans-serif;
 
-  --shadow-soft: 0 24px 48px -12px rgba(47, 36, 29, 0.06);
-  --shadow-lift: 0 16px 40px -16px rgba(47, 36, 29, 0.18);
+  --shadow-soft: 0 24px 48px -12px rgba(53, 23, 18, 0.06);
+  --shadow-lift: 0 16px 40px -16px rgba(53, 23, 18, 0.16);
   --ease-estate: cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-slow-zoom: slow-zoom 14s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @layer base {
   :root {
-    /* THE CRESTON HILL — Canonical 10-Swatch Palette */
-    --pearl-ivory: #F7F2EA;
-    --warm-ivory: #EFE7DC;
-    --limestone: #D8D0C5;
-    --champagne: #C4AD8A;
+    /* THE CRESTON HILL — Design System V5 Palette */
+    --pearl-ivory: #F7F3E8;
+    --warm-ivory: #F2ECCD;
+    --limestone: #DED3C3;
+    --champagne: #887041;
     --soft-taupe: #A49386;
-    --mushroom: #81736A;
-    --dark-walnut: #4A3B34;
-    --smoked-glass: #625D58;
-    --charcoal: #4A3B34;
-    --near-black: #4A3B34;
+    --mushroom: #594034;
+    --dark-walnut: #351712;
+    --smoked-glass: #594034;
+    --charcoal: #351712;
+    --near-black: #351712;
 
-    /* Core Editorial Token Aliases (Zero Black) */
-    --bg-ivory: #F7F2EA;
-    --bg-parchment: #EFE7DC;
-    --bg-espresso: #4A3B34;
-    --text-primary: #4A3B34;
-    --text-ivory: #F7F2EA;
-    --accent-bronze: #C4AD8A;
-    --accent-bronze-dark: #4A3B34;
+    /* Core Editorial Token Aliases */
+    --bg-ivory: #F7F3E8;
+    --bg-parchment: #F2ECCD;
+    --bg-espresso: #351712;
+    --bg-forest: #384238;
+    --text-primary: #351712;
+    --text-ivory: #F7F3E8;
+    --accent-bronze: #887041;
+    --accent-bronze-dark: #351712;
     --accent-bronze-light: #A49386;
-    --hairline-taupe: #D8D0C5;
-    --hairline-dark-subtle: rgba(164, 147, 134, 0.35);
+    --hairline-taupe: #DED3C3;
+    --hairline-dark-subtle: rgba(222, 211, 195, 0.35);
 
     /* UI Semantic Tokens */
-    --background: #F7F2EA;
-    --foreground: #4A3B34;
-    --card: #EFE7DC;
-    --card-foreground: #4A3B34;
-    --popover: #F7F2EA;
-    --popover-foreground: #4A3B34;
-    --primary: #4A3B34;
-    --primary-foreground: #F7F2EA;
-    --secondary: #EFE7DC;
-    --secondary-foreground: #4A3B34;
-    --muted: #EFE7DC;
-    --muted-foreground: #625D58;
-    --accent: #EFE7DC;
-    --accent-foreground: #4A3B34;
+    --background: #F7F3E8;
+    --foreground: #351712;
+    --card: #F2ECCD;
+    --card-foreground: #351712;
+    --popover: #F7F3E8;
+    --popover-foreground: #351712;
+    --primary: #351712;
+    --primary-foreground: #F7F3E8;
+    --secondary: #F2ECCD;
+    --secondary-foreground: #351712;
+    --muted: #F2ECCD;
+    --muted-foreground: #594034;
+    --accent: #F2ECCD;
+    --accent-foreground: #351712;
     --destructive: #B42318;
-    --destructive-foreground: #F7F2EA;
-    --border: #D8D0C5;
-    --input: #D8D0C5;
-    --ring: #4A3B34;
+    --destructive-foreground: #F7F3E8;
+    --border: #DED3C3;
+    --input: #DED3C3;
+    --ring: #887041;
 
     /* Supporting Chart Colours */
     --chart-1: #4A3B34;
@@ -899,34 +899,38 @@ html[data-lang="th"] .display-sm {
 }
 
 .display-xl {
-  font-size: clamp(2.5rem, 4.8vw + 0.5rem, 4.75rem);
-  line-height: 1.04;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.025em;
 }
 
 .display-lg {
-  font-size: clamp(2rem, 3.2vw + 0.5rem, 3.6rem);
+  font-size: clamp(1.75rem, 3.6vw, 3.5rem);
+  font-weight: 400;
   line-height: 1.08;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
 }
 
 .display-md {
-  font-size: clamp(1.55rem, 1.9vw + 0.6rem, 2.55rem);
+  font-size: clamp(1.5rem, 2.2vw, 2.5rem);
+  font-weight: 400;
   line-height: 1.14;
+  letter-spacing: -0.02em;
 }
 
 html[data-lang="th"] .display-xl {
-  font-size: clamp(2.1rem, 3.6vw + 0.5rem, 3.85rem);
-  line-height: 1.38;
+  font-size: clamp(2.15rem, 4vw, 4.1rem);
+  line-height: 1.36;
 }
 
 html[data-lang="th"] .display-lg {
-  font-size: clamp(1.75rem, 2.4vw + 0.45rem, 2.85rem);
-  line-height: 1.42;
+  font-size: clamp(1.75rem, 2.6vw, 3rem);
+  line-height: 1.4;
 }
 
 html[data-lang="th"] .display-md {
-  font-size: clamp(1.4rem, 1.5vw + 0.55rem, 2.15rem);
+  font-size: clamp(1.4rem, 1.6vw + 0.5rem, 2.2rem);
   line-height: 1.46;
 }
 
@@ -936,17 +940,18 @@ html[data-lang="th"] .display-sm {
 }
 
 html[data-lang="th"] .lead {
-  font-size: clamp(1rem, 0.18vw + 0.925rem, 1.0625rem);
-  line-height: 1.8;
+  font-size: clamp(1.0625rem, 0.25vw + 0.95rem, 1.25rem);
+  font-weight: 300;
+  line-height: 1.82;
 }
 
 html[data-lang="th"] .eyebrow,
 html[data-lang="th"] .overline {
-  font-size: 0.71875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.5;
   text-transform: none;
-  color: #8A7154;
+  color: #887041;
 }
 
 html[data-lang="th"] .btn,
