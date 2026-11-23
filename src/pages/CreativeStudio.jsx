@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   CheckCircle2,
   FileText,
   FolderOpen,
   Image as ImageIcon,
-  Layers,
   LogOut,
   RefreshCw,
   Sliders,
@@ -16,63 +15,13 @@ import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 
-const ADOBE_EXPRESS_SDK_URL = "https://cc-embed.adobe.com/sdk/v4/CCEverywhere.js";
-
 const WORKSPACE_TABS = [
-  {
-    id: "express",
-    badge: "ADOBE EXPRESS EMBED SDK",
-    name: "Adobe Express",
-    subtitleEn: "Embedded bilingual brochure, invitation card & editorial layout editor",
-    subtitleTh: "ตัวออกแบบและแก้ไขการ์ดเชิญ โบรชัวร์ และสื่อสองภาษาผ่าน Adobe Express Embed SDK",
-    ctaEn: "Launch Adobe Express Editor",
-    ctaTh: "เปิด Adobe Express Editor",
-    secondaryEn: "Open Review Workflow",
-    secondaryTh: "เปิดระบบตรวจงาน (Review API)",
-    icon: Layers,
-    previewImg: "/assets/creston-i-exterior.jpg",
-    previewLabel: "Creston I · Private Viewing Invitation (16:9 · Brand Kit Locked)",
-    specs: [
-      { k: "SDK Version", v: "CCEverywhere v4" },
-      { k: "Canvas Presets", v: "Invitation · 16:9 Hero · A4 Brochure" },
-      { k: "Review API", v: "ExpressReviewService Connected" },
-    ],
-    actions: [
-      "Create new estate visual from brand palette (#F7F2EA · #4A3B34 · #81736A)",
-      "Edit Creston I–IV showcase cards with locked typography",
-      "Submit draft directly to Adobe Express Review API for editorial sign-off",
-    ],
-  },
-  {
-    id: "firefly",
-    badge: "ADOBE FIREFLY SERVICES",
-    name: "Adobe Firefly",
-    subtitleEn: "Generative Expand for 21:9 Khao Yai valley heroes & architectural clean-up",
-    subtitleTh: "ขยายขอบภาพมุมกว้าง (Generative Expand) และเก็บรายละเอียดภูมิทัศน์เขาใหญ่",
-    ctaEn: "Run Generative Expand",
-    ctaTh: "ขยายขอบภาพด้วย Firefly",
-    secondaryEn: "Preview 21:9 Crop",
-    secondaryTh: "ดูตัวอย่างสัดส่วน 21:9",
-    icon: Sparkles,
-    previewImg: "/assets/estate-valley-sunset.jpg",
-    previewLabel: "Khao Yai Valley Sunset · Firefly Generative Expand (2880 × 1200 px)",
-    specs: [
-      { k: "Endpoint", v: "firefly-api.adobe.io (Server-to-Server)" },
-      { k: "Auth Flow", v: "Adobe IMS OAuth Token" },
-      { k: "Output", v: "2880px @2x Print & Web Master" },
-    ],
-    actions: [
-      "Extend valley horizon cleanly to fit full-bleed 16:9 and 21:9 hero frames",
-      "Preserve natural Khao Yai ridgelines and atmospheric morning mist",
-      "Server-side job queue via /api/adobe/photoshop/job with zero exposed secrets",
-    ],
-  },
   {
     id: "photoshop",
     badge: "ADOBE PHOTOSHOP & LIGHTROOM",
     name: "Photoshop & Lightroom",
-    subtitleEn: "Consistent Warm Ivory & Khao Yai Sage color grading + automated @2x exports",
-    subtitleTh: "ปรับโทนสีชุดภาพสถาปัตยกรรม (Lightroom Preset) และรีทัช/ส่งออกภาพ @2x ด้วย Photoshop API",
+    subtitleEn: "Consistent Warm Ivory & Khao Yai Sage color grading + Creston-only Lightroom catalog",
+    subtitleTh: "ปรับโทนสีชุดภาพสถาปัตยกรรม (Lightroom Preset) และดึงอัลบั้ม Creston จาก Lightroom",
     ctaEn: "Connect Adobe Lightroom",
     ctaTh: "เชื่อมต่อ Adobe Lightroom",
     secondaryEn: "Refresh Lightroom Catalog",
@@ -81,14 +30,38 @@ const WORKSPACE_TABS = [
     previewImg: "/assets/creston-iv-exterior.jpg",
     previewLabel: "Creston IV · Lightroom Warm Limestone Grade + Photoshop Action Batch",
     specs: [
-      { k: "Photoshop API", v: "image.adobe.io/pie/psdService" },
-      { k: "Lightroom Preset", v: "Creston Warm Ivory & Sage v2" },
+      { k: "Photoshop Plugin", v: "The Creston Hill Studio (UXP)" },
+      { k: "Lightroom Preset", v: "Creston Quiet Luxury Editorial" },
       { k: "Export Targets", v: "Desktop @2x · Mobile · OG Card" },
     ],
     actions: [
       "Harmonize daylight white balance across Creston I, II, III, and IV photography",
-      "Run non-destructive PSD smart-object replacements for masterplan plates",
+      "Browse Creston-only Lightroom albums securely via server-side OAuth",
       "Generate crisp 2880px Retina masters and lightweight WebP derivatives",
+    ],
+  },
+  {
+    id: "firefly",
+    badge: "ADOBE FIREFLY",
+    name: "Adobe Firefly",
+    subtitleEn: "Generative Expand for 21:9 Khao Yai valley heroes & architectural clean-up",
+    subtitleTh: "ขยายขอบภาพมุมกว้าง (Generative Expand) และเก็บรายละเอียดภูมิทัศน์เขาใหญ่",
+    ctaEn: "Open Adobe Firefly",
+    ctaTh: "เปิด Adobe Firefly",
+    secondaryEn: "Preview 21:9 Crop",
+    secondaryTh: "ดูตัวอย่างสัดส่วน 21:9",
+    icon: Sparkles,
+    previewImg: "/assets/estate-valley-sunset.jpg",
+    previewLabel: "Khao Yai Valley Sunset · Firefly Generative Expand (2880 × 1200 px)",
+    specs: [
+      { k: "Workspace", v: "firefly.adobe.com" },
+      { k: "Preset", v: "Warm Limestone & Khao Yai Mist" },
+      { k: "Output", v: "2880px @2x Print & Web Master" },
+    ],
+    actions: [
+      "Extend valley horizon cleanly to fit full-bleed 16:9 and 21:9 hero frames",
+      "Preserve natural Khao Yai ridgelines and atmospheric morning mist",
+      "Open Adobe Firefly directly in a dedicated tab without embedded overlays",
     ],
   },
   {
@@ -131,10 +104,10 @@ export default function CreativeStudio() {
   const isThai = lang === "th";
   const initialTab =
     typeof window !== "undefined"
-      ? new URLSearchParams(window.location.search).get("tool") || "express"
-      : "express";
+      ? new URLSearchParams(window.location.search).get("tool") || "photoshop"
+      : "photoshop";
   const [activeTab, setActiveTab] = useState(
-    WORKSPACE_TABS.some((t) => t.id === initialTab) ? initialTab : "express",
+    WORKSPACE_TABS.some((t) => t.id === initialTab) ? initialTab : "photoshop",
   );
   const [selectedAsset, setSelectedAsset] = useState(0);
   const [serverStatus, setServerStatus] = useState({
@@ -143,7 +116,6 @@ export default function CreativeStudio() {
     lightroomConnected: false,
     scopes: [],
   });
-  const [sdkState, setSdkState] = useState("ready");
   const [statusMessage, setStatusMessage] = useState("");
   const [lrState, setLrState] = useState({
     connected: false,
@@ -154,13 +126,12 @@ export default function CreativeStudio() {
     selectedAlbumId: "",
     selectedPhoto: null,
   });
-  const ccEverywhereRef = useRef(null);
 
   usePageMeta(
     isThai
       ? "Creative Studio — เดอะ เครสตัน ฮิลล์"
-      : "The Creston Hill Creative Studio — Adobe Express & Creative Cloud Integration",
-    "Internal editorial studio powered by Adobe Express Embed SDK, Firefly, Photoshop, Lightroom, and Acrobat.",
+      : "The Creston Hill Creative Studio — Lightroom, Photoshop & Editorial Tools",
+    "Internal editorial studio for The Creston Hill powered by Lightroom, Photoshop, Firefly, and Acrobat.",
     { noindex: true },
   );
 
@@ -279,126 +250,6 @@ export default function CreativeStudio() {
       ? ESTATE_ASSETS[selectedAsset]?.src || current.previewImg
       : current.previewImg;
 
-  const ensureCCEverywhere = async () => {
-    const clientId = import.meta.env.VITE_ADOBE_CLIENT_ID;
-    if (!clientId) {
-      throw new Error(
-        isThai
-          ? "ยังไม่ได้ตั้งค่า VITE_ADOBE_CLIENT_ID ใน Environment"
-          : "VITE_ADOBE_CLIENT_ID is not configured.",
-      );
-    }
-    if (!window.CCEverywhere) {
-      await new Promise((resolve, reject) => {
-        const existing = document.querySelector(`script[src="${ADOBE_EXPRESS_SDK_URL}"]`);
-        if (existing) {
-          existing.addEventListener("load", resolve, { once: true });
-          existing.addEventListener(
-            "error",
-            () => reject(new Error("Failed to load CCEverywhere.js from Adobe CDN")),
-            { once: true },
-          );
-          return;
-        }
-        const s = document.createElement("script");
-        s.src = ADOBE_EXPRESS_SDK_URL;
-        s.async = true;
-        s.onload = resolve;
-        s.onerror = () => reject(new Error("Failed to load CCEverywhere.js from Adobe CDN"));
-        document.head.appendChild(s);
-      });
-    }
-    if (!ccEverywhereRef.current) {
-      ccEverywhereRef.current = await window.CCEverywhere.initialize({
-        clientId,
-        appName: "The Creston Hill Studio",
-      });
-    }
-    return ccEverywhereRef.current;
-  };
-
-  const handleLaunchExpress = async () => {
-    try {
-      setSdkState("loading");
-      setStatusMessage("");
-      const sdk = await ensureCCEverywhere();
-      setSdkState("ready");
-      sdk.editor.create(
-        {},
-        {
-          callbacks: {
-            onCancel: () => {
-              setStatusMessage(
-                isThai ? "ปิดหน้าต่าง Adobe Express Editor แล้ว" : "Adobe Express Editor closed.",
-              );
-            },
-            onPublish: () => {
-              setStatusMessage(
-                isThai
-                  ? "บันทึกชิ้นงานจาก Adobe Express เรียบร้อยแล้ว"
-                  : "Design exported from Adobe Express successfully.",
-              );
-            },
-          },
-        },
-      );
-    } catch (err) {
-      setSdkState("ready");
-      const detail = err instanceof Error ? err.message : String(err || "Unknown SDK error");
-      setStatusMessage(
-        isThai
-          ? `Adobe Express SDK แจ้งข้อผิดพลาด: ${detail}`
-          : `Adobe Express SDK error: ${detail}`,
-      );
-    }
-  };
-
-  const handleLaunchFirefly = async () => {
-    try {
-      setSdkState("loading");
-      setStatusMessage(
-        isThai
-          ? "กำลังเปิด Adobe Firefly Generative Studio..."
-          : "Launching Adobe Firefly Generative Studio...",
-      );
-      const sdk = await ensureCCEverywhere();
-      setSdkState("ready");
-      const callbacks = {
-        onCancel: () => {
-          setStatusMessage(
-            isThai ? "ปิดหน้าต่าง Adobe Firefly แล้ว" : "Adobe Firefly studio closed.",
-          );
-        },
-        onPublish: () => {
-          setStatusMessage(
-            isThai
-              ? "สร้างและส่งออกภาพจาก Adobe Firefly เรียบร้อยแล้ว"
-              : "Generated asset exported from Adobe Firefly.",
-          );
-        },
-      };
-      if (sdk.module && typeof sdk.module.createImageFromText === "function") {
-        sdk.module.createImageFromText(
-          {
-            promptText:
-              "Golden-hour Khao Yai valley estate with low-density American Contemporary limestone residence, misty forested ridges, warm ivory twilight, architectural monograph photography",
-          },
-          { callbacks },
-        );
-      } else {
-        sdk.editor.create({}, { callbacks });
-      }
-    } catch (err) {
-      setSdkState("ready");
-      const detail = err instanceof Error ? err.message : String(err || "Unknown SDK error");
-      setStatusMessage(
-        isThai
-          ? `Adobe Firefly แจ้งข้อผิดพลาด: ${detail}`
-          : `Adobe Firefly error: ${detail}`,
-      );
-    }
-  };
-
   const handleDisconnectLightroom = async () => {
     await fetch("/api/adobe/lightroom/disconnect", { method: "POST" }).catch(() => {});
     setLrState({
@@ -417,12 +268,8 @@ export default function CreativeStudio() {
   };
 
   const handlePrimaryAction = () => {
-    if (activeTab === "express") {
-      handleLaunchExpress();
-      return;
-    }
     if (activeTab === "firefly") {
-      handleLaunchFirefly();
+      window.open("https://firefly.adobe.com", "_blank", "noopener,noreferrer");
       return;
     }
     if (activeTab === "photoshop") {
@@ -445,13 +292,6 @@ export default function CreativeStudio() {
 
   return (
     <div className="min-h-screen bg-[#F7F2EA] pb-16 pt-[96px] text-[#3B2A22]" data-testid="creative-studio-page">
-      <style>{`
-        [id^="cc-everywhere"],
-        [class*="cc-everywhere"],
-        iframe[src*="express.adobe.com"] {
-          z-index: 99999 !important;
-        }
-      `}</style>
       <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
         {/* Top Studio Header Bar */}
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#4A3B34]/15 pb-5">
@@ -718,7 +558,7 @@ export default function CreativeStudio() {
                 <button
                   type="button"
                   onClick={handlePrimaryAction}
-                  disabled={sdkState === "loading" || lrState.loading}
+                  disabled={lrState.loading}
                   className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 bg-[#81736A] px-5 font-editorial-sans text-[11.5px] font-medium uppercase tracking-[0.16em] text-[#F7F2EA] transition-colors hover:bg-[#6E6058] disabled:opacity-60"
                   data-testid="studio-primary-action"
                 >
