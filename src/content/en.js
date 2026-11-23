@@ -80,10 +80,10 @@ const en = {
     "metaDesc": "Private estate land in a secluded Khao Yai valley — unified by an American Contemporary architectural theme and estate design guidelines.",
     "hero": {
       "eyebrow": "IN THE FOOTHILLS OF KHAO YAI",
-      "title": "Some Places Cannot Be Rushed Into Being.",
+      "title": "Private Valley Land. Considered by Nature.",
       "lines": [
-        "Some Places Cannot",
-        "Be Rushed Into Being."
+        "Private Valley Land.",
+        "Considered by Nature."
       ],
       "lead": "Terrain, time, and quiet restraint each play their part in shaping this valley.",
       "primary": "DISCOVER MORE →",
@@ -411,7 +411,7 @@ const en = {
       "eyebrow": "03 / MASTERPLAN · PAK CHONG, KHAO YAI",
       "lines": [
         "One Valley.",
-        "Thoughtfully Governed."
+        "Thoughtfully Considered."
       ],
       "lead": "Private estate land arranged across low-density planning zones, following the valley's natural contours.",
       "exploreCta": "EXPLORE THE PLAN ↓",
@@ -433,7 +433,7 @@ const en = {
     ],
     "mapNote": "Total Private Estate: 57 Land Plots",
     "highlightsEyebrow": "MASTERPLAN PRINCIPLES",
-    "highlightsTitle": "Shaped Around the Valley.",
+    "highlightsTitle": "Shaped Around The Valley.",
     "highlights": [
       {
         "title": "Contoured Plot Orientation",
@@ -621,7 +621,7 @@ const en = {
       "eyebrow": "ARCHITECTURAL REFERENCE · I",
       "type": "Creston I",
       "subtitle": "Classic American Estate Presence",
-      "desc": "Completed architectural reference featuring timeless symmetry, pitched rooflines, and generous verandas framed for panoramic valley views.",
+      "desc": "Architectural reference with timeless symmetry, pitched rooflines, and verandas framed for valley views.",
       "body": "Conceived for grand yet effortless living—uniting soaring double-height rooms with sheltered outdoor terraces and natural stone detailing.",
       "introduction": "Creston I begins with a quiet confidence drawn directly from its hillside ground. Rather than imposing a theatrical silhouette on the valley, the residence settles into the slope with classic American estate composure—pitched rooflines, dressed stone piers, and deep sheltered verandas that read as part of the surrounding trees. Every threshold is paced to slow arrival from the estate road into a calm domestic world, where framed vistas of Khao Yai's ridgelines remain the constant backdrop to daily life.",
       "highlights": [
@@ -712,7 +712,7 @@ const en = {
       "eyebrow": "ARCHITECTURAL REFERENCE · III",
       "type": "Creston III",
       "subtitle": "Modern Countryside Architectural Grace",
-      "desc": "Completed architectural reference combining clean contemporary lines with natural textures, expansive glazing, and seamless indoor-outdoor flow.",
+      "desc": "Architectural reference uniting clean contemporary lines, natural textures, and seamless indoor-outdoor flow.",
       "body": "Designed to dissolve visual boundaries between the home and the surrounding forest ridges, inviting mountain breezes into every room.",
       "introduction": "Creston III interprets the estate's American Contemporary language through light, transparency, and effortless connection to water and ridge. Clean architectural lines frame wide expanses of glass that pull the surrounding valley directly into the daily living spaces. Rather than enclosing the interior, the house acts as a refined viewing pavilion—sheltering its occupants under broad, calm roof planes while letting sky, water, and distant forest remain ever-present.",
       "highlights": [
