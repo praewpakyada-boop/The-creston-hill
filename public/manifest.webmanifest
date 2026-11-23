@@ -1,0 +1,22 @@
+{
+  "name": "The Creston Hill — Private Estate Land in Khao Yai",
+  "short_name": "Creston Hill",
+  "description": "Private estate land in a Khao Yai valley — governed by thoughtful guidelines, open to the home you envision with your own architect.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F2EA",
+  "theme_color": "#181716",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /private
+Disallow: /th/private
+Disallow: /login
+Disallow: /th/login
+
+Sitemap: https://www.thecrestonhill.com/sitemap.xml

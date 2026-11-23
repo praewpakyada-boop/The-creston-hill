@@ -1,0 +1,151 @@
+import "@/App.css";
+import { Suspense, lazy, useEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation, useParams, Navigate } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
+import Lenis from "lenis";
+import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
+import { CookieConsentProvider } from "@/context/CookieConsentContext";
+import { HeaderToneProvider } from "@/components/HeaderTone";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import CookieConsent from "@/components/CookieConsent";
+import ErrorBoundary from "@/components/ErrorBoundary";
+import PageLoader from "@/components/PageLoader";
+import Preloader from "@/components/Preloader";
+import SitePasswordGate from "@/components/SitePasswordGate";
+import { Toaster } from "@/components/ui/sonner";
+import { setLenis } from "@/lib/scroll";
+import { MOVED } from "@/data/nav";
+import { isJournalLive } from "@/data/journal";
+
+const Home = lazy(() => import("@/pages/Home"));
+const Estate = lazy(() => import("@/pages/Estate"));
+const Masterplan = lazy(() => import("@/pages/Masterplan"));
+const Collections = lazy(() => import("@/pages/Collections"));
+const CollectionDetail = lazy(() => import("@/pages/CollectionDetail"));
+const LandPlots = lazy(() => import("@/pages/LandPlots"));
+const Legacy = lazy(() => import("@/pages/Legacy"));
+const Lifestyles = lazy(() => import("@/pages/Lifestyles"));
+const Journal = lazy(() => import("@/pages/Journal"));
+const JournalArticle = lazy(() => import("@/pages/JournalArticle"));
+const Experiences = lazy(() => import("@/pages/Experiences"));
+const Location = lazy(() => import("@/pages/Location"));
+const Enquiry = lazy(() => import("@/pages/Enquiry"));
+const CreativeStudio = lazy(() => import("@/pages/CreativeStudio"));
+const Privacy = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Privacy })));
+const Terms = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Terms })));
+const NotFound = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.NotFound })));
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+// Sends an earlier address to its new destination, keeping any query (e.g. ?interest=visit).
+function Moved({ path }) {
+  const { to } = useLanguage();
+  const { key } = useParams();
+  const { search, hash } = useLocation();
+  return <Navigate to={to(path + (key ? `/${key}` : "")) + search + hash} replace />;
+}
+
+// One language's site. English is mounted at "/", Thai at "/th".
+function LocaleSite({ lang }) {
+  const location = useLocation();
+
+  return (
+    <LanguageProvider lang={lang}>
+      <HeaderToneProvider>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-[max(1rem,env(safe-area-inset-top))] focus:z-[90] focus:bg-walnut focus:px-4 focus:py-3 focus:text-porcelain">
+          {lang === "th" ? "ข้ามไปยังเนื้อหา" : "Skip to content"}
+        </a>
+        <Header />
+        <main id="main" className="w-full overflow-x-clip">
+          <ErrorBoundary resetKey={location.pathname}>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route index element={<Home />} />
+                <Route path="estate" element={<Estate />} />
+                <Route path="legacy" element={<Legacy />} />
+                <Route path="masterplan" element={<Masterplan />} />
+                <Route path="collections" element={<Collections />} />
+                <Route path="collections/land" element={<LandPlots />} />
+                <Route path="collections/:key" element={<CollectionDetail />} />
+                <Route path="experiences" element={<Experiences />} />
+                <Route path="lifestyles" element={<Lifestyles />} />
+                <Route path="location" element={<Location />} />
+                {isJournalLive() && (
+                  <>
+                    <Route path="journal" element={<Journal />} />
+                    <Route path="journal/:slug" element={<JournalArticle />} />
+                  </>
+                )}
+                <Route path="enquiry" element={<Enquiry />} />
+                <Route path="enquire" element={<Enquiry />} />
+                <Route path="studio" element={<CreativeStudio />} />
+                <Route path="developments" element={<Moved path="/collections" />} />
+                <Route path="partnered-developments" element={<Moved path="/collections" />} />
+                {Object.entries(MOVED).map(([from, path]) => (
+                  <Route key={from} path={from} element={<Moved path={path} />} />
+                ))}
+                <Route path="residences/:key" element={<Moved path="/collections" />} />
+                <Route path="privacy" element={<Privacy />} />
+                <Route path="terms" element={<Terms />} />
+                <Route path="design/*" element={<Moved path="/" />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
+        </main>
+        <Footer />
+        <CookieConsent />
+      </HeaderToneProvider>
+    </LanguageProvider>
+  );
+}
+
+function App() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    // Let iOS/touch devices use native inertial scrolling instead of a JS rAF scroll loop.
+    if (window.matchMedia("(pointer: coarse)").matches) return undefined;
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    setLenis(lenis);
+    let raf;
+    const loop = (time) => {
+      lenis.raf(time);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => {
+      cancelAnimationFrame(raf);
+      setLenis(null);
+      lenis.destroy();
+    };
+  }, []);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <SitePasswordGate>
+        <CookieConsentProvider>
+          <BrowserRouter>
+            <Preloader />
+            <ScrollToTop />
+            <div className="min-h-dvh w-full overflow-x-clip bg-canvas font-body text-walnut">
+              <Routes>
+                <Route path="/th/*" element={<LocaleSite lang="th" />} />
+                <Route path="/*" element={<LocaleSite lang="en" />} />
+              </Routes>
+              <Toaster position="top-center" />
+            </div>
+          </BrowserRouter>
+        </CookieConsentProvider>
+      </SitePasswordGate>
+    </MotionConfig>
+  );
+}
+
+export default App;

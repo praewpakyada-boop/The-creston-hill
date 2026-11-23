@@ -1,0 +1,11 @@
+node_modules
+.env
+.env.*
+!.env.example
+.data
+dist
+adobe-approval-screenshots
+canva-code-brief
+*.zip
+*.log
+.DS_Store

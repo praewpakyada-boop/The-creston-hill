@@ -1,0 +1,20 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.data/
+.playwright-cli/
+.vercel
+.antigravity/
+*.zip
+new**/
+photoshop-exports-en/
+photoshop-exports-th/
+the-creston-hill-2026-11-22*/
+adobe-approval-screenshots/
+IMG_0627 Copy.jpeg
+

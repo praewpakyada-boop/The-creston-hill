@@ -1,0 +1,178 @@
+{
+  "en": {
+    "legal": {
+      "privacy": "Privacy Notice",
+      "terms": "Website Terms",
+      "facebook": "Facebook",
+      "privacyMeta": "Privacy Notice — The Creston Hill",
+      "privacyOverline": "Privacy Notice",
+      "privacyTitle": "How we handle your data.",
+      "privacyLead": "This notice explains what The Creston Hill collects through this website and why, under the Personal Data Protection Act B.E. 2562 (PDPA).",
+      "privacySections": [
+        {
+          "title": "Who is responsible",
+          "text": "Phu Pob Fa Co., Ltd., operator of The Creston Hill, 555 Moo 3, Mu Si, Pak Chong, Nakhon Ratchasima 30450. Telephone +66 80 777 3636, enquiries@crestonhill.com."
+        },
+        {
+          "title": "What we collect",
+          "text": "Enquiries: your name, email, telephone (optional), the subject of your enquiry, your preferred viewing date (optional) and your message."
+        },
+        {
+          "title": "Why we use it",
+          "text": "To reply to your enquiry and arrange a viewing you have asked for. The legal basis is taking steps at your request before entering into a contract (PDPA section 24(3)). We send occasional news only if you tick the consent box, and you may withdraw that consent at any time."
+        },
+        {
+          "title": "Who receives it",
+          "text": "The estate team and service providers needed to host the website, deliver email and process enquiries. We do not sell or rent your data."
+        },
+        {
+          "title": "How long we keep it",
+          "text": "Up to 24 months after our last contact with you, after which it is deleted."
+        },
+        {
+          "title": "Your rights",
+          "text": "You may ask to access, receive a copy of, correct or delete your data, object to its use or ask us to restrict it, by contacting us at the details above. You may also complain to the Office of the Personal Data Protection Committee. Contact the data controller at the email above; we aim to respond within 30 days."
+        },
+        {
+          "title": "Cookies and security",
+          "text": "Optional analytics, preferences and map content load only with your choice. Map providers may receive your IP address and device information. We use appropriate safeguards to protect enquiry data; some service providers may process data outside Thailand under applicable safeguards."
+        },
+        {
+          "title": "Effective date",
+          "text": "22 November 2026"
+        }
+      ],
+      "termsMeta": "Website Terms — The Creston Hill",
+      "termsOverline": "Website Terms",
+      "termsTitle": "Using information on this website.",
+      "termsLead": "Please confirm current details directly with the estate team before relying on them.",
+      "termsSections": [
+        {
+          "title": "Archive information",
+          "text": "Masterplans, architectural reference briefs and imagery are presented as reference material from the developer's documentation. They do not establish current inventory, ownership, condition, parcel status, price or an offer to sell."
+        },
+        {
+          "title": "Illustrations and photographs",
+          "text": "Illustrative images are labelled clearly. Photographs of the four completed architectural references (Creston I–IV) demonstrate spatial and material possibilities within The Creston Hill's design guidelines. Other illustrative images carry a label on the image itself."
+        },
+        {
+          "title": "Current information",
+          "text": "Confirm current specifications, access, parcel status, transaction terms and viewing details directly with the estate team before relying on them."
+        },
+        {
+          "title": "Viewings",
+          "text": "An enquiry does not create a confirmed viewing. Confirmation comes directly from the estate team."
+        },
+        {
+          "title": "Copyright",
+          "text": "Website text, photography and design are protected by intellectual property rights. Reuse requires prior written permission."
+        },
+        {
+          "title": "Liability",
+          "text": "Website information is provided for general reference and may change. To the extent permitted by law, the estate is not liable for decisions made solely on information shown here."
+        },
+        {
+          "title": "Updates and governing law",
+          "text": "These terms may be updated when the website or applicable requirements change. The laws of Thailand govern use of this website."
+        },
+        {
+          "title": "Last updated",
+          "text": "22 November 2026."
+        }
+      ],
+      "notFoundMeta": "Page not found — The Creston Hill",
+      "notFoundOverline": "404",
+      "notFoundTitle": "This path leads nowhere.",
+      "notFoundLead": "The page you are looking for has moved or does not exist.",
+      "notFoundHome": "Return to Home"
+    }
+  },
+  "th": {
+    "legal": {
+      "privacy": "ประกาศความเป็นส่วนตัว",
+      "terms": "ข้อกำหนดการใช้เว็บไซต์",
+      "facebook": "Facebook",
+      "privacyMeta": "ประกาศความเป็นส่วนตัว — เดอะ เครสตัน ฮิลล์",
+      "privacyOverline": "ประกาศความเป็นส่วนตัว",
+      "privacyTitle": "เราดูแลข้อมูลของคุณอย่างไร",
+      "privacyLead": "ประกาศนี้อธิบายว่าเดอะ เครสตัน ฮิลล์ เก็บข้อมูลใดผ่านเว็บไซต์นี้ และเพื่ออะไร ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562",
+      "privacySections": [
+        {
+          "title": "ผู้ควบคุมข้อมูลส่วนบุคคล",
+          "text": "บริษัท ภูพบฟ้า จำกัด ผู้ดำเนินงานเดอะ เครสตัน ฮิลล์ 555 หมู่ 3 ตำบลหมูสี อำเภอปากช่อง จังหวัดนครราชสีมา 30450 โทร +66 80 777 3636 อีเมล enquiries@crestonhill.com"
+        },
+        {
+          "title": "ข้อมูลที่เก็บ",
+          "text": "การสอบถาม: ชื่อ อีเมล เบอร์โทรศัพท์ (ไม่บังคับ) หัวข้อที่สอบถาม วันที่สะดวกเข้าชม (ไม่บังคับ) และข้อความของคุณ"
+        },
+        {
+          "title": "วัตถุประสงค์",
+          "text": "เพื่อตอบคำสอบถามและจัดการเข้าชมตามที่คุณร้องขอ โดยอาศัยฐานการดำเนินการตามคำขอของคุณก่อนเข้าทำสัญญา (มาตรา 24(3)) การส่งข่าวสารจะทำเฉพาะเมื่อคุณเลือกให้ความยินยอม และคุณถอนความยินยอมได้ทุกเมื่อ"
+        },
+        {
+          "title": "ผู้รับข้อมูล",
+          "text": "ทีมงานและผู้ให้บริการที่จำเป็นต่อการโฮสต์เว็บไซต์ การส่งอีเมล และการประมวลผลคำสอบถาม ไม่มีการขายหรือให้เช่าข้อมูลของคุณ"
+        },
+        {
+          "title": "ระยะเวลาการเก็บรักษา",
+          "text": "ไม่เกิน 24 เดือนนับจากการติดต่อครั้งล่าสุด หลังจากนั้นจะลบข้อมูล"
+        },
+        {
+          "title": "สิทธิของคุณ",
+          "text": "คุณมีสิทธิขอเข้าถึง ขอรับสำเนา ขอแก้ไข ขอลบ คัดค้าน หรือขอให้ระงับการใช้ข้อมูล โดยติดต่อตามช่องทางข้างต้น และมีสิทธิร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล ติดต่อผู้ควบคุมข้อมูลทางอีเมลข้างต้น โดยตั้งเป้าตอบกลับภายใน 30 วัน"
+        },
+        {
+          "title": "คุกกี้และความปลอดภัย",
+          "text": "คุกกี้วิเคราะห์สถิติ การตั้งค่า และแผนที่เสริมจะทำงานเมื่อคุณเลือกเท่านั้น ผู้ให้บริการแผนที่อาจได้รับที่อยู่ IP และข้อมูลอุปกรณ์ เราใช้มาตรการที่เหมาะสมเพื่อคุ้มครองข้อมูลคำสอบถาม ผู้ให้บริการบางรายอาจประมวลผลข้อมูลนอกประเทศไทยภายใต้มาตรการคุ้มครองที่เกี่ยวข้อง"
+        },
+        {
+          "title": "วันที่มีผลบังคับใช้",
+          "text": "22 พฤศจิกายน 2569"
+        }
+      ],
+      "termsMeta": "ข้อกำหนดการใช้เว็บไซต์ — เดอะ เครสตัน ฮิลล์",
+      "termsOverline": "ข้อกำหนดการใช้เว็บไซต์",
+      "termsTitle": "ก่อนนำข้อมูลบนเว็บไซต์ไปใช้",
+      "termsLead": "โปรดยืนยันรายละเอียดปัจจุบันกับทีมงานโดยตรงก่อนนำข้อมูลไปใช้",
+      "termsSections": [
+        {
+          "title": "ข้อมูลจากเอกสารอ้างอิง",
+          "text": "ผังแม่บท ข้อมูลจำเพาะ และภาพถ่าย นำเสนอเป็นข้อมูลอ้างอิง ไม่ได้ยืนยันจำนวนแปลงคงเหลือ กรรมสิทธิ์ สภาพ สถานะแปลง ราคา หรือเป็นข้อเสนอขาย"
+        },
+        {
+          "title": "ภาพประกอบและภาพถ่าย",
+          "text": "ภาพประกอบมีการระบุไว้อย่างชัดเจน ภาพถ่ายของแบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง 4 หลัง (Creston I–IV) แสดงความเป็นไปได้ด้านพื้นที่และวัสดุภายใต้แนวทางการออกแบบของเดอะ เครสตัน ฮิลล์ ภาพอื่นที่เป็นภาพประกอบจะมีป้ายกำกับบนภาพที่เกี่ยวข้อง"
+        },
+        {
+          "title": "ข้อมูลปัจจุบัน",
+          "text": "โปรดยืนยันข้อมูลจำเพาะ เส้นทาง สถานะแปลง เงื่อนไขการซื้อขาย และรายละเอียดการเข้าชมกับทีมงานโดยตรงก่อนนำไปใช้"
+        },
+        {
+          "title": "การเข้าชม",
+          "text": "การส่งข้อความสอบถามยังไม่ถือเป็นการยืนยันวันเข้าชม การยืนยันจะแจ้งให้ทราบโดยตรงจากทีมงานของเรา"
+        },
+        {
+          "title": "ลิขสิทธิ์",
+          "text": "ข้อความ ภาพถ่าย และงานออกแบบบนเว็บไซต์ได้รับความคุ้มครองด้านทรัพย์สินทางปัญญา การนำไปใช้ต้องได้รับอนุญาตเป็นลายลักษณ์อักษรล่วงหน้า"
+        },
+        {
+          "title": "ข้อจำกัดความรับผิด",
+          "text": "ข้อมูลบนเว็บไซต์จัดทำเพื่อใช้อ้างอิงทั่วไปและอาจเปลี่ยนแปลงได้ เท่าที่กฎหมายอนุญาต บริษัทไม่รับผิดต่อการตัดสินใจที่อาศัยข้อมูลบนเว็บไซต์เพียงอย่างเดียว"
+        },
+        {
+          "title": "การเปลี่ยนแปลงและกฎหมายที่ใช้บังคับ",
+          "text": "ข้อกำหนดนี้อาจปรับปรุงเมื่อเว็บไซต์หรือข้อกำหนดที่เกี่ยวข้องเปลี่ยนแปลง การใช้เว็บไซต์นี้อยู่ภายใต้กฎหมายไทย"
+        },
+        {
+          "title": "ปรับปรุงล่าสุด",
+          "text": "22 พฤศจิกายน 2569"
+        }
+      ],
+      "notFoundMeta": "ไม่พบหน้านี้ — เดอะ เครสตัน ฮิลล์",
+      "notFoundOverline": "404",
+      "notFoundTitle": "ไม่พบเส้นทางนี้",
+      "notFoundLead": "หน้าที่คุณค้นหาถูกย้ายหรือไม่มีอยู่",
+      "notFoundHome": "กลับหน้าแรก"
+    }
+  }
+}
