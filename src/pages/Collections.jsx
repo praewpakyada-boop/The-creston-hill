@@ -5,9 +5,8 @@ import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import PageHero from "@/components/PageHero";
 import ResidenceCard from "@/components/ResidenceCard";
-import AmbientVideoFrame from "@/components/AmbientVideoFrame";
-import { ImageReveal, Reveal } from "@/components/motion";
-import { IMG, RESIDENCES } from "@/data/estate";
+import { Reveal } from "@/components/motion";
+import { RESIDENCES } from "@/data/estate";
 
 const FILTERS = ["all", "land", "arch"];
 const COLLECTIONS_HERO_VIDEO = {
@@ -16,7 +15,6 @@ const COLLECTIONS_HERO_VIDEO = {
   height: 720,
 };
 const COLLECTIONS_HERO_POSTER = "/media/collections-hero.jpg";
-const LAND_VIDEO_SRC = "/media/collections-land.mp4";
 
 export default function Collections() {
   const { lang, t, to } = useLanguage();
@@ -25,7 +23,6 @@ export default function Collections() {
   const [filter, setFilter] = useState("all");
   usePageMeta(r.metaTitle, r.metaDesc, { image: COLLECTIONS_HERO_POSTER });
 
-  const showLand = filter === "all" || filter === "land";
   const showArch = filter === "all" || filter === "arch";
 
   return (
@@ -83,33 +80,6 @@ export default function Collections() {
           })}
         </div>
       </PageHero>
-
-      {/* THE CORE OFFERING: LAND Collection */}
-      {showLand && (
-        <section className="border-t border-walnut/12 py-20 md:py-28" data-testid="collections-land">
-          <Link to={to("/collections/land")} className="container-x group grid items-center gap-10 lg:grid-cols-12 lg:gap-16" data-testid="collections-land-link">
-            <ImageReveal className="lg:col-span-7">
-              <AmbientVideoFrame
-                src={LAND_VIDEO_SRC}
-                poster={IMG.estateAerial}
-                alt={r.land.alt}
-                aspectClassName="aspect-[16/10]"
-                sizes="(min-width: 1024px) 58vw, 100vw"
-                hoverScale
-                testidPrefix="collections-land-video"
-              />
-            </ImageReveal>
-            <Reveal delay={0.12} className="text-left lg:col-span-5">
-              <p className="eyebrow">{r.land.eyebrow}</p>
-              <h2 className="display-lg mt-6 transition-colors duration-500 group-hover:text-bronze">{r.land.title}</h2>
-              <p className="lead mt-6">{r.land.text}</p>
-              <span className="link-line mt-10 inline-flex items-center gap-2">
-                <span>{r.land.cta}</span>
-              </span>
-            </Reveal>
-          </Link>
-        </section>
-      )}
 
       {/* ARCHITECTURAL REFERENCES: Creston I–IV */}
       {showArch && (
