@@ -9,8 +9,8 @@ import Img from "@/components/Img";
 import { ImageReveal, Reveal } from "@/components/motion";
 import { IMG } from "@/data/estate";
 
-const MASTERPLAN_HERO_VIDEO = "/media/masterplan-valley.mp4";
-const MASTERPLAN_HERO_POSTER = "/media/hero-valley.jpg";
+const MASTERPLAN_HERO_VIDEO = "/media/masterplan-valley.mp4?v=2";
+const MASTERPLAN_HERO_POSTER = "/media/masterplan-valley.jpg?v=2";
 
 export default function Masterplan() {
   const { lang, t, to } = useLanguage();
