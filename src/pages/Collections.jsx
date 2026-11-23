@@ -22,7 +22,6 @@ export default function Collections() {
   const { lang, t, to } = useLanguage();
   const isThai = lang === "th";
   const r = t.residences;
-  const c = r.compare.cols;
   const [filter, setFilter] = useState("all");
   usePageMeta(r.metaTitle, r.metaDesc, { image: COLLECTIONS_HERO_POSTER });
 
@@ -143,54 +142,6 @@ export default function Collections() {
                   : "Every residence is designed within the estate's unified architectural theme."}
               </p>
             </Reveal>
-          </section>
-
-          {/* The four concepts side by side */}
-          <section className="bg-ivory py-24 md:py-32" data-testid="residences-compare">
-            <div className="container-x">
-              <Reveal>
-                <h2 className="display-md">{r.compare.title}</h2>
-              </Reveal>
-              <Reveal delay={0.1} className="mt-12 overflow-x-auto">
-                <table className="w-full min-w-[720px] border-t border-walnut/15 text-left">
-                  <caption className="sr-only">{r.compare.title}</caption>
-                  <thead>
-                    <tr className="eyebrow border-b border-walnut/15">
-                      {[c.type, c.area, c.storeys, c.masters, c.garage, c.staff].map((h) => (
-                        <th key={h} scope="col" className="py-4 pr-6 font-medium">
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {RESIDENCES.map((res) => (
-                      <tr
-                        key={res.key}
-                        className="border-b border-walnut/15 align-middle text-[15px] text-walnut-soft tabular-nums transition-colors duration-[350ms] ease-estate hover:bg-walnut/[0.03]"
-                      >
-                        <th scope="row" className="py-5 pr-6 font-normal">
-                          <Link
-                            to={to(`/collections/${res.slug}`)}
-                            className="inline-block font-display text-3xl font-light text-walnut transition-[color,transform] duration-[400ms] ease-estate hover:translate-x-1 hover:text-bronze sm:text-4xl"
-                          >
-                            {t.residencesData[res.key].type}
-                          </Link>
-                        </th>
-                        <td className="py-5 pr-6 text-walnut">
-                          {res.area} {t.common.sqm}
-                        </td>
-                        <td className="py-5 pr-6">{t.common.storeys[res.storeys]}</td>
-                        <td className="py-5 pr-6">{res.masters}</td>
-                        <td className="py-5 pr-6">{res.garage}</td>
-                        <td className="py-5 pr-6">{res.staff}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </Reveal>
-              <p className="mt-6 text-[13.5px] leading-relaxed text-walnut-muted">{t.residence.disclaimer}</p>
-            </div>
           </section>
         </>
       )}
