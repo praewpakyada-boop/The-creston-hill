@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
+import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
+import { useOverlayHeader } from "@/components/HeaderTone";
 import Img from "@/components/Img";
 import Lightbox from "@/components/Lightbox";
 import { ImageReveal, Reveal } from "@/components/motion";
@@ -45,6 +47,8 @@ function GalleryPlate({
 }
 
 export default function ResidenceDetail() {
+  useOverlayHeader("light");
+  const reduce = useReducedMotion();
   const { key } = useParams();
   const { lang, t, to } = useLanguage();
   const [open, setOpen] = useState(null);
@@ -110,52 +114,67 @@ export default function ResidenceDetail() {
 
   return (
     <div className="bg-[#F7F2EA] text-[#3E342C]" data-testid={`residence-${residence.slug}-page`}>
-      {/* 1. HERO — Editorial Heading Above Full-Width Pure Photography (No Text Over Image) */}
-      <section className="pt-28 md:pt-36" data-testid={`residence-${residence.key}-hero`}>
-        <div className="container-x pb-10 text-left md:pb-14">
+      {/* 1. HERO — Full-Bleed Looping Video Behind Transparent Header */}
+      <section
+        className="relative flex min-h-[88svh] w-full items-end overflow-hidden bg-[#1C1612] text-[#F5F0E3]"
+        data-testid={`residence-${residence.key}-hero`}
+      >
+        {residence.video && !reduce ? (
+          <video
+            key={residence.video}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={cover.src}
+            aria-label={`${data.type} — ${r.completedCaption}`}
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          >
+            <source src={residence.video} type="video/mp4" />
+          </video>
+        ) : (
+          <Img
+            src={cover.src}
+            alt={`${data.type} — ${r.completedCaption}`}
+            sizes="100vw"
+            priority
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+        )}
+
+        {/* Top scrim for transparent header legibility + bottom-left scrim for residence title */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(22,16,13,0.52) 0%, rgba(22,16,13,0) 28%), linear-gradient(180deg, rgba(22,16,13,0) 46%, rgba(22,16,13,0.78) 100%)",
+          }}
+        />
+
+        <div
+          className="container-x relative z-10 w-full pb-12 pt-36 text-left md:pb-16"
+          style={{ textShadow: "0 2px 16px rgba(16, 11, 8, 0.45)" }}
+        >
           <Reveal>
             <p
-              className={`font-editorial-sans text-[12px] font-medium text-[#7A5E2E] ${
+              className={`font-editorial-sans text-[12px] font-medium text-[#EFE7DC]/95 ${
                 isThai ? "tracking-[0.04em]" : "uppercase tracking-[0.22em]"
               }`}
             >
               {data.eyebrow}
             </p>
-            <h1 className="mt-4 font-display text-[clamp(34px,4.4vw,58px)] font-light leading-[1.1] tracking-[0.01em] text-[#3E342C]">
+            <h1 className="mt-4 font-display text-[clamp(36px,4.6vw,62px)] font-light leading-[1.08] tracking-[0.01em] text-[#FFFFFF]">
               {data.type}
             </h1>
             {data.subtitle && (
-              <p className="mt-4 max-w-2xl font-display text-[clamp(20px,2.2vw,28px)] font-light leading-[1.35] text-[#6E6258]">
+              <p className="mt-3 max-w-2xl font-display text-[clamp(19px,2vw,26px)] font-light leading-[1.38] text-[#F5F0E3]/92">
                 {data.subtitle}
               </p>
             )}
           </Reveal>
         </div>
-
-        <figure className="w-full overflow-hidden bg-[#EFE7DC]">
-          {residence.video ? (
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              poster={cover.src}
-              aria-label={`${data.type} — ${r.completedCaption}`}
-              className="h-[52vh] min-h-[360px] max-h-[780px] w-full object-cover sm:h-[68vh]"
-            >
-              <source src={residence.video} type="video/mp4" />
-            </video>
-          ) : (
-            <Img
-              src={cover.src}
-              alt={`${data.type} — ${r.completedCaption}`}
-              sizes="100vw"
-              eager
-              className="h-[52vh] min-h-[360px] max-h-[780px] w-full object-cover sm:h-[68vh]"
-            />
-          )}
-        </figure>
       </section>
 
       {/* 2. INTRODUCTION — Reference Overview (Concept, Context & Ground — Zero Specs or Numbers) */}
