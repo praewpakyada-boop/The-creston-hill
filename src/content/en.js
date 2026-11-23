@@ -80,23 +80,23 @@ const en = {
     "metaDesc": "Private estate land in a secluded Khao Yai valley — unified by an American Contemporary architectural theme and estate design guidelines.",
     "hero": {
       "eyebrow": "THE CRESTON HILL · KHAO YAI",
-      "title": "Where Nature Meets American Contemporary Mastery.",
+      "title": "Some Places Take Time.",
       "lines": [
-        "Where Nature Meets",
-        "American Contemporary Mastery."
+        "Some Places",
+        "Take Time."
       ],
-      "lead": "Fifty-seven private plots in an exclusive Khao Yai valley—crafted to uphold a unified American Contemporary architectural vision, tailored within to your way of living.",
-      "primary": "DISCOVER MORE →",
+      "lead": "Terrain, time, and quiet restraint shape this valley.",
+      "primary": "EXPLORE →",
       "secondary": "PRIVATE VIEWING →",
       "caption": "KHAO YAI · THE ESTATE"
     },
     "marquee": "KHAO YAI · PRIVATE ESTATE LAND · NATURE · ARCHITECTURE · LEGACY · A LIFE WELL PLACED",
     "intro": {
-      "kicker": "01 · THE VISION",
+      "kicker": "THE VISION",
       "eyebrow": "THE CRESTON HILL",
       "location": "Khao Yai, Thailand",
-      "statement": "A Dialogue Between Heritage and Vision.",
-      "body1": "Framed by the dramatic ridges of Khao Yai, The Creston Hill is envisioned as a private domain where unified American Contemporary architecture meets individual interior expression—allowing discerning owners to author a legacy of singular taste.",
+      "statement": "Every Place Has Its Own Language.",
+      "body1": "Design begins only after observation.",
       "body2": "“Read the land. Shape with restraint.”",
       "pillars": [
         {
@@ -155,14 +155,14 @@ const en = {
       ]
     },
     "architecturalReferences": {
-      "eyebrow": "05 · ARCHITECTURAL REFERENCES",
-      "title": "Possibilities, Built in Place.",
-      "body": "Four completed architectural references—built not as fixed answers, but to show what is possible. Each expresses the same philosophy through a distinct interpretation.",
+      "eyebrow": "ARCHITECTURAL REFERENCES",
+      "title": "Possibilities, Built.",
+      "body": "Four directions within one valley.",
       "note": "Terrain first. Architecture follows. Every residence is designed within the estate’s unified architectural theme and design guidelines.",
-      "cta": "VIEW ARCHITECTURAL REFERENCES →"
+      "cta": "EXPLORE →"
     },
     "monograph": {
-      "label": "02 / 06 · THE CURATED FOLIO",
+      "label": "THE LAND",
       "tabsLabel": "Curated folio slides",
       "prevLabel": "Previous slide",
       "nextLabel": "Next slide",
@@ -170,13 +170,12 @@ const en = {
       "slides": {
         "terrain": {
           "tab": "The Terrain",
-          "eyebrow": "02 · THE LAND",
+          "eyebrow": "THE LAND",
           "lines": [
-            "What Was Here",
-            "Before Us."
+            "Before Architecture."
           ],
-          "body": "Before any road, before any parcel line, before any home—this valley already held its own rhythm.",
-          "cta": "EXPLORE OUR PHILOSOPHY",
+          "body": "Ridges, light, and time.",
+          "cta": "EXPLORE →",
           "alt": "Sunlit valley lawn, timber pavilion gate and tranquil lake framed by Khao Yai ridges",
           "stats": [
             {
@@ -255,15 +254,15 @@ const en = {
       }
     },
     "legacy": {
-      "eyebrow": "07 · THE WIDER VALLEY",
-      "title": "Beyond the Boundary of Each Plot.",
-      "text": "The same valley continues to unfold—The Creston Hill is part of a wider landscape evolving patiently over time through elements of rest, wellbeing, and living in harmony with the land.",
-      "cta": "EXPLORE OUR PHILOSOPHY →",
+      "eyebrow": "THE WIDER VALLEY",
+      "title": "Beyond the Boundary.",
+      "text": "The same valley, shifting quietly with time.",
+      "cta": "EXPLORE →",
       "caption": "Lakeside sanctuary across The Creston Hill valley"
     },
     "location": {
-      "eyebrow": "08 · LOCATION",
-      "title": "KHAO YAI",
+      "eyebrow": "LOCATION",
+      "title": "Mu Si · Pak Chong",
       "facts": [
         {
           "label": "Setting",
@@ -1485,13 +1484,13 @@ const en = {
     },
     "appointment": {
       "homeTag": "PRIVATE VIEWING",
-      "heading": "Some Things Must Be Experienced in Person.",
-      "line1": "Understanding a place begins by walking its ground, watching the light shift across the day, and spending unhurried time within it.",
+      "heading": "Some Things Must Be Seen in Person.",
+      "line1": "Understanding a place begins by standing within it—watching the light shift across the day, and letting time speak.",
       "policy": {
         "text": "Visits welcome. Guided viewings by confirmed appointment.",
         "confirmed": true
       },
-      "cta": "ENQUIRE PRIVATELY →",
+      "cta": "PRIVATE VIEWING →",
       "alt": "Golden hour light over the misty valley hills and tranquil lake at The Creston Hill, Khao Yai"
     },
     "taglineLines": [

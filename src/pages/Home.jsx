@@ -285,10 +285,10 @@ export default function Home({ preview = false }) {
             <Reveal className="text-left lg:col-span-7">
               <p className="eyebrow !text-[#625D58]">{h.location.eyebrow}</p>
               <h2 className="display-lg mt-5 text-[#2B2927]">{h.location.title}</h2>
-              <p className="mt-4 max-w-[52ch] font-editorial-sans text-[15.5px] leading-[1.75] text-[#5E5248]">
+              <p className="mt-5 max-w-[46ch] font-editorial-sans text-[16px] leading-[1.8] text-[#594034]">
                 {isThai
-                  ? "หุบเขาส่วนตัวในตำบลหมูสี อำเภอปากช่อง รายล้อมด้วยทิวเขาเขาใหญ่ เดินทางสะดวกจากกรุงเทพฯ ด้วยเส้นทางมิตรภาพและมอเตอร์เวย์ M6"
-                  : "A secluded valley in Mu Si, Pak Chong, framed by the forested foothills of Khao Yai and reached comfortably from Bangkok via Mittraphap Road and the M6 Motorway."}
+                  ? "ภูเขา ผืนดิน และวิถีชีวิต ที่ยังดำเนินไปในจังหวะเดียวกัน"
+                  : "Mountains, land, and daily rhythm moving at one measured pace."}
               </p>
             </Reveal>
             <Reveal delay={0.08} className="lg:col-span-5 lg:flex lg:justify-end">
