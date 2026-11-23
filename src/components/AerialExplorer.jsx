@@ -24,7 +24,12 @@ export default function AerialExplorer({ active, onSelect }) {
   const copy = a.places[dest.key];
 
   return (
-    <div className="grid gap-10 lg:grid-cols-12 lg:gap-14" data-testid="aerial-explorer">
+    <div
+      className="grid gap-10 lg:grid-cols-12 lg:gap-14"
+      data-testid="aerial-explorer"
+      data-cursor="explore"
+      data-cursor-label="VIEW PLOT"
+    >
       <div className="lg:col-span-8">
         <div className="relative aspect-[1672/941] overflow-hidden bg-limestone" data-testid="aerial-stage">
           <motion.div

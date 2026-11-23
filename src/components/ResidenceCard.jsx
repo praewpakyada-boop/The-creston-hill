@@ -42,7 +42,12 @@ export default function ResidenceCard({
       className="flex flex-col border-t border-[#E2D8CC] pt-5 text-left transition-transform duration-300 ease-estate hover:-translate-y-1"
       data-testid={`residence-card-${residence.key}`}
     >
-      <Link to={to(`/collections/${residence.slug}`)} className="group block">
+      <Link
+        to={to(`/collections/${residence.slug}`)}
+        className="group block"
+        data-cursor="explore"
+        data-cursor-label="VIEW"
+      >
         <figure>
           <ImageReveal y={14} scale={1.02} className={`relative overflow-hidden bg-[#EFE7DC] ${aspect}`}>
             <Img
