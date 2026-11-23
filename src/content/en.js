@@ -406,7 +406,7 @@ const en = {
   },
   "masterplan": {
     "metaTitle": "Masterplan — The Creston Hill, Khao Yai",
-    "metaDesc": "The Creston Hill masterplan: 57 private land plots, most around one rai, in eight low-density zones in a lagoon-side valley setting.",
+    "metaDesc": "The Creston Hill masterplan: low-density private land plots set along the natural contours of a quiet Khao Yai valley.",
     "hero": {
       "eyebrow": "03 / MASTERPLAN · PAK CHONG, KHAO YAI",
       "lines": [

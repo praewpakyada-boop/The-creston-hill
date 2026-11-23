@@ -12,7 +12,7 @@ export default function Enquiry() {
   const [params] = useSearchParams();
   const asked = params.get("interest") || params.get("intent");
   const initialInterest = normalizeInterest(asked);
-  usePageMeta(c.metaTitle, c.metaDesc, { image: "/assets/enquiry-foyer.jpg" });
+  usePageMeta(c.metaTitle, c.metaDesc, { image: "/assets/creston-iv-foyer.jpg" });
 
   const foyerAlt = isThai
     ? "โถงต้อนรับทรงโค้งภายในเดอะ เครสตัน ฮิลล์ เขาใหญ่"
@@ -39,7 +39,7 @@ export default function Enquiry() {
           aria-hidden="true"
         >
           <Img
-            src="/assets/enquiry-foyer.jpg"
+            src="/assets/creston-iv-foyer.jpg"
             alt={foyerAlt}
             priority
             sizes="68vw"
@@ -101,7 +101,7 @@ export default function Enquiry() {
         {/* Mobile / Tablet Photograph below Form */}
         <div className="relative h-[340px] w-full overflow-hidden bg-[#3B2A22] sm:h-[420px] lg:hidden">
           <Img
-            src="/assets/enquiry-foyer.jpg"
+            src="/assets/creston-iv-foyer.jpg"
             alt={foyerAlt}
             priority
             sizes="100vw"
