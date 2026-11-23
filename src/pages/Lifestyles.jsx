@@ -14,7 +14,7 @@ const BENTO_GALLERY_ITEMS = [
   { src: "/assets/legacy-lakeside-pano.jpg", span: "sm:col-span-2", pos: "50% 50%", category: "valley" },
   { src: "/assets/creston-iv-exterior.jpg", span: "", pos: "50% 50%", category: "architecture" },
   { src: "/assets/creston-iv-living-dining.jpg", span: "", pos: "50% 50%", category: "interiors" },
-  { src: "/assets/lifestyle-private-dining.webp", span: "sm:col-span-2", pos: "60% 50%", category: "interiors" },
+  { src: "/assets/creston-i-dusk.jpg", span: "sm:col-span-2", pos: "50% 50%", category: "architecture" },
 ];
 
 const GALLERY_CATEGORIES = [

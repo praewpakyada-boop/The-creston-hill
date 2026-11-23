@@ -2,8 +2,7 @@ export const EDITORIAL_EASE: readonly [number, number, number, number] = [0.22, 
 
 export const EDITORIAL_VIEWPORT = {
   once: true,
-  amount: 0.12,
-  margin: "0px 0px -36px 0px",
+  amount: "some",
 } as const;
 
 export interface ContentRevealOptions {

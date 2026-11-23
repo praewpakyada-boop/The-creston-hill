@@ -254,12 +254,17 @@ export default function Home({ preview = false }) {
       </section>
 
       {/* 05 / 06 · LOCATION (Primary Pearl Ivory #F7F2EA ground; renders ONLY confirmed facts) */}
-      <section id="location" className="border-b border-[#D8D0C5] bg-[#F7F2EA] py-24 md:py-32" data-testid="home-location">
+      <section id="location" className="border-b border-[#D8D0C5] bg-[#F7F2EA] py-20 md:py-28" data-testid="home-location">
         <div className="container-x">
           <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-16">
             <Reveal className="text-left lg:col-span-7">
               <p className="eyebrow !text-[#625D58]">{h.location.eyebrow}</p>
-              <h2 className="display-lg mt-6 text-[#2B2927]">{h.location.title}</h2>
+              <h2 className="display-lg mt-5 text-[#2B2927]">{h.location.title}</h2>
+              <p className="mt-4 max-w-[52ch] font-editorial-sans text-[15.5px] leading-[1.75] text-[#5E5248]">
+                {isThai
+                  ? "หุบเขาส่วนตัวในตำบลหมูสี อำเภอปากช่อง รายล้อมด้วยทิวเขาเขาใหญ่ เดินทางสะดวกจากกรุงเทพฯ ด้วยเส้นทางมิตรภาพและมอเตอร์เวย์ M6"
+                  : "A secluded valley in Mu Si, Pak Chong, framed by the forested foothills of Khao Yai and reached comfortably from Bangkok via Mittraphap Road and the M6 Motorway."}
+              </p>
             </Reveal>
             <Reveal delay={0.08} className="lg:col-span-5 lg:flex lg:justify-end">
               <Link to={to("/location")} className="link-line" data-testid="home-location-link">
@@ -267,6 +272,33 @@ export default function Home({ preview = false }) {
               </Link>
             </Reveal>
           </div>
+
+          <Reveal delay={0.12} className="mt-12 grid border-t border-[#D8D0C5] pt-8 text-left sm:grid-cols-3 sm:gap-8">
+            <div className="py-3 sm:py-0">
+              <p className="font-editorial-sans text-[11px] uppercase tracking-[0.18em] text-[#7A6A58]">
+                {isThai ? "จากกรุงเทพมหานคร" : "FROM BANGKOK"}
+              </p>
+              <p className="mt-2 font-display text-[26px] font-light text-[#2B2927]">
+                {isThai ? "~160 กม. · ~2 ชม." : "~160 km · ~120 min"}
+              </p>
+            </div>
+            <div className="border-t border-[#D8D0C5]/70 py-3 sm:border-l sm:border-t-0 sm:pl-8 sm:py-0">
+              <p className="font-editorial-sans text-[11px] uppercase tracking-[0.18em] text-[#7A6A58]">
+                {isThai ? "จากตัวเมืองปากช่อง" : "FROM PAK CHONG"}
+              </p>
+              <p className="mt-2 font-display text-[26px] font-light text-[#2B2927]">
+                {isThai ? "~20 นาที" : "~20 minutes"}
+              </p>
+            </div>
+            <div className="border-t border-[#D8D0C5]/70 py-3 sm:border-l sm:border-t-0 sm:pl-8 sm:py-0">
+              <p className="font-editorial-sans text-[11px] uppercase tracking-[0.18em] text-[#7A6A58]">
+                {isThai ? "ที่ตั้งโครงการ" : "SETTING"}
+              </p>
+              <p className="mt-2 font-display text-[26px] font-light text-[#2B2927]">
+                {isThai ? "หมูสี ปากช่อง เขาใหญ่" : "Mu Si, Pak Chong"}
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>

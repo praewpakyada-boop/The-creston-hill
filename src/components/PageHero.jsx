@@ -150,14 +150,21 @@ function ImagePageHero({ eyebrow, lines, lead, image, video, caption, children, 
             )}
           </video>
         )}
-        {/* Keep the top of hero video/images 100% transparent so no colour tint bleeds over the sky or video; confine readability shading strictly to the lower text area */}
+        {/* Directional left-and-bottom warm espresso scrim for high legibility over bright foliage or water */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-espresso/75 via-espresso/28 to-transparent"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(24,18,14,0.68) 0%, rgba(24,18,14,0.34) 44%, rgba(24,18,14,0) 76%), linear-gradient(180deg, rgba(24,18,14,0) 34%, rgba(24,18,14,0.78) 100%)",
+          }}
         />
       </motion.div>
 
-      <div className="container-x relative pb-16 pt-40 text-left text-white md:pb-24">
+      <div
+        className="container-x relative pb-16 pt-40 text-left text-white md:pb-24"
+        style={{ textShadow: "0 2px 16px rgba(16, 11, 8, 0.42)" }}
+      >
         <motion.p
           className="eyebrow !text-white/90"
           initial={reduce ? false : { opacity: 0 }}

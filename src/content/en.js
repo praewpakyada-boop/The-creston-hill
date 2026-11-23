@@ -493,7 +493,7 @@ const en = {
       "eyebrow": "PRIVATE CONSULTATION",
       "title": "A Considered Relationship with the Land.",
       "text": "Speak directly with our advisory team to review zone orientations, parcel topography and the Estate Design Guidelines in detail.",
-      "cta": "ENQUIRE →"
+      "cta": "ENQUIRE PRIVATELY →"
     }
   },
   "residences": {
@@ -514,7 +514,7 @@ const en = {
     },
     "arch": {
       "eyebrow": "PART 02 · ARCHITECTURAL REFERENCES",
-      "heading": "Possibilities, Built in Place.",
+      "heading": "Four Built References.",
       "sub": "Each completed reference expresses the same architectural grammar through a distinct interpretation—built to show what is possible within The Creston Hill."
     },
     "imageryNote": "Completed architectural references illustrating The Creston Hill's unified design theme—not homes offered for sale. All residences must follow the estate's architectural theme and design review guidelines.",
@@ -1140,8 +1140,8 @@ const en = {
     "pillars": [
       {
         "numeral": "01",
-        "title": "Walk-in visits",
-        "text": "Visitors are welcome to walk in. Interior viewing of Creston IV, the architectural reference on plot A1, is by appointment."
+        "title": "Estate Visits",
+        "text": "Guests are welcome to visit the valley grounds; guided walks of the land and interior viewings of Creston IV on plot A1 are arranged by confirmed appointment."
       },
       {
         "numeral": "02",
@@ -1178,7 +1178,7 @@ const en = {
       "consentPre": "I agree that Phu Pob Fa Co., Ltd., data controller for The Creston Hill, may use these details to respond to my enquiry, in line with the",
       "consentLink": "Privacy Notice",
       "marketingConsent": "I would like to receive occasional news from The Creston Hill.",
-      "submit": "ENQUIRE →",
+      "submit": "ENQUIRE PRIVATELY →",
       "sending": "SENDING",
       "confidentiality": "Your details are used only to respond to your enquiry and are never sold or passed to third parties.",
       "verticalLabel": "KHAO YAI · PRIVATE ESTATE",
@@ -1324,7 +1324,7 @@ const en = {
         "Site orientation, access and utility provisions.",
         "Private consultation and full estate documentation shared directly through our advisory team."
       ],
-      "cta": "ENQUIRE →"
+      "cta": "ENQUIRE PRIVATELY →"
     }
   },
   "location": {
