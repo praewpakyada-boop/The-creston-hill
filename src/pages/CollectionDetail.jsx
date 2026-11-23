@@ -133,13 +133,28 @@ export default function ResidenceDetail() {
         </div>
 
         <figure className="w-full overflow-hidden bg-[#EFE7DC]">
-          <Img
-            src={cover.src}
-            alt={`${data.type} — ${r.completedCaption}`}
-            sizes="100vw"
-            eager
-            className="h-[52vh] min-h-[360px] max-h-[780px] w-full object-cover sm:h-[68vh]"
-          />
+          {residence.video ? (
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={cover.src}
+              aria-label={`${data.type} — ${r.completedCaption}`}
+              className="h-[52vh] min-h-[360px] max-h-[780px] w-full object-cover sm:h-[68vh]"
+            >
+              <source src={residence.video} type="video/mp4" />
+            </video>
+          ) : (
+            <Img
+              src={cover.src}
+              alt={`${data.type} — ${r.completedCaption}`}
+              sizes="100vw"
+              eager
+              className="h-[52vh] min-h-[360px] max-h-[780px] w-full object-cover sm:h-[68vh]"
+            />
+          )}
         </figure>
       </section>
 

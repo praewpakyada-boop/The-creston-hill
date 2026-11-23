@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import Img from "@/components/Img";
 import { ImageReveal } from "@/components/motion";
@@ -12,6 +13,7 @@ export default function ResidenceCard({
   sizes = "(min-width: 1024px) 46vw, 100vw",
 }) {
   const { lang, t, to } = useLanguage();
+  const reduce = useReducedMotion();
   const isThai = lang === "th";
   const data = t.residencesData[residence.key];
   const cover = coverOf(residence);
@@ -50,12 +52,27 @@ export default function ResidenceCard({
       >
         <figure>
           <ImageReveal y={14} scale={1.02} className={`relative overflow-hidden bg-[#EFE7DC] ${aspect}`}>
-            <Img
-              src={cover.src}
-              alt={`${data.type} — ${t.residence.completedCaption}`}
-              sizes={sizes}
-              className="h-full w-full object-cover transition-transform duration-[1800ms] ease-estate group-hover:scale-[1.03]"
-            />
+            {residence.video && !reduce ? (
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster={cover.src}
+                aria-label={`${data.type} — ${t.residence.completedCaption}`}
+                className="h-full w-full object-cover transition-transform duration-[1800ms] ease-estate group-hover:scale-[1.03]"
+              >
+                <source src={residence.video} type="video/mp4" />
+              </video>
+            ) : (
+              <Img
+                src={cover.src}
+                alt={`${data.type} — ${t.residence.completedCaption}`}
+                sizes={sizes}
+                className="h-full w-full object-cover transition-transform duration-[1800ms] ease-estate group-hover:scale-[1.03]"
+              />
+            )}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-walnut/8 opacity-0 transition-opacity duration-[600ms] ease-estate group-hover:opacity-100"
