@@ -1,10 +1,29 @@
 import { useMemo, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 import LightboxGallery from "@/components/LightboxGallery";
 import NextLinks from "@/components/NextLinks";
 import { Reveal } from "@/components/motion";
+
+const MOMENT_VIDEOS = [
+  {
+    src: "/media/lifestyle-morning.mp4",
+    poster: "/media/lifestyle-morning-poster.jpg",
+    pos: "50% 50%",
+  },
+  {
+    src: "/media/lifestyle-afternoon.mp4",
+    poster: "/media/lifestyle-afternoon-poster.jpg",
+    pos: "62% 50%",
+  },
+  {
+    src: "/media/lifestyle-evening.mp4",
+    poster: "/media/lifestyle-evening-poster.jpg",
+    pos: "46% 50%",
+  },
+];
 
 const BENTO_GALLERY_ITEMS = [
   { src: "/assets/creston-i-exterior.jpg", span: "sm:col-span-2 sm:row-span-2", pos: "50% 45%", category: "architecture" },
@@ -27,6 +46,7 @@ const GALLERY_CATEGORIES = [
 export default function Lifestyles() {
   const { lang, t } = useLanguage();
   const isThai = lang === "th";
+  const reducedMotion = useReducedMotion();
   const a = t.amenities;
   const c = a.composed;
   const lb = t.lightbox;
@@ -46,7 +66,10 @@ export default function Lifestyles() {
   usePageMeta(a.metaTitle, a.metaDesc, { image: "/assets/lifestyle-private-dining.webp" });
 
   const allLightboxImages = useMemo(() => {
-    const momentSlides = c.moments.map((m) => ({ src: m.src, cap: `${m.title} — ${m.text}` }));
+    const momentSlides = c.moments.map((m, idx) => ({
+      src: MOMENT_VIDEOS[idx]?.poster || m.src,
+      cap: `${m.title} — ${m.text}`,
+    }));
     const bentoSlides = BENTO_GALLERY_ITEMS.map((item, idx) => ({
       src: item.src,
       cap: a.gallery[idx]?.cap || c.galleryTitle,
@@ -202,12 +225,29 @@ export default function Lifestyles() {
                   className="group block w-full cursor-zoom-in text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#96763B] focus-visible:outline-offset-4"
                 >
                   <div className="relative aspect-[4/5] overflow-hidden bg-[#D8D0C5]">
-                    <Img
-                      src={moment.src}
-                      alt={moment.alt}
-                      sizes="(min-width: 768px) 30vw, 100vw"
-                      className="h-full w-full object-cover transition-transform duration-[1100ms] ease-estate group-hover:scale-[1.03]"
-                    />
+                    {MOMENT_VIDEOS[idx] && !reducedMotion ? (
+                      <video
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        poster={MOMENT_VIDEOS[idx].poster}
+                        aria-label={moment.alt}
+                        style={{ objectPosition: MOMENT_VIDEOS[idx].pos }}
+                        className="h-full w-full object-cover transition-transform duration-[1100ms] ease-estate group-hover:scale-[1.03]"
+                      >
+                        <source src={MOMENT_VIDEOS[idx].src} type="video/mp4" />
+                      </video>
+                    ) : (
+                      <Img
+                        src={MOMENT_VIDEOS[idx]?.poster || moment.src}
+                        alt={moment.alt}
+                        sizes="(min-width: 768px) 30vw, 100vw"
+                        style={MOMENT_VIDEOS[idx] ? { objectPosition: MOMENT_VIDEOS[idx].pos } : undefined}
+                        className="h-full w-full object-cover transition-transform duration-[1100ms] ease-estate group-hover:scale-[1.03]"
+                      />
+                    )}
                     <span className="pointer-events-none absolute bottom-4 left-4 bg-[#2B211B]/55 px-2.5 py-1 font-display text-[13px] tracking-[0.14em] text-[#F5F0E3] backdrop-blur-sm">
                       {moment.no}
                     </span>
