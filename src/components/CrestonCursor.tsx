@@ -107,31 +107,31 @@ export const CrestonCursor: React.FC = () => {
 
   return (
     <>
-      {/* Exact click hotspot dot (Default state only) */}
+      {/* Exact click hotspot dot (Default state only — clean borderless brass dot) */}
       <div
         ref={dotRef}
         aria-hidden="true"
-        className={`pointer-events-none fixed left-0 top-0 z-[9999] -ml-[3px] -mt-[3px] h-[6px] w-[6px] rounded-full bg-[#B59A72] transition-opacity duration-200 ${
+        className={`pointer-events-none fixed left-0 top-0 z-[9999] -ml-[4px] -mt-[4px] h-[8px] w-[8px] rounded-full bg-[#B59A72] mix-blend-difference transition-opacity duration-200 ${
           cursorState === "default" ? "opacity-100" : "opacity-0"
         }`}
       />
 
-      {/* Trailing Ring / Mountain Emblem / Frosted Explore Circle */}
+      {/* Borderless Mountain Emblem / Borderless Frosted Explore Badge */}
       <div
         ref={ringRef}
         aria-hidden="true"
-        className={`pointer-events-none fixed left-0 top-0 z-[9998] flex items-center justify-center rounded-full transition-[width,height,margin,background-color,border-color,box-shadow] duration-300 ease-out ${
+        className={`pointer-events-none fixed left-0 top-0 z-[9998] flex items-center justify-center rounded-full transition-[width,height,margin,background-color,opacity,box-shadow] duration-300 ease-out ${
           cursorState === "default"
-            ? "-ml-[14px] -mt-[14px] h-[28px] w-[28px] border border-[#B59A72]/85 mix-blend-difference"
+            ? "-ml-[4px] -mt-[4px] h-[8px] w-[8px] opacity-0"
             : cursorState === "emblem"
-              ? "-ml-[22px] -mt-[22px] h-[44px] w-[44px] border border-[#B59A72] bg-[#FAF8F5]/12 text-[#B59A72] backdrop-blur-[2px]"
-              : "-ml-[36px] -mt-[36px] h-[72px] w-[72px] border border-[#B59A72]/45 bg-[#FAF8F5]/88 text-[#2A1E1B] shadow-[0_6px_24px_rgba(42,30,27,0.12)] backdrop-blur-md"
+              ? "-ml-[18px] -mt-[10px] h-[20px] w-[36px] text-[#96763B] drop-shadow-[0_1px_4px_rgba(24,18,14,0.35)]"
+              : "-ml-[36px] -mt-[36px] h-[72px] w-[72px] bg-[#FAF8F5]/90 text-[#2A1E1B] shadow-[0_6px_24px_rgba(42,30,27,0.12)] backdrop-blur-md"
         }`}
       >
         {cursorState === "emblem" && (
           <svg
-            width="28"
-            height="9"
+            width="34"
+            height="11"
             viewBox="0 0 240 60"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
