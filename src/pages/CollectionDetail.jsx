@@ -114,9 +114,9 @@ export default function ResidenceDetail() {
 
   return (
     <div className="bg-[#F7F2EA] text-[#3E342C]" data-testid={`residence-${residence.slug}-page`}>
-      {/* 1. HERO — Full-Bleed Looping Video Behind Transparent Header */}
+      {/* 1. HERO — Architectural Editorial Cover (Full-Bleed Looping Video Behind Transparent Header) */}
       <section
-        className="relative flex min-h-[88svh] w-full items-end overflow-hidden bg-[#1C1612] text-[#F5F0E3]"
+        className="relative flex min-h-[92svh] w-full items-end overflow-hidden bg-[#1C1612] text-[#F5F0E3]"
         data-testid={`residence-${residence.key}-hero`}
       >
         {residence.video && !reduce ? (
@@ -129,7 +129,7 @@ export default function ResidenceDetail() {
             preload="metadata"
             poster={cover.src}
             aria-label={`${data.type} — ${r.completedCaption}`}
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className="absolute inset-0 h-full w-full object-cover object-center contrast-[0.97] saturate-[0.96]"
           >
             <source src={residence.video} type="video/mp4" />
           </video>
@@ -139,111 +139,133 @@ export default function ResidenceDetail() {
             alt={`${data.type} — ${r.completedCaption}`}
             sizes="100vw"
             priority
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className="absolute inset-0 h-full w-full object-cover object-center contrast-[0.97] saturate-[0.96]"
           />
         )}
 
-        {/* Top scrim for transparent header legibility + bottom-left scrim for residence title */}
+        {/* Top scrim for transparent header legibility + quiet bottom scrim for editorial cover typography */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(22,16,13,0.52) 0%, rgba(22,16,13,0) 28%), linear-gradient(180deg, rgba(22,16,13,0) 46%, rgba(22,16,13,0.78) 100%)",
+              "linear-gradient(180deg, rgba(22,16,13,0.48) 0%, rgba(22,16,13,0) 26%), linear-gradient(180deg, rgba(22,16,13,0) 48%, rgba(22,16,13,0.74) 100%)",
           }}
         />
 
         <div
-          className="container-x relative z-10 w-full pb-12 pt-36 text-left md:pb-16"
-          style={{ textShadow: "0 2px 16px rgba(16, 11, 8, 0.45)" }}
+          className="container-x relative z-10 flex w-full flex-col justify-end pb-14 pt-40 text-left md:flex-row md:items-end md:justify-between md:pb-20"
+          style={{ textShadow: "0 2px 18px rgba(16, 11, 8, 0.42)" }}
         >
-          <Reveal>
+          <Reveal className="max-w-3xl">
             <p
-              className={`font-editorial-sans text-[12px] font-medium text-[#EFE7DC]/95 ${
-                isThai ? "tracking-[0.04em]" : "uppercase tracking-[0.22em]"
+              className={`font-editorial-sans text-[10.5px] font-medium text-[#EFE7DC]/85 ${
+                isThai ? "tracking-[0.04em]" : "uppercase tracking-[0.26em]"
               }`}
             >
               {data.eyebrow}
             </p>
-            <h1 className="mt-4 font-display text-[clamp(36px,4.6vw,62px)] font-light leading-[1.08] tracking-[0.01em] text-[#FFFFFF]">
+            <h1 className="mt-5 font-display text-[clamp(44px,6vw,84px)] font-light leading-[1.03] tracking-[-0.015em] text-[#FFFFFF]">
               {data.type}
             </h1>
             {data.subtitle && (
-              <p className="mt-3 max-w-2xl font-display text-[clamp(19px,2vw,26px)] font-light leading-[1.38] text-[#F5F0E3]/92">
+              <p className="mt-4 max-w-xl font-display text-[clamp(18px,1.9vw,25px)] font-light leading-[1.4] text-[#F5F0E3]/88">
                 {data.subtitle}
               </p>
             )}
           </Reveal>
-        </div>
-      </section>
 
-      {/* 2. INTRODUCTION — Reference Overview (Concept, Context & Ground — Zero Specs or Numbers) */}
-      <section
-        className="border-b border-[#E2D8CC] py-20 md:py-28"
-        data-testid={`residence-${residence.key}-introduction`}
-      >
-        <div className="container-x grid items-start gap-8 text-left lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
-            <p className="eyebrow">{r.introEyebrow}</p>
-            <h2 className="display-md mt-4 text-[#3E342C]">{r.introHeading}</h2>
-          </Reveal>
-          <Reveal delay={0.08} className="lg:col-span-6 lg:col-start-7">
-            <p className="font-editorial-sans text-[16px] leading-[1.9] text-[#5E5248] md:text-[17px]">
-              {data.introduction || data.desc}
+          {/* Tiny Sans Editorial Cover Metadata */}
+          <Reveal delay={0.1} className="mt-8 md:mt-0 md:text-right">
+            <p className="font-editorial-sans text-[10.5px] uppercase tracking-[0.26em] text-[#EFE7DC]/75">
+              Place · Land · Architecture
+            </p>
+            <p className="mt-2 font-editorial-sans text-[11px] tracking-[0.14em] text-[#EFE7DC]/65">
+              {isThai ? "แบบอ้างอิงทางสถาปัตยกรรม · เขาใหญ่" : "Architectural Reference · Khao Yai"}
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* 3. ARCHITECTURAL HIGHLIGHTS — 4 Residence-Specific Qualities */}
-      {highlights.length > 0 && (
-        <section
-          className="border-b border-[#E2D8CC] bg-[#EFE7DC]/55 py-20 md:py-28"
-          data-testid={`residence-${residence.key}-highlights`}
-        >
-          <div className="container-x text-left">
-            <Reveal className="max-w-2xl">
-              <p className="eyebrow">{r.highlightsEyebrow}</p>
-              <h2 className="display-md mt-4 text-[#3E342C]">{r.highlightsTitle}</h2>
+      {/* 2. NARRATIVE — 40% Editorial Copy with +40% Whitespace (Huge Serif Headline + Tiny Sans Metadata) */}
+      <section
+        className="border-b border-[#E2D8CC] py-28 md:py-40"
+        data-testid={`residence-${residence.key}-introduction`}
+      >
+        <div className="container-x text-left">
+          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-20">
+            <Reveal className="lg:col-span-5">
+              <p className="eyebrow">{r.introEyebrow}</p>
+              <h2 className="display-lg mt-5 text-[#2B2927]">{r.introHeading}</h2>
+              <span aria-hidden="true" className="mt-8 block h-px w-10 bg-[#B08F5E]" />
             </Reveal>
 
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {highlights.map((item, idx) => (
-                <Reveal
-                  key={item.title}
-                  delay={idx * 0.06}
-                  y={16}
-                  className="flex flex-col border-t border-[#B08F5E]/60 bg-[#F7F2EA] p-6 sm:p-7"
-                >
-                  <span className="font-editorial-sans text-[11px] tracking-[0.2em] text-[#96763B]">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-4 font-display text-[26px] font-light leading-[1.2] text-[#3E342C]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 font-editorial-sans text-[14.5px] leading-[1.75] text-[#5E5248]">
-                    {item.detail}
-                  </p>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal
+              delay={0.08}
+              className="space-y-6 lg:col-span-6 lg:col-start-7"
+              data-testid={`residence-${residence.key}-narrative`}
+            >
+              <p className="font-editorial-sans text-[16px] leading-[1.95] text-[#4A3B34] md:text-[17px]">
+                {data.introduction || data.desc}
+              </p>
+              {narrativeParagraphs[0] && narrativeParagraphs[0] !== data.introduction && (
+                <p className="font-editorial-sans text-[15px] leading-[1.9] text-[#5E5248]/90">
+                  {narrativeParagraphs[0]}
+                </p>
+              )}
+            </Reveal>
           </div>
-        </section>
-      )}
 
-      {/* 4. GALLERY — Completed Architectural Plates (Placed Before Design Narrative) */}
+          {/* Quiet Hairline Architectural Qualities (No Heavy Boxes) */}
+          {highlights.length > 0 && (
+            <div
+              className="mt-20 border-t border-[#E2D8CC] pt-14 md:mt-24"
+              data-testid={`residence-${residence.key}-highlights`}
+            >
+              <p className="eyebrow">{r.highlightsEyebrow}</p>
+              <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+                {highlights.map((item, idx) => (
+                  <Reveal
+                    key={item.title}
+                    delay={idx * 0.06}
+                    y={14}
+                    className="flex flex-col border-t border-[#B08F5E]/45 pt-6"
+                  >
+                    <span className="font-editorial-sans text-[10.5px] tracking-[0.24em] text-[#96763B]">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="mt-4 font-display text-[24px] font-light leading-[1.22] text-[#2B2927]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 font-editorial-sans text-[14px] leading-[1.8] text-[#5E5248]/85">
+                      {item.detail}
+                    </p>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 3. PHOTOGRAPHY — 60% Visual Monograph Plates (Warm Morning Light · Stillness · Editorial Crop) */}
       {galleryPhotos.length > 0 && (
         <section
-          className="border-b border-[#E2D8CC] py-20 md:py-28"
+          className="border-b border-[#E2D8CC] py-28 md:py-40"
           data-testid={`residence-${residence.key}-photos`}
         >
           <div className="container-x text-left">
-            <Reveal className="max-w-2xl">
-              <p className="eyebrow">{r.galleryEyebrow}</p>
-              <h2 className="display-md mt-4 text-[#3E342C]">{r.galleryTitle}</h2>
+            <Reveal className="flex flex-wrap items-end justify-between gap-6">
+              <div className="max-w-2xl">
+                <p className="eyebrow">{r.galleryEyebrow}</p>
+                <h2 className="display-lg mt-5 text-[#2B2927]">{r.galleryTitle}</h2>
+              </div>
+              <p className="font-editorial-sans text-[10.5px] uppercase tracking-[0.24em] text-[#7A6A58]">
+                {String(galleryPhotos.length).padStart(2, "0")} {isThai ? "ภาพสถาปัตยกรรม" : "ARCHITECTURAL PLATES"}
+              </p>
             </Reveal>
 
-            <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-12">
+            <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-16">
               {galleryPhotos.map((p, i) => {
                 const roomCap = r.photoCaps[p.cap];
                 const caption = roomCap ? `${roomCap} · ${r.completedCaption}` : r.completedCaption;
@@ -271,55 +293,39 @@ export default function ResidenceDetail() {
         </section>
       )}
 
-      {/* 5. DESIGN NARRATIVE — Relationship Between Architecture and Place */}
-      {narrativeParagraphs.length > 0 && (
-        <section
-          className="border-b border-[#E2D8CC] py-20 md:py-28"
-          data-testid={`residence-${residence.key}-narrative`}
-        >
-          <div className="container-x grid items-start gap-8 text-left lg:grid-cols-12 lg:gap-16">
-            <Reveal className="lg:col-span-5">
-              <p className="eyebrow">{r.narrativeEyebrow}</p>
-              <h2 className="display-md mt-4 text-[#3E342C]">{r.narrativeTitle}</h2>
-            </Reveal>
-            <Reveal delay={0.08} className="space-y-6 lg:col-span-6 lg:col-start-7">
-              {narrativeParagraphs.map((paragraph, idx) => (
-                <p
-                  key={idx}
-                  className="font-editorial-sans text-[15.5px] leading-[1.9] text-[#5E5248] md:text-[16.5px]"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </Reveal>
-          </div>
-        </section>
-      )}
-
-      {/* 6. REFERENCE INFORMATION — Confirmed Data Only + Standard Non-Sales Disclaimer */}
+      {/* 4. INFORMATION — Confirmed Reference Data Only + Quiet Architectural Context */}
       <section
-        className="border-b border-[#E2D8CC] bg-[#EFE7DC]/40 py-20 md:py-24"
+        className="border-b border-[#E2D8CC] bg-[#EFE7DC]/40 py-28 md:py-36"
         data-testid={`residence-${residence.key}-facts`}
       >
         <div className="container-x text-left">
-          <Reveal className="max-w-2xl">
-            <p className="eyebrow">{r.infoEyebrow}</p>
-            <h2 className="display-md mt-4 text-[#3E342C]">{r.infoTitle}</h2>
-          </Reveal>
+          <div className="flex flex-wrap items-end justify-between gap-8">
+            <Reveal className="max-w-2xl">
+              <p className="eyebrow">{r.infoEyebrow}</p>
+              <h2 className="display-lg mt-5 text-[#2B2927]">{r.infoTitle}</h2>
+            </Reveal>
+            <Reveal delay={0.08} className="flex flex-wrap items-center gap-8">
+              <Link to={to("/enquiry?interest=viewing")} className="link-line inline-flex items-center gap-2">
+                <span>{isThai ? "นัดหมายเข้าชม →" : "Private Viewing →"}</span>
+              </Link>
+            </Reveal>
+          </div>
 
           {referenceFields.length > 0 && (
-            <dl className="mt-10 grid grid-cols-2 border-y border-[#E2D8CC] sm:grid-cols-3 lg:grid-cols-5">
+            <dl className="mt-14 grid grid-cols-2 border-y border-[#E2D8CC] sm:grid-cols-3 lg:grid-cols-5">
               {referenceFields.map((field, idx) => (
                 <div
                   key={field.label}
-                  className={`py-6 ${
-                    idx > 0 ? "lg:border-l lg:border-[#E2D8CC] lg:pl-6" : ""
-                  } ${idx % 2 === 1 ? "border-l border-[#E2D8CC] pl-5 sm:pl-6 lg:pl-6" : "pr-5"} ${
+                  className={`py-8 ${
+                    idx > 0 ? "lg:border-l lg:border-[#E2D8CC] lg:pl-7" : ""
+                  } ${idx % 2 === 1 ? "border-l border-[#E2D8CC] pl-6 sm:pl-7 lg:pl-7" : "pr-6"} ${
                     idx >= 2 ? "border-t border-[#E2D8CC] lg:border-t-0" : ""
                   }`}
                 >
-                  <dt className="font-editorial-sans text-[12.5px] text-[#6E6258]">{field.label}</dt>
-                  <dd className="mt-2 font-display text-[26px] font-light tabular-nums text-[#3E342C] sm:text-[30px]">
+                  <dt className="font-editorial-sans text-[11px] uppercase tracking-[0.16em] text-[#7A6A58]">
+                    {field.label}
+                  </dt>
+                  <dd className="mt-3 font-display text-[28px] font-light tabular-nums text-[#2B2927] sm:text-[34px]">
                     {field.value}
                   </dd>
                 </div>
@@ -328,7 +334,7 @@ export default function ResidenceDetail() {
           )}
 
           <p
-            className="mt-8 max-w-3xl border-l-2 border-[#B08F5E] pl-5 font-editorial-sans text-[14px] leading-[1.8] text-[#5E5248]"
+            className="mt-10 max-w-3xl border-l border-[#B08F5E] pl-5 font-editorial-sans text-[13.5px] leading-[1.85] text-[#5E5248]"
             data-testid="architectural-disclaimer"
           >
             {r.infoDisclaimer}
@@ -336,23 +342,23 @@ export default function ResidenceDetail() {
         </div>
       </section>
 
-      {/* 7. RELATED REFERENCES — All Four References (Current Page Disabled, Other 3 Clickable) */}
+      {/* 5. RELATED REFERENCES — All Four Architectural References (Creston I–IV) */}
       <section
-        className="border-b border-[#E2D8CC] py-20 md:py-28"
+        className="border-b border-[#E2D8CC] py-28 md:py-36"
         data-testid={`residence-${residence.key}-related`}
       >
         <div className="container-x text-left">
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">{r.relatedEyebrow}</p>
-              <h2 className="display-md mt-4 text-[#3E342C]">{r.relatedTitle}</h2>
+              <h2 className="display-lg mt-5 text-[#2B2927]">{r.relatedTitle}</h2>
             </div>
             <Link to={to("/collections")} className="link-line inline-flex items-center gap-2">
               <span>{t.cta?.backCollections ?? r.all}</span>
             </Link>
           </Reveal>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {RESIDENCES.map((item) => {
               const itemData = t.residencesData[item.key];
               const itemCover = coverOf(item);
@@ -364,7 +370,7 @@ export default function ResidenceDetail() {
                     key={item.key}
                     aria-current="page"
                     aria-disabled="true"
-                    className="flex cursor-default flex-col border border-[#B08F5E]/55 bg-[#EFE7DC]/60 p-4 opacity-70"
+                    className="flex cursor-default flex-col opacity-60"
                     data-testid={`related-reference-${item.key}-current`}
                   >
                     <div className="aspect-[3/2] w-full overflow-hidden bg-[#EFE7DC]">
@@ -375,17 +381,12 @@ export default function ResidenceDetail() {
                         className="h-full w-full object-cover grayscale-[20%]"
                       />
                     </div>
-                    <p className="mt-4 font-editorial-sans text-[11px] font-medium tracking-[0.16em] text-[#96763B]">
+                    <p className="mt-5 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#96763B]">
                       {r.currentLabel}
                     </p>
-                    <p className="mt-1 font-display text-[26px] font-light text-[#3E342C]">
+                    <p className="mt-1.5 font-display text-[26px] font-light text-[#2B2927]">
                       {itemData.type}
                     </p>
-                    {itemData.subtitle && (
-                      <p className="mt-1.5 font-editorial-sans text-[13px] leading-[1.6] text-[#6E6258]">
-                        {itemData.subtitle}
-                      </p>
-                    )}
                   </div>
                 );
               }
@@ -394,7 +395,7 @@ export default function ResidenceDetail() {
                 <Link
                   key={item.key}
                   to={to(`/collections/${item.slug}`)}
-                  className="group flex flex-col border border-[#E2D8CC] bg-[#F7F2EA] p-4 transition-colors duration-300 hover:border-[#B08F5E]"
+                  className="group flex flex-col"
                   data-testid={`related-reference-${item.key}-link`}
                 >
                   <div className="aspect-[3/2] w-full overflow-hidden bg-[#EFE7DC]">
@@ -402,20 +403,18 @@ export default function ResidenceDetail() {
                       src={itemCover.src}
                       alt={itemData.type}
                       sizes="(min-width: 1024px) 22vw, 50vw"
-                      className="h-full w-full object-cover transition-transform duration-[1200ms] ease-estate group-hover:scale-[1.04]"
+                      className="h-full w-full object-cover transition-transform duration-[1400ms] ease-estate group-hover:scale-[1.03]"
                     />
                   </div>
-                  <p className="mt-4 font-editorial-sans text-[11px] tracking-[0.14em] text-[#6E6258]">
+                  <p className="mt-5 font-editorial-sans text-[10.5px] uppercase tracking-[0.18em] text-[#7A6A58]">
                     {itemData.eyebrow}
                   </p>
-                  <p className="mt-1 font-display text-[26px] font-light text-[#3E342C] transition-colors duration-300 group-hover:text-[#96763B]">
+                  <p className="mt-1.5 font-display text-[26px] font-light text-[#2B2927] transition-colors duration-300 group-hover:text-[#96763B]">
                     {itemData.type}
                   </p>
-                  {itemData.subtitle && (
-                    <p className="mt-1.5 font-editorial-sans text-[13px] leading-[1.6] text-[#5E5248]">
-                      {itemData.subtitle}
-                    </p>
-                  )}
+                  <span className="link-line mt-4 inline-flex w-fit">
+                    {isThai ? "ดูรายละเอียด →" : "Explore →"}
+                  </span>
                 </Link>
               );
             })}

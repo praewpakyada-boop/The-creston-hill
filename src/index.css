@@ -899,51 +899,54 @@ html[data-lang="th"] .display-sm {
 }
 
 .display-xl {
-  font-size: clamp(2.125rem, 3.6vw + 0.5rem, 3.75rem);
-  line-height: 1.08;
+  font-size: clamp(2.5rem, 4.8vw + 0.5rem, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
 }
 
 .display-lg {
-  font-size: clamp(1.75rem, 2.4vw + 0.5rem, 2.85rem);
-  line-height: 1.12;
+  font-size: clamp(2rem, 3.2vw + 0.5rem, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
 }
 
 .display-md {
-  font-size: clamp(1.4rem, 1.5vw + 0.65rem, 2.15rem);
-  line-height: 1.18;
+  font-size: clamp(1.55rem, 1.9vw + 0.6rem, 2.55rem);
+  line-height: 1.14;
 }
 
 html[data-lang="th"] .display-xl {
-  font-size: clamp(1.75rem, 2.8vw + 0.45rem, 3.125rem);
-  line-height: 1.55;
+  font-size: clamp(2.1rem, 3.6vw + 0.5rem, 3.85rem);
+  line-height: 1.38;
 }
 
 html[data-lang="th"] .display-lg {
-  font-size: clamp(1.5rem, 1.8vw + 0.45rem, 2.25rem);
-  line-height: 1.55;
+  font-size: clamp(1.75rem, 2.4vw + 0.45rem, 2.85rem);
+  line-height: 1.42;
 }
 
 html[data-lang="th"] .display-md {
-  font-size: clamp(1.25rem, 1.1vw + 0.65rem, 1.85rem);
-  line-height: 1.55;
+  font-size: clamp(1.4rem, 1.5vw + 0.55rem, 2.15rem);
+  line-height: 1.46;
 }
 
 html[data-lang="th"] .display-sm {
-  font-size: clamp(1.25rem, 0.6vw + 1rem, 1.5rem);
-  line-height: 1.6;
+  font-size: clamp(1.25rem, 0.7vw + 1rem, 1.6rem);
+  line-height: 1.55;
 }
 
 html[data-lang="th"] .lead {
   font-size: clamp(1rem, 0.18vw + 0.925rem, 1.0625rem);
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 html[data-lang="th"] .eyebrow,
 html[data-lang="th"] .overline {
-  font-size: 0.8125rem;
-  font-weight: 400;
-  line-height: 1.6;
+  font-size: 0.71875rem;
+  font-weight: 500;
+  line-height: 1.5;
   text-transform: none;
+  color: #8A7154;
 }
 
 html[data-lang="th"] .btn,

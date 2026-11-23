@@ -31,16 +31,30 @@ export default function Home({ preview = false }) {
     <div data-testid="home-page">
       <HomeHero />
 
+      {/* ARCHITECTURAL EDITORIAL METADATA STRIP — Place · Land · Architecture | 57 plots · 8 zones · Creston I–IV */}
+      <div className="border-b border-[#D8D0C5]/80 bg-[#F7F2EA]">
+        <div className="container-x flex flex-wrap items-center justify-between gap-4 py-5 font-editorial-sans text-[10.5px] uppercase tracking-[0.24em] text-[#7A6A58]">
+          <span>Place · Land · Architecture</span>
+          <span className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[#5E5248]">
+            <span>{isThai ? "57 แปลง" : "57 Plots"}</span>
+            <span aria-hidden="true" className="text-[#C4AD8A]">·</span>
+            <span>{isThai ? "8 โซน" : "8 Zones"}</span>
+            <span aria-hidden="true" className="text-[#C4AD8A]">·</span>
+            <span>{isThai ? "แบบอ้างอิง Creston I–IV" : "Architectural References · Creston I–IV"}</span>
+          </span>
+        </div>
+      </div>
+
       {/* 01 / 06 · THE VISION — Asymmetric 2-Column Editorial Split + Framed Warm Limestone Panel */}
-      <section id="vision" className="container-x scroll-mt-24 py-20 md:py-28" data-testid="home-intro">
+      <section id="vision" className="container-x scroll-mt-24 py-28 md:py-40" data-testid="home-intro">
         {/* Asymmetric Split Manifesto */}
-        <div className="grid items-start gap-12 text-left lg:grid-cols-12 lg:gap-16">
+        <div className="grid items-start gap-14 text-left lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-7">
             <p className="eyebrow">{h.intro.kicker}</p>
-            <h2 className="display-lg mt-5 text-[#2B2927]">{h.intro.statement}</h2>
-            <span aria-hidden="true" className="mt-7 block h-px w-10 bg-[#B08F5E]" />
-            <p className="lead mt-7 max-w-xl !leading-[1.85] text-[#5E5248]">{h.intro.body1}</p>
-            <div className="mt-9">
+            <h2 className="display-lg mt-6 text-[#2B2927]">{h.intro.statement}</h2>
+            <span aria-hidden="true" className="mt-9 block h-px w-10 bg-[#B08F5E]" />
+            <p className="lead mt-9 max-w-xl !leading-[1.9] text-[#5E5248]">{h.intro.body1}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-8">
               <Link
                 to={to("/legacy")}
                 className="link-line inline-flex items-center gap-2"
@@ -48,25 +62,32 @@ export default function Home({ preview = false }) {
               >
                 <span>{h.intro.cta}</span>
               </Link>
+              <Link
+                to={to("/enquiry?interest=viewing")}
+                className="link-line inline-flex items-center gap-2"
+              >
+                <span>{isThai ? "นัดหมายเข้าชม →" : "Private Viewing →"}</span>
+              </Link>
             </div>
           </Reveal>
 
-          {/* Right Vertical-Hairline Estate Directory (Board 1 Structure — No Duplication with 01-03 Panel Below) */}
+          {/* Right Vertical-Hairline Estate Directory — The Vision · The Land · Architectural References · Location · Private Viewing */}
           <Reveal delay={0.1} className="lg:col-span-4 lg:col-start-9 lg:border-l lg:border-[#D8D0C5] lg:pl-10">
-            <p className="font-editorial-sans text-[11px] font-medium uppercase tracking-[0.22em] text-[#96763B]">
-              {isThai ? "เดอะ เครสตัน ฮิลล์ · สำรวจโครงการ" : "THE CRESTON HILL · OVERVIEW"}
+            <p className="font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.26em] text-[#96763B]">
+              {isThai ? "เดอะ เครสตัน ฮิลล์ · สำรวจโครงการ" : "THE CRESTON HILL · INDEX"}
             </p>
             <ul className="mt-6 divide-y divide-[#D8D0C5] border-y border-[#D8D0C5]">
               {[
-                { label: isThai ? "ปรัชญาและแนวคิดโครงการ" : "ESTATE PHILOSOPHY", path: "/legacy" },
-                { label: isThai ? "ผังแม่บทและภูมิทัศน์หุบเขา" : "VALLEY MASTERPLAN", path: "/masterplan" },
+                { label: isThai ? "วิสัยทัศน์และปรัชญา" : "THE VISION", path: "/legacy" },
+                { label: isThai ? "ผืนดินและผังแม่บท" : "THE LAND", path: "/masterplan" },
                 { label: isThai ? "แบบอ้างอิงทางสถาปัตยกรรม (I–IV)" : "ARCHITECTURAL REFERENCES", path: "/collections" },
+                { label: isThai ? "ทำเลเขาใหญ่" : "LOCATION", path: "/location" },
                 { label: isThai ? "นัดหมายเข้าชมส่วนตัว" : "PRIVATE VIEWING", path: "/enquiry?interest=viewing" },
               ].map((item) => (
                 <li key={item.path}>
                   <Link
                     to={to(item.path)}
-                    className="group flex items-center justify-between gap-4 py-5 font-editorial-sans text-[12px] font-medium uppercase tracking-[0.16em] text-[#3E342C] transition-colors duration-200 hover:text-[#96763B]"
+                    className="group flex items-center justify-between gap-4 py-4 font-editorial-sans text-[11.5px] font-medium uppercase tracking-[0.18em] text-[#3E342C] transition-colors duration-200 hover:text-[#96763B]"
                   >
                     <span className={isThai ? "tracking-[0.02em]" : ""}>{item.label}</span>
                     <span aria-hidden="true" className="text-[#96763B] transition-transform duration-200 group-hover:translate-x-1">→</span>
@@ -163,7 +184,7 @@ export default function Home({ preview = false }) {
       <MonographCarousel />
 
       {/* 03 / 06 · ARCHITECTURAL REFERENCES (Four completed architectural references, not offered for sale) */}
-      <section id="architectural-references" className="py-24 md:py-36" data-testid="home-architectural-references">
+      <section id="architectural-references" className="py-28 md:py-44" data-testid="home-architectural-references">
         <div className="container-x">
           <Reveal className="max-w-3xl text-left">
             <p className="eyebrow">{h.architecturalReferences.eyebrow}</p>
@@ -171,7 +192,7 @@ export default function Home({ preview = false }) {
             <p className="lead mt-6">{h.architecturalReferences.body}</p>
           </Reveal>
 
-          <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {RESIDENCES.map((res, i) => {
               const info = t.residencesData[res.key];
               const cover = coverOf(res);
@@ -188,15 +209,15 @@ export default function Home({ preview = false }) {
                           src={cover.src}
                           alt={`${info.type} — ${t.residence.completedCaption}`}
                           sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw"
-                          className="h-full w-full object-cover transition-transform duration-[1400ms] ease-estate group-hover:scale-[1.03]"
+                          className="h-full w-full object-cover contrast-[0.97] saturate-[0.96] transition-transform duration-[1400ms] ease-estate group-hover:scale-[1.03]"
                         />
                       </div>
-                      <figcaption className="mt-3 text-[10.5px] uppercase tracking-[0.14em] text-[#625D58]">
+                      <figcaption className="mt-3.5 text-[10.5px] uppercase tracking-[0.18em] text-[#7A6A58]">
                         {t.residence.completedCaption}
                       </figcaption>
                     </figure>
                     <div className="mt-4 flex items-baseline justify-between gap-5 border-b border-walnut/12 pb-3.5">
-                      <h3 className="font-display text-[22px] font-light text-walnut transition-colors duration-300 group-hover:text-bronze">
+                      <h3 className="font-display text-[23px] font-light text-walnut transition-colors duration-300 group-hover:text-bronze">
                         {info.type}
                       </h3>
                       <span className="font-display text-sm tracking-[0.14em] text-[#96763B]">{res.roman}</span>
@@ -208,24 +229,28 @@ export default function Home({ preview = false }) {
             })}
           </div>
 
-          <Reveal delay={0.12} className="mt-14 text-center">
+          <Reveal delay={0.12} className="mt-20 text-center">
             <p
-              className={`font-display text-[24px] font-light text-[#4A3B34] sm:text-[28px] ${
+              className={`font-display text-[24px] font-light text-[#4A3B34] sm:text-[30px] ${
                 isThai ? "not-italic" : "italic"
               }`}
               data-testid="home-references-note"
             >
               {isThai ? "ภูมิประเทศมาก่อน สถาปัตยกรรมตาม" : "Terrain first. Architecture follows."}
             </p>
-            <div className="mt-7">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-10">
               <Link
                 to={to("/collections")}
-                className={`inline-flex min-h-[48px] items-center justify-center bg-[#81736A] px-9 py-3.5 font-editorial-sans text-[12px] font-medium text-[#F7F2EA] transition-all duration-300 ease-estate hover:-translate-y-[1.5px] hover:bg-[#6E6058] ${
-                  isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"
-                }`}
+                className="link-line inline-flex items-center gap-2"
                 data-testid="home-references-cta"
               >
                 <span>{h.architecturalReferences.cta}</span>
+              </Link>
+              <Link
+                to={to("/enquiry?interest=viewing")}
+                className="link-line inline-flex items-center gap-2"
+              >
+                <span>{isThai ? "นัดหมายเข้าชม →" : "Private Viewing →"}</span>
               </Link>
             </div>
           </Reveal>
@@ -254,7 +279,7 @@ export default function Home({ preview = false }) {
       </section>
 
       {/* 05 / 06 · LOCATION (Primary Pearl Ivory #F7F2EA ground; renders ONLY confirmed facts) */}
-      <section id="location" className="border-b border-[#D8D0C5] bg-[#F7F2EA] py-20 md:py-28" data-testid="home-location">
+      <section id="location" className="border-b border-[#D8D0C5] bg-[#F7F2EA] py-28 md:py-40" data-testid="home-location">
         <div className="container-x">
           <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-16">
             <Reveal className="text-left lg:col-span-7">
