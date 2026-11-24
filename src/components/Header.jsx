@@ -36,10 +36,10 @@ export default function Header() {
   const isScrolledSolid = scrolled && !open;
 
   // Transparent at scrollY = 0 (parchment over dark hero imagery, espresso over light/soft-wash pages like /enquiry),
-  // transitioning to solid #F5F0E3 past 80px scroll.
+  // transitioning to solid #F7F2EA (Pearl Ivory) past 80px scroll.
   const headerStyle = isScrolledSolid
     ? {
-        backgroundColor: "#F5F0E3",
+        backgroundColor: "#F7F2EA",
         color: "#4A3B34",
         borderBottom: "1px solid rgba(74, 59, 52, 0.12)",
       }

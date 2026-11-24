@@ -219,7 +219,7 @@
   }
   ::selection {
     background: #EFE7DC;
-    color: #2B2927;
+    color: #4A3B34;
   }
   img,
   picture,
@@ -424,7 +424,7 @@
 }
 
 @utility link-line {
-  @apply relative inline-flex items-center gap-3 pb-1.5 text-[12.5px] font-medium uppercase tracking-[0.2em] text-[#4A3B34] transition-[color,transform] duration-[400ms] ease-estate hover:-translate-y-[1px] hover:text-[#2B2927] before:absolute before:bottom-0 before:left-0 before:h-px before:w-full before:bg-current before:opacity-25 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-[400ms] after:ease-estate hover:after:scale-x-100;
+  @apply relative inline-flex items-center gap-3 pb-1.5 text-[12.5px] font-medium uppercase tracking-[0.2em] text-[#4A3B34] transition-[color,transform] duration-[400ms] ease-estate hover:-translate-y-[1px] hover:text-[#5D4B43] before:absolute before:bottom-0 before:left-0 before:h-px before:w-full before:bg-current before:opacity-25 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-[400ms] after:ease-estate hover:after:scale-x-100;
 }
 
 @utility rule {
@@ -1161,7 +1161,7 @@ video {
 }
 
 .creston-header-link--en {
-  font-family: "acumin-pro", "Archivo", sans-serif;
+  font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;
   font-weight: 300;
   font-size: 10.5px;
   line-height: 1.4;
@@ -1191,7 +1191,7 @@ video {
     align-items: center;
     gap: 6px;
     white-space: nowrap;
-    font-family: "acumin-pro", "Archivo", sans-serif;
+    font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;
     font-size: 11px;
     line-height: 1.4;
     letter-spacing: 0.18em;
@@ -1218,7 +1218,7 @@ video {
 }
 
 .creston-header-focus:focus-visible {
-  outline: 2px solid #96763B;
+  outline: 2px solid #4A3B34;
   outline-offset: 3px;
 }
 

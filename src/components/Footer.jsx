@@ -85,7 +85,7 @@ export default function Footer() {
             </p>
             {f.appointment.policy?.confirmed === true && f.appointment.policy?.text && (
               <p
-                className={`mt-5 border-y border-[#D6BF99]/70 px-5 py-2.5 font-editorial-sans text-[15px] font-normal leading-[1.7] text-[#FFFFFF] ${
+                className={`mt-5 border-y border-[#C4AD8A]/70 px-5 py-2.5 font-editorial-sans text-[15px] font-normal leading-[1.7] text-[#FFFFFF] ${
                   isThai ? "tracking-normal" : "tracking-[0.02em]"
                 }`}
                 data-testid="footer-visit-policy"
