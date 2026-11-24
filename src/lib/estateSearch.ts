@@ -62,7 +62,7 @@ export function buildEstateSearchIndex(lang: SearchLang = "en"): EstateSearchDoc
       "land collection",
       "plots",
       "57 land plots",
-      "private estate",
+      "private land",
       "parcels",
       "custom residence",
       "architectural freedom",
@@ -459,7 +459,7 @@ export function buildEstateContextPrompt(
     "Official Estate Documentation Excerpts:",
     contextBlock,
     "",
-    "Provide a clear, factual 2–4 sentence answer helping the visitor locate the relevant property, section, or Khao Yai context. Never invent floor plans, unverified pricing, or unverified plot dimensions, and reflect that The Creston Hill sells private estate land plots governed by building guidelines.",
+    "Provide a clear, factual 2–4 sentence answer helping the visitor locate the relevant property, section, or Khao Yai context. Never invent floor plans, unverified pricing, or unverified plot dimensions, and reflect that The Creston Hill offers private valley land plots governed by unified American Contemporary design guidelines.",
   ].join("\n");
 }
 

@@ -85,7 +85,7 @@ export const JOURNAL_ARTICLES = [
       "In great residential architecture, a house is never merely placed upon the earth; it grows out of it. That is why the journey at The Creston Hill begins not with a floor plan, but with the land itself.",
       "Set in a quiet valley in Mu Si, Pak Chong, our low-density masterplan follows the natural contours of the land rather than flattening the earth into uniform grids. Wooded lanes and parcel boundaries trace the valley's slopes, giving each plot its own relationship with the sun, the wind and the view across the valley towards the neighbouring lake.",
       "Choosing a plot here is an exercise in matching a landscape to your personal rhythm. Some are drawn to higher ground where morning mist settles below the ridgelines; others prefer gentle slopes looking towards the still water of the neighbouring lake, where dusk light lingers across open lawns.",
-      "Holding private estate land in such a setting offers a rare pairing: quiet generational ownership, and a unified architectural theme reviewed by the estate so every home preserves the valley's shared character.",
+      "Holding private valley land in such a setting offers a rare pairing: quiet generational ownership, and a unified American Contemporary architectural theme so every home preserves the valley's shared character.",
     ],
     body_th: [
       "ในโลกของสถาปัตยกรรมชั้นยอด บ้านที่ดีไม่ได้เป็นเพียงสิ่งปลูกสร้างที่ถูกวางลงบนพื้นดิน แต่คือสิ่งที่งอกงามขึ้นมาจากบริบทของผืนดินนั้น นั่นคือเหตุผลที่การเดินทาง ณ เดอะ เครสตัน ฮิลล์ ไม่ได้เริ่มต้นจากแปลนบ้านสำเร็จรูป แต่เริ่มต้นจาก \"ผืนดิน\"",

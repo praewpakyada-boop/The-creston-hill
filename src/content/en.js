@@ -76,8 +76,8 @@ const en = {
     "sourceNote": "Presented as an estate-wide spatial overview. Specific details are confirmed directly with the estate advisory team."
   },
   "home": {
-    "metaTitle": "The Creston Hill — Private Estate Land in Khao Yai",
-    "metaDesc": "Private estate land in a secluded Khao Yai valley — unified by an American Contemporary architectural theme and estate design guidelines.",
+    "metaTitle": "The Creston Hill — Private Valley Land in Khao Yai",
+    "metaDesc": "Private valley land in a secluded Khao Yai valley — unified by an American Contemporary architectural theme and thoughtful design guidelines.",
     "hero": {
       "eyebrow": "THE CRESTON HILL · KHAO YAI",
       "title": "Some Places Take Time.",
@@ -90,7 +90,7 @@ const en = {
       "secondary": "PRIVATE VIEWING →",
       "caption": "KHAO YAI · THE ESTATE"
     },
-    "marquee": "KHAO YAI · PRIVATE ESTATE LAND · NATURE · ARCHITECTURE · LEGACY · A LIFE WELL PLACED",
+    "marquee": "KHAO YAI · PRIVATE VALLEY LAND · NATURE · ARCHITECTURE · LEGACY · A LIFE WELL PLACED",
     "intro": {
       "kicker": "THE VISION",
       "eyebrow": "THE CRESTON HILL",
@@ -285,7 +285,7 @@ const en = {
     "facts": [
       {
         "value": "57",
-        "label": "Private Estate Land Plots"
+        "label": "Private Land Plots"
       },
       {
         "value": "8",
@@ -389,7 +389,7 @@ const en = {
       "items": [
         {
           "name": "Land Collection",
-          "text": "Private estate parcels nestled within The Creston Hill—an enclave defined by space, stillness, and understated grace.",
+          "text": "Private land parcels nestled within The Creston Hill—an enclave defined by space, stillness, and understated grace.",
           "to": "/collections/land",
           "cta": "DISCOVER LAND COLLECTION"
         },
@@ -412,7 +412,7 @@ const en = {
         "One Valley.",
         "Thoughtfully Considered."
       ],
-      "lead": "Private estate land arranged across low-density planning zones, following the valley's natural contours.",
+      "lead": "Private valley land arranged across low-density planning zones, following the valley's natural contours.",
       "exploreCta": "EXPLORE THE PLAN ↓",
       "caption": "ESTATE-WIDE SPATIAL ILLUSTRATION · EXACT BOUNDARIES PER OFFICIAL TITLE DOCUMENTS"
     },
@@ -430,7 +430,7 @@ const en = {
         "label": "RAI · TYPICAL PLOT"
       }
     ],
-    "mapNote": "Total Private Estate: 57 Land Plots",
+    "mapNote": "Total: 57 Land Plots",
     "highlightsEyebrow": "MASTERPLAN PRINCIPLES",
     "highlightsTitle": "Shaped Around The Valley.",
     "highlights": [
@@ -466,14 +466,14 @@ const en = {
         },
         "creston": {
           "name": "The Creston Hill",
-          "label": "Total Private Estate: 57 Land Plots",
-          "text": "Private estate land parcels within The Creston Hill. Individual plot dimensions, topography, and building guidelines are confirmed through private consultation.",
+          "label": "Total: 57 Land Plots",
+          "text": "Private land parcels within The Creston Hill. Individual plot dimensions, topography, and building guidelines are confirmed through private consultation.",
           "cta": "DISCOVER LAND COLLECTION"
         }
       }
     },
     "explorer": {
-      "eyebrow": "TOTAL PRIVATE ESTATE: 57 LAND PLOTS",
+      "eyebrow": "57 LAND PLOTS · 8 ZONES",
       "heading": "Eight zones in the valley.",
       "lead": "Eight low-density zones (A, B, C, D, E-1, E-2, F and G) set along the valley contours, with the lagoon and wooded ridges as their outlook.",
       "title": "Explore by Zone",
@@ -482,11 +482,11 @@ const en = {
       "zone": "Zone",
       "plots": "plots",
       "plotLabels": "Plot labels",
-      "total": "Total Private Estate: 57 Land Plots",
+      "total": "Total: 57 Land Plots",
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
       "reset": "Reset view",
-      "caption": "Total Private Estate: 57 Land Plots. Presented as an estate-wide spatial overview; exact parcel boundaries and specifications are confirmed through official estate documentation."
+      "caption": "Total: 57 Land Plots. Presented as a valley-wide spatial overview; exact parcel boundaries and specifications are confirmed through official documentation."
     },
     "archive": {
       "eyebrow": "PRIVATE CONSULTATION",
@@ -522,7 +522,7 @@ const en = {
       "title": "Private Land Plots",
       "text": "Plots set across the valley's distinct elevations. Every residence is designed within The Creston Hill's unified architectural theme and reviewed under the estate's design guidelines.",
       "cta": "DISCOVER LAND COLLECTION",
-      "alt": "Spatial aerial view of the private estate parcels within The Creston Hill"
+      "alt": "Spatial aerial view of the private land parcels within The Creston Hill"
     },
     "explore": "Explore",
     "compare": {
@@ -802,7 +802,7 @@ const en = {
   },
   "legacy": {
     "metaTitle": "Philosophy — The Creston Hill, Khao Yai",
-    "metaDesc": "Private estate land in Khao Yai, where a unified architectural theme and estate design guidelines keep the entire valley harmonious.",
+    "metaDesc": "Private valley land in Khao Yai, where a unified American Contemporary architectural theme and thoughtful design guidelines keep the entire valley harmonious.",
     "hero": {
       "eyebrow": "PHILOSOPHY",
       "lines": [
@@ -1180,7 +1180,7 @@ const en = {
       "submit": "ENQUIRE PRIVATELY →",
       "sending": "SENDING",
       "confidentiality": "Your details are used only to respond to your enquiry and are never sold or passed to third parties.",
-      "verticalLabel": "KHAO YAI · PRIVATE ESTATE",
+      "verticalLabel": "KHAO YAI · THE CRESTON HILL",
       "illustrativeBadge": "ILLUSTRATIVE IMAGE",
       "referenceLabel": "Enquiry reference",
       "interests": {
@@ -1234,7 +1234,7 @@ const en = {
         "Tranquil estate lagoon framed by wooded slopes"
       ]
     },
-    "alt": "Spatial aerial overview of the private estate land parcels at The Creston Hill",
+    "alt": "Spatial aerial overview of the private land parcels at The Creston Hill",
     "caption": "Illustrative aerial overview of the valley estate at The Creston Hill, Khao Yai.",
     "facts": {
       "eyebrow": "UNIFIED ARCHITECTURAL THEME",

@@ -1,43 +1,44 @@
 @import "tailwindcss";
 
 @theme {
-  /* THE CRESTON HILL — Design System V5 Architectural Editorial Palette */
-  --color-pearl-ivory: #F7F3E8;
-  --color-warm-ivory: #F2ECCD;
-  --color-limestone: #DED3C3;
-  --color-champagne: #887041;
+  /* THE CRESTON HILL — 9 Architectural Neutral Colours (Master CI Standard) */
+  --color-pearl-ivory: #F7F2EA;
+  --color-warm-ivory: #EFE7DC;
+  --color-limestone: #D8D0C5;
+  --color-champagne: #C4AD8A;
   --color-soft-taupe: #A49386;
-  --color-mushroom: #594034;
-  --color-dark-walnut: #351712;
-  --color-smoked-glass: #594034;
-  --color-charcoal: #351712;
-  --color-near-black: #351712;
+  --color-mushroom: #81736A;
+  --color-smoked-glass: #625D58;
+  --color-warm-walnut: #5D4B43;
+  --color-dark-walnut: #4A3B34;
+  --color-charcoal: #4A3B34;
+  --color-near-black: #4A3B34;
 
-  /* Semantic Aliases — Warm Parchment, Deep Espresso, Heritage Bronze & Khao Yai Forest */
-  --color-canvas: #F7F3E8;
-  --color-creston-white: #F7F3E8;
-  --color-porcelain: #F7F3E8;
-  --color-parchment: #F7F3E8;
-  --color-creston-parchment: #F7F3E8;
-  --color-ivory: #F2ECCD;
-  --color-creston-ivory: #F2ECCD;
-  --color-editorial-border: #DED3C3;
-  --color-creston-stone: #DED3C3;
-  --color-hairline: #DED3C3;
+  /* Semantic Aliases — Strictly 9 Architectural Neutrals (No Heritage Bronze) */
+  --color-canvas: #F7F2EA;
+  --color-creston-white: #F7F2EA;
+  --color-porcelain: #F7F2EA;
+  --color-parchment: #EFE7DC;
+  --color-creston-parchment: #EFE7DC;
+  --color-ivory: #EFE7DC;
+  --color-creston-ivory: #F7F2EA;
+  --color-editorial-border: #D8D0C5;
+  --color-creston-stone: #D8D0C5;
+  --color-hairline: #D8D0C5;
   --color-sand: #A49386;
-  --color-stone: #594034;
-  --color-walnut: #351712;
-  --color-walnut-rich: #594034;
-  --color-walnut-soft: #594034;
-  --color-walnut-muted: #594034;
-  --color-brass: #887041;
-  --color-bronze: #887041;
-  --color-creston-bronze: #887041;
-  --color-bronze-dark: #351712;
+  --color-stone: #81736A;
+  --color-walnut: #4A3B34;
+  --color-walnut-rich: #5D4B43;
+  --color-walnut-soft: #625D58;
+  --color-walnut-muted: #625D58;
+  --color-brass: #C4AD8A;
+  --color-bronze: #81736A;
+  --color-creston-bronze: #81736A;
+  --color-bronze-dark: #4A3B34;
   --color-bronze-light: #A49386;
-  --color-espresso: #351712;
-  --color-creston-espresso: #351712;
-  --color-forest: #384238;
+  --color-espresso: #4A3B34;
+  --color-creston-espresso: #4A3B34;
+  --color-forest: #4A3B34;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -59,63 +60,63 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-display: "Cormorant Garamond", "IBM Plex Sans Thai", serif;
-  --font-body: "Acumin Pro Light", "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
-  --font-editorial-sans: "Acumin Pro Light", "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
-  --font-thai: "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Noto Sans Thai", serif;
+  --font-body: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+  --font-editorial-sans: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+  --font-thai: "Noto Sans Thai", system-ui, sans-serif;
 
-  --shadow-soft: 0 24px 48px -12px rgba(53, 23, 18, 0.06);
-  --shadow-lift: 0 16px 40px -16px rgba(53, 23, 18, 0.16);
+  --shadow-soft: 0 24px 48px -12px rgba(74, 59, 52, 0.06);
+  --shadow-lift: 0 16px 40px -16px rgba(74, 59, 52, 0.16);
   --ease-estate: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   :root {
-    /* THE CRESTON HILL — Design System V5 Palette */
-    --pearl-ivory: #F7F3E8;
-    --warm-ivory: #F2ECCD;
-    --limestone: #DED3C3;
-    --champagne: #887041;
+    /* THE CRESTON HILL — 9 Architectural Neutral Colours */
+    --pearl-ivory: #F7F2EA;
+    --warm-ivory: #EFE7DC;
+    --limestone: #D8D0C5;
+    --champagne: #C4AD8A;
     --soft-taupe: #A49386;
-    --mushroom: #594034;
-    --dark-walnut: #351712;
-    --smoked-glass: #594034;
-    --charcoal: #351712;
-    --near-black: #351712;
+    --mushroom: #81736A;
+    --smoked-glass: #625D58;
+    --warm-walnut: #5D4B43;
+    --dark-walnut: #4A3B34;
+    --charcoal: #4A3B34;
+    --near-black: #4A3B34;
 
     /* Core Editorial Token Aliases */
-    --bg-ivory: #F7F3E8;
-    --bg-parchment: #F2ECCD;
-    --bg-espresso: #351712;
-    --bg-forest: #384238;
-    --text-primary: #351712;
-    --text-ivory: #F7F3E8;
-    --accent-bronze: #887041;
-    --accent-bronze-dark: #351712;
+    --bg-ivory: #F7F2EA;
+    --bg-parchment: #EFE7DC;
+    --bg-espresso: #4A3B34;
+    --text-primary: #4A3B34;
+    --text-ivory: #F7F2EA;
+    --accent-bronze: #C4AD8A;
+    --accent-bronze-dark: #4A3B34;
     --accent-bronze-light: #A49386;
-    --hairline-taupe: #DED3C3;
-    --hairline-dark-subtle: rgba(222, 211, 195, 0.35);
+    --hairline-taupe: #D8D0C5;
+    --hairline-dark-subtle: rgba(216, 208, 197, 0.35);
 
     /* UI Semantic Tokens */
-    --background: #F7F3E8;
-    --foreground: #351712;
-    --card: #F2ECCD;
-    --card-foreground: #351712;
-    --popover: #F7F3E8;
-    --popover-foreground: #351712;
-    --primary: #351712;
-    --primary-foreground: #F7F3E8;
-    --secondary: #F2ECCD;
-    --secondary-foreground: #351712;
-    --muted: #F2ECCD;
-    --muted-foreground: #594034;
-    --accent: #F2ECCD;
-    --accent-foreground: #351712;
+    --background: #F7F2EA;
+    --foreground: #4A3B34;
+    --card: #EFE7DC;
+    --card-foreground: #4A3B34;
+    --popover: #F7F2EA;
+    --popover-foreground: #4A3B34;
+    --primary: #4A3B34;
+    --primary-foreground: #F7F2EA;
+    --secondary: #EFE7DC;
+    --secondary-foreground: #4A3B34;
+    --muted: #EFE7DC;
+    --muted-foreground: #625D58;
+    --accent: #EFE7DC;
+    --accent-foreground: #4A3B34;
     --destructive: #B42318;
-    --destructive-foreground: #F7F3E8;
-    --border: #DED3C3;
-    --input: #DED3C3;
-    --ring: #887041;
+    --destructive-foreground: #F7F2EA;
+    --border: #D8D0C5;
+    --input: #D8D0C5;
+    --ring: #81736A;
 
     /* Supporting Chart Colours */
     --chart-1: #4A3B34;
@@ -169,7 +170,7 @@
   }
   body {
     @apply bg-canvas text-walnut;
-    font-family: "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
+    font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;
     font-feature-settings: "kern" 1, "liga" 1;
     overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
@@ -189,18 +190,18 @@
     }
   }
   html[data-lang="th"] body {
-    font-family: "IBM Plex Sans Thai", system-ui, sans-serif;
+    font-family: "Noto Sans Thai", system-ui, sans-serif;
     line-height: 1.7;
     letter-spacing: 0 !important;
   }
   .font-display {
-    font-family: "Cormorant Garamond", "IBM Plex Sans Thai", serif;
+    font-family: "Cormorant Garamond", "Noto Sans Thai", serif;
   }
   .font-editorial-sans {
-    font-family: "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
+    font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;
   }
   html[data-lang="th"] .font-editorial-sans {
-    font-family: "IBM Plex Sans Thai", system-ui, sans-serif;
+    font-family: "Noto Sans Thai", system-ui, sans-serif;
     letter-spacing: 0 !important;
   }
   h1,
@@ -886,7 +887,7 @@ html[data-lang="th"] .display-xl,
 html[data-lang="th"] .display-lg,
 html[data-lang="th"] .display-md,
 html[data-lang="th"] .display-sm {
-  font-family: "IBM Plex Sans Thai", system-ui, sans-serif !important;
+  font-family: "Noto Sans Thai", system-ui, sans-serif !important;
   letter-spacing: 0 !important;
 }
 
@@ -951,7 +952,7 @@ html[data-lang="th"] .overline {
   font-weight: 500;
   line-height: 1.5;
   text-transform: none;
-  color: #887041;
+  color: #81736A;
 }
 
 html[data-lang="th"] .btn,
@@ -1169,7 +1170,7 @@ video {
 }
 
 .creston-header-link--th {
-  font-family: "Noto Sans Thai", "IBM Plex Sans Thai", sans-serif;
+  font-family: "Noto Sans Thai", "Noto Sans Thai", sans-serif;
   font-weight: 400;
   font-size: 15px;
   line-height: 1.5;

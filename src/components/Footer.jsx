@@ -24,12 +24,12 @@ export default function Footer() {
     : FOOTER_NAV;
 
   return (
-    <footer className="bg-[#384238] font-editorial-sans text-[#F7F3E8]/88" data-testid="site-footer">
-      {/* Full-bleed golden-hour valley appointment banner with calm Khao Yai Forest veil */}
+    <footer className="bg-[#4A3B34] font-editorial-sans text-[#F7F2EA]/88" data-testid="site-footer">
+      {/* Full-bleed golden-hour valley appointment banner with calm Dark Walnut veil */}
       {!hideAppointment && (
         <section
           id="private-viewing"
-          className="private-visit-banner flex w-full items-center justify-center overflow-hidden bg-[#384238] px-5 text-center"
+          className="private-visit-banner flex w-full items-center justify-center overflow-hidden bg-[#4A3B34] px-5 text-center"
           data-testid="footer-appointment-banner"
         >
           <motion.img
@@ -45,13 +45,13 @@ export default function Footer() {
             data-testid="footer-landscape"
             data-motion-image={reduce ? "static" : "scroll-fade"}
           />
-          {/* Calm Khao Yai Forest / Deep Espresso scrim veil for effortless legibility */}
+          {/* Calm Dark Walnut scrim veil for effortless legibility */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(40,48,40,0.68) 0%, rgba(40,48,40,0.56) 50%, rgba(56,66,56,0.82) 100%)",
+                "linear-gradient(180deg, rgba(74,59,52,0.68) 0%, rgba(74,59,52,0.56) 50%, rgba(74,59,52,0.84) 100%)",
             }}
           />
           <Reveal
@@ -60,7 +60,7 @@ export default function Footer() {
             className="relative z-10 mx-auto flex max-w-5xl flex-col items-center"
             style={{ textShadow: "0 2px 16px rgba(16, 11, 8, 0.55)" }}
           >
-            <span aria-hidden="true" className="h-px w-12 bg-[#887041]" />
+            <span aria-hidden="true" className="h-px w-12 bg-[#C4AD8A]" />
             {isHome && f.appointment.homeTag && (
               <p
                 className={`mt-5 font-editorial-sans text-[14px] font-semibold text-[#FFFFFF] ${
@@ -95,7 +95,7 @@ export default function Footer() {
             )}
             <Link
               to={to("/enquiry?interest=viewing")}
-              className={`mt-8 inline-flex min-h-[48px] items-center justify-center border border-[#351712] bg-[#351712] px-9 py-3.5 font-editorial-sans text-[14px] font-medium text-[#F7F3E8] transition-colors duration-200 ease-estate hover:border-[#594034] hover:bg-[#594034] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#887041] focus-visible:outline-offset-2 ${
+              className={`mt-8 inline-flex min-h-[48px] items-center justify-center border border-[#F7F2EA] bg-[#F7F2EA] px-9 py-3.5 font-editorial-sans text-[14px] font-medium text-[#4A3B34] transition-colors duration-200 ease-estate hover:border-[#EFE7DC] hover:bg-[#EFE7DC] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#C4AD8A] focus-visible:outline-offset-2 ${
                 isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.14em]"
               }`}
               style={{ textShadow: "none" }}
