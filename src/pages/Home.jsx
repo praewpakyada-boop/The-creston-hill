@@ -217,7 +217,7 @@ export default function Home({ preview = false }) {
                       </figcaption>
                     </figure>
                     <div className="mt-4 flex items-baseline justify-between gap-5 border-b border-walnut/12 pb-3.5">
-                      <h3 className="font-display text-[23px] font-light text-walnut transition-colors duration-300 group-hover:text-bronze">
+                      <h3 className="font-display text-[23px] font-light text-walnut transition-colors duration-300 group-hover:text-mushroom">
                         {info.type}
                       </h3>
                       <span className="font-display text-sm tracking-[0.14em] text-[#96763B]">{res.roman}</span>

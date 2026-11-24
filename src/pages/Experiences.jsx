@@ -48,7 +48,7 @@ export default function Experiences() {
   return (
     <div data-testid="experience-page">
       <PageHero eyebrow={x.hero.eyebrow} lines={x.hero.lines} lead={x.hero.lead} testid="experience-hero">
-        <p className="eyebrow mt-8 text-bronze" data-testid="experience-status">
+        <p className="eyebrow mt-8 text-mushroom" data-testid="experience-status">
           {x.status}
         </p>
       </PageHero>
@@ -96,8 +96,8 @@ export default function Experiences() {
                   className={`group block w-full text-left outline-offset-4 transition-[color,transform] duration-[400ms] ease-estate hover:-translate-y-[1px] ${on ? "text-walnut" : "text-walnut-soft hover:text-walnut"}`}
                   data-testid={`experience-ref-${r.key}`}
                 >
-                  <span className={`flex min-h-[80px] items-baseline justify-between gap-4 border-b py-6 transition-colors duration-[400ms] ease-estate ${on ? "border-bronze" : "border-walnut/12 group-hover:border-bronze/50"}`}>
-                    <span className="font-display text-[26px] font-light leading-none transition-colors duration-[400ms] ease-estate group-hover:text-bronze">{t.residencesData[r.key].type}</span>
+                  <span className={`flex min-h-[80px] items-baseline justify-between gap-4 border-b py-6 transition-colors duration-[400ms] ease-estate ${on ? "border-mushroom" : "border-walnut/12 group-hover:border-mushroom/50"}`}>
+                    <span className="font-display text-[26px] font-light leading-none transition-colors duration-[400ms] ease-estate group-hover:text-mushroom">{t.residencesData[r.key].type}</span>
                     <span className="text-[12.5px] uppercase tracking-[0.16em] text-walnut-muted">{r.photos.length ? x.refs.photos : x.refs.renderings}</span>
                   </span>
                 </button>

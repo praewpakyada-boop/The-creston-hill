@@ -20,9 +20,9 @@ function PreferenceSwitch({ id, checked, onChange, label, enabledText, disabledT
       aria-checked={checked}
       aria-label={`${label}: ${checked ? enabledText : disabledText}`}
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-7 w-12 shrink-0 items-center border transition-colors duration-200 ease-estate after:absolute after:-inset-2 after:content-[''] focus-visible:outline focus-visible:outline-1 focus-visible:outline-bronze ${
+      className={`relative inline-flex h-7 w-12 shrink-0 items-center border transition-colors duration-200 ease-estate after:absolute after:-inset-2 after:content-[''] focus-visible:outline focus-visible:outline-1 focus-visible:outline-mushroom ${
         checked
-          ? "border-bronze bg-bronze"
+          ? "border-mushroom bg-mushroom"
           : "border-walnut/25 bg-limestone/80 hover:border-walnut/45"
       }`}
       data-testid={`cookie-toggle-${id}`}
@@ -304,7 +304,7 @@ export default function CookieConsent() {
                     {c.categories.essential.desc}
                   </p>
                 </div>
-                <span className="shrink-0 pt-1 text-[11px] font-medium uppercase tracking-[0.2em] text-bronze">
+                <span className="shrink-0 pt-1 text-[11px] font-medium uppercase tracking-[0.2em] text-mushroom">
                   {c.alwaysActive}
                 </span>
               </div>
@@ -372,7 +372,7 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={handleSaveCustom}
-              className="btn-line !min-h-[44px] !border-bronze !px-5 !text-bronze hover:!bg-bronze hover:!text-parchment whitespace-nowrap shrink-0"
+              className="btn-line !min-h-[44px] !border-mushroom !px-5 !text-mushroom hover:!bg-mushroom hover:!text-parchment whitespace-nowrap shrink-0"
               data-testid="cookie-modal-save"
             >
               {c.savePreferences}

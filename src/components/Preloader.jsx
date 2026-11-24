@@ -82,7 +82,7 @@ export default function Preloader() {
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.7, ease: EASE }}
-                className="block h-full w-full origin-left bg-bronze"
+                className="block h-full w-full origin-left bg-mushroom"
               />
             </div>
             <p className="mt-4 text-[12px] font-medium uppercase tracking-[0.3em] text-champagne/85">

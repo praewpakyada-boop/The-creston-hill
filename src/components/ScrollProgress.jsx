@@ -14,7 +14,7 @@ export default function ScrollProgress() {
       aria-hidden="true"
       data-testid="scroll-progress"
       style={{ scaleX: reduce ? scrollYProgress : scaleX }}
-      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-bronze"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-mushroom"
     />
   );
 }

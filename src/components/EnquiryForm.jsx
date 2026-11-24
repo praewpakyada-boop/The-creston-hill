@@ -194,9 +194,9 @@ export default function EnquiryForm({ initialInterest = "land" }) {
   if (status === "sent") {
     return (
       <div className="border border-walnut/15 bg-porcelain p-8 md:p-12" role="status" data-testid="enquiry-success">
-        <div className="flex items-center gap-3 text-bronze">
+        <div className="flex items-center gap-3 text-mushroom">
           <CheckCircle2 className="h-5 w-5 shrink-0" strokeWidth={1.35} aria-hidden="true" />
-          <p className="eyebrow !text-bronze">{f.eyebrow}</p>
+          <p className="eyebrow !text-mushroom">{f.eyebrow}</p>
         </div>
         <h3 className="display-md mt-5 text-walnut">{f.successTitle}</h3>
         <p className="lead mt-4">{f.successText}</p>

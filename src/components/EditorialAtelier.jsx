@@ -183,7 +183,7 @@ export default function EditorialAtelier() {
       </div>
 
       {/* Band 2: THE CURATED FOLIO — Deep Khao Yai Forest 3-Column Museum Triptych */}
-      <div className="border-t border-bronze/35 bg-forest py-24 md:py-32" data-testid="curated-folio">
+      <div className="border-t border-champagne/35 bg-forest py-24 md:py-32" data-testid="curated-folio">
         <div className="container-x">
           <Reveal className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="text-left">

@@ -184,7 +184,7 @@ export default function MasterplanExplorer({ compact = false, onOpenFull }) {
                   aria-pressed={active === z.key}
                   className={`group flex w-full items-baseline transition-colors duration-300 ${
                     compact ? "flex-col gap-1 px-3 py-4 text-left" : "justify-between gap-4 py-4 text-left"
-                  } ${on ? "text-bronze" : "text-walnut hover:text-bronze"}`}
+                  } ${on ? "text-mushroom" : "text-walnut hover:text-mushroom"}`}
                   data-testid={`zone-${z.key}-button`}
                 >
                   <span className="flex items-baseline gap-3">

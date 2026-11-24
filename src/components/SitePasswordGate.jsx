@@ -181,7 +181,7 @@ export default function SitePasswordGate({ children }) {
         <div className="w-full max-w-md border border-[#D8D0C5] bg-[#F7F2EA] px-7 py-10 text-[#4A3B34] shadow-[0_32px_90px_-30px_rgba(74,59,52,0.45)] sm:px-10 sm:py-12">
           <div className="flex flex-col items-center text-center">
             <PrimaryLogo className="h-16 w-auto" />
-            <p className="eyebrow mt-7 !text-bronze">{c.eyebrow}</p>
+            <p className="eyebrow mt-7 !text-mushroom">{c.eyebrow}</p>
             <h1 className="display-md mt-3 text-walnut">{c.title}</h1>
             <p className="mt-3.5 text-[14.5px] leading-relaxed text-walnut-soft">{c.lead}</p>
           </div>
@@ -224,7 +224,7 @@ export default function SitePasswordGate({ children }) {
                   placeholder={c.placeholder}
                   aria-invalid={hasError ? "true" : "false"}
                   aria-describedby={hasError ? `${hintId} ${errorId}` : hintId}
-                  className={`min-h-[48px] w-full rounded-none border bg-canvas px-4 py-3.5 pr-12 text-[16px] text-walnut outline-none transition-colors placeholder:text-walnut-muted/75 focus:border-bronze ${
+                  className={`min-h-[48px] w-full rounded-none border bg-canvas px-4 py-3.5 pr-12 text-[16px] text-walnut outline-none transition-colors placeholder:text-walnut-muted/75 focus:border-mushroom ${
                     hasError ? "border-[#8C2F1B] bg-[#8C2F1B]/[0.04]" : "border-walnut/20"
                   }`}
                   data-testid="site-gate-password-input"

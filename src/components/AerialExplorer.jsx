@@ -63,7 +63,7 @@ export default function AerialExplorer({ active, onSelect }) {
                 {a.places[d.key].name}
                 <span
                   aria-hidden="true"
-                  className={`h-px bg-bronze transition-[width,opacity] duration-[400ms] ease-estate ${
+                  className={`h-px bg-mushroom transition-[width,opacity] duration-[400ms] ease-estate ${
                     d.key === dest.key ? "w-8 opacity-100" : "w-0 opacity-0 group-hover:w-5 group-hover:opacity-60"
                   }`}
                 />

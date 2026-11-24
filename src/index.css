@@ -31,11 +31,6 @@
   --color-walnut-rich: #5D4B43;
   --color-walnut-soft: #625D58;
   --color-walnut-muted: #625D58;
-  --color-brass: #C4AD8A;
-  --color-bronze: #81736A;
-  --color-creston-bronze: #81736A;
-  --color-bronze-dark: #4A3B34;
-  --color-bronze-light: #A49386;
   --color-espresso: #4A3B34;
   --color-creston-espresso: #4A3B34;
   --color-forest: #4A3B34;
@@ -91,9 +86,9 @@
     --bg-espresso: #4A3B34;
     --text-primary: #4A3B34;
     --text-ivory: #F7F2EA;
-    --accent-bronze: #C4AD8A;
-    --accent-bronze-dark: #4A3B34;
-    --accent-bronze-light: #A49386;
+    --accent-neutral: #C4AD8A;
+    --accent-neutral-dark: #4A3B34;
+    --accent-neutral-light: #A49386;
     --hairline-taupe: #D8D0C5;
     --hairline-dark-subtle: rgba(216, 208, 197, 0.35);
 

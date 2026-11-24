@@ -110,7 +110,7 @@ export default function Enquiry() {
         </div>
       </section>
 
-      {/* Visit Cards: I · II · III (Cormorant espresso 60%, zero brass, 1px espresso-12% top & inner dividers, no outer side borders) */}
+      {/* Visit Cards: I · II · III (Cormorant espresso 60%, pure architectural neutral hairlines, 1px espresso-12% top & inner dividers, no outer side borders) */}
       <section className="border-t border-[#4A3B34]/12 bg-[#F7F5F0]" data-testid="enquiry-pillars">
         <div className="container-x">
           <div className="grid grid-cols-1 md:grid-cols-3 md:gap-6">
@@ -138,7 +138,7 @@ export default function Enquiry() {
         </div>
       </section>
 
-      {/* Direct Estate Contact Strip (Confirmed Phone, Email & Address — zero brass) */}
+      {/* Direct Estate Contact Strip (Confirmed Phone, Email & Address — pure architectural neutral hairlines) */}
       <section className="border-t border-[#4A3B34]/12 bg-[#F7F5F0] py-12" data-testid="contact-details-column">
         <div className="container-x">
           <dl className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4 md:gap-8">

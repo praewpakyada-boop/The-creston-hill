@@ -25,10 +25,10 @@ export default function NextLinks({ keys }) {
               className={`group flex items-baseline justify-between gap-6 py-12 transition-colors duration-[400ms] ease-estate hover:bg-ivory/60 md:py-16 ${i ? "md:pl-12" : "md:pr-12"}`}
               data-testid={`next-link-${s.key}`}
             >
-              <span className="font-display text-3xl font-light transition-[color,transform] duration-[400ms] ease-estate group-hover:translate-x-2 group-hover:text-bronze md:text-4xl">
+              <span className="font-display text-3xl font-light transition-[color,transform] duration-[400ms] ease-estate group-hover:translate-x-2 group-hover:text-mushroom md:text-4xl">
                 {t.nav[s.key]}
               </span>
-              <span className="flex items-center text-walnut-muted transition-colors duration-[400ms] ease-estate group-hover:text-bronze">
+              <span className="flex items-center text-walnut-muted transition-colors duration-[400ms] ease-estate group-hover:text-mushroom">
                 <ArrowUpRight
                   className="h-4 w-4 opacity-60 transition-[transform,opacity] duration-[400ms] ease-estate group-hover:translate-x-[3px] group-hover:-translate-y-[3px] group-hover:opacity-100"
                   strokeWidth={1.35}
