@@ -200,7 +200,6 @@ export default function Lifestyles() {
                 type="button"
                 onClick={() => openLightbox(idx)}
                 className="group relative block aspect-[3/4] w-full overflow-hidden bg-[#4A3B34] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
-                aria-label={`${moment.title} — ${lb.openImage}`}
                 data-testid={`lifestyles-moment-${idx}`}
               >
                 <Img

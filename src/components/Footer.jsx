@@ -23,7 +23,16 @@ function resolveBannerConfig(pathname, isThai, hoursValue) {
       cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE PRIVATELY →",
     };
   }
-  if (/^\/collections\/(creston-|a|b|c|d)/.test(clean)) {
+  if (clean.startsWith("/collections/architectural-language")) {
+    return {
+      image: "/assets/estate-lakeside.webp",
+      heading: isThai ? "นัดหมายเข้าชมเป็นการส่วนตัว" : "REQUEST A PRIVATE APPOINTMENT",
+      line1: isThai ? "ลงทะเบียนความสนใจ แล้วทีมงานจะจัดเตรียมการเข้าชมเป็นการส่วนตัว" : "Register your interest. We will arrange your private visit.",
+      line2: hoursLine,
+      cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE PRIVATELY →",
+    };
+  }
+  if (/^\/collections\/(creston-|[abcd]$)/.test(clean)) {
     return {
       image: "/assets/estate-lakeside.webp",
       heading: isThai ? "แบ่งปันรายละเอียดเป็นการส่วนตัวเมื่อแจ้งความประสงค์" : "SHARED PRIVATELY, ON REQUEST",
@@ -31,15 +40,6 @@ function resolveBannerConfig(pathname, isThai, hoursValue) {
         ? "แบบแนวทางสถาปัตยกรรม รายละเอียดแปลงที่ดิน และข้อกำหนดการออกแบบ แบ่งปันโดยตรงผ่านทีมที่ปรึกษาโครงการ"
         : "Architectural briefs, site specifications and the estate's design guidelines are shared directly by our estate team.",
       line2: null,
-      cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE PRIVATELY →",
-    };
-  }
-  if (clean.startsWith("/collections/architectural-language")) {
-    return {
-      image: "/assets/estate-lakeside.webp",
-      heading: isThai ? "นัดหมายเข้าชมเป็นการส่วนตัว" : "REQUEST A PRIVATE APPOINTMENT",
-      line1: isThai ? "ลงทะเบียนความสนใจ แล้วทีมงานจะจัดเตรียมการเข้าชมเป็นการส่วนตัว" : "Register your interest. We will arrange your private visit.",
-      line2: hoursLine,
       cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE PRIVATELY →",
     };
   }

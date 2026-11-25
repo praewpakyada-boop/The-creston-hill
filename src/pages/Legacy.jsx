@@ -268,7 +268,7 @@ export default function Legacy() {
                   pillar.imgLeft ? "lg:order-2 lg:col-start-8" : "lg:order-1"
                 }`}
               >
-                <p className="font-display text-[54px] font-light leading-none text-[#81736A]">
+                <p className="font-display text-[54px] font-light leading-none text-[#625D58]">
                   {pillar.roman}
                 </p>
                 <h2
@@ -291,7 +291,7 @@ export default function Legacy() {
                   {pillar.tags.map((tag) => (
                     <span
                       key={tag}
-                      className={`font-editorial-sans text-[#81736A] ${
+                      className={`font-editorial-sans text-[#625D58] ${
                         isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.18em]"
                       }`}
                     >
@@ -397,7 +397,7 @@ export default function Legacy() {
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-baseline justify-between gap-2">
                   <span
-                    className={`font-editorial-sans text-[#81736A] ${
+                    className={`font-editorial-sans text-[#625D58] ${
                       isThai ? "text-[11px] tracking-normal" : "text-[9.5px] uppercase tracking-[0.18em]"
                     }`}
                   >

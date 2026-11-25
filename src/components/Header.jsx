@@ -419,26 +419,28 @@ export default function Header() {
                       ref={registerItem(item.key)}
                       to={to(item.path)}
                       style={{ color: inkFor(item.key) }}
-                      className={`creston-header-link creston-header-focus inline-flex items-center gap-1.5 transition-colors duration-300 ${linkLangClass}`}
+                      className={`creston-header-link creston-header-focus inline-flex flex-row items-center gap-1 whitespace-nowrap transition-colors duration-300 ${linkLangClass}`}
                       data-testid={`header-${item.key}-link`}
                       data-fg-tone={toneOf(item.key)}
                       data-fg-contrast={contrastOf(item.key)}
                     >
                       {({ isActive }) => (
                         <>
-                          <span>{t.nav[item.key]}</span>
-                          <svg
-                            width="9"
-                            height="6"
-                            viewBox="0 0 9 6"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.2"
-                            aria-hidden="true"
-                            className="opacity-75 transition-transform duration-200 group-hover:rotate-180"
-                          >
-                            <path d="M1 1.25L4.5 4.75L8 1.25" />
-                          </svg>
+                          <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                            <span>{t.nav[item.key]}</span>
+                            <svg
+                              width="8"
+                              height="5"
+                              viewBox="0 0 9 6"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.25"
+                              aria-hidden="true"
+                              className="shrink-0 opacity-75 transition-transform duration-200 group-hover:rotate-180"
+                            >
+                              <path d="M1 1.25L4.5 4.75L8 1.25" />
+                            </svg>
+                          </span>
                           {isActive && activeUnderline}
                         </>
                       )}
