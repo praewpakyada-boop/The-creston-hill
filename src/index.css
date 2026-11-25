@@ -1040,14 +1040,17 @@ video {
   -webkit-backface-visibility: hidden;
 }
 
-/* Strictly Symmetrical Site Header (1fr auto 1fr) */
+/* Strictly Symmetrical Site Header (1fr auto 1fr) — 100% Transparent Scroll-Away Architecture
+   Resolves BLOCKER-SCROLL-01: sits cleanly over curated contrast-verified hero/canvas at y = 0
+   with zero background/scrim/gradient/blur/shadow, and scrolls away cleanly past the top band
+   so navigation never collides with arbitrary mid-page photography, copy, or footer seams. */
 .creston-header {
-  position: fixed;
+  position: absolute;
   inset-inline: 0;
   top: 0;
   z-index: 50;
   padding-top: env(safe-area-inset-top);
-  transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
+  transition: color 250ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {

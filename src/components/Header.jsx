@@ -163,15 +163,15 @@ function sampleMediaRectLuminance(mediaEl, box, canvasRef, fallbackBgL = L_PEARL
 }
 
 // Contrast-aware selection evaluating BOTH Pearl Ivory (#F7F2EA) and Dark Walnut (#4A3B34) independently
-function selectContrastTone(stats, prevTone) {
+function selectContrastTone(stats, prevTone, prevContrast = 0) {
   const meanLight = contrastRatio(L_LIGHT, stats.mean);
   const meanDark = contrastRatio(L_DARK, stats.mean);
   const worstLight = contrastRatio(L_LIGHT, stats.p90);
   const worstDark = contrastRatio(L_DARK, stats.p10);
 
-  // Weighted reliability score combines mean contrast (65%) and worst-decile contrast (35%)
-  const scoreLight = 0.65 * meanLight + 0.35 * worstLight;
-  const scoreDark = 0.65 * meanDark + 0.35 * worstDark;
+  // Weighted reliability score combines mean contrast (60%) and worst-decile contrast (40%)
+  const scoreLight = 0.6 * meanLight + 0.4 * worstLight;
+  const scoreDark = 0.6 * meanDark + 0.4 * worstDark;
 
   const bestTone = scoreLight >= scoreDark ? "light" : "dark";
   const bestScore = bestTone === "light" ? scoreLight : scoreDark;
@@ -181,9 +181,13 @@ function selectContrastTone(stats, prevTone) {
 
   let chosenTone = prevTone;
   if (bestTone !== prevTone) {
-    // Switch immediately if previous tone falls below AA while candidate is stronger,
-    // or if candidate exceeds previous tone by the hysteresis margin.
-    if ((prevMean < WCAG_AA_TARGET && bestMean > prevMean + 0.25) || bestScore - prevScore >= HYSTERESIS_MARGIN) {
+    // On initial settle (prevContrast === 0), choose the strictly higher-contrast tone immediately.
+    // Afterwards, switch if previous tone falls below AA or candidate exceeds hysteresis margin.
+    if (
+      prevContrast === 0 ||
+      (prevMean < WCAG_AA_TARGET && bestMean > prevMean + 0.2) ||
+      bestScore - prevScore >= HYSTERESIS_MARGIN
+    ) {
       chosenTone = bestTone;
     }
   }
@@ -305,6 +309,8 @@ export default function Header() {
 
   const evaluateAdaptiveTones = useCallback(() => {
     if (typeof window === "undefined" || typeof document === "undefined") return;
+    // Scroll-away header sits at y = 0..76px; skip re-probing when scrolled out of view.
+    if (window.scrollY > 120) return;
     const cur = decisionsRef.current;
     let changed = false;
     const next = { ...cur };
@@ -315,7 +321,7 @@ export default function Header() {
       const stats = probeElementLuminance(el);
       if (!stats) continue;
       const prev = cur[key] || { tone: initialTone, contrast: 0, lightContrast: 0, darkContrast: 0 };
-      const evaluated = selectContrastTone(stats, prev.tone);
+      const evaluated = selectContrastTone(stats, prev.tone, prev.contrast);
       if (
         evaluated.tone !== prev.tone ||
         Math.abs(evaluated.contrast - prev.contrast) >= 0.05
@@ -401,8 +407,14 @@ export default function Header() {
         ref={headerRef}
         className="creston-header"
         style={headerStyle}
+        onFocusCapture={() => {
+          if (typeof window !== "undefined" && window.scrollY > 16) {
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }
+        }}
         data-testid="site-header"
         data-header-mode="transparent-per-element"
+        data-header-behavior="transparent-scroll-away"
         data-header-fg={toneOf("brand")}
       >
         <div className="creston-header-inner">

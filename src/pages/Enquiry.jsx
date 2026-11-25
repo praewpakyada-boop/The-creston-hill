@@ -30,9 +30,9 @@ export default function Enquiry() {
   ];
 
   return (
-    <div className="bg-[#F7F5F0]" data-testid="enquiry-page">
+    <div className="bg-[#F7F2EA]" data-testid="enquiry-page">
       {/* Full-Bleed Soft-Wash Split flowing behind the transparent header at scrollY = 0 */}
-      <section className="relative overflow-hidden bg-[#F7F5F0]" data-testid="contact-enquiry">
+      <section className="relative overflow-hidden bg-[#F7F2EA]" data-testid="contact-enquiry">
         {/* Desktop Background Photograph (right 65%) with Soft Ivory Wash into Form Column */}
         <div
           className="pointer-events-none absolute inset-y-0 left-[32%] right-0 hidden overflow-hidden lg:block"
@@ -49,7 +49,7 @@ export default function Enquiry() {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(90deg, #F7F5F0 0%, rgba(247,245,240,0.92) 14%, rgba(247,245,240,0.48) 30%, rgba(247,245,240,0) 50%)",
+                "linear-gradient(90deg, #F7F2EA 0%, rgba(247,242,234,0.92) 14%, rgba(247,242,234,0.48) 30%, rgba(247,242,234,0) 50%)",
             }}
           />
         </div>
@@ -79,7 +79,7 @@ export default function Enquiry() {
             </h1>
 
             <p
-              className={`mt-5 max-w-[40ch] text-[#3B2A22]/85 ${
+              className={`mt-5 max-w-[40ch] text-[#4A3B34]/85 ${
                 isThai
                   ? "font-editorial-sans text-[16px] leading-[1.75]"
                   : "font-display text-[20px] leading-[1.5]"
@@ -95,7 +95,7 @@ export default function Enquiry() {
         </div>
 
         {/* Mobile / Tablet Photograph below Form */}
-        <div className="relative h-[340px] w-full overflow-hidden bg-[#3B2A22] sm:h-[420px] lg:hidden">
+        <div className="relative h-[340px] w-full overflow-hidden bg-[#4A3B34] sm:h-[420px] lg:hidden">
           <Img
             src="/assets/creston-iv-foyer.jpg"
             alt={foyerAlt}
@@ -107,7 +107,7 @@ export default function Enquiry() {
       </section>
 
       {/* Visit Cards: I · II · III (Cormorant espresso 60%, pure architectural neutral hairlines, 1px espresso-12% top & inner dividers, no outer side borders) */}
-      <section className="border-t border-[#4A3B34]/12 bg-[#F7F5F0]" data-testid="enquiry-pillars">
+      <section className="border-t border-[#4A3B34]/12 bg-[#F7F2EA]" data-testid="enquiry-pillars">
         <div className="container-x">
           <div className="grid grid-cols-1 md:grid-cols-3 md:gap-6">
             {c.pillars.map((pillar, i) => (
@@ -135,7 +135,7 @@ export default function Enquiry() {
       </section>
 
       {/* Direct Estate Contact Strip (Confirmed Phone, Email & Address — pure architectural neutral hairlines) */}
-      <section className="border-t border-[#4A3B34]/12 bg-[#F7F5F0] py-12" data-testid="contact-details-column">
+      <section className="border-t border-[#4A3B34]/12 bg-[#F7F2EA] py-12" data-testid="contact-details-column">
         <div className="container-x">
           <dl className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4 md:gap-8">
             {details.map((d) => (
