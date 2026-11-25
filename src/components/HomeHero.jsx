@@ -200,7 +200,7 @@ export default function HomeHero() {
       <div className="relative z-10 mx-auto w-full max-w-[1440px] pb-[max(6.5rem,13svh)] pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] pt-14 sm:px-8 md:pb-20 md:pt-16 lg:px-5 xl:px-12">
         <div className="max-w-[580px] text-left">
           <div className="flex items-center gap-3.5">
-            <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#96763B]" />
+            <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
             <p
               style={HERO_TEXT_SHADOW}
               className={`font-editorial-sans text-[11.5px] font-medium text-[#F5F0E3] ${
@@ -242,7 +242,7 @@ export default function HomeHero() {
           <div className="mt-9 flex flex-wrap items-center gap-3.5">
             <a
               href="#vision"
-              className={`inline-flex min-h-[50px] min-w-[200px] items-center justify-center border border-[#81736A] bg-[#81736A] px-9 font-editorial-sans text-[12px] font-medium text-[#F7F2EA] transition-all duration-300 ease-estate hover:-translate-y-[1.5px] hover:border-[#6E6058] hover:bg-[#6E6058] ${
+              className={`inline-flex min-h-[50px] min-w-[200px] items-center justify-center border border-[#4A3B34] bg-[#4A3B34] px-9 font-editorial-sans text-[12px] font-medium text-[#F7F2EA] transition-all duration-300 ease-estate hover:-translate-y-[1.5px] hover:border-[#5D4B43] hover:bg-[#5D4B43] ${
                 isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.15em]"
               }`}
               data-testid="home-hero-primary"
@@ -302,8 +302,8 @@ export default function HomeHero() {
               onClick={togglePlayback}
               aria-label={
                 paused
-                  ? isThai ? "เล่นวิดีโอ" : "Play background video"
-                  : isThai ? "หยุดวิดีโอ" : "Pause background video"
+                  ? isThai ? "เล่น — วิดีโอพื้นหลัง" : "Play background video"
+                  : isThai ? "หยุด — วิดีโอพื้นหลัง" : "Pause background video"
               }
               aria-pressed={paused}
               data-testid="hero-video-toggle"
@@ -321,8 +321,8 @@ export default function HomeHero() {
               onClick={toggleMute}
               aria-label={
                 muted
-                  ? isThai ? "เปิดเสียงวิดีโอ" : "Unmute background video"
-                  : isThai ? "ปิดเสียงวิดีโอ" : "Mute background video"
+                  ? isThai ? "เปิดเสียง — วิดีโอพื้นหลัง" : "Unmute background video"
+                  : isThai ? "ปิดเสียง — วิดีโอพื้นหลัง" : "Mute background video"
               }
               aria-pressed={!muted}
               data-testid="hero-video-mute"

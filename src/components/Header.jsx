@@ -159,7 +159,7 @@ export default function Header() {
           <Link
             to={alternate}
             hrefLang={lang === "th" ? "en" : "th"}
-            aria-label={t.nav.switchLabel}
+            aria-label={lang === "th" ? "EN TH — Switch to English" : "EN TH — เปลี่ยนเป็นภาษาไทย"}
             className="creston-header-lang creston-header-focus transition-opacity duration-200 hover:opacity-80"
             data-testid="header-language-link"
           >
