@@ -46,10 +46,9 @@ export default function Header() {
     : isOverHeroAtTop
       ? {
           backgroundColor: "transparent",
-          backgroundImage:
-            "linear-gradient(180deg, rgba(42, 33, 28, 0.80) 0%, rgba(42, 33, 28, 0.68) 78%, rgba(42, 33, 28, 0) 100%)",
+          backgroundImage: "var(--header-overlay-scrim)",
           color: "#F7F2EA",
-          textShadow: "0 1px 10px rgba(24, 18, 14, 0.35)",
+          textShadow: "0 1px 10px rgba(var(--dark-walnut-rgb), 0.45)",
           borderBottom: "none",
         }
       : {
