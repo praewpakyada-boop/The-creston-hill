@@ -432,7 +432,7 @@ const en = {
     ],
     "mapNote": "Total: 57 Land Plots",
     "highlightsEyebrow": "MASTERPLAN PRINCIPLES",
-    "highlightsTitle": "Shaped Around The Valley.",
+    "highlightsTitle": "Shaped Around the Valley.",
     "highlights": [
       {
         "title": "Contoured Plot Orientation",
@@ -642,7 +642,7 @@ const en = {
         }
       ],
       "designNarrative": [
-        "Set back from the estate road along a gentle contour, Creston I is oriented so its primary living rooms and shaded verandas open toward the valley breeze while turning a composed, protective facade to the afternoon sun. The siting respects the natural fall of the land, allowing the arrival court to sit calmly at grade while the rear terrace steps gently toward the garden lawn and pool deck, creating an unbroken visual sweep across the wooded ridge beyond.",
+        "Set back from the estate road along a gentle contour, Creston I is oriented so its primary living rooms and shaded verandas open towards the valley breeze while turning a composed, protective facade to the afternoon sun. The siting respects the natural fall of the land, allowing the arrival court to sit calmly at grade while the rear terrace steps gently towards the garden lawn and pool deck, creating an unbroken visual sweep across the wooded ridge beyond.",
         "Daylight is modulated rather than merely admitted. Deep roof overhangs temper the highland glare at midday while inviting low morning and late-afternoon sun deep across timber floors and stone hearths. Cross-ventilation flows naturally from the sheltered front portico through the double-height living salon out to the terrace, ensuring the house breathes with Khao Yai's cool upland air and remains anchored to the changing light of the valley."
       ],
       "viewCta": "VIEW CRESTON I →",
@@ -671,7 +671,7 @@ const en = {
       "highlights": [
         {
           "title": "Warmth",
-          "detail": "Rich timber soffits, hearth-centered living spaces, and soft lime-washed surfaces create an immediate sense of shelter and welcome."
+          "detail": "Rich timber soffits, hearth-centred living spaces, and soft lime-washed surfaces create an immediate sense of shelter and welcome."
         },
         {
           "title": "Craft",
@@ -683,11 +683,11 @@ const en = {
         },
         {
           "title": "Material",
-          "detail": "An honest palette of natural wood, limestone, and matte architectural metals chosen to harmonize with Khao Yai's soil and foliage."
+          "detail": "An honest palette of natural wood, limestone, and matte architectural metals chosen to harmonise with Khao Yai's soil and foliage."
         }
       ],
       "designNarrative": [
-        "Positioned low against the terrain, Creston II follows the natural grade of its parcel so that indoor floors and garden terraces meet with minimal separation. By stretching horizontally rather than stacking vertically, the plan allows each wing to claim its own pocket of garden light and privacy—placing shared family rooms at the luminous heart of the house while tucking private suites toward the quieter perimeter trees.",
+        "Positioned low against the terrain, Creston II follows the natural grade of its parcel so that indoor floors and garden terraces meet with minimal separation. By stretching horizontally rather than stacking vertically, the plan allows each wing to claim its own pocket of garden light and privacy—placing shared family rooms at the luminous heart of the house while tucking private suites towards the quieter perimeter trees.",
         "Throughout the day, light filters beneath generous eaves and across warm masonry walls, shifting from crisp silver at dawn to deep amber before dusk. Breezes sweep unimpeded through aligned openings from the arrival garden to the rear terrace, letting the residence operate in quiet dialogue with Khao Yai's seasonal rhythm rather than sealing itself away from the landscape."
       ],
       "viewCta": "VIEW CRESTON II →",
@@ -733,7 +733,7 @@ const en = {
         }
       ],
       "designNarrative": [
-        "Sited to capture long diagonal views across the estate's central water and forest edge, Creston III steps lightly down the site's natural gradient. The upper level anchors the arrival sequence with poised privacy, while the main living plane opens outward toward the pool terrace and lakeside lawn, turning the surrounding topography into a living extension of the interior rooms.",
+        "Sited to capture long diagonal views across the estate's central water and forest edge, Creston III steps lightly down the site's natural gradient. The upper level anchors the arrival sequence with poised privacy, while the main living plane opens outward towards the pool terrace and lakeside lawn, turning the surrounding topography into a living extension of the interior rooms.",
         "Daylight and air movement guide every spatial decision. Tall glazed walls are recessed beneath deep cantilevers and verandas so the house stays cool and glare-free even under bright midday sun, while reflecting shimmering light off the water at twilight. Operable openings encourage continuous cross-breezes from the hillside through the stair gallery, anchoring the home in Khao Yai's crisp upland climate."
       ],
       "viewCta": "VIEW CRESTON III →",
@@ -779,7 +779,7 @@ const en = {
         }
       ],
       "designNarrative": [
-        "Resting on the gentle elevation of its corner parcel, Creston IV is sited to establish a serene private domain buffered by layered estate landscaping. The arrival sequence leads through a calm forecourt into a rotunda foyer that quietly organizes the entire house—directing guests toward the grand living and dining salon overlooking the garden, while keeping private family wings discreetly tucked away along quieter sightlines.",
+        "Resting on the gentle elevation of its corner parcel, Creston IV is sited to establish a serene private domain buffered by layered estate landscaping. The arrival sequence leads through a calm forecourt into a rotunda foyer that quietly organises the entire house—directing guests towards the grand living and dining salon overlooking the garden, while keeping private family wings discreetly tucked away along quieter sightlines.",
         "Careful grading allows the ground-floor living areas and lower primary suite to open directly onto level garden terraces without barriers, while the upper level captures elevated views across Khao Yai's treetops and ridges. Deep verandas, recessed windows, and natural stone and timber finishes soften the highland sun, letting shifting daylight trace the interior volumes from quiet mornings to candlelit family evenings."
       ],
       "viewCta": "VIEW CRESTON IV →",
@@ -980,7 +980,7 @@ const en = {
       "items": [
         {
           "title": "Pool and pool terrace",
-          "text": "Sheltered outdoor terraces opening toward private gardens and mountain light."
+          "text": "Sheltered outdoor terraces opening towards private gardens and mountain light."
         },
         {
           "title": "Indoor and outdoor fireplaces",
@@ -1132,7 +1132,7 @@ const en = {
       "visit": "ESTATE LOCATION",
       "address": "555 Moo 3, Mu Si, Pak Chong, Nakhon Ratchasima 30450, Thailand",
       "call": "TELEPHONE",
-      "write": "Email",
+      "write": "EMAIL",
       "hours": "ADVISORY HOURS",
       "hoursValue": "Daily, 09:00–18:00"
     },
@@ -1140,11 +1140,11 @@ const en = {
       {
         "numeral": "01",
         "title": "Estate Visits",
-        "text": "Guests are welcome to visit the valley grounds; guided walks of the land and interior viewings of Creston IV on plot A1 are arranged by confirmed appointment."
+        "text": "Guests are welcome to visit the valley grounds; guided walks of the land and interior viewings of Creston IV on Plot A1 are arranged by confirmed appointment."
       },
       {
         "numeral": "02",
-        "title": "Guided viewings",
+        "title": "Guided Viewings",
         "text": "A guided walk of the land and masterplan is arranged once your appointment is confirmed."
       },
       {
@@ -1410,7 +1410,7 @@ const en = {
     "connectivity": [
       {
         "title": "Pak Chong Town",
-        "text": "Shopping in Pak Chong about 20 minutes; Bangkok Hospital Pak Chong 25 minutes; Chokchai Farm 30 minutes.",
+        "text": "Shopping in Pak Chong about 20 minutes; Bangkok Hospital Pak Chong 25 minutes; HomePro Khao Yai 20 minutes.",
         "confirmed": true
       },
       {
@@ -1462,7 +1462,7 @@ const en = {
     "addressDetail": "The Creston Hill\n555 Moo 3, Mu Si, Pak Chong,\nNakhon Ratchasima 30450",
     "map": {
       "eyebrow": "ESTATE LOCATION",
-      "title": "Google Map — Pak Chong District, Nakhon Ratchasima",
+      "title": "Google Maps — Pak Chong District, Nakhon Ratchasima",
       "hint": "Zoom and move the map to explore Khao Yai",
       "load": "Show the map",
       "consent": "The map is provided by Google and loads only when you choose to show it. Google may set cookies and receive your IP address.",
@@ -1603,7 +1603,7 @@ const en = {
             "value": "Pak Chong, Khao Yai"
           }
         ],
-        "alt": "Timber architectural pavilion looking out toward the forested ridges of Khao Yai"
+        "alt": "Timber architectural pavilion looking out towards the forested ridges of Khao Yai"
       },
       "craft": {
         "tab": "Architectural Craft",
@@ -1628,7 +1628,7 @@ const en = {
             "value": "Estate Design Guidelines"
           }
         ],
-        "alt": "American contemporary limestone and timber home overlooking the lake and wooded Khao Yai hills"
+        "alt": "American Contemporary limestone and timber home overlooking the lake and wooded Khao Yai hills"
       },
       "sanctuary": {
         "tab": "Private Sanctuary",

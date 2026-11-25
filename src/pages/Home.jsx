@@ -306,7 +306,7 @@ export default function Home({ preview = false }) {
                 {isThai ? "จากตัวเมืองปากช่อง" : "FROM PAK CHONG"}
               </p>
               <p className="mt-2 font-display text-[26px] font-light text-[#4A3B34]">
-                {isThai ? "~20 นาที" : "~20 minutes"}
+                {isThai ? "~20 นาที" : "~20 min"}
               </p>
             </div>
             <div className="border-t border-[#D8D0C5] py-3 sm:border-l sm:border-t-0 sm:pl-8 sm:py-0">

@@ -16,7 +16,7 @@ const TEN_CHAPTERS = [
     no: "01",
     img: "/assets/estate-valley-sunset.jpg",
     thTitle: "ผืนดิน\nที่ยืนยาว",
-    thBody: "หุบเขาอันหาได้ยาก ที่ธรรมชาติค่อยๆ หล่อหลอมขึ้นตามกาลเวลา และงดงามอย่างยั่งยืน",
+    thBody: "หุบเขาอันหาได้ยาก ที่ธรรมชาติค่อย ๆ หล่อหลอมขึ้นตามกาลเวลา และงดงามอย่างยั่งยืน",
     enTitle: "Enduring\nLand",
     enBody: "A rare valley shaped slowly by nature and held for lasting permanence.",
   },
@@ -41,7 +41,7 @@ const TEN_CHAPTERS = [
     img: "/assets/creston-iv-veranda.jpg",
     thTitle: "ใช้ชีวิต\nร่วมกับธรรมชาติ",
     thBody: "บ้านที่เปิดรับทิวเขา อากาศบริสุทธิ์ และจังหวะของฤดูกาล",
-    enTitle: "Living With\nNature",
+    enTitle: "Living with\nNature",
     enBody: "Homes opening to mountain ridgelines, crisp air and the rhythm of seasons.",
   },
   {
@@ -49,7 +49,7 @@ const TEN_CHAPTERS = [
     img: "/assets/estate-lake.webp",
     thTitle: "ความหนาแน่นต่ำ\nโดยการออกแบบ",
     thBody: "57 แปลงใน 8 โซน แต่ละแปลงเว้นระยะห่างจากเพื่อนบ้านอย่างเหมาะสม",
-    enTitle: "Low Density\nBy Design",
+    enTitle: "Low Density\nby Design",
     enBody: "57 plots across 8 zones, arranged with generous breathing space between neighbours.",
   },
   {
@@ -149,7 +149,7 @@ export default function Legacy() {
           id: "pillar-1",
           roman: "I",
           lines: ["The Land", "Leads."],
-          body: "Each plot follows the valley’s natural slopes, opening toward views and daylight. Internal lanes and utilities sit quietly within the landscape.",
+          body: "Each plot follows the valley’s natural slopes, opening towards views and daylight. Internal lanes and utilities sit quietly within the landscape.",
           tags: ["Valley", "Contours", "Ridges"],
           img: "/assets/estate-valley-sunset.jpg",
           imgLeft: false,
@@ -207,7 +207,7 @@ export default function Legacy() {
         alt={
           isThai
             ? "เฉลียงหินและไม้เปิดรับทิวทัศน์หุบเขาเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
-            : "Stone and timber veranda opening toward the Khao Yai valley at The Creston Hill"
+            : "Stone and timber veranda opening towards the Khao Yai valley at The Creston Hill"
         }
         objectPosition="50% 45%"
         eyebrow={isThai ? "ปรัชญา" : "PHILOSOPHY"}

@@ -37,7 +37,7 @@ const GALLERY_ROWS = [
     span: "md:col-span-4",
     aspect: "aspect-[4/4]",
     category: "architecture",
-    enCap: "Sheltered timber veranda opening toward the morning ridge",
+    enCap: "Sheltered timber veranda opening towards the morning ridge",
     thCap: "เฉลียงไม้ใต้ชายคากว้างเปิดรับวิวทิวเขา",
   },
   {
@@ -107,9 +107,9 @@ export default function Lifestyles() {
   // Verified Creston Hill valley triptych (Morning / Afternoon / Evening) — each slot editable
   const triptychBase = isThai
     ? [
-        { slotId: "lifestyles.triptych.morning", title: "ยามเช้า", text: "แสงแรกค่อยๆ เคลื่อนผ่านม่านหมอกและแนวสันเขาทั่วหุบเขา", fallbackSrc: "/assets/estate-valley-sunset.jpg" },
+        { slotId: "lifestyles.triptych.morning", title: "ยามเช้า", text: "แสงแรกค่อย ๆ เคลื่อนผ่านม่านหมอกและแนวสันเขาทั่วหุบเขา", fallbackSrc: "/assets/estate-valley-sunset.jpg" },
         { slotId: "lifestyles.triptych.afternoon", title: "ยามบ่าย", text: "พื้นที่กว้างสำหรับเดินเล่น อ่านหนังสือ และมองผืนหญ้าเขียวขจี", fallbackSrc: "/assets/estate-lake.webp" },
-        { slotId: "lifestyles.triptych.evening", title: "ยามเย็น", text: "อากาศเย็นลง แนวสันเขาอ่อนแสง และวันเวลาค่อยๆ ปิดฉากอย่างสงบ", fallbackSrc: "/assets/legacy-lakeside.jpg" },
+        { slotId: "lifestyles.triptych.evening", title: "ยามเย็น", text: "อากาศเย็นลง แนวสันเขาอ่อนแสง และวันเวลาค่อย ๆ ปิดฉากอย่างสงบ", fallbackSrc: "/assets/legacy-lakeside.jpg" },
       ]
     : [
         { slotId: "lifestyles.triptych.morning", title: "MORNING", text: "Light arrives slowly across the valley, through the mist and over the ridges.", fallbackSrc: "/assets/estate-valley-sunset.jpg" },
