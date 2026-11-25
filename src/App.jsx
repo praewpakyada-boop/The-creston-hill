@@ -146,9 +146,13 @@ function App() {
                   <Route
                     path="/admin/media"
                     element={
-                      <Suspense fallback={<PageLoader />}>
-                        <AdminMedia />
-                      </Suspense>
+                      <LanguageProvider lang="en">
+                        <ErrorBoundary resetKey="/admin/media">
+                          <Suspense fallback={<PageLoader />}>
+                            <AdminMedia />
+                          </Suspense>
+                        </ErrorBoundary>
+                      </LanguageProvider>
                     }
                   />
                   <Route path="/th/*" element={<LocaleSite lang="th" />} />
