@@ -16,8 +16,8 @@ export default function Footer() {
   const { pathname } = useLocation();
   const reduce = useReducedMotion();
   const isThai = lang === "th";
-  const hideAppointment = /\/(enquiry|enquire)$/.test(pathname);
   const isHome = pathname === "/" || pathname === "/th" || pathname === "/th/";
+  const hideAppointment = /\/(enquiry|enquire)$/.test(pathname) || isHome;
   const f = t.footer;
   const footerNavItems = isJournalLive()
     ? [...FOOTER_NAV, { key: "journal", path: "/journal", label: "JOURNAL" }]

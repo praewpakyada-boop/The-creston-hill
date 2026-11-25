@@ -248,15 +248,19 @@ export default function Header() {
         if (!node || node === document.documentElement || node === document.body) continue;
         if (headerEl && (node === headerEl || headerEl.contains(node))) continue;
 
-        // If an opaque solid background element sits above any media (e.g. split hero column on Enquiry),
-        // respect it immediately instead of sampling obscured media beneath.
+        // If an opaque solid background element sits directly behind this element without
+        // containing intersecting media (e.g. left 40% editorial split column on V4 Home or Enquiry),
+        // respect its exact surface luminance immediately.
         const st = window.getComputedStyle(node);
         const bgMatch = st.backgroundColor && st.backgroundColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/i);
         if (bgMatch) {
           const alpha = bgMatch[4] !== undefined ? parseFloat(bgMatch[4]) : 1;
-          if (alpha >= 0.9 && node.tagName !== "SECTION" && node.tagName !== "MAIN" && node.tagName !== "DIV") {
-            const l = relativeLuminance(+bgMatch[1], +bgMatch[2], +bgMatch[3]);
-            return { mean: l, p10: l, p90: l };
+          if (alpha >= 0.9 && node.tagName !== "SECTION" && node.tagName !== "MAIN") {
+            const hasDirectMedia = node.tagName === "DIV" && node.querySelector("video, img");
+            if (!hasDirectMedia) {
+              const l = relativeLuminance(+bgMatch[1], +bgMatch[2], +bgMatch[3]);
+              return { mean: l, p10: l, p90: l };
+            }
           }
         }
 
