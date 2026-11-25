@@ -7,7 +7,6 @@ import Img from "@/components/Img";
 import { AsymmetricEditorialSplit, EditorialReveal } from "@/components/editorial/EditorialLayouts";
 import {
   JOURNAL_CATEGORIES,
-  formatJournalDate,
   getPublishedArticles,
   resolveJournalAuthor,
 } from "@/data/journal";
@@ -37,12 +36,8 @@ export default function Journal() {
 
   const renderMeta = (article) => {
     const parts = [];
-    const dateLabel = formatJournalDate(article.published_date, lang);
-    if (dateLabel) parts.push(dateLabel);
     if (article.read_time_minutes) {
-      parts.push(
-        isThai ? `${article.read_time_minutes} ${j.minRead}` : `${article.read_time_minutes} ${j.minRead}`,
-      );
+      parts.push(`${article.read_time_minutes} ${j.minRead}`);
     }
     const author = resolveJournalAuthor(article, lang);
     if (author) parts.push(author);

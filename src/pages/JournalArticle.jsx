@@ -6,7 +6,6 @@ import Img from "@/components/Img";
 import { Reveal } from "@/components/motion";
 import {
   buildArticleJsonLd,
-  formatJournalDate,
   getAdjacentArticles,
   getJournalArticleBySlug,
   isJournalLive,
@@ -49,11 +48,9 @@ export default function JournalArticle() {
 
   const bodyParagraphs = isThai ? article.body_th : article.body_en;
   const pullQuote = isThai ? article.pull_quote_th : article.pull_quote_en;
-  const dateLabel = formatJournalDate(article.published_date, lang);
   const author = resolveJournalAuthor(article, lang);
   const metaParts = [
     j.categories[article.category],
-    dateLabel,
     article.read_time_minutes ? `${article.read_time_minutes} ${j.minRead}` : "",
     author,
   ].filter(Boolean);
