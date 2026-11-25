@@ -10,7 +10,7 @@ export const JOURNAL_HERO = {
   jpg: "/media/journal-hero.jpg",
   width: 1376,
   height: 768,
-  objectPosition: "60% 50%",
+  objectPosition: "28% 50%",
   illustrative: true,
 };
 

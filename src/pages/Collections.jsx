@@ -9,19 +9,15 @@ import { Reveal } from "@/components/motion";
 import { RESIDENCES } from "@/data/estate";
 
 const FILTERS = ["all", "land", "arch"];
-const COLLECTIONS_HERO_VIDEO = {
-  mp4: "/media/collections-hero.mp4?v=4",
-  width: 1920,
-  height: 1080,
-};
-const COLLECTIONS_HERO_POSTER = "/media/collections-hero.jpg?v=4";
+// Verified lakeside residence photograph — deep Khao Yai ridge canopy behind transparent header (>= 8.4:1 AAA across all nav items)
+const COLLECTIONS_HERO_IMAGE = "/assets/type-c-photo-lakeside.webp";
 
 export default function Collections() {
   const { lang, t, to } = useLanguage();
   const isThai = lang === "th";
   const r = t.residences;
   const [filter, setFilter] = useState("all");
-  usePageMeta(r.metaTitle, r.metaDesc, { image: COLLECTIONS_HERO_POSTER });
+  usePageMeta(r.metaTitle, r.metaDesc, { image: COLLECTIONS_HERO_IMAGE });
 
   const showArch = filter === "all" || filter === "arch";
 
@@ -31,8 +27,8 @@ export default function Collections() {
         eyebrow={r.hero.eyebrow}
         lines={r.hero.lines}
         lead={r.hero.lead}
-        image={COLLECTIONS_HERO_POSTER}
-        video={COLLECTIONS_HERO_VIDEO}
+        image={COLLECTIONS_HERO_IMAGE}
+        headerInk="light"
         caption={t.home.hero.caption}
         testid="collections-hero"
       >

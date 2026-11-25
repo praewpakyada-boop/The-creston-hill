@@ -25,7 +25,7 @@ function detectShouldUseVideo() {
 }
 
 export default function HomeHero() {
-  useOverlayHeader("light");
+  useOverlayHeader("dark");
   const { lang, t, to } = useLanguage();
   const hero = t.home.hero;
   const isThai = lang === "th";
@@ -186,13 +186,13 @@ export default function HomeHero() {
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_40%]"
       />
 
-      {/* Independent left hero headline scrim (top header scrim removed — header is 100% transparent) */}
+      {/* Independent lower-left headline readability scrim — strictly below the transparent header band */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(90deg, rgba(74,59,52,0.74) 0%, rgba(74,59,52,0.48) 34%, rgba(74,59,52,0.08) 64%, rgba(74,59,52,0) 100%)",
+            "radial-gradient(ellipse 68% 68% at 0% 66%, rgba(74,59,52,0.82) 0%, rgba(74,59,52,0.52) 44%, rgba(74,59,52,0) 74%)",
         }}
       />
 

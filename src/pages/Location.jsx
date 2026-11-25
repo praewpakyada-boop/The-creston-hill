@@ -18,24 +18,25 @@ export default function Location() {
   usePageMeta(l.metaTitle, l.metaDesc, { image: IMG.lake });
 
   return (
-    <div className="bg-[#F5F0E3]" data-testid="location-page">
+    <div className="bg-[#F7F2EA]" data-testid="location-page">
       {/* Atmospheric Full-Bleed Khao Yai Hero */}
       <section
-        className="relative flex min-h-[540px] items-end overflow-hidden bg-[#2E3328] md:min-h-[640px]"
+        className="relative flex min-h-[540px] items-end overflow-clip bg-[#4A3B34] md:min-h-[640px]"
         data-testid="location-hero"
       >
         <Img
-          src="/assets/estate-valley-sunset.jpg"
+          src="/assets/estate-lakeside.webp"
           alt={l.hero.caption || l.hero.lines.join(" ")}
           priority
           sizes="100vw"
-          className="absolute inset-0 h-full w-full object-cover object-[50%_58%]"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
+        {/* Independent lower-left headline readability scrim — top header band remains 100% clear */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(28,22,18,0.80) 0%, rgba(28,22,18,0.52) 48%, rgba(28,22,18,0.14) 76%, rgba(28,22,18,0) 100%), linear-gradient(180deg, rgba(28,22,18,0.44) 0%, rgba(28,22,18,0) 26%, rgba(28,22,18,0.28) 100%)",
+              "linear-gradient(180deg, rgba(74,59,52,0) 38%, rgba(74,59,52,0.80) 100%), radial-gradient(ellipse 68% 66% at 0% 82%, rgba(74,59,52,0.74) 0%, rgba(74,59,52,0) 74%)",
           }}
           aria-hidden="true"
         />

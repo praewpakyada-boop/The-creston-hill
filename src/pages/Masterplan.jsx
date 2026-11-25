@@ -1,6 +1,4 @@
-import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import { useOverlayHeader } from "@/components/HeaderTone";
@@ -9,18 +7,16 @@ import Img from "@/components/Img";
 import { ImageReveal, Reveal } from "@/components/motion";
 import { IMG } from "@/data/estate";
 
-const MASTERPLAN_HERO_VIDEO = "/media/collections-land.mp4";
 const MASTERPLAN_HERO_POSTER = IMG.estateAerial;
 
 export default function Masterplan() {
   const { lang, t, to } = useLanguage();
   const isThai = lang === "th";
-  const reduce = useReducedMotion();
   const m = t.masterplan;
   const [params, setParams] = useSearchParams();
   const view = DESTINATIONS.some((d) => d.key === params.get("view")) ? params.get("view") : "overview";
 
-  useOverlayHeader("light");
+  useOverlayHeader("dark");
 
   const visibleHighlights = (m.highlights || []).filter(
     (item) => item && item.confirmed === true && Boolean(item.title) && Boolean(item.text),
@@ -38,33 +34,18 @@ export default function Masterplan() {
 
   return (
     <div className="bg-[#F7F2EA]" data-testid="masterplan-page">
-      {/* Full-Bleed Valley Masterplan Hero (<= 4 MB muted valley clip + architectural SVG outline draw-on) */}
+      {/* Full-Bleed Valley Masterplan Hero (Verified unbranded drone aerial behind 100% transparent header) */}
       <section
-        className="relative flex min-h-[88svh] items-end overflow-hidden bg-[#1C1612] text-[#F5F0E3]"
+        className="relative flex min-h-[88svh] items-end overflow-hidden bg-[#4A3B34] text-[#F5F0E3]"
         data-testid="masterplan-hero"
       >
-        {!reduce ? (
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={MASTERPLAN_HERO_POSTER}
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover object-center"
-            data-testid="masterplan-hero-video"
-          >
-            <source src={MASTERPLAN_HERO_VIDEO} type="video/mp4" />
-          </video>
-        ) : (
-          <img
-            src={MASTERPLAN_HERO_POSTER}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover object-center"
-          />
-        )}
+        <img
+          src={MASTERPLAN_HERO_POSTER}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          data-testid="masterplan-hero-image"
+        />
 
         {/* Overlay: Legibility radial gradient anchored bottom-left */}
         <div

@@ -48,6 +48,8 @@ export const RESIDENCES = [
     garage: "2 + 1",
     staff: 1,
     exterior: "/assets/creston-i-exterior.jpg",
+    heroImage: "/assets/type-a-photo-exterior.webp",
+    heroPosition: "50% 50%",
     video: "/media/creston-i-loop.mp4",
     renderings: ["/assets/type-a-interior-1.webp", "/assets/type-a-interior-2.webp", "/assets/type-a-interior-3.webp"],
     // Gallery sequence follows Place -> House -> Detail (Lakeside -> Dusk Light -> Pavilion -> Identity Shot: Pool Terrace -> Gathering -> Suites & Detail).
@@ -80,6 +82,8 @@ export const RESIDENCES = [
     garage: "2 + 1",
     staff: 1,
     exterior: "/assets/creston-ii-exterior.jpg",
+    heroImage: "/assets/type-b-exterior.webp",
+    heroPosition: "50% 35%",
     video: "/media/creston-ii-loop.mp4",
     renderings: ["/assets/type-b-interior-1.webp", "/assets/type-b-interior-2.webp"],
     photos: [
@@ -97,6 +101,8 @@ export const RESIDENCES = [
     garage: "2 + 2",
     staff: 2,
     exterior: "/assets/creston-iii-exterior.jpg",
+    heroImage: "/assets/creston-iii-exterior.jpg",
+    heroPosition: "50% 50%",
     video: "/media/creston-iii-loop.mp4",
     renderings: ["/assets/type-c-interior-1.webp", "/assets/type-c-interior-2.webp", "/assets/type-c-interior-3.webp"],
     // Gallery sequence follows Place -> House -> Detail (distant valley/dusk -> pool threshold -> gathering -> suites -> staircase/material detail).
@@ -127,6 +133,8 @@ export const RESIDENCES = [
     garage: "3 + 2",
     staff: 2,
     exterior: "/assets/creston-iv-exterior.jpg",
+    heroImage: "/assets/creston-iv-foyer.jpg",
+    heroPosition: "50% 0%",
     video: "/media/creston-iv-loop.mp4",
     renderings: ["/assets/type-d-interior-1.webp", "/assets/type-d-interior-2.webp", "/assets/type-d-interior-3.webp"],
     // Gallery sequence follows Place -> House -> Detail (garden -> arrival light -> Identity Shot: double-height rotunda foyer -> veranda -> gathering -> suites & detail).

@@ -59,8 +59,8 @@ export default function MenuOverlay({ open, onClose }) {
           <div className="border-b border-[#A49386]/35">
             <div className="mx-auto grid h-[84px] w-full max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-6 sm:px-9 lg:px-12">
               <div />
-              <Link to={to("/")} onClick={onClose} aria-label="The Creston Hill — Home" className="flex items-center justify-center">
-                <PrimaryLogo dark className="h-auto w-[96px] max-h-[62px] object-contain brightness-0 invert" />
+              <Link to={to("/")} onClick={onClose} aria-label="The Creston Hill — Home" className="creston-header-focus flex items-center justify-center">
+                <PrimaryLogo dark className="h-auto w-[96px] max-h-[62px] object-contain" />
               </Link>
               <div className="flex justify-end">
                 <button

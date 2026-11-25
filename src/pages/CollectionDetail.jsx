@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import { useOverlayHeader } from "@/components/HeaderTone";
@@ -47,8 +46,7 @@ function GalleryPlate({
 }
 
 export default function ResidenceDetail() {
-  useOverlayHeader("light");
-  const reduce = useReducedMotion();
+  useOverlayHeader("dark");
   const { key } = useParams();
   const { lang, t, to } = useLanguage();
   const [open, setOpen] = useState(null);
@@ -67,6 +65,8 @@ export default function ResidenceDetail() {
   if (!residence || !data) return <Navigate to={to("/collections")} replace />;
 
   const cover = coverOf(residence);
+  const heroImage = residence.heroImage || cover.src;
+  const heroObjectPosition = residence.heroPosition || "50% 50%";
   const photos = residence.photos || [];
   const galleryPhotos = photos.length > 1 ? photos.slice(1) : photos;
   const highlights = Array.isArray(data.highlights) ? data.highlights : [];
@@ -114,42 +114,27 @@ export default function ResidenceDetail() {
 
   return (
     <div className="bg-[#F7F2EA] text-[#3E342C]" data-testid={`residence-${residence.slug}-page`}>
-      {/* 1. HERO — Architectural Editorial Cover (Full-Bleed Looping Video Behind Transparent Header) */}
+      {/* 1. HERO — Architectural Editorial Cover (Verified Full-Bleed Photography Behind 100% Transparent Header) */}
       <section
-        className="relative flex min-h-[92svh] w-full items-end overflow-hidden bg-[#1C1612] text-[#F5F0E3]"
+        className="relative flex min-h-[92svh] w-full items-end overflow-hidden bg-[#4A3B34] text-[#F5F0E3]"
         data-testid={`residence-${residence.key}-hero`}
       >
-        {residence.video && !reduce ? (
-          <video
-            key={residence.video}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={cover.src}
-            aria-label={`${data.type} — ${r.completedCaption}`}
-            className="absolute inset-0 h-full w-full object-cover object-center contrast-[0.97] saturate-[0.96]"
-          >
-            <source src={residence.video} type="video/mp4" />
-          </video>
-        ) : (
-          <Img
-            src={cover.src}
-            alt={`${data.type} — ${r.completedCaption}`}
-            sizes="100vw"
-            priority
-            className="absolute inset-0 h-full w-full object-cover object-center contrast-[0.97] saturate-[0.96]"
-          />
-        )}
+        <Img
+          src={heroImage}
+          alt={`${data.type} — ${r.completedCaption}`}
+          sizes="100vw"
+          priority
+          style={{ objectPosition: heroObjectPosition }}
+          className="absolute inset-0 h-full w-full object-cover contrast-[0.97] saturate-[0.96]"
+        />
 
-        {/* Top scrim for transparent header legibility + quiet bottom scrim for editorial cover typography */}
+        {/* Quiet bottom scrim for editorial cover typography only — top header band remains 100% clear */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(22,16,13,0.48) 0%, rgba(22,16,13,0) 26%), linear-gradient(180deg, rgba(22,16,13,0) 48%, rgba(22,16,13,0.74) 100%)",
+              "linear-gradient(180deg, rgba(74,59,52,0) 48%, rgba(74,59,52,0.78) 100%)",
           }}
         />
 
@@ -430,7 +415,7 @@ export default function ResidenceDetail() {
         >
           <div className="container-x flex flex-col items-start justify-between gap-6 border-l-2 border-[#B08F5E] pl-6 text-left md:flex-row md:items-center">
             <div>
-              <p className="eyebrow">{r.crestonIvPlotNote.eyebrow}</p>
+              <p className="eyebrow !text-[#625D58]">{r.crestonIvPlotNote.eyebrow}</p>
               <p className="mt-2 font-display text-[26px] font-light leading-snug text-[#3E342C] sm:text-[30px]">
                 {r.crestonIvPlotNote.headline}
               </p>
@@ -440,7 +425,7 @@ export default function ResidenceDetail() {
             </div>
             <Link
               to={to("/enquiry?interest=viewing")}
-              className="inline-flex shrink-0 items-center justify-center bg-[#81736A] px-7 py-3.5 font-editorial-sans text-[13.5px] font-medium tracking-[0.12em] text-[#F7F2EA] transition-colors duration-300 hover:bg-[#6E6058]"
+              className="inline-flex shrink-0 items-center justify-center bg-[#4A3B34] px-7 py-3.5 font-editorial-sans text-[13.5px] font-medium tracking-[0.12em] text-[#F7F2EA] transition-colors duration-300 hover:bg-[#5D4B43]"
             >
               {r.crestonIvPlotNote.cta}
             </Link>

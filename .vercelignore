@@ -10,7 +10,16 @@ canva-code-brief
 *.log
 .DS_Store
 qa-accessibility-*
+qa-transparent-header
+qa-v0.97-*
 ci-manual-upload
+ci-manual-photos-unique*
+photoshop-exports-en-th
+THE_CRESTON_HILL_*.pdf
+CI_Manual_*
+photo-inventory-*
+photo-contact-sheet-*
+creston-hill-unique-photos-*
 the-creston-hill-latest
 adobe-ps-uxp-plugin
 public/media/*.sb-*

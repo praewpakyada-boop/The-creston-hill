@@ -1158,20 +1158,22 @@ video {
 
 .creston-header-link--en {
   font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;
-  font-weight: 300;
-  font-size: 10.5px;
+  font-weight: 400;
+  font-size: 11px;
   line-height: 1.4;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  opacity: 1;
 }
 
 .creston-header-link--th {
-  font-family: "Noto Sans Thai", "Noto Sans Thai", sans-serif;
+  font-family: "Noto Sans Thai", sans-serif;
   font-weight: 400;
   font-size: 15px;
   line-height: 1.5;
   letter-spacing: 0;
   text-transform: none;
+  opacity: 1;
 }
 
 .creston-header-lang {
@@ -1188,12 +1190,14 @@ video {
     gap: 6px;
     white-space: nowrap;
     font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+    font-weight: 400;
     font-size: 11px;
     line-height: 1.4;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: inherit;
     text-decoration: none;
+    opacity: 1;
   }
 }
 
@@ -1215,7 +1219,7 @@ video {
 
 .creston-header-focus:focus-visible {
   outline: 2px solid currentColor;
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
 /* Custom espresso calendar icon overlay for date inputs (hides native black browser icon) */
