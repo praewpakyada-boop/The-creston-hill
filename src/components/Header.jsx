@@ -339,11 +339,15 @@ export default function Header() {
   useEffect(() => {
     setOpen(false);
     const base = overlay === "light" ? "light" : "dark";
-    setDecisions(makeInitialMap(base));
-    const t1 = window.setTimeout(evaluateAdaptiveTones, 90);
-    const t2 = window.setTimeout(evaluateAdaptiveTones, 420);
-    const t3 = window.setTimeout(evaluateAdaptiveTones, 950);
+    const fresh = makeInitialMap(base);
+    decisionsRef.current = fresh;
+    setDecisions(fresh);
+    const raf = window.requestAnimationFrame(evaluateAdaptiveTones);
+    const t1 = window.setTimeout(evaluateAdaptiveTones, 60);
+    const t2 = window.setTimeout(evaluateAdaptiveTones, 280);
+    const t3 = window.setTimeout(evaluateAdaptiveTones, 750);
     return () => {
+      window.cancelAnimationFrame(raf);
       window.clearTimeout(t1);
       window.clearTimeout(t2);
       window.clearTimeout(t3);
@@ -577,7 +581,7 @@ export default function Header() {
             hrefLang={lang === "th" ? "en" : "th"}
             aria-label={lang === "th" ? "EN TH — Switch to English" : "EN TH — เปลี่ยนเป็นภาษาไทย"}
             style={{ color: inkFor("lang") }}
-            className="creston-header-lang creston-header-focus transition-colors duration-300 hover:opacity-85"
+            className="creston-header-lang creston-header-focus transition-colors duration-150 hover:opacity-85"
             data-testid="header-language-link"
             data-fg-tone={toneOf("lang")}
             data-fg-contrast={contrastOf("lang")}
