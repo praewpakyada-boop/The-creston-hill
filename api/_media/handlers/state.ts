@@ -21,7 +21,9 @@ export default async function handler(req: any, res: any) {
     const state = await readStoreState();
 
     if (mode === "published") {
-      res.setHeader("Cache-Control", "public, max-age=5, stale-while-revalidate=30");
+      // Published state JSON is tiny (~2-10 KB) and must reflect Publish / Rollback immediately.
+      // Heavy binary assets (/api/media/asset?id=...&v=desktop) use immutable long-lived CDN caching.
+      res.setHeader("Cache-Control", "no-store, max-age=0, must-revalidate");
       return res.status(200).json(serializePublicPayload(state, "published"));
     }
 

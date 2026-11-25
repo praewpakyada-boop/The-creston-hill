@@ -37,12 +37,12 @@ export function MediaProvider({ children }) {
   const fetchMediaState = useCallback(async (wantDraft = false) => {
     try {
       const url = wantDraft ? "/api/media/state?mode=draft" : "/api/media/state?mode=published";
-      const res = await fetch(url, { credentials: "include" });
+      const res = await fetch(url, { credentials: "include", cache: "no-store" });
       if (res.status === 401 && wantDraft) {
         // Anonymous visitor requesting draft -> fail safely back to published
         setPreviewDraft(false);
         setVisualEditMode(false);
-        const pubRes = await fetch("/api/media/state?mode=published");
+        const pubRes = await fetch("/api/media/state?mode=published", { cache: "no-store" });
         if (pubRes.ok) {
           setPayload(await pubRes.json());
         }
