@@ -49,7 +49,7 @@ export default function Location() {
         alt={isThai ? "ทิวทัศน์เชิงเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์ หมูสี ปากช่อง" : "Misty Khao Yai foothills around The Creston Hill in Mu Si, Pak Chong"}
         objectPosition="50% 42%"
         eyebrow={isThai ? "ทำเลที่ตั้ง" : "LOCATION"}
-        lines={isThai ? ["เชิงเขาใหญ่", "หุบเขาส่วนตัวแห่งหมูสี"] : ["IN THE FOOTHILLS", "OF KHAO YAI."]}
+        lines={isThai ? ["หุบเขาส่วนตัว", "แห่งเขาใหญ่"] : ["IN THE FOOTHILLS", "OF KHAO YAI."]}
         lead={
           isThai
             ? "หมูสี ปากช่อง ใกล้ผืนป่าเขาใหญ่ และเดินทางสะดวกทั้งจากตัวเมืองปากช่องและกรุงเทพฯ"

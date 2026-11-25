@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useReducedMotion } from "framer-motion";
+import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
@@ -7,7 +9,12 @@ import Img from "@/components/Img";
 import Lightbox from "@/components/Lightbox";
 import NextLinks from "@/components/NextLinks";
 import { Reveal } from "@/components/motion";
-import { EditableMediaElement, EmptySlotAdminPlaceholder, VisualSlotBadge } from "@/components/media/EditableMedia";
+import {
+  EditableMediaElement,
+  EmptySlotAdminPlaceholder,
+  VisualSlotBadge,
+  buildCropStyle,
+} from "@/components/media/EditableMedia";
 import { IMG, RESIDENCES, ZONES } from "@/data/estate";
 import { PUBLICATION_GATES } from "@/data/publication";
 
@@ -164,12 +171,46 @@ function TopographicContours() {
 export default function LandPlots() {
   const { lang, t, to } = useLanguage();
   const { resolveSlot, resolveGallery, visualEditMode } = useMedia();
+  const reduce = useReducedMotion();
   const l = t.land;
   const ed = l.editorial;
   const isThai = lang === "th";
   const [lightboxImage, setLightboxImage] = useState(null);
+  const videoRef = useRef(null);
+  const [filmPlaying, setFilmPlaying] = useState(!reduce);
+  const [filmMuted, setFilmMuted] = useState(true);
   const stripGallery = resolveGallery("land.strip.gallery", lang);
   const aerialOverview = resolveSlot("land.aerial.overview", lang, { src: IMG.estateAerial, alt: l.alt });
+  const valleyFilm = resolveSlot("land.aerial.film", lang, {
+    kind: "video",
+    src: "/media/land-valley-reel.mp4",
+    poster: "/media/land-valley-reel-poster.jpg",
+    alt: isThai
+      ? "ภาพเคลื่อนไหวมุมสูงเหนือผืนน้ำ ที่ดินหุบเขาส่วนตัว และแนวสันเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
+      : "Aerial film sweeping over The Creston Hill lakeside valley, open meadowland and Khao Yai ridges",
+  });
+
+  const toggleFilmPlayback = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (el.paused) {
+      el.play().then(() => setFilmPlaying(true)).catch(() => {});
+    } else {
+      el.pause();
+      setFilmPlaying(false);
+    }
+  };
+
+  const toggleFilmMute = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    const nextMuted = !filmMuted;
+    el.muted = nextMuted;
+    setFilmMuted(nextMuted);
+    if (!nextMuted && el.paused) {
+      el.play().then(() => setFilmPlaying(true)).catch(() => {});
+    }
+  };
 
   usePageMeta(l.metaTitle, l.metaDesc, { image: IMG.estateAerial });
 
@@ -342,6 +383,146 @@ export default function LandPlots() {
             <figcaption className="caption mt-3">{aerialOverview.caption || l.caption}</figcaption>
           )}
         </Reveal>
+      )}
+
+      {/* Aerial Valley Film — 9:16 Portrait Editorial Spread */}
+      {(!valleyFilm.empty || visualEditMode) && (
+        <section
+          className="container-x border-b border-walnut/12 py-16 md:py-24"
+          data-testid="land-film-section"
+        >
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="text-left lg:col-span-5">
+              <p className="eyebrow">
+                {isThai ? "ภาพเคลื่อนไหวมุมสูง" : "AERIAL PERSPECTIVE"}
+              </p>
+              <h2 className="display-md mt-5">
+                {isThai ? "ผืนดินและหุบเขาจากมุมสูง" : "The Valley in Motion."}
+              </h2>
+              <p className="lead mt-6">
+                {isThai
+                  ? "มุมมองต่อเนื่องเหนือผืนน้ำ แปลงที่ดินริมทะเลสาบ บ้านอ้างอิงสถาปัตยกรรม American Contemporary และแนวสันเขาใหญ่ที่โอบล้อมรอบด้าน"
+                  : "A continuous aerial sweep over the estate’s lakeside parcels, open meadowland, existing American Contemporary residences and the wooded ridges of Khao Yai."}
+              </p>
+
+              {!valleyFilm.empty && valleyFilm.kind === "video" && (
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={toggleFilmPlayback}
+                    className={`inline-flex items-center gap-2.5 border border-[#4A3B34]/30 px-4 py-2.5 font-editorial-sans text-[#4A3B34] transition-colors hover:border-[#4A3B34] hover:bg-[#EFE7DC] ${
+                      isThai ? "text-[13px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
+                    }`}
+                    aria-label={
+                      filmPlaying
+                        ? isThai
+                          ? "หยุดวิดีโอชั่วคราว"
+                          : "Pause aerial film"
+                        : isThai
+                          ? "เล่นวิดีโอ"
+                          : "Play aerial film"
+                    }
+                    data-testid="land-film-play-toggle"
+                  >
+                    {filmPlaying ? (
+                      <Pause className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                    ) : (
+                      <Play className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                    )}
+                    <span>
+                      {filmPlaying
+                        ? isThai
+                          ? "หยุดชั่วคราว"
+                          : "Pause"
+                        : isThai
+                          ? "เล่นภาพเคลื่อนไหว"
+                          : "Play Film"}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={toggleFilmMute}
+                    className={`inline-flex items-center gap-2.5 border border-[#4A3B34]/30 px-4 py-2.5 font-editorial-sans text-[#4A3B34] transition-colors hover:border-[#4A3B34] hover:bg-[#EFE7DC] ${
+                      isThai ? "text-[13px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
+                    }`}
+                    aria-label={
+                      filmMuted
+                        ? isThai
+                          ? "เปิดเสียงวิดีโอ"
+                          : "Unmute aerial film"
+                        : isThai
+                          ? "ปิดเสียงวิดีโอ"
+                          : "Mute aerial film"
+                    }
+                    data-testid="land-film-mute-toggle"
+                  >
+                    {filmMuted ? (
+                      <VolumeX className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                    ) : (
+                      <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                    )}
+                    <span>
+                      {filmMuted
+                        ? isThai
+                          ? "เปิดเสียง"
+                          : "Sound Off"
+                        : isThai
+                          ? "ปิดเสียง"
+                          : "Sound On"}
+                    </span>
+                  </button>
+                </div>
+              )}
+            </Reveal>
+
+            <Reveal delay={0.12} className="flex justify-center lg:col-span-6 lg:col-start-7 lg:justify-end">
+              <figure className="w-full max-w-[380px] sm:max-w-[400px]">
+                <div className="relative aspect-[9/16] w-full overflow-hidden border border-[#D8D0C5] bg-[#1B1816]">
+                  {valleyFilm.empty ? (
+                    <EmptySlotAdminPlaceholder slotId="land.aerial.film" className="h-full w-full" />
+                  ) : valleyFilm.kind === "video" ? (
+                    <video
+                      ref={videoRef}
+                      key={valleyFilm.src}
+                      src={valleyFilm.src}
+                      poster={valleyFilm.poster}
+                      autoPlay={!reduce}
+                      muted={filmMuted}
+                      loop
+                      playsInline
+                      preload="metadata"
+                      onPlay={() => setFilmPlaying(true)}
+                      onPause={() => setFilmPlaying(false)}
+                      style={buildCropStyle(valleyFilm)}
+                      className="h-full w-full object-cover"
+                      aria-label={valleyFilm.alt}
+                      data-testid="land-film-video"
+                      data-media-slot="land.aerial.film"
+                    />
+                  ) : (
+                    <Img
+                      src={valleyFilm.src}
+                      alt={valleyFilm.alt}
+                      style={buildCropStyle(valleyFilm)}
+                      className="h-full w-full object-cover"
+                      data-media-slot="land.aerial.film"
+                    />
+                  )}
+                  <VisualSlotBadge slotId="land.aerial.film" empty={valleyFilm.empty} />
+                </div>
+                {!valleyFilm.empty && (
+                  <figcaption className="caption mt-3 text-left">
+                    {valleyFilm.caption ||
+                      (isThai
+                        ? "ภาพถ่ายมุมสูงจริงเหนือผืนน้ำและแปลงที่ดิน เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+                        : "Aerial perspective of the lakeside valley and land parcels at The Creston Hill, Khao Yai.")}
+                  </figcaption>
+                )}
+              </figure>
+            </Reveal>
+          </div>
+        </section>
       )}
 
       {PUBLICATION_GATES.cadastralGeometryApproved ? (

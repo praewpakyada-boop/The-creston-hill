@@ -20,8 +20,8 @@ export function DescriptorStrip({ items = null, className = "" }) {
   const labels =
     items ||
     (isThai
-      ? ["เขาใหญ่", "หุบเขาส่วนตัวอันเงียบสงบ", "ผืนดิน", "ข้อกำหนดการออกแบบ", "อิสระ"]
-      : ["KHAO YAI", "A QUIET VALLEY ESTATE", "LAND", "GUIDELINES", "FREEDOM"]);
+      ? ["เขาใหญ่", "หุบเขาส่วนตัวอันเงียบสงบ", "ผืนดิน", "ข้อกำหนดการออกแบบ", "AMERICAN CONTEMPORARY"]
+      : ["KHAO YAI", "A QUIET VALLEY ESTATE", "LAND", "GUIDELINES", "AMERICAN CONTEMPORARY"]);
 
   return (
     <div
@@ -44,7 +44,7 @@ export function DescriptorStrip({ items = null, className = "" }) {
           >
             <span
               className={`font-editorial-sans text-[#625D58] ${
-                isThai
+                isThai && !/^[A-Z0-9\s·-]+$/.test(label)
                   ? "text-[13px] font-normal tracking-normal"
                   : "text-[11px] font-normal uppercase tracking-[0.22em]"
               }`}

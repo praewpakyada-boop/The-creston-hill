@@ -140,8 +140,8 @@ export const MEDIA_SLOTS = [
   {
     id: "philosophy.pillar-3",
     page: "philosophy",
-    label: "Philosophy Section III — Freedom to Build",
-    labelTh: "ปรัชญา หมวด III — อิสระในการสร้างบ้าน",
+    label: "Philosophy Section III — American Contemporary",
+    labelTh: "ปรัชญา หมวด III — สถาปัตยกรรม American Contemporary",
     acceptedKinds: ["image", "video"],
     aspectRatio: "4:3",
     essential: false,
@@ -229,6 +229,23 @@ export const MEDIA_SLOTS = [
     defaultSrc: IMG.estateAerial,
     defaultFocal: { x: 50, y: 50 },
     defaultAlt: { en: "Aerial view of The Creston Hill private valley land", th: "ภาพมุมสูงพื้นที่โครงการ เดอะ เครสตัน ฮิลล์" },
+  },
+  {
+    id: "land.aerial.film",
+    page: "land",
+    label: "Land Collection Aerial Valley Film",
+    labelTh: "วิดีโอมุมสูงหน้าคอลเลกชันที่ดิน",
+    acceptedKinds: ["video", "image"],
+    aspectRatio: "9:16",
+    essential: false,
+    defaultKind: "video",
+    defaultSrc: "/media/land-valley-reel.mp4",
+    defaultPoster: "/media/land-valley-reel-poster.jpg",
+    defaultFocal: { x: 50, y: 50 },
+    defaultAlt: {
+      en: "Aerial film sweeping over The Creston Hill lakeside valley, open meadowland and Khao Yai ridges",
+      th: "ภาพเคลื่อนไหวมุมสูงเหนือผืนน้ำ ที่ดินหุบเขาส่วนตัว และแนวสันเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์",
+    },
   },
 
   // ── COLLECTIONS ─────────────────────────────────────────────────────────────

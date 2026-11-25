@@ -106,12 +106,12 @@ export default function Legacy() {
     ? [
         { id: "pillar-1", label: "I · ที่ดิน" },
         { id: "pillar-2", label: "II · ข้อกำหนด" },
-        { id: "pillar-3", label: "III · อิสระ" },
+        { id: "pillar-3", label: "III · AMERICAN CONTEMPORARY" },
       ]
     : [
         { id: "pillar-1", label: "I · LAND" },
         { id: "pillar-2", label: "II · GUIDELINES" },
-        { id: "pillar-3", label: "III · FREEDOM" },
+        { id: "pillar-3", label: "III · AMERICAN CONTEMPORARY" },
       ];
 
   const pillars = isThai
@@ -137,8 +137,8 @@ export default function Legacy() {
         {
           id: "pillar-3",
           roman: "III",
-          lines: ["อิสระ", "ในการสร้างบ้าน"],
-          body: "ภายใต้ข้อกำหนด บ้านเป็นของคุณ ด้วยสถาปนิก แบบบ้าน และวิถีชีวิตที่คุณเลือกเอง",
+          lines: ["สถาปัตยกรรม", "American Contemporary"],
+          body: "ภายใต้ภาษาสถาปัตยกรรมเดียวกัน บ้านทุกหลังยังคงสะท้อนตัวตนของครอบครัว ด้วยสถาปนิก แบบบ้าน และวิถีชีวิตที่คุณเลือกเอง",
           tags: ["ความหนาแน่นต่ำ", "ความเป็นส่วนตัว", "ความยั่งยืน"],
           img: "/assets/creston-iv-veranda.jpg",
           imgLeft: false,
@@ -166,8 +166,8 @@ export default function Legacy() {
         {
           id: "pillar-3",
           roman: "III",
-          lines: ["Freedom", "to Build Your Own."],
-          body: "Within the estate’s shared framework, the home is entirely yours—with the architect, layout and way of living you choose.",
+          lines: ["American Contemporary,", "Built as Your Own."],
+          body: "Within the estate’s shared American Contemporary framework, the home is entirely yours—with the architect, layout and way of living you choose.",
           tags: ["Low Density", "Privacy", "Permanence"],
           img: "/assets/creston-iv-veranda.jpg",
           imgLeft: false,
@@ -218,8 +218,8 @@ export default function Legacy() {
         }
         lead={
           isThai
-            ? "ความเคารพต่อผืนดิน ข้อกำหนด และอิสระ ที่ดินส่วนบุคคลในเขาใหญ่ เพื่อส่งต่อหลายรุ่น"
-            : "Respect for the land, thoughtful guidelines and the freedom to build—private Khao Yai land held for generations."
+            ? "ความเคารพต่อผืนดิน ข้อกำหนดการออกแบบ และสถาปัตยกรรม American Contemporary — ที่ดินส่วนบุคคลในเขาใหญ่ เพื่อส่งต่อหลายรุ่น"
+            : "Respect for the land, thoughtful guidelines and an American Contemporary architectural language—private Khao Yai land held for generations."
         }
         primaryCta={{
           label: isThai ? "บทบาทของเรา ↓" : "OUR ROLE ↓",

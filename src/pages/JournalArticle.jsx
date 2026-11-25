@@ -160,15 +160,17 @@ export default function JournalArticle() {
 
       {/* Narrow Editorial Reading Column with Drop Cap, Pull Quote & Large Inset Plate */}
       <div className="px-6 py-16 md:py-24" data-testid="journal-article-body">
-        {/* Paragraphs 1 & 2 with Editorial Drop Cap */}
-        <div className="mx-auto max-w-[660px] space-y-7 text-left">
+        {/* Paragraphs 1 & 2 with Editorial Drop Cap / First-line Indent & Justified Alignment */}
+        <div className="mx-auto max-w-[660px] space-y-7">
           {paragraphs.slice(0, 2).map((para, idx) => (
             <p
               key={`p-top-${idx}`}
-              className={`font-editorial-sans text-[16px] leading-[1.9] text-[#4A3B34]/90 ${
+              className={`font-editorial-sans text-[16px] leading-[1.9] text-[#4A3B34]/90 text-justify ${
                 idx === 0 && !isThai
                   ? "first-letter:float-left first-letter:mr-3.5 first-letter:mt-1 first-letter:font-display first-letter:text-[68px] first-letter:font-light first-letter:leading-[0.8] first-letter:text-[#5D4B43]"
-                  : ""
+                  : isThai
+                    ? "indent-[2.5em]"
+                    : "indent-[2em]"
               }`}
             >
               {para}
@@ -197,8 +199,12 @@ export default function JournalArticle() {
 
         {/* Paragraph 3 */}
         {paragraphs[2] && (
-          <div className="mx-auto max-w-[660px] text-left">
-            <p className="font-editorial-sans text-[16px] leading-[1.9] text-[#4A3B34]/90">
+          <div className="mx-auto max-w-[660px]">
+            <p
+              className={`font-editorial-sans text-[16px] leading-[1.9] text-[#4A3B34]/90 text-justify ${
+                isThai ? "indent-[2.5em]" : "indent-[2em]"
+              }`}
+            >
               {paragraphs[2]}
             </p>
           </div>
@@ -232,11 +238,13 @@ export default function JournalArticle() {
 
         {/* Remaining Paragraphs */}
         {paragraphs.slice(3).length > 0 && (
-          <div className="mx-auto max-w-[660px] space-y-7 text-left">
+          <div className="mx-auto max-w-[660px] space-y-7">
             {paragraphs.slice(3).map((para, idx) => (
               <p
                 key={`p-bot-${idx}`}
-                className="font-editorial-sans text-[16px] leading-[1.9] text-[#4A3B34]/90"
+                className={`font-editorial-sans text-[16px] leading-[1.9] text-[#4A3B34]/90 text-justify ${
+                  isThai ? "indent-[2.5em]" : "indent-[2em]"
+                }`}
               >
                 {para}
               </p>

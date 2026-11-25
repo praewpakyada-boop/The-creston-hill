@@ -65,7 +65,7 @@ export function buildEstateSearchIndex(lang: SearchLang = "en"): EstateSearchDoc
       "private land",
       "parcels",
       "custom residence",
-      "architectural freedom",
+      "american contemporary",
       "ที่ดิน",
       "แปลงที่ดิน",
       "แลนด์ คอลเลกชัน",

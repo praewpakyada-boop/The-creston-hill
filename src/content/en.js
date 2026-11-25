@@ -351,7 +351,7 @@ const en = {
       "title": "Nature Sets the Rhythm. Architecture Answers.",
       "paragraphs": [
         "Wooded ridges, still water and shifting mountain light set the terms here. The estate's design guidelines exist to protect them, so every home an owner commissions belongs to the valley rather than competing with it.",
-        "Defined less by excess than by belonging, quiet permanence, and the freedom to live at your own pace."
+        "Defined less by excess than by belonging, quiet permanence, and the stillness to live at your own pace."
       ]
     },
     "factsTitle": "The Estate in Detail",
@@ -1256,7 +1256,7 @@ const en = {
     },
     "guidelines": {
       "eyebrow": "LAND & BUILDING GUIDELINES",
-      "title": "Thoughtful Guidelines, Quiet Freedom.",
+      "title": "Thoughtful Guidelines, Architectural Harmony.",
       "lead": "Measured architectural principles designed to keep every horizon open and every home in quiet conversation with the valley.",
       "metrics": [
         {
