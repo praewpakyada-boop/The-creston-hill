@@ -122,9 +122,6 @@ export default function Legacy() {
           </Reveal>
           <Reveal delay={0.12} className="lg:col-span-6 lg:col-start-7">
             <p className="lead">{l.built.text}</p>
-            <p className="mt-6 border-l-2 border-[#B08F5E] pl-5 text-sm leading-relaxed text-[#5E5248]" data-testid="legacy-disclaimer">
-              {l.disclaimer}
-            </p>
           </Reveal>
         </div>
         <ImageReveal as="figure" className="mt-16" data-testid="legacy-panorama">
