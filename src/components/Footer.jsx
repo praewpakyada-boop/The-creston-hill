@@ -21,51 +21,51 @@ function resolveBannerConfig(pathname, isThai, hoursValue) {
     return {
       slotId: "banner.location",
       image: "/assets/creston-iv-veranda.jpg",
-      heading: isThai ? "ยินดีต้อนรับผู้เยี่ยมชม นัดหมายเข้าชมเป็นการส่วนตัว" : "VISITORS WELCOME. VIEWINGS BY APPOINTMENT.",
-      line1: isThai ? "ลงทะเบียนความสนใจ แล้วทีมงานจะจัดเตรียมการเข้าชมเป็นการส่วนตัว" : "Register your interest. We will arrange your private visit.",
+      heading: isThai ? "ยินดีต้อนรับสู่เชิงเขาใหญ่" : "A QUIET ARRIVAL AWAITS.",
+      line1: isThai ? "ก้าวออกจากความเร่งรีบสู่หุบเขาอันเงียบสงบ ทีมงานของเรายินดีต้อนรับและดูแลการเข้าชมเป็นการส่วนตัว" : "Step away from the city into the foothills of Khao Yai. Our estate team will welcome you for a private visit.",
       line2: hoursLine,
-      cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE PRIVATELY →",
+      cta: isThai ? "นัดหมายเข้าชม →" : "PRIVATE VIEWING →",
     };
   }
   if (clean.startsWith("/collections/architectural-language")) {
     return {
       slotId: "banner.archlang",
       image: "/assets/estate-lakeside.webp",
-      heading: isThai ? "นัดหมายเข้าชมเป็นการส่วนตัว" : "REQUEST A PRIVATE APPOINTMENT",
-      line1: isThai ? "ลงทะเบียนความสนใจ แล้วทีมงานจะจัดเตรียมการเข้าชมเป็นการส่วนตัว" : "Register your interest. We will arrange your private visit.",
+      heading: isThai ? "สัมผัสงานสถาปัตยกรรมท่ามกลางผืนดินจริง" : "SEE THE CRAFT IN ITS SETTING.",
+      line1: isThai ? "หินธรรมชาติ ไม้ และแสงแห่งขุนเขา เข้าใจได้ดีที่สุดเมื่อได้ยืนสัมผัสในหุบเขาจริง" : "Stone, timber and mountain light are best experienced within the valley itself. Arrange a private visit with our estate team.",
       line2: hoursLine,
-      cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE PRIVATELY →",
+      cta: isThai ? "นัดหมายเข้าชม →" : "PRIVATE VIEWING →",
     };
   }
   if (/^\/collections\/(creston-|[abcd]$)/.test(clean)) {
     return {
       slotId: "banner.residence",
       image: "/assets/estate-lakeside.webp",
-      heading: isThai ? "แบ่งปันรายละเอียดเป็นการส่วนตัวเมื่อแจ้งความประสงค์" : "SHARED PRIVATELY, ON REQUEST",
+      heading: isThai ? "แบ่งปันรายละเอียดเป็นการส่วนตัว" : "SHARED PRIVATELY, IN PERSON.",
       line1: isThai
-        ? "แบบแนวทางสถาปัตยกรรม รายละเอียดแปลงที่ดิน และข้อกำหนดการออกแบบ แบ่งปันโดยตรงผ่านทีมที่ปรึกษาโครงการ"
-        : "Architectural briefs, site specifications and the estate's design guidelines are shared directly by our estate team.",
+        ? "แบบแนวทางสถาปัตยกรรม ข้อมูลเฉพาะแปลง และข้อกำหนดการออกแบบ แบ่งปันโดยตรงผ่านทีมงานของเรา"
+        : "Architectural briefs, site specifications and the estate’s design guidelines are shared personally by our estate team.",
       line2: null,
-      cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE PRIVATELY →",
+      cta: isThai ? "นัดหมายเข้าชม →" : "PRIVATE VIEWING →",
     };
   }
   if (clean.startsWith("/lifestyles")) {
     return {
       slotId: "banner.lifestyles",
       image: "/assets/estate-lake.webp",
-      heading: isThai ? "มาสัมผัสหุบเขาด้วยตัวคุณเอง" : "COME AND SEE THE VALLEY",
-      line1: isThai ? "ลงทะเบียนความสนใจ แล้วทีมงานจะจัดเตรียมการเข้าชมเป็นการส่วนตัว" : "Register your interest. We will arrange your private visit.",
+      heading: isThai ? "มาสัมผัสหุบเขาด้วยตัวคุณเอง" : "COME AND SEE THE VALLEY.",
+      line1: isThai ? "เฝ้ามองแสงที่เคลื่อนเปลี่ยนเหนือแนวเขาและผิวน้ำด้วยตัวคุณเอง นัดหมายเข้าชมเป็นการส่วนตัวกับทีมงานของเรา" : "Watch the light shift across the hills and still water in person. Arrange a private visit with our estate team.",
       line2: hoursLine,
-      cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE PRIVATELY →",
+      cta: isThai ? "นัดหมายเข้าชม →" : "PRIVATE VIEWING →",
     };
   }
   return {
     slotId: "banner.default",
     image: "/assets/footer-private-viewing.jpg",
-    heading: isThai ? "นัดหมายเข้าชมเป็นการส่วนตัว" : "REQUEST A PRIVATE APPOINTMENT",
-    line1: isThai ? "ลงทะเบียนความสนใจ แล้วทีมงานจะจัดเตรียมการเข้าชมเป็นการส่วนตัว" : "Register your interest. We will arrange your private visit.",
+    heading: isThai ? "สัมผัสหุบเขาด้วยตัวคุณเอง" : "EXPERIENCE THE VALLEY IN PERSON.",
+    line1: isThai ? "สถานที่บางแห่งเข้าใจได้จริงเมื่อได้มายืนอยู่ตรงนั้น นัดหมายเดินชมผืนดินเป็นการส่วนตัวกับทีมงานของเรา" : "Some places are understood only by standing within them. Arrange a quiet walk across the land with our estate team.",
     line2: hoursLine,
-    cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE PRIVATELY →",
+    cta: isThai ? "นัดหมายเข้าชม →" : "PRIVATE VIEWING →",
   };
 }
 

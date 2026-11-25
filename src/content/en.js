@@ -196,14 +196,14 @@ const en = {
           ]
         },
         "craft": {
-          "tab": "Architectural Craft",
-          "eyebrow": "03 · MASTERPLAN",
+          "tab": "The Masterplan",
+          "eyebrow": "THE MASTERPLAN",
           "lines": [
             "Privacy Begins",
             "With Distance."
           ],
-          "body": "57 plots, 8 zones, and the breathing space between them—arranged so the land remains the primary presence of the valley.",
-          "cta": "VIEW ARCHITECTURAL REFERENCES",
+          "body": "57 plots across 8 quiet zones, shaped around the contours so the land remains the primary presence of the valley.",
+          "cta": "VIEW THE MASTERPLAN →",
           "alt": "Natural stone and warm timber home beside a tranquil Khao Yai lake",
           "stats": [
             {
@@ -224,14 +224,14 @@ const en = {
           ]
         },
         "sanctuary": {
-          "tab": "Private Sanctuary",
-          "eyebrow": "06 · LIFESTYLE",
+          "tab": "Valley Living",
+          "eyebrow": "VALLEY LIVING",
           "lines": [
-            "Days in",
-            "the Valley."
+            "Days Set by",
+            "the Valley’s Light."
           ],
-          "body": "Life here is shaped not by schedules, but by light, mountain air, and the turning of the seasons.",
-          "cta": "EXPLORE LIFESTYLE & GALLERY",
+          "body": "Life here is shaped not by schedules, but by mountain light, still air, and the unhurried turning of the seasons.",
+          "cta": "EXPLORE LIFESTYLE & GALLERY →",
           "alt": "Sunlit private dining room and warm hearth inside a secluded valley home",
           "stats": [
             {
@@ -407,13 +407,13 @@ const en = {
     "metaTitle": "Masterplan — The Creston Hill, Khao Yai",
     "metaDesc": "The Creston Hill masterplan: low-density private land plots set along the natural contours of a quiet Khao Yai valley.",
     "hero": {
-      "eyebrow": "03 / MASTERPLAN · PAK CHONG, KHAO YAI",
+      "eyebrow": "MASTERPLAN · KHAO YAI",
       "lines": [
-        "One Valley.",
-        "Thoughtfully Considered."
+        "ONE VALLEY,",
+        "THOUGHTFULLY HELD."
       ],
-      "lead": "Private valley land arranged across low-density planning zones, following the valley's natural contours.",
-      "exploreCta": "EXPLORE THE PLAN ↓",
+      "lead": "Fifty-seven private parcels arranged quietly across eight low-density zones, following the natural slopes of the valley.",
+      "exploreCta": "EXPLORE THE VALLEY ↓",
       "caption": "ESTATE-WIDE SPATIAL ILLUSTRATION · EXACT BOUNDARIES PER OFFICIAL TITLE DOCUMENTS"
     },
     "metrics": [
@@ -436,12 +436,12 @@ const en = {
     "highlights": [
       {
         "title": "Contoured Plot Orientation",
-        "text": "Plots follow the valley's natural slopes, opening towards the views and natural light.",
+        "text": "Every parcel follows the valley’s natural slopes, opening towards quiet views, breeze and shifting mountain light.",
         "confirmed": true
       },
       {
         "title": "Discreet Infrastructure",
-        "text": "Infrastructure is planned alongside the estate masterplan to support residential development within The Creston Hill's design guidelines.",
+        "text": "Tree-lined lanes and essential utilities sit quietly within the terrain, leaving every ridgeline and horizon undisturbed.",
         "confirmed": true
       },
       {
@@ -452,29 +452,29 @@ const en = {
     ],
     "aerial": {
       "eyebrow": "THE VALLEY ESTATE",
-      "title": "Explore the valley.",
+      "title": "Explore the Valley.",
       "directory": "Estate Directory",
       "badge": "Spatial Overview",
       "alt": "Illustrative aerial visualisation of The Creston Hill valley estate in Khao Yai",
       "caption": "Illustrative valley perspective of The Creston Hill, Mu Si, Pak Chong, Khao Yai.",
-      "note": "Internal roads and open green corridors link all eight planning zones, with the valley lagoon as the estate's central view.",
+      "note": "Wooded lanes and open green corridors connect all eight zones, with the still valley lagoon as the estate’s quiet centre.",
       "places": {
         "overview": {
           "name": "Valley Overview",
           "label": "The Creston Hill",
-          "text": "A private low-density valley estate framed by wooded hills, still water, and open lawns in Mu Si, Khao Yai."
+          "text": "A private low-density valley framed by wooded hills, still water, and open lawns in Mu Si, Khao Yai."
         },
         "creston": {
           "name": "The Creston Hill",
-          "label": "Total: 57 Land Plots",
-          "text": "Private land parcels within The Creston Hill. Individual plot dimensions, topography, and building guidelines are confirmed through private consultation.",
+          "label": "57 Private Land Plots",
+          "text": "Private titled parcels held within one valley. Individual plot orientation, topography and design guidelines are shared personally with our estate team.",
           "cta": "DISCOVER LAND COLLECTION"
         }
       }
     },
     "explorer": {
       "eyebrow": "57 LAND PLOTS · 8 ZONES",
-      "heading": "Eight zones in the valley.",
+      "heading": "Eight Zones in the Valley.",
       "lead": "Eight low-density zones (A, B, C, D, E-1, E-2, F and G) set along the valley contours, with the lagoon and wooded ridges as their outlook.",
       "title": "Explore by Zone",
       "hint": "Select a zone to highlight its setting on the masterplan. Use the controls to zoom and pan.",
@@ -489,22 +489,22 @@ const en = {
       "caption": "Total: 57 Land Plots. Presented as a valley-wide spatial overview; exact parcel boundaries and specifications are confirmed through official documentation."
     },
     "archive": {
-      "eyebrow": "PRIVATE CONSULTATION",
-      "title": "A Considered Relationship with the Land.",
-      "text": "Speak directly with our advisory team to review zone orientations, parcel topography and the Estate Design Guidelines in detail.",
-      "cta": "ENQUIRE PRIVATELY →"
+      "eyebrow": "PRIVATE VIEWING",
+      "title": "A Quiet Dialogue with the Land.",
+      "text": "Walk the contours in person with our estate team to experience each zone’s elevation, natural light and the Estate Design Guidelines firsthand.",
+      "cta": "PRIVATE VIEWING →"
     }
   },
   "residences": {
     "metaTitle": "Collections — The Creston Hill, Khao Yai",
     "metaDesc": "Private Land Plots & Architectural References at The Creston Hill, Khao Yai — plots set across the valley's distinct elevations alongside Creston I–IV.",
     "hero": {
-      "eyebrow": "ARCHITECTURAL REFERENCES",
+      "eyebrow": "COLLECTIONS",
       "lines": [
-        "Possibilities,",
-        "Built in Place."
+        "POSSIBILITIES,",
+        "BUILT IN PLACE."
       ],
-      "lead": "Four completed architectural references—built not as fixed answers, but to show what is possible. Each expresses the same philosophy through a distinct interpretation."
+      "lead": "Private valley land and four completed architectural references—built not as fixed templates, but to show how architecture answers this landscape."
     },
     "filters": {
       "all": "ALL COLLECTIONS",
@@ -512,15 +512,15 @@ const en = {
       "arch": "ARCHITECTURAL REFERENCES"
     },
     "arch": {
-      "eyebrow": "PART 02 · ARCHITECTURAL REFERENCES",
+      "eyebrow": "ARCHITECTURAL REFERENCES",
       "heading": "Four Built References.",
-      "sub": "Each completed reference expresses the same architectural grammar through a distinct interpretation—built to show what is possible within The Creston Hill."
+      "sub": "Each completed residence speaks the same American Contemporary language in its own quiet register—showing what may be crafted within The Creston Hill."
     },
-    "imageryNote": "Completed architectural references illustrating The Creston Hill's unified design theme—not homes offered for sale. All residences must follow the estate's architectural theme and design review guidelines.",
+    "imageryNote": "Completed architectural references illustrating The Creston Hill’s unified design language—not homes offered for sale. Every home is commissioned independently within the estate’s design guidelines.",
     "land": {
-      "eyebrow": "PART 01 · PRIVATE LAND PLOTS",
-      "title": "Private Land Plots",
-      "text": "Plots set across the valley's distinct elevations. Every residence is designed within The Creston Hill's unified architectural theme and reviewed under the estate's design guidelines.",
+      "eyebrow": "LAND COLLECTION",
+      "title": "Private Valley Land",
+      "text": "Generous titled parcels shaped by the valley’s contours. Each home is designed with your own architect within The Creston Hill’s shared American Contemporary language.",
       "cta": "DISCOVER LAND COLLECTION",
       "alt": "Spatial aerial view of the private land parcels within The Creston Hill"
     },
@@ -543,8 +543,8 @@ const en = {
     "completedCaption": "COMPLETED ARCHITECTURAL REFERENCE · THE CRESTON HILL",
     "crestonIvInteriorViewing": "Interior viewing by confirmed appointment only",
     "specEyebrow": "COMPLETED ARCHITECTURAL REFERENCE",
-    "specNote": "Creston I to IV are four completed architectural references illustrating The Creston Hill's unified architectural theme and estate design standards. All residences must follow the same design theme; enquiries are handled directly by our advisory team.",
-    "disclaimer": "Creston I to IV are four completed architectural references illustrating The Creston Hill's unified architectural theme and estate design standards. All residences must follow the same design theme; enquiries are handled directly by our advisory team.",
+    "specNote": "Creston I to IV are four completed architectural references showing what may be crafted within The Creston Hill’s shared design guidelines. Each landowner commissions their own home with their chosen architect.",
+    "disclaimer": "Creston I to IV are four completed architectural references showing what may be crafted within The Creston Hill’s shared design guidelines. Each landowner commissions their own home with their chosen architect.",
     "reference": "Completed Architectural Reference",
     "plansEyebrow": "PRIVATE CONSULTATION",
     "plansTitle": "Shared privately, on request.",
@@ -620,8 +620,8 @@ const en = {
       "eyebrow": "ARCHITECTURAL REFERENCE · I",
       "type": "Creston I",
       "subtitle": "Classic American Estate Presence",
-      "desc": "Architectural reference with timeless symmetry, pitched rooflines, and verandas framed for valley views.",
-      "body": "Conceived for grand yet effortless living—uniting soaring double-height rooms with sheltered outdoor terraces and natural stone detailing.",
+      "desc": "Timeless symmetry, pitched rooflines and sheltered verandas composed to frame the valley.",
+      "body": "Conceived for unhurried living—uniting soaring double-height rooms with deep outdoor terraces and natural stone detailing.",
       "introduction": "Creston I begins with a quiet confidence drawn directly from its hillside ground. Rather than imposing a theatrical silhouette on the valley, the residence settles into the slope with classic American estate composure—pitched rooflines, dressed stone piers, and deep sheltered verandas that read as part of the surrounding trees. Every threshold is paced to slow arrival from the estate road into a calm domestic world, where framed vistas of Khao Yai's ridgelines remain the constant backdrop to daily life.",
       "highlights": [
         {
@@ -665,8 +665,8 @@ const en = {
       "eyebrow": "ARCHITECTURAL REFERENCE · II",
       "type": "Creston II",
       "subtitle": "Crafted Warmth and Timeless Proportion",
-      "desc": "Completed architectural reference expressing an intimate dialogue of natural timber, warm masonry, and light-filled interiors.",
-      "body": "Thoughtfully zoned to balance vibrant family gatherings with secluded private wings, grounded in tactile, enduring materials.",
+      "desc": "An intimate dialogue of natural timber, warm masonry and light-filled interiors.",
+      "body": "Zoned to balance unhurried family gatherings with quiet private wings, grounded in tactile, enduring materials.",
       "introduction": "Creston II embraces the quiet intimacy of a home that stays close to the earth. Spread gently across its plot, the residence trades vertical drama for tactile warmth—natural timber joinery, warm masonry walls, and broad eaves that hug the garden edge. Designed as a serene country retreat, it invites life to unfold on a single unhurried horizon where every room opens directly to foliage, morning mist, and the soft cadence of the valley.",
       "highlights": [
         {
@@ -711,8 +711,8 @@ const en = {
       "eyebrow": "ARCHITECTURAL REFERENCE · III",
       "type": "Creston III",
       "subtitle": "Modern Countryside Architectural Grace",
-      "desc": "Architectural reference uniting clean contemporary lines, natural textures, and seamless indoor-outdoor flow.",
-      "body": "Designed to dissolve visual boundaries between the home and the surrounding forest ridges, inviting mountain breezes into every room.",
+      "desc": "Clean contemporary lines, natural textures and effortless indoor–outdoor flow.",
+      "body": "Designed to soften the boundary between home and forest ridge, welcoming cool highland breezes into every room.",
       "introduction": "Creston III interprets the estate's American Contemporary language through light, transparency, and effortless connection to water and ridge. Clean architectural lines frame wide expanses of glass that pull the surrounding valley directly into the daily living spaces. Rather than enclosing the interior, the house acts as a refined viewing pavilion—sheltering its occupants under broad, calm roof planes while letting sky, water, and distant forest remain ever-present.",
       "highlights": [
         {
@@ -757,8 +757,8 @@ const en = {
       "eyebrow": "ARCHITECTURAL REFERENCE · IV",
       "type": "Creston IV",
       "subtitle": "Timeless Elegance for Multi-Generational Living",
-      "desc": "Completed architectural reference showcasing expansive proportions engineered for privacy, permanence, and multi-generational family life.",
-      "body": "Featuring private courtyard gardens, distinct bedroom pavilions, and gracious entertaining suites—crafted as an enduring family compound.",
+      "desc": "Generous proportions shaped for privacy, permanence and multi-generational life.",
+      "body": "Composed around quiet courtyard gardens, distinct bedroom pavilions and gracious gathering rooms—crafted as an enduring family retreat.",
       "introduction": "Creston IV is conceived as an enduring family sanctuary where multiple generations can gather with grace while preserving complete personal privacy. Composed around a stately arrival court, a luminous rotunda foyer, and quiet garden terraces, the residence balances ceremonial warmth with lived-in ease. Every wing is arranged to adapt across the decades—welcoming extended family weekends today and remaining an effortless legacy home for generations to come.",
       "highlights": [
         {
@@ -1140,17 +1140,17 @@ const en = {
       {
         "numeral": "01",
         "title": "Estate Visits",
-        "text": "Guests are welcome to visit the valley grounds; guided walks of the land and interior viewings of Creston IV on Plot A1 are arranged by confirmed appointment."
+        "text": "Visitors are welcome daily to experience the stillness of the valley; guided walks of the land and interior viewings of Creston IV on Plot A1 are arranged by confirmed appointment."
       },
       {
         "numeral": "02",
         "title": "Guided Viewings",
-        "text": "A guided walk of the land and masterplan is arranged once your appointment is confirmed."
+        "text": "Our estate team walks the land and masterplan with you in person, sharing parcel orientation, natural light and site context at an unhurried pace."
       },
       {
         "numeral": "03",
-        "title": "Unified Architectural Theme",
-        "text": "Terrain first. Architecture follows."
+        "title": "One Shared Language",
+        "text": "Terrain first; architecture follows. Every home belongs to The Creston Hill’s unified American Contemporary character so the valley stays harmonious for generations."
       }
     ],
     "closing": {
@@ -1159,8 +1159,8 @@ const en = {
     },
     "form": {
       "eyebrow": "PRIVATE CLIENT DESK",
-      "title": "We Look Forward to Hearing from You.",
-      "lead": "For further details or a private viewing at The Creston Hill, please connect with our advisory team.",
+      "title": "We Look Forward to Welcoming You.",
+      "lead": "Some places are understood only by standing within them. Share a note below, and our estate team will arrange your private visit across the valley.",
       "name": "FULL NAME",
       "namePlaceholder": "Enter your full name",
       "email": "EMAIL ADDRESS",
@@ -1237,9 +1237,9 @@ const en = {
     "alt": "Spatial aerial overview of the private land parcels at The Creston Hill",
     "caption": "Illustrative aerial overview of the valley estate at The Creston Hill, Khao Yai.",
     "facts": {
-      "eyebrow": "UNIFIED ARCHITECTURAL THEME",
+      "eyebrow": "UNIFIED ARCHITECTURAL LANGUAGE",
       "title": "A Valley Held in One Language.",
-      "text": "Engage directly with our estate advisory team to review approved architectural guidelines and site specifications prior to selecting your parcel.",
+      "text": "Before a single line is drawn, walk the terrain with our estate team to understand parcel orientation, natural light and the shared architectural guidelines.",
       "items": [
         {
           "label": "Estate Land",
@@ -1251,67 +1251,67 @@ const en = {
         }
       ],
       "zonesLabel": "Planning Zones",
-      "countNote": "Exact parcel boundaries, land area measurements and permitted residential uses are confirmed exclusively through official estate documentation.",
+      "countNote": "Exact parcel boundaries, land area measurements and permitted residential uses are confirmed directly through official estate documentation.",
       "cta": "EXPLORE MASTERPLAN"
     },
     "guidelines": {
       "eyebrow": "LAND & BUILDING GUIDELINES",
-      "title": "Measured Parameters & Design Review.",
-      "lead": "Key dimensional baselines and review conditions governing private home construction across The Creston Hill, as set out in the estate house rules.",
+      "title": "Thoughtful Guidelines, Quiet Freedom.",
+      "lead": "Measured architectural principles designed to keep every horizon open and every home in quiet conversation with the valley.",
       "metrics": [
         {
           "label": "TIMEFRAME",
           "value": "3 YEARS",
-          "summary": "Construction commencement following title transfer.",
+          "summary": "Commencing construction after title transfer.",
           "note": "Owners begin building within three years of title transfer."
         },
         {
           "label": "MAXIMUM HEIGHT",
           "value": "12 METRES",
-          "summary": "Maximum building height permitted.",
+          "summary": "Keeping every home below the valley canopy.",
           "note": "Measured from the road level in front of the plot to the top of the roof."
         },
         {
           "label": "SITE COVERAGE",
           "value": "50 : 50",
-          "summary": "Built footprint to open space ratio.",
+          "summary": "Balanced footprint and open green space.",
           "note": "Ratio of built area to open space on the plot."
         },
         {
           "label": "EAVE SETBACK",
           "value": "4 METRES",
-          "summary": "Minimum roof-eave setback from plot boundary.",
+          "summary": "Generous breathing room on every side.",
           "note": "Clearance on all sides, measured from the roof eaves."
         }
       ],
       "review": {
         "eyebrow": "DESIGN REVIEW",
-        "title": "Architectural Governance & Unified Theme.",
-        "lead": "Every residence is commissioned independently by the landowner, and each design is reviewed to ensure it sits within the estate's American Contemporary character.",
+        "title": "Stewardship of a Shared Valley.",
+        "lead": "Every residence is commissioned independently with your chosen architect, and reviewed quietly so each home enriches the valley’s American Contemporary character.",
         "items": [
           {
-            "title": "Pre-Construction Submission",
-            "text": "Architectural drawings must be submitted to The Creston Hill for design review prior to commencing construction."
+            "title": "Review Before Building",
+            "text": "Architectural drawings are shared with The Creston Hill for design review prior to commencing construction."
           },
           {
-            "title": "15-Day Review Turnaround",
-            "text": "Design review takes no more than 15 days."
+            "title": "Fifteen Days to Review",
+            "text": "Design review is completed within 15 days."
           },
           {
-            "title": "Independent Contractor Appointment",
-            "text": "Every residence is designed and constructed in accordance with the estate's unified American Contemporary theme and design review."
+            "title": "Your Chosen Team",
+            "text": "Landowners appoint their own architect, engineer and builder, working within the estate’s unified American Contemporary language."
           },
           {
-            "title": "Estate Construction Regulations",
-            "text": "All building works must comply with the official estate construction regulations."
+            "title": "Care During Construction",
+            "text": "All building works follow the estate’s construction guidelines so the valley’s calm and lanes remain undisturbed."
           },
           {
             "title": "American Contemporary",
-            "text": "Owners are free in their design, provided the home reads as part of the valley's American Contemporary character, with materials and colours that harmonise with the estate concept."
+            "text": "Within this shared language, your home is entirely your own—crafted in honest materials and quiet tones that belong naturally to Khao Yai."
           }
         ]
       },
-      "footnote": "All numerical limits, measurement baselines and review conditions are governed by the official estate house rules and construction regulations shared during private consultation."
+      "footnote": "All numerical parameters, measurement baselines and review conditions follow the official estate house rules and construction regulations shared during private consultation."
     },
     "verify": {
       "eyebrow": "PARCEL CONSULTATION",

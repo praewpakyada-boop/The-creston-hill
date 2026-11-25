@@ -2,11 +2,10 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import { useOverlayHeader } from "@/components/HeaderTone";
 import AerialExplorer, { DESTINATIONS } from "@/components/AerialExplorer";
-import { EditableMediaElement, EmptySlotAdminPlaceholder, VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
-import Img from "@/components/Img";
+import { EditableMediaElement, EmptySlotAdminPlaceholder } from "@/components/media/EditableMedia";
 import { ImageReveal, Reveal } from "@/components/motion";
+import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import { IMG } from "@/data/estate";
 
 const MASTERPLAN_HERO_POSTER = IMG.lakeside;
@@ -16,12 +15,9 @@ export default function Masterplan() {
   const { resolveSlot, visualEditMode } = useMedia();
   const isThai = lang === "th";
   const m = t.masterplan;
-  const heroMedia = resolveSlot("masterplan.hero", lang, { src: MASTERPLAN_HERO_POSTER });
   const consultMedia = resolveSlot("masterplan.consultation", lang, { src: "/assets/creston-i-exterior.jpg", alt: m.archive.title });
   const [params, setParams] = useSearchParams();
   const view = DESTINATIONS.some((d) => d.key === params.get("view")) ? params.get("view") : "overview";
-
-  useOverlayHeader("light");
 
   const visibleHighlights = (m.highlights || []).filter(
     (item) => item && item.confirmed === true && Boolean(item.title) && Boolean(item.text),
@@ -42,111 +38,33 @@ export default function Masterplan() {
   const select = (key) => setParams(key === "overview" ? {} : { view: key }, { replace: true, preventScrollReset: true });
 
   return (
-    <div className="bg-[#F7F2EA]" data-testid="masterplan-page">
-      {/* Full-Bleed Valley Masterplan Hero (Verified unbranded drone aerial behind 100% transparent header) */}
-      <section
-        className="relative flex min-h-[88svh] items-end overflow-clip bg-[#4A3B34] text-[#F7F2EA]"
-        data-cursor-theme="dark"
-        data-testid="masterplan-hero"
-      >
-        {!heroMedia.empty && heroMedia.src && (
-          heroMedia.kind === "video" ? (
-            <video
-              key={heroMedia.src}
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster={heroMedia.poster || undefined}
-              style={buildCropStyle(heroMedia)}
-              className="absolute inset-0 h-full w-full object-cover"
-              data-testid="masterplan-hero-image"
-            >
-              <source src={heroMedia.src} type={heroMedia.mime || "video/mp4"} />
-            </video>
-          ) : (
-            <img
-              src={heroMedia.src}
-              alt={heroMedia.alt || ""}
-              aria-hidden="true"
-              style={buildCropStyle(heroMedia)}
-              className="absolute inset-0 h-full w-full object-cover object-center"
-              data-testid="masterplan-hero-image"
-            />
-          )
-        )}
-        <VisualSlotBadge slotId="masterplan.hero" empty={heroMedia.empty} position="bottom-right" />
+    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="masterplan-page">
+      {/* Unified Restored Full-Bleed Hero + Descriptor Strip matching all sibling editorial chapters */}
+      <FullBleedPhotoHero
+        slotId="masterplan.hero"
+        image={MASTERPLAN_HERO_POSTER}
+        alt={m.aerial.alt}
+        objectPosition="50% 45%"
+        eyebrow={m.hero.eyebrow}
+        lines={m.hero.lines}
+        lead={m.hero.lead}
+        primaryCta={{
+          label: m.hero.exploreCta,
+          href: "#aerial-explorer",
+          variant: "outline",
+          testid: "masterplan-hero-explore",
+        }}
+        secondaryCta={{
+          label: isThai ? "นัดหมายเข้าชม →" : "PRIVATE VIEWING →",
+          to: "/enquiry?interest=land",
+          variant: "solid",
+          testid: "masterplan-hero-enquire",
+        }}
+        headerTone="light"
+        testid="masterplan-hero"
+      />
 
-        {/* Overlay: Legibility radial gradient anchored bottom-left */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 65% 78% at 0% 85%, rgba(18,14,10,0.68) 0%, rgba(18,14,10,0.34) 52%, transparent 82%)",
-          }}
-        />
-
-        {/* Foreground Content: Bottom-Left Editorial Block + Bottom-Right Spatial Caption */}
-        <div className="container-editorial relative z-10 flex w-full flex-col justify-end pb-12 pt-36 lg:pb-16">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            {/* Bottom-Left Block */}
-            <div className="max-w-[740px] text-left">
-              <p
-                className={`font-editorial-sans text-[11px] font-medium text-[#F7F2EA]/90 ${
-                  isThai ? "tracking-normal" : "uppercase tracking-[0.22em]"
-                }`}
-                data-testid="masterplan-map-note"
-              >
-                {m.hero.eyebrow}
-              </p>
-
-              <h1
-                className={`mt-4 font-display font-light text-[#F7F2EA] ${
-                  isThai
-                    ? "text-[clamp(28px,3.8vw,52px)] leading-[1.35] tracking-normal"
-                    : "text-[clamp(34px,4.2vw,62px)] leading-[1.08] tracking-[-0.015em]"
-                }`}
-                style={{ textShadow: "0 1px 14px rgba(18,14,10,0.28)" }}
-              >
-                {m.hero.lines.map((line, i) => (
-                  <span key={i} className="block md:whitespace-nowrap">
-                    {line}
-                  </span>
-                ))}
-              </h1>
-
-              <p
-                className={`mt-5 max-w-[48ch] font-editorial-sans text-[16px] font-normal leading-[1.65] text-[#F7F2EA]/92 sm:text-[17px] ${
-                  isThai ? "tracking-normal" : ""
-                }`}
-              >
-                {m.hero.lead}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-7">
-                <a
-                  href="#aerial-explorer"
-                  className={`inline-flex min-h-[48px] items-center font-editorial-sans text-[11.5px] font-medium text-[#F7F2EA] underline decoration-[#F7F2EA]/45 underline-offset-8 transition-opacity duration-200 hover:opacity-80 ${
-                    isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.2em]"
-                  }`}
-                >
-                  <span>{m.hero.exploreCta}</span>
-                </a>
-
-                <Link
-                  to={to("/enquiry?interest=land")}
-                  className={`inline-flex min-h-[48px] items-center justify-center border-0 bg-[#F7F2EA] px-8 font-editorial-sans text-[11.5px] font-medium text-[#4A3B34] transition-colors duration-200 hover:bg-[#EFE7DC] ${
-                    isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.2em]"
-                  }`}
-                >
-                  <span>{t.cta.enquire}</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <DescriptorStrip />
 
       {/* Masterplan Principles Band */}
       {visibleHighlights.length > 0 && (

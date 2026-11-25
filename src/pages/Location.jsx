@@ -56,7 +56,7 @@ export default function Location() {
             : "Mu Si, Pak Chong: close to Khao Yai’s forests, and within easy reach of Pak Chong town and Bangkok."
         }
         primaryCta={{
-          label: isThai ? "ขอเส้นทางส่วนตัว" : "REQUEST PRIVATE DIRECTIONS",
+          label: isThai ? "นัดหมายเข้าชมส่วนตัว" : "ARRANGE A PRIVATE VISIT",
           to: "/enquiry?interest=viewing",
           variant: "outline",
           testid: "location-hero-directions",
