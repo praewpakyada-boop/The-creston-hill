@@ -186,13 +186,13 @@ export default function HomeHero() {
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_40%]"
       />
 
-      {/* Directional dark espresso scrim — dark only where text sits, right half stays bright and unfiltered */}
+      {/* Independent left hero headline scrim (top header scrim removed — header is 100% transparent) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(90deg, rgba(28,22,18,0.78) 0%, rgba(28,22,18,0.55) 35%, rgba(28,22,18,0.10) 65%, rgba(28,22,18,0) 100%), linear-gradient(180deg, rgba(28,22,18,0.45) 0%, rgba(28,22,18,0) 22%)",
+            "linear-gradient(90deg, rgba(74,59,52,0.74) 0%, rgba(74,59,52,0.48) 34%, rgba(74,59,52,0.08) 64%, rgba(74,59,52,0) 100%)",
         }}
       />
 

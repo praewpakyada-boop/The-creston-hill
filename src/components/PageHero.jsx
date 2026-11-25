@@ -150,13 +150,13 @@ function ImagePageHero({ eyebrow, lines, lead, image, video, caption, children, 
             )}
           </video>
         )}
-        {/* Directional top (header legibility), left, and bottom canonical Dark Walnut scrim */}
+        {/* Independent bottom/left hero text contrast scrim (top header-visibility scrim removed) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(var(--dark-walnut-rgb), 0.62) 0%, rgba(var(--dark-walnut-rgb), 0.22) 18%, rgba(var(--dark-walnut-rgb), 0) 34%), linear-gradient(90deg, rgba(var(--dark-walnut-rgb), 0.72) 0%, rgba(var(--dark-walnut-rgb), 0.36) 44%, rgba(var(--dark-walnut-rgb), 0) 76%), linear-gradient(180deg, rgba(var(--dark-walnut-rgb), 0) 34%, rgba(var(--dark-walnut-rgb), 0.82) 100%)",
+              "linear-gradient(90deg, rgba(var(--dark-walnut-rgb), 0.68) 0%, rgba(var(--dark-walnut-rgb), 0.32) 42%, rgba(var(--dark-walnut-rgb), 0) 74%), linear-gradient(180deg, rgba(var(--dark-walnut-rgb), 0) 40%, rgba(var(--dark-walnut-rgb), 0.80) 100%)",
           }}
         />
       </motion.div>

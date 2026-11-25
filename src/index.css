@@ -78,12 +78,6 @@
     --warm-walnut: #5D4B43;
     --dark-walnut: #4A3B34;
     --dark-walnut-rgb: 74, 59, 52;
-    --header-overlay-scrim: linear-gradient(
-      180deg,
-      rgba(var(--dark-walnut-rgb), 0.86) 0%,
-      rgba(var(--dark-walnut-rgb), 0.80) 78%,
-      rgba(var(--dark-walnut-rgb), 0) 100%
-    );
     --charcoal: #4A3B34;
     --near-black: #4A3B34;
 
