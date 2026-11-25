@@ -1,9 +1,9 @@
-import authHandler from "./_media/handlers/auth";
-import stateHandler from "./_media/handlers/state";
-import uploadHandler from "./_media/handlers/upload";
-import uploadTokenHandler from "./_media/handlers/upload-token";
-import uploadCompleteHandler from "./_media/handlers/upload-complete";
-import assetHandler from "./_media/handlers/asset";
+import authHandler from "./_media/handlers/auth.js";
+import stateHandler from "./_media/handlers/state.js";
+import uploadHandler from "./_media/handlers/upload.js";
+import uploadTokenHandler from "./_media/handlers/upload-token.js";
+import uploadCompleteHandler from "./_media/handlers/upload-complete.js";
+import assetHandler from "./_media/handlers/asset.js";
 
 export const config = {
   api: {

@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { requireAdminSession } from "../lib/auth";
+import { requireAdminSession } from "../lib/auth.js";
 import {
   appendAudit,
   buildPublicAssetUrls,
@@ -11,7 +11,7 @@ import {
   writeStoreState,
   type GalleryItemEntry,
   type SlotAssignment,
-} from "../lib/store";
+} from "../lib/store.js";
 
 export default async function handler(req: any, res: any) {
   const storage = getStorageMode();

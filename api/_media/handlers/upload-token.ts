@@ -1,7 +1,7 @@
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
-import { requireAdminSession } from "../lib/auth";
-import { getStorageMode } from "../lib/store";
-import { MAX_VIDEO_BYTES } from "../lib/validate";
+import { requireAdminSession } from "../lib/auth.js";
+import { getStorageMode } from "../lib/store.js";
+import { MAX_VIDEO_BYTES } from "../lib/validate.js";
 
 export default async function handler(req: any, res: any) {
   res.setHeader("Cache-Control", "no-store");

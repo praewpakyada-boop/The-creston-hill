@@ -5,8 +5,8 @@ import {
   getAuthConfig,
   requireAdminSession,
   verifyAdminCredentials,
-} from "../lib/auth";
-import { appendAudit, getStorageMode, readStoreState, writeStoreState } from "../lib/store";
+} from "../lib/auth.js";
+import { appendAudit, getStorageMode, readStoreState, writeStoreState } from "../lib/store.js";
 
 export default async function handler(req: any, res: any) {
   res.setHeader("Cache-Control", "no-store");
