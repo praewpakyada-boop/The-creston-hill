@@ -210,7 +210,7 @@ export default function LandPlots() {
                   <li key={res.key} className="pl-4">
                     <Link
                       to={to(`/collections/${res.slug}`)}
-                      className={`inline-block font-editorial-sans text-[11px] font-normal text-[#81736A] transition-colors duration-300 hover:text-[#4A3B34] ${
+                      className={`inline-block font-editorial-sans text-[11px] font-normal text-[#625D58] transition-colors duration-300 hover:text-[#4A3B34] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A3B34] ${
                         isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.16em]"
                       }`}
                     >
@@ -273,7 +273,7 @@ export default function LandPlots() {
                 <Reveal delay={0.26}>
                   <a
                     href="#land-details"
-                    className="mt-8 inline-flex items-center justify-center bg-[#81736A] px-7 py-3.5 font-editorial-sans text-[13.5px] font-medium tracking-[0.12em] text-[#F7F2EA] transition-colors duration-300 hover:bg-[#6E6058]"
+                    className={`v4-cta-primary mt-8 ${isThai ? "tracking-normal" : "uppercase tracking-[0.15em]"}`}
                     data-testid="land-explore-cta"
                   >
                     <span>{ed.cta}</span>
@@ -293,7 +293,7 @@ export default function LandPlots() {
                       key={src}
                       type="button"
                       onClick={() => setLightboxImage({ src, caption: alt })}
-                      className="group relative aspect-[16/10] w-full overflow-hidden bg-[#D8D0C5] text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#4A3B34]"
+                      className="group relative aspect-[16/10] w-full overflow-hidden bg-[#D8D0C5] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A3B34]"
                       aria-label={alt}
                       data-testid={`land-strip-photo-${idx}`}
                     >
@@ -302,7 +302,7 @@ export default function LandPlots() {
                         alt={alt}
                         priority={idx < 2}
                         sizes="(min-width: 1024px) 22vw, 48vw"
-                        className="h-full w-full object-cover transition-transform duration-[1400ms] ease-estate group-hover:scale-[1.04]"
+                        className="h-full w-full object-cover contrast-[0.98] saturate-[0.94]"
                       />
                     </button>
                   );
@@ -370,24 +370,25 @@ export default function LandPlots() {
             <p className="lead mt-5">{l.guidelines.lead}</p>
           </Reveal>
 
-          <dl className="mt-14 grid grid-cols-1 border-t border-walnut/12 md:grid-cols-2 lg:grid-cols-4">
+          <dl className="mt-14 grid grid-cols-1 border-t border-[#D8D0C5] md:grid-cols-2 lg:grid-cols-4">
             {l.guidelines.metrics.map((metric, idx) => (
-              <Reveal
+              <div
                 key={metric.label}
-                delay={idx * 0.06}
-                className={`border-b border-walnut/12 py-8 text-left lg:border-b-0 lg:px-7 lg:py-10 ${
+                className={`border-b border-[#D8D0C5] py-8 text-left lg:border-b-0 lg:px-7 lg:py-10 ${
                   idx === 0 ? "lg:pl-0" : "lg:border-l"
                 } ${idx % 2 === 1 ? "md:border-l md:pl-8" : "md:pr-8 lg:pr-7"} ${
                   idx === l.guidelines.metrics.length - 1 ? "lg:pr-0" : ""
                 }`}
               >
-                <dt className="eyebrow">{metric.label}</dt>
-                <dd className="mt-4 font-display text-[36px] font-light leading-none tracking-[-0.01em] text-walnut tabular-nums sm:text-[42px]">
-                  {metric.value}
+                <dt className={isThai ? "v4-meta-th" : "v4-meta-en"}>{metric.label}</dt>
+                <dd className="mt-4">
+                  <span className="block font-display text-[36px] font-light leading-none tracking-[-0.01em] text-[#4A3B34] tabular-nums sm:text-[42px]">
+                    {metric.value}
+                  </span>
+                  <span className="mt-4 block text-[14.5px] leading-[1.65] text-[#4A3B34]">{metric.summary}</span>
+                  <span className="mt-2.5 block text-[13px] leading-[1.65] text-[#625D58]">{metric.note}</span>
                 </dd>
-                <p className="mt-4 text-[14.5px] leading-[1.65] text-walnut">{metric.summary}</p>
-                <p className="mt-2.5 text-[13px] leading-[1.65] text-walnut-muted">{metric.note}</p>
-              </Reveal>
+              </div>
             ))}
           </dl>
 
@@ -421,7 +422,7 @@ export default function LandPlots() {
                   </Reveal>
                 ))}
               </ol>
-              <p className="mt-6 border-l-2 border-[#B08F5E] pl-5 text-[13.5px] leading-relaxed text-[#5E5248]">
+              <p className="mt-6 border-l-2 border-[#C4AD8A] pl-5 text-[13.5px] leading-relaxed text-[#625D58]">
                 {l.guidelines.footnote}
               </p>
             </div>
@@ -429,24 +430,24 @@ export default function LandPlots() {
         </div>
       </section>
 
-      <section className="bg-ivory py-20 md:py-28" data-testid="land-verify">
-        <div className="container-x grid items-start gap-10 text-left lg:grid-cols-12 lg:gap-16">
+      <section className="v4-section-space bg-[#EFE7DC]" data-testid="land-verify">
+        <div className="container-editorial grid items-start gap-10 text-left lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
-            <p className="eyebrow">{l.verify.eyebrow}</p>
-            <h2 className="display-lg mt-6">{l.verify.title}</h2>
-            <p className="lead mt-6">{l.verify.body}</p>
+            <p className={isThai ? "v4-meta-th" : "v4-meta-en"}>{l.verify.eyebrow}</p>
+            <h2 className={`mt-6 text-[#4A3B34] ${isThai ? "v4-display-th" : "v4-display-en"}`}>{l.verify.title}</h2>
+            <p className="v4-body mt-6 text-[#5D4B43]">{l.verify.body}</p>
           </Reveal>
           <Reveal delay={0.12} className="lg:col-span-6 lg:col-start-7">
-            <ul className="border-t border-walnut/12">
+            <ul className="border-t border-[#D8D0C5]">
               {l.verify.items.map((item) => (
-                <li key={item} className="border-b border-walnut/12 py-4 text-[15px] leading-relaxed text-walnut-soft">
+                <li key={item} className="border-b border-[#D8D0C5] py-4 text-[15px] leading-relaxed text-[#4A3B34]">
                   {item}
                 </li>
               ))}
             </ul>
             <Link
               to={to("/enquiry?interest=info")}
-              className="mt-10 inline-flex items-center justify-center bg-[#81736A] px-7 py-3.5 font-editorial-sans text-[13.5px] font-medium tracking-[0.12em] text-[#F7F2EA] transition-colors duration-300 hover:bg-[#6E6058]"
+              className={`v4-cta-primary mt-10 ${isThai ? "tracking-normal" : "uppercase tracking-[0.15em]"}`}
               data-testid="land-enquire-link"
             >
               <span>{t.cta.enquire}</span>

@@ -89,10 +89,10 @@ export default function ResidenceCard({
         </p>
 
         <div className="mt-2 flex items-baseline justify-between gap-4">
-          <h3 className="font-display text-[clamp(30px,3.2vw,42px)] font-light leading-[1.2] text-[#3E342C] transition-colors duration-300 group-hover:text-[#96763B]">
+          <h3 className="font-display text-[clamp(30px,3.2vw,42px)] font-light leading-[1.2] text-[#3E342C] transition-colors duration-300 group-hover:text-[#5D4B43]">
             {data.type}
           </h3>
-          <span className="font-display text-lg font-light tracking-[0.12em] text-[#96763B]">
+          <span className="font-display text-lg font-light tracking-[0.12em] text-[#625D58]">
             {residence.roman}
           </span>
         </div>
@@ -120,7 +120,7 @@ export default function ResidenceCard({
       </dl>
 
       {/* Gold-Bordered Non-Sales Reference Disclaimer */}
-      <p className="mt-4 border-l border-[#B08F5E] pl-3.5 font-editorial-sans text-[13.5px] leading-[1.7] text-[#6E6258]">
+      <p className="mt-4 border-l border-[#C4AD8A] pl-3.5 font-editorial-sans text-[13.5px] leading-[1.7] text-[#6E6258]">
         {t.residences.imageryNote}
       </p>
 

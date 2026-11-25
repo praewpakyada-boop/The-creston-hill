@@ -22,25 +22,25 @@ export default function Legacy() {
       <PageHero image={IMG.lake} headerInk="dark" eyebrow={l.hero.eyebrow} lines={l.hero.lines} lead={l.hero.lead} caption={t.home.vision.caption} testid="legacy-hero" />
 
       {/* Nature Sets the Rhythm. Architecture Answers. */}
-      <section className="container-x grid items-start gap-10 pt-20 pb-14 text-left md:pt-28 md:pb-16 lg:grid-cols-12 lg:gap-16" data-testid="legacy-philosophy">
+      <section className="container-editorial v4-section-space grid items-start gap-10 text-left lg:grid-cols-12 lg:gap-16" data-testid="legacy-philosophy">
         <Reveal className="lg:col-span-5">
-          <p className="eyebrow">{l.rhythm.eyebrow}</p>
-          <h2 className="display-lg mt-6">{l.rhythm.heading}</h2>
+          <p className={t.lang === "th" ? "v4-meta-th" : "v4-meta-en"}>{l.rhythm.eyebrow}</p>
+          <h2 className="display-lg mt-6 text-[#4A3B34]">{l.rhythm.heading}</h2>
         </Reveal>
         <Reveal delay={0.12} className="space-y-6 lg:col-span-6 lg:col-start-7">
-          <p className="lead">{l.rhythm.body}</p>
-          <p className="text-[15px] leading-[1.8] text-walnut-muted">{l.body2}</p>
+          <p className="v4-body text-[#4A3B34]">{l.rhythm.body}</p>
+          <p className="v4-body text-[#625D58]">{l.body2}</p>
         </Reveal>
       </section>
 
       {/* Three Pillars — Numbered Editorial Photo Strip (01 · 02 · 03) */}
-      <section className="legacy-pillars-section border-y border-[#D8D0C5] bg-[#EFE7DC]/65 py-16 md:py-24" data-testid="legacy-pillars">
-        <div className="container-x">
+      <section className="legacy-pillars-section v4-section-space border-y border-[#D8D0C5] bg-[#EFE7DC]" data-testid="legacy-pillars">
+        <div className="container-editorial">
           <ol className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-0">
             {l.pillars.map((pillar, i) => {
               const pillarImg = [
                 "/assets/estate-valley-sunset.jpg",
-                "/assets/creston-i-exterior.jpg",
+                "/assets/type-a-photo-exterior.webp",
                 "/assets/creston-iv-foyer.jpg",
               ][i];
               return (
@@ -52,7 +52,7 @@ export default function Legacy() {
                     i > 0 ? "border-t border-[#D8D0C5] pt-10 md:border-l md:border-t-0 md:pl-8 md:pt-0" : ""
                   } ${i < l.pillars.length - 1 ? "md:pr-8" : ""}`}
                 >
-                  <span className="font-display text-[32px] font-light leading-none text-[#96763B]">
+                  <span className="font-display text-[32px] font-light leading-none text-[#625D58]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {pillarImg && (
@@ -61,16 +61,16 @@ export default function Legacy() {
                         src={pillarImg}
                         alt={pillar.subhead}
                         sizes="(min-width: 768px) 30vw, 100vw"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover contrast-[0.98] saturate-[0.94]"
                       />
                     </div>
                   )}
-                  <p className="eyebrow mt-6 !text-[#7A5E2E]">{pillar.label}</p>
-                  <span aria-hidden="true" className="mt-3 block h-px w-8 bg-[#B08F5E]" />
-                  <h3 className="mt-4 font-display text-[25px] font-light leading-snug text-[#3E342C]">
+                  <p className="eyebrow mt-6 !text-[#625D58]">{pillar.label}</p>
+                  <span aria-hidden="true" className="mt-3 block h-px w-8 bg-[#C4AD8A]" />
+                  <h3 className="mt-4 font-display text-[25px] font-light leading-snug text-[#4A3B34]">
                     {pillar.subhead}
                   </h3>
-                  <p className="mt-3 text-[14.5px] leading-[1.8] text-[#5E5248]">{pillar.body}</p>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-[#5D4B43]">{pillar.body}</p>
                 </Reveal>
               );
             })}

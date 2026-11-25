@@ -7,7 +7,7 @@ import Img from "@/components/Img";
 import { ImageReveal, Reveal } from "@/components/motion";
 import { IMG } from "@/data/estate";
 
-const MASTERPLAN_HERO_POSTER = IMG.estateAerial;
+const MASTERPLAN_HERO_POSTER = IMG.lakeside;
 
 export default function Masterplan() {
   const { lang, t, to } = useLanguage();
@@ -16,7 +16,7 @@ export default function Masterplan() {
   const [params, setParams] = useSearchParams();
   const view = DESTINATIONS.some((d) => d.key === params.get("view")) ? params.get("view") : "overview";
 
-  useOverlayHeader("dark");
+  useOverlayHeader("light");
 
   const visibleHighlights = (m.highlights || []).filter(
     (item) => item && item.confirmed === true && Boolean(item.title) && Boolean(item.text),
@@ -36,7 +36,7 @@ export default function Masterplan() {
     <div className="bg-[#F7F2EA]" data-testid="masterplan-page">
       {/* Full-Bleed Valley Masterplan Hero (Verified unbranded drone aerial behind 100% transparent header) */}
       <section
-        className="relative flex min-h-[88svh] items-end overflow-hidden bg-[#4A3B34] text-[#F5F0E3]"
+        className="relative flex min-h-[88svh] items-end overflow-clip bg-[#4A3B34] text-[#F5F0E3]"
         data-testid="masterplan-hero"
       >
         <img
@@ -58,7 +58,7 @@ export default function Masterplan() {
         />
 
         {/* Foreground Content: Bottom-Left Editorial Block + Bottom-Right Spatial Caption */}
-        <div className="container-x relative z-10 flex w-full flex-col justify-end pb-12 pt-36 lg:pb-16">
+        <div className="container-editorial relative z-10 flex w-full flex-col justify-end pb-12 pt-36 lg:pb-16">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             {/* Bottom-Left Block */}
             <div className="max-w-[740px] text-left">
@@ -121,9 +121,9 @@ export default function Masterplan() {
       {/* Masterplan Principles Band */}
       {visibleHighlights.length > 0 && (
         <section className="border-y border-[#3B2A22]/15 bg-[#EFE8D8]/75 py-20 md:py-24" data-testid="masterplan-highlights">
-          <div className="container-x">
+          <div className="container-editorial">
             <Reveal className="max-w-2xl text-left">
-              <p className={`eyebrow !text-[#7A5E2E] ${isThai ? "!tracking-normal" : ""}`}>{m.highlightsEyebrow}</p>
+              <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>{m.highlightsEyebrow}</p>
               <h2 className="display-md mt-4 text-[#3B2A22]">{m.highlightsTitle}</h2>
             </Reveal>
             <ol className={`mt-10 grid grid-cols-1 border-t border-[#3B2A22]/15 ${highlightsColsClass}`}>
@@ -136,7 +136,7 @@ export default function Masterplan() {
                     i === 0 ? "md:pl-0" : "md:border-l"
                   } ${i === visibleHighlights.length - 1 ? "md:pr-0" : ""}`}
                 >
-                  <span className="font-display text-sm text-[#7A5E2E]">{["I", "II", "III"][i] || String(i + 1)}</span>
+                  <span className="font-display text-sm text-[#625D58]">{["I", "II", "III"][i] || String(i + 1)}</span>
                   <h3 className="mt-4 font-display text-[26px] font-normal leading-snug text-[#3B2A22]">{item.title}</h3>
                   <p className="mt-3 text-[15px] leading-[1.75] text-[#5A4A40]">{item.text}</p>
                 </Reveal>
@@ -147,9 +147,9 @@ export default function Masterplan() {
       )}
 
       {/* The Valley Estate Aerial Explorer */}
-      <section id="aerial-explorer" className="container-x py-20 md:py-28" data-testid="masterplan-destination">
+      <section id="aerial-explorer" className="container-editorial py-20 md:py-28" data-testid="masterplan-destination">
         <Reveal className="mb-10 max-w-2xl text-left">
-          <p className={`eyebrow !text-[#7A5E2E] ${isThai ? "!tracking-normal" : ""}`}>{m.aerial.eyebrow}</p>
+          <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>{m.aerial.eyebrow}</p>
           <h2 className="display-md mt-4 text-[#3B2A22]">{m.aerial.title}</h2>
         </Reveal>
         <Reveal delay={0.08}>
@@ -174,8 +174,8 @@ export default function Masterplan() {
 
           <div className="flex items-center px-6 py-16 text-left sm:px-10 lg:px-16 lg:py-24">
             <Reveal className="max-w-md">
-              <p className={`eyebrow !text-[#7A5E2E] ${isThai ? "!tracking-normal" : ""}`}>{m.archive.eyebrow}</p>
-              <div className="mt-4 h-[1px] w-10 bg-[#96763B]" aria-hidden="true" />
+              <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>{m.archive.eyebrow}</p>
+              <div className="mt-4 h-[1px] w-10 bg-[#C4AD8A]" aria-hidden="true" />
               <h2 className="display-md mt-6 text-[#3B2A22]">{m.archive.title}</h2>
               <p className="lead mt-5 text-[#4A3A31]">{m.archive.text}</p>
               <Link

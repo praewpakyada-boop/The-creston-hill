@@ -55,17 +55,13 @@ export default function Enquiry() {
         </div>
 
         {/* Left Copy + Form Column */}
-        <div className="container-x relative z-10 pb-14 pt-[124px] text-left lg:pb-20 lg:pt-[144px]">
+        <div className="container-editorial relative z-10 pb-14 pt-[124px] text-left lg:pb-20 lg:pt-[144px]">
           <div className="w-full max-w-[500px]" data-testid="contact-hero">
             <div className="flex items-center gap-3.5">
-              <p
-                className={`font-editorial-sans text-[14px] font-medium text-[#4A3B34] ${
-                  isThai ? "tracking-normal" : "uppercase tracking-[0.22em]"
-                }`}
-              >
+              <p className={isThai ? "v4-meta-th" : "v4-meta-en"}>
                 {c.hero.eyebrow}
               </p>
-              <span aria-hidden="true" className="block h-px w-10 bg-[#96763B]" />
+              <span aria-hidden="true" className="block h-px w-10 bg-[#C4AD8A]" />
             </div>
 
             <h1

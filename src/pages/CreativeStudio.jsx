@@ -297,7 +297,7 @@ export default function CreativeStudio() {
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#4A3B34]/15 pb-5">
           <div className="text-left">
             <div className="flex items-center gap-3">
-              <p className="font-editorial-sans text-[11px] font-medium uppercase tracking-[0.22em] text-[#7A5E2E]">
+              <p className="font-editorial-sans text-[11px] font-medium uppercase tracking-[0.22em] text-[#625D58]">
                 THE CRESTON HILL · CREATIVE STUDIO
               </p>
               <span className="inline-flex items-center gap-1.5 border border-[#4A3B34]/15 bg-[#EFE7DC] px-2.5 py-0.5 font-editorial-sans text-[10.5px] font-medium text-[#3B2A22]">
@@ -348,7 +348,7 @@ export default function CreativeStudio() {
           <div className="flex flex-col border border-[#4A3B34]/15 bg-[#FBF8F4] lg:col-span-7">
             <div className="flex items-center justify-between border-b border-[#4A3B34]/12 px-5 py-3">
               <div className="flex items-center gap-2 text-left">
-                <ActiveIcon className="h-4 w-4 text-[#96763B]" strokeWidth={1.6} />
+                <ActiveIcon className="h-4 w-4 text-[#625D58]" strokeWidth={1.6} />
                 <span className="font-editorial-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#4A3B34]">
                   {current.badge}
                 </span>
@@ -449,7 +449,7 @@ export default function CreativeStudio() {
                             onClick={() => setLrState((prev) => ({ ...prev, selectedPhoto: photo }))}
                             className={`group relative aspect-[4/3] overflow-hidden border transition-all ${
                               isSelected
-                                ? "border-[#96763B] ring-1 ring-[#96763B]"
+                                ? "border-[#C4AD8A] ring-1 ring-[#C4AD8A]"
                                 : "border-[#4A3B34]/15 opacity-80 hover:opacity-100"
                             }`}
                             title={photo.name}
@@ -484,7 +484,7 @@ export default function CreativeStudio() {
                 <>
                   <div className="mb-2 flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 font-editorial-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#625D58]">
-                      <ImageIcon className="h-3.5 w-3.5 text-[#96763B]" />
+                      <ImageIcon className="h-3.5 w-3.5 text-[#625D58]" />
                       Estate Media Library
                     </span>
                     <span className="font-editorial-sans text-[11px] text-[#625D58]">
@@ -499,7 +499,7 @@ export default function CreativeStudio() {
                         onClick={() => setSelectedAsset(idx)}
                         className={`group relative aspect-[4/3] overflow-hidden border transition-all ${
                           selectedAsset === idx
-                            ? "border-[#96763B] ring-1 ring-[#96763B]"
+                            ? "border-[#C4AD8A] ring-1 ring-[#C4AD8A]"
                             : "border-[#4A3B34]/15 opacity-75 hover:opacity-100"
                         }`}
                         title={asset.name}
@@ -516,7 +516,7 @@ export default function CreativeStudio() {
           {/* Right Controls & Specifications Panel (5 cols) */}
           <div className="flex flex-col justify-between border border-[#4A3B34]/15 bg-[#FBF8F4] p-6 text-left lg:col-span-5">
             <div>
-              <p className="font-editorial-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#96763B]">
+              <p className="font-editorial-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#625D58]">
                 {current.badge}
               </p>
               <h2 className="mt-2 font-display text-[28px] font-normal leading-tight text-[#3B2A22]">
@@ -546,7 +546,7 @@ export default function CreativeStudio() {
                     key={item}
                     className="flex items-start gap-2.5 font-editorial-sans text-[13px] leading-[1.55] text-[#4A3B34]/90"
                   >
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#96763B]" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C4AD8A]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -591,7 +591,7 @@ export default function CreativeStudio() {
               </div>
 
               {statusMessage && (
-                <p className="border-l-2 border-[#96763B] bg-[#EFE7DC]/70 px-3 py-2 font-editorial-sans text-[12px] text-[#3B2A22]">
+                <p className="border-l-2 border-[#C4AD8A] bg-[#EFE7DC]/70 px-3 py-2 font-editorial-sans text-[12px] text-[#3B2A22]">
                   {statusMessage}
                 </p>
               )}

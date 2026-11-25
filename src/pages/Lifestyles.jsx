@@ -104,7 +104,7 @@ export default function Lifestyles() {
                 >
                   {c.eyebrow}
                 </p>
-                <span aria-hidden="true" className="block h-px w-10 bg-[#96763B]" />
+                <span aria-hidden="true" className="block h-px w-10 bg-[#C4AD8A]" />
               </div>
 
               <h1
@@ -184,11 +184,11 @@ export default function Lifestyles() {
         </div>
       </section>
 
-      <div className="container-x">
+      <div className="container-editorial">
         {/* Editorial Intro: Days Set by the Valley's Light */}
         <section className="grid items-end gap-8 border-b border-[#4A3B34]/12 py-20 text-left md:grid-cols-12 md:py-28">
           <Reveal className="md:col-span-6">
-            <span aria-hidden="true" className="mb-7 block h-px w-10 bg-[#96763B]" />
+            <span aria-hidden="true" className="mb-7 block h-px w-10 bg-[#C4AD8A]" />
             <h2
               className={`font-display font-light text-[#3B2A22] ${
                 isThai
@@ -221,8 +221,8 @@ export default function Lifestyles() {
                   }}
                   type="button"
                   onClick={() => openLightbox(idx)}
-                  aria-label={`${lb.openImage}: ${moment.title}`}
-                  className="group block w-full cursor-zoom-in text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#96763B] focus-visible:outline-offset-4"
+                  aria-label={`${moment.no} ${moment.title} — ${lb.openImage}`}
+                  className="group block w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A3B34]"
                 >
                   <div className="relative aspect-[4/5] overflow-hidden bg-[#D8D0C5]">
                     {MOMENT_VIDEOS[idx] && !reducedMotion ? (
@@ -235,7 +235,7 @@ export default function Lifestyles() {
                         poster={MOMENT_VIDEOS[idx].poster}
                         aria-label={moment.alt}
                         style={{ objectPosition: MOMENT_VIDEOS[idx].pos }}
-                        className="h-full w-full object-cover transition-transform duration-[1100ms] ease-estate group-hover:scale-[1.03]"
+                        className="h-full w-full object-cover contrast-[0.98] saturate-[0.94]"
                       >
                         <source src={MOMENT_VIDEOS[idx].src} type="video/mp4" />
                       </video>
@@ -245,14 +245,14 @@ export default function Lifestyles() {
                         alt={moment.alt}
                         sizes="(min-width: 768px) 30vw, 100vw"
                         style={MOMENT_VIDEOS[idx] ? { objectPosition: MOMENT_VIDEOS[idx].pos } : undefined}
-                        className="h-full w-full object-cover transition-transform duration-[1100ms] ease-estate group-hover:scale-[1.03]"
+                        className="h-full w-full object-cover contrast-[0.98] saturate-[0.94]"
                       />
                     )}
-                    <span className="pointer-events-none absolute bottom-4 left-4 bg-[#2B211B]/55 px-2.5 py-1 font-display text-[13px] tracking-[0.14em] text-[#F5F0E3] backdrop-blur-sm">
+                    <span aria-hidden="true" className="pointer-events-none absolute bottom-4 left-4 bg-[#4A3B34]/75 px-2.5 py-1 font-display text-[13px] tracking-[0.14em] text-[#F7F2EA]">
                       {moment.no}
                     </span>
                   </div>
-                  <h3 className="mt-6 font-display text-[28px] font-normal leading-tight text-[#3B2A22] transition-opacity duration-200 group-hover:opacity-75">
+                  <h3 className="mt-6 font-display text-[28px] font-normal leading-tight text-[#4A3B34] transition-opacity duration-200 group-hover:opacity-75">
                     {moment.title}
                   </h3>
                   <span aria-hidden="true" className="my-3.5 block h-px w-8 bg-[#4A3B34]/25" />
@@ -277,7 +277,7 @@ export default function Lifestyles() {
                 >
                   {c.galleryEyebrow}
                 </p>
-                <span aria-hidden="true" className="block h-px w-10 bg-[#96763B]" />
+                <span aria-hidden="true" className="block h-px w-10 bg-[#C4AD8A]" />
               </div>
               <h2
                 className={`mt-4 font-display font-light text-[#3B2A22] ${
@@ -329,7 +329,7 @@ export default function Lifestyles() {
                     type="button"
                     onClick={() => openLightbox(globalIdx)}
                     aria-label={`${lb.openImage}: ${cap}`}
-                    className="block h-full w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#96763B] focus-visible:outline-offset-[-2px]"
+                    className="block h-full w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-[-2px]"
                   >
                     <Img
                       src={item.src}

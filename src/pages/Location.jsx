@@ -41,7 +41,7 @@ export default function Location() {
           aria-hidden="true"
         />
 
-        <div className="container-x relative z-[2] pb-16 pt-36 text-left md:pb-20 md:pt-44">
+        <div className="container-editorial relative z-[2] pb-16 pt-36 text-left md:pb-20 md:pt-44">
           <Reveal className="max-w-[640px] text-[#F5F0E3]">
             <p
               className="font-editorial-sans text-[12px] font-medium uppercase tracking-[0.26em] text-[#F5F0E3]"
@@ -97,9 +97,9 @@ export default function Location() {
 
       {/* REGION — เชิงเขาใหญ่ */}
       <section className="border-b border-[#3B2A22]/15 bg-[#EFE8D8]/60 py-20 md:py-24" data-testid="location-region">
-        <div className="container-x text-left">
+        <div className="container-editorial text-left">
           <Reveal className="max-w-2xl">
-            <p className="eyebrow !text-[#7A5E2E]">{region.eyebrow}</p>
+            <p className="eyebrow !text-[#625D58]">{region.eyebrow}</p>
             <h2 className="display-md mt-4 text-[#3B2A22]">{region.heading}</h2>
             <p className="lead mt-4 text-[#4A3A31]">{region.lead}</p>
           </Reveal>
@@ -114,7 +114,7 @@ export default function Location() {
                   i === 0 ? "md:pl-0" : "md:border-l"
                 } ${i === region.items.length - 1 ? "md:pr-0" : ""}`}
               >
-                <span className="font-display text-sm text-[#7A5E2E]">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-display text-sm text-[#625D58]">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 font-display text-[26px] font-normal leading-snug text-[#3B2A22]">{item.title}</h3>
                 <p className="mt-3 text-[15px] leading-[1.8] text-[#5A4A40]">{item.text}</p>
               </Reveal>
@@ -124,9 +124,9 @@ export default function Location() {
       </section>
 
       {/* GETTING HERE — Interactive Map, Travel Time Table & Address */}
-      <section id="getting-here" className="container-x scroll-mt-24 py-20 md:py-28" data-testid="location-map">
+      <section id="getting-here" className="container-editorial scroll-mt-24 py-20 md:py-28" data-testid="location-map">
         <Reveal className="max-w-3xl text-left">
-          <p className="eyebrow !text-[#7A5E2E]">{gettingHere.eyebrow}</p>
+          <p className="eyebrow !text-[#625D58]">{gettingHere.eyebrow}</p>
           <h2 className="display-md mt-4 text-[#3B2A22]">{gettingHere.heading}</h2>
           <p className="lead mt-4 text-[#4A3A31]">{gettingHere.lead}</p>
         </Reveal>
@@ -146,7 +146,7 @@ export default function Location() {
           <div className="overflow-x-auto border-t border-[#3B2A22]/20" data-testid="location-travel-table">
             <table className="w-full border-collapse text-left font-editorial-sans">
               <thead>
-                <tr className="border-b border-[#3B2A22]/15 text-[12px] font-medium text-[#7A5E2E]">
+                <tr className="border-b border-[#3B2A22]/15 text-[12px] font-medium text-[#625D58]">
                   <th className={`py-4 pr-6 font-medium ${isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"}`}>
                     {gettingHere.tableHeaders.destination}
                   </th>
@@ -177,13 +177,13 @@ export default function Location() {
         {/* Address & Google Maps Navigation Strip */}
         <Reveal delay={0.16} className="mt-14 grid gap-8 border-t border-[#3B2A22]/15 pt-10 text-left md:grid-cols-12 md:items-start">
           <div className="md:col-span-7">
-            <p className={`eyebrow !text-[#7A5E2E] ${isThai ? "!tracking-normal" : ""}`}>{gettingHere.addressHeading}</p>
+            <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>{gettingHere.addressHeading}</p>
             <p className="mt-3 whitespace-pre-line font-display text-[24px] font-normal leading-[1.45] text-[#3B2A22]" data-testid="location-address">
               {l.addressDetail}
             </p>
           </div>
           <div className="md:col-span-5">
-            <p className={`eyebrow !text-[#7A5E2E] ${isThai ? "!tracking-normal" : ""}`}>{gettingHere.directionsHeading}</p>
+            <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>{gettingHere.directionsHeading}</p>
             <div className="mt-4">
               <a
                 href={CONTACT.googleMaps}

@@ -141,8 +141,8 @@ export function AsymmetricEditorialSplit({
 
 /**
  * Layout 02 — Reversed Asymmetric Editorial Split (Master 02)
- * 42% (5/12 cols) authentic photography left / 58% (7/12 cols) Warm Ivory editorial narrative right.
- * Asymmetric 5/7 proportion keeps the centered transparent header logo cleanly over Warm Ivory when scrolled.
+ * Padded Warm Ivory monograph frame (.v4-section-space + .container-editorial) keeps scrolled
+ * transparent navigation over calm Warm Ivory while framing the square-edged photograph on the left (5/12).
  */
 export function ReversedEditorialSplit({
   id,
@@ -162,64 +162,74 @@ export function ReversedEditorialSplit({
   return (
     <section
       id={id}
-      className="scroll-mt-24 border-y border-[#D8D0C5] bg-[#EFE7DC] text-[#4A3B34]"
+      className="v4-section-space scroll-mt-24 border-y border-[#D8D0C5] bg-[#EFE7DC] text-[#4A3B34]"
       data-testid={testid}
       data-v4-layout="02-reversed-split"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Left 42% (5/12 cols): Square-edged authentic project photograph */}
-        <EditorialReveal className="relative min-h-[44svh] bg-[#D8D0C5] lg:col-span-5 lg:min-h-[680px]">
-          <Img
-            src={imageSrc}
-            alt={imageAlt}
-            sizes="(min-width: 1024px) 42vw, 100vw"
-            style={{ objectPosition: imagePosition }}
-            className="h-full w-full object-cover contrast-[0.98] saturate-[0.94]"
-          />
-          {imageCaption && (
-            <p className="sr-only">{imageCaption}</p>
-          )}
-        </EditorialReveal>
-
-        {/* Right 58% (7/12 cols): Editorial narrative on Warm Ivory */}
-        <div className="flex items-center px-6 py-16 text-left sm:px-10 md:px-14 lg:col-span-7 lg:px-16 lg:py-24 xl:px-24">
-          <EditorialReveal className="max-w-[34rem]">
-            <p className={isThai ? "v4-meta-th" : "v4-meta-en"}>{eyebrow}</p>
-            <h2 className={`mt-6 text-[#4A3B34] ${isThai ? "v4-display-th" : "v4-display-en"}`}>
-              {heading}
-            </h2>
-            <span aria-hidden="true" className="mt-8 block h-px w-10 bg-[#C4AD8A]" />
-            <p className="v4-body mt-7 text-[#4A3B34]">{body}</p>
-            {quote && (
-              <blockquote
-                className={`mt-8 border-l border-[#C4AD8A] pl-5 text-[#5D4B43] ${
-                  isThai ? "v4-subhead-th not-italic" : "v4-subhead-en italic"
-                }`}
-              >
-                {quote}
-              </blockquote>
-            )}
-            <div className="mt-10 flex flex-wrap items-center gap-8">
-              {cta && (
-                <Link
-                  to={cta.to}
-                  className={`v4-cta-link ${isThai ? "tracking-normal" : "uppercase tracking-[0.15em]"}`}
-                  data-testid={cta.testid}
-                >
-                  {cta.label}
-                </Link>
-              )}
-              {secondaryCta && (
-                <Link
-                  to={secondaryCta.to}
-                  className={`v4-cta-link ${isThai ? "tracking-normal" : "uppercase tracking-[0.15em]"}`}
-                  data-testid={secondaryCta.testid}
-                >
-                  {secondaryCta.label}
-                </Link>
-              )}
+      <div className="container-editorial">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16 xl:gap-20">
+          {/* Left 42% (5/12 cols): Framed square-edged authentic project photograph */}
+          <EditorialReveal as="figure" className="lg:col-span-5">
+            <div className="aspect-[4/5] w-full overflow-hidden bg-[#D8D0C5] sm:aspect-[4/3] lg:aspect-[4/5]">
+              <Img
+                src={imageSrc}
+                alt={imageAlt}
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                style={{ objectPosition: imagePosition }}
+                className="h-full w-full object-cover contrast-[0.98] saturate-[0.94]"
+              />
             </div>
+            {imageCaption && (
+              <figcaption className={`mt-3 text-left ${isThai ? "v4-meta-th" : "v4-meta-en"}`}>
+                {imageCaption}
+              </figcaption>
+            )}
           </EditorialReveal>
+
+          {/* Right 58% (7/12 cols): Editorial narrative on Warm Ivory */}
+          <div className="text-left lg:col-span-7 lg:pl-4">
+            <EditorialReveal className="max-w-[38rem]">
+              <p className={isThai ? "v4-meta-th" : "v4-meta-en"}>{eyebrow}</p>
+              <h2 className={`mt-6 text-[#4A3B34] ${isThai ? "v4-display-th" : "v4-display-en"}`}>
+                {heading}
+              </h2>
+              <span aria-hidden="true" className="mt-8 block h-px w-10 bg-[#C4AD8A]" />
+              <p className="v4-body mt-7 text-[#4A3B34]">{body}</p>
+              {quote && (
+                <blockquote
+                  className={`mt-8 border-l border-[#C4AD8A] pl-5 text-[#5D4B43] ${
+                    isThai ? "v4-subhead-th not-italic" : "v4-subhead-en italic"
+                  }`}
+                >
+                  {quote}
+                </blockquote>
+              )}
+              <div className="mt-10 flex flex-wrap items-center gap-8">
+                {cta && (
+                  <Link
+                    to={cta.to}
+                    className={
+                      cta.variant === "primary"
+                        ? `v4-cta-primary ${isThai ? "tracking-normal" : "uppercase tracking-[0.15em]"}`
+                        : `v4-cta-link ${isThai ? "tracking-normal" : "uppercase tracking-[0.15em]"}`
+                    }
+                    data-testid={cta.testid}
+                  >
+                    {cta.label}
+                  </Link>
+                )}
+                {secondaryCta && (
+                  <Link
+                    to={secondaryCta.to}
+                    className={`v4-cta-link ${isThai ? "tracking-normal" : "uppercase tracking-[0.15em]"}`}
+                    data-testid={secondaryCta.testid}
+                  >
+                    {secondaryCta.label}
+                  </Link>
+                )}
+              </div>
+            </EditorialReveal>
+          </div>
         </div>
       </div>
     </section>
@@ -551,8 +561,8 @@ export function TypographicStatement({
 
 /**
  * Layout 06 — Image-Led Closing Composition (Master 06 — Private Viewing)
- * Asymmetric 5/7 split keeps centered transparent header logo cleanly over Warm Ivory when scrolled,
- * transitioning directly into the existing Dark Walnut Corporate Footer.
+ * Padded Warm Ivory monograph frame keeps scrolled transparent header over pure Warm Ivory,
+ * transitioning cleanly into the existing Dark Walnut Corporate Footer.
  */
 export function ClosingComposition({
   id,
@@ -569,43 +579,47 @@ export function ClosingComposition({
   return (
     <section
       id={id}
-      className="bg-[#EFE7DC] text-[#4A3B34]"
+      className="v4-section-space bg-[#EFE7DC] text-[#4A3B34]"
       data-testid={testid}
       data-v4-layout="06-closing-composition"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12">
-        <EditorialReveal className="relative min-h-[42svh] bg-[#D8D0C5] lg:col-span-5 lg:min-h-[600px]">
-          <Img
-            src={imageSrc}
-            alt={imageAlt}
-            sizes="(min-width: 1024px) 42vw, 100vw"
-            className="h-full w-full object-cover object-center contrast-[0.98] saturate-[0.94]"
-          />
-        </EditorialReveal>
-
-        <div className="flex items-center px-6 py-16 text-left sm:px-10 md:px-14 lg:col-span-7 lg:px-16 lg:py-24 xl:px-24">
-          <EditorialReveal className="max-w-[34rem]">
-            <p className={isThai ? "v4-meta-th" : "v4-meta-en"}>{eyebrow}</p>
-            <h2 className={`mt-6 text-[#4A3B34] ${isThai ? "v4-display-th" : "v4-display-en"}`}>
-              {heading}
-            </h2>
-            <span aria-hidden="true" className="mt-8 block h-px w-10 bg-[#C4AD8A]" />
-            <p className="v4-body mt-7 text-[#5D4B43]">{body}</p>
-            {cta && (
-              <div className="mt-10">
-                <Link
-                  to={cta.to}
-                  className={`v4-cta-primary ${isThai ? "tracking-normal" : "uppercase tracking-[0.15em]"}`}
-                  data-testid={cta.testid}
-                >
-                  {cta.label}
-                </Link>
-              </div>
-            )}
-            {advisoryNote && (
-              <p className={`mt-7 ${isThai ? "v4-meta-th" : "v4-meta-en"}`}>{advisoryNote}</p>
-            )}
+      <div className="container-editorial">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16 xl:gap-20">
+          <EditorialReveal as="figure" className="lg:col-span-5">
+            <div className="aspect-[16/10] w-full overflow-hidden bg-[#D8D0C5] lg:aspect-[5/4]">
+              <Img
+                src={imageSrc}
+                alt={imageAlt}
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                className="h-full w-full object-cover object-center contrast-[0.98] saturate-[0.94]"
+              />
+            </div>
           </EditorialReveal>
+
+          <div className="text-left lg:col-span-7 lg:pl-4">
+            <EditorialReveal className="max-w-[36rem]">
+              <p className={isThai ? "v4-meta-th" : "v4-meta-en"}>{eyebrow}</p>
+              <h2 className={`mt-6 text-[#4A3B34] ${isThai ? "v4-display-th" : "v4-display-en"}`}>
+                {heading}
+              </h2>
+              <span aria-hidden="true" className="mt-8 block h-px w-10 bg-[#C4AD8A]" />
+              <p className="v4-body mt-7 text-[#5D4B43]">{body}</p>
+              {cta && (
+                <div className="mt-10">
+                  <Link
+                    to={cta.to}
+                    className={`v4-cta-primary ${isThai ? "tracking-normal" : "uppercase tracking-[0.15em]"}`}
+                    data-testid={cta.testid}
+                  >
+                    {cta.label}
+                  </Link>
+                </div>
+              )}
+              {advisoryNote && (
+                <p className={`mt-7 ${isThai ? "v4-meta-th" : "v4-meta-en"}`}>{advisoryNote}</p>
+              )}
+            </EditorialReveal>
+          </div>
         </div>
       </div>
     </section>

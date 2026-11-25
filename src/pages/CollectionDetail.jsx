@@ -31,7 +31,7 @@ function GalleryPlate({
           alt={caption}
           sizes={sizes}
           style={objectPosition ? { objectPosition } : undefined}
-          className={`${aspect} w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]`}
+          className={`${aspect} w-full object-cover contrast-[0.98] saturate-[0.94]`}
         />
         <span
           aria-hidden="true"
@@ -139,7 +139,7 @@ export default function ResidenceDetail() {
         />
 
         <div
-          className="container-x relative z-10 flex w-full flex-col justify-end pb-14 pt-40 text-left md:flex-row md:items-end md:justify-between md:pb-20"
+          className="container-editorial relative z-10 flex w-full flex-col justify-end pb-14 pt-40 text-left md:flex-row md:items-end md:justify-between md:pb-20"
           style={{ textShadow: "0 2px 18px rgba(16, 11, 8, 0.42)" }}
         >
           <Reveal className="max-w-3xl">
@@ -172,17 +172,17 @@ export default function ResidenceDetail() {
         </div>
       </section>
 
-      {/* 2. NARRATIVE — 40% Editorial Copy with +40% Whitespace (Huge Serif Headline + Tiny Sans Metadata) */}
+      {/* 2. NARRATIVE — Architectural Editorial Copy with Generous Whitespace */}
       <section
-        className="border-b border-[#E2D8CC] py-28 md:py-40"
+        className="v4-section-space border-b border-[#D8D0C5]"
         data-testid={`residence-${residence.key}-introduction`}
       >
-        <div className="container-x text-left">
+        <div className="container-editorial text-left">
           <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-20">
             <Reveal className="lg:col-span-5">
-              <p className="eyebrow">{r.introEyebrow}</p>
-              <h2 className="display-lg mt-5 text-[#2B2927]">{r.introHeading}</h2>
-              <span aria-hidden="true" className="mt-8 block h-px w-10 bg-[#B08F5E]" />
+              <p className={isThai ? "v4-meta-th" : "v4-meta-en"}>{r.introEyebrow}</p>
+              <h2 className={`mt-5 text-[#4A3B34] ${isThai ? "v4-display-th" : "v4-display-en"}`}>{r.introHeading}</h2>
+              <span aria-hidden="true" className="mt-8 block h-px w-10 bg-[#C4AD8A]" />
             </Reveal>
 
             <Reveal
@@ -214,9 +214,9 @@ export default function ResidenceDetail() {
                     key={item.title}
                     delay={idx * 0.06}
                     y={14}
-                    className="flex flex-col border-t border-[#B08F5E]/45 pt-6"
+                    className="flex flex-col border-t border-[#C4AD8A]/60 pt-6"
                   >
-                    <span className="font-editorial-sans text-[10.5px] tracking-[0.24em] text-[#96763B]">
+                    <span className="font-editorial-sans text-[10.5px] tracking-[0.24em] text-[#625D58]">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <h3 className="mt-4 font-display text-[24px] font-light leading-[1.22] text-[#2B2927]">
@@ -239,7 +239,7 @@ export default function ResidenceDetail() {
           className="border-b border-[#E2D8CC] py-28 md:py-40"
           data-testid={`residence-${residence.key}-photos`}
         >
-          <div className="container-x text-left">
+          <div className="container-editorial text-left">
             <Reveal className="flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-2xl">
                 <p className="eyebrow">{r.galleryEyebrow}</p>
@@ -283,7 +283,7 @@ export default function ResidenceDetail() {
         className="border-b border-[#E2D8CC] bg-[#EFE7DC]/40 py-28 md:py-36"
         data-testid={`residence-${residence.key}-facts`}
       >
-        <div className="container-x text-left">
+        <div className="container-editorial text-left">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <Reveal className="max-w-2xl">
               <p className="eyebrow">{r.infoEyebrow}</p>
@@ -319,7 +319,7 @@ export default function ResidenceDetail() {
           )}
 
           <p
-            className="mt-10 max-w-3xl border-l border-[#B08F5E] pl-5 font-editorial-sans text-[13.5px] leading-[1.85] text-[#5E5248]"
+            className="mt-10 max-w-3xl border-l border-[#C4AD8A] pl-5 font-editorial-sans text-[13.5px] leading-[1.85] text-[#5E5248]"
             data-testid="architectural-disclaimer"
           >
             {r.infoDisclaimer}
@@ -332,7 +332,7 @@ export default function ResidenceDetail() {
         className="border-b border-[#E2D8CC] py-28 md:py-36"
         data-testid={`residence-${residence.key}-related`}
       >
-        <div className="container-x text-left">
+        <div className="container-editorial text-left">
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">{r.relatedEyebrow}</p>
@@ -366,7 +366,7 @@ export default function ResidenceDetail() {
                         className="h-full w-full object-cover grayscale-[20%]"
                       />
                     </div>
-                    <p className="mt-5 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#96763B]">
+                    <p className="mt-5 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#625D58]">
                       {r.currentLabel}
                     </p>
                     <p className="mt-1.5 font-display text-[26px] font-light text-[#2B2927]">
@@ -394,7 +394,7 @@ export default function ResidenceDetail() {
                   <p className="mt-5 font-editorial-sans text-[10.5px] uppercase tracking-[0.18em] text-[#7A6A58]">
                     {itemData.eyebrow}
                   </p>
-                  <p className="mt-1.5 font-display text-[26px] font-light text-[#2B2927] transition-colors duration-300 group-hover:text-[#96763B]">
+                  <p className="mt-1.5 font-display text-[26px] font-light text-[#2B2927] transition-colors duration-300 group-hover:text-[#5D4B43]">
                     {itemData.type}
                   </p>
                   <span className="link-line mt-4 inline-flex w-fit">
@@ -413,7 +413,7 @@ export default function ResidenceDetail() {
           className="bg-[#EFE7DC] py-14 md:py-16"
           data-testid="creston-iv-plot-a1-notice"
         >
-          <div className="container-x flex flex-col items-start justify-between gap-6 border-l-2 border-[#B08F5E] pl-6 text-left md:flex-row md:items-center">
+          <div className="container-editorial flex flex-col items-start justify-between gap-6 border-l-2 border-[#C4AD8A] pl-6 text-left md:flex-row md:items-center">
             <div>
               <p className="eyebrow !text-[#625D58]">{r.crestonIvPlotNote.eyebrow}</p>
               <p className="mt-2 font-display text-[26px] font-light leading-snug text-[#3E342C] sm:text-[30px]">

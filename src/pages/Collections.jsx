@@ -4,25 +4,56 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import PageHero from "@/components/PageHero";
-import ResidenceCard from "@/components/ResidenceCard";
-import { Reveal } from "@/components/motion";
-import { RESIDENCES } from "@/data/estate";
+import {
+  ReversedEditorialSplit,
+  ArchitecturalReferenceIndex,
+  StatementPage,
+} from "@/components/editorial/EditorialLayouts";
+import { IMG, RESIDENCES } from "@/data/estate";
 
 const FILTERS = ["all", "land", "arch"];
-// Verified lakeside residence photograph — deep Khao Yai ridge canopy behind transparent header (>= 8.4:1 AAA across all nav items)
+// Verified lakeside residence photograph — deep Khao Yai ridge canopy behind transparent header (>= 8.4:1 AAA)
 const COLLECTIONS_HERO_IMAGE = "/assets/type-c-photo-lakeside.webp";
 
 export default function Collections() {
   const { lang, t, to } = useLanguage();
   const isThai = lang === "th";
   const r = t.residences;
+  const landSlide = t.home?.folio?.slides?.[0];
   const [filter, setFilter] = useState("all");
   usePageMeta(r.metaTitle, r.metaDesc, { image: COLLECTIONS_HERO_IMAGE });
 
+  const showLand = filter === "all" || filter === "land";
   const showArch = filter === "all" || filter === "arch";
 
+  const residenceItems = RESIDENCES.map((res) => {
+    const info = t.residencesData[res.key];
+    const storeysLabel = t.common.storeys?.[res.storeys] || "";
+    const specs = `${res.area} ${t.common.sqm} · ${storeysLabel}`;
+    const plateSrc =
+      res.key === "a"
+        ? "/assets/type-a-photo-exterior.webp"
+        : res.key === "b"
+          ? "/assets/type-b-exterior.webp"
+          : res.key === "c"
+            ? "/assets/creston-iii-exterior.jpg"
+            : "/assets/creston-iv-exterior.jpg";
+
+    return {
+      slug: res.slug,
+      roman: res.roman,
+      title: info.type,
+      caption: t.residence.completedCaption,
+      specs,
+      viewLabel: info.viewCta,
+      imageSrc: plateSrc,
+      imageAlt: `${info.type} — ${t.residence.completedCaption}`,
+      to: to(`/collections/${res.slug}`),
+    };
+  });
+
   return (
-    <div data-testid="collections-page">
+    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="collections-page">
       <PageHero
         eyebrow={r.hero.eyebrow}
         lines={r.hero.lines}
@@ -44,8 +75,8 @@ export default function Collections() {
                 <Link
                   key={key}
                   to={to("/collections/land")}
-                  className={`inline-flex min-h-[44px] items-center gap-2 border border-[#F7F2EA]/55 bg-[#4A3B34]/40 px-5 py-2.5 text-[12.5px] font-medium text-[#F7F2EA] backdrop-blur-sm transition-colors duration-300 ease-estate hover:border-[#F7F2EA] hover:bg-[#F7F2EA] hover:text-[#4A3B34] ${
-                    isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"
+                  className={`inline-flex min-h-[44px] items-center gap-2 border border-[#F7F2EA]/65 bg-[#4A3B34]/65 px-5 py-2.5 text-[12.5px] font-medium text-[#F7F2EA] transition-colors duration-300 hover:border-[#F7F2EA] hover:bg-[#F7F2EA] hover:text-[#4A3B34] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7F2EA] ${
+                    isThai ? "tracking-normal" : "uppercase tracking-[0.15em]"
                   }`}
                   data-testid="collections-filter-land"
                 >
@@ -61,12 +92,12 @@ export default function Collections() {
                 type="button"
                 onClick={() => setFilter(key)}
                 aria-pressed={active}
-                className={`min-h-[44px] border px-5 py-2.5 text-[12.5px] font-medium transition-colors duration-300 ease-estate ${
-                  isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"
+                className={`min-h-[44px] border px-5 py-2.5 text-[12.5px] font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7F2EA] ${
+                  isThai ? "tracking-normal" : "uppercase tracking-[0.15em]"
                 } ${
                   active
                     ? "border-[#F7F2EA] bg-[#F7F2EA] text-[#4A3B34]"
-                    : "border-[#F7F2EA]/40 bg-[#4A3B34]/35 text-[#F7F2EA] backdrop-blur-sm hover:border-[#F7F2EA] hover:bg-[#F7F2EA]/15"
+                    : "border-[#F7F2EA]/45 bg-[#4A3B34]/55 text-[#F7F2EA] hover:border-[#F7F2EA] hover:bg-[#F7F2EA]/20"
                 }`}
                 data-testid={`collections-filter-${key}`}
               >
@@ -77,40 +108,81 @@ export default function Collections() {
         </div>
       </PageHero>
 
-      {/* ARCHITECTURAL REFERENCES: Creston I–IV */}
-      {showArch && (
-        <>
-          <section className="collection-wrapper container-x border-t border-walnut/12 py-20 md:py-28" data-testid="collections-arch">
-            <Reveal className="mb-14 max-w-2xl text-left">
-              <p className="eyebrow">{r.arch.eyebrow}</p>
-              <h2 className="display-lg mt-5">{r.arch.heading}</h2>
-              <p className="lead mt-5">{r.arch.sub}</p>
-            </Reveal>
-            <div className="collection-showcase">
-              {RESIDENCES.map((res, i) => (
-                <Reveal key={res.key} delay={(i % 2) * 0.1} className="w-full">
-                  <ResidenceCard residence={res} aspect="aspect-[4/3]" sizes="(min-width: 768px) 46vw, 100vw" />
-                </Reveal>
-              ))}
-            </div>
-            <Reveal y={14} delay={0.08} className="mt-14 text-center">
-              <p
-                className={`font-display text-[24px] font-light text-[#4A3B34] sm:text-[28px] ${
-                  isThai ? "not-italic" : "italic"
-                }`}
-                data-testid="collections-disclaimer"
-              >
-                {isThai ? "ภูมิประเทศมาก่อน สถาปัตยกรรมตาม" : "Terrain first. Architecture follows."}
-              </p>
-              <p className="mt-2 font-editorial-sans text-[14.5px] text-[#5E5248]">
-                {isThai
-                  ? "บ้านทุกหลังออกแบบภายใต้ธีมและแนวทางสถาปัตยกรรมเดียวกันของโครงการ"
-                  : "Every residence is designed within the estate's unified architectural theme."}
-              </p>
-            </Reveal>
-          </section>
-        </>
+      {/* PRINCIPAL OFFERING — Land Collection First (Master 02 Reversed Split) */}
+      {showLand && (
+        <ReversedEditorialSplit
+          id="land-collection"
+          eyebrow={isThai ? "01 — คอลเลกชันที่ดิน · หลักของโครงการ" : "01 — LAND COLLECTION · PRINCIPAL OFFERING"}
+          heading={isThai ? "เริ่มต้นจากผืนดิน" : "Begin With the Land."}
+          body={
+            landSlide?.body ||
+            (isThai
+              ? "แปลงที่ดินส่วนบุคคลในหุบเขาเขาใหญ่ 57 แปลง 8 โซน ภายใต้ธีมสถาปัตยกรรม American Contemporary เดียวกัน เพื่อให้บ้านทุกหลังกลมกลืนกับภูมิทัศน์อย่างยั่งยืน"
+              : "57 private valley plots across 8 planning zones governed by a unified American Contemporary architectural theme, ensuring every future home belongs to the Khao Yai terrain.")
+          }
+          quote={isThai ? "57 แปลง · 8 โซน · หมูสี ปากช่อง เขาใหญ่" : "57 Private Plots · 8 Zones · Mu Si, Pak Chong"}
+          cta={{
+            to: to("/collections/land"),
+            label: isThai ? "สำรวจคอลเลกชันที่ดิน →" : "EXPLORE LAND COLLECTION →",
+            variant: "primary",
+            testid: "collections-land-primary-cta",
+          }}
+          secondaryCta={{
+            to: to("/masterplan"),
+            label: isThai ? "ชมผังแม่บท →" : "VIEW MASTERPLAN →",
+            testid: "collections-masterplan-cta",
+          }}
+          imageSrc={IMG.estateAerial}
+          imageAlt={
+            isThai
+              ? "ภาพถ่ายทางอากาศของแปลงที่ดินและทะเลสาบกลางหุบเขา เดอะ เครสตัน ฮิลล์"
+              : "Aerial overview of The Creston Hill valley plots and central lagoon"
+          }
+          imagePosition="50% 48%"
+          isThai={isThai}
+          testid="collections-land-feature"
+        />
       )}
+
+      {/* ARCHITECTURAL REFERENCES — Disciplined 2-Column Editorial Index (Master 04) */}
+      {showArch && (
+        <ArchitecturalReferenceIndex
+          id="architectural-references"
+          eyebrow={r.arch.eyebrow}
+          heading={r.arch.heading}
+          body={r.arch.sub}
+          items={residenceItems}
+          note={
+            isThai
+              ? "ภูมิประเทศมาก่อน สถาปัตยกรรมตาม — บ้านทุกหลังออกแบบภายใต้ธีมและแนวทางสถาปัตยกรรมเดียวกันของโครงการ"
+              : "Terrain first. Architecture follows. Every residence is designed within the estate's unified architectural theme."
+          }
+          cta={{
+            to: to("/enquiry?interest=viewing"),
+            label: isThai ? "นัดหมายเข้าชมส่วนตัว →" : "PRIVATE VIEWING →",
+            testid: "collections-viewing-cta",
+          }}
+          isThai={isThai}
+          testid="collections-arch"
+        />
+      )}
+
+      {/* Editorial Statement Interlude (Master 05 — Dark Walnut Tonal Rhythm) */}
+      <StatementPage
+        eyebrow={isThai ? "แนวทางสถาปัตยกรรม" : "ARCHITECTURAL PRINCIPLE"}
+        statement={
+          isThai
+            ? "ไม่ใช่บ้านแบบสำเร็จรูป แต่คือบทพิสูจน์ของความเป็นไปได้"
+            : "Not catalogue homes — completed studies of what belongs in this valley."
+        }
+        cta={{
+          to: to("/collections/land"),
+          label: isThai ? "ดูรายละเอียดแปลงที่ดิน →" : "VIEW LAND GUIDELINES →",
+          testid: "collections-statement-land-cta",
+        }}
+        isThai={isThai}
+        testid="collections-statement"
+      />
     </div>
   );
 }

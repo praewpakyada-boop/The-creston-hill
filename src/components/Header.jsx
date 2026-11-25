@@ -89,12 +89,14 @@ function sampleMediaRectLuminance(mediaEl, box, canvasRef) {
   const mRect = mediaEl.getBoundingClientRect();
   if (mRect.width <= 0 || mRect.height <= 0) return null;
 
-  // Compute intersection between element box and media bounding rect
+  // Compute intersection between element box and media bounding rect; require >= 55% horizontal
+  // coverage so elements mostly over solid ivory never get mis-sampled by an adjacent plate edge.
   const ix0 = Math.max(box.left, mRect.left);
   const iy0 = Math.max(box.top, mRect.top);
   const ix1 = Math.min(box.right, mRect.right);
   const iy1 = Math.min(box.bottom, mRect.bottom);
-  if (ix1 - ix0 < 4 || iy1 - iy0 < 4) return null;
+  const boxW = Math.max(1, box.right - box.left);
+  if (ix1 - ix0 < Math.max(4, boxW * 0.55) || iy1 - iy0 < 4) return null;
 
   try {
     if (!canvasRef.current) {
