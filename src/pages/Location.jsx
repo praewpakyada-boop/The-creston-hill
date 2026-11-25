@@ -46,14 +46,14 @@ export default function Location() {
       <FullBleedPhotoHero
         slotId="location.hero"
         image="/assets/estate-valley-sunset.jpg"
-        alt={isThai ? "ทิวทัศน์เชิงเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์ หมูสี ปากช่อง" : "Misty Khao Yai foothills around The Creston Hill in Mu Si, Pak Chong"}
+        alt={isThai ? "ทิวทัศน์เชิงเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์" : "Misty Khao Yai foothills around The Creston Hill"}
         objectPosition="50% 42%"
         eyebrow={isThai ? "ทำเลที่ตั้ง" : "LOCATION"}
         lines={isThai ? ["หุบเขาส่วนตัว", "แห่งเขาใหญ่"] : ["IN THE FOOTHILLS", "OF KHAO YAI."]}
         lead={
           isThai
-            ? "หมูสี ปากช่อง ใกล้ผืนป่าเขาใหญ่ และเดินทางสะดวกทั้งจากตัวเมืองปากช่องและกรุงเทพฯ"
-            : "Mu Si, Pak Chong: close to Khao Yai’s forests, and within easy reach of Pak Chong town and Bangkok."
+            ? "เชิงเขาใหญ่ ใกล้ผืนป่าอุทยานแห่งชาติเขาใหญ่ และเดินทางสะดวกทั้งจากตัวเมืองปากช่องและกรุงเทพฯ"
+            : "In the foothills of Khao Yai: close to the national park’s forests, and within easy reach of Pak Chong town and Bangkok."
         }
         primaryCta={{
           label: isThai ? "นัดหมายเข้าชมส่วนตัว" : "ARRANGE A PRIVATE VISIT",

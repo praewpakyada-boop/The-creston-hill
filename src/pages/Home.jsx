@@ -314,7 +314,7 @@ export default function Home({ preview = false }) {
                 {isThai ? "ที่ตั้งโครงการ" : "SETTING"}
               </p>
               <p className="mt-2 font-display text-[26px] font-light text-[#4A3B34]">
-                {isThai ? "หมูสี ปากช่อง เขาใหญ่" : "Mu Si, Pak Chong"}
+                {isThai ? "เขาใหญ่ ปากช่อง" : "Khao Yai, Pak Chong"}
               </p>
             </div>
           </Reveal>

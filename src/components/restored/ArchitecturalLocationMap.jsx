@@ -223,7 +223,7 @@ export default function ArchitecturalLocationMap() {
             fontFamily="Inter, Noto Sans Thai, sans-serif"
             letterSpacing={isThai ? "0" : "1.3"}
           >
-            {isThai ? "หมูสี · ปากช่อง" : "MU SI · PAK CHONG"}
+            {isThai ? "เขาใหญ่ · ปากช่อง" : "KHAO YAI · PAK CHONG"}
           </text>
 
           {/* Dark Walnut Brand Callout Box */}

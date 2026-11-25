@@ -83,13 +83,13 @@ export const JOURNAL_ARTICLES = [
     read_time_minutes: 2,
     body_en: [
       "In great residential architecture, a house is never merely placed upon the earth; it grows out of it. That is why the journey at The Creston Hill begins not with a floor plan, but with the land itself.",
-      "Set in a quiet valley in Mu Si, Pak Chong, our low-density masterplan follows the natural contours of the land rather than flattening the earth into uniform grids. Wooded lanes and parcel boundaries trace the valley's slopes, giving each plot its own relationship with the sun, the wind and the view across the valley towards the neighbouring lake.",
+      "Set in a quiet valley in Khao Yai, our low-density masterplan follows the natural contours of the land rather than flattening the earth into uniform grids. Wooded lanes and parcel boundaries trace the valley's slopes, giving each plot its own relationship with the sun, the wind and the view across the valley towards the neighbouring lake.",
       "Choosing a plot here is an exercise in matching a landscape to your personal rhythm. Some are drawn to higher ground where morning mist settles below the ridgelines; others prefer gentle slopes looking towards the still water of the neighbouring lake, where dusk light lingers across open lawns.",
       "Holding private valley land in such a setting offers a rare pairing: quiet generational ownership, and a unified American Contemporary architectural theme so every home preserves the valley's shared character.",
     ],
     body_th: [
       "ในโลกของสถาปัตยกรรมชั้นยอด บ้านที่ดีไม่ได้เป็นเพียงสิ่งปลูกสร้างที่ถูกวางลงบนพื้นดิน แต่คือสิ่งที่งอกงามขึ้นมาจากบริบทของผืนดินนั้น นั่นคือเหตุผลที่การเดินทาง ณ เดอะ เครสตัน ฮิลล์ ไม่ได้เริ่มต้นจากแปลนบ้านสำเร็จรูป แต่เริ่มต้นจาก \"ผืนดิน\"",
-      "บนหุบเขาอันเงียบสงบในตำบลหมูสี อำเภอปากช่อง ผังแม่บทความหนาแน่นต่ำของเราถูกวางล้อไปตามแนวลาดธรรมชาติของหุบเขา แทนที่จะปรับหน้าดินให้แบนราบเป็นตารางที่เหมือนกันหมด ถนนร่มรื่นและขอบเขตแปลงที่ดินช่วยเปิดมุมมอง ทิศทางลม แสงแดด และทิวทัศน์หุบเขาและทะเลสาบข้างเคียงให้แต่ละแปลงอย่างลงตัว",
+      "บนหุบเขาอันเงียบสงบแห่งเขาใหญ่ ผังแม่บทความหนาแน่นต่ำของเราถูกวางล้อไปตามแนวลาดธรรมชาติของหุบเขา แทนที่จะปรับหน้าดินให้แบนราบเป็นตารางที่เหมือนกันหมด ถนนร่มรื่นและขอบเขตแปลงที่ดินช่วยเปิดมุมมอง ทิศทางลม แสงแดด และทิวทัศน์หุบเขาและทะเลสาบข้างเคียงให้แต่ละแปลงอย่างลงตัว",
       "การเลือกแปลงที่ดินที่นี่จึงเป็นศิลปะของการจับคู่ภูมิประเทศให้เข้ากับจังหวะชีวิตของคุณ บางครอบครัวอาจหลงใหลพื้นที่เนินสูงที่มองเห็นสายหมอกยามเช้าลอยต่ำกว่าแนวสันเขา ขณะที่บางครอบครัวอาจโปรดปรานพื้นที่ลาดเอียงที่มองออกไปยังผิวน้ำสงบของทะเลสาบข้างเคียง เพื่อซึมซับแสงยามพลบค่ำเหนือสนามหญ้ากว้าง",
       "การถือครองที่ดินในสภาพแวดล้อมเช่นนี้ ให้สองสิ่งที่หาได้ยาก คือความเป็นส่วนตัวเพื่อส่งต่อข้ามรุ่น และธีมสถาปัตยกรรมเดียวกันทั้งโครงการภายใต้การพิจารณาแบบของโครงการ ที่ช่วยให้บ้านทุกหลังในเดอะ เครสตัน ฮิลล์ กลมกลืนเป็นภาพเดียวกับหุบเขา",
     ],

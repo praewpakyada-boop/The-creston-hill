@@ -246,7 +246,7 @@ const en = {
             },
             {
               "label": "SETTING",
-              "value": "Mu Si, Pak Chong, Khao Yai",
+              "value": "Khao Yai, Pak Chong",
               "confirmed": true
             }
           ]
@@ -262,11 +262,11 @@ const en = {
     },
     "location": {
       "eyebrow": "LOCATION",
-      "title": "Mu Si · Pak Chong",
+      "title": "Khao Yai.",
       "facts": [
         {
           "label": "Setting",
-          "value": "Mu Si, Pak Chong, Khao Yai",
+          "value": "Khao Yai, Pak Chong",
           "confirmed": true
         },
         {
@@ -456,13 +456,13 @@ const en = {
       "directory": "Estate Directory",
       "badge": "Spatial Overview",
       "alt": "Illustrative aerial visualisation of The Creston Hill valley estate in Khao Yai",
-      "caption": "Illustrative valley perspective of The Creston Hill, Mu Si, Pak Chong, Khao Yai.",
+      "caption": "Illustrative valley perspective of The Creston Hill, Khao Yai.",
       "note": "Wooded lanes and open green corridors connect all eight zones, with the still valley lagoon as the estate’s quiet centre.",
       "places": {
         "overview": {
           "name": "Valley Overview",
           "label": "The Creston Hill",
-          "text": "A private low-density valley framed by wooded hills, still water, and open lawns in Mu Si, Khao Yai."
+          "text": "A private low-density valley framed by wooded hills, still water, and open lawns in Khao Yai."
         },
         "creston": {
           "name": "The Creston Hill",
@@ -1427,7 +1427,7 @@ const en = {
     "sec1": {
       "eyebrow": "THE SETTING",
       "heading": "A Setting Worth Experiencing.",
-      "body": "Situated in Mu Si, Pak Chong, Nakhon Ratchasima — surrounded by the forested landscape of Khao Yai yet removed from the urgency of the city."
+      "body": "Situated in the foothills of Khao Yai, Pak Chong — surrounded by forested ridges yet removed from the urgency of the city."
     },
     "botanicals": [
       {
@@ -1642,7 +1642,7 @@ const en = {
         "specs": [
           {
             "label": "Setting",
-            "value": "Mu Si, Pak Chong, Khao Yai"
+            "value": "Khao Yai, Pak Chong"
           },
           {
             "label": "Landscape",
