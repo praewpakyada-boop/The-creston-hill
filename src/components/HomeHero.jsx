@@ -4,8 +4,8 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
 
-const HERO_POSTER = "/media/hero-valley.jpg?v=4";
-const HERO_VIDEO_MP4 = "/media/hero-valley.mp4?v=4";
+const HERO_POSTER = "/media/hero-valley.jpg?v=5";
+const HERO_VIDEO_MP4 = "/media/hero-valley.mp4?v=5";
 const LOOP_CROSSFADE_THRESHOLD_SECONDS = 0.6;
 const FADE_IN_MS = 400;
 const FADE_OUT_MS = 600;
