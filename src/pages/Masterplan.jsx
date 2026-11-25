@@ -133,16 +133,6 @@ export default function Masterplan() {
                 </Link>
               </div>
             </div>
-
-            {/* Bottom-Right Spatial Illustration Caption */}
-            <p
-              className={`max-w-[36ch] font-editorial-sans text-[10.5px] font-normal text-[#F5F0E3]/75 lg:text-right ${
-                isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.16em]"
-              }`}
-              data-testid="masterplan-hero-caption"
-            >
-              {m.hero.caption}
-            </p>
           </div>
         </div>
       </section>
