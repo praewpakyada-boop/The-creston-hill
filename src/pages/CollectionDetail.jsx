@@ -5,7 +5,7 @@ import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 import Lightbox from "@/components/Lightbox";
-import { Reveal } from "@/components/motion";
+import { ImageReveal, Reveal } from "@/components/motion";
 import {
   DescriptorStrip,
   EditorialDividerHeader,
@@ -231,7 +231,7 @@ export default function ResidenceDetail() {
             {galleryPhotos.map((photoItem, pIdx) => {
               const cap = photoItem.resolvedCaption || (photoItem.capKey ? r.photoCaps[photoItem.capKey] : null) || data.type;
               return (
-                <figure key={photoItem.id || `${photoItem.src}-${pIdx}`} className="group text-left">
+                <ImageReveal as="figure" delay={(pIdx % 3) * 0.08} key={photoItem.id || `${photoItem.src}-${pIdx}`} className="group text-left">
                   <button
                     type="button"
                     onClick={() => setOpen(pIdx)}
@@ -244,13 +244,13 @@ export default function ResidenceDetail() {
                       alt={photoItem.resolvedAlt || `${data.type} — ${cap}`}
                       sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
                       style={photoItem.objectPosition ? { objectPosition: photoItem.objectPosition } : undefined}
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-estate group-hover:scale-[1.03]"
                     />
                   </button>
                   <figcaption className="mt-2.5 font-editorial-sans text-[12px] text-[#625D58]">
                     {cap}
                   </figcaption>
-                </figure>
+                </ImageReveal>
               );
             })}
           </div>

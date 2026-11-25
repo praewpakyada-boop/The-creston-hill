@@ -5,7 +5,8 @@ import { useMedia } from "@/context/MediaContext";
 import usePageMeta, { SITE_URL } from "@/hooks/usePageMeta";
 import { useOverlayHeader } from "@/components/HeaderTone";
 import Img from "@/components/Img";
-import { Reveal } from "@/components/motion";
+import { ImageReveal, Reveal } from "@/components/motion";
+import ParallaxFrame from "@/components/ParallaxFrame";
 import { EditableMediaElement, EmptySlotAdminPlaceholder, buildCropStyle } from "@/components/media/EditableMedia";
 import { JOURNAL_SLOT_MAP } from "@/data/mediaSlots";
 import {
@@ -177,7 +178,8 @@ export default function JournalArticle() {
 
         {/* Centered Italic Pull Quote with Architectural Top & Bottom Hairlines */}
         {pullQuote && (
-          <blockquote
+          <Reveal
+            as="blockquote"
             className="mx-auto my-14 max-w-[820px] border-y border-[#D8D0C5] py-11 text-center md:my-16"
             data-testid="journal-article-quote"
           >
@@ -190,7 +192,7 @@ export default function JournalArticle() {
             >
               “{pullQuote}”
             </p>
-          </blockquote>
+          </Reveal>
         )}
 
         {/* Paragraph 3 */}
@@ -205,19 +207,21 @@ export default function JournalArticle() {
         {/* Large Inset Architectural Photography Plate */}
         {(!insetMedia.empty || visualEditMode) && (
           <figure className="mx-auto my-14 max-w-[1040px] md:my-16" data-testid="journal-article-inset-plate">
-            <div className="relative overflow-hidden bg-[#EFE7DC]">
-              {insetMedia.empty ? (
-                <EmptySlotAdminPlaceholder slotId={artSlots.inset} className="aspect-[16/10]" />
-              ) : (
-                <EditableMediaElement
-                  slotId={artSlots.inset}
-                  fallbackSrc={plate.insetImage}
-                  fallbackAlt={isThai ? plate.insetCaptionTh : plate.insetCaptionEn}
-                  sizes="(min-width: 1024px) 1040px, 100vw"
-                  className="aspect-[16/10] w-full object-cover"
-                />
-              )}
-            </div>
+            {insetMedia.empty ? (
+              <EmptySlotAdminPlaceholder slotId={artSlots.inset} className="aspect-[16/10]" />
+            ) : (
+              <ImageReveal className="relative bg-[#EFE7DC]">
+                <ParallaxFrame className="aspect-[16/10] w-full bg-[#EFE7DC]" range={7}>
+                  <EditableMediaElement
+                    slotId={artSlots.inset}
+                    fallbackSrc={plate.insetImage}
+                    fallbackAlt={isThai ? plate.insetCaptionTh : plate.insetCaptionEn}
+                    sizes="(min-width: 1024px) 1040px, 100vw"
+                    className="h-full w-full object-cover"
+                  />
+                </ParallaxFrame>
+              </ImageReveal>
+            )}
             {!insetMedia.empty && (
               <figcaption className="mt-3 text-left font-editorial-sans text-[12px] text-[#625D58]">
                 {insetMedia.caption || (isThai ? plate.insetCaptionTh : plate.insetCaptionEn)}

@@ -13,16 +13,16 @@ test("getStaggerDelay increments smoothly and caps at maxDelay", () => {
   assert.equal(getStaggerDelay(0), 0);
   assert.equal(getStaggerDelay(1), 0.08);
   assert.equal(getStaggerDelay(3), 0.24);
-  assert.equal(getStaggerDelay(8), 0.32);
+  assert.equal(getStaggerDelay(8), 0.36);
   assert.equal(getStaggerDelay(-2), 0);
 });
 
-test("getContentRevealProps returns subtle vertical fade-in and respects reduced motion", () => {
+test("getContentRevealProps returns luxury vertical glide and respects reduced motion", () => {
   const normal = getContentRevealProps({ delay: 0.12 });
-  assert.deepEqual(normal.initial, { opacity: 0, y: 20 });
+  assert.deepEqual(normal.initial, { opacity: 0, y: 32 });
   assert.deepEqual(normal.whileInView, { opacity: 1, y: 0 });
   assert.equal(normal.viewport, EDITORIAL_VIEWPORT);
-  assert.equal(normal.transition.duration, 0.9);
+  assert.equal(normal.transition.duration, 1.05);
   assert.equal(normal.transition.delay, 0.12);
   assert.deepEqual(normal.transition.ease, EDITORIAL_EASE);
 
@@ -31,11 +31,11 @@ test("getContentRevealProps returns subtle vertical fade-in and respects reduced
   assert.equal(reduced.transition.duration, 0);
 });
 
-test("getImageRevealProps settles subtly on scroll while bypassing priority hero images", () => {
+test("getImageRevealProps applies architectural curtain unmask while bypassing priority hero images", () => {
   const normal = getImageRevealProps({ delay: 0.1 });
-  assert.deepEqual(normal.initial, { opacity: 0, y: 16, scale: 1.02 });
-  assert.deepEqual(normal.whileInView, { opacity: 1, y: 0, scale: 1 });
-  assert.equal(normal.transition.duration, 1.05);
+  assert.deepEqual(normal.initial, { opacity: 0, y: 26, scale: 1.06, clipPath: "inset(8% 0% 0% 0%)" });
+  assert.deepEqual(normal.whileInView, { opacity: 1, y: 0, scale: 1, clipPath: "inset(0% 0% 0% 0%)" });
+  assert.equal(normal.transition.duration, 1.25);
   assert.equal(normal.transition.delay, 0.1);
 
   const priorityHero = getImageRevealProps({ priority: true });

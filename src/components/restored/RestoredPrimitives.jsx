@@ -1,11 +1,13 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import Img from "@/components/Img";
-import { Reveal } from "@/components/motion";
+import { Lines } from "@/components/motion";
+import { EDITORIAL_EASE, EDITORIAL_VIEWPORT } from "@/lib/editorialMotion";
 
 /**
  * Full-width horizontal estate descriptor strip placed directly below restored full-bleed heroes.
@@ -13,6 +15,7 @@ import { Reveal } from "@/components/motion";
  */
 export function DescriptorStrip({ items = null, className = "" }) {
   const { lang } = useLanguage();
+  const reduce = useReducedMotion();
   const isThai = lang === "th";
   const labels =
     items ||
@@ -27,7 +30,18 @@ export function DescriptorStrip({ items = null, className = "" }) {
     >
       <div className="container-x flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-5 text-center sm:gap-x-8">
         {labels.map((label, idx) => (
-          <div key={label} className="inline-flex items-center gap-6 sm:gap-8">
+          <motion.div
+            key={label}
+            className="inline-flex items-center gap-6 sm:gap-8"
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={EDITORIAL_VIEWPORT}
+            transition={
+              reduce
+                ? { duration: 0 }
+                : { duration: 0.75, ease: EDITORIAL_EASE, delay: idx * 0.055 }
+            }
+          >
             <span
               className={`font-editorial-sans text-[#625D58] ${
                 isThai
@@ -42,7 +56,7 @@ export function DescriptorStrip({ items = null, className = "" }) {
                 ·
               </span>
             )}
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>
@@ -52,13 +66,19 @@ export function DescriptorStrip({ items = null, className = "" }) {
 /**
  * Fine architectural hairline section header matching original references:
  * "MATERIALS ——————————————————————————————"
+ * Hairline draws smoothly left-to-right on scroll arrival.
  */
 export function EditorialDividerHeader({ label, className = "" }) {
   const { lang } = useLanguage();
+  const reduce = useReducedMotion();
   const isThai = lang === "th";
   return (
     <div className={`flex items-center gap-5 ${className}`}>
-      <p
+      <motion.p
+        initial={reduce ? false : { opacity: 0, x: -10 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={EDITORIAL_VIEWPORT}
+        transition={reduce ? { duration: 0 } : { duration: 0.85, ease: EDITORIAL_EASE }}
         className={`shrink-0 font-editorial-sans text-[#625D58] ${
           isThai
             ? "text-[13.5px] font-normal tracking-normal"
@@ -66,8 +86,15 @@ export function EditorialDividerHeader({ label, className = "" }) {
         }`}
       >
         {label}
-      </p>
-      <span aria-hidden="true" className="h-px flex-1 bg-[#D8D0C5]" />
+      </motion.p>
+      <motion.span
+        aria-hidden="true"
+        initial={reduce ? false : { scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={EDITORIAL_VIEWPORT}
+        transition={reduce ? { duration: 0 } : { duration: 1.15, ease: EDITORIAL_EASE, delay: 0.08 }}
+        className="h-px flex-1 origin-left bg-[#D8D0C5]"
+      />
     </div>
   );
 }
@@ -75,7 +102,7 @@ export function EditorialDividerHeader({ label, className = "" }) {
 /**
  * Restored Full-Width Photographic Hero (EN 06, EN 09, EN 10, EN 11, TH 02).
  * Keeps the top 76px header band 100% clear of any scrim/blur/background while
- * applying a restrained lower-left readability gradient strictly behind left-aligned hero typography.
+ * applying Bvlgari-inspired scroll-away depth parallax and masked typography rise.
  */
 export function FullBleedPhotoHero({
   slotId = null,
@@ -96,6 +123,17 @@ export function FullBleedPhotoHero({
   const { resolveSlot } = useMedia();
   const reduce = useReducedMotion();
   const isThai = lang === "th";
+  const heroRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
+  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -34]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.22]);
 
   const resolved = slotId
     ? resolveSlot(slotId, lang, { src: image, alt, objectPosition })
@@ -136,46 +174,52 @@ export function FullBleedPhotoHero({
 
   return (
     <section
+      ref={heroRef}
       className={`relative flex ${minHeight} w-full items-center overflow-hidden bg-[#4A3B34] pt-[var(--header-h,85px)]`}
       data-cursor-theme="dark"
       data-testid={testid}
       data-media-slot={slotId || undefined}
     >
       {hasMedia && (
-        resolved.kind === "video" ? (
-          reduce && resolved.poster ? (
-            <img
-              src={resolved.poster}
-              alt={resolved.alt || alt}
-              style={mediaStyle}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
+        <motion.div
+          className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
+          style={reduce ? undefined : { y: mediaY, scale: mediaScale }}
+        >
+          {resolved.kind === "video" ? (
+            reduce && resolved.poster ? (
+              <img
+                src={resolved.poster}
+                alt={resolved.alt || alt}
+                style={mediaStyle}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <video
+                key={resolved.src}
+                autoPlay={!reduce}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster={resolved.poster || undefined}
+                aria-label={resolved.alt || alt}
+                style={mediaStyle}
+                className="h-full w-full object-cover"
+              >
+                <source src={resolved.src} type={resolved.mime || "video/mp4"} />
+              </video>
+            )
           ) : (
-            <video
-              key={resolved.src}
-              autoPlay={!reduce}
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              poster={resolved.poster || undefined}
-              aria-label={resolved.alt || alt}
+            <Img
+              src={resolved.src}
+              alt={resolved.alt || alt}
+              priority
+              sizes="100vw"
               style={mediaStyle}
-              className="absolute inset-0 h-full w-full object-cover"
-            >
-              <source src={resolved.src} type={resolved.mime || "video/mp4"} />
-            </video>
-          )
-        ) : (
-          <Img
-            src={resolved.src}
-            alt={resolved.alt || alt}
-            priority
-            sizes="100vw"
-            style={mediaStyle}
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        )
+              className="h-full w-full object-cover"
+            />
+          )}
+        </motion.div>
       )}
       {slotId && <VisualSlotBadge slotId={slotId} empty={!hasMedia} position="bottom-right" />}
       {/* Left-focused readability scrim scoped below the transparent header band */}
@@ -188,11 +232,25 @@ export function FullBleedPhotoHero({
         }}
       />
 
-      <div className="container-x relative z-10 py-16 text-left md:py-24">
-        <Reveal className="max-w-[660px] text-[#F7F2EA]">
+      <motion.div
+        className="container-x relative z-10 py-16 text-left will-change-transform md:py-24"
+        style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}
+      >
+        <div className="max-w-[660px] text-[#F7F2EA]">
           {eyebrow && (
-            <div className="flex items-center gap-3.5">
-              <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
+            <motion.div
+              className="flex items-center gap-3.5"
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE, delay: 0.08 }}
+            >
+              <motion.span
+                aria-hidden="true"
+                initial={reduce ? false : { scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE, delay: 0.1 }}
+                className="block h-px w-8 shrink-0 origin-left bg-[#C4AD8A]"
+              />
               <p
                 className={`font-editorial-sans text-[#F7F2EA]/95 ${
                   isThai
@@ -203,7 +261,7 @@ export function FullBleedPhotoHero({
               >
                 {eyebrow}
               </p>
-            </div>
+            </motion.div>
           )}
 
           <h1
@@ -214,15 +272,14 @@ export function FullBleedPhotoHero({
             }`}
             style={{ textShadow: "0 2px 16px rgba(0,0,0,0.3)" }}
           >
-            {lines.map((line, i) => (
-              <span key={i} className="block">
-                {line}
-              </span>
-            ))}
+            <Lines lines={lines} delay={0.14} />
           </h1>
 
           {lead && (
-            <p
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={reduce ? { duration: 0 } : { duration: 1.0, ease: EDITORIAL_EASE, delay: 0.34 }}
               className={`mt-5 max-w-[44ch] text-[#F7F2EA]/95 ${
                 isThai
                   ? "font-editorial-sans text-[17px] font-light leading-[1.72] tracking-normal"
@@ -231,17 +288,22 @@ export function FullBleedPhotoHero({
               style={{ textShadow: "0 1px 12px rgba(0,0,0,0.3)" }}
             >
               {lead}
-            </p>
+            </motion.p>
           )}
 
           {(primaryCta || secondaryCta) && (
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={reduce ? { duration: 0 } : { duration: 0.95, ease: EDITORIAL_EASE, delay: 0.46 }}
+              className="mt-8 flex flex-wrap items-center gap-3.5"
+            >
               {renderBtn(primaryCta, "outline", "primary")}
               {renderBtn(secondaryCta, "outline", "secondary")}
-            </div>
+            </motion.div>
           )}
-        </Reveal>
-      </div>
+        </div>
+      </motion.div>
     </section>
   );
 }

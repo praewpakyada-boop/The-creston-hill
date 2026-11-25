@@ -2,7 +2,8 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
-import { Reveal } from "@/components/motion";
+import { ImageReveal, Reveal } from "@/components/motion";
+import ParallaxFrame from "@/components/ParallaxFrame";
 import {
   EditorialDividerHeader,
   FullBleedPhotoHero,
@@ -311,22 +312,22 @@ export default function Legacy() {
                 const pMedia = resolveSlot(slotId, lang, { src: pillar.img, alt: pillar.lines.join(" ") });
                 if (pMedia.empty && !visualEditMode) return null;
                 return (
-                  <Reveal
-                    delay={0.08}
+                  <ImageReveal
+                    delay={0.1}
                     className={`lg:col-span-6 ${
                       pillar.imgLeft ? "lg:order-1 lg:col-start-1" : "lg:order-2 lg:col-start-7"
                     }`}
                   >
-                    <div className="relative overflow-hidden bg-[#EFE7DC]">
+                    <ParallaxFrame className="aspect-[4/3] w-full bg-[#EFE7DC]" range={7}>
                       <EditableMediaElement
                         slotId={slotId}
                         fallbackSrc={pillar.img}
                         fallbackAlt={pillar.lines.join(" ")}
                         sizes="(min-width: 1024px) 48vw, 100vw"
-                        className="aspect-[4/3] w-full object-cover"
+                        className="h-full w-full object-cover"
                       />
-                    </div>
-                  </Reveal>
+                    </ParallaxFrame>
+                  </ImageReveal>
                 );
               })()}
             </div>

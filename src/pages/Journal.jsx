@@ -4,7 +4,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
-import { Reveal } from "@/components/motion";
+import { ImageReveal, Reveal } from "@/components/motion";
 import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import { JOURNAL_SLOT_MAP } from "@/data/mediaSlots";
@@ -121,16 +121,16 @@ export default function Journal() {
                     const media = slotId ? resolveSlot(slotId, lang, { src: featured.hero_image }) : { src: featured.hero_image };
                     if (media.empty || !media.src) return null;
                     return (
-                      <div className="relative aspect-[16/10] overflow-hidden bg-[#EFE7DC]">
+                      <ImageReveal className="relative aspect-[16/10] bg-[#EFE7DC]">
                         <Img
                           src={media.src}
                           alt={media.alt || (isThai ? featured.title_th : featured.title_en)}
                           sizes="(min-width: 1024px) 58vw, 100vw"
                           style={buildCropStyle(media)}
-                          className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
+                          className="h-full w-full object-cover transition-transform duration-700 ease-estate group-hover:scale-[1.03]"
                         />
                         {slotId && <VisualSlotBadge slotId={slotId} position="top-right" />}
-                      </div>
+                      </ImageReveal>
                     );
                   })()}
                 </div>
@@ -176,16 +176,16 @@ export default function Journal() {
                       const media = slotId ? resolveSlot(slotId, lang, { src: article.hero_image }) : { src: article.hero_image };
                       if (media.empty || !media.src) return null;
                       return (
-                        <div className="relative aspect-[16/10] overflow-hidden bg-[#EFE7DC]">
+                        <ImageReveal delay={(idx % 2) * 0.08} className="relative aspect-[16/10] bg-[#EFE7DC]">
                           <Img
                             src={media.src}
                             alt={media.alt || (isThai ? article.title_th : article.title_en)}
                             sizes="(min-width: 768px) 48vw, 100vw"
                             style={buildCropStyle(media)}
-                            className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
+                            className="h-full w-full object-cover transition-transform duration-700 ease-estate group-hover:scale-[1.03]"
                           />
                           {slotId && <VisualSlotBadge slotId={slotId} position="top-right" />}
-                        </div>
+                        </ImageReveal>
                       );
                     })()}
                     <p

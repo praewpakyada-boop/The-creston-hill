@@ -4,7 +4,7 @@ import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 import LightboxGallery from "@/components/LightboxGallery";
-import { Reveal } from "@/components/motion";
+import { ImageReveal, Reveal } from "@/components/motion";
 import {
   DescriptorStrip,
   EditorialDividerHeader,
@@ -198,7 +198,7 @@ export default function Lifestyles() {
         {triptych.length > 0 && (
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
             {triptych.map((moment, idx) => (
-              <Reveal key={moment.slotId} delay={idx * 0.06}>
+              <ImageReveal key={moment.slotId} delay={idx * 0.1}>
                 {moment.resolved.empty ? (
                   <EmptySlotAdminPlaceholder slotId={moment.slotId} className="aspect-[3/4]" />
                 ) : (
@@ -242,7 +242,7 @@ export default function Lifestyles() {
                     </div>
                   </button>
                 )}
-              </Reveal>
+              </ImageReveal>
             ))}
           </div>
         )}

@@ -1,5 +1,6 @@
+import { useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import { PrimaryLogo } from "@/components/Logo";
@@ -85,30 +86,44 @@ export default function Footer() {
     ? [...FOOTER_NAV, { key: "journal", path: "/journal", label: "JOURNAL" }]
     : FOOTER_NAV;
 
+  const bannerRef = useRef(null);
+  const { scrollYProgress: bannerProgress } = useScroll({
+    target: bannerRef,
+    offset: ["start end", "end start"],
+  });
+  const bannerY = useTransform(bannerProgress, [0, 1], ["-9%", "9%"]);
+  const bannerScale = useTransform(bannerProgress, [0, 0.5, 1], [1.22, 1.16, 1.18]);
+
   return (
     <footer className="bg-[#4A3B34] font-editorial-sans text-[#F7F2EA]/88" data-cursor-theme="dark" data-testid="site-footer">
-      {/* Restored Original Photographic Appointment Banner with Soft Pearl Ivory Mist Veil & Dark Walnut Typography */}
+      {/* Restored Original Photographic Appointment Banner with Soft Pearl Ivory Mist Veil & Bvlgari Parallax Arrival */}
       {!hideAppointment && (
         <section
+          ref={bannerRef}
           id="private-viewing"
           className="relative flex min-h-[380px] w-full items-center justify-center overflow-hidden bg-[#EFE7DC] px-6 py-24 text-center md:min-h-[420px]"
           data-cursor-theme="light"
           data-testid="footer-appointment-banner"
         >
           {bannerHasPhoto && (
-            <motion.img
-              src={resolvedBanner.src}
-              alt={resolvedBanner.alt || f.appointment.alt}
-              loading="lazy"
-              decoding="async"
-              style={buildCropStyle(resolvedBanner)}
-              initial={reduce ? false : { opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={EDITORIAL_VIEWPORT}
-              transition={reduce ? { duration: 0 } : { duration: 0.6, ease: EDITORIAL_EASE }}
-              className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center"
-              data-testid="footer-landscape"
-            />
+            <motion.div
+              className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
+              style={reduce ? undefined : { y: bannerY, scale: bannerScale }}
+            >
+              <motion.img
+                src={resolvedBanner.src}
+                alt={resolvedBanner.alt || f.appointment.alt}
+                loading="lazy"
+                decoding="async"
+                style={buildCropStyle(resolvedBanner)}
+                initial={reduce ? false : { opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={EDITORIAL_VIEWPORT}
+                transition={reduce ? { duration: 0 } : { duration: 1.0, ease: EDITORIAL_EASE }}
+                className="pointer-events-none h-full w-full select-none object-cover object-center"
+                data-testid="footer-landscape"
+              />
+            </motion.div>
           )}
           <VisualSlotBadge slotId={banner.slotId} empty={!bannerHasPhoto} position="top-right" />
           {/* Restored soft Pearl Ivory editorial mist veil matching all 6 owner reference banners */}

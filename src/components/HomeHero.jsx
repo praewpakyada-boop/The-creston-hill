@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
+import { Lines } from "@/components/motion";
+import { EDITORIAL_EASE } from "@/lib/editorialMotion";
 
 const HERO_POSTER = "/media/hero-valley.jpg?v=5";
 const HERO_VIDEO_MP4 = "/media/hero-valley.mp4?v=5";
@@ -43,9 +46,20 @@ export default function HomeHero() {
   const heroPosterSrc = heroIsVideo ? (heroMedia.poster || HERO_POSTER) : heroMedia.src;
   const heroMediaStyle = buildCropStyle(heroMedia);
 
+  const heroRef = useRef(null);
   const videoRef = useRef(null);
   const loopingRef = useRef(false);
   const loopTimerRef = useRef(null);
+  const reduce = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.18]);
 
   const [allowVideo, setAllowVideo] = useState(() => detectShouldUseVideo());
   const [paused, setPaused] = useState(false);
@@ -153,57 +167,63 @@ export default function HomeHero() {
 
   return (
     <section
+      ref={heroRef}
       className="relative flex min-h-[max(680px,100svh)] w-full items-end overflow-hidden bg-[#4A3B34] pt-[var(--header-h,85px)] md:items-center"
       data-cursor-theme="dark"
       data-testid="home-hero"
     >
-      {/* Background Video (omitted below 768px, under prefers-reduced-motion, Save-Data, or when replaced with an image / cleared) */}
-      {allowVideo && heroIsVideo && (
-        <video
-          key={heroMedia.src}
-          ref={videoRef}
-          autoPlay
-          muted={muted}
-          playsInline
-          preload="metadata"
-          poster={heroPosterSrc}
-          width={1280}
-          height={720}
-          onCanPlay={handleVideoReady}
-          onPlaying={handleVideoReady}
-          onTimeUpdate={handleTimeUpdate}
-          onEnded={triggerSeamlessRestart}
-          aria-hidden="true"
-          data-testid="hero-ambient-video"
-          style={heroMediaStyle}
-          className="absolute inset-0 h-full w-full object-cover"
-        >
-          <source src={heroMedia.src} type={heroMedia.mime || "video/mp4"} />
-        </video>
-      )}
+      {/* Background Video & Poster with Bvlgari-inspired scroll-away depth parallax */}
+      <motion.div
+        className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
+        style={reduce ? undefined : { y: mediaY, scale: mediaScale }}
+      >
+        {allowVideo && heroIsVideo && (
+          <video
+            key={heroMedia.src}
+            ref={videoRef}
+            autoPlay
+            muted={muted}
+            playsInline
+            preload="metadata"
+            poster={heroPosterSrc}
+            width={1280}
+            height={720}
+            onCanPlay={handleVideoReady}
+            onPlaying={handleVideoReady}
+            onTimeUpdate={handleTimeUpdate}
+            onEnded={triggerSeamlessRestart}
+            aria-hidden="true"
+            data-testid="hero-ambient-video"
+            style={heroMediaStyle}
+            className="absolute inset-0 h-full w-full object-cover"
+          >
+            <source src={heroMedia.src} type={heroMedia.mime || "video/mp4"} />
+          </video>
+        )}
 
-      {/* Overlaid poster image or static hero photograph (falls back gracefully to Dark Walnut text-only hero when empty) */}
-      {hasHeroMedia && heroPosterSrc && (
-        <img
-          src={heroPosterSrc}
-          alt={heroMedia.alt || ""}
-          width={1280}
-          height={720}
-          fetchPriority="high"
-          decoding="async"
-          draggable={false}
-          aria-hidden="true"
-          data-testid="hero-poster-overlay"
-          style={{
-            ...heroMediaStyle,
-            opacity: allowVideo && heroIsVideo ? (posterOpaque ? 1 : 0) : 1,
-            transitionProperty: "opacity",
-            transitionDuration: `${posterDurationMs}ms`,
-            transitionTimingFunction: "ease-in-out",
-          }}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        />
-      )}
+        {/* Overlaid poster image or static hero photograph (falls back gracefully to Dark Walnut text-only hero when empty) */}
+        {hasHeroMedia && heroPosterSrc && (
+          <img
+            src={heroPosterSrc}
+            alt={heroMedia.alt || ""}
+            width={1280}
+            height={720}
+            fetchPriority="high"
+            decoding="async"
+            draggable={false}
+            aria-hidden="true"
+            data-testid="hero-poster-overlay"
+            style={{
+              ...heroMediaStyle,
+              opacity: allowVideo && heroIsVideo ? (posterOpaque ? 1 : 0) : 1,
+              transitionProperty: "opacity",
+              transitionDuration: `${posterDurationMs}ms`,
+              transitionTimingFunction: "ease-in-out",
+            }}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+      </motion.div>
       <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
 
       {/* Independent lower-left headline readability scrim — strictly below the transparent header band */}
@@ -217,10 +237,24 @@ export default function HomeHero() {
       />
 
       {/* Foreground Content aligned strictly to the nav HOME left edge */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] pb-[max(6.5rem,13svh)] pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] pt-14 sm:px-8 md:pb-20 md:pt-16 lg:px-5 xl:px-12">
+      <motion.div
+        style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}
+        className="relative z-10 mx-auto w-full max-w-[1440px] pb-[max(6.5rem,13svh)] pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] pt-14 will-change-transform sm:px-8 md:pb-20 md:pt-16 lg:px-5 xl:px-12"
+      >
         <div className="max-w-[580px] text-left">
-          <div className="flex items-center gap-3.5">
-            <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
+          <motion.div
+            className="flex items-center gap-3.5"
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE, delay: 0.08 }}
+          >
+            <motion.span
+              aria-hidden="true"
+              initial={reduce ? false : { scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE, delay: 0.1 }}
+              className="block h-px w-8 shrink-0 origin-left bg-[#C4AD8A]"
+            />
             <p
               style={HERO_TEXT_SHADOW}
               className={`font-editorial-sans text-[11.5px] font-medium text-[#F5F0E3] ${
@@ -230,7 +264,7 @@ export default function HomeHero() {
             >
               {hero.eyebrow}
             </p>
-          </div>
+          </motion.div>
 
           <h1
             style={HERO_TEXT_SHADOW}
@@ -241,14 +275,13 @@ export default function HomeHero() {
             }`}
             data-testid="home-hero-heading"
           >
-            {hero.lines.map((line, idx) => (
-              <span key={idx} className="block">
-                {line}
-              </span>
-            ))}
+            <Lines lines={hero.lines} delay={0.14} />
           </h1>
 
-          <p
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reduce ? { duration: 0 } : { duration: 1.0, ease: EDITORIAL_EASE, delay: 0.34 }}
             style={{ textShadow: "0 1px 14px rgba(18,14,10,0.45)" }}
             className={`mt-6 max-w-[52ch] text-[17px] font-normal leading-[1.72] text-[#FFFFFF] sm:text-[18px] ${
               isThai ? "font-editorial-sans tracking-normal" : "font-editorial-sans"
@@ -256,10 +289,15 @@ export default function HomeHero() {
             data-testid="home-hero-lead"
           >
             {hero.lead}
-          </p>
+          </motion.p>
 
           {/* V3 Primary CTA (ดูรายละเอียด → / #vision) + Secondary Button (นัดหมายเข้าชม → /enquiry?interest=viewing) */}
-          <div className="mt-9 flex flex-wrap items-center gap-3.5">
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.95, ease: EDITORIAL_EASE, delay: 0.46 }}
+            className="mt-9 flex flex-wrap items-center gap-3.5"
+          >
             <a
               href="#vision"
               className={`inline-flex min-h-[50px] min-w-[200px] items-center justify-center border border-[#4A3B34] bg-[#4A3B34] px-9 font-editorial-sans text-[12px] font-medium text-[#F7F2EA] transition-[background-color,border-color,transform] duration-300 ease-estate hover:-translate-y-[1.5px] hover:border-[#5D4B43] hover:bg-[#5D4B43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F7F2EA] focus-visible:outline-offset-4 ${
@@ -278,9 +316,9 @@ export default function HomeHero() {
             >
               <span>{hero.secondary}</span>
             </Link>
-          </div>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Quiet Right-Edge Vertical Hairline Micro-Label (WV Private Monograph Style) */}
       <div

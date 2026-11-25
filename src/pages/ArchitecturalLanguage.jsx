@@ -1,7 +1,7 @@
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import { Reveal } from "@/components/motion";
+import { ImageReveal, Reveal } from "@/components/motion";
 import {
   DescriptorStrip,
   EditorialDividerHeader,
@@ -243,7 +243,7 @@ export default function ArchitecturalLanguage() {
             });
             if (mMedia.empty && !visualEditMode) return null;
             return (
-              <Reveal key={plate.enLabel} delay={(idx % 2) * 0.06}>
+              <ImageReveal key={plate.enLabel} delay={(idx % 2) * 0.1}>
                 <figure className="relative aspect-[16/10] w-full overflow-hidden bg-[#4A3B34]">
                   {mMedia.empty ? (
                     <EmptySlotAdminPlaceholder slotId={slotId} className="h-full w-full" />
@@ -277,7 +277,7 @@ export default function ArchitecturalLanguage() {
                     </>
                   )}
                 </figure>
-              </Reveal>
+              </ImageReveal>
             );
           })}
         </div>

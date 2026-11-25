@@ -9,6 +9,7 @@ import { CookieConsentProvider } from "@/context/CookieConsentContext";
 import { MediaProvider } from "@/context/MediaContext";
 import { HeaderToneProvider } from "@/components/HeaderTone";
 import { VisualEditFloatingBar } from "@/components/media/EditableMedia";
+import { PageTransition, ScrollProgressBar } from "@/components/motion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -66,11 +67,13 @@ function LocaleSite({ lang }) {
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-[max(1rem,env(safe-area-inset-top))] focus:z-[90] focus:bg-walnut focus:px-4 focus:py-3 focus:text-porcelain">
           {lang === "th" ? "ข้ามไปยังเนื้อหา" : "Skip to content"}
         </a>
+        <ScrollProgressBar />
         <Header />
         <main id="main" className="w-full overflow-x-clip">
           <ErrorBoundary resetKey={location.pathname}>
             <Suspense fallback={<PageLoader />}>
-              <Routes>
+              <PageTransition routeKey={location.pathname}>
+                <Routes>
                 <Route index element={<Home />} />
                 <Route path="estate" element={<Estate />} />
                 <Route path="legacy" element={<Legacy />} />
@@ -102,7 +105,8 @@ function LocaleSite({ lang }) {
                 <Route path="terms" element={<Terms />} />
                 <Route path="design/*" element={<Moved path="/" />} />
                 <Route path="*" element={<NotFound />} />
-              </Routes>
+                </Routes>
+              </PageTransition>
             </Suspense>
           </ErrorBoundary>
         </main>
@@ -116,9 +120,14 @@ function LocaleSite({ lang }) {
 function App() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    // Let iOS/touch devices use native inertial scrolling instead of a JS rAF scroll loop.
+    // Weighted silk-inertia scroll on fine-pointer desktop (Bvlgari Residences–inspired pacing).
+    // Let iOS/touch devices keep native inertial scrolling.
     if (window.matchMedia("(pointer: coarse)").matches) return undefined;
-    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    const lenis = new Lenis({
+      lerp: 0.068,
+      wheelMultiplier: 0.85,
+      smoothWheel: true,
+    });
     setLenis(lenis);
     let raf;
     const loop = (time) => {
