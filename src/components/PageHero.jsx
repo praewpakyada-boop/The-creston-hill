@@ -150,13 +150,13 @@ function ImagePageHero({ eyebrow, lines, lead, image, video, caption, children, 
             )}
           </video>
         )}
-        {/* Directional left-and-bottom warm espresso scrim for high legibility over bright foliage or water */}
+        {/* Directional top (header legibility), left, and bottom warm Dark Walnut scrim */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(24,18,14,0.68) 0%, rgba(24,18,14,0.34) 44%, rgba(24,18,14,0) 76%), linear-gradient(180deg, rgba(24,18,14,0) 34%, rgba(24,18,14,0.78) 100%)",
+              "linear-gradient(180deg, rgba(42,33,28,0.62) 0%, rgba(42,33,28,0.22) 18%, rgba(42,33,28,0) 34%), linear-gradient(90deg, rgba(24,18,14,0.68) 0%, rgba(24,18,14,0.34) 44%, rgba(24,18,14,0) 76%), linear-gradient(180deg, rgba(24,18,14,0) 34%, rgba(24,18,14,0.78) 100%)",
           }}
         />
       </motion.div>
