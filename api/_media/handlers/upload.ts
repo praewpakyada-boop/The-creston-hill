@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
-import { requireAdminSession } from "./_lib/auth";
-import { detectMagicBytes, sanitizeFilename, validateFileSize } from "./_lib/validate";
+import { requireAdminSession } from "../lib/auth";
+import { detectMagicBytes, sanitizeFilename, validateFileSize } from "../lib/validate";
 import {
   appendAudit,
   buildPublicAssetUrls,
@@ -9,7 +9,7 @@ import {
   readStoreState,
   writeStoreState,
   type MediaAssetRecord,
-} from "./_lib/store";
+} from "../lib/store";
 
 export const config = {
   api: {

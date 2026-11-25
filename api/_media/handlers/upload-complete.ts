@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { get } from "@vercel/blob";
-import { requireAdminSession } from "./_lib/auth";
-import { detectMagicBytes, sanitizeFilename, validateFileSize } from "./_lib/validate";
+import { requireAdminSession } from "../lib/auth";
+import { detectMagicBytes, sanitizeFilename, validateFileSize } from "../lib/validate";
 import {
   appendAudit,
   buildPublicAssetUrls,
@@ -11,7 +11,7 @@ import {
   readStoreState,
   writeStoreState,
   type MediaAssetRecord,
-} from "./_lib/store";
+} from "../lib/store";
 
 export default async function handler(req: any, res: any) {
   res.setHeader("Cache-Control", "no-store");

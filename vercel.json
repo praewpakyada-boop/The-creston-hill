@@ -5,6 +5,10 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/api/media/:endpoint",
+      "destination": "/api/media?endpoint=:endpoint"
+    },
+    {
       "source": "/((?!api/|assets/|media/|brand/|favicon|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }

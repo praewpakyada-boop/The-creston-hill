@@ -1,10 +1,10 @@
 import { Readable } from "node:stream";
-import { requireAdminSession } from "./_lib/auth";
+import { requireAdminSession } from "../lib/auth";
 import {
   collectReferencedAssetIds,
   readBinaryObject,
   readStoreState,
-} from "./_lib/store";
+} from "../lib/store";
 
 export default async function handler(req: any, res: any) {
   if (req.method !== "GET" && req.method !== "HEAD") {

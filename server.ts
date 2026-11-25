@@ -23,12 +23,12 @@ import {
   type SearchLang,
 } from './src/lib/estateSearch';
 
-import mediaAuthHandler from './api/media/auth';
-import mediaStateHandler from './api/media/state';
-import mediaUploadHandler from './api/media/upload';
-import mediaUploadTokenHandler from './api/media/upload-token';
-import mediaUploadCompleteHandler from './api/media/upload-complete';
-import mediaAssetHandler from './api/media/asset';
+import mediaAuthHandler from './api/_media/handlers/auth';
+import mediaStateHandler from './api/_media/handlers/state';
+import mediaUploadHandler from './api/_media/handlers/upload';
+import mediaUploadTokenHandler from './api/_media/handlers/upload-token';
+import mediaUploadCompleteHandler from './api/_media/handlers/upload-complete';
+import mediaAssetHandler from './api/_media/handlers/asset';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
