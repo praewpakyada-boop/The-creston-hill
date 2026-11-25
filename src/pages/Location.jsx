@@ -19,14 +19,14 @@ export default function Location() {
         { place: "ท่าอากาศยานสุวรรณภูมิ", value: "179 กม." },
         { place: "ตัวเมืองปากช่อง", value: "~20 นาที" },
         { place: "โรงพยาบาลกรุงเทพปากช่อง", value: "25 นาที" },
-        { place: "ฟาร์มโชคชัย", value: "30 นาที" },
+        { place: "โฮมโปร เขาใหญ่", value: "20 นาที" },
       ]
     : [
         { place: "Don Mueang Airport", value: "155 km" },
         { place: "Suvarnabhumi Airport", value: "179 km" },
         { place: "Pak Chong shopping", value: "~20 min" },
         { place: "Bangkok Hospital Pak Chong", value: "25 min" },
-        { place: "Chokchai Farm", value: "30 min" },
+        { place: "HomePro Khao Yai", value: "20 min" },
       ];
 
   const addressText = isThai
