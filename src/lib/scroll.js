@@ -8,6 +8,30 @@ export const setLenis = (instance) => {
   lenis = instance;
 };
 
+export function scrollToTopImmediate() {
+  if (lenis) {
+    lenis.scrollTo(0, { immediate: true, force: true });
+  }
+  if (typeof window !== "undefined") {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }
+}
+
+export function scrollToHashTarget(hash) {
+  if (typeof document === "undefined" || !hash) return false;
+  const id = hash.replace(/^#/, "");
+  const target = document.getElementById(id);
+  if (!target) return false;
+  if (lenis) {
+    lenis.scrollTo(target, { immediate: true, force: true });
+  } else {
+    target.scrollIntoView({ behavior: "instant" });
+  }
+  return true;
+}
+
 export function lockScroll(locked) {
   const next = Boolean(locked);
   if (lenis) {

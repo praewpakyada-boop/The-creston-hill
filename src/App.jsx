@@ -1,6 +1,6 @@
 import "@/App.css";
 import "@/assets/cursor/creston-cursor.css";
-import { Suspense, lazy, useEffect } from "react";
+import { Suspense, lazy, useEffect, useLayoutEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useParams, Navigate } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import Lenis from "lenis";
@@ -17,7 +17,7 @@ import PageLoader from "@/components/PageLoader";
 import Preloader from "@/components/Preloader";
 import SitePasswordGate from "@/components/SitePasswordGate";
 import { Toaster } from "@/components/ui/sonner";
-import { setLenis } from "@/lib/scroll";
+import { scrollToHashTarget, scrollToTopImmediate, setLenis } from "@/lib/scroll";
 import { MOVED } from "@/data/nav";
 import { isJournalLive } from "@/data/journal";
 
@@ -42,10 +42,25 @@ const Terms = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Terms
 const NotFound = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.NotFound })));
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+  const { pathname, hash } = useLocation();
+
+  useLayoutEffect(() => {
+    if (hash) {
+      if (!scrollToHashTarget(hash)) {
+        const raf = requestAnimationFrame(() => {
+          if (!scrollToHashTarget(hash)) scrollToTopImmediate();
+        });
+        return () => cancelAnimationFrame(raf);
+      }
+      return undefined;
+    }
+
+    // Reset both Lenis internal targetScroll and native window scroll synchronously before paint
+    scrollToTopImmediate();
+    const raf = requestAnimationFrame(() => scrollToTopImmediate());
+    return () => cancelAnimationFrame(raf);
+  }, [pathname, hash]);
+
   return null;
 }
 
@@ -119,6 +134,9 @@ function LocaleSite({ lang }) {
 
 function App() {
   useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     // Weighted silk-inertia scroll on fine-pointer desktop (Bvlgari Residences–inspired pacing).
     // Let iOS/touch devices keep native inertial scrolling.
