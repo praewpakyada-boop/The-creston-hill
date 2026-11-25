@@ -2,7 +2,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import { Reveal } from "@/components/motion";
 import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
-import ArchitecturalLocationMap from "@/components/restored/ArchitecturalLocationMap";
+import EstateGoogleMap from "@/components/EstateGoogleMap";
 import { CONTACT, IMG } from "@/data/estate";
 
 export default function Location() {
@@ -75,9 +75,14 @@ export default function Location() {
         data-testid="location-getting-here"
       >
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left: Architectural Vector Map Illustration */}
+          {/* Left: Interactive Muted Topographic Estate Map */}
           <Reveal className="lg:col-span-6">
-            <ArchitecturalLocationMap />
+            <EstateGoogleMap className="mt-0" heightClass="h-[420px] sm:h-[500px] lg:h-[540px]" />
+            <p className="mt-3 text-left font-editorial-sans text-[12px] leading-relaxed text-[#625D58]">
+              {isThai
+                ? "แผนที่แสดงตำแหน่งโดยสังเขป — ไม่ได้ยึดตามมาตราส่วนจริง กรุณาใช้ Google Maps สำหรับการนำทางแบบเลี้ยวต่อเลี้ยว"
+                : "Illustrative regional map — not to scale. Use Google Maps for turn-by-turn navigation."}
+            </p>
           </Reveal>
 
           {/* Right: Getting Here + Travel Distances + Address + Hours + Google Maps */}

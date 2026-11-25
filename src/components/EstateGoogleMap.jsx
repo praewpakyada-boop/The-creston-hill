@@ -31,7 +31,10 @@ function worldPxToLatLng(x, y, zoom) {
   return { lat, lng };
 }
 
-export default function EstateGoogleMap() {
+export default function EstateGoogleMap({
+  className = "mt-6",
+  heightClass = "h-[440px] sm:h-[520px] lg:h-[560px]",
+} = {}) {
   const { lang } = useLanguage();
   const isThai = lang === "th";
 
@@ -154,7 +157,7 @@ export default function EstateGoogleMap() {
   };
 
   return (
-    <div className="mt-6" data-testid="estate-google-map">
+    <div className={className} data-testid="estate-google-map">
       <div
         ref={viewportRef}
         onPointerDown={handlePointerDown}
@@ -163,7 +166,7 @@ export default function EstateGoogleMap() {
         onPointerCancel={handlePointerUp}
         role="region"
         aria-label={isThai ? "แผนที่ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Map of The Creston Hill, Khao Yai"}
-        className={`relative h-[440px] w-full select-none overflow-hidden border border-[#4A3B34]/12 bg-[#E6E2D6] sm:h-[520px] lg:h-[560px] ${
+        className={`relative ${heightClass} w-full select-none overflow-hidden border border-[#D8D0C5] bg-[#E6E2D6] ${
           dragging ? "cursor-grabbing" : "cursor-grab"
         }`}
         style={{ touchAction: "pan-y" }}
