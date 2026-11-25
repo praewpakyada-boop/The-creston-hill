@@ -222,7 +222,7 @@ export default function ResidenceDetail() {
               className="mt-20 border-t border-[#E2D8CC] pt-14 md:mt-24"
               data-testid={`residence-${residence.key}-highlights`}
             >
-              <p className="eyebrow">{r.highlightsEyebrow}</p>
+              <p className="eyebrow !text-[#625D58]">{r.highlightsEyebrow}</p>
               <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
                 {highlights.map((item, idx) => (
                   <Reveal

@@ -73,7 +73,7 @@ export default function Location() {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
                 href="#getting-here"
-                className={`inline-flex min-h-[48px] items-center justify-center border border-[#81736A] bg-[#81736A] px-7 font-editorial-sans text-[13px] font-medium text-[#F7F2EA] transition-all duration-300 ease-estate hover:-translate-y-[1.5px] hover:border-[#6E6058] hover:bg-[#6E6058] ${
+                className={`inline-flex min-h-[48px] items-center justify-center border border-[#4A3B34] bg-[#4A3B34] px-7 font-editorial-sans text-[13px] font-medium text-[#F7F2EA] transition-all duration-300 ease-estate hover:-translate-y-[1.5px] hover:border-[#5D4B43] hover:bg-[#5D4B43] ${
                   isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"
                 }`}
                 data-testid="location-hero-getting-here"
