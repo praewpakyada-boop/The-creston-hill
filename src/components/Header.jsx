@@ -9,7 +9,6 @@ import { PRIMARY_NAV } from "@/data/nav";
 const LEFT_NAV = PRIMARY_NAV.slice(0, 4);
 const RIGHT_NAV = PRIMARY_NAV.slice(4, 7);
 
-// Relative luminance per WCAG 2.2
 function channelToLinear(c) {
   const s = c / 255;
   return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
@@ -24,19 +23,15 @@ function parseOpaqueBgLuminance(el) {
     const m = bg && bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/i);
     if (m) {
       const a = m[4] !== undefined ? parseFloat(m[4]) : 1;
-      if (a >= 0.85) {
-        return relativeLuminance(+m[1], +m[2], +m[3]);
-      }
+      if (a >= 0.85) return relativeLuminance(+m[1], +m[2], +m[3]);
     }
     node = node.parentElement;
   }
-  // Default Pearl Ivory #F7F2EA luminance
   return relativeLuminance(247, 242, 234);
 }
 
-// Sample top-band luminance of a rendered hero <img> or <video> using an offscreen 24x4 canvas.
-// Returns null if media is not ready or cross-origin tainted.
-function sampleMediaTopBandLuminance(mediaEl, canvasRef) {
+// Sample a horizontal slice [xStartFrac..xEndFrac] of the top 76px band of a rendered <img> or <video>
+function sampleMediaSliceLuminance(mediaEl, xStartFrac, xEndFrac, canvasRef) {
   if (!mediaEl) return null;
   const isVideo = mediaEl.tagName === "VIDEO";
   const natW = isVideo ? mediaEl.videoWidth : mediaEl.naturalWidth;
@@ -51,7 +46,7 @@ function sampleMediaTopBandLuminance(mediaEl, canvasRef) {
   try {
     if (!canvasRef.current) {
       const c = document.createElement("canvas");
-      c.width = 24;
+      c.width = 16;
       c.height = 4;
       canvasRef.current = c;
     }
@@ -59,7 +54,6 @@ function sampleMediaTopBandLuminance(mediaEl, canvasRef) {
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return null;
 
-    // Account for object-cover cropping so we sample the exact slice visible behind the 76px header
     const elemAspect = rect.width / rect.height;
     const mediaAspect = natW / natH;
     let sx = 0,
@@ -71,22 +65,23 @@ function sampleMediaTopBandLuminance(mediaEl, canvasRef) {
       sx = (natW - sw) * 0.5;
     } else {
       sh = natW / elemAspect;
-      sy = (natH - sh) * 0.4; // matches object-[50%_40%] / center
+      sy = (natH - sh) * 0.4;
     }
 
-    // Portion of the visible element occupied by the top 0..76px header band
     const topOffsetRatio = Math.max(0, -rect.top) / rect.height;
     const bandHeightRatio = Math.min(1 - topOffsetRatio, 76 / rect.height);
     if (bandHeightRatio <= 0.01) return null;
 
+    const sliceX = sx + sw * xStartFrac;
+    const sliceW = Math.max(2, sw * (xEndFrac - xStartFrac));
     const sampleY = sy + sh * topOffsetRatio;
     const sampleH = Math.max(2, sh * bandHeightRatio);
 
-    ctx.clearRect(0, 0, 24, 4);
-    ctx.drawImage(mediaEl, sx, sampleY, sw, sampleH, 0, 0, 24, 4);
-    const data = ctx.getImageData(0, 0, 24, 4).data;
-    let sum = 0;
-    let count = 0;
+    ctx.clearRect(0, 0, 16, 4);
+    ctx.drawImage(mediaEl, sliceX, sampleY, sliceW, sampleH, 0, 0, 16, 4);
+    const data = ctx.getImageData(0, 0, 16, 4).data;
+    let sum = 0,
+      count = 0;
     for (let i = 0; i < data.length; i += 4) {
       sum += relativeLuminance(data[i], data[i + 1], data[i + 2]);
       count += 1;
@@ -97,90 +92,106 @@ function sampleMediaTopBandLuminance(mediaEl, canvasRef) {
   }
 }
 
+// Compute best canonical foreground ("light" = #F7F2EA, "dark" = #4A3B34) with hysteresis
+function chooseTone(lum, prevTone) {
+  // Crossover luminance where #F7F2EA (L=0.893) and #4A3B34 (L=0.048) achieve equal WCAG contrast is L ≈ 0.254
+  if (lum > 0.30) return "dark";
+  if (lum < 0.21) return "light";
+  return prevTone;
+}
+
 export default function Header() {
   const { lang, t, to, alternate } = useLanguage();
   const { overlay } = useHeaderTone();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  // "light" = Pearl Ivory #F7F2EA + Warm Parchment Logo (for dark backgrounds)
-  // "dark"  = Dark Walnut #4A3B34 + Deep Espresso Logo (for light backgrounds)
-  const [fgTone, setFgTone] = useState(() => (overlay === "light" ? "light" : "dark"));
-  const fgToneRef = useRef(fgTone);
-  fgToneRef.current = fgTone;
+
+  const initialTone = overlay === "light" ? "light" : "dark";
+  const [tones, setTones] = useState(() => ({
+    left: initialTone,
+    center: initialTone,
+    right: initialTone,
+    lang: initialTone,
+  }));
+  const tonesRef = useRef(tones);
+  tonesRef.current = tones;
 
   const headerRef = useRef(null);
   const menuButton = useRef(null);
   const canvasRef = useRef(null);
 
-  const evaluateAdaptiveTone = useCallback(() => {
-    if (typeof window === "undefined" || typeof document === "undefined") return;
-    const headerEl = headerRef.current;
-    const probeY = 38;
-    const probeXs = [window.innerWidth * 0.2, window.innerWidth * 0.5, window.innerWidth * 0.8];
+  const probeZoneLuminance = useCallback(
+    (xStartFrac, xEndFrac) => {
+      const headerEl = headerRef.current;
+      const midX = window.innerWidth * ((xStartFrac + xEndFrac) * 0.5);
+      const probeY = 38;
+      const stack = document.elementsFromPoint(midX, probeY);
 
-    let sampledLums = [];
-
-    for (const px of probeXs) {
-      const stack = document.elementsFromPoint(px, probeY);
-      const target = stack.find((el) => {
-        if (!el || el === document.documentElement || el === document.body) return false;
-        if (headerEl && (el === headerEl || headerEl.contains(el))) return false;
-        return true;
-      });
-      if (!target) {
-        sampledLums.push(relativeLuminance(247, 242, 234));
-        continue;
-      }
-
-      // Check if sitting directly over a hero media section (video or image)
-      const heroSection = target.closest('[data-testid="home-hero"], [data-testid*="hero"]');
-      if (heroSection) {
-        const video = heroSection.querySelector('video[data-testid="hero-ambient-video"]');
-        const img = heroSection.querySelector("img");
-        const mediaLum =
-          (video && !video.paused && video.readyState >= 2
-            ? sampleMediaTopBandLuminance(video, canvasRef)
-            : null) ?? sampleMediaTopBandLuminance(img, canvasRef);
-        if (mediaLum !== null) {
-          sampledLums.push(mediaLum);
-          continue;
+      // Find any visible hero/section media directly underneath this horizontal zone
+      let foundSection = null;
+      for (const el of stack) {
+        if (!el || el === document.documentElement || el === document.body) continue;
+        if (headerEl && (el === headerEl || headerEl.contains(el))) continue;
+        if (el.tagName === "VIDEO" || el.tagName === "IMG") {
+          const lum = sampleMediaSliceLuminance(el, xStartFrac, xEndFrac, canvasRef);
+          if (lum !== null) return lum;
         }
-        // Fallback if hero media hasn't decoded yet
-        sampledLums.push(overlay === "light" ? 0.14 : 0.85);
-        continue;
+        if (!foundSection) {
+          foundSection = el.closest("section, footer, main") || el;
+        }
       }
 
-      sampledLums.push(parseOpaqueBgLuminance(target));
+      if (foundSection) {
+        const video = foundSection.querySelector('video[data-testid="hero-ambient-video"], video');
+        const img = foundSection.querySelector("img");
+        const vidRect = video ? video.getBoundingClientRect() : null;
+        const imgRect = img ? img.getBoundingClientRect() : null;
+
+        if (video && vidRect && vidRect.top <= 76 && vidRect.bottom >= 20 && !video.paused && video.readyState >= 2) {
+          const lum = sampleMediaSliceLuminance(video, xStartFrac, xEndFrac, canvasRef);
+          if (lum !== null) return lum;
+        }
+        if (img && imgRect && imgRect.top <= 76 && imgRect.bottom >= 20 && imgRect.width >= window.innerWidth * 0.6) {
+          const lum = sampleMediaSliceLuminance(img, xStartFrac, xEndFrac, canvasRef);
+          if (lum !== null) return lum;
+        }
+        return parseOpaqueBgLuminance(foundSection);
+      }
+
+      return overlay === "light" ? 0.12 : relativeLuminance(247, 242, 234);
+    },
+    [overlay],
+  );
+
+  const evaluateAdaptiveTones = useCallback(() => {
+    if (typeof window === "undefined" || typeof document === "undefined") return;
+    const cur = tonesRef.current;
+    const nextLeft = chooseTone(probeZoneLuminance(0.08, 0.42), cur.left);
+    const nextCenter = chooseTone(probeZoneLuminance(0.45, 0.55), cur.center);
+    const nextRight = chooseTone(probeZoneLuminance(0.56, 0.84), cur.right);
+    const nextLang = chooseTone(probeZoneLuminance(0.86, 0.97), cur.lang);
+
+    if (
+      nextLeft !== cur.left ||
+      nextCenter !== cur.center ||
+      nextRight !== cur.right ||
+      nextLang !== cur.lang
+    ) {
+      setTones({ left: nextLeft, center: nextCenter, right: nextRight, lang: nextLang });
     }
-
-    if (sampledLums.length === 0) return;
-    const avgLum = sampledLums.reduce((a, b) => a + b, 0) / sampledLums.length;
-
-    // Hysteresis prevents distracting foreground flickering across changing video frames:
-    // Pearl Ivory (#F7F2EA, L=0.893) vs Dark Walnut (#4A3B34, L=0.048) crossover is L ≈ 0.18–0.22
-    // Switch to dark ink (#4A3B34) when underlying background is bright (L > 0.27);
-    // Switch to light ink (#F7F2EA) when underlying background is dark (L < 0.19).
-    const cur = fgToneRef.current;
-    let next = cur;
-    if (avgLum > 0.27) next = "dark";
-    else if (avgLum < 0.19) next = "light";
-
-    if (next !== cur) {
-      setFgTone(next);
-    }
-  }, [overlay]);
+  }, [probeZoneLuminance]);
 
   useEffect(() => {
     setOpen(false);
-    // Reset initial tone cleanly on route change before first paint probe
-    setFgTone(overlay === "light" ? "light" : "dark");
-    const t1 = window.setTimeout(evaluateAdaptiveTone, 120);
-    const t2 = window.setTimeout(evaluateAdaptiveTone, 650);
+    const base = overlay === "light" ? "light" : "dark";
+    setTones({ left: base, center: base, right: base, lang: base });
+    const t1 = window.setTimeout(evaluateAdaptiveTones, 140);
+    const t2 = window.setTimeout(evaluateAdaptiveTones, 700);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
     };
-  }, [pathname, overlay, evaluateAdaptiveTone]);
+  }, [pathname, overlay, evaluateAdaptiveTones]);
 
   useEffect(() => {
     let rafId = null;
@@ -188,14 +199,13 @@ export default function Header() {
       if (rafId) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = null;
-        evaluateAdaptiveTone();
+        evaluateAdaptiveTones();
       });
     };
 
     window.addEventListener("scroll", scheduleEval, { passive: true });
     window.addEventListener("resize", scheduleEval, { passive: true });
-    // Gentle periodic sampling for changing ambient hero video frames (no flicker)
-    const videoInterval = window.setInterval(evaluateAdaptiveTone, 700);
+    const videoInterval = window.setInterval(evaluateAdaptiveTones, 700);
 
     return () => {
       window.removeEventListener("scroll", scheduleEval);
@@ -203,13 +213,12 @@ export default function Header() {
       window.clearInterval(videoInterval);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [evaluateAdaptiveTone]);
+  }, [evaluateAdaptiveTones]);
 
   const isThai = lang === "th";
-  const isLightForeground = fgTone === "light";
+  const inkFor = (tone) => (tone === "light" ? "#F7F2EA" : "#4A3B34");
 
-  // 100% Transparent Header across ALL states (scrollY = 0 and scrolled):
-  // Zero background colour, zero scrim, zero gradient, zero backdrop blur, zero box shadow.
+  // 100% Transparent Header across ALL states — zero background, zero scrim, zero gradient, zero blur, zero shadow.
   const headerStyle = {
     backgroundColor: "transparent",
     backgroundImage: "none",
@@ -217,7 +226,7 @@ export default function Header() {
     WebkitBackdropFilter: "none",
     boxShadow: "none",
     borderBottom: "none",
-    color: isLightForeground ? "#F7F2EA" : "#4A3B34",
+    color: inkFor(tones.center),
   };
 
   const navLangClass = isThai ? "creston-header-nav--th" : "creston-header-nav--en";
@@ -238,12 +247,16 @@ export default function Header() {
         className="creston-header"
         style={headerStyle}
         data-testid="site-header"
-        data-header-mode="transparent-adaptive"
-        data-header-fg={fgTone}
+        data-header-mode="transparent-adaptive-4zone"
+        data-header-fg={tones.center}
+        data-header-zones={`${tones.left}/${tones.center}/${tones.right}/${tones.lang}`}
       >
         <div className="creston-header-inner">
-          {/* Column 1: Left Primary Nav (hidden on mobile so logo sits flush-left) */}
-          <div className="flex w-full min-w-0 items-end justify-end max-[1099px]:hidden">
+          {/* Column 1: Left Primary Nav */}
+          <div
+            className="flex w-full min-w-0 items-end justify-end max-[1099px]:hidden transition-colors duration-300"
+            style={{ color: inkFor(tones.left) }}
+          >
             <nav
               aria-label="Primary"
               className={`creston-header-nav creston-header-nav--left ${navLangClass}`}
@@ -267,21 +280,25 @@ export default function Header() {
             </nav>
           </div>
 
-          {/* Column 2: Centered Primary Stacked Logo (Desktop) | Flush-Left (Mobile) */}
+          {/* Column 2: Centered Primary Stacked Logo */}
           <Link
             to={to("/")}
             aria-label={isThai ? "เดอะ เครสตัน ฮิลล์ — หน้าแรก" : "The Creston Hill — home"}
             className="creston-header-focus flex shrink-0 items-center justify-center transition-opacity duration-200 hover:opacity-85"
+            style={{ color: inkFor(tones.center) }}
             data-testid="header-brand-link"
           >
             <PrimaryLogo
-              dark={isLightForeground}
+              dark={tones.center === "light"}
               className="h-[44px] w-auto object-contain"
             />
           </Link>
 
-          {/* Column 3: Right Secondary Nav | Mobile Hamburger (flush-right) */}
-          <div className="flex w-full min-w-0 items-end justify-start max-[1099px]:w-auto max-[1099px]:items-center max-[1099px]:justify-end">
+          {/* Column 3: Right Secondary Nav | Mobile Hamburger */}
+          <div
+            className="flex w-full min-w-0 items-end justify-start max-[1099px]:w-auto max-[1099px]:items-center max-[1099px]:justify-end transition-colors duration-300"
+            style={{ color: inkFor(tones.right) }}
+          >
             <nav
               aria-label="Secondary"
               className={`creston-header-nav creston-header-nav--right ${navLangClass}`}
@@ -310,7 +327,8 @@ export default function Header() {
               aria-label={menuLabel}
               aria-expanded={open}
               aria-controls="site-menu"
-              className="creston-header-mobile-only creston-header-focus h-[44px] w-[44px] items-center justify-end text-current transition-opacity duration-200 hover:opacity-75"
+              style={{ color: inkFor(tones.lang) }}
+              className="creston-header-mobile-only creston-header-focus h-[44px] w-[44px] items-center justify-end transition-opacity duration-200 hover:opacity-75"
               data-testid="header-menu-button"
             >
               <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
@@ -321,12 +339,13 @@ export default function Header() {
             </button>
           </div>
 
-          {/* Far Right: EN / TH — full opacity to preserve maximum readability over transparent backgrounds */}
+          {/* Far Right: EN / TH */}
           <Link
             to={alternate}
             hrefLang={lang === "th" ? "en" : "th"}
             aria-label={lang === "th" ? "EN TH — Switch to English" : "EN TH — เปลี่ยนเป็นภาษาไทย"}
-            className="creston-header-lang creston-header-focus transition-opacity duration-200 hover:opacity-85"
+            style={{ color: inkFor(tones.lang) }}
+            className="creston-header-lang creston-header-focus transition-colors duration-300 hover:opacity-85"
             data-testid="header-language-link"
           >
             <span className={lang === "en" ? "font-medium opacity-100" : "font-light opacity-95"}>EN</span>
