@@ -48,7 +48,7 @@ export default function Experiences() {
   return (
     <div data-testid="experience-page">
       <PageHero eyebrow={x.hero.eyebrow} lines={x.hero.lines} lead={x.hero.lead} testid="experience-hero">
-        <p className="eyebrow mt-8 text-mushroom" data-testid="experience-status">
+        <p className="eyebrow mt-8 !text-[#625D58]" data-testid="experience-status">
           {x.status}
         </p>
       </PageHero>

@@ -221,7 +221,6 @@ export default function Lifestyles() {
                   }}
                   type="button"
                   onClick={() => openLightbox(idx)}
-                  aria-label={`${moment.no} ${moment.title} — ${lb.openImage}`}
                   className="group block w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A3B34]"
                 >
                   <div className="relative aspect-[4/5] overflow-hidden bg-[#D8D0C5]">
