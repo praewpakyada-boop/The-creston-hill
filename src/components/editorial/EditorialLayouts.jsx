@@ -140,8 +140,9 @@ export function AsymmetricEditorialSplit({
 }
 
 /**
- * Layout 02 — Reversed 50/50 Editorial Split
- * Authentic photography left / Warm Ivory editorial narrative right.
+ * Layout 02 — Reversed Asymmetric Editorial Split (Master 02)
+ * 42% (5/12 cols) authentic photography left / 58% (7/12 cols) Warm Ivory editorial narrative right.
+ * Asymmetric 5/7 proportion keeps the centered transparent header logo cleanly over Warm Ivory when scrolled.
  */
 export function ReversedEditorialSplit({
   id,
@@ -166,12 +167,12 @@ export function ReversedEditorialSplit({
       data-v4-layout="02-reversed-split"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Left 50%: Square-edged authentic project photograph */}
-        <EditorialReveal className="relative min-h-[44svh] bg-[#D8D0C5] lg:col-span-6 lg:min-h-[680px]">
+        {/* Left 42% (5/12 cols): Square-edged authentic project photograph */}
+        <EditorialReveal className="relative min-h-[44svh] bg-[#D8D0C5] lg:col-span-5 lg:min-h-[680px]">
           <Img
             src={imageSrc}
             alt={imageAlt}
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 42vw, 100vw"
             style={{ objectPosition: imagePosition }}
             className="h-full w-full object-cover contrast-[0.98] saturate-[0.94]"
           />
@@ -180,8 +181,8 @@ export function ReversedEditorialSplit({
           )}
         </EditorialReveal>
 
-        {/* Right 50%: Editorial narrative on Warm Ivory */}
-        <div className="flex items-center px-6 py-16 text-left sm:px-10 md:px-14 lg:col-span-6 lg:px-16 lg:py-24 xl:px-24">
+        {/* Right 58% (7/12 cols): Editorial narrative on Warm Ivory */}
+        <div className="flex items-center px-6 py-16 text-left sm:px-10 md:px-14 lg:col-span-7 lg:px-16 lg:py-24 xl:px-24">
           <EditorialReveal className="max-w-[34rem]">
             <p className={isThai ? "v4-meta-th" : "v4-meta-en"}>{eyebrow}</p>
             <h2 className={`mt-6 text-[#4A3B34] ${isThai ? "v4-display-th" : "v4-display-en"}`}>
@@ -410,8 +411,67 @@ export function ArchitecturalReferenceIndex({
 }
 
 /**
- * Layout 05 — Typographic Statement & Verified Location Composition
- * Editorial location narrative + verified geographic facts + atmospheric landscape plate.
+ * Master 05 — Statement Page (Dark Walnut Editorial Interlude)
+ * Creates deliberate tonal rhythm across the composed sequence (Dark Walnut #4A3B34 + Pearl Ivory #F7F2EA).
+ */
+export function StatementPage({
+  id,
+  eyebrow,
+  statement,
+  subline,
+  cta,
+  isThai = false,
+  testid = "v4-statement-page",
+}) {
+  return (
+    <section
+      id={id}
+      className="v4-section-space bg-[#4A3B34] text-[#F7F2EA]"
+      data-testid={testid}
+      data-v4-layout="05-statement-page"
+    >
+      <div className="container-editorial text-center">
+        <EditorialReveal className="mx-auto flex max-w-4xl flex-col items-center">
+          <span aria-hidden="true" className="block h-px w-12 bg-[#C4AD8A]" />
+          {eyebrow && (
+            <p
+              className={`mt-7 text-[#EFE7DC] ${
+                isThai ? "v4-meta-th !text-[#EFE7DC]" : "v4-meta-en !text-[#EFE7DC]"
+              }`}
+            >
+              {eyebrow}
+            </p>
+          )}
+          <blockquote
+            className={`mt-7 text-[#F7F2EA] ${
+              isThai ? "v4-display-th not-italic" : "v4-display-en italic"
+            }`}
+          >
+            {statement}
+          </blockquote>
+          {subline && (
+            <p className="v4-body mt-7 max-w-[52ch] text-[#EFE7DC]">{subline}</p>
+          )}
+          <span aria-hidden="true" className="mt-10 block h-px w-20 bg-[#A49386]/60" />
+          {cta && (
+            <Link
+              to={cta.to}
+              className={`mt-9 inline-flex items-center gap-2 border-b border-[#F7F2EA] pb-1 font-editorial-sans text-[12px] font-medium text-[#F7F2EA] transition-colors duration-200 hover:border-[#C4AD8A] hover:text-[#EFE7DC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7F2EA] ${
+                isThai ? "tracking-normal" : "uppercase tracking-[0.15em]"
+              }`}
+              data-testid={cta.testid}
+            >
+              {cta.label}
+            </Link>
+          )}
+        </EditorialReveal>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Location Editorial Section — Verified Geographic Narrative + Facts + Atmospheric Ridge Plate
  */
 export function TypographicStatement({
   id,
@@ -430,7 +490,7 @@ export function TypographicStatement({
       id={id}
       className="v4-section-space border-b border-[#D8D0C5] bg-[#F7F2EA] text-[#4A3B34]"
       data-testid={testid}
-      data-v4-layout="05-statement-page"
+      data-v4-layout="06-location-monograph"
     >
       <div className="container-editorial">
         <EditorialReveal className="grid items-end gap-8 text-left lg:grid-cols-12">
@@ -490,8 +550,9 @@ export function TypographicStatement({
 }
 
 /**
- * Layout 06 — Image-Led Closing Composition (07 — Private Viewing)
- * Transitions directly into the existing Dark Walnut Corporate Footer.
+ * Layout 06 — Image-Led Closing Composition (Master 06 — Private Viewing)
+ * Asymmetric 5/7 split keeps centered transparent header logo cleanly over Warm Ivory when scrolled,
+ * transitioning directly into the existing Dark Walnut Corporate Footer.
  */
 export function ClosingComposition({
   id,
@@ -513,16 +574,16 @@ export function ClosingComposition({
       data-v4-layout="06-closing-composition"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        <EditorialReveal className="relative min-h-[42svh] bg-[#D8D0C5] lg:col-span-6 lg:min-h-[600px]">
+        <EditorialReveal className="relative min-h-[42svh] bg-[#D8D0C5] lg:col-span-5 lg:min-h-[600px]">
           <Img
             src={imageSrc}
             alt={imageAlt}
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 42vw, 100vw"
             className="h-full w-full object-cover object-center contrast-[0.98] saturate-[0.94]"
           />
         </EditorialReveal>
 
-        <div className="flex items-center px-6 py-16 text-left sm:px-10 md:px-14 lg:col-span-6 lg:px-16 lg:py-24 xl:px-24">
+        <div className="flex items-center px-6 py-16 text-left sm:px-10 md:px-14 lg:col-span-7 lg:px-16 lg:py-24 xl:px-24">
           <EditorialReveal className="max-w-[34rem]">
             <p className={isThai ? "v4-meta-th" : "v4-meta-en"}>{eyebrow}</p>
             <h2 className={`mt-6 text-[#4A3B34] ${isThai ? "v4-display-th" : "v4-display-en"}`}>

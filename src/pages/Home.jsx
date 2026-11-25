@@ -6,6 +6,7 @@ import {
   ReversedEditorialSplit,
   PanoramicPhotographyPlate,
   ArchitecturalReferenceIndex,
+  StatementPage,
   TypographicStatement,
   ClosingComposition,
 } from "@/components/editorial/EditorialLayouts";
@@ -179,6 +180,28 @@ export default function Home({ preview = false }) {
         }}
         isThai={isThai}
         testid="home-architectural-references"
+      />
+
+      {/* MASTER 05 · EDITORIAL STATEMENT INTERLUDE (Dark Walnut #4A3B34 tonal rhythm pause) */}
+      <StatementPage
+        eyebrow={isThai ? "เดอะ เครสตัน ฮิลล์ · เขาใหญ่" : "THE CRESTON HILL · KHAO YAI"}
+        statement={
+          isThai
+            ? "ที่ซึ่งธรรมชาติ หล่อหลอมชีวิตที่งดงามกว่า"
+            : "Where Nature Shapes a Finer Life."
+        }
+        subline={
+          isThai
+            ? "หุบเขาอันงดงามไม่ได้เรียกร้องการครอบครอง หากแต่รอคอยความเข้าใจ ความเคารพ และการใช้ชีวิตอย่างละเมียดละไม"
+            : "A rare valley does not ask to be mastered — only to be understood, respected, and lived in well."
+        }
+        cta={{
+          to: to("/legacy"),
+          label: isThai ? "อ่านปรัชญาโครงการ →" : "READ ESTATE PHILOSOPHY →",
+          testid: "home-statement-legacy-cta",
+        }}
+        isThai={isThai}
+        testid="home-editorial-statement"
       />
 
       {/* 05 — THE WIDER VALLEY · Panoramic Landscape & Lifestyle Composition */}
