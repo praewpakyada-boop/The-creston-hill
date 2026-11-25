@@ -27,12 +27,13 @@ const MOMENT_VIDEOS = [
 
 const BENTO_GALLERY_ITEMS = [
   { src: "/assets/creston-i-exterior.jpg", span: "sm:col-span-2 sm:row-span-2", pos: "50% 45%", category: "architecture" },
-  { src: "/assets/lifestyle-waterfall.jpg", span: "", pos: "50% 50%", category: "valley" },
+  { src: "/assets/lifestyle-private-dining.webp", span: "", pos: "50% 50%", category: "interiors" },
   { src: "/assets/creston-iii-exterior.jpg", span: "sm:row-span-2", pos: "50% 50%", category: "architecture" },
   { src: "/assets/estate-lake.webp", span: "", pos: "50% 50%", category: "valley" },
   { src: "/assets/legacy-lakeside-pano.jpg", span: "sm:col-span-2", pos: "50% 50%", category: "valley" },
   { src: "/assets/creston-iv-exterior.jpg", span: "", pos: "50% 50%", category: "architecture" },
   { src: "/assets/creston-iv-living-dining.jpg", span: "", pos: "50% 50%", category: "interiors" },
+  { src: "/assets/lifestyle-waterfall.jpg", span: "", pos: "50% 50%", category: "valley" },
   { src: "/assets/creston-i-dusk.jpg", span: "sm:col-span-2", pos: "50% 50%", category: "architecture" },
 ];
 
@@ -90,11 +91,11 @@ export default function Lifestyles() {
 
   return (
     <div className="bg-[#F7F2EA] text-[#3B2A22]" data-testid="lifestyles-page">
-      {/* Asymmetric Editorial Split Hero */}
-      <section className="pt-[72px]" data-testid="amenities-hero">
-        <div className="grid items-stretch lg:grid-cols-12">
+      {/* Asymmetric Editorial Split Hero — Right photograph bleeds cleanly to y = 0 behind 100% transparent header */}
+      <section className="relative min-h-[92svh]" data-testid="amenities-hero">
+        <div className="grid min-h-[92svh] items-stretch lg:grid-cols-12">
           {/* Left Copy Column */}
-          <div className="flex items-center px-6 py-16 text-left sm:px-10 lg:col-span-5 lg:px-14 lg:py-24 xl:px-16">
+          <div className="flex items-center px-6 pb-16 pt-[124px] text-left sm:px-10 lg:col-span-5 lg:px-14 lg:pb-24 lg:pt-[152px] xl:px-16">
             <div className="max-w-[460px]">
               <div className="flex items-center gap-3.5">
                 <p
@@ -140,21 +141,21 @@ export default function Lifestyles() {
             </div>
           </div>
 
-          {/* Right Tall Editorial Photograph with Vertical Day-Light Labels */}
-          <div className="relative min-h-[400px] overflow-hidden bg-[#2B211B] sm:min-h-[500px] lg:col-span-7 lg:min-h-[640px]">
+          {/* Right Tall Editorial Photograph — Full-Bleed Behind 100% Transparent Header (Zero Top Scrim) */}
+          <div className="relative min-h-[440px] overflow-hidden bg-[#EFE7DC] sm:min-h-[540px] lg:col-span-7 lg:min-h-[92svh]">
             <Img
-              src="/assets/lifestyle-private-dining.webp"
+              src="/assets/legacy-lakeside.jpg"
               alt={c.title}
               priority
               sizes="(min-width: 1024px) 58vw, 100vw"
-              className="absolute inset-0 h-full w-full object-cover object-[60%_50%]"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_40%]"
             />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(28,22,18,0.08) 0%, rgba(28,22,18,0) 40%, rgba(28,22,18,0.38) 100%)",
+                  "linear-gradient(180deg, rgba(28,22,18,0) 55%, rgba(28,22,18,0.42) 100%)",
               }}
             />
 
