@@ -26,15 +26,16 @@ External references inform mood, tone, composition, editorial rhythm, and typogr
 
 ---
 
-## 3. Three-Layer Governance
+## 3. Four-Layer Governance
 
 | Layer | Document / System | Role |
 |---|---|---|
-| **Layer 01 · Identity** | **Master Corporate Identity Manual (`v0.97`)** | *Who we are.* Protected corporate standards: Original Logo Artwork (6 PNGs), Nine Architectural Neutrals, Corporate Typography (`Cormorant Garamond`, `Inter`, `Noto Sans Thai`), Positioning, Brand Signature, Governance. |
-| **Layer 02 · Creative Language** | **Design System V5** | *How we express ourselves.* Art Direction, Spatial Composition, Editorial Rhythm, Six Editorial Layout Masters, Photography Direction, Fluid Typographic Hierarchy. |
-| **Layer 03 · Implementation** | **Website Experience V4** | *How people experience us.* Page Architecture, Responsive Layout, 100% Transparent Architectural Navigation, Interaction, Accessibility, Performance. |
+| **Layer 00 · Strategic Intent** | **Executive Creative Direction** (`docs/EXECUTIVE_CREATIVE_DIRECTION.md`) | *Why we compose this way.* Internal strategic intent, identity boundary, and 5-Point Executive Creative Acceptance Test (does not replace the official bilingual Brand Signature). |
+| **Layer 01 · Identity** | **Master Corporate Identity Manual (`v0.99.1` Pre-Approval Candidate)** | *Who we are.* Protected corporate standards: Original Logo Artwork (6 PNGs), Nine Architectural Neutrals, Corporate Typography (`Cormorant Garamond`, `Inter`, `Noto Sans Thai`), Positioning, Brand Signature, Governance. Historical editions (`v0.96.2`, `v0.97`, `v0.99`) remain immutable archives. |
+| **Layer 02 · Creative Language** | **Design System V5** (`docs/DESIGN_SYSTEM_V5_IMPLEMENTATION.md`) | *How we express ourselves.* Art Direction, Spatial Composition, Editorial Rhythm, Six Editorial Layout Masters, Photography Direction, Fluid Typographic Hierarchy (frozen against redesign; no Design System V6). |
+| **Layer 03 · Implementation** | **Website Experience V4** (`docs/WEBSITE_V4_IMPLEMENTATION_SPEC.md`) | *How people experience us.* Page Architecture across all 34 EN/TH public routes, Responsive Layout, 100% Transparent Architectural Navigation, Interaction, Accessibility, Performance. |
 
-All three layers must remain aligned, without conflating their authority or modifying the Corporate Identity Manual before a Preview deployment has been verified and approved.
+All four layers must remain aligned, without conflating their authority or promoting Preview changes to Production prior to explicit Owner Authorisation.
 
 ---
 
@@ -73,15 +74,21 @@ All three layers must remain aligned, without conflating their authority or modi
 
 ---
 
-## 7. Execution Priorities
+## 7. Historical Execution Priorities vs. Current Closure Authority
 
+### Current Execution Authority (`Final Release Closure — v0.99.1`)
+- The earlier stage-gate instruction to stop after Homepage Preview approval was **superseded** by the Master Execution Directive (Phases 01–08 End-to-End), under which all 34 EN/TH public routes were implemented on isolated Preview branch `v4/architectural-editorial` and reconciled into Master Corporate Identity Manual `v0.99` → `v0.99.1`.
+- **Design Freeze:** Visual direction and Design System V5 are frozen for Final Owner Review. No further redesign, no Design System V6, and no unapproved Production promotion are permitted.
+- **Protected Production:** `main` (`b336b32`) and live Production (`https://latest-version-bice.vercel.app`) remain strictly untouched until explicit written Owner Authorisation (`GATE-03`).
+
+### Historical Initial Rollout Sequence (Reference Record Only)
 1. Preserve the original corporate identity.
 2. Build the six reusable editorial layout masters.
-3. Implement the Homepage as the primary design reference *(Preview Branch `v4/architectural-editorial` — current active review gate)*.
-4. Extend the system across all existing public pages *(only after Homepage Preview approval)*.
+3. Implement the Homepage as the primary design reference *(completed in Phase 03–05)*.
+4. Extend the system across all existing public pages *(completed across all 34 EN/TH routes in Phase 06 under Master Execution Directive authority)*.
 5. Use verified Creston Hill project assets exclusively.
 6. Preserve all essential project information and functional requirements.
-7. Maintain the fully transparent, contrast-aware header.
-8. Verify bilingual typography, accessibility, and responsive behaviour.
-9. Submit a separate Preview deployment for owner review before production release.
-10. Reconcile the Corporate Identity Manual only after the new experience has been verified and accepted.
+7. Maintain the fully transparent, contrast-aware header across hero and scrolled states.
+8. Verify bilingual typography, cross-browser behaviour, accessibility, and responsive reflow.
+9. Submit an isolated Preview Release Candidate for Owner Review prior to Production promotion.
+10. Reconcile the Master Corporate Identity Manual (`v0.99.1` Digital Pre-Approval Candidate) while preserving prior editions (`v0.99`, `v0.97`, `v0.96.2`) untouched.

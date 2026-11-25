@@ -14,8 +14,8 @@ export default function Estate() {
   const { lang, t, to } = useLanguage();
   const intro = t.estate.philosophy;
   usePageMeta(
-    lang === "th" ? "The Estate — The Creston Hill" : "The Estate — The Creston Hill",
-    lang === "th" ? "The Creston Hill, Khao Yai, Thailand" : "A landscape-led estate in Khao Yai, Thailand.",
+    lang === "th" ? "ผืนแผ่นดินแห่งหุบเขา — เดอะ เครสตัน ฮิลล์" : "The Estate — The Creston Hill",
+    lang === "th" ? "เดอะ เครสตัน ฮิลล์ เขาใหญ่ ประเทศไทย" : "A landscape-led estate in Khao Yai, Thailand.",
     { image: IMG.lakeside }
   );
 

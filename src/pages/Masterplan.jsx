@@ -27,7 +27,11 @@ export default function Masterplan() {
       : visibleHighlights.length === 2
         ? "md:grid-cols-2"
         : "md:grid-cols-3";
-  usePageMeta(m.metaTitle, m.metaDesc, { image: IMG.estateAerial });
+  usePageMeta(
+    m.metaTitle || (isThai ? "ผังแม่บทโครงการ — เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Masterplan — The Creston Hill, Khao Yai"),
+    m.metaDesc || m.lead,
+    { image: IMG.estateAerial },
+  );
 
   // Each destination has its own address (?view=creston), so a view can be shared or bookmarked.
   const select = (key) => setParams(key === "overview" ? {} : { view: key }, { replace: true, preventScrollReset: true });

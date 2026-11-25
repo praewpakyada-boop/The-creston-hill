@@ -83,7 +83,7 @@ export const RESIDENCES = [
     staff: 1,
     exterior: "/assets/creston-ii-exterior.jpg",
     heroImage: "/assets/type-b-exterior.webp",
-    heroPosition: "50% 35%",
+    heroPosition: "50% 12%",
     video: "/media/creston-ii-loop.mp4",
     renderings: ["/assets/type-b-interior-1.webp", "/assets/type-b-interior-2.webp"],
     photos: [

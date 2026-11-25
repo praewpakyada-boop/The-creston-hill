@@ -73,8 +73,9 @@ function parseOpaqueBgLuminance(el) {
   return { mean: L_PEARL_BG, p10: L_PEARL_BG, p90: L_PEARL_BG };
 }
 
-// Sample the exact viewport bounding box (box) against an underlying <img> or <video>
-function sampleMediaRectLuminance(mediaEl, box, canvasRef) {
+// Sample the exact viewport bounding box (box) against an underlying <img> or <video>,
+// incorporating any uncovered canvas area (fallbackBgL) so partial photo overlaps never mis-flip tone.
+function sampleMediaRectLuminance(mediaEl, box, canvasRef, fallbackBgL = L_PEARL_BG) {
   if (!mediaEl) return null;
   const style = window.getComputedStyle(mediaEl);
   if (style.visibility === "hidden" || parseFloat(style.opacity || "1") < 0.15) return null;
@@ -89,14 +90,16 @@ function sampleMediaRectLuminance(mediaEl, box, canvasRef) {
   const mRect = mediaEl.getBoundingClientRect();
   if (mRect.width <= 0 || mRect.height <= 0) return null;
 
-  // Compute intersection between element box and media bounding rect; require >= 55% horizontal
-  // coverage so elements mostly over solid ivory never get mis-sampled by an adjacent plate edge.
   const ix0 = Math.max(box.left, mRect.left);
   const iy0 = Math.max(box.top, mRect.top);
   const ix1 = Math.min(box.right, mRect.right);
   const iy1 = Math.min(box.bottom, mRect.bottom);
   const boxW = Math.max(1, box.right - box.left);
-  if (ix1 - ix0 < Math.max(4, boxW * 0.55) || iy1 - iy0 < 4) return null;
+  const boxH = Math.max(1, box.bottom - box.top);
+  const interW = Math.max(0, ix1 - ix0);
+  const interH = Math.max(0, iy1 - iy0);
+  const areaCoverage = (interW * interH) / (boxW * boxH);
+  if (interW < 4 || interH < 4 || areaCoverage < 0.35) return null;
 
   try {
     if (!canvasRef.current) {
@@ -144,6 +147,11 @@ function sampleMediaRectLuminance(mediaEl, box, canvasRef) {
       lums.push(relativeLuminance(data[i], data[i + 1], data[i + 2]));
     }
     if (!lums.length) return null;
+    // Append proportional samples of the uncovered surface so partial overlaps reflect true full-glyph luminance
+    if (areaCoverage < 0.96) {
+      const extraCount = Math.round(lums.length * ((1 - areaCoverage) / areaCoverage));
+      for (let k = 0; k < extraCount; k += 1) lums.push(fallbackBgL);
+    }
     lums.sort((a, b) => a - b);
     const mean = lums.reduce((acc, v) => acc + v, 0) / lums.length;
     const p10 = lums[Math.floor(lums.length * 0.1)];
@@ -237,12 +245,12 @@ export default function Header() {
       const cy = Math.max(1, Math.min(window.innerHeight - 1, rect.top + rect.height * 0.5));
       const stack = document.elementsFromPoint(cx, cy);
 
-      // Expand sampling padding slightly around the glyph box for accurate background context
+      // Sample the exact rendered glyph bounding box (no outward bleed onto adjacent photo seams)
       const sampleBox = {
-        left: Math.max(0, rect.left - 4),
-        top: Math.max(0, rect.top - 4),
-        right: Math.min(window.innerWidth, rect.right + 4),
-        bottom: Math.min(window.innerHeight, rect.bottom + 4),
+        left: Math.max(0, rect.left),
+        top: Math.max(0, rect.top),
+        right: Math.min(window.innerWidth, rect.right),
+        bottom: Math.min(window.innerHeight, rect.bottom),
       };
 
       let foundSection = null;
@@ -267,7 +275,8 @@ export default function Header() {
         }
 
         if (node.tagName === "VIDEO" || node.tagName === "IMG") {
-          const stats = sampleMediaRectLuminance(node, sampleBox, canvasRef);
+          const fallbackBg = parseOpaqueBgLuminance(node.parentElement).mean;
+          const stats = sampleMediaRectLuminance(node, sampleBox, canvasRef, fallbackBg);
           if (stats) return stats;
         }
         if (!foundSection) {
@@ -276,15 +285,16 @@ export default function Header() {
       }
 
       if (foundSection) {
+        const secBg = parseOpaqueBgLuminance(foundSection);
         // Check visible media children intersecting this element's exact box
         const medias = foundSection.querySelectorAll("video, img");
         // Prefer visible playing video, then visible covering image (topmost in DOM order last)
         for (let i = medias.length - 1; i >= 0; i -= 1) {
           const m = medias[i];
-          const stats = sampleMediaRectLuminance(m, sampleBox, canvasRef);
+          const stats = sampleMediaRectLuminance(m, sampleBox, canvasRef, secBg.mean);
           if (stats) return stats;
         }
-        return parseOpaqueBgLuminance(foundSection);
+        return secBg;
       }
 
       const fallbackL = overlay === "light" ? 0.12 : L_PEARL_BG;

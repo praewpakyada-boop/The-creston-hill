@@ -573,6 +573,7 @@ export function ClosingComposition({
   cta,
   imageSrc,
   imageAlt,
+  imagePosition = "12% 50%",
   isThai = false,
   testid = "v4-closing-composition",
 }) {
@@ -591,7 +592,8 @@ export function ClosingComposition({
                 src={imageSrc}
                 alt={imageAlt}
                 sizes="(min-width: 1024px) 42vw, 100vw"
-                className="h-full w-full object-cover object-center contrast-[0.98] saturate-[0.94]"
+                style={{ objectPosition: imagePosition }}
+                className="h-full w-full object-cover contrast-[0.98] saturate-[0.94]"
               />
             </div>
           </EditorialReveal>

@@ -51,7 +51,7 @@ export default function Footer() {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(74,59,52,0.68) 0%, rgba(74,59,52,0.56) 50%, rgba(74,59,52,0.84) 100%)",
+                "linear-gradient(180deg, rgba(74,59,52,0.82) 0%, rgba(74,59,52,0.70) 50%, rgba(74,59,52,0.88) 100%)",
             }}
           />
           <Reveal

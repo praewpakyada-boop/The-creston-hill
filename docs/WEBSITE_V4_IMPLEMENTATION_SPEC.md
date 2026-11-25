@@ -1,7 +1,8 @@
 # THE CRESTON HILL — Website Experience V4 Implementation Specification
 
-- **Governance Layer:** Layer 03 · Implementation Framework (*How people experience us*)
-- **Branch:** `v4/architectural-editorial` (isolated Vercel Preview; Production `main` untouched until explicit Owner Authorisation)
+- **Governance Layer:** Layer 03 · Implementation Framework (*How people experience us*) under Four-Layer Governance (`Executive Creative Direction` → `Master CI Manual v0.99.1` → `Design System V5` → `Website Experience V4`)
+- **Status:** `FINAL OWNER APPROVAL CANDIDATE (v0.99.1 Final Release Closure — design frozen)`
+- **Branch:** `v4/architectural-editorial` (isolated Vercel Preview; Production `main` at `b336b32` untouched until explicit Owner Authorisation)
 - **Navigation Standard:** 100% Transparent Architectural Navigation (`Header.jsx`) — zero background colour, zero scrim, zero gradient, zero backdrop blur, zero shadow, zero `mix-blend-mode` in all normal states including scrolled. Per-element contrast-aware evaluation between Pearl Ivory `#F7F2EA` and Dark Walnut `#4A3B34` with independent Positive/Reverse logo switching and `2px solid currentColor` keyboard focus rings. Expanded mobile drawer retains solid Dark Walnut `#4A3B34`.
 
 ---
@@ -24,9 +25,9 @@
 
 ---
 
-## Scrolled Transparent Header Discipline (V4.1 Reconciliation)
+## Scrolled Transparent Header Discipline (v0.99.1 Final Closure)
 
-To prevent mid-tone photographic regions inside mid-page sections from degrading scrolled transparent header contrast below `4.5:1`:
-1. Split sections (`ReversedEditorialSplit`, `ClosingComposition`) frame photography cleanly inside padded architectural plates (`bg-[#EFE7DC]` / `bg-[#F7F2EA]`) with generous vertical top breathing room OR clean solid ivory top margins so scrolled navigation items never straddle unpredictable dark/light edges.
+To sustain readable transparent navigation across both hero and scrolled states without introducing any header scrim, gradient, blur, or background colour:
+1. Authentic photographic framing keeps calm luminance bands behind header elements: `Creston II` uses `heroPosition: "50% 12%"` (`type-b-exterior.webp`) so `EN/TH` clears the top-right tree crown (`>= 4.95:1` P90), and `ClosingComposition` uses `imagePosition: "12% 50%"` (`footer-private-viewing.jpg`) so scrolled footer-approach frames the misty valley sky (`>= 7.60:1` P90) instead of overhanging foliage.
 2. Full-bleed dark sections (`StatementPage` `#4A3B34`, Footer `#4A3B34`) and dark-canopy heroes (`/collections`, `/location`) switch header foreground cleanly to Pearl Ivory `#F7F2EA` + Reverse Logo (`9.58:1` AAA).
-3. `Header.jsx` samples exact per-element bounding boxes using both multi-point surface sampling and conservative decile contrast scoring.
+3. `Header.jsx` samples per-element rendered background regions with weighted average + worst-decile contrast scoring and hysteresis. Any transient mid-page scrolled photograph boundary that cannot be eliminated without adding a scrim is tested across all 34 routes and documented honestly in `WEBSITE_V4_CONTRAST_REPORT.json` and `WEBSITE_V4_OUTSTANDING_ISSUES.md`.
