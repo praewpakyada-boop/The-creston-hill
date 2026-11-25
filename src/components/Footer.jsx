@@ -1,8 +1,10 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMedia } from "@/context/MediaContext";
 import { PrimaryLogo } from "@/components/Logo";
 import { Reveal } from "@/components/motion";
+import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import { EDITORIAL_EASE, EDITORIAL_VIEWPORT } from "@/lib/editorialMotion";
 import { FOOTER_NAV } from "@/data/nav";
 import { CONTACT } from "@/data/estate";
@@ -16,6 +18,7 @@ function resolveBannerConfig(pathname, isThai, hoursValue) {
 
   if (clean.startsWith("/location")) {
     return {
+      slotId: "banner.location",
       image: "/assets/creston-iv-veranda.jpg",
       heading: isThai ? "ยินดีต้อนรับผู้เยี่ยมชม นัดหมายเข้าชมเป็นการส่วนตัว" : "VISITORS WELCOME. VIEWINGS BY APPOINTMENT.",
       line1: isThai ? "ลงทะเบียนความสนใจ แล้วทีมงานจะจัดเตรียมการเข้าชมเป็นการส่วนตัว" : "Register your interest. We will arrange your private visit.",
@@ -25,6 +28,7 @@ function resolveBannerConfig(pathname, isThai, hoursValue) {
   }
   if (clean.startsWith("/collections/architectural-language")) {
     return {
+      slotId: "banner.archlang",
       image: "/assets/estate-lakeside.webp",
       heading: isThai ? "นัดหมายเข้าชมเป็นการส่วนตัว" : "REQUEST A PRIVATE APPOINTMENT",
       line1: isThai ? "ลงทะเบียนความสนใจ แล้วทีมงานจะจัดเตรียมการเข้าชมเป็นการส่วนตัว" : "Register your interest. We will arrange your private visit.",
@@ -34,6 +38,7 @@ function resolveBannerConfig(pathname, isThai, hoursValue) {
   }
   if (/^\/collections\/(creston-|[abcd]$)/.test(clean)) {
     return {
+      slotId: "banner.residence",
       image: "/assets/estate-lakeside.webp",
       heading: isThai ? "แบ่งปันรายละเอียดเป็นการส่วนตัวเมื่อแจ้งความประสงค์" : "SHARED PRIVATELY, ON REQUEST",
       line1: isThai
@@ -45,6 +50,7 @@ function resolveBannerConfig(pathname, isThai, hoursValue) {
   }
   if (clean.startsWith("/lifestyles")) {
     return {
+      slotId: "banner.lifestyles",
       image: "/assets/estate-lake.webp",
       heading: isThai ? "มาสัมผัสหุบเขาด้วยตัวคุณเอง" : "COME AND SEE THE VALLEY",
       line1: isThai ? "ลงทะเบียนความสนใจ แล้วทีมงานจะจัดเตรียมการเข้าชมเป็นการส่วนตัว" : "Register your interest. We will arrange your private visit.",
@@ -53,6 +59,7 @@ function resolveBannerConfig(pathname, isThai, hoursValue) {
     };
   }
   return {
+    slotId: "banner.default",
     image: "/assets/footer-private-viewing.jpg",
     heading: isThai ? "นัดหมายเข้าชมเป็นการส่วนตัว" : "REQUEST A PRIVATE APPOINTMENT",
     line1: isThai ? "ลงทะเบียนความสนใจ แล้วทีมงานจะจัดเตรียมการเข้าชมเป็นการส่วนตัว" : "Register your interest. We will arrange your private visit.",
@@ -63,6 +70,7 @@ function resolveBannerConfig(pathname, isThai, hoursValue) {
 
 export default function Footer() {
   const { lang, t, to } = useLanguage();
+  const { resolveSlot } = useMedia();
   const { pathname } = useLocation();
   const reduce = useReducedMotion();
   const isThai = lang === "th";
@@ -70,6 +78,8 @@ export default function Footer() {
   const f = t.footer;
   const hoursValue = t.common.hours?.confirmed === true ? t.common.hours.value : null;
   const banner = resolveBannerConfig(pathname, isThai, hoursValue);
+  const resolvedBanner = resolveSlot(banner.slotId, lang, { src: banner.image, alt: f.appointment.alt });
+  const bannerHasPhoto = !resolvedBanner.empty && Boolean(resolvedBanner.src);
 
   const footerNavItems = isJournalLive()
     ? [...FOOTER_NAV, { key: "journal", path: "/journal", label: "JOURNAL" }]
@@ -85,18 +95,22 @@ export default function Footer() {
           data-cursor-theme="light"
           data-testid="footer-appointment-banner"
         >
-          <motion.img
-            src={banner.image}
-            alt={f.appointment.alt}
-            loading="lazy"
-            decoding="async"
-            initial={reduce ? false : { opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={EDITORIAL_VIEWPORT}
-            transition={reduce ? { duration: 0 } : { duration: 0.6, ease: EDITORIAL_EASE }}
-            className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center"
-            data-testid="footer-landscape"
-          />
+          {bannerHasPhoto && (
+            <motion.img
+              src={resolvedBanner.src}
+              alt={resolvedBanner.alt || f.appointment.alt}
+              loading="lazy"
+              decoding="async"
+              style={buildCropStyle(resolvedBanner)}
+              initial={reduce ? false : { opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={EDITORIAL_VIEWPORT}
+              transition={reduce ? { duration: 0 } : { duration: 0.6, ease: EDITORIAL_EASE }}
+              className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center"
+              data-testid="footer-landscape"
+            />
+          )}
+          <VisualSlotBadge slotId={banner.slotId} empty={!bannerHasPhoto} position="top-right" />
           {/* Restored soft Pearl Ivory editorial mist veil matching all 6 owner reference banners */}
           <div
             aria-hidden="true"

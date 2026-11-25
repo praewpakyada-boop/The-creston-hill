@@ -1,12 +1,15 @@
 import { useSearchParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import EnquiryForm, { normalizeInterest } from "@/components/EnquiryForm";
+import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import Img from "@/components/Img";
 import { CONTACT } from "@/data/estate";
 
 export default function Enquiry() {
   const { lang, t } = useLanguage();
+  const { resolveSlot } = useMedia();
   const isThai = lang === "th";
   const c = t.contact;
   const [params] = useSearchParams();
@@ -17,6 +20,12 @@ export default function Enquiry() {
   const foyerAlt = isThai
     ? "โถงต้อนรับทรงโค้งภายในเดอะ เครสตัน ฮิลล์ เขาใหญ่"
     : "Grand double-height circular foyer at The Creston Hill, Khao Yai";
+  const foyerMedia = resolveSlot("enquiry.hero.foyer", lang, {
+    src: "/assets/creston-iv-foyer.jpg",
+    alt: foyerAlt,
+    objectPosition: "58% 50%",
+  });
+  const hasFoyer = !foyerMedia.empty && Boolean(foyerMedia.src);
 
   const details = [
     ...(t.common.phone?.confirmed === true && t.common.phone?.value
@@ -34,25 +43,29 @@ export default function Enquiry() {
       {/* Full-Bleed Soft-Wash Split flowing behind the transparent header at scrollY = 0 */}
       <section className="relative overflow-hidden bg-[#F7F2EA]" data-testid="contact-enquiry">
         {/* Desktop Background Photograph (right 65%) with Soft Ivory Wash into Form Column */}
-        <div
-          className="pointer-events-none absolute inset-y-0 left-[32%] right-0 hidden overflow-hidden lg:block"
-          aria-hidden="true"
-        >
-          <Img
-            src="/assets/creston-iv-foyer.jpg"
-            alt={foyerAlt}
-            priority
-            sizes="68vw"
-            className="h-full w-full object-cover object-[58%_50%]"
-          />
+        {hasFoyer && (
           <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, #F7F2EA 0%, rgba(247,242,234,0.92) 14%, rgba(247,242,234,0.48) 30%, rgba(247,242,234,0) 50%)",
-            }}
-          />
-        </div>
+            className="pointer-events-none absolute inset-y-0 left-[32%] right-0 hidden overflow-hidden lg:block"
+            aria-hidden="true"
+          >
+            <Img
+              src={foyerMedia.src}
+              alt={foyerMedia.alt || foyerAlt}
+              priority
+              sizes="68vw"
+              style={buildCropStyle(foyerMedia)}
+              className="h-full w-full object-cover"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(90deg, #F7F2EA 0%, rgba(247,242,234,0.92) 14%, rgba(247,242,234,0.48) 30%, rgba(247,242,234,0) 50%)",
+              }}
+            />
+          </div>
+        )}
+        <VisualSlotBadge slotId="enquiry.hero.foyer" empty={!hasFoyer} position="bottom-right" />
 
         {/* Left Copy + Form Column */}
         <div className="container-editorial relative z-10 pb-14 pt-[124px] text-left lg:pb-20 lg:pt-[144px]">
@@ -95,15 +108,18 @@ export default function Enquiry() {
         </div>
 
         {/* Mobile / Tablet Photograph below Form */}
-        <div className="relative h-[340px] w-full overflow-hidden bg-[#4A3B34] sm:h-[420px] lg:hidden">
-          <Img
-            src="/assets/creston-iv-foyer.jpg"
-            alt={foyerAlt}
-            priority
-            sizes="100vw"
-            className="h-full w-full object-cover object-center"
-          />
-        </div>
+        {hasFoyer && (
+          <div className="relative h-[340px] w-full overflow-hidden bg-[#4A3B34] sm:h-[420px] lg:hidden">
+            <Img
+              src={foyerMedia.src}
+              alt={foyerMedia.alt || foyerAlt}
+              priority
+              sizes="100vw"
+              style={buildCropStyle(foyerMedia)}
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
+        )}
       </section>
 
       {/* Visit Cards: I · II · III (Cormorant espresso 60%, pure architectural neutral hairlines, 1px espresso-12% top & inner dividers, no outer side borders) */}

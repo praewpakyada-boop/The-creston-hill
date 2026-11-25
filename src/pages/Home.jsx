@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Compass, Layers, Trees } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import HomeHero from "@/components/HomeHero";
 import MonographCarousel from "@/components/MonographCarousel";
@@ -9,12 +10,19 @@ import Img from "@/components/Img";
 import ParallaxFrame from "@/components/ParallaxFrame";
 import { ImageReveal, Reveal } from "@/components/motion";
 import { DescriptorStrip } from "@/components/restored/RestoredPrimitives";
+import { EditableMediaElement, EmptySlotAdminPlaceholder, VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import { RESIDENCES, coverOf } from "@/data/estate";
 
 export default function Home({ preview = false }) {
   const { lang, t, to } = useLanguage();
+  const { resolveSlot, visualEditMode } = useMedia();
   const isThai = lang === "th";
   const h = t.home;
+  const estatePhoto = resolveSlot("home.estate.photograph", lang, {
+    src: "/assets/estate-valley-sunset.jpg",
+    alt: h.photograph.alt,
+    objectPosition: "50% 54%",
+  });
 
   usePageMeta(h.metaTitle, h.metaDesc, { noindex: preview });
 
@@ -132,15 +140,23 @@ export default function Home({ preview = false }) {
 
       {/* ESTATE PHOTOGRAPH & EDITORIAL QUOTE */}
       <section className="bg-[#F7F2EA]" data-testid="home-photograph">
-        <ImageReveal as="figure">
-          <ParallaxFrame className="aspect-[4/3] bg-[#D8D0C5] sm:aspect-[16/9] lg:aspect-[2.15/1]" range={6}>
-            <Img
-              src="/assets/estate-valley-sunset.jpg"
-              alt={h.photograph.alt}
-              className="h-full w-full object-cover object-[50%_54%]"
-            />
-          </ParallaxFrame>
-        </ImageReveal>
+        {!estatePhoto.empty && estatePhoto.src ? (
+          <ImageReveal as="figure" className="relative">
+            <ParallaxFrame className="aspect-[4/3] bg-[#D8D0C5] sm:aspect-[16/9] lg:aspect-[2.15/1]" range={6}>
+              <EditableMediaElement
+                slotId="home.estate.photograph"
+                fallbackSrc="/assets/estate-valley-sunset.jpg"
+                fallbackAlt={h.photograph.alt}
+                fallbackPosition="50% 54%"
+                className="h-full w-full object-cover"
+              />
+            </ParallaxFrame>
+          </ImageReveal>
+        ) : visualEditMode ? (
+          <div className="container-x py-6">
+            <EmptySlotAdminPlaceholder slotId="home.estate.photograph" className="aspect-[2.15/1]" />
+          </div>
+        ) : null}
 
         {h.photograph.quote && (
           <Reveal className="container-x py-16 text-center md:py-24" data-testid="home-photograph-quote">
@@ -177,6 +193,8 @@ export default function Home({ preview = false }) {
             {RESIDENCES.map((res, i) => {
               const info = t.residencesData[res.key];
               const cover = coverOf(res);
+              const cardMedia = resolveSlot(`${res.slug}.card.media`, lang, { src: cover.src, poster: cover.src });
+              const cardImgSrc = cardMedia.empty ? null : (cardMedia.kind === "video" ? cardMedia.poster || cover.src : cardMedia.src || cover.src);
               return (
                 <Reveal key={res.key} delay={i * 0.06}>
                   <Link
@@ -185,14 +203,20 @@ export default function Home({ preview = false }) {
                     data-testid={`home-reference-${res.slug}`}
                   >
                     <figure>
-                      <div className="aspect-[16/10] overflow-hidden bg-[#D8D0C5]">
-                        <Img
-                          src={cover.src}
-                          alt={`${info.type} — ${t.residence.completedCaption}`}
-                          sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw"
-                          className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
-                        />
-                      </div>
+                      {cardImgSrc ? (
+                        <div className="relative aspect-[16/10] overflow-hidden bg-[#D8D0C5]">
+                          <Img
+                            src={cardImgSrc}
+                            alt={cardMedia.alt || `${info.type} — ${t.residence.completedCaption}`}
+                            sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw"
+                            style={buildCropStyle(cardMedia)}
+                            className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
+                          />
+                          <VisualSlotBadge slotId={`${res.slug}.card.media`} position="top-right" />
+                        </div>
+                      ) : visualEditMode ? (
+                        <EmptySlotAdminPlaceholder slotId={`${res.slug}.card.media`} className="aspect-[16/10]" />
+                      ) : null}
                       <figcaption className="mt-3.5 text-[10.5px] uppercase tracking-[0.18em] text-[#625D58]">
                         {t.residence.completedCaption}
                       </figcaption>

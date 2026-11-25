@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 import LightboxGallery from "@/components/LightboxGallery";
@@ -9,6 +10,7 @@ import {
   EditorialDividerHeader,
   FullBleedPhotoHero,
 } from "@/components/restored/RestoredPrimitives";
+import { EditableMediaElement, EmptySlotAdminPlaceholder, VisualSlotBadge } from "@/components/media/EditableMedia";
 
 // 100% Verified Creston Hill Project Photography (replaces temporary AI images from EN 10 reference)
 const GALLERY_ROWS = [
@@ -91,6 +93,7 @@ const FILTER_TABS = [
 
 export default function Lifestyles() {
   const { lang, t } = useLanguage();
+  const { resolveSlot, resolveGallery, visualEditMode } = useMedia();
   const isThai = lang === "th";
   const a = t.amenities;
   const lb = t.lightbox;
@@ -101,57 +104,58 @@ export default function Lifestyles() {
 
   usePageMeta(a.metaTitle, a.metaDesc, { image: "/assets/estate-lakeside.webp" });
 
-  // Verified Creston Hill valley triptych (Morning / Afternoon / Evening)
-  const triptych = isThai
+  // Verified Creston Hill valley triptych (Morning / Afternoon / Evening) — each slot editable
+  const triptychBase = isThai
     ? [
-        {
-          title: "ยามเช้า",
-          text: "แสงแรกค่อยๆ เคลื่อนผ่านม่านหมอกและแนวสันเขาทั่วหุบเขา",
-          src: "/assets/estate-valley-sunset.jpg",
-        },
-        {
-          title: "ยามบ่าย",
-          text: "พื้นที่กว้างสำหรับเดินเล่น อ่านหนังสือ และมองผืนหญ้าเขียวขจี",
-          src: "/assets/estate-lake.webp",
-        },
-        {
-          title: "ยามเย็น",
-          text: "อากาศเย็นลง แนวสันเขาอ่อนแสง และวันเวลาค่อยๆ ปิดฉากอย่างสงบ",
-          src: "/assets/legacy-lakeside.jpg",
-        },
+        { slotId: "lifestyles.triptych.morning", title: "ยามเช้า", text: "แสงแรกค่อยๆ เคลื่อนผ่านม่านหมอกและแนวสันเขาทั่วหุบเขา", fallbackSrc: "/assets/estate-valley-sunset.jpg" },
+        { slotId: "lifestyles.triptych.afternoon", title: "ยามบ่าย", text: "พื้นที่กว้างสำหรับเดินเล่น อ่านหนังสือ และมองผืนหญ้าเขียวขจี", fallbackSrc: "/assets/estate-lake.webp" },
+        { slotId: "lifestyles.triptych.evening", title: "ยามเย็น", text: "อากาศเย็นลง แนวสันเขาอ่อนแสง และวันเวลาค่อยๆ ปิดฉากอย่างสงบ", fallbackSrc: "/assets/legacy-lakeside.jpg" },
       ]
     : [
-        {
-          title: "MORNING",
-          text: "Light arrives slowly across the valley, through the mist and over the ridges.",
-          src: "/assets/estate-valley-sunset.jpg",
-        },
-        {
-          title: "AFTERNOON",
-          text: "Space to walk, to read and to look out across open green land.",
-          src: "/assets/estate-lake.webp",
-        },
-        {
-          title: "EVENING",
-          text: "The valley cools, the ridges soften and the day closes quietly.",
-          src: "/assets/legacy-lakeside.jpg",
-        },
+        { slotId: "lifestyles.triptych.morning", title: "MORNING", text: "Light arrives slowly across the valley, through the mist and over the ridges.", fallbackSrc: "/assets/estate-valley-sunset.jpg" },
+        { slotId: "lifestyles.triptych.afternoon", title: "AFTERNOON", text: "Space to walk, to read and to look out across open green land.", fallbackSrc: "/assets/estate-lake.webp" },
+        { slotId: "lifestyles.triptych.evening", title: "EVENING", text: "The valley cools, the ridges soften and the day closes quietly.", fallbackSrc: "/assets/legacy-lakeside.jpg" },
       ];
 
-  const filteredGallery = useMemo(
+  const triptych = useMemo(
     () =>
-      GALLERY_ROWS.map((item, idx) => ({ ...item, origIdx: idx })).filter(
-        (item) => activeCategory === "all" || item.category === activeCategory,
-      ),
-    [activeCategory],
+      triptychBase
+        .map((m) => {
+          const resolved = resolveSlot(m.slotId, lang, { src: m.fallbackSrc, alt: m.title });
+          return { ...m, resolved, src: resolved.src || m.fallbackSrc };
+        })
+        .filter((m) => !m.resolved.empty || visualEditMode),
+    [triptychBase, resolveSlot, lang, visualEditMode],
+  );
+
+  const resolvedGallery = resolveGallery("lifestyles.gallery", lang);
+  const galleryItems = useMemo(
+    () =>
+      (resolvedGallery.items || []).map((item, idx) => {
+        const defaultRow = GALLERY_ROWS[idx % GALLERY_ROWS.length];
+        return {
+          ...item,
+          origIdx: idx,
+          category: item.category || defaultRow?.category || "landscape",
+          span: item.span || defaultRow?.span || "md:col-span-6",
+          aspect: item.aspect || defaultRow?.aspect || "aspect-[16/10]",
+          cap: item.resolvedCaption || item.resolvedAlt || (isThai ? defaultRow?.thCap : defaultRow?.enCap) || "The Creston Hill",
+        };
+      }),
+    [resolvedGallery.items, isThai],
+  );
+
+  const filteredGallery = useMemo(
+    () => galleryItems.filter((item) => activeCategory === "all" || item.category === activeCategory),
+    [galleryItems, activeCategory],
   );
 
   const allLightboxImages = useMemo(
     () => [
-      ...triptych.map((m) => ({ src: m.src, cap: `${m.title} — ${m.text}` })),
-      ...GALLERY_ROWS.map((g) => ({ src: g.src, cap: isThai ? g.thCap : g.enCap })),
+      ...triptych.filter((m) => !m.resolved.empty).map((m) => ({ src: m.src, cap: `${m.title} — ${m.text}` })),
+      ...galleryItems.map((g) => ({ src: g.src, cap: g.cap })),
     ],
-    [triptych, isThai],
+    [triptych, galleryItems],
   );
 
   const openLightbox = (idx) => setLightboxIndex(idx);
@@ -167,6 +171,7 @@ export default function Lifestyles() {
     <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="lifestyles-page">
       {/* Restored Full-Width Photographic Hero matching EN 10 · Lifestyle & Gallery@1x.png */}
       <FullBleedPhotoHero
+        slotId="lifestyles.hero"
         image="/assets/estate-lakeside.webp"
         alt={isThai ? "วิถีชีวิตและแกลเลอรี ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Lush Khao Yai valley ridges and lakeside grounds at The Creston Hill"}
         objectPosition="50% 35%"
@@ -190,122 +195,146 @@ export default function Lifestyles() {
           label={isThai ? "วันเวลาที่ดำเนินไปตามแสงของหุบเขา" : "DAYS SET BY THE VALLEY'S LIGHT"}
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
-          {triptych.map((moment, idx) => (
-            <Reveal key={moment.title} delay={idx * 0.06}>
-              <button
-                ref={(el) => {
-                  triggerRefs.current[idx] = el;
-                }}
-                type="button"
-                onClick={() => openLightbox(idx)}
-                className="group relative block aspect-[3/4] w-full overflow-hidden bg-[#4A3B34] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
-                data-testid={`lifestyles-moment-${idx}`}
-              >
-                <Img
-                  src={moment.src}
-                  alt={moment.title}
-                  sizes="(min-width: 768px) 31vw, 100vw"
-                  className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
-                  style={{
-                    background:
-                      "linear-gradient(180deg, rgba(42,32,26,0) 0%, rgba(42,32,26,0.72) 100%)",
-                  }}
-                />
-                <div className="absolute inset-x-0 bottom-0 p-7 text-[#F7F2EA]">
-                  <h2
-                    className={`font-display font-light text-[#F7F2EA] ${
-                      isThai
-                        ? "text-[26px] leading-[1.3] tracking-normal"
-                        : "text-[26px] uppercase tracking-[0.06em]"
-                    }`}
+        {triptych.length > 0 && (
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
+            {triptych.map((moment, idx) => (
+              <Reveal key={moment.slotId} delay={idx * 0.06}>
+                {moment.resolved.empty ? (
+                  <EmptySlotAdminPlaceholder slotId={moment.slotId} className="aspect-[3/4]" />
+                ) : (
+                  <button
+                    ref={(el) => {
+                      triggerRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    onClick={() => openLightbox(idx)}
+                    className="group relative block aspect-[3/4] w-full overflow-hidden bg-[#4A3B34] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
+                    data-testid={`lifestyles-moment-${idx}`}
                   >
-                    {moment.title}
-                  </h2>
-                  <p className="mt-2 max-w-[30ch] font-editorial-sans text-[13.5px] leading-[1.6] text-[#F7F2EA]/88">
-                    {moment.text}
-                  </p>
-                </div>
-              </button>
-            </Reveal>
-          ))}
-        </div>
+                    <EditableMediaElement
+                      slotId={moment.slotId}
+                      fallbackSrc={moment.fallbackSrc}
+                      fallbackAlt={moment.title}
+                      sizes="(min-width: 768px) 31vw, 100vw"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
+                      style={{
+                        background:
+                          "linear-gradient(180deg, rgba(42,32,26,0) 0%, rgba(42,32,26,0.72) 100%)",
+                      }}
+                    />
+                    <div className="absolute inset-x-0 bottom-0 p-7 text-[#F7F2EA]">
+                      <h2
+                        className={`font-display font-light text-[#F7F2EA] ${
+                          isThai
+                            ? "text-[26px] leading-[1.3] tracking-normal"
+                            : "text-[26px] uppercase tracking-[0.06em]"
+                        }`}
+                      >
+                        {moment.title}
+                      </h2>
+                      <p className="mt-2 max-w-[30ch] font-editorial-sans text-[13.5px] leading-[1.6] text-[#F7F2EA]/88">
+                        {moment.text}
+                      </p>
+                    </div>
+                  </button>
+                )}
+              </Reveal>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Section 2: Gallery Category Filters + Asymmetric Photography Grid + Lightbox */}
-      <section id="gallery" className="container-x pb-24 pt-6 md:pb-32" data-testid="lifestyles-gallery">
-        <EditorialDividerHeader label={isThai ? "แกลเลอรี" : "GALLERY"} />
+      {(!resolvedGallery.empty || visualEditMode) && (
+        <section id="gallery" className="container-x relative pb-24 pt-6 md:pb-32" data-testid="lifestyles-gallery">
+          <div className="relative flex items-center justify-between gap-4">
+            <div className="flex-1">
+              <EditorialDividerHeader label={isThai ? "แกลเลอรี" : "GALLERY"} />
+            </div>
+            {visualEditMode && (
+              <VisualSlotBadge slotId="lifestyles.gallery" isGallery empty={resolvedGallery.empty} position="top-right" />
+            )}
+          </div>
 
-        {/* Category Filters */}
-        <div
-          role="tablist"
-          aria-label={isThai ? "หมวดหมู่แกลเลอรี" : "Gallery categories"}
-          className="mt-8 flex flex-wrap items-center gap-2.5"
-          data-testid="lifestyles-gallery-filters"
-        >
-          {FILTER_TABS.map((tab) => {
-            const active = activeCategory === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveCategory(tab.id)}
-                className={`min-h-[40px] border px-5 py-2 font-editorial-sans transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-2 ${
-                  isThai ? "text-[13.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
-                } ${
-                  active
-                    ? "border-[#4A3B34] bg-[#4A3B34] text-[#F7F2EA]"
-                    : "border-[#D8D0C5] bg-transparent text-[#625D58] hover:border-[#4A3B34] hover:text-[#4A3B34]"
-                }`}
-                data-testid={`gallery-filter-${tab.id}`}
+          {resolvedGallery.empty ? (
+            <div className="mt-8">
+              <EmptySlotAdminPlaceholder slotId="lifestyles.gallery" isGallery className="aspect-[16/5]" />
+            </div>
+          ) : (
+            <>
+              {/* Category Filters */}
+              <div
+                role="tablist"
+                aria-label={isThai ? "หมวดหมู่แกลเลอรี" : "Gallery categories"}
+                className="mt-8 flex flex-wrap items-center gap-2.5"
+                data-testid="lifestyles-gallery-filters"
               >
-                {isThai ? tab.th : tab.en}
-              </button>
-            );
-          })}
-        </div>
+                {FILTER_TABS.map((tab) => {
+                  const active = activeCategory === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveCategory(tab.id)}
+                      className={`min-h-[40px] border px-5 py-2 font-editorial-sans transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-2 ${
+                        isThai ? "text-[13.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
+                      } ${
+                        active
+                          ? "border-[#4A3B34] bg-[#4A3B34] text-[#F7F2EA]"
+                          : "border-[#D8D0C5] bg-transparent text-[#625D58] hover:border-[#4A3B34] hover:text-[#4A3B34]"
+                      }`}
+                      data-testid={`gallery-filter-${tab.id}`}
+                    >
+                      {isThai ? tab.th : tab.en}
+                    </button>
+                  );
+                })}
+              </div>
 
-        {/* Asymmetric Editorial Photography Grid */}
-        <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-12 lg:gap-6">
-          {filteredGallery.map((item) => {
-            const lbIdx = triptych.length + item.origIdx;
-            const cap = isThai ? item.thCap : item.enCap;
-            return (
-              <figure key={item.src} className={activeCategory === "all" ? item.span : "md:col-span-6"}>
-                <button
-                  ref={(el) => {
-                    triggerRefs.current[lbIdx] = el;
-                  }}
-                  type="button"
-                  onClick={() => openLightbox(lbIdx)}
-                  aria-label={`${cap} — ${lb.openImage}`}
-                  className="group relative block w-full overflow-hidden bg-[#EFE7DC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
-                  data-testid={`gallery-plate-${item.origIdx}`}
-                >
-                  <Img
-                    src={item.src}
-                    alt={cap}
-                    sizes="(min-width: 768px) 60vw, 100vw"
-                    className={`${activeCategory === "all" ? item.aspect : "aspect-[16/10]"} w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]`}
-                  />
-                </button>
-              </figure>
-            );
-          })}
-        </div>
+              {/* Asymmetric Editorial Photography Grid */}
+              <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-12 lg:gap-6">
+                {filteredGallery.map((item) => {
+                  const lbIdx = triptych.filter((m) => !m.resolved.empty).length + item.origIdx;
+                  return (
+                    <figure key={item.id || `${item.src}-${item.origIdx}`} className={activeCategory === "all" ? item.span : "md:col-span-6"}>
+                      <button
+                        ref={(el) => {
+                          triggerRefs.current[lbIdx] = el;
+                        }}
+                        type="button"
+                        onClick={() => openLightbox(lbIdx)}
+                        aria-label={`${item.cap} — ${lb.openImage}`}
+                        className="group relative block w-full overflow-hidden bg-[#EFE7DC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
+                        data-testid={`gallery-plate-${item.origIdx}`}
+                      >
+                        <Img
+                          src={item.src}
+                          alt={item.cap}
+                          sizes="(min-width: 768px) 60vw, 100vw"
+                          style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
+                          className={`${activeCategory === "all" ? item.aspect : "aspect-[16/10]"} w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]`}
+                        />
+                      </button>
+                    </figure>
+                  );
+                })}
+              </div>
 
-        <p className="mt-6 text-left font-editorial-sans text-[12px] text-[#625D58]">
-          {isThai
-            ? "ภาพถ่ายโครงการจริง ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
-            : "Verified project photography at The Creston Hill, Khao Yai."}
-        </p>
-      </section>
+              <p className="mt-6 text-left font-editorial-sans text-[12px] text-[#625D58]">
+                {isThai
+                  ? "ภาพถ่ายโครงการจริง ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+                  : "Verified project photography at The Creston Hill, Khao Yai."}
+              </p>
+            </>
+          )}
+        </section>
+      )}
 
       <LightboxGallery
         images={allLightboxImages}

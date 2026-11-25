@@ -23,6 +23,13 @@ import {
   type SearchLang,
 } from './src/lib/estateSearch';
 
+import mediaAuthHandler from './api/media/auth';
+import mediaStateHandler from './api/media/state';
+import mediaUploadHandler from './api/media/upload';
+import mediaUploadTokenHandler from './api/media/upload-token';
+import mediaUploadCompleteHandler from './api/media/upload-complete';
+import mediaAssetHandler from './api/media/asset';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -69,6 +76,14 @@ async function startServer() {
   app.use(express.json({ limit: '1mb' }));
 
   const startedAt = new Date().toISOString();
+
+  app.use('/api/media', express.json({ limit: '6mb' }));
+  app.all('/api/media/auth', (req, res) => mediaAuthHandler(req, res));
+  app.all('/api/media/state', (req, res) => mediaStateHandler(req, res));
+  app.all('/api/media/upload', (req, res) => mediaUploadHandler(req, res));
+  app.all('/api/media/upload-token', (req, res) => mediaUploadTokenHandler(req, res));
+  app.all('/api/media/upload-complete', (req, res) => mediaUploadCompleteHandler(req, res));
+  app.all('/api/media/asset', (req, res) => mediaAssetHandler(req, res));
 
   app.get('/api/health', (_req, res) => {
     res.set('Cache-Control', 'no-store');

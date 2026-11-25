@@ -1,10 +1,13 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 import { Reveal } from "@/components/motion";
 import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
+import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
+import { JOURNAL_SLOT_MAP } from "@/data/mediaSlots";
 import {
   JOURNAL_CATEGORIES,
   getPublishedArticles,
@@ -15,6 +18,7 @@ const JOURNAL_INDEX_HERO = "/assets/creston-i-exterior.jpg";
 
 export default function Journal() {
   const { lang, t, to } = useLanguage();
+  const { resolveSlot } = useMedia();
   const isThai = lang === "th";
   const j = t.journal;
   const [category, setCategory] = useState("all");
@@ -48,6 +52,7 @@ export default function Journal() {
     <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="journal-page">
       {/* Restored Full-Width Architectural Journal Hero */}
       <FullBleedPhotoHero
+        slotId="journal.hero"
         image={JOURNAL_INDEX_HERO}
         alt={j.hero.alt}
         objectPosition="50% 42%"
@@ -111,14 +116,23 @@ export default function Journal() {
                 data-testid={`journal-card-${featured.slug}`}
               >
                 <div className="lg:col-span-7">
-                  <div className="aspect-[16/10] overflow-hidden bg-[#EFE7DC]">
-                    <Img
-                      src={featured.hero_image}
-                      alt={isThai ? featured.title_th : featured.title_en}
-                      sizes="(min-width: 1024px) 58vw, 100vw"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
-                    />
-                  </div>
+                  {(() => {
+                    const slotId = JOURNAL_SLOT_MAP[featured.slug]?.hero;
+                    const media = slotId ? resolveSlot(slotId, lang, { src: featured.hero_image }) : { src: featured.hero_image };
+                    if (media.empty || !media.src) return null;
+                    return (
+                      <div className="relative aspect-[16/10] overflow-hidden bg-[#EFE7DC]">
+                        <Img
+                          src={media.src}
+                          alt={media.alt || (isThai ? featured.title_th : featured.title_en)}
+                          sizes="(min-width: 1024px) 58vw, 100vw"
+                          style={buildCropStyle(media)}
+                          className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
+                        />
+                        {slotId && <VisualSlotBadge slotId={slotId} position="top-right" />}
+                      </div>
+                    );
+                  })()}
                 </div>
                 <div className="lg:col-span-5">
                   <p
@@ -157,14 +171,23 @@ export default function Journal() {
                     className="group block"
                     data-testid={`journal-card-${article.slug}`}
                   >
-                    <div className="aspect-[16/10] overflow-hidden bg-[#EFE7DC]">
-                      <Img
-                        src={article.hero_image}
-                        alt={isThai ? article.title_th : article.title_en}
-                        sizes="(min-width: 768px) 48vw, 100vw"
-                        className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
-                      />
-                    </div>
+                    {(() => {
+                      const slotId = JOURNAL_SLOT_MAP[article.slug]?.hero;
+                      const media = slotId ? resolveSlot(slotId, lang, { src: article.hero_image }) : { src: article.hero_image };
+                      if (media.empty || !media.src) return null;
+                      return (
+                        <div className="relative aspect-[16/10] overflow-hidden bg-[#EFE7DC]">
+                          <Img
+                            src={media.src}
+                            alt={media.alt || (isThai ? article.title_th : article.title_en)}
+                            sizes="(min-width: 768px) 48vw, 100vw"
+                            style={buildCropStyle(media)}
+                            className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
+                          />
+                          {slotId && <VisualSlotBadge slotId={slotId} position="top-right" />}
+                        </div>
+                      );
+                    })()}
                     <p
                       className={`mt-5 font-editorial-sans text-[#625D58] ${
                         isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"

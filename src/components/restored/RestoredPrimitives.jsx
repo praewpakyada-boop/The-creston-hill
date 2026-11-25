@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMedia } from "@/context/MediaContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
+import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import Img from "@/components/Img";
 import { Reveal } from "@/components/motion";
 
@@ -75,6 +78,7 @@ export function EditorialDividerHeader({ label, className = "" }) {
  * applying a restrained lower-left readability gradient strictly behind left-aligned hero typography.
  */
 export function FullBleedPhotoHero({
+  slotId = null,
   image,
   alt,
   objectPosition = "50% 45%",
@@ -89,7 +93,15 @@ export function FullBleedPhotoHero({
 }) {
   useOverlayHeader(headerTone);
   const { lang, to } = useLanguage();
+  const { resolveSlot } = useMedia();
+  const reduce = useReducedMotion();
   const isThai = lang === "th";
+
+  const resolved = slotId
+    ? resolveSlot(slotId, lang, { src: image, alt, objectPosition })
+    : { empty: false, kind: "image", src: image, alt, objectPosition, crop: null, poster: null };
+  const hasMedia = !resolved.empty && Boolean(resolved.src);
+  const mediaStyle = buildCropStyle(resolved);
 
   const renderBtn = (cta, defaultVariant = "outline", keyName = "primary") => {
     if (!cta) return null;
@@ -127,15 +139,45 @@ export function FullBleedPhotoHero({
       className={`relative flex ${minHeight} w-full items-center overflow-hidden bg-[#4A3B34] pt-[var(--header-h,85px)]`}
       data-cursor-theme="dark"
       data-testid={testid}
+      data-media-slot={slotId || undefined}
     >
-      <Img
-        src={image}
-        alt={alt}
-        priority
-        sizes="100vw"
-        style={{ objectPosition }}
-        className="absolute inset-0 h-full w-full object-cover"
-      />
+      {hasMedia && (
+        resolved.kind === "video" ? (
+          reduce && resolved.poster ? (
+            <img
+              src={resolved.poster}
+              alt={resolved.alt || alt}
+              style={mediaStyle}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : (
+            <video
+              key={resolved.src}
+              autoPlay={!reduce}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={resolved.poster || undefined}
+              aria-label={resolved.alt || alt}
+              style={mediaStyle}
+              className="absolute inset-0 h-full w-full object-cover"
+            >
+              <source src={resolved.src} type={resolved.mime || "video/mp4"} />
+            </video>
+          )
+        ) : (
+          <Img
+            src={resolved.src}
+            alt={resolved.alt || alt}
+            priority
+            sizes="100vw"
+            style={mediaStyle}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )
+      )}
+      {slotId && <VisualSlotBadge slotId={slotId} empty={!hasMedia} position="bottom-right" />}
       {/* Left-focused readability scrim scoped below the transparent header band */}
       <div
         aria-hidden="true"

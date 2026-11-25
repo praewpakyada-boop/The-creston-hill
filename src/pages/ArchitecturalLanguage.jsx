@@ -1,12 +1,13 @@
 import { useLanguage } from "@/context/LanguageContext";
+import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import Img from "@/components/Img";
 import { Reveal } from "@/components/motion";
 import {
   DescriptorStrip,
   EditorialDividerHeader,
   FullBleedPhotoHero,
 } from "@/components/restored/RestoredPrimitives";
+import { EditableMediaElement, EmptySlotAdminPlaceholder } from "@/components/media/EditableMedia";
 
 // 6 Material Plates using 100% verified Creston Hill architectural photography (zero AI imagery, zero red F1 pills)
 const MATERIAL_PLATES = [
@@ -118,6 +119,7 @@ function PrincipleIcon({ type }) {
 
 export default function ArchitecturalLanguage() {
   const { lang } = useLanguage();
+  const { resolveSlot, visualEditMode } = useMedia();
   const isThai = lang === "th";
 
   usePageMeta(
@@ -180,6 +182,7 @@ export default function ArchitecturalLanguage() {
     <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="architectural-language-page">
       {/* Restored Full-Width Architectural Hero matching EN 09 · Architectural Language@1x.png */}
       <FullBleedPhotoHero
+        slotId="archlang.hero"
         image="/assets/creston-i-exterior.jpg"
         alt={
           isThai
@@ -231,36 +234,52 @@ export default function ArchitecturalLanguage() {
 
         {/* 2-Column × 3-Row Verified Project Material Photography Grid */}
         <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
-          {MATERIAL_PLATES.map((plate, idx) => (
-            <Reveal key={plate.enLabel} delay={(idx % 2) * 0.06}>
-              <figure className="relative aspect-[16/10] w-full overflow-hidden bg-[#4A3B34]">
-                <Img
-                  src={plate.src}
-                  alt={isThai ? plate.thAlt : plate.enAlt}
-                  sizes="(min-width: 768px) 48vw, 100vw"
-                  style={{ objectPosition: plate.pos }}
-                  className="h-full w-full object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
-                  style={{
-                    background:
-                      "linear-gradient(180deg, rgba(42,32,26,0) 0%, rgba(42,32,26,0.68) 100%)",
-                  }}
-                />
-                <figcaption
-                  className={`absolute bottom-4 left-5 font-editorial-sans text-[#F7F2EA] ${
-                    isThai
-                      ? "text-[13px] tracking-normal"
-                      : "text-[10.5px] font-medium uppercase tracking-[0.2em]"
-                  }`}
-                >
-                  {isThai ? plate.thLabel : plate.enLabel}
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
+          {MATERIAL_PLATES.map((plate, idx) => {
+            const slotId = `archlang.material-${idx + 1}`;
+            const mMedia = resolveSlot(slotId, lang, {
+              src: plate.src,
+              alt: isThai ? plate.thAlt : plate.enAlt,
+              objectPosition: plate.pos,
+            });
+            if (mMedia.empty && !visualEditMode) return null;
+            return (
+              <Reveal key={plate.enLabel} delay={(idx % 2) * 0.06}>
+                <figure className="relative aspect-[16/10] w-full overflow-hidden bg-[#4A3B34]">
+                  {mMedia.empty ? (
+                    <EmptySlotAdminPlaceholder slotId={slotId} className="h-full w-full" />
+                  ) : (
+                    <>
+                      <EditableMediaElement
+                        slotId={slotId}
+                        fallbackSrc={plate.src}
+                        fallbackAlt={isThai ? plate.thAlt : plate.enAlt}
+                        fallbackPosition={plate.pos}
+                        sizes="(min-width: 768px) 48vw, 100vw"
+                        className="h-full w-full object-cover"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
+                        style={{
+                          background:
+                            "linear-gradient(180deg, rgba(42,32,26,0) 0%, rgba(42,32,26,0.68) 100%)",
+                        }}
+                      />
+                      <figcaption
+                        className={`absolute bottom-4 left-5 font-editorial-sans text-[#F7F2EA] ${
+                          isThai
+                            ? "text-[13px] tracking-normal"
+                            : "text-[10.5px] font-medium uppercase tracking-[0.2em]"
+                        }`}
+                      >
+                        {mMedia.caption || (isThai ? plate.thLabel : plate.enLabel)}
+                      </figcaption>
+                    </>
+                  )}
+                </figure>
+              </Reveal>
+            );
+          })}
         </div>
 
         <p className="mt-5 text-left font-editorial-sans text-[12px] text-[#625D58]">

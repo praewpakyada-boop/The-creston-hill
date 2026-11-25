@@ -6,7 +6,9 @@ import { MotionConfig } from "framer-motion";
 import Lenis from "lenis";
 import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
 import { CookieConsentProvider } from "@/context/CookieConsentContext";
+import { MediaProvider } from "@/context/MediaContext";
 import { HeaderToneProvider } from "@/components/HeaderTone";
+import { VisualEditFloatingBar } from "@/components/media/EditableMedia";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -33,6 +35,7 @@ const Experiences = lazy(() => import("@/pages/Experiences"));
 const Location = lazy(() => import("@/pages/Location"));
 const Enquiry = lazy(() => import("@/pages/Enquiry"));
 const CreativeStudio = lazy(() => import("@/pages/CreativeStudio"));
+const AdminMedia = lazy(() => import("@/pages/AdminMedia"));
 const Privacy = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Privacy })));
 const Terms = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Terms })));
 const NotFound = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.NotFound })));
@@ -104,6 +107,7 @@ function LocaleSite({ lang }) {
           </ErrorBoundary>
         </main>
         <Footer />
+        <VisualEditFloatingBar />
       </HeaderToneProvider>
     </LanguageProvider>
   );
@@ -133,17 +137,27 @@ function App() {
     <MotionConfig reducedMotion="user">
       <SitePasswordGate>
         <CookieConsentProvider>
-          <BrowserRouter>
-            <Preloader />
-            <ScrollToTop />
-            <div className="min-h-dvh w-full overflow-x-clip bg-canvas font-body text-walnut">
-              <Routes>
-                <Route path="/th/*" element={<LocaleSite lang="th" />} />
-                <Route path="/*" element={<LocaleSite lang="en" />} />
-              </Routes>
-              <Toaster position="top-center" />
-            </div>
-          </BrowserRouter>
+          <MediaProvider>
+            <BrowserRouter>
+              <Preloader />
+              <ScrollToTop />
+              <div className="min-h-dvh w-full overflow-x-clip bg-canvas font-body text-walnut">
+                <Routes>
+                  <Route
+                    path="/admin/media"
+                    element={
+                      <Suspense fallback={<PageLoader />}>
+                        <AdminMedia />
+                      </Suspense>
+                    }
+                  />
+                  <Route path="/th/*" element={<LocaleSite lang="th" />} />
+                  <Route path="/*" element={<LocaleSite lang="en" />} />
+                </Routes>
+                <Toaster position="top-center" />
+              </div>
+            </BrowserRouter>
+          </MediaProvider>
         </CookieConsentProvider>
       </SitePasswordGate>
     </MotionConfig>

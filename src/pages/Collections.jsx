@@ -27,6 +27,7 @@ export default function Collections() {
   return (
     <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="collections-page">
       <FullBleedPhotoHero
+        slotId="collections.hero"
         image={COLLECTIONS_HERO_IMAGE}
         alt={r.hero.lines.join(" ")}
         objectPosition="50% 42%"

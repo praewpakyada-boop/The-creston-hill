@@ -2,6 +2,8 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMedia } from "@/context/MediaContext";
+import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import Img from "@/components/Img";
 import { EASE } from "@/components/motion";
 import { IMG } from "@/data/estate";
@@ -17,11 +19,13 @@ export const DESTINATIONS = [
 const offset = (f, s) => Math.min(0, Math.max((1 - s) * 100, (0.5 - f * s) * 100));
 
 export default function AerialExplorer({ active, onSelect }) {
-  const { t, to } = useLanguage();
+  const { lang, t, to } = useLanguage();
+  const { resolveSlot } = useMedia();
   const a = t.masterplan.aerial;
   const reduce = useReducedMotion();
   const dest = DESTINATIONS.find((d) => d.key === active) || DESTINATIONS[0];
   const copy = a.places[dest.key];
+  const aerialResolved = resolveSlot("masterplan.aerial", lang, { src: IMG.estateAerial, alt: a.alt });
 
   return (
     <div
@@ -39,9 +43,19 @@ export default function AerialExplorer({ active, onSelect }) {
             animate={{ x: `${offset(dest.x, dest.scale)}%`, y: `${offset(dest.y, dest.scale)}%`, scale: dest.scale }}
             transition={reduce ? { duration: 0 } : { duration: 1.4, ease: EASE }}
           >
-            <Img src={IMG.estateAerial} alt={a.alt} priority sizes="(min-width: 1024px) 64vw, 100vw" className="h-full w-full object-cover" />
+            {!aerialResolved.empty && aerialResolved.src && (
+              <Img
+                src={aerialResolved.src}
+                alt={aerialResolved.alt || a.alt}
+                priority
+                sizes="(min-width: 1024px) 64vw, 100vw"
+                style={buildCropStyle(aerialResolved)}
+                className="h-full w-full object-cover"
+              />
+            )}
           </motion.div>
           <span className="media-badge absolute left-3 top-3">{a.badge}</span>
+          <VisualSlotBadge slotId="masterplan.aerial" empty={aerialResolved.empty} position="bottom-right" />
         </div>
         <p className="caption mt-3">{a.caption}</p>
       </div>

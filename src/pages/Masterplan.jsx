@@ -1,8 +1,10 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import { useOverlayHeader } from "@/components/HeaderTone";
 import AerialExplorer, { DESTINATIONS } from "@/components/AerialExplorer";
+import { EditableMediaElement, EmptySlotAdminPlaceholder, VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import Img from "@/components/Img";
 import { ImageReveal, Reveal } from "@/components/motion";
 import { IMG } from "@/data/estate";
@@ -11,8 +13,11 @@ const MASTERPLAN_HERO_POSTER = IMG.lakeside;
 
 export default function Masterplan() {
   const { lang, t, to } = useLanguage();
+  const { resolveSlot, visualEditMode } = useMedia();
   const isThai = lang === "th";
   const m = t.masterplan;
+  const heroMedia = resolveSlot("masterplan.hero", lang, { src: MASTERPLAN_HERO_POSTER });
+  const consultMedia = resolveSlot("masterplan.consultation", lang, { src: "/assets/creston-i-exterior.jpg", alt: m.archive.title });
   const [params, setParams] = useSearchParams();
   const view = DESTINATIONS.some((d) => d.key === params.get("view")) ? params.get("view") : "overview";
 
@@ -44,13 +49,33 @@ export default function Masterplan() {
         data-cursor-theme="dark"
         data-testid="masterplan-hero"
       >
-        <img
-          src={MASTERPLAN_HERO_POSTER}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-          data-testid="masterplan-hero-image"
-        />
+        {!heroMedia.empty && heroMedia.src && (
+          heroMedia.kind === "video" ? (
+            <video
+              key={heroMedia.src}
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster={heroMedia.poster || undefined}
+              style={buildCropStyle(heroMedia)}
+              className="absolute inset-0 h-full w-full object-cover"
+              data-testid="masterplan-hero-image"
+            >
+              <source src={heroMedia.src} type={heroMedia.mime || "video/mp4"} />
+            </video>
+          ) : (
+            <img
+              src={heroMedia.src}
+              alt={heroMedia.alt || ""}
+              aria-hidden="true"
+              style={buildCropStyle(heroMedia)}
+              className="absolute inset-0 h-full w-full object-cover object-center"
+              data-testid="masterplan-hero-image"
+            />
+          )
+        )}
+        <VisualSlotBadge slotId="masterplan.hero" empty={heroMedia.empty} position="bottom-right" />
 
         {/* Overlay: Legibility radial gradient anchored bottom-left */}
         <div
@@ -168,14 +193,21 @@ export default function Masterplan() {
       {/* Split Private Consultation Feature */}
       <section className="border-t border-[#4A3B34]/15 bg-[#F7F2EA]" data-testid="masterplan-archive">
         <div className="grid items-stretch lg:grid-cols-2">
-          <ImageReveal className="relative min-h-[360px] overflow-hidden bg-[#4A3B34] lg:min-h-[520px]">
-            <Img
-              src="/assets/creston-i-exterior.jpg"
-              alt={m.archive.title}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
-          </ImageReveal>
+          {!consultMedia.empty && consultMedia.src ? (
+            <ImageReveal className="relative min-h-[360px] overflow-hidden bg-[#4A3B34] lg:min-h-[520px]">
+              <EditableMediaElement
+                slotId="masterplan.consultation"
+                fallbackSrc="/assets/creston-i-exterior.jpg"
+                fallbackAlt={m.archive.title}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
+            </ImageReveal>
+          ) : visualEditMode ? (
+            <div className="p-8">
+              <EmptySlotAdminPlaceholder slotId="masterplan.consultation" className="min-h-[360px]" />
+            </div>
+          ) : null}
 
           <div className="flex items-center px-6 py-16 text-left sm:px-10 lg:px-16 lg:py-24">
             <Reveal className="max-w-md">

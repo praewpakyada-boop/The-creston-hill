@@ -1,4 +1,5 @@
 import { useLanguage } from "@/context/LanguageContext";
+import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 import { Reveal } from "@/components/motion";
@@ -6,6 +7,7 @@ import {
   EditorialDividerHeader,
   FullBleedPhotoHero,
 } from "@/components/restored/RestoredPrimitives";
+import { EditableMediaElement, EmptySlotAdminPlaceholder } from "@/components/media/EditableMedia";
 
 // Ten-part Philosophy Editorial Index using 100% verified Creston Hill project photography (zero AI / zero banned CH-01)
 const TEN_CHAPTERS = [
@@ -93,6 +95,7 @@ const TEN_CHAPTERS = [
 
 export default function Legacy() {
   const { lang, t } = useLanguage();
+  const { resolveSlot, visualEditMode } = useMedia();
   const isThai = lang === "th";
   const l = t.legacy;
 
@@ -198,6 +201,7 @@ export default function Legacy() {
     <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="legacy-page">
       {/* Restored Full-Width Photographic Hero matching TH 02 · ปรัชญา@1x.png */}
       <FullBleedPhotoHero
+        slotId="philosophy.hero"
         image="/assets/creston-iv-veranda.jpg"
         alt={
           isThai
@@ -302,21 +306,29 @@ export default function Legacy() {
               </Reveal>
 
               {/* Photography Column */}
-              <Reveal
-                delay={0.08}
-                className={`lg:col-span-6 ${
-                  pillar.imgLeft ? "lg:order-1 lg:col-start-1" : "lg:order-2 lg:col-start-7"
-                }`}
-              >
-                <div className="overflow-hidden bg-[#EFE7DC]">
-                  <Img
-                    src={pillar.img}
-                    alt={pillar.lines.join(" ")}
-                    sizes="(min-width: 1024px) 48vw, 100vw"
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                </div>
-              </Reveal>
+              {(() => {
+                const slotId = `philosophy.${pillar.id}`;
+                const pMedia = resolveSlot(slotId, lang, { src: pillar.img, alt: pillar.lines.join(" ") });
+                if (pMedia.empty && !visualEditMode) return null;
+                return (
+                  <Reveal
+                    delay={0.08}
+                    className={`lg:col-span-6 ${
+                      pillar.imgLeft ? "lg:order-1 lg:col-start-1" : "lg:order-2 lg:col-start-7"
+                    }`}
+                  >
+                    <div className="relative overflow-hidden bg-[#EFE7DC]">
+                      <EditableMediaElement
+                        slotId={slotId}
+                        fallbackSrc={pillar.img}
+                        fallbackAlt={pillar.lines.join(" ")}
+                        sizes="(min-width: 1024px) 48vw, 100vw"
+                        className="aspect-[4/3] w-full object-cover"
+                      />
+                    </div>
+                  </Reveal>
+                );
+              })()}
             </div>
           ))}
         </div>
@@ -421,14 +433,29 @@ export default function Legacy() {
                 </p>
               </div>
 
-              <div className="mt-auto aspect-square w-full overflow-hidden bg-[#EFE7DC]">
-                <Img
-                  src={card.img}
-                  alt={isThai ? card.thTitle.replace("\n", " ") : card.enTitle.replace("\n", " ")}
-                  sizes="(min-width: 1024px) 18vw, (min-width: 640px) 45vw, 100vw"
-                  className="h-full w-full object-cover"
-                />
-              </div>
+              {(() => {
+                const chSlot = `philosophy.chapter-${card.no}`;
+                const chMedia = resolveSlot(chSlot, lang, {
+                  src: card.img,
+                  alt: isThai ? card.thTitle.replace("\n", " ") : card.enTitle.replace("\n", " "),
+                });
+                if (chMedia.empty && !visualEditMode) return null;
+                return (
+                  <div className="relative mt-auto aspect-square w-full overflow-hidden bg-[#EFE7DC]">
+                    {chMedia.empty ? (
+                      <EmptySlotAdminPlaceholder slotId={chSlot} className="h-full w-full" />
+                    ) : (
+                      <EditableMediaElement
+                        slotId={chSlot}
+                        fallbackSrc={card.img}
+                        fallbackAlt={isThai ? card.thTitle.replace("\n", " ") : card.enTitle.replace("\n", " ")}
+                        sizes="(min-width: 1024px) 18vw, (min-width: 640px) 45vw, 100vw"
+                        className="h-full w-full object-cover"
+                      />
+                    )}
+                  </div>
+                );
+              })()}
             </li>
           ))}
         </ol>

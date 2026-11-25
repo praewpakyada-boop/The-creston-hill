@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMedia } from "@/context/MediaContext";
+import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 
 const AUTOPLAY_MS = 7000;
 
@@ -47,6 +49,7 @@ const SLIDE_SPECS = [
 
 export default function MonographCarousel() {
   const { lang, t, to } = useLanguage();
+  const { resolveSlot } = useMedia();
   const m = t.home.monograph;
   const isThai = lang === "th";
   const reduceMotion = useReducedMotion();
@@ -134,35 +137,57 @@ export default function MonographCarousel() {
         {SLIDE_SPECS.map((slide, idx) => {
           const isCurrent = idx === activeIndex;
           const slideCopy = m.slides[slide.id];
+          const slotId = `home.monograph.slide-${idx + 1}`;
+          const resolved = resolveSlot(slotId, lang, {
+            src: slide.jpg,
+            alt: slideCopy.alt,
+            objectPosition: slide.objectPosition,
+          });
+          const hasSlideMedia = !resolved.empty && Boolean(resolved.src);
           return (
             <div
               key={slide.id}
-              className="absolute inset-0 transition-opacity ease-in-out"
+              className="absolute inset-0 bg-[#4A3B34] transition-opacity ease-in-out"
               style={{
                 opacity: isCurrent ? 1 : 0,
                 transitionDuration: reduceMotion ? "0ms" : "900ms",
                 zIndex: isCurrent ? 1 : 0,
               }}
             >
-              <picture className="block h-full w-full">
-                <source srcSet={slide.jpg} type="image/jpeg" />
-                <img
-                  src={slide.jpg}
-                  alt={slideCopy.alt}
-                  width={slide.width}
-                  height={slide.height}
-                  loading={idx === 0 ? "eager" : "lazy"}
-                  decoding="async"
-                  draggable={false}
-                  style={{ objectPosition: slide.objectPosition }}
-                  className="h-full w-full object-cover"
-                />
-              </picture>
+              {hasSlideMedia &&
+                (resolved.kind === "video" && !reduceMotion ? (
+                  <video
+                    key={resolved.src}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    poster={resolved.poster || undefined}
+                    style={buildCropStyle(resolved)}
+                    className="h-full w-full object-cover"
+                  >
+                    <source src={resolved.src} type={resolved.mime || "video/mp4"} />
+                  </video>
+                ) : (
+                  <img
+                    src={resolved.kind === "video" ? resolved.poster || slide.jpg : resolved.src}
+                    alt={resolved.alt || slideCopy.alt}
+                    width={slide.width}
+                    height={slide.height}
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                    draggable={false}
+                    style={buildCropStyle(resolved)}
+                    className="h-full w-full object-cover"
+                  />
+                ))}
               <div className="absolute inset-0" style={{ backgroundImage: slide.scrim }} />
             </div>
           );
         })}
       </div>
+      <VisualSlotBadge slotId={`home.monograph.slide-${activeIndex + 1}`} position="top-right" />
 
       {/* Foreground Content Layout: clean directional-scrim editorial stage with zero horizontal rule lines */}
       <div

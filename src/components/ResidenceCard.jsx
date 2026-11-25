@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMedia } from "@/context/MediaContext";
+import { VisualSlotBadge, EmptySlotAdminPlaceholder, buildCropStyle } from "@/components/media/EditableMedia";
 import Img from "@/components/Img";
 import { ImageReveal } from "@/components/motion";
 import { coverOf } from "@/data/estate";
@@ -13,10 +15,19 @@ export default function ResidenceCard({
   sizes = "(min-width: 1024px) 46vw, 100vw",
 }) {
   const { lang, t, to } = useLanguage();
+  const { resolveSlot, visualEditMode } = useMedia();
   const reduce = useReducedMotion();
   const isThai = lang === "th";
   const data = t.residencesData[residence.key];
   const cover = coverOf(residence);
+  const slotId = `${residence.slug}.card.media`;
+  const resolved = resolveSlot(slotId, lang, {
+    kind: residence.video ? "video" : "image",
+    src: residence.video || cover.src,
+    poster: cover.src,
+    alt: `${data.type} — ${t.residence.completedCaption}`,
+  });
+  const mediaStyle = buildCropStyle(resolved);
   const bedrooms = residence.masters + 2;
   const bathrooms = `${residence.masters + 2} + 1`;
 
@@ -51,33 +62,43 @@ export default function ResidenceCard({
         data-cursor-label="VIEW"
       >
         <figure>
-          <ImageReveal y={14} scale={1.02} className={`relative overflow-hidden bg-[#EFE7DC] ${aspect}`}>
-            {residence.video && !reduce ? (
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                poster={cover.src}
-                aria-label={`${data.type} — ${t.residence.completedCaption}`}
-                className="h-full w-full object-cover transition-transform duration-[1800ms] ease-estate group-hover:scale-[1.03]"
-              >
-                <source src={residence.video} type="video/mp4" />
-              </video>
-            ) : (
-              <Img
-                src={cover.src}
-                alt={`${data.type} — ${t.residence.completedCaption}`}
-                sizes={sizes}
-                className="h-full w-full object-cover transition-transform duration-[1800ms] ease-estate group-hover:scale-[1.03]"
+          {resolved.empty || !resolved.src ? (
+            visualEditMode ? (
+              <EmptySlotAdminPlaceholder slotId={slotId} className={aspect} />
+            ) : null
+          ) : (
+            <ImageReveal y={14} scale={1.02} className={`relative overflow-hidden bg-[#EFE7DC] ${aspect}`}>
+              {resolved.kind === "video" && !reduce ? (
+                <video
+                  key={resolved.src}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  poster={resolved.poster || cover.src}
+                  aria-label={resolved.alt || `${data.type} — ${t.residence.completedCaption}`}
+                  style={mediaStyle}
+                  className="h-full w-full object-cover transition-transform duration-[1800ms] ease-estate group-hover:scale-[1.03]"
+                >
+                  <source src={resolved.src} type={resolved.mime || "video/mp4"} />
+                </video>
+              ) : (
+                <Img
+                  src={resolved.kind === "video" ? resolved.poster || cover.src : resolved.src}
+                  alt={resolved.alt || `${data.type} — ${t.residence.completedCaption}`}
+                  sizes={sizes}
+                  style={mediaStyle}
+                  className="h-full w-full object-cover transition-transform duration-[1800ms] ease-estate group-hover:scale-[1.03]"
+                />
+              )}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-walnut/8 opacity-0 transition-opacity duration-[600ms] ease-estate group-hover:opacity-100"
               />
-            )}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-walnut/8 opacity-0 transition-opacity duration-[600ms] ease-estate group-hover:opacity-100"
-            />
-          </ImageReveal>
+              <VisualSlotBadge slotId={slotId} position="top-right" />
+            </ImageReveal>
+          )}
         </figure>
 
         <p

@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 import Lightbox from "@/components/Lightbox";
 import NextLinks from "@/components/NextLinks";
 import { Reveal } from "@/components/motion";
+import { EditableMediaElement, EmptySlotAdminPlaceholder, VisualSlotBadge } from "@/components/media/EditableMedia";
 import { IMG, RESIDENCES, ZONES } from "@/data/estate";
 import { PUBLICATION_GATES } from "@/data/publication";
 
@@ -161,10 +163,13 @@ function TopographicContours() {
 // LAND Collection: topographic editorial spread + aerial overview, 57 plots across Zones A–G, and parcel consultation.
 export default function LandPlots() {
   const { lang, t, to } = useLanguage();
+  const { resolveSlot, resolveGallery, visualEditMode } = useMedia();
   const l = t.land;
   const ed = l.editorial;
   const isThai = lang === "th";
   const [lightboxImage, setLightboxImage] = useState(null);
+  const stripGallery = resolveGallery("land.strip.gallery", lang);
+  const aerialOverview = resolveSlot("land.aerial.overview", lang, { src: IMG.estateAerial, alt: l.alt });
 
   usePageMeta(l.metaTitle, l.metaDesc, { image: IMG.estateAerial });
 
@@ -282,48 +287,62 @@ export default function LandPlots() {
               </div>
 
               {/* Bottom 4-Tile Photographic Strip */}
-              <div
-                className="grid grid-cols-2 gap-3 lg:grid-cols-4"
-                data-testid="land-photo-strip"
-              >
-                {LAND_STRIP_PHOTOS.map((src, idx) => {
-                  const alt = ed.stripAlts[idx] || l.alt;
-                  return (
-                    <button
-                      key={src}
-                      type="button"
-                      onClick={() => setLightboxImage({ src, caption: alt })}
-                      className="group relative aspect-[16/10] w-full overflow-hidden bg-[#D8D0C5] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A3B34]"
-                      aria-label={alt}
-                      data-testid={`land-strip-photo-${idx}`}
-                    >
-                      <Img
-                        src={src}
-                        alt={alt}
-                        priority={idx < 2}
-                        sizes="(min-width: 1024px) 22vw, 48vw"
-                        className="h-full w-full object-cover contrast-[0.98] saturate-[0.94]"
-                      />
-                    </button>
-                  );
-                })}
-              </div>
+              {(!stripGallery.empty || visualEditMode) && (
+                <div className="relative" data-testid="land-photo-strip">
+                  {visualEditMode && (
+                    <VisualSlotBadge slotId="land.strip.gallery" isGallery empty={stripGallery.empty} position="top-right" />
+                  )}
+                  {stripGallery.empty ? (
+                    <EmptySlotAdminPlaceholder slotId="land.strip.gallery" isGallery className="aspect-[16/4]" />
+                  ) : (
+                    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                      {stripGallery.items.map((item, idx) => {
+                        const alt = item.resolvedAlt || ed.stripAlts[idx] || l.alt;
+                        return (
+                          <button
+                            key={item.id || `${item.src}-${idx}`}
+                            type="button"
+                            onClick={() => setLightboxImage({ src: item.src, caption: alt })}
+                            className="group relative aspect-[16/10] w-full overflow-hidden bg-[#D8D0C5] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A3B34]"
+                            aria-label={alt}
+                            data-testid={`land-strip-photo-${idx}`}
+                          >
+                            <Img
+                              src={item.src}
+                              alt={alt}
+                              priority={idx < 2}
+                              sizes="(min-width: 1024px) 22vw, 48vw"
+                              style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
+                              className="h-full w-full object-cover contrast-[0.98] saturate-[0.94]"
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>
       </section>
 
       {/* Aerial Spatial Overview */}
-      <Reveal as="figure" id="land-details" className="container-x pt-16 md:pt-24" data-testid="land-aerial">
-        <div className="relative aspect-[16/9] overflow-hidden bg-limestone md:aspect-[2.2/1]">
-          <Img
-            src={IMG.estateAerial}
-            alt={l.alt}
-            className="h-full w-full object-cover object-center"
-          />
-        </div>
-        <figcaption className="caption mt-3">{l.caption}</figcaption>
-      </Reveal>
+      {(!aerialOverview.empty || visualEditMode) && (
+        <Reveal as="figure" id="land-details" className="container-x pt-16 md:pt-24" data-testid="land-aerial">
+          <div className="relative aspect-[16/9] overflow-hidden bg-limestone md:aspect-[2.2/1]">
+            <EditableMediaElement
+              slotId="land.aerial.overview"
+              fallbackSrc={IMG.estateAerial}
+              fallbackAlt={l.alt}
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
+          {!aerialOverview.empty && (
+            <figcaption className="caption mt-3">{aerialOverview.caption || l.caption}</figcaption>
+          )}
+        </Reveal>
+      )}
 
       {PUBLICATION_GATES.cadastralGeometryApproved ? (
         <section className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-12 lg:gap-16" data-testid="land-facts">

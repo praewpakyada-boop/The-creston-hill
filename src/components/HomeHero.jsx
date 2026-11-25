@@ -2,7 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMedia } from "@/context/MediaContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
+import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 
 const HERO_POSTER = "/media/hero-valley.jpg?v=5";
 const HERO_VIDEO_MP4 = "/media/hero-valley.mp4?v=5";
@@ -27,8 +29,19 @@ function detectShouldUseVideo() {
 export default function HomeHero() {
   useOverlayHeader("dark");
   const { lang, t, to } = useLanguage();
+  const { resolveSlot } = useMedia();
   const hero = t.home.hero;
   const isThai = lang === "th";
+  const heroMedia = resolveSlot("home.hero.media", lang, {
+    kind: "video",
+    src: HERO_VIDEO_MP4,
+    poster: HERO_POSTER,
+    objectPosition: "50% 40%",
+  });
+  const hasHeroMedia = !heroMedia.empty && Boolean(heroMedia.src);
+  const heroIsVideo = hasHeroMedia && heroMedia.kind === "video";
+  const heroPosterSrc = heroIsVideo ? (heroMedia.poster || HERO_POSTER) : heroMedia.src;
+  const heroMediaStyle = buildCropStyle(heroMedia);
 
   const videoRef = useRef(null);
   const loopingRef = useRef(false);
@@ -144,15 +157,16 @@ export default function HomeHero() {
       data-cursor-theme="dark"
       data-testid="home-hero"
     >
-      {/* Background Video (omitted below 768px, under prefers-reduced-motion, or Save-Data) */}
-      {allowVideo && (
+      {/* Background Video (omitted below 768px, under prefers-reduced-motion, Save-Data, or when replaced with an image / cleared) */}
+      {allowVideo && heroIsVideo && (
         <video
+          key={heroMedia.src}
           ref={videoRef}
           autoPlay
           muted={muted}
           playsInline
           preload="metadata"
-          poster={HERO_POSTER}
+          poster={heroPosterSrc}
           width={1280}
           height={720}
           onCanPlay={handleVideoReady}
@@ -161,31 +175,36 @@ export default function HomeHero() {
           onEnded={triggerSeamlessRestart}
           aria-hidden="true"
           data-testid="hero-ambient-video"
-          className="absolute inset-0 h-full w-full object-cover object-[50%_40%]"
+          style={heroMediaStyle}
+          className="absolute inset-0 h-full w-full object-cover"
         >
-          <source src={HERO_VIDEO_MP4} type="video/mp4" />
+          <source src={heroMedia.src} type={heroMedia.mime || "video/mp4"} />
         </video>
       )}
 
-      {/* Overlaid poster image: primary media on mobile/reduced-motion/Save-Data and seamless loop-seam veil on desktop */}
-      <img
-        src={HERO_POSTER}
-        alt=""
-        width={1280}
-        height={720}
-        fetchPriority="high"
-        decoding="async"
-        draggable={false}
-        aria-hidden="true"
-        data-testid="hero-poster-overlay"
-        style={{
-          opacity: allowVideo ? (posterOpaque ? 1 : 0) : 1,
-          transitionProperty: "opacity",
-          transitionDuration: `${posterDurationMs}ms`,
-          transitionTimingFunction: "ease-in-out",
-        }}
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_40%]"
-      />
+      {/* Overlaid poster image or static hero photograph (falls back gracefully to Dark Walnut text-only hero when empty) */}
+      {hasHeroMedia && heroPosterSrc && (
+        <img
+          src={heroPosterSrc}
+          alt={heroMedia.alt || ""}
+          width={1280}
+          height={720}
+          fetchPriority="high"
+          decoding="async"
+          draggable={false}
+          aria-hidden="true"
+          data-testid="hero-poster-overlay"
+          style={{
+            ...heroMediaStyle,
+            opacity: allowVideo && heroIsVideo ? (posterOpaque ? 1 : 0) : 1,
+            transitionProperty: "opacity",
+            transitionDuration: `${posterDurationMs}ms`,
+            transitionTimingFunction: "ease-in-out",
+          }}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        />
+      )}
+      <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
 
       {/* Independent lower-left headline readability scrim — strictly below the transparent header band */}
       <div

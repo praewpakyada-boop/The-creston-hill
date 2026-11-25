@@ -44,6 +44,7 @@ export default function Location() {
     <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="location-page">
       {/* Restored Full-Width Landscape Hero matching EN 11 · Location@1x.png */}
       <FullBleedPhotoHero
+        slotId="location.hero"
         image="/assets/estate-valley-sunset.jpg"
         alt={isThai ? "ทิวทัศน์เชิงเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์ หมูสี ปากช่อง" : "Misty Khao Yai foothills around The Creston Hill in Mu Si, Pak Chong"}
         objectPosition="50% 42%"

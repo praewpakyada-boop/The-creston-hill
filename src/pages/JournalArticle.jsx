@@ -1,10 +1,13 @@
 import { useMemo } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMedia } from "@/context/MediaContext";
 import usePageMeta, { SITE_URL } from "@/hooks/usePageMeta";
 import { useOverlayHeader } from "@/components/HeaderTone";
 import Img from "@/components/Img";
 import { Reveal } from "@/components/motion";
+import { EditableMediaElement, EmptySlotAdminPlaceholder, buildCropStyle } from "@/components/media/EditableMedia";
+import { JOURNAL_SLOT_MAP } from "@/data/mediaSlots";
 import {
   buildArticleJsonLd,
   getJournalArticleBySlug,
@@ -41,6 +44,7 @@ export default function JournalArticle() {
   useOverlayHeader("dark");
   const { slug } = useParams();
   const { lang, t, to } = useLanguage();
+  const { resolveSlot, visualEditMode } = useMedia();
   const isThai = lang === "th";
   const j = t.journal;
 
@@ -72,6 +76,9 @@ export default function JournalArticle() {
   const paragraphs = isThai ? article.body_th : article.body_en;
   const pullQuote = isThai ? article.pull_quote_th : article.pull_quote_en;
   const plate = ARTICLE_PLATES[article.slug] || ARTICLE_PLATES["the-quiet-dialogue-american-contemporary-khao-yai"];
+  const artSlots = JOURNAL_SLOT_MAP[article.slug] || JOURNAL_SLOT_MAP["the-quiet-dialogue-american-contemporary-khao-yai"];
+  const heroMedia = resolveSlot(artSlots.hero, lang, { src: article.hero_image, alt: title });
+  const insetMedia = resolveSlot(artSlots.inset, lang, { src: plate.insetImage, alt: isThai ? plate.insetCaptionTh : plate.insetCaptionEn });
 
   return (
     <article className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="journal-article-page">
@@ -126,20 +133,27 @@ export default function JournalArticle() {
       </header>
 
       {/* Full-Width Architectural Lead Photograph */}
-      {article.hero_image && (
+      {(!heroMedia.empty || visualEditMode) && (
         <figure className="w-full" data-testid="journal-article-hero-image">
-          <div className="mx-auto w-full max-w-[1440px] overflow-hidden bg-[#EFE7DC]">
-            <Img
-              src={article.hero_image}
-              alt={title}
-              priority
-              sizes="100vw"
-              className="aspect-[16/9] max-h-[760px] w-full object-cover"
-            />
+          <div className="relative mx-auto w-full max-w-[1440px] overflow-hidden bg-[#EFE7DC]">
+            {heroMedia.empty ? (
+              <EmptySlotAdminPlaceholder slotId={artSlots.hero} className="aspect-[16/9] max-h-[560px]" />
+            ) : (
+              <EditableMediaElement
+                slotId={artSlots.hero}
+                fallbackSrc={article.hero_image}
+                fallbackAlt={title}
+                priority
+                sizes="100vw"
+                className="aspect-[16/9] max-h-[760px] w-full object-cover"
+              />
+            )}
           </div>
-          <figcaption className="container-x mt-3 text-left font-editorial-sans text-[12px] text-[#625D58]">
-            {isThai ? plate.heroCaptionTh : plate.heroCaptionEn}
-          </figcaption>
+          {!heroMedia.empty && (
+            <figcaption className="container-x mt-3 text-left font-editorial-sans text-[12px] text-[#625D58]">
+              {heroMedia.caption || (isThai ? plate.heroCaptionTh : plate.heroCaptionEn)}
+            </figcaption>
+          )}
         </figure>
       )}
 
@@ -189,19 +203,26 @@ export default function JournalArticle() {
         )}
 
         {/* Large Inset Architectural Photography Plate */}
-        {plate.insetImage && (
+        {(!insetMedia.empty || visualEditMode) && (
           <figure className="mx-auto my-14 max-w-[1040px] md:my-16" data-testid="journal-article-inset-plate">
-            <div className="overflow-hidden bg-[#EFE7DC]">
-              <Img
-                src={plate.insetImage}
-                alt={isThai ? plate.insetCaptionTh : plate.insetCaptionEn}
-                sizes="(min-width: 1024px) 1040px, 100vw"
-                className="aspect-[16/10] w-full object-cover"
-              />
+            <div className="relative overflow-hidden bg-[#EFE7DC]">
+              {insetMedia.empty ? (
+                <EmptySlotAdminPlaceholder slotId={artSlots.inset} className="aspect-[16/10]" />
+              ) : (
+                <EditableMediaElement
+                  slotId={artSlots.inset}
+                  fallbackSrc={plate.insetImage}
+                  fallbackAlt={isThai ? plate.insetCaptionTh : plate.insetCaptionEn}
+                  sizes="(min-width: 1024px) 1040px, 100vw"
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              )}
             </div>
-            <figcaption className="mt-3 text-left font-editorial-sans text-[12px] text-[#625D58]">
-              {isThai ? plate.insetCaptionTh : plate.insetCaptionEn}
-            </figcaption>
+            {!insetMedia.empty && (
+              <figcaption className="mt-3 text-left font-editorial-sans text-[12px] text-[#625D58]">
+                {insetMedia.caption || (isThai ? plate.insetCaptionTh : plate.insetCaptionEn)}
+              </figcaption>
+            )}
           </figure>
         )}
 
@@ -270,14 +291,22 @@ export default function JournalArticle() {
                   className="group block text-left"
                   data-testid={`journal-related-${item.slug}`}
                 >
-                  <div className="overflow-hidden bg-[#EFE7DC]">
-                    <Img
-                      src={item.hero_image}
-                      alt={itemTitle}
-                      sizes="(min-width: 768px) 48vw, 100vw"
-                      className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
-                    />
-                  </div>
+                  {(() => {
+                    const relSlot = JOURNAL_SLOT_MAP[item.slug]?.hero;
+                    const relMedia = relSlot ? resolveSlot(relSlot, lang, { src: item.hero_image }) : { src: item.hero_image };
+                    if (relMedia.empty || !relMedia.src) return null;
+                    return (
+                      <div className="overflow-hidden bg-[#EFE7DC]">
+                        <Img
+                          src={relMedia.src}
+                          alt={relMedia.alt || itemTitle}
+                          sizes="(min-width: 768px) 48vw, 100vw"
+                          style={buildCropStyle(relMedia)}
+                          className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
+                        />
+                      </div>
+                    );
+                  })()}
                   <p
                     className={`mt-5 font-editorial-sans text-[#625D58] ${
                       isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
