@@ -303,7 +303,7 @@ export default function Lifestyles() {
                   onClick={() => setActiveCategory(cat.id)}
                   className={`px-4 py-2 font-editorial-sans text-[12.5px] transition-colors duration-200 ${
                     selected
-                      ? "bg-[#81736A] font-medium text-[#F7F2EA]"
+                      ? "bg-[#4A3B34] font-medium text-[#F7F2EA] hover:bg-[#5D4B43]"
                       : "border border-[#4A3B34]/15 bg-transparent text-[#4A3B34] hover:border-[#4A3B34]/40"
                   }`}
                 >

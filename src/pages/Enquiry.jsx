@@ -123,7 +123,7 @@ export default function Enquiry() {
                     : ""
                 } ${i < c.pillars.length - 1 ? "md:pr-10" : ""}`}
               >
-                <p className="font-display text-[22px] font-light leading-none text-[#4A3B34]/60">
+                <p className="font-display text-[22px] font-light leading-none text-[#625D58]">
                   {pillar.numeral}
                 </p>
                 <h2 className="mt-4 font-display text-[26px] font-normal leading-[1.2] text-[#4A3B34]">
@@ -145,7 +145,7 @@ export default function Enquiry() {
             {details.map((d) => (
               <div key={d.label} className="text-left" data-testid={d.testid}>
                 <dt
-                  className={`font-editorial-sans text-[14px] font-medium text-[#4A3B34]/60 ${
+                  className={`font-editorial-sans text-[14px] font-medium text-[#625D58] ${
                     isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"
                   }`}
                 >

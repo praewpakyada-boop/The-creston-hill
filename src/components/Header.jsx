@@ -163,9 +163,9 @@ export default function Header() {
             className="creston-header-lang creston-header-focus transition-opacity duration-200 hover:opacity-80"
             data-testid="header-language-link"
           >
-            <span className={lang === "en" ? "font-medium opacity-100" : "font-light opacity-70"}>EN</span>
-            <span aria-hidden="true" className="font-light opacity-60">/</span>
-            <span className={lang === "th" ? "font-medium opacity-100" : "font-light opacity-70"}>TH</span>
+            <span className={lang === "en" ? "font-medium opacity-100" : "font-light opacity-85"}>EN</span>
+            <span aria-hidden="true" className="font-light opacity-75">/</span>
+            <span className={lang === "th" ? "font-medium opacity-100" : "font-light opacity-85"}>TH</span>
           </Link>
         </div>
       </header>

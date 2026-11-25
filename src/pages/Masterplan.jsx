@@ -209,7 +209,7 @@ export default function Masterplan() {
               <p className="lead mt-5 text-[#4A3A31]">{m.archive.text}</p>
               <Link
                 to={to("/enquiry?interest=land")}
-                className={`mt-9 inline-flex min-h-[48px] items-center justify-center bg-[#81736A] px-8 font-editorial-sans text-[12px] font-medium text-[#F7F2EA] transition-all duration-300 ease-estate hover:-translate-y-[1.5px] hover:bg-[#6E6058] ${
+                className={`mt-9 inline-flex min-h-[48px] items-center justify-center bg-[#4A3B34] px-8 font-editorial-sans text-[12px] font-medium text-[#F7F2EA] transition-all duration-300 ease-estate hover:-translate-y-[1.5px] hover:bg-[#5D4B43] ${
                   isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.2em]"
                 }`}
                 data-testid="masterplan-request-link"
