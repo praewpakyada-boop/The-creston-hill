@@ -46,6 +46,8 @@ export default function Header() {
     : isOverHeroAtTop
       ? {
           backgroundColor: "transparent",
+          backgroundImage:
+            "linear-gradient(180deg, rgba(42, 33, 28, 0.80) 0%, rgba(42, 33, 28, 0.68) 78%, rgba(42, 33, 28, 0) 100%)",
           color: "#F7F2EA",
           textShadow: "0 1px 10px rgba(24, 18, 14, 0.35)",
           borderBottom: "none",
