@@ -1,204 +1,165 @@
-import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import { useOverlayHeader } from "@/components/HeaderTone";
-import EstateGoogleMap from "@/components/EstateGoogleMap";
-import Img from "@/components/Img";
 import { Reveal } from "@/components/motion";
+import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
+import ArchitecturalLocationMap from "@/components/restored/ArchitecturalLocationMap";
 import { CONTACT, IMG } from "@/data/estate";
 
 export default function Location() {
-  const { lang, t, to } = useLanguage();
+  const { lang, t } = useLanguage();
   const isThai = lang === "th";
   const l = t.location;
-  const region = l.region;
-  const gettingHere = l.gettingHere;
 
-  useOverlayHeader("light");
   usePageMeta(l.metaTitle, l.metaDesc, { image: IMG.lake });
 
+  // Verified project distances (matched against src/content/en.js connectivity & gettingHere records)
+  const distances = isThai
+    ? [
+        { place: "ท่าอากาศยานดอนเมือง", value: "155 กม." },
+        { place: "ท่าอากาศยานสุวรรณภูมิ", value: "179 กม." },
+        { place: "ตัวเมืองปากช่อง", value: "~20 นาที" },
+        { place: "โรงพยาบาลกรุงเทพปากช่อง", value: "25 นาที" },
+        { place: "ฟาร์มโชคชัย", value: "30 นาที" },
+      ]
+    : [
+        { place: "Don Mueang Airport", value: "155 km" },
+        { place: "Suvarnabhumi Airport", value: "179 km" },
+        { place: "Pak Chong shopping", value: "~20 min" },
+        { place: "Bangkok Hospital Pak Chong", value: "25 min" },
+        { place: "Chokchai Farm", value: "30 min" },
+      ];
+
+  const addressText = isThai
+    ? "555 หมู่ 3 ต.หมูสี อ.ปากช่อง จ.นครราชสีมา 30450"
+    : "555 Moo 3, Mu Si, Pak Chong, Nakhon Ratchasima 30450";
+
+  const hoursText =
+    t.common.hours?.confirmed === true && t.common.hours?.value
+      ? t.common.hours.value
+      : isThai
+        ? "ทุกวัน 09.00–18.00 น."
+        : "Daily, 09:00–18:00";
+
   return (
-    <div className="bg-[#F7F2EA]" data-testid="location-page">
-      {/* Atmospheric Full-Bleed Khao Yai Hero */}
+    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="location-page">
+      {/* Restored Full-Width Landscape Hero matching EN 11 · Location@1x.png */}
+      <FullBleedPhotoHero
+        image="/assets/estate-valley-sunset.jpg"
+        alt={isThai ? "ทิวทัศน์เชิงเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์ หมูสี ปากช่อง" : "Misty Khao Yai foothills around The Creston Hill in Mu Si, Pak Chong"}
+        objectPosition="50% 42%"
+        eyebrow={isThai ? "ทำเลที่ตั้ง" : "LOCATION"}
+        lines={isThai ? ["เชิงเขาใหญ่", "หุบเขาส่วนตัวแห่งหมูสี"] : ["IN THE FOOTHILLS", "OF KHAO YAI."]}
+        lead={
+          isThai
+            ? "หมูสี ปากช่อง ใกล้ผืนป่าเขาใหญ่ และเดินทางสะดวกทั้งจากตัวเมืองปากช่องและกรุงเทพฯ"
+            : "Mu Si, Pak Chong: close to Khao Yai’s forests, and within easy reach of Pak Chong town and Bangkok."
+        }
+        primaryCta={{
+          label: isThai ? "ขอเส้นทางส่วนตัว" : "REQUEST PRIVATE DIRECTIONS",
+          to: "/enquiry?interest=viewing",
+          variant: "outline",
+          testid: "location-hero-directions",
+        }}
+        headerTone="light"
+        testid="location-hero"
+      />
+
+      {/* Restored Horizontal Editorial Descriptor Strip */}
+      <DescriptorStrip />
+
+      {/* Restored Two-Column Location Composition: Architectural Map (Left) + Distances & Address (Right) */}
       <section
-        className="relative flex min-h-[540px] items-end overflow-clip bg-[#4A3B34] md:min-h-[640px]"
-        data-testid="location-hero"
+        id="getting-here"
+        className="container-x py-20 md:py-28 lg:py-32"
+        data-testid="location-getting-here"
       >
-        <Img
-          src="/assets/estate-lakeside.webp"
-          alt={l.hero.caption || l.hero.lines.join(" ")}
-          priority
-          sizes="100vw"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        />
-        {/* Independent lower-left headline readability scrim — top header band remains 100% clear */}
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(74,59,52,0) 38%, rgba(74,59,52,0.80) 100%), radial-gradient(ellipse 68% 66% at 0% 82%, rgba(74,59,52,0.74) 0%, rgba(74,59,52,0) 74%)",
-          }}
-          aria-hidden="true"
-        />
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left: Architectural Vector Map Illustration */}
+          <Reveal className="lg:col-span-6">
+            <ArchitecturalLocationMap />
+          </Reveal>
 
-        <div className="container-editorial relative z-[2] pb-16 pt-36 text-left md:pb-20 md:pt-44">
-          <Reveal className="max-w-[640px] text-[#F5F0E3]">
-            <p
-              className="font-editorial-sans text-[12px] font-medium uppercase tracking-[0.26em] text-[#F5F0E3]"
-              style={{ textShadow: "0 1px 10px rgba(0,0,0,0.28)" }}
-            >
-              {l.hero.eyebrow}
-            </p>
-            <div className="mt-4 h-[1px] w-9 bg-[#F5F0E3]" aria-hidden="true" />
-            <h1
-              className="mt-6 font-display text-[clamp(48px,6vw,78px)] font-light leading-[1.02] tracking-[0.04em] text-[#F5F0E3]"
-              style={{ textShadow: "0 1px 14px rgba(0,0,0,0.3)" }}
-            >
-              {l.hero.lines.map((line, i) => (
-                <span key={i} className="block">
-                  {line}
-                </span>
-              ))}
-            </h1>
-            <p
-              className={`mt-5 max-w-[44ch] text-[#F5F0E3]/95 ${
-                isThai
-                  ? "font-editorial-sans text-[17px] leading-[1.75]"
-                  : "font-display text-[22px] italic leading-[1.45]"
-              }`}
-              style={{ textShadow: "0 1px 12px rgba(0,0,0,0.3)" }}
-            >
-              {l.hero.lead}
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <a
-                href="#getting-here"
-                className={`inline-flex min-h-[48px] items-center justify-center border border-[#4A3B34] bg-[#4A3B34] px-7 font-editorial-sans text-[13px] font-medium text-[#F7F2EA] transition-all duration-300 ease-estate hover:-translate-y-[1.5px] hover:border-[#5D4B43] hover:bg-[#5D4B43] ${
-                  isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"
+          {/* Right: Getting Here + Travel Distances + Address + Hours + Google Maps */}
+          <Reveal delay={0.08} className="text-left lg:col-span-6">
+            <div className="flex items-center gap-3.5">
+              <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
+              <p
+                className={`font-editorial-sans text-[#625D58] ${
+                  isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.22em]"
                 }`}
-                data-testid="location-hero-getting-here"
               >
-                {l.hero.primaryCta}
-              </a>
-              <Link
-                to={to("/enquiry?interest=viewing")}
-                className={`inline-flex min-h-[48px] items-center justify-center border border-[#F5F0E3] bg-transparent px-7 font-editorial-sans text-[13px] font-medium text-[#F5F0E3] transition-all duration-300 ease-estate hover:-translate-y-[1.5px] hover:bg-[#F5F0E3] hover:text-[#4A3B34] ${
-                  isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"
-                }`}
-                data-testid="location-hero-viewing"
-              >
-                {l.hero.secondaryCta}
-              </Link>
+                {isThai ? "การเดินทาง" : "GETTING HERE"}
+              </p>
             </div>
-          </Reveal>
-        </div>
-      </section>
 
-      {/* REGION — เชิงเขาใหญ่ */}
-      <section className="border-b border-[#3B2A22]/15 bg-[#EFE8D8]/60 py-20 md:py-24" data-testid="location-region">
-        <div className="container-editorial text-left">
-          <Reveal className="max-w-2xl">
-            <p className="eyebrow !text-[#625D58]">{region.eyebrow}</p>
-            <h2 className="display-md mt-4 text-[#3B2A22]">{region.heading}</h2>
-            <p className="lead mt-4 text-[#4A3A31]">{region.lead}</p>
-          </Reveal>
+            <h2
+              className={`mt-5 font-display font-light text-[#4A3B34] ${
+                isThai
+                  ? "text-[clamp(30px,3.2vw,42px)] leading-[1.35] tracking-normal"
+                  : "text-[clamp(34px,3.6vw,46px)] leading-[1.12] tracking-[-0.01em]"
+              }`}
+            >
+              {isThai ? "สงบเป็นส่วนตัว แต่ไม่ไกลเกินเอื้อม" : "Quiet, Yet Within Reach."}
+            </h2>
 
-          <ol className="mt-12 grid grid-cols-1 border-t border-[#3B2A22]/15 md:grid-cols-3">
-            {region.items.map((item, i) => (
-              <Reveal
-                key={item.title}
-                as="li"
-                delay={i * 0.08}
-                className={`border-b border-[#3B2A22]/15 py-8 text-left md:border-b-0 md:px-8 md:py-10 ${
-                  i === 0 ? "md:pl-0" : "md:border-l"
-                } ${i === region.items.length - 1 ? "md:pr-0" : ""}`}
-              >
-                <span className="font-display text-sm text-[#625D58]">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-3 font-display text-[26px] font-normal leading-snug text-[#3B2A22]">{item.title}</h3>
-                <p className="mt-3 text-[15px] leading-[1.8] text-[#5A4A40]">{item.text}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
+            {/* Fine-lined Travel Distances List */}
+            <dl className="mt-8 divide-y divide-[#D8D0C5] border-y border-[#D8D0C5]" data-testid="location-distances-table">
+              {distances.map((row) => (
+                <div key={row.place} className="flex items-baseline justify-between gap-4 py-4">
+                  <dt className="font-editorial-sans text-[15px] font-normal text-[#4A3B34]">
+                    {row.place}
+                  </dt>
+                  <dd className="shrink-0 font-display text-[19px] font-normal text-[#4A3B34] tabular-nums">
+                    {row.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
 
-      {/* GETTING HERE — Interactive Map, Travel Time Table & Address */}
-      <section id="getting-here" className="container-editorial scroll-mt-24 py-20 md:py-28" data-testid="location-map">
-        <Reveal className="max-w-3xl text-left">
-          <p className="eyebrow !text-[#625D58]">{gettingHere.eyebrow}</p>
-          <h2 className="display-md mt-4 text-[#3B2A22]">{gettingHere.heading}</h2>
-          <p className="lead mt-4 text-[#4A3A31]">{gettingHere.lead}</p>
-        </Reveal>
+            {/* Address & Authorised Opening Hours */}
+            <dl className="mt-8 divide-y divide-[#D8D0C5] border-b border-[#D8D0C5]">
+              <div className="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline">
+                <dt
+                  className={`font-editorial-sans text-[#625D58] sm:col-span-3 ${
+                    isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
+                  }`}
+                >
+                  {isThai ? "ที่อยู่" : "ADDRESS"}
+                </dt>
+                <dd className="font-editorial-sans text-[14.5px] text-[#4A3B34] sm:col-span-9">
+                  {addressText}
+                </dd>
+              </div>
+              <div className="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline">
+                <dt
+                  className={`font-editorial-sans text-[#625D58] sm:col-span-3 ${
+                    isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
+                  }`}
+                >
+                  {isThai ? "เวลาทำการ" : "HOURS"}
+                </dt>
+                <dd className="font-editorial-sans text-[14.5px] text-[#4A3B34] tabular-nums sm:col-span-9">
+                  {hoursText}
+                </dd>
+              </div>
+            </dl>
 
-        <Reveal delay={0.08} className="mt-10">
-          <EstateGoogleMap />
-          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 text-left font-editorial-sans text-[13px] leading-relaxed text-[#5A4A40]">
-            <p>{gettingHere.mapDisclaimer}</p>
-            <p className="text-[12px] text-[#6E6258]">
-              {isThai ? "แผนที่แสดงตำแหน่งโดยสังเขป — ไม่ได้ยึดตามมาตราส่วนจริง" : "Illustrative map — not to scale."}
-            </p>
-          </div>
-        </Reveal>
-
-        {/* Travel Distance & Time Table */}
-        <Reveal delay={0.12} className="mt-14">
-          <div className="overflow-x-auto border-t border-[#3B2A22]/20" data-testid="location-travel-table">
-            <table className="w-full border-collapse text-left font-editorial-sans">
-              <thead>
-                <tr className="border-b border-[#3B2A22]/15 text-[12px] font-medium text-[#625D58]">
-                  <th className={`py-4 pr-6 font-medium ${isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"}`}>
-                    {gettingHere.tableHeaders.destination}
-                  </th>
-                  <th className={`px-4 py-4 font-medium ${isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"}`}>
-                    {gettingHere.tableHeaders.distance}
-                  </th>
-                  <th className={`py-4 pl-4 text-right font-medium ${isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"}`}>
-                    {gettingHere.tableHeaders.time}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {gettingHere.rows.map((row) => (
-                  <tr key={row.destination} className="border-b border-[#3B2A22]/12 text-[15px] text-[#3B2A22]">
-                    <td className="py-4 pr-6 font-normal">{row.destination}</td>
-                    <td className="whitespace-nowrap px-4 py-4 tabular-nums text-[#5A4A40]">{row.distance}</td>
-                    <td className="whitespace-nowrap py-4 pl-4 text-right tabular-nums text-[#3B2A22]">{row.time}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-4 max-w-4xl text-left font-editorial-sans text-[13.5px] leading-[1.7] text-[#5A4A40]">
-            {gettingHere.footnote}
-          </p>
-        </Reveal>
-
-        {/* Address & Google Maps Navigation Strip */}
-        <Reveal delay={0.16} className="mt-14 grid gap-8 border-t border-[#3B2A22]/15 pt-10 text-left md:grid-cols-12 md:items-start">
-          <div className="md:col-span-7">
-            <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>{gettingHere.addressHeading}</p>
-            <p className="mt-3 whitespace-pre-line font-display text-[24px] font-normal leading-[1.45] text-[#3B2A22]" data-testid="location-address">
-              {l.addressDetail}
-            </p>
-          </div>
-          <div className="md:col-span-5">
-            <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>{gettingHere.directionsHeading}</p>
-            <div className="mt-4">
+            <div className="mt-8">
               <a
                 href={CONTACT.googleMaps}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex min-h-[48px] items-center justify-center gap-2 border border-[#3B2A22]/25 bg-transparent px-7 font-editorial-sans text-[14px] font-medium text-[#3B2A22] transition-colors duration-200 hover:border-[#3B2A22] hover:bg-[#3B2A22] hover:text-[#F5F0E3] ${
-                  isThai ? "tracking-normal" : "uppercase tracking-[0.14em]"
+                className={`inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#D8D0C5] bg-transparent px-7 py-3 font-editorial-sans text-[#4A3B34] transition-colors duration-200 hover:border-[#4A3B34] hover:bg-[#4A3B34] hover:text-[#F7F2EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4 ${
+                  isThai ? "text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
                 }`}
-                data-testid="location-maps-utility-link"
+                data-testid="location-google-maps-cta"
               >
-                <span>{gettingHere.directionsCta} ↗</span>
+                <span>{isThai ? "เปิดใน Google Maps" : "OPEN IN GOOGLE MAPS"}</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
     </div>
   );

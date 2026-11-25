@@ -1,4 +1,5 @@
 import "@/App.css";
+import "@/assets/cursor/creston-cursor.css";
 import { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useParams, Navigate } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
@@ -21,6 +22,7 @@ const Home = lazy(() => import("@/pages/Home"));
 const Estate = lazy(() => import("@/pages/Estate"));
 const Masterplan = lazy(() => import("@/pages/Masterplan"));
 const Collections = lazy(() => import("@/pages/Collections"));
+const ArchitecturalLanguage = lazy(() => import("@/pages/ArchitecturalLanguage"));
 const CollectionDetail = lazy(() => import("@/pages/CollectionDetail"));
 const LandPlots = lazy(() => import("@/pages/LandPlots"));
 const Legacy = lazy(() => import("@/pages/Legacy"));
@@ -72,6 +74,8 @@ function LocaleSite({ lang }) {
                 <Route path="masterplan" element={<Masterplan />} />
                 <Route path="collections" element={<Collections />} />
                 <Route path="collections/land" element={<LandPlots />} />
+                <Route path="collections/architectural-language" element={<ArchitecturalLanguage />} />
+                <Route path="architectural-language" element={<Moved path="/collections/architectural-language" />} />
                 <Route path="collections/:key" element={<CollectionDetail />} />
                 <Route path="experiences" element={<Experiences />} />
                 <Route path="lifestyles" element={<Lifestyles />} />

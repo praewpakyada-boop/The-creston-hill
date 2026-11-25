@@ -1,286 +1,301 @@
+import { Link } from "react-router-dom";
+import { Compass, Layers, Trees } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import { useOverlayHeader } from "@/components/HeaderTone";
-import {
-  AsymmetricEditorialSplit,
-  ReversedEditorialSplit,
-  PanoramicPhotographyPlate,
-  ArchitecturalReferenceIndex,
-  StatementPage,
-  TypographicStatement,
-  ClosingComposition,
-} from "@/components/editorial/EditorialLayouts";
-import { RESIDENCES } from "@/data/estate";
+import HomeHero from "@/components/HomeHero";
+import MonographCarousel from "@/components/MonographCarousel";
+import VirtualReality360Viewer from "@/components/VirtualReality360Viewer";
+import Img from "@/components/Img";
+import ParallaxFrame from "@/components/ParallaxFrame";
+import { ImageReveal, Reveal } from "@/components/motion";
+import { DescriptorStrip } from "@/components/restored/RestoredPrimitives";
+import { RESIDENCES, coverOf } from "@/data/estate";
 
-/**
- * THE CRESTON HILL — Website V4 Architectural Editorial Reference Page (Home)
- * Seven-section monograph sequence using 6 reusable layout primitives and 100% verified project photography.
- */
 export default function Home({ preview = false }) {
-  useOverlayHeader("dark");
   const { lang, t, to } = useLanguage();
   const isThai = lang === "th";
   const h = t.home;
-  const f = t.footer;
 
   usePageMeta(h.metaTitle, h.metaDesc, { noindex: preview });
 
-  const landSlide = h.folio?.slides?.[0];
-  const sanctuarySlide = h.folio?.slides?.[2];
-
-  const residenceItems = RESIDENCES.map((res) => {
-    const info = t.residencesData[res.key];
-    const storeysLabel = t.common.storeys?.[res.storeys] || "";
-    const specs = isThai
-      ? `${res.area} ${t.common.sqm} · ${storeysLabel}`
-      : `${res.area} ${t.common.sqm} · ${storeysLabel}`;
-    // Authentic completed residence front/exterior photography from verified repository assets
-    const plateSrc =
-      res.key === "a"
-        ? "/assets/type-a-photo-exterior.webp"
-        : res.key === "b"
-          ? "/assets/type-b-exterior.webp"
-          : res.key === "c"
-            ? "/assets/creston-iii-exterior.jpg"
-            : "/assets/creston-iv-exterior.jpg";
-
-    return {
-      slug: res.slug,
-      roman: res.roman,
-      title: info.type,
-      caption: t.residence.completedCaption,
-      specs,
-      viewLabel: info.viewCta,
-      imageSrc: plateSrc,
-      imageAlt: `${info.type} — ${t.residence.completedCaption}`,
-      to: to(`/collections/${res.slug}`),
-    };
-  });
-
-  const locationFacts = [
-    {
-      label: isThai ? "จากกรุงเทพมหานคร" : "FROM BANGKOK",
-      value: isThai ? "~160 กม. · ~2 ชั่วโมง" : "~160 km · ~120 min",
-    },
-    {
-      label: isThai ? "จากตัวเมืองปากช่อง" : "FROM PAK CHONG",
-      value: isThai ? "~20 นาที" : "~20 minutes",
-    },
-    {
-      label: isThai ? "ที่ตั้งโครงการ" : "SETTING",
-      value: isThai ? "หมูสี ปากช่อง เขาใหญ่" : "Mu Si, Pak Chong, Khao Yai",
-    },
-  ];
-
-  const advisoryNote = isThai
-    ? "ดูแลโดยทีมที่ปรึกษาของเดอะ เครสตัน ฮิลล์ โดยตรง"
-    : "Hosted directly by The Creston Hill advisory team";
-
   return (
-    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="home-page" data-v4-edition="architectural-editorial">
-      {/* 01 — HERO · 40/60 Asymmetric Editorial Split (min-height: 100svh) */}
-      <AsymmetricEditorialSplit
-        eyebrow={isThai ? "01 — เขาใหญ่ · เดอะ เครสตัน ฮิลล์" : "01 — KHAO YAI · THE CRESTON HILL"}
-        titleLines={h.hero.lines}
-        lead={h.hero.lead}
-        primaryCta={{ href: "#vision", label: h.hero.primary }}
-        secondaryCta={{ to: to("/enquiry?interest=viewing"), label: h.hero.secondary }}
-        imageSrc="/media/hero-valley.jpg?v=5"
-        imageAlt={h.photograph.alt}
-        imagePosition="50% 42%"
-        caption={h.hero.caption}
-        isThai={isThai}
-        testid="home-hero"
-      />
+    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="home-page">
+      <HomeHero />
 
-      {/* 02 — THE VISION · Reversed 50/50 Editorial Composition */}
-      <ReversedEditorialSplit
-        id="vision"
-        eyebrow={isThai ? "02 — วิสัยทัศน์" : "02 — THE VISION"}
-        heading={h.intro.statement}
-        body={
-          isThai
-            ? `${h.intro.body1} บ้านทุกหลังออกแบบภายใต้ธีมและแนวทางสถาปัตยกรรม American Contemporary เดียวกัน เพื่อรักษาทัศนียภาพและความเป็นส่วนตัวที่ยั่งยืนของทั้งหุบเขา`
-            : `${h.intro.body1} Every residence is crafted within one unified American Contemporary architectural theme, protecting the stillness, horizon, and enduring privacy of the valley.`
-        }
-        quote={h.intro.body2}
-        cta={{ to: to("/legacy"), label: h.intro.cta, testid: "home-vision-legacy-link" }}
-        secondaryCta={{
-          to: to("/masterplan"),
-          label: isThai ? "ชมผังแม่บท →" : "VIEW MASTERPLAN →",
-          testid: "home-vision-masterplan-link",
-        }}
-        imageSrc="/assets/project-aerial.webp"
-        imageAlt={
-          isThai
-            ? "ภาพถ่ายทางอากาศของหุบเขาและทะเลสาบกลางโครงการ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
-            : "Aerial view of The Creston Hill valley terrain and central lagoon in Khao Yai"
-        }
-        imagePosition="50% 48%"
-        isThai={isThai}
-        testid="home-intro"
-      />
+      {/* Restored Horizontal Descriptor Strip */}
+      <DescriptorStrip />
 
-      {/* 03 — THE LAND · Panoramic Editorial Plate */}
-      <PanoramicPhotographyPlate
-        id="land"
-        eyebrow={isThai ? "03 — ผืนดิน" : "03 — THE LAND"}
-        heading={isThai ? "ผืนดินมาก่อน บ้านจึงตามมา" : "Land First. Then the Home."}
-        stats={isThai ? "57 แปลง · 8 โซน · ปากช่อง เขาใหญ่" : "57 PRIVATE PLOTS · 8 ZONES · KHAO YAI"}
-        imageSrc="/assets/estate-lake.webp"
-        imageAlt={
-          isThai
-            ? "ผืนน้ำทะเลสาบและทิวเขาหมอกยามเช้าภายในโครงการ เดอะ เครสตัน ฮิลล์"
-            : "Morning mist over the valley lagoon and natural terrain of The Creston Hill"
-        }
-        imagePosition="50% 52%"
-        caption={
-          isThai
-            ? "ภูมิประเทศมาก่อน สถาปัตยกรรมตาม — คอลเลกชันที่ดินส่วนบุคคลในหุบเขาเขาใหญ่"
-            : "Terrain first. Architecture follows. — Private Valley Land Collection, Khao Yai"
-        }
-        body={
-          landSlide?.body ||
-          (isThai
-            ? "เริ่มต้นจากผืนดิน แปลงที่ดินในหุบเขาส่วนตัวที่คุมแนวทางสถาปัตยกรรมเดียวกันทั้งโครงการ เพื่อให้บ้านทุกหลังกลมกลืนเป็นภาพเดียวกับภูมิทัศน์เขาใหญ่"
-            : "Begin with the land. Private valley plots governed by a single architectural theme so every residence belongs harmoniously to the Khao Yai landscape.")
-        }
-        cta={{
-          to: to("/collections/land"),
-          label: isThai ? "สำรวจคอลเลกชันที่ดิน →" : "DISCOVER THE LAND →",
-          variant: "primary",
-          testid: "home-land-cta",
-        }}
-        secondaryCta={{
-          to: to("/masterplan"),
-          label: isThai ? "ดูผังแม่บท →" : "EXPLORE MASTERPLAN →",
-          testid: "home-land-masterplan-cta",
-        }}
-        surface="pearl"
-        isThai={isThai}
-        testid="home-land"
-      />
+      {/* 01 / 06 · THE VISION — Original Asymmetric Editorial Split + Framed Warm Ivory Panel */}
+      <section id="vision" className="container-x scroll-mt-24 py-24 md:py-36" data-testid="home-intro">
+        <div className="grid items-start gap-14 text-left lg:grid-cols-12 lg:gap-20">
+          <Reveal className="lg:col-span-7">
+            <p className="eyebrow">{h.intro.kicker}</p>
+            <h2 className="display-lg mt-6 text-[#4A3B34]">{h.intro.statement}</h2>
+            <span aria-hidden="true" className="mt-8 block h-px w-10 bg-[#C4AD8A]" />
+            <p className="lead mt-8 max-w-xl !leading-[1.9] text-[#625D58]">{h.intro.body1}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-8">
+              <Link
+                to={to("/legacy")}
+                className="link-line inline-flex items-center gap-2"
+                data-testid="home-vision-legacy-link"
+              >
+                <span>{h.intro.cta}</span>
+              </Link>
+              <Link
+                to={to("/enquiry?interest=viewing")}
+                className="link-line inline-flex items-center gap-2"
+              >
+                <span>{isThai ? "นัดหมายเข้าชม →" : "PRIVATE VIEWING →"}</span>
+              </Link>
+            </div>
+          </Reveal>
 
-      {/* 04 — ARCHITECTURAL REFERENCES · Two-Column Architectural Index (Creston I–IV) */}
-      <ArchitecturalReferenceIndex
-        id="architectural-references"
-        eyebrow={isThai ? "04 — แบบอ้างอิงทางสถาปัตยกรรม" : "04 — ARCHITECTURAL REFERENCES"}
-        heading={isThai ? "ความเป็นไปได้ ที่ถูกสร้างขึ้นจริง" : "Possibilities, Built in Place."}
-        body={
-          isThai
-            ? "บ้านอ้างอิงที่สร้างเสร็จจริงทั้ง 4 หลัง (Creston I–IV) ไม่ใช่บ้านมาตรฐานสำหรับเลือกซื้อ แต่เป็นบทพิสูจน์ว่าสถาปัตยกรรม American Contemporary กลมกลืนกับภูมิประเทศเขาใหญ่ได้อย่างไร"
-            : "Four completed architectural references (Creston I–IV) — built not as catalogue homes, but to show how American Contemporary architecture belongs to the valley."
-        }
-        items={residenceItems}
-        note={isThai ? "ภูมิประเทศมาก่อน สถาปัตยกรรมตาม" : "Terrain first. Architecture follows."}
-        cta={{
-          to: to("/collections"),
-          label: isThai ? "ดูแบบอ้างอิงทั้งหมด →" : "VIEW ALL REFERENCES →",
-          testid: "home-references-cta",
-        }}
-        isThai={isThai}
-        testid="home-architectural-references"
-      />
+          {/* Right Vertical-Hairline Estate Directory */}
+          <Reveal delay={0.08} className="lg:col-span-4 lg:col-start-9 lg:border-l lg:border-[#D8D0C5] lg:pl-10">
+            <p
+              className={`font-editorial-sans font-medium text-[#625D58] ${
+                isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.26em]"
+              }`}
+            >
+              {isThai ? "เดอะ เครสตัน ฮิลล์ · สำรวจโครงการ" : "THE CRESTON HILL · INDEX"}
+            </p>
+            <ul className="mt-6 divide-y divide-[#D8D0C5] border-y border-[#D8D0C5]">
+              {[
+                { label: isThai ? "วิสัยทัศน์และปรัชญา" : "THE VISION", path: "/legacy" },
+                { label: isThai ? "ผืนดินและผังแม่บท" : "THE LAND", path: "/masterplan" },
+                { label: isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE", path: "/collections/architectural-language" },
+                { label: isThai ? "แบบอ้างอิงทางสถาปัตยกรรม (I–IV)" : "ARCHITECTURAL REFERENCES", path: "/collections" },
+                { label: isThai ? "ทำเลเขาใหญ่" : "LOCATION", path: "/location" },
+                { label: isThai ? "นัดหมายเข้าชมส่วนตัว" : "PRIVATE VIEWING", path: "/enquiry?interest=viewing" },
+              ].map((item) => (
+                <li key={item.path}>
+                  <Link
+                    to={to(item.path)}
+                    className={`group flex items-center justify-between gap-4 py-4 font-editorial-sans font-medium text-[#4A3B34] transition-colors duration-200 hover:text-[#625D58] ${
+                      isThai ? "text-[14px] tracking-normal" : "text-[11.5px] uppercase tracking-[0.18em]"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <span aria-hidden="true" className="text-[#81736A] transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
 
-      {/* MASTER 05 · EDITORIAL STATEMENT INTERLUDE (Dark Walnut #4A3B34 tonal rhythm pause) */}
-      <StatementPage
-        eyebrow={isThai ? "เดอะ เครสตัน ฮิลล์ · เขาใหญ่" : "THE CRESTON HILL · KHAO YAI"}
-        statement={
-          isThai
-            ? "ที่ซึ่งธรรมชาติ หล่อหลอมชีวิตที่งดงามกว่า"
-            : "Where Nature Shapes a Finer Life."
-        }
-        subline={
-          isThai
-            ? "หุบเขาอันงดงามไม่ได้เรียกร้องการครอบครอง หากแต่รอคอยความเข้าใจ ความเคารพ และการใช้ชีวิตอย่างละเมียดละไม"
-            : "A rare valley does not ask to be mastered — only to be understood, respected, and lived in well."
-        }
-        cta={{
-          to: to("/legacy"),
-          label: isThai ? "อ่านปรัชญาโครงการ →" : "READ ESTATE PHILOSOPHY →",
-          testid: "home-statement-legacy-cta",
-        }}
-        isThai={isThai}
-        testid="home-editorial-statement"
-      />
+        {/* Framed Warm Ivory Panel */}
+        <Reveal delay={0.1} className="mt-16 bg-[#EFE7DC] px-7 py-12 text-left sm:px-12 sm:py-16 md:mt-20">
+          <div className="grid items-start gap-8 border-b border-[#D8D0C5] pb-10 lg:grid-cols-12 lg:gap-12">
+            <blockquote
+              className={`font-display text-[clamp(24px,2.5vw,34px)] font-light text-[#4A3B34] lg:col-span-6 ${
+                isThai ? "not-italic leading-[1.45]" : "italic leading-[1.25]"
+              }`}
+            >
+              {h.intro.body2}
+            </blockquote>
+            <p className="font-editorial-sans text-[15px] leading-[1.8] text-[#625D58] lg:col-span-5 lg:col-start-8">
+              {isThai
+                ? "บ้านทุกหลังออกแบบภายใต้ธีมและแนวทางสถาปัตยกรรม American Contemporary เดียวกัน เพื่อรักษาทัศนียภาพและมูลค่าที่ยั่งยืนของทั้งหุบเขาเขาใหญ่"
+                : "Every residence is crafted within one unified American Contemporary architectural theme, protecting the stillness, horizon, and enduring value of the entire valley."}
+            </p>
+          </div>
 
-      {/* 05 — THE WIDER VALLEY · Panoramic Landscape & Lifestyle Composition */}
-      <PanoramicPhotographyPlate
-        id="valley"
-        eyebrow={isThai ? "05 — หุบเขาและวิถีชีวิต" : "05 — THE WIDER VALLEY"}
-        heading={isThai ? "ชีวิตที่จัดวางอย่างลงตัว" : "A Life Well Composed."}
-        stats={isThai ? "วิถีชีวิต · ธรรมชาติ · ฤดูกาล" : "SANCTUARY · STILLNESS · SEASONS"}
-        imageSrc="/assets/legacy-lakeside.jpg"
-        imageAlt={
-          isThai
-            ? "บ้านพักริมทะเลสาบท่ามกลางสายหมอกและทิวเขาเขาใหญ่ ยามเช้า"
-            : "Completed residences beside the still valley lake framed by misty Khao Yai ridges"
-        }
-        imagePosition="50% 45%"
-        caption={h.photograph.quote}
-        body={
-          sanctuarySlide?.body ||
-          (isThai
-            ? "เช้าที่ห่มด้วยสายหมอกและบ่ายอันยาวนานบนระเบียงรับแสง ห่างไกลจากความเร่งรีบของเมืองใหญ่"
-            : "Mornings touched by highland mist and long afternoons on sunlit terraces, removed from the urgency of the city.")
-        }
-        cta={{
-          to: to("/lifestyles"),
-          label: isThai ? "สำรวจชีวิตและแกลเลอรี →" : "EXPLORE LIFE & GALLERY →",
-          testid: "home-valley-lifestyles-cta",
-        }}
-        surface="warm"
-        isThai={isThai}
-        testid="home-wider-valley"
-      />
+          <ol className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-0">
+            {h.intro.pillars.map((pillar, i) => {
+              const PillarIcon = [Compass, Layers, Trees][i] || Compass;
+              return (
+                <li
+                  key={pillar.title}
+                  className={`${
+                    i > 0 ? "border-t border-[#D8D0C5] pt-8 md:border-l md:border-t-0 md:pl-8 md:pt-0" : ""
+                  } ${i < h.intro.pillars.length - 1 ? "md:pr-8" : ""}`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-display text-[28px] font-light leading-none text-[#625D58]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <PillarIcon className="h-4 w-4 text-[#81736A]" strokeWidth={1.35} aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-5 font-display text-[23px] font-light leading-snug text-[#4A3B34]">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 font-editorial-sans text-[13.5px] leading-[1.7] text-[#625D58]">
+                    {pillar.subtitle}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
+        </Reveal>
+      </section>
 
-      {/* 06 — LOCATION · The Foothills of Khao Yai */}
-      <TypographicStatement
-        id="location"
-        eyebrow={isThai ? "06 — ทำเลที่ตั้ง" : "06 — LOCATION"}
-        heading={isThai ? "เชิงเขาใหญ่" : "The Foothills of Khao Yai."}
-        body={
-          isThai
-            ? "ภูเขา ผืนดิน และวิถีชีวิต ที่ยังดำเนินไปในจังหวะเดียวกัน ห่างจากกรุงเทพมหานครเพียงราวสองชั่วโมงในหุบเขาส่วนตัวตำบลหมูสี อำเภอปากช่อง"
-            : "Mountains, land, and daily rhythm moving at one measured pace — set within a secluded valley in Mu Si, Pak Chong, approximately two hours from Bangkok."
-        }
-        facts={locationFacts}
-        imageSrc="/assets/estate-lakeside.webp"
-        imageAlt={
-          isThai
-            ? "แนวสันเขาเขาใหญ่และทะเลสาบส่วนตัวของโครงการ เดอะ เครสตัน ฮิลล์"
-            : "Wooded Khao Yai mountain ridges overlooking the valley lagoon at The Creston Hill"
-        }
-        cta={{
-          to: to("/location"),
-          label: h.location.cta,
-          testid: "home-location-link",
-        }}
-        isThai={isThai}
-        testid="home-location"
-      />
+      {/* ESTATE PHOTOGRAPH & EDITORIAL QUOTE */}
+      <section className="bg-[#F7F2EA]" data-testid="home-photograph">
+        <ImageReveal as="figure">
+          <ParallaxFrame className="aspect-[4/3] bg-[#D8D0C5] sm:aspect-[16/9] lg:aspect-[2.15/1]" range={6}>
+            <Img
+              src="/assets/estate-valley-sunset.jpg"
+              alt={h.photograph.alt}
+              className="h-full w-full object-cover object-[50%_54%]"
+            />
+          </ParallaxFrame>
+        </ImageReveal>
 
-      {/* 07 — PRIVATE VIEWING · Image-Led Closing Composition → Dark Walnut Corporate Footer */}
-      <ClosingComposition
-        id="private-viewing"
-        eyebrow={isThai ? "07 — นัดหมายเข้าชมส่วนตัว" : "07 — PRIVATE VIEWING"}
-        heading={isThai ? "บางสถานที่ ต้องสัมผัสด้วยตนเอง" : "Some Things Must Be Seen in Person."}
-        body={
-          isThai
-            ? `${f.appointment.line1}${f.appointment.line2 ? ` ${f.appointment.line2}` : ""}`
-            : `${f.appointment.line1}${f.appointment.line2 ? ` ${f.appointment.line2}` : ""}`
-        }
-        advisoryNote={advisoryNote}
-        cta={{
-          to: to("/enquiry?interest=viewing"),
-          label: isThai ? "นัดหมายเข้าชมส่วนตัว →" : "PRIVATE VIEWING →",
-          testid: "home-private-viewing-cta",
-        }}
-        imageSrc="/assets/footer-private-viewing.jpg"
-        imageAlt={f.appointment.alt}
-        isThai={isThai}
-        testid="home-private-viewing"
-      />
+        {h.photograph.quote && (
+          <Reveal className="container-x py-16 text-center md:py-24" data-testid="home-photograph-quote">
+            <span aria-hidden="true" className="mx-auto block h-px w-12 bg-[#C4AD8A]" />
+            <blockquote
+              className={`mx-auto mt-8 max-w-3xl font-display text-[23px] font-light text-[#4A3B34] sm:text-[28px] md:text-[32px] ${
+                isThai ? "not-italic leading-[1.6] tracking-normal" : "italic leading-[1.35]"
+              }`}
+            >
+              {h.photograph.quote}
+            </blockquote>
+            {h.photograph.attribution && (
+              <p className={`eyebrow mt-6 !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
+                {h.photograph.attribution}
+              </p>
+            )}
+          </Reveal>
+        )}
+      </section>
+
+      {/* 02 / 06 · THE CURATED FOLIO */}
+      <MonographCarousel />
+
+      {/* 03 / 06 · ARCHITECTURAL REFERENCES */}
+      <section id="architectural-references" className="py-24 md:py-36" data-testid="home-architectural-references">
+        <div className="container-x">
+          <Reveal className="max-w-3xl text-left">
+            <p className="eyebrow">{h.architecturalReferences.eyebrow}</p>
+            <h2 className="display-lg mt-6 text-[#4A3B34]">{h.architecturalReferences.title}</h2>
+            <p className="lead mt-6">{h.architecturalReferences.body}</p>
+          </Reveal>
+
+          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {RESIDENCES.map((res, i) => {
+              const info = t.residencesData[res.key];
+              const cover = coverOf(res);
+              return (
+                <Reveal key={res.key} delay={i * 0.06}>
+                  <Link
+                    to={to(`/collections/${res.slug}`)}
+                    className="group block text-left transition-transform duration-300 ease-estate hover:-translate-y-1"
+                    data-testid={`home-reference-${res.slug}`}
+                  >
+                    <figure>
+                      <div className="aspect-[16/10] overflow-hidden bg-[#D8D0C5]">
+                        <Img
+                          src={cover.src}
+                          alt={`${info.type} — ${t.residence.completedCaption}`}
+                          sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw"
+                          className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
+                        />
+                      </div>
+                      <figcaption className="mt-3.5 text-[10.5px] uppercase tracking-[0.18em] text-[#625D58]">
+                        {t.residence.completedCaption}
+                      </figcaption>
+                    </figure>
+                    <div className="mt-4 flex items-baseline justify-between gap-5 border-b border-[#D8D0C5] pb-3.5">
+                      <h3 className="font-display text-[23px] font-light text-[#4A3B34] transition-colors duration-300 group-hover:text-[#625D58]">
+                        {info.type}
+                      </h3>
+                      <span className="font-display text-sm tracking-[0.14em] text-[#625D58]">{res.roman}</span>
+                    </div>
+                    <span className="link-line mt-4 inline-flex">{info.viewCta}</span>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
+
+          <Reveal delay={0.1} className="mt-20 text-center">
+            <p
+              className={`font-display text-[24px] font-light text-[#4A3B34] sm:text-[30px] ${
+                isThai ? "not-italic" : "italic"
+              }`}
+              data-testid="home-references-note"
+            >
+              {isThai ? "ภูมิประเทศมาก่อน สถาปัตยกรรมตาม" : "Terrain first. Architecture follows."}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-10">
+              <Link to={to("/collections")} className="link-line inline-flex items-center gap-2" data-testid="home-references-cta">
+                <span>{h.architecturalReferences.cta}</span>
+              </Link>
+              <Link to={to("/collections/architectural-language")} className="link-line inline-flex items-center gap-2">
+                <span>{isThai ? "ภาษาสถาปัตยกรรม →" : "ARCHITECTURAL LANGUAGE →"}</span>
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 04 / 06 · THE WIDER VALLEY / LEGACY */}
+      <section id="legacy" className="relative overflow-hidden border-y border-[#D8D0C5] bg-[#EFE7DC] text-[#4A3B34]" data-testid="home-legacy">
+        <div className="grid lg:grid-cols-2">
+          <VirtualReality360Viewer isThai={isThai} className="min-h-[56svh] lg:min-h-[76svh]" />
+          <div className="flex items-center px-6 py-20 text-left sm:px-10 lg:px-14 xl:px-20">
+            <Reveal className="max-w-lg">
+              <p className="eyebrow !text-[#625D58]">{h.legacy.eyebrow}</p>
+              <h2 className="display-lg mt-6 text-[#4A3B34]">{h.legacy.title}</h2>
+              <p className="lead mt-6 !text-[#625D58]">{h.legacy.text}</p>
+              <Link to={to("/legacy")} className="link-line mt-10 !text-[#4A3B34]" data-testid="home-legacy-link">
+                <span>{h.legacy.cta}</span>
+              </Link>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 05 / 06 · LOCATION SUMMARY */}
+      <section id="location" className="border-b border-[#D8D0C5] bg-[#F7F2EA] py-24 md:py-36" data-testid="home-location">
+        <div className="container-x">
+          <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="text-left lg:col-span-7">
+              <p className="eyebrow !text-[#625D58]">{h.location.eyebrow}</p>
+              <h2 className="display-lg mt-5 text-[#4A3B34]">{h.location.title}</h2>
+              <p className="mt-5 max-w-[46ch] font-editorial-sans text-[16px] leading-[1.8] text-[#5D4B43]">
+                {isThai
+                  ? "ภูเขา ผืนดิน และวิถีชีวิต ที่ยังดำเนินไปในจังหวะเดียวกัน"
+                  : "Mountains, land, and daily rhythm moving at one measured pace."}
+              </p>
+            </Reveal>
+            <Reveal delay={0.08} className="lg:col-span-5 lg:flex lg:justify-end">
+              <Link to={to("/location")} className="link-line" data-testid="home-location-link">
+                <span>{h.location.cta}</span>
+              </Link>
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.12} className="mt-12 grid border-t border-[#D8D0C5] pt-8 text-left sm:grid-cols-3 sm:gap-8">
+            <div className="py-3 sm:py-0">
+              <p className="font-editorial-sans text-[11px] uppercase tracking-[0.18em] text-[#625D58]">
+                {isThai ? "จากกรุงเทพมหานคร" : "FROM BANGKOK"}
+              </p>
+              <p className="mt-2 font-display text-[26px] font-light text-[#4A3B34]">
+                {isThai ? "~160 กม. · ~2 ชม." : "~160 km · ~120 min"}
+              </p>
+            </div>
+            <div className="border-t border-[#D8D0C5] py-3 sm:border-l sm:border-t-0 sm:pl-8 sm:py-0">
+              <p className="font-editorial-sans text-[11px] uppercase tracking-[0.18em] text-[#625D58]">
+                {isThai ? "จากตัวเมืองปากช่อง" : "FROM PAK CHONG"}
+              </p>
+              <p className="mt-2 font-display text-[26px] font-light text-[#4A3B34]">
+                {isThai ? "~20 นาที" : "~20 minutes"}
+              </p>
+            </div>
+            <div className="border-t border-[#D8D0C5] py-3 sm:border-l sm:border-t-0 sm:pl-8 sm:py-0">
+              <p className="font-editorial-sans text-[11px] uppercase tracking-[0.18em] text-[#625D58]">
+                {isThai ? "ที่ตั้งโครงการ" : "SETTING"}
+              </p>
+              <p className="mt-2 font-display text-[26px] font-light text-[#4A3B34]">
+                {isThai ? "หมูสี ปากช่อง เขาใหญ่" : "Mu Si, Pak Chong"}
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
     </div>
   );
 }

@@ -2,17 +2,43 @@ import { useMemo } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta, { SITE_URL } from "@/hooks/usePageMeta";
+import { useOverlayHeader } from "@/components/HeaderTone";
 import Img from "@/components/Img";
 import { Reveal } from "@/components/motion";
 import {
   buildArticleJsonLd,
-  getAdjacentArticles,
   getJournalArticleBySlug,
+  getPublishedArticles,
   isJournalLive,
-  resolveJournalAuthor,
 } from "@/data/journal";
 
+// Verified Creston Hill secondary editorial plates & captions per article (zero unverified/third-party imagery)
+const ARTICLE_PLATES = {
+  "the-quiet-dialogue-american-contemporary-khao-yai": {
+    heroCaptionEn: "Creston I · completed architectural reference",
+    heroCaptionTh: "Creston I · แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง",
+    insetImage: "/assets/type-c-photo-dusk.webp",
+    insetCaptionEn: "Creston III at dusk",
+    insetCaptionTh: "Creston III ยามพลบค่ำ",
+  },
+  "land-first-choosing-a-legacy-plot": {
+    heroCaptionEn: "The Creston Hill valley in late afternoon light",
+    heroCaptionTh: "หุบเขาเดอะ เครสตัน ฮิลล์ ในแสงยามบ่าย",
+    insetImage: "/assets/estate-lakeside.webp",
+    insetCaptionEn: "Valley ridges and neighbouring lagoon outlook",
+    insetCaptionTh: "แนวสันเขาและทิวทัศน์ผืนน้ำโดยรอบหุบเขา",
+  },
+  "days-set-by-the-valleys-light": {
+    heroCaptionEn: "Morning stillness along the valley at The Creston Hill",
+    heroCaptionTh: "ความสงบยามเช้าในหุบเขาเดอะ เครสตัน ฮิลล์",
+    insetImage: "/assets/creston-iv-veranda.jpg",
+    insetCaptionEn: "Sheltered veranda opening to the Khao Yai hills",
+    insetCaptionTh: "เฉลียงกว้างเปิดรับสายลมและทิวเขาใหญ่",
+  },
+};
+
 export default function JournalArticle() {
+  useOverlayHeader("dark");
   const { slug } = useParams();
   const { lang, t, to } = useLanguage();
   const isThai = lang === "th";
@@ -20,9 +46,9 @@ export default function JournalArticle() {
 
   const live = isJournalLive();
   const article = useMemo(() => (live ? getJournalArticleBySlug(slug) : undefined), [live, slug]);
-  const { prev, next } = useMemo(
-    () => (article ? getAdjacentArticles(article.slug) : { prev: null, next: null }),
-    [article],
+  const continueReading = useMemo(
+    () => getPublishedArticles().filter((a) => a.slug !== slug).slice(0, 2),
+    [slug],
   );
 
   const title = article ? (isThai ? article.title_th : article.title_en) : j.metaTitle;
@@ -32,140 +58,258 @@ export default function JournalArticle() {
     [article, lang],
   );
 
-  usePageMeta(
-    article ? `${title} — ${isThai ? "เดอะ เครสตัน ฮิลล์" : "The Creston Hill"}` : j.metaTitle,
-    excerpt,
-    {
-      image: article?.hero_image,
-      type: "article",
-      jsonLd,
-    },
-  );
+  usePageMeta(`${title} — ${j.metaTitle}`, excerpt, {
+    image: article?.hero_image,
+    type: "article",
+    jsonLd,
+  });
 
   if (!live || !article) {
-    return <Navigate to={to("/")} replace />;
+    return <Navigate to={to(live ? "/journal" : "/")} replace />;
   }
 
-  const bodyParagraphs = isThai ? article.body_th : article.body_en;
+  const categoryLabel = j.categories[article.category] || article.category;
+  const paragraphs = isThai ? article.body_th : article.body_en;
   const pullQuote = isThai ? article.pull_quote_th : article.pull_quote_en;
-  const author = resolveJournalAuthor(article, lang);
-  const metaParts = [
-    j.categories[article.category],
-    article.read_time_minutes ? `${article.read_time_minutes} ${j.minRead}` : "",
-    author,
-  ].filter(Boolean);
+  const plate = ARTICLE_PLATES[article.slug] || ARTICLE_PLATES["the-quiet-dialogue-american-contemporary-khao-yai"];
 
   return (
-    <article
-      className="bg-[#F7F2EA] pb-20 pt-[calc(var(--header-h,85px)+3.5rem)] md:pb-28 md:pt-[calc(var(--header-h,85px)+4.5rem)]"
-      data-testid="journal-article-page"
-    >
-      {/* Header & Content-Width 16:9 Hero (not full-bleed) */}
-      <div className="container-x">
-        <Reveal className="mx-auto max-w-[680px] text-left">
-          <Link to={to("/journal")} className="link-line inline-flex" data-testid="journal-back-link">
-            <span>{j.backToJournal}</span>
-          </Link>
-
-          <p
-            className={`mt-8 font-editorial-sans text-[11px] font-normal text-[#625D58] ${
-              isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.18em]"
-            }`}
-          >
-            {metaParts.join(" · ")}
-          </p>
+    <article className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="journal-article-page">
+      {/* Centered Editorial Introduction — matching EN 16 · Journal — Article 1@1x.png */}
+      <header className="container-x pb-14 pt-[132px] text-center md:pb-16 md:pt-[156px]">
+        <Reveal className="mx-auto max-w-[820px]">
+          <div className="inline-flex items-center justify-center gap-4">
+            <span aria-hidden="true" className="h-px w-12 bg-[#D8D0C5]" />
+            <p
+              className={`font-editorial-sans text-[#625D58] ${
+                isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.22em]"
+              }`}
+              data-testid="journal-article-category"
+            >
+              {isThai ? `บันทึก · ${categoryLabel}` : `JOURNAL · ${categoryLabel}`}
+            </p>
+            <span aria-hidden="true" className="h-px w-12 bg-[#D8D0C5]" />
+          </div>
 
           <h1
-            className={`mt-4 font-display text-[36px] font-light text-[#4A3B34] sm:text-[44px] ${
-              isThai ? "leading-[1.4] tracking-normal" : "leading-[1.14]"
+            className={`mx-auto mt-7 max-w-[780px] font-display font-light text-[#4A3B34] ${
+              isThai
+                ? "text-[clamp(32px,4.2vw,52px)] leading-[1.32] tracking-normal"
+                : "text-[clamp(36px,4.2vw,56px)] leading-[1.12] tracking-[-0.01em]"
             }`}
             data-testid="journal-article-title"
           >
             {title}
           </h1>
 
-          {excerpt && (
-            <p className="mt-5 font-editorial-sans text-[18px] font-light leading-[1.7] text-[#625D58]">
-              {excerpt}
+          <p
+            className={`mx-auto mt-6 max-w-[600px] text-[#5D4B43] ${
+              isThai
+                ? "font-editorial-sans text-[17px] leading-[1.78]"
+                : "font-display text-[20px] italic leading-[1.52] sm:text-[21px]"
+            }`}
+          >
+            {excerpt}
+          </p>
+
+          {article.read_time_minutes && (
+            <p
+              className={`mt-7 font-editorial-sans text-[#625D58] ${
+                isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.22em]"
+              }`}
+              data-testid="journal-article-meta"
+            >
+              {`${article.read_time_minutes} ${j.minRead}`}
             </p>
           )}
         </Reveal>
+      </header>
 
-        <Reveal delay={0.08} as="figure" className="mt-12 md:mt-16">
-          <div className="aspect-[16/9] overflow-hidden bg-[#D8D0C5]">
+      {/* Full-Width Architectural Lead Photograph */}
+      {article.hero_image && (
+        <figure className="w-full" data-testid="journal-article-hero-image">
+          <div className="mx-auto w-full max-w-[1440px] overflow-hidden bg-[#EFE7DC]">
             <Img
               src={article.hero_image}
               alt={title}
               priority
-              sizes="(min-width: 1280px) 1280px, 100vw"
-              className="h-full w-full object-cover"
+              sizes="100vw"
+              className="aspect-[16/9] max-h-[760px] w-full object-cover"
             />
           </div>
-          {article.image_is_illustrative && (
-            <figcaption className="caption mt-3 text-[#625D58]" data-testid="journal-article-caption">
-              {j.illustrativeCaption}
-            </figcaption>
-          )}
-        </Reveal>
+          <figcaption className="container-x mt-3 text-left font-editorial-sans text-[12px] text-[#625D58]">
+            {isThai ? plate.heroCaptionTh : plate.heroCaptionEn}
+          </figcaption>
+        </figure>
+      )}
 
-        {/* Reading Column (max 680px) */}
-        <div
-          className={`mx-auto mt-14 max-w-[680px] space-y-7 text-left text-[18px] font-light text-[#4A3B34] ${
-            isThai ? "leading-[1.85] tracking-normal" : "font-editorial-sans leading-[1.75]"
-          }`}
-          data-testid="journal-article-body"
-        >
-          {bodyParagraphs.map((paragraph, idx) => (
-            <div key={idx}>
-              <p>{paragraph}</p>
-              {pullQuote && idx === 1 && (
-                <blockquote className="my-12 py-2" data-testid="journal-pull-quote">
-                  <span aria-hidden="true" className="mb-6 block h-px w-8 bg-[#C4AD8A]" />
-                  <p
-                    className={`font-display text-[26px] font-light text-[#4A3B34] sm:text-[30px] ${
-                      isThai ? "not-italic leading-[1.6] tracking-normal" : "italic leading-[1.35]"
-                    }`}
-                  >
-                    {pullQuote}
-                  </p>
-                </blockquote>
-              )}
-            </div>
+      {/* Narrow Editorial Reading Column with Drop Cap, Pull Quote & Large Inset Plate */}
+      <div className="px-6 py-16 md:py-24" data-testid="journal-article-body">
+        {/* Paragraphs 1 & 2 with Editorial Drop Cap */}
+        <div className="mx-auto max-w-[660px] space-y-7 text-left">
+          {paragraphs.slice(0, 2).map((para, idx) => (
+            <p
+              key={`p-top-${idx}`}
+              className={`font-editorial-sans text-[16px] leading-[1.9] text-[#4A3B34]/90 ${
+                idx === 0 && !isThai
+                  ? "first-letter:float-left first-letter:mr-3.5 first-letter:mt-1 first-letter:font-display first-letter:text-[68px] first-letter:font-light first-letter:leading-[0.8] first-letter:text-[#5D4B43]"
+                  : ""
+              }`}
+            >
+              {para}
+            </p>
           ))}
         </div>
 
-        {/* Previous / Next Article Navigation */}
-        {(prev || next) && (
-          <nav
-            aria-label={j.articleNavLabel}
-            className="mx-auto mt-16 flex max-w-[680px] items-center justify-between gap-6 border-t border-[#D8D0C5] pt-8"
-            data-testid="journal-article-nav"
+        {/* Centered Italic Pull Quote with Architectural Top & Bottom Hairlines */}
+        {pullQuote && (
+          <blockquote
+            className="mx-auto my-14 max-w-[820px] border-y border-[#D8D0C5] py-11 text-center md:my-16"
+            data-testid="journal-article-quote"
           >
-            <div>
-              {prev && (
-                <Link
-                  to={to(`/journal/${prev.slug}`)}
-                  className="link-line inline-flex"
-                  data-testid="journal-prev-link"
-                >
-                  <span>{j.prevArticle}</span>
-                </Link>
-              )}
-            </div>
-            <div>
-              {next && (
-                <Link
-                  to={to(`/journal/${next.slug}`)}
-                  className="link-line inline-flex"
-                  data-testid="journal-next-link"
-                >
-                  <span>{j.nextArticle}</span>
-                </Link>
-              )}
-            </div>
-          </nav>
+            <p
+              className={`mx-auto max-w-[680px] font-display font-light text-[#4A3B34] ${
+                isThai
+                  ? "text-[24px] leading-[1.55] not-italic md:text-[28px]"
+                  : "text-[26px] italic leading-[1.38] md:text-[32px]"
+              }`}
+            >
+              “{pullQuote}”
+            </p>
+          </blockquote>
         )}
+
+        {/* Paragraph 3 */}
+        {paragraphs[2] && (
+          <div className="mx-auto max-w-[660px] text-left">
+            <p className="font-editorial-sans text-[16px] leading-[1.9] text-[#4A3B34]/90">
+              {paragraphs[2]}
+            </p>
+          </div>
+        )}
+
+        {/* Large Inset Architectural Photography Plate */}
+        {plate.insetImage && (
+          <figure className="mx-auto my-14 max-w-[1040px] md:my-16" data-testid="journal-article-inset-plate">
+            <div className="overflow-hidden bg-[#EFE7DC]">
+              <Img
+                src={plate.insetImage}
+                alt={isThai ? plate.insetCaptionTh : plate.insetCaptionEn}
+                sizes="(min-width: 1024px) 1040px, 100vw"
+                className="aspect-[16/10] w-full object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 text-left font-editorial-sans text-[12px] text-[#625D58]">
+              {isThai ? plate.insetCaptionTh : plate.insetCaptionEn}
+            </figcaption>
+          </figure>
+        )}
+
+        {/* Remaining Paragraphs */}
+        {paragraphs.slice(3).length > 0 && (
+          <div className="mx-auto max-w-[660px] space-y-7 text-left">
+            {paragraphs.slice(3).map((para, idx) => (
+              <p
+                key={`p-bot-${idx}`}
+                className="font-editorial-sans text-[16px] leading-[1.9] text-[#4A3B34]/90"
+              >
+                {para}
+              </p>
+            ))}
+          </div>
+        )}
+
+        {/* Article Colophon & Back Link */}
+        <div className="mx-auto mt-16 flex max-w-[660px] flex-wrap items-center justify-between gap-4 border-t border-[#D8D0C5] pt-6">
+          <p
+            className={`font-editorial-sans text-[#625D58] ${
+              isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
+            }`}
+          >
+            {isThai ? "เดอะ เครสตัน ฮิลล์ · บันทึก" : "THE CRESTON HILL · JOURNAL"}
+          </p>
+          <Link
+            to={to("/journal")}
+            className={`border-b border-[#4A3B34]/45 pb-1 font-editorial-sans text-[#4A3B34] transition-colors hover:border-[#4A3B34] ${
+              isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
+            }`}
+            data-testid="journal-back-link"
+          >
+            {isThai ? "← กลับสู่หน้าบันทึก" : "← BACK TO THE JOURNAL"}
+          </Link>
+        </div>
       </div>
+
+      {/* Continue Reading — Two-Column Editorial Index */}
+      {continueReading.length > 0 && (
+        <section
+          aria-label={isThai ? "อ่านบทความอื่นต่อ" : "Continue reading"}
+          className="container-x border-t border-[#D8D0C5] py-16 md:py-24"
+          data-testid="journal-continue-reading"
+        >
+          <div className="flex items-center gap-4">
+            <p
+              className={`font-editorial-sans text-[#625D58] ${
+                isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.22em]"
+              }`}
+            >
+              {isThai ? "อ่านต่อ" : "CONTINUE READING"}
+            </p>
+            <span aria-hidden="true" className="h-px w-14 bg-[#C4AD8A]" />
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-12">
+            {continueReading.map((item) => {
+              const itemTitle = isThai ? item.title_th : item.title_en;
+              const itemExcerpt = isThai ? item.excerpt_th : item.excerpt_en;
+              const itemCat = j.categories[item.category] || item.category;
+              return (
+                <Link
+                  key={item.slug}
+                  to={to(`/journal/${item.slug}`)}
+                  className="group block text-left"
+                  data-testid={`journal-related-${item.slug}`}
+                >
+                  <div className="overflow-hidden bg-[#EFE7DC]">
+                    <Img
+                      src={item.hero_image}
+                      alt={itemTitle}
+                      sizes="(min-width: 768px) 48vw, 100vw"
+                      className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
+                    />
+                  </div>
+                  <p
+                    className={`mt-5 font-editorial-sans text-[#625D58] ${
+                      isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
+                    }`}
+                  >
+                    {itemCat}
+                    {item.read_time_minutes ? ` · ${item.read_time_minutes} ${j.minRead}` : ""}
+                  </p>
+                  <h2
+                    className={`mt-3 font-display font-light text-[#4A3B34] transition-colors group-hover:text-[#5D4B43] ${
+                      isThai ? "text-[26px] leading-[1.35] tracking-normal" : "text-[28px] leading-[1.2] sm:text-[30px]"
+                    }`}
+                  >
+                    {itemTitle}
+                  </h2>
+                  <p className="mt-3 max-w-[50ch] font-editorial-sans text-[14.5px] leading-[1.72] text-[#625D58]">
+                    {itemExcerpt}
+                  </p>
+                  <span
+                    className={`mt-5 inline-flex items-center gap-2 border-b border-[#4A3B34]/40 pb-1 font-editorial-sans text-[#4A3B34] transition-colors group-hover:border-[#4A3B34] ${
+                      isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
+                    }`}
+                  >
+                    <span>{isThai ? "อ่านบทความ" : "READ THE ARTICLE"}</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </article>
   );
 }

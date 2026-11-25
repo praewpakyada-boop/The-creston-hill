@@ -412,26 +412,82 @@ export default function Header() {
               aria-label="Primary"
               className={`creston-header-nav creston-header-nav--left ${navLangClass}`}
             >
-              {LEFT_NAV.map((item) => (
-                <NavLink
-                  key={item.key}
-                  ref={registerItem(item.key)}
-                  to={to(item.path)}
-                  end={item.path === "/"}
-                  style={{ color: inkFor(item.key) }}
-                  className={`creston-header-link creston-header-focus transition-colors duration-300 ${linkLangClass}`}
-                  data-testid={`header-${item.key}-link`}
-                  data-fg-tone={toneOf(item.key)}
-                  data-fg-contrast={contrastOf(item.key)}
-                >
-                  {({ isActive }) => (
-                    <>
-                      <span>{t.nav[item.key]}</span>
-                      {isActive && activeUnderline}
-                    </>
-                  )}
-                </NavLink>
-              ))}
+              {LEFT_NAV.map((item) =>
+                item.key === "collections" ? (
+                  <div key={item.key} className="group relative flex items-end">
+                    <NavLink
+                      ref={registerItem(item.key)}
+                      to={to(item.path)}
+                      style={{ color: inkFor(item.key) }}
+                      className={`creston-header-link creston-header-focus inline-flex items-center gap-1.5 transition-colors duration-300 ${linkLangClass}`}
+                      data-testid={`header-${item.key}-link`}
+                      data-fg-tone={toneOf(item.key)}
+                      data-fg-contrast={contrastOf(item.key)}
+                    >
+                      {({ isActive }) => (
+                        <>
+                          <span>{t.nav[item.key]}</span>
+                          <svg
+                            width="9"
+                            height="6"
+                            viewBox="0 0 9 6"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.2"
+                            aria-hidden="true"
+                            className="opacity-75 transition-transform duration-200 group-hover:rotate-180"
+                          >
+                            <path d="M1 1.25L4.5 4.75L8 1.25" />
+                          </svg>
+                          {isActive && activeUnderline}
+                        </>
+                      )}
+                    </NavLink>
+                    <div className="pointer-events-none invisible absolute left-0 top-full z-40 pt-3 opacity-0 transition-all duration-200 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
+                      <ul className="min-w-[230px] border border-[#D8D0C5] bg-[#F7F2EA] py-2 text-left text-[#4A3B34] shadow-[0_16px_36px_-16px_rgba(74,59,52,0.22)]">
+                        {[
+                          { path: "/collections/land", label: isThai ? "คอลเลกชันที่ดิน" : "Land Collection" },
+                          { path: "/collections/architectural-language", label: isThai ? "ภาษาสถาปัตยกรรม" : "Architectural Language" },
+                          { path: "/collections/creston-i", label: "Creston I" },
+                          { path: "/collections/creston-ii", label: "Creston II" },
+                          { path: "/collections/creston-iii", label: "Creston III" },
+                          { path: "/collections/creston-iv", label: "Creston IV" },
+                        ].map((sub) => (
+                          <li key={sub.path}>
+                            <Link
+                              to={to(sub.path)}
+                              className={`block px-5 py-2.5 font-editorial-sans text-[#4A3B34] transition-colors duration-150 hover:bg-[#EFE7DC] ${
+                                isThai ? "text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.16em]"
+                              }`}
+                            >
+                              {sub.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ) : (
+                  <NavLink
+                    key={item.key}
+                    ref={registerItem(item.key)}
+                    to={to(item.path)}
+                    end={item.path === "/"}
+                    style={{ color: inkFor(item.key) }}
+                    className={`creston-header-link creston-header-focus transition-colors duration-300 ${linkLangClass}`}
+                    data-testid={`header-${item.key}-link`}
+                    data-fg-tone={toneOf(item.key)}
+                    data-fg-contrast={contrastOf(item.key)}
+                  >
+                    {({ isActive }) => (
+                      <>
+                        <span>{t.nav[item.key]}</span>
+                        {isActive && activeUnderline}
+                      </>
+                    )}
+                  </NavLink>
+                ),
+              )}
             </nav>
           </div>
 

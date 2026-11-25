@@ -1,5 +1,4 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { MapPin, Globe } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { PrimaryLogo } from "@/components/Logo";
@@ -9,31 +8,85 @@ import { FOOTER_NAV } from "@/data/nav";
 import { CONTACT } from "@/data/estate";
 import { isJournalLive } from "@/data/journal";
 
-const FOOTER_LANDSCAPE_IMAGE = "/assets/footer-private-viewing.jpg";
+function resolveBannerConfig(pathname, isThai, hoursValue) {
+  const clean = pathname.replace(/^\/th/, "") || "/";
+  const hoursLine = isThai
+    ? `ยินดีต้อนรับผู้เยี่ยมชมทุกวัน ${hoursValue || "09.00–18.00 น."}`
+    : `Walk-in visitors are welcome daily, ${hoursValue ? hoursValue.replace(/^Daily,\s*/i, "") : "09:00–18:00"}.`;
+
+  if (clean.startsWith("/location")) {
+    return {
+      image: "/assets/creston-iv-veranda.jpg",
+      heading: isThai ? "ยินดีต้อนรับผู้เยี่ยมชม นัดหมายเข้าชมเป็นการส่วนตัว" : "VISITORS WELCOME. VIEWINGS BY APPOINTMENT.",
+      line1: isThai ? "ลงทะเบียนความสนใจ แล้วทีมงานจะจัดเตรียมการเข้าชมเป็นการส่วนตัว" : "Register your interest. We will arrange your private visit.",
+      line2: hoursLine,
+      cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE PRIVATELY →",
+    };
+  }
+  if (/^\/collections\/(creston-|a|b|c|d)/.test(clean)) {
+    return {
+      image: "/assets/estate-lakeside.webp",
+      heading: isThai ? "แบ่งปันรายละเอียดเป็นการส่วนตัวเมื่อแจ้งความประสงค์" : "SHARED PRIVATELY, ON REQUEST",
+      line1: isThai
+        ? "แบบแนวทางสถาปัตยกรรม รายละเอียดแปลงที่ดิน และข้อกำหนดการออกแบบ แบ่งปันโดยตรงผ่านทีมที่ปรึกษาโครงการ"
+        : "Architectural briefs, site specifications and the estate's design guidelines are shared directly by our estate team.",
+      line2: null,
+      cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE PRIVATELY →",
+    };
+  }
+  if (clean.startsWith("/collections/architectural-language")) {
+    return {
+      image: "/assets/estate-lakeside.webp",
+      heading: isThai ? "นัดหมายเข้าชมเป็นการส่วนตัว" : "REQUEST A PRIVATE APPOINTMENT",
+      line1: isThai ? "ลงทะเบียนความสนใจ แล้วทีมงานจะจัดเตรียมการเข้าชมเป็นการส่วนตัว" : "Register your interest. We will arrange your private visit.",
+      line2: hoursLine,
+      cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE PRIVATELY →",
+    };
+  }
+  if (clean.startsWith("/lifestyles")) {
+    return {
+      image: "/assets/estate-lake.webp",
+      heading: isThai ? "มาสัมผัสหุบเขาด้วยตัวคุณเอง" : "COME AND SEE THE VALLEY",
+      line1: isThai ? "ลงทะเบียนความสนใจ แล้วทีมงานจะจัดเตรียมการเข้าชมเป็นการส่วนตัว" : "Register your interest. We will arrange your private visit.",
+      line2: hoursLine,
+      cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE PRIVATELY →",
+    };
+  }
+  return {
+    image: "/assets/footer-private-viewing.jpg",
+    heading: isThai ? "นัดหมายเข้าชมเป็นการส่วนตัว" : "REQUEST A PRIVATE APPOINTMENT",
+    line1: isThai ? "ลงทะเบียนความสนใจ แล้วทีมงานจะจัดเตรียมการเข้าชมเป็นการส่วนตัว" : "Register your interest. We will arrange your private visit.",
+    line2: hoursLine,
+    cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE PRIVATELY →",
+  };
+}
 
 export default function Footer() {
   const { lang, t, to } = useLanguage();
   const { pathname } = useLocation();
   const reduce = useReducedMotion();
   const isThai = lang === "th";
-  const isHome = pathname === "/" || pathname === "/th" || pathname === "/th/";
-  const hideAppointment = /\/(enquiry|enquire)$/.test(pathname) || isHome;
+  const hideAppointment = /\/(enquiry|enquire)$/.test(pathname);
   const f = t.footer;
+  const hoursValue = t.common.hours?.confirmed === true ? t.common.hours.value : null;
+  const banner = resolveBannerConfig(pathname, isThai, hoursValue);
+
   const footerNavItems = isJournalLive()
     ? [...FOOTER_NAV, { key: "journal", path: "/journal", label: "JOURNAL" }]
     : FOOTER_NAV;
 
   return (
-    <footer className="bg-[#4A3B34] font-editorial-sans text-[#F7F2EA]/88" data-testid="site-footer">
-      {/* Full-bleed golden-hour valley appointment banner with calm Dark Walnut veil */}
+    <footer className="bg-[#4A3B34] font-editorial-sans text-[#F7F2EA]/88" data-cursor-theme="dark" data-testid="site-footer">
+      {/* Restored Original Photographic Appointment Banner with Soft Pearl Ivory Mist Veil & Dark Walnut Typography */}
       {!hideAppointment && (
         <section
           id="private-viewing"
-          className="private-visit-banner flex w-full items-center justify-center overflow-hidden bg-[#4A3B34] px-5 text-center"
+          className="relative flex min-h-[380px] w-full items-center justify-center overflow-hidden bg-[#EFE7DC] px-6 py-24 text-center md:min-h-[420px]"
+          data-cursor-theme="light"
           data-testid="footer-appointment-banner"
         >
           <motion.img
-            src={FOOTER_LANDSCAPE_IMAGE}
+            src={banner.image}
             alt={f.appointment.alt}
             loading="lazy"
             decoding="async"
@@ -43,100 +96,63 @@ export default function Footer() {
             transition={reduce ? { duration: 0 } : { duration: 0.6, ease: EDITORIAL_EASE }}
             className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center"
             data-testid="footer-landscape"
-            data-motion-image={reduce ? "static" : "scroll-fade"}
           />
-          {/* Calm Dark Walnut scrim veil for effortless legibility */}
+          {/* Restored soft Pearl Ivory editorial mist veil matching all 6 owner reference banners */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(74,59,52,0.82) 0%, rgba(74,59,52,0.70) 50%, rgba(74,59,52,0.88) 100%)",
+                "linear-gradient(180deg, rgba(247,242,234,0.82) 0%, rgba(247,242,234,0.68) 48%, rgba(247,242,234,0.34) 100%)",
             }}
           />
-          <Reveal
-            y={16}
-            duration={0.55}
-            className="relative z-10 mx-auto flex max-w-5xl flex-col items-center"
-            style={{ textShadow: "0 2px 16px rgba(16, 11, 8, 0.55)" }}
-          >
-            <span aria-hidden="true" className="h-px w-12 bg-[#C4AD8A]" />
-            {isHome && f.appointment.homeTag && (
-              <p
-                className={`mt-5 font-editorial-sans text-[14px] font-semibold text-[#FFFFFF] ${
-                  isThai ? "tracking-[0.04em]" : "uppercase tracking-[0.22em]"
-                }`}
-                data-testid="home-private-visit-tag"
-              >
-                {f.appointment.homeTag}
-              </p>
-            )}
+          <Reveal y={14} duration={0.5} className="relative z-10 mx-auto flex max-w-4xl flex-col items-center">
             <h2
-              className={`mt-5 font-display text-[32px] font-normal text-[#FFFFFF] sm:text-[40px] md:text-[44px] ${
-                isThai ? "leading-[1.38] tracking-normal" : "leading-[1.15] tracking-[0.02em]"
+              className={`font-display font-light text-[#4A3B34] ${
+                isThai
+                  ? "text-[30px] leading-[1.35] tracking-normal sm:text-[38px]"
+                  : "text-[28px] uppercase leading-[1.18] tracking-[0.04em] sm:text-[36px] md:text-[40px]"
               }`}
               data-testid="footer-appointment-heading"
             >
-              {f.appointment.heading}
+              {banner.heading}
             </h2>
-            <p className="mt-4 max-w-xl font-editorial-sans text-[15.5px] font-normal leading-[1.78] text-[#F7F2EA]">
-              <span className="block">{f.appointment.line1}</span>
-              {f.appointment.line2 && <span className="block">{f.appointment.line2}</span>}
+            <p className="mt-4 max-w-2xl font-editorial-sans text-[14.5px] font-normal leading-[1.72] text-[#4A3B34]/90">
+              <span className="block">{banner.line1}</span>
+              {banner.line2 && <span className="block">{banner.line2}</span>}
             </p>
-            {f.appointment.policy?.confirmed === true && f.appointment.policy?.text && (
-              <p
-                className={`mt-5 border-y border-[#C4AD8A]/70 px-5 py-2.5 font-editorial-sans text-[15px] font-normal leading-[1.7] text-[#FFFFFF] ${
-                  isThai ? "tracking-normal" : "tracking-[0.02em]"
-                }`}
-                data-testid="footer-visit-policy"
-              >
-                {f.appointment.policy.text}
-              </p>
-            )}
             <Link
               to={to("/enquiry?interest=viewing")}
-              className={`mt-8 inline-flex min-h-[48px] items-center justify-center border border-[#F7F2EA] bg-[#F7F2EA] px-9 py-3.5 font-editorial-sans text-[14px] font-medium text-[#4A3B34] transition-colors duration-200 ease-estate hover:border-[#EFE7DC] hover:bg-[#EFE7DC] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#C4AD8A] focus-visible:outline-offset-2 ${
-                isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.14em]"
+              className={`mt-8 inline-flex min-h-[46px] items-center justify-center border border-[#4A3B34] bg-[#4A3B34] px-8 py-3 font-editorial-sans text-[11.5px] font-medium text-[#F7F2EA] transition-colors duration-200 hover:border-[#5D4B43] hover:bg-[#5D4B43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4 ${
+                isThai ? "text-[14px] tracking-normal" : "uppercase tracking-[0.18em]"
               }`}
-              style={{ textShadow: "none" }}
               data-testid="footer-banner-cta"
             >
-              <span>{f.appointment.cta}</span>
+              <span>{banner.cta}</span>
             </Link>
-            <p className="mt-5 font-editorial-sans text-[14px] font-normal leading-[1.7] text-[#F7F2EA]/95">
-              {isThai
-                ? "ดูแลโดยทีมที่ปรึกษาของเดอะ เครสตัน ฮิลล์ โดยตรง"
-                : "Hosted directly by The Creston Hill advisory team"}
-              {t.common.hours?.confirmed === true && t.common.hours?.value
-                ? ` · ${t.common.hours.value}`
-                : ""}
-              {t.common.phone?.confirmed === true && t.common.phone?.value
-                ? ` · ${t.common.phone.value}`
-                : ""}
-            </p>
           </Reveal>
         </section>
       )}
 
-      {/* Main deep-espresso architectural footer bar */}
-      <Reveal y={14} duration={0.85} className="container-x">
-        {/* Tier 1: Stacked Brand Mark | Tagline (left) and Private Desk Email (right) */}
+      {/* Restored Dark Walnut Corporate Footer */}
+      <Reveal y={12} duration={0.7} className="container-x">
+        {/* Tier 1: Original Logo | Two-Line Tagline (left) and Phone | Email / Google Maps | Facebook (right) */}
         <div className="flex flex-col items-start justify-between gap-8 py-10 md:flex-row md:items-center md:py-12">
-          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
+          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-7">
             <Link
               to={to("/")}
               aria-label="The Creston Hill — Home"
-              className="inline-block shrink-0 transition-[opacity,transform] duration-[400ms] ease-estate hover:-translate-y-[1px] hover:opacity-85"
+              className="inline-block shrink-0 transition-opacity duration-200 hover:opacity-85"
               data-testid="footer-logo-link"
             >
-              <PrimaryLogo dark className="h-[60px] w-auto sm:h-[68px]" />
+              <PrimaryLogo dark className="h-[58px] w-auto sm:h-[64px]" />
             </Link>
 
-            <span aria-hidden="true" className="hidden h-14 w-px bg-[#C4AD8A]/45 sm:block" />
+            <span aria-hidden="true" className="hidden h-12 w-px bg-[#F7F2EA]/25 sm:block" />
 
             <p
-              className={`font-display text-[22px] font-light text-parchment sm:text-[26px] ${
-                isThai ? "leading-[1.55] tracking-normal" : "leading-[1.25] tracking-[0.02em]"
+              className={`font-display text-[22px] font-light text-[#F7F2EA] sm:text-[24px] ${
+                isThai ? "leading-[1.5] tracking-normal" : "leading-[1.26] tracking-[0.01em]"
               }`}
               data-testid="footer-tagline"
             >
@@ -149,73 +165,80 @@ export default function Footer() {
           </div>
 
           <address
-            className="flex flex-col items-start gap-3 not-italic md:items-end"
+            className="flex flex-col items-start gap-2.5 not-italic md:items-end"
             data-testid="footer-contact"
           >
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 md:justify-end">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[14px] text-[#F7F2EA] md:justify-end">
               {t.common.phone?.confirmed === true && t.common.phone?.value && (
-                <a
-                  href={`tel:${CONTACT.tel}`}
-                  className="luxury-contact-link text-[15px] tracking-[0.02em] text-parchment tabular-nums"
-                  data-testid="footer-phone-link"
-                >
-                  <span className="luxury-contact-label">{t.common.phone.value}</span>
-                </a>
+                <>
+                  <a
+                    href={`tel:${CONTACT.tel}`}
+                    className="luxury-contact-link tracking-[0.02em] text-[#F7F2EA] tabular-nums"
+                    data-testid="footer-phone-link"
+                  >
+                    <span className="luxury-contact-label">{t.common.phone.value}</span>
+                  </a>
+                  <span aria-hidden="true" className="text-[#F7F2EA]/30">|</span>
+                </>
               )}
               <a
                 href={`mailto:${CONTACT.email}`}
-                className="luxury-contact-link text-[15px] tracking-[0.02em] text-parchment"
+                className="luxury-contact-link tracking-[0.02em] text-[#F7F2EA]"
                 data-testid="footer-email-link"
               >
                 <span className="luxury-contact-label">{CONTACT.email}</span>
               </a>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[12px] uppercase tracking-[0.16em] text-parchment/88">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] uppercase tracking-[0.16em] text-[#F7F2EA]/85">
               <a
                 href={CONTACT.googleMaps}
                 target="_blank"
                 rel="noopener noreferrer"
                 title={f.mapsTooltip}
                 aria-label={f.mapsTooltip}
-                className="luxury-colophon-link inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="luxury-colophon-link inline-flex items-center gap-1 whitespace-nowrap"
                 data-testid="footer-maps-link"
               >
-                <MapPin className="h-3.5 w-3.5 opacity-80" strokeWidth={1.6} aria-hidden="true" />
                 <span>{f.mapsLabel}</span>
-                <span aria-hidden="true" className="text-[11px] opacity-80">↗</span>
+                <span aria-hidden="true">↗</span>
               </a>
+              <span aria-hidden="true" className="text-[#F7F2EA]/25">|</span>
               <a
                 href={CONTACT.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 title={f.facebookTooltip}
                 aria-label={f.facebookTooltip}
-                className="luxury-colophon-link inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="luxury-colophon-link inline-flex items-center gap-1 whitespace-nowrap"
                 data-testid="footer-facebook-link"
               >
-                <Globe className="h-3.5 w-3.5 opacity-80" strokeWidth={1.6} aria-hidden="true" />
                 <span>{f.facebookLabel}</span>
-                <span aria-hidden="true" className="text-[11px] opacity-80">↗</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
           </address>
         </div>
 
-        {/* Tier 2: Full-width horizontal navigation with 32px gaps (zero pipe dividers) */}
+        {/* Tier 2: Full-width horizontal navigation bar with subtle vertical pipe separators */}
         <nav
           aria-label={f.explore}
-          className="border-y border-[#A49386]/40 py-4 md:py-5"
+          className="border-y border-[#F7F2EA]/16 py-4"
           data-testid="footer-nav"
         >
-          <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 md:justify-between">
-            {footerNavItems.map((item) => (
-              <li key={item.key} className="flex items-center justify-center">
+          <ul className="grid grid-cols-2 gap-y-3 sm:grid-cols-4 md:flex md:items-center md:justify-between">
+            {footerNavItems.map((item, idx) => (
+              <li
+                key={item.key}
+                className={`flex flex-1 items-center justify-center ${
+                  idx > 0 ? "md:border-l md:border-[#F7F2EA]/16" : ""
+                }`}
+              >
                 <NavLink
                   to={to(item.path)}
                   end={item.path === "/"}
-                  className={`luxury-nav-link whitespace-nowrap py-1 text-[12.5px] font-normal text-parchment/90 ${
-                    isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"
+                  className={`luxury-nav-link whitespace-nowrap px-3 py-1 text-[11px] font-normal text-[#F7F2EA]/90 ${
+                    isThai ? "text-[13.5px] tracking-normal" : "uppercase tracking-[0.18em]"
                   }`}
                   data-testid={`footer-${item.key}-link`}
                 >
@@ -226,21 +249,22 @@ export default function Footer() {
           </ul>
         </nav>
 
-        {/* Tier 3: Compact legal colophon, PDPA controller & policy links with 32px gaps */}
-        <div className="flex flex-col gap-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-5 text-left md:flex-row md:items-center md:justify-between md:pb-[max(2rem,env(safe-area-inset-bottom))] md:pt-5">
-          <div className="space-y-1.5 text-[13px] leading-relaxed text-parchment/82">
-            <p className="text-parchment/95" data-testid="footer-legal">
+        {/* Tier 3: Legal Colophon & PDPA Controller (left) | Policy Links (right) */}
+        <div className="flex flex-col gap-4 pb-[max(2.25rem,env(safe-area-inset-bottom))] pt-5 text-left md:flex-row md:items-center md:justify-between">
+          <div className="space-y-1 text-[12px] leading-relaxed text-[#F7F2EA]/78">
+            <p className="text-[#F7F2EA]/92" data-testid="footer-legal">
               {f.legal}
             </p>
-            <p className="text-parchment/82" data-testid="footer-pdpa-controller">
+            <p data-testid="footer-pdpa-controller">
               {f.pdpaController}
             </p>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-x-8 gap-y-2 text-[12.5px] text-parchment/85">
+          <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-[#F7F2EA]/82">
             <Link to={to("/privacy")} className="luxury-colophon-link whitespace-nowrap" data-testid="footer-privacy-link">
               {f.privacyLabel}
             </Link>
+            <span aria-hidden="true" className="text-[#F7F2EA]/25">|</span>
             <Link to={to("/terms")} className="luxury-colophon-link whitespace-nowrap" data-testid="footer-terms-link">
               {f.termsLabel}
             </Link>

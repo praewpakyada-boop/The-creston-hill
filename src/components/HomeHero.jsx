@@ -141,6 +141,7 @@ export default function HomeHero() {
   return (
     <section
       className="relative flex min-h-[max(680px,100svh)] w-full items-end overflow-hidden bg-[#4A3B34] pt-[var(--header-h,85px)] md:items-center"
+      data-cursor-theme="dark"
       data-testid="home-hero"
     >
       {/* Background Video (omitted below 768px, under prefers-reduced-motion, or Save-Data) */}
@@ -242,7 +243,7 @@ export default function HomeHero() {
           <div className="mt-9 flex flex-wrap items-center gap-3.5">
             <a
               href="#vision"
-              className={`inline-flex min-h-[50px] min-w-[200px] items-center justify-center border border-[#4A3B34] bg-[#4A3B34] px-9 font-editorial-sans text-[12px] font-medium text-[#F7F2EA] transition-all duration-300 ease-estate hover:-translate-y-[1.5px] hover:border-[#5D4B43] hover:bg-[#5D4B43] ${
+              className={`inline-flex min-h-[50px] min-w-[200px] items-center justify-center border border-[#4A3B34] bg-[#4A3B34] px-9 font-editorial-sans text-[12px] font-medium text-[#F7F2EA] transition-[background-color,border-color,transform] duration-300 ease-estate hover:-translate-y-[1.5px] hover:border-[#5D4B43] hover:bg-[#5D4B43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F7F2EA] focus-visible:outline-offset-4 ${
                 isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.15em]"
               }`}
               data-testid="home-hero-primary"

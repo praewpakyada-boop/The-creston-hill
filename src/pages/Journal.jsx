@@ -1,17 +1,17 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
-import { useOverlayHeader } from "@/components/HeaderTone";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
-import { AsymmetricEditorialSplit, EditorialReveal } from "@/components/editorial/EditorialLayouts";
+import { Reveal } from "@/components/motion";
+import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import {
   JOURNAL_CATEGORIES,
   getPublishedArticles,
   resolveJournalAuthor,
 } from "@/data/journal";
 
-const JOURNAL_V4_HERO_IMAGE = "/assets/estate-lake.webp";
+const JOURNAL_INDEX_HERO = "/assets/creston-i-exterior.jpg";
 
 export default function Journal() {
   const { lang, t, to } = useLanguage();
@@ -19,8 +19,7 @@ export default function Journal() {
   const j = t.journal;
   const [category, setCategory] = useState("all");
 
-  useOverlayHeader("dark");
-  usePageMeta(j.metaTitle, j.metaDesc, { image: JOURNAL_V4_HERO_IMAGE });
+  usePageMeta(j.metaTitle, j.metaDesc, { image: JOURNAL_INDEX_HERO });
 
   const published = useMemo(() => getPublishedArticles(), []);
   const visibleCategories = useMemo(
@@ -34,6 +33,7 @@ export default function Journal() {
 
   const [featured, ...rest] = filtered;
 
+  // Publication date omitted per owner editorial preference
   const renderMeta = (article) => {
     const parts = [];
     if (article.read_time_minutes) {
@@ -46,28 +46,30 @@ export default function Journal() {
 
   return (
     <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="journal-page">
-      {/* V4 Architectural Journal Opening Split (Master 01) — Verified Estate Photography & AAA EN/TH Transparent Header */}
-      <AsymmetricEditorialSplit
+      {/* Restored Full-Width Architectural Journal Hero */}
+      <FullBleedPhotoHero
+        image={JOURNAL_INDEX_HERO}
+        alt={j.hero.alt}
+        objectPosition="50% 42%"
         eyebrow={j.hero.eyebrow}
-        titleLines={j.hero.lines}
+        lines={j.hero.lines}
         lead={j.hero.sub}
-        primaryCta={{ href: "#journal-index", label: j.hero.cta }}
-        imageSrc={JOURNAL_V4_HERO_IMAGE}
-        imageAlt={j.hero.alt}
-        imagePosition="50% 45%"
-        caption={isThai ? "บันทึกสถาปัตยกรรม · เดอะ เครสตัน ฮิลล์" : "ARCHITECTURAL JOURNAL · THE CRESTON HILL"}
-        isThai={isThai}
+        primaryCta={{
+          label: j.hero.cta,
+          href: "#journal-index",
+          variant: "outline",
+          testid: "journal-hero-cta",
+        }}
+        headerTone="light"
         testid="journal-hero"
       />
 
-      {/* A3: Article Index on Paper Ground (#F7F2EA) */}
-      <section
-        id="journal-index"
-        className="v4-section-space scroll-mt-24 border-t border-[#D8D0C5] bg-[#F7F2EA]"
-        data-testid="journal-index"
-      >
-        <div className="container-editorial">
-          {/* Category Filter — text tabs only, no boxes */}
+      <DescriptorStrip />
+
+      {/* Article Index on Pearl Ivory (#F7F2EA) */}
+      <section id="journal-index" className="py-20 md:py-28" data-testid="journal-index">
+        <div className="container-x">
+          {/* Category Filter */}
           <div
             role="tablist"
             aria-label={j.filterLabel}
@@ -84,8 +86,8 @@ export default function Journal() {
                   aria-selected={active}
                   onClick={() => setCategory(cat)}
                   data-testid={`journal-filter-${cat}`}
-                  className={`relative min-h-[48px] cursor-pointer pb-2 font-editorial-sans text-[14px] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A3B34] ${
-                    isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.15em]"
+                  className={`relative min-h-[44px] cursor-pointer pb-2 font-editorial-sans transition-colors duration-200 ${
+                    isThai ? "text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.2em]"
                   } ${active ? "font-medium text-[#4A3B34]" : "font-normal text-[#625D58] hover:text-[#4A3B34]"}`}
                 >
                   <span>{j.categories[cat]}</span>
@@ -100,87 +102,92 @@ export default function Journal() {
             })}
           </div>
 
-          {/* Featured Lead Article (7 cols 16:9 image left · 5 cols text right) */}
+          {/* Featured Lead Article */}
           {featured && (
-            <EditorialReveal className="mt-12 border-b border-[#D8D0C5] pb-14 md:mt-16 md:pb-20" data-testid="journal-featured">
+            <Reveal className="mt-12 border-b border-[#D8D0C5] pb-14 md:mt-16 md:pb-20" data-testid="journal-featured">
               <Link
                 to={to(`/journal/${featured.slug}`)}
-                className="group grid items-center gap-8 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A3B34] lg:grid-cols-12 lg:gap-14"
+                className="group grid items-center gap-8 text-left lg:grid-cols-12 lg:gap-12"
                 data-testid={`journal-card-${featured.slug}`}
               >
                 <div className="lg:col-span-7">
-                  <div className="aspect-[16/9] overflow-hidden bg-[#D8D0C5]">
+                  <div className="aspect-[16/10] overflow-hidden bg-[#EFE7DC]">
                     <Img
                       src={featured.hero_image}
                       alt={isThai ? featured.title_th : featured.title_en}
                       sizes="(min-width: 1024px) 58vw, 100vw"
-                      className="h-full w-full object-cover contrast-[0.98] saturate-[0.94]"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
                     />
                   </div>
                 </div>
                 <div className="lg:col-span-5">
-                  <p className={isThai ? "v4-meta-th" : "v4-meta-en"}>
+                  <p
+                    className={`font-editorial-sans text-[#625D58] ${
+                      isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.2em]"
+                    }`}
+                  >
                     {j.categories[featured.category]}
                   </p>
                   <h2
-                    className={`mt-4 text-[#4A3B34] transition-colors duration-300 group-hover:text-[#5D4B43] ${
-                      isThai ? "v4-subhead-th" : "v4-subhead-en"
+                    className={`mt-4 font-display text-[28px] font-light text-[#4A3B34] transition-colors duration-200 group-hover:text-[#5D4B43] sm:text-[34px] ${
+                      isThai ? "leading-[1.4] tracking-normal" : "leading-[1.18]"
                     }`}
                   >
                     {isThai ? featured.title_th : featured.title_en}
                   </h2>
-                  <p className="v4-body mt-4 line-clamp-3 text-[#625D58]">
+                  <p className="mt-4 font-editorial-sans text-[15px] leading-[1.75] text-[#625D58]">
                     {isThai ? featured.excerpt_th : featured.excerpt_en}
                   </p>
-                  <p className={`mt-5 ${isThai ? "v4-meta-th" : "v4-meta-en"}`}>
+                  <p className="mt-5 font-editorial-sans text-[13px] text-[#625D58]">
                     {renderMeta(featured)}
                   </p>
-                  <span className={`v4-cta-link mt-7 ${isThai ? "tracking-normal" : "uppercase tracking-[0.15em]"}`}>{j.readCta}</span>
+                  <span className="link-line mt-7 inline-flex">{j.readCta}</span>
                 </div>
               </Link>
-            </EditorialReveal>
+            </Reveal>
           )}
 
-          {/* Remaining Articles — 2-column Architectural Monograph Grid */}
+          {/* Remaining Articles — Two-Column Editorial Index */}
           {rest.length > 0 && (
-            <div
-              className="mt-14 grid grid-cols-1 gap-x-12 gap-y-16 md:grid-cols-2 lg:gap-x-16"
-              data-testid="journal-grid"
-            >
+            <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2" data-testid="journal-grid">
               {rest.map((article, idx) => (
-                <EditorialReveal key={article.slug} delay={(idx % 2) * 0.08} className="text-left">
+                <Reveal key={article.slug} delay={(idx % 2) * 0.06} className="text-left">
                   <Link
                     to={to(`/journal/${article.slug}`)}
-                    className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A3B34]"
+                    className="group block"
                     data-testid={`journal-card-${article.slug}`}
                   >
-                    <div className="aspect-[16/10] overflow-hidden bg-[#D8D0C5]">
+                    <div className="aspect-[16/10] overflow-hidden bg-[#EFE7DC]">
                       <Img
                         src={article.hero_image}
                         alt={isThai ? article.title_th : article.title_en}
-                        sizes="(min-width: 768px) 46vw, 100vw"
-                        className="h-full w-full object-cover contrast-[0.98] saturate-[0.94]"
+                        sizes="(min-width: 768px) 48vw, 100vw"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
                       />
                     </div>
-                    <p className={`mt-5 ${isThai ? "v4-meta-th" : "v4-meta-en"}`}>
+                    <p
+                      className={`mt-5 font-editorial-sans text-[#625D58] ${
+                        isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
+                      }`}
+                    >
                       {j.categories[article.category]}
                     </p>
                     <h3
-                      className={`mt-3 text-[#4A3B34] transition-colors duration-300 group-hover:text-[#5D4B43] ${
-                        isThai ? "v4-subhead-th" : "v4-subhead-en"
+                      className={`mt-3 font-display text-[26px] font-light text-[#4A3B34] transition-colors duration-200 group-hover:text-[#5D4B43] sm:text-[28px] ${
+                        isThai ? "leading-[1.4] tracking-normal" : "leading-[1.2]"
                       }`}
                     >
                       {isThai ? article.title_th : article.title_en}
                     </h3>
-                    <p className="v4-body mt-3 line-clamp-2 text-[#625D58]">
+                    <p className="mt-3 font-editorial-sans text-[14.5px] leading-[1.72] text-[#625D58]">
                       {isThai ? article.excerpt_th : article.excerpt_en}
                     </p>
-                    <p className={`mt-4 ${isThai ? "v4-meta-th" : "v4-meta-en"}`}>
+                    <p className="mt-4 font-editorial-sans text-[13px] text-[#625D58]">
                       {renderMeta(article)}
                     </p>
-                    <span className={`v4-cta-link mt-5 ${isThai ? "tracking-normal" : "uppercase tracking-[0.15em]"}`}>{j.readCta}</span>
+                    <span className="link-line mt-5 inline-flex">{j.readCta}</span>
                   </Link>
-                </EditorialReveal>
+                </Reveal>
               ))}
             </div>
           )}

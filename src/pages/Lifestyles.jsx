@@ -1,361 +1,319 @@
 import { useMemo, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 import LightboxGallery from "@/components/LightboxGallery";
-import NextLinks from "@/components/NextLinks";
 import { Reveal } from "@/components/motion";
+import {
+  DescriptorStrip,
+  EditorialDividerHeader,
+  FullBleedPhotoHero,
+} from "@/components/restored/RestoredPrimitives";
 
-const MOMENT_VIDEOS = [
+// 100% Verified Creston Hill Project Photography (replaces temporary AI images from EN 10 reference)
+const GALLERY_ROWS = [
+  // Row 1: Wide (8 cols) + Square (4 cols)
   {
-    src: "/media/lifestyle-morning.mp4",
-    poster: "/media/lifestyle-morning-poster.jpg",
-    pos: "50% 50%",
+    src: "/assets/estate-lakeside.webp",
+    span: "md:col-span-8",
+    aspect: "aspect-[16/10] md:aspect-auto md:h-[420px]",
+    category: "landscape",
+    enCap: "Forested foothills and quiet lakeside meadow at The Creston Hill",
+    thCap: "แนวสันเขาและภูมิทัศน์ผืนน้ำอันเงียบสงบ ณ เดอะ เครสตัน ฮิลล์",
   },
   {
-    src: "/media/lifestyle-afternoon.mp4",
-    poster: "/media/lifestyle-afternoon-poster.jpg",
-    pos: "62% 50%",
+    src: "/assets/type-a-photo-pool.webp",
+    span: "md:col-span-4",
+    aspect: "aspect-[4/3] md:aspect-auto md:h-[420px]",
+    category: "architecture",
+    enCap: "Sunlit pool terrace framed by natural stone and valley canopy",
+    thCap: "ระเบียงสระว่ายน้ำรับแสงธรรมชาติท่ามกลางแนวไม้เขาใหญ่",
+  },
+  // Row 2: Two balanced plates (4 cols + 4 cols matching EN 10 asymmetric open margin on right)
+  {
+    src: "/assets/creston-iv-veranda.jpg",
+    span: "md:col-span-4",
+    aspect: "aspect-[4/4]",
+    category: "architecture",
+    enCap: "Sheltered timber veranda opening toward the morning ridge",
+    thCap: "เฉลียงไม้ใต้ชายคากว้างเปิดรับวิวทิวเขา",
   },
   {
-    src: "/media/lifestyle-evening.mp4",
-    poster: "/media/lifestyle-evening-poster.jpg",
-    pos: "46% 50%",
+    src: "/assets/estate-valley-sunset.jpg",
+    span: "md:col-span-4",
+    aspect: "aspect-[4/4]",
+    category: "landscape",
+    enCap: "Highland light drifting across the Khao Yai valley hills",
+    thCap: "แสงยามเย็นเหนือทิวเขาและหุบเขาเขาใหญ่",
+  },
+  // Row 3: Wide (8 cols) + Square (4 cols)
+  {
+    src: "/assets/lifestyle-waterfall.jpg",
+    span: "md:col-span-8",
+    aspect: "aspect-[16/10] md:aspect-auto md:h-[420px]",
+    category: "landscape",
+    enCap: "Natural limestone garden terrace and dappled afternoon shade",
+    thCap: "ลานหินธรรมชาติและเงาไม้ยามบ่ายภายในโครงการ",
+  },
+  {
+    src: "/assets/lifestyle-private-dining.webp",
+    span: "md:col-span-4",
+    aspect: "aspect-[4/3] md:aspect-auto md:h-[420px]",
+    category: "lifestyle",
+    enCap: "Warm family dining table framed by natural light",
+    thCap: "โต๊ะอาหารและช่วงเวลาอันอบอุ่นของครอบครัว",
+  },
+  // Row 4: Wide (8 cols) + Square (4 cols)
+  {
+    src: "/assets/creston-iv-living-dining.jpg",
+    span: "md:col-span-8",
+    aspect: "aspect-[16/10] md:aspect-auto md:h-[420px]",
+    category: "lifestyle",
+    enCap: "Living and dining pavilion opening onto the valley garden",
+    thCap: "โถงนั่งเล่นและรับประทานอาหารที่เชื่อมสู่สวนและหุบเขา",
+  },
+  {
+    src: "/assets/type-a-photo-pavilion.webp",
+    span: "md:col-span-4",
+    aspect: "aspect-[4/3] md:aspect-auto md:h-[420px]",
+    category: "architecture",
+    enCap: "Garden pavilion and lawn at golden hour",
+    thCap: "ศาลาพักผ่อนในสวนยามแสงเย็น",
   },
 ];
 
-const BENTO_GALLERY_ITEMS = [
-  { src: "/assets/creston-i-exterior.jpg", span: "sm:col-span-2 sm:row-span-2", pos: "50% 45%", category: "architecture" },
-  { src: "/assets/lifestyle-private-dining.webp", span: "", pos: "50% 50%", category: "interiors" },
-  { src: "/assets/creston-iii-exterior.jpg", span: "sm:row-span-2", pos: "50% 50%", category: "architecture" },
-  { src: "/assets/estate-lake.webp", span: "", pos: "50% 50%", category: "valley" },
-  { src: "/assets/legacy-lakeside-pano.jpg", span: "sm:col-span-2", pos: "50% 50%", category: "valley" },
-  { src: "/assets/creston-iv-exterior.jpg", span: "", pos: "50% 50%", category: "architecture" },
-  { src: "/assets/creston-iv-living-dining.jpg", span: "", pos: "50% 50%", category: "interiors" },
-  { src: "/assets/lifestyle-waterfall.jpg", span: "", pos: "50% 50%", category: "valley" },
-  { src: "/assets/creston-i-dusk.jpg", span: "sm:col-span-2", pos: "50% 50%", category: "architecture" },
-];
-
-const GALLERY_CATEGORIES = [
-  { id: "all", en: "All", th: "ทั้งหมด" },
-  { id: "valley", en: "Valley & Water", th: "หุบเขาและผืนน้ำ" },
-  { id: "architecture", en: "Architecture", th: "สถาปัตยกรรม" },
-  { id: "interiors", en: "Interiors & Gathering", th: "พื้นที่อยู่อาศัย" },
+const FILTER_TABS = [
+  { id: "all", en: "ALL", th: "ทั้งหมด" },
+  { id: "landscape", en: "LANDSCAPE", th: "ภูมิทัศน์" },
+  { id: "architecture", en: "ARCHITECTURE", th: "สถาปัตยกรรม" },
+  { id: "lifestyle", en: "LIFESTYLE", th: "วิถีชีวิต" },
 ];
 
 export default function Lifestyles() {
   const { lang, t } = useLanguage();
   const isThai = lang === "th";
-  const reducedMotion = useReducedMotion();
   const a = t.amenities;
-  const c = a.composed;
   const lb = t.lightbox;
 
-  const [lightboxIndex, setLightboxIndex] = useState(null);
   const [activeCategory, setActiveCategory] = useState("all");
+  const [lightboxIndex, setLightboxIndex] = useState(null);
   const triggerRefs = useRef([]);
+
+  usePageMeta(a.metaTitle, a.metaDesc, { image: "/assets/estate-lakeside.webp" });
+
+  // Verified Creston Hill valley triptych (Morning / Afternoon / Evening)
+  const triptych = isThai
+    ? [
+        {
+          title: "ยามเช้า",
+          text: "แสงแรกค่อยๆ เคลื่อนผ่านม่านหมอกและแนวสันเขาทั่วหุบเขา",
+          src: "/assets/estate-valley-sunset.jpg",
+        },
+        {
+          title: "ยามบ่าย",
+          text: "พื้นที่กว้างสำหรับเดินเล่น อ่านหนังสือ และมองผืนหญ้าเขียวขจี",
+          src: "/assets/estate-lake.webp",
+        },
+        {
+          title: "ยามเย็น",
+          text: "อากาศเย็นลง แนวสันเขาอ่อนแสง และวันเวลาค่อยๆ ปิดฉากอย่างสงบ",
+          src: "/assets/legacy-lakeside.jpg",
+        },
+      ]
+    : [
+        {
+          title: "MORNING",
+          text: "Light arrives slowly across the valley, through the mist and over the ridges.",
+          src: "/assets/estate-valley-sunset.jpg",
+        },
+        {
+          title: "AFTERNOON",
+          text: "Space to walk, to read and to look out across open green land.",
+          src: "/assets/estate-lake.webp",
+        },
+        {
+          title: "EVENING",
+          text: "The valley cools, the ridges soften and the day closes quietly.",
+          src: "/assets/legacy-lakeside.jpg",
+        },
+      ];
 
   const filteredGallery = useMemo(
     () =>
-      BENTO_GALLERY_ITEMS.map((item, idx) => ({ ...item, origIdx: idx })).filter(
+      GALLERY_ROWS.map((item, idx) => ({ ...item, origIdx: idx })).filter(
         (item) => activeCategory === "all" || item.category === activeCategory,
       ),
     [activeCategory],
   );
 
-  usePageMeta(a.metaTitle, a.metaDesc, { image: "/assets/lifestyle-private-dining.webp" });
-
-  const allLightboxImages = useMemo(() => {
-    const momentSlides = c.moments.map((m, idx) => ({
-      src: MOMENT_VIDEOS[idx]?.poster || m.src,
-      cap: `${m.title} — ${m.text}`,
-    }));
-    const bentoSlides = BENTO_GALLERY_ITEMS.map((item, idx) => ({
-      src: item.src,
-      cap: a.gallery[idx]?.cap || c.galleryTitle,
-    }));
-    return [...momentSlides, ...bentoSlides];
-  }, [a.gallery, c.galleryTitle, c.moments]);
+  const allLightboxImages = useMemo(
+    () => [
+      ...triptych.map((m) => ({ src: m.src, cap: `${m.title} — ${m.text}` })),
+      ...GALLERY_ROWS.map((g) => ({ src: g.src, cap: isThai ? g.thCap : g.enCap })),
+    ],
+    [triptych, isThai],
+  );
 
   const openLightbox = (idx) => setLightboxIndex(idx);
   const closeLightbox = () => {
     const ret = lightboxIndex;
     setLightboxIndex(null);
     if (ret !== null) {
-      window.requestAnimationFrame(() => {
-        triggerRefs.current[ret]?.focus();
-      });
+      window.requestAnimationFrame(() => triggerRefs.current[ret]?.focus());
     }
   };
 
   return (
-    <div className="bg-[#F7F2EA] text-[#3B2A22]" data-testid="lifestyles-page">
-      {/* Asymmetric Editorial Split Hero — Right photograph bleeds cleanly to y = 0 behind 100% transparent header */}
-      <section className="relative min-h-[92svh]" data-testid="amenities-hero">
-        <div className="grid min-h-[92svh] items-stretch lg:grid-cols-12">
-          {/* Left Copy Column */}
-          <div className="flex items-center px-6 pb-16 pt-[124px] text-left sm:px-10 lg:col-span-5 lg:px-14 lg:pb-24 lg:pt-[152px] xl:px-16">
-            <div className="max-w-[460px]">
-              <div className="flex items-center gap-3.5">
-                <p
-                  className={`font-editorial-sans text-[11px] font-medium text-[#4A3B34] ${
-                    isThai ? "tracking-normal" : "uppercase tracking-[0.22em]"
-                  }`}
-                >
-                  {c.eyebrow}
-                </p>
-                <span aria-hidden="true" className="block h-px w-10 bg-[#C4AD8A]" />
-              </div>
+    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="lifestyles-page">
+      {/* Restored Full-Width Photographic Hero matching EN 10 · Lifestyle & Gallery@1x.png */}
+      <FullBleedPhotoHero
+        image="/assets/estate-lakeside.webp"
+        alt={isThai ? "วิถีชีวิตและแกลเลอรี ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Lush Khao Yai valley ridges and lakeside grounds at The Creston Hill"}
+        objectPosition="50% 35%"
+        eyebrow={isThai ? "ไลฟ์สไตล์และแกลเลอรี" : "LIFESTYLE & GALLERY"}
+        lines={isThai ? ["วิถีชีวิต", "ที่ร้อยเรียงอย่างลงตัว"] : ["A LIFE", "WELL COMPOSED."]}
+        lead={
+          isThai
+            ? "พื้นที่ว่าง ธรรมชาติอันงดงาม และจังหวะเวลาอันเงียบสงบ ณ เดอะ เครสตัน ฮิลล์"
+            : "Space, natural beauty and the quiet luxury of time."
+        }
+        headerTone="light"
+        testid="lifestyles-hero"
+      />
 
-              <h1
-                className={`mt-6 font-display font-light text-[#3B2A22] ${
-                  isThai
-                    ? "text-[clamp(28px,3.6vw,44px)] leading-[1.35] tracking-normal"
-                    : "text-[clamp(34px,4vw,52px)] leading-[1.08] tracking-[-0.01em]"
-                }`}
+      {/* Restored Horizontal Descriptor Strip */}
+      <DescriptorStrip />
+
+      {/* Section 1: Morning / Afternoon / Evening Photographic Triptych */}
+      <section className="container-x py-20 md:py-24" data-testid="lifestyles-moments">
+        <EditorialDividerHeader
+          label={isThai ? "วันเวลาที่ดำเนินไปตามแสงของหุบเขา" : "DAYS SET BY THE VALLEY'S LIGHT"}
+        />
+
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
+          {triptych.map((moment, idx) => (
+            <Reveal key={moment.title} delay={idx * 0.06}>
+              <button
+                ref={(el) => {
+                  triggerRefs.current[idx] = el;
+                }}
+                type="button"
+                onClick={() => openLightbox(idx)}
+                className="group relative block aspect-[3/4] w-full overflow-hidden bg-[#4A3B34] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
+                aria-label={`${moment.title} — ${lb.openImage}`}
+                data-testid={`lifestyles-moment-${idx}`}
               >
-                {c.title}
-              </h1>
-
-              <p
-                className={`mt-6 max-w-[38ch] text-[#4A3B34]/85 ${
-                  isThai
-                    ? "font-editorial-sans text-[16px] leading-[1.8]"
-                    : "font-display text-[21px] leading-[1.5]"
-                }`}
-              >
-                {c.lead}
-              </p>
-
-              <div className="mt-9 flex flex-wrap items-center gap-5">
-                <a
-                  href="#gallery"
-                  className={`inline-flex min-h-[44px] items-center font-editorial-sans text-[11.5px] font-medium text-[#3B2A22] underline decoration-[#4A3B34]/40 underline-offset-8 transition-opacity duration-200 hover:opacity-75 ${
-                    isThai ? "tracking-normal" : "uppercase tracking-[0.2em]"
-                  }`}
-                >
-                  {c.cta}
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Tall Editorial Photograph — Full-Bleed Behind 100% Transparent Header (Zero Top Scrim) */}
-          <div className="relative min-h-[440px] overflow-hidden bg-[#EFE7DC] sm:min-h-[540px] lg:col-span-7 lg:min-h-[92svh]">
-            <Img
-              src="/assets/legacy-lakeside.jpg"
-              alt={c.title}
-              priority
-              sizes="(min-width: 1024px) 58vw, 100vw"
-              className="absolute inset-0 h-full w-full object-cover object-[50%_40%]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgba(28,22,18,0) 55%, rgba(28,22,18,0.42) 100%)",
-              }}
-            />
-
-            {/* Right vertical moment labels */}
-            <div
-              aria-hidden="true"
-              className={`pointer-events-none absolute right-5 top-1/2 hidden -translate-y-1/2 items-center gap-6 font-editorial-sans text-[10px] font-medium text-[#F5F0E3]/85 sm:flex ${
-                isThai ? "tracking-normal" : "uppercase tracking-[0.24em]"
-              }`}
-              style={{ writingMode: "vertical-rl", textShadow: "0 1px 10px rgba(0,0,0,0.35)" }}
-            >
-              {c.moments.map((m) => (
-                <span key={m.no}>{m.title}</span>
-              ))}
-            </div>
-
-            {/* Bottom-left location caption */}
-            <p
-              className={`pointer-events-none absolute bottom-5 left-6 font-editorial-sans text-[10.5px] font-medium text-[#F5F0E3]/90 ${
-                isThai ? "tracking-normal" : "uppercase tracking-[0.22em]"
-              }`}
-              style={{ textShadow: "0 1px 10px rgba(0,0,0,0.35)" }}
-            >
-              {c.locationLabel}
-            </p>
-          </div>
+                <Img
+                  src={moment.src}
+                  alt={moment.title}
+                  sizes="(min-width: 768px) 31vw, 100vw"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(42,32,26,0) 0%, rgba(42,32,26,0.72) 100%)",
+                  }}
+                />
+                <div className="absolute inset-x-0 bottom-0 p-7 text-[#F7F2EA]">
+                  <h2
+                    className={`font-display font-light text-[#F7F2EA] ${
+                      isThai
+                        ? "text-[26px] leading-[1.3] tracking-normal"
+                        : "text-[26px] uppercase tracking-[0.06em]"
+                    }`}
+                  >
+                    {moment.title}
+                  </h2>
+                  <p className="mt-2 max-w-[30ch] font-editorial-sans text-[13.5px] leading-[1.6] text-[#F7F2EA]/88">
+                    {moment.text}
+                  </p>
+                </div>
+              </button>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      <div className="container-editorial">
-        {/* Editorial Intro: Days Set by the Valley's Light */}
-        <section className="grid items-end gap-8 border-b border-[#4A3B34]/12 py-20 text-left md:grid-cols-12 md:py-28">
-          <Reveal className="md:col-span-6">
-            <span aria-hidden="true" className="mb-7 block h-px w-10 bg-[#C4AD8A]" />
-            <h2
-              className={`font-display font-light text-[#3B2A22] ${
-                isThai
-                  ? "text-[clamp(30px,3.6vw,44px)] leading-[1.35] tracking-normal"
-                  : "text-[clamp(36px,4vw,52px)] leading-[1.08]"
-              }`}
-            >
-              {c.introLines.map((line, idx) => (
-                <span key={idx} className="block">
-                  {line}
-                </span>
-              ))}
-            </h2>
-          </Reveal>
-          <Reveal delay={0.08} className="md:col-span-5 md:col-start-8">
-            <p className="font-editorial-sans text-[16px] leading-[1.8] text-[#4A3B34]/85">
-              {c.introBody}
-            </p>
-          </Reveal>
-        </section>
+      {/* Section 2: Gallery Category Filters + Asymmetric Photography Grid + Lightbox */}
+      <section id="gallery" className="container-x pb-24 pt-6 md:pb-32" data-testid="lifestyles-gallery">
+        <EditorialDividerHeader label={isThai ? "แกลเลอรี" : "GALLERY"} />
 
-        {/* Three Moments Cards: 01 Morning · 02 Afternoon · 03 Evening */}
-        <section className="py-16 md:py-24" aria-label="Moments" data-testid="lifestyles-moments">
-          <div className="grid gap-10 md:grid-cols-3 lg:gap-12">
-            {c.moments.map((moment, idx) => (
-              <Reveal key={moment.no} delay={idx * 0.08} className="text-left">
+        {/* Category Filters */}
+        <div
+          role="tablist"
+          aria-label={isThai ? "หมวดหมู่แกลเลอรี" : "Gallery categories"}
+          className="mt-8 flex flex-wrap items-center gap-2.5"
+          data-testid="lifestyles-gallery-filters"
+        >
+          {FILTER_TABS.map((tab) => {
+            const active = activeCategory === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveCategory(tab.id)}
+                className={`min-h-[40px] border px-5 py-2 font-editorial-sans transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-2 ${
+                  isThai ? "text-[13.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
+                } ${
+                  active
+                    ? "border-[#4A3B34] bg-[#4A3B34] text-[#F7F2EA]"
+                    : "border-[#D8D0C5] bg-transparent text-[#625D58] hover:border-[#4A3B34] hover:text-[#4A3B34]"
+                }`}
+                data-testid={`gallery-filter-${tab.id}`}
+              >
+                {isThai ? tab.th : tab.en}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Asymmetric Editorial Photography Grid */}
+        <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-12 lg:gap-6">
+          {filteredGallery.map((item) => {
+            const lbIdx = triptych.length + item.origIdx;
+            const cap = isThai ? item.thCap : item.enCap;
+            return (
+              <figure key={item.src} className={activeCategory === "all" ? item.span : "md:col-span-6"}>
                 <button
                   ref={(el) => {
-                    triggerRefs.current[idx] = el;
+                    triggerRefs.current[lbIdx] = el;
                   }}
                   type="button"
-                  onClick={() => openLightbox(idx)}
-                  className="group block w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A3B34]"
+                  onClick={() => openLightbox(lbIdx)}
+                  aria-label={`${cap} — ${lb.openImage}`}
+                  className="group relative block w-full overflow-hidden bg-[#EFE7DC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
+                  data-testid={`gallery-plate-${item.origIdx}`}
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden bg-[#D8D0C5]">
-                    {MOMENT_VIDEOS[idx] && !reducedMotion ? (
-                      <video
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        poster={MOMENT_VIDEOS[idx].poster}
-                        aria-label={moment.alt}
-                        style={{ objectPosition: MOMENT_VIDEOS[idx].pos }}
-                        className="h-full w-full object-cover contrast-[0.98] saturate-[0.94]"
-                      >
-                        <source src={MOMENT_VIDEOS[idx].src} type="video/mp4" />
-                      </video>
-                    ) : (
-                      <Img
-                        src={MOMENT_VIDEOS[idx]?.poster || moment.src}
-                        alt={moment.alt}
-                        sizes="(min-width: 768px) 30vw, 100vw"
-                        style={MOMENT_VIDEOS[idx] ? { objectPosition: MOMENT_VIDEOS[idx].pos } : undefined}
-                        className="h-full w-full object-cover contrast-[0.98] saturate-[0.94]"
-                      />
-                    )}
-                    <span aria-hidden="true" className="pointer-events-none absolute bottom-4 left-4 bg-[#4A3B34]/75 px-2.5 py-1 font-display text-[13px] tracking-[0.14em] text-[#F7F2EA]">
-                      {moment.no}
-                    </span>
-                  </div>
-                  <h3 className="mt-6 font-display text-[28px] font-normal leading-tight text-[#4A3B34] transition-opacity duration-200 group-hover:opacity-75">
-                    {moment.title}
-                  </h3>
-                  <span aria-hidden="true" className="my-3.5 block h-px w-8 bg-[#4A3B34]/25" />
-                  <p className="max-w-[34ch] font-editorial-sans text-[14.5px] leading-[1.7] text-[#4A3B34]/80">
-                    {moment.text}
-                  </p>
+                  <Img
+                    src={item.src}
+                    alt={cap}
+                    sizes="(min-width: 768px) 60vw, 100vw"
+                    className={`${activeCategory === "all" ? item.aspect : "aspect-[16/10]"} w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]`}
+                  />
                 </button>
-              </Reveal>
-            ))}
-          </div>
-        </section>
+              </figure>
+            );
+          })}
+        </div>
 
-        {/* Curated Editorial Bento Gallery */}
-        <section id="gallery" className="pb-24 pt-6 md:pb-28" data-testid="lifestyles-gallery">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
-            <div className="text-left">
-              <div className="flex items-center gap-3.5">
-                <p
-                  className={`font-editorial-sans text-[11px] font-medium text-[#4A3B34] ${
-                    isThai ? "tracking-normal" : "uppercase tracking-[0.22em]"
-                  }`}
-                >
-                  {c.galleryEyebrow}
-                </p>
-                <span aria-hidden="true" className="block h-px w-10 bg-[#C4AD8A]" />
-              </div>
-              <h2
-                className={`mt-4 font-display font-light text-[#3B2A22] ${
-                  isThai ? "text-[34px] leading-[1.3] tracking-normal" : "text-[44px] leading-[1.1]"
-                }`}
-              >
-                {c.galleryTitle}
-              </h2>
-            </div>
-            <p className="font-editorial-sans text-[13px] text-[#625D58]">{c.galleryNote}</p>
-          </div>
+        <p className="mt-6 text-left font-editorial-sans text-[12px] text-[#625D58]">
+          {isThai
+            ? "ภาพถ่ายโครงการจริง ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+            : "Verified project photography at The Creston Hill, Khao Yai."}
+        </p>
+      </section>
 
-          {/* Category Filter Tabs */}
-          <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-[#4A3B34]/12 pb-5" role="tablist" aria-label={c.galleryTitle}>
-            {GALLERY_CATEGORIES.map((cat) => {
-              const selected = activeCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setActiveCategory(cat.id)}
-                  className={`px-4 py-2 font-editorial-sans text-[12.5px] transition-colors duration-200 ${
-                    selected
-                      ? "bg-[#4A3B34] font-medium text-[#F7F2EA] hover:bg-[#5D4B43]"
-                      : "border border-[#4A3B34]/15 bg-transparent text-[#4A3B34] hover:border-[#4A3B34]/40"
-                  }`}
-                >
-                  {isThai ? cat.th : cat.en}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="grid auto-rows-[220px] grid-cols-1 gap-4 sm:grid-cols-2 md:auto-rows-[250px] lg:grid-cols-4">
-            {filteredGallery.map((item) => {
-              const globalIdx = c.moments.length + item.origIdx;
-              const cap = a.gallery[item.origIdx]?.cap || c.galleryTitle;
-              return (
-                <figure
-                  key={item.src}
-                  className={`group relative overflow-hidden bg-[#D8D0C5] ${activeCategory === "all" ? item.span : ""}`}
-                >
-                  <button
-                    ref={(el) => {
-                      triggerRefs.current[globalIdx] = el;
-                    }}
-                    type="button"
-                    onClick={() => openLightbox(globalIdx)}
-                    aria-label={`${lb.openImage}: ${cap}`}
-                    className="block h-full w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-[-2px]"
-                  >
-                    <Img
-                      src={item.src}
-                      alt={cap}
-                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                      style={{ objectPosition: item.pos }}
-                      className="h-full w-full object-cover transition-transform duration-[1100ms] ease-estate group-hover:scale-[1.03]"
-                    />
-                  </button>
-                </figure>
-              );
-            })}
-          </div>
-        </section>
-      </div>
-
-      <NextLinks keys={["collections", "location"]} />
-
-      {lightboxIndex !== null && (
-        <LightboxGallery
-          images={allLightboxImages}
-          index={lightboxIndex}
-          onChange={setLightboxIndex}
-          onClose={closeLightbox}
-        />
-      )}
+      <LightboxGallery
+        images={allLightboxImages}
+        index={lightboxIndex}
+        onClose={closeLightbox}
+        onChange={setLightboxIndex}
+      />
     </div>
   );
 }

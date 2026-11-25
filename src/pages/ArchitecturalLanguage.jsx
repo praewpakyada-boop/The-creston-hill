@@ -1,0 +1,303 @@
+import { useLanguage } from "@/context/LanguageContext";
+import usePageMeta from "@/hooks/usePageMeta";
+import Img from "@/components/Img";
+import { Reveal } from "@/components/motion";
+import {
+  DescriptorStrip,
+  EditorialDividerHeader,
+  FullBleedPhotoHero,
+} from "@/components/restored/RestoredPrimitives";
+
+// 6 Material Plates using 100% verified Creston Hill architectural photography (zero AI imagery, zero red F1 pills)
+const MATERIAL_PLATES = [
+  {
+    src: "/assets/creston-ii-exterior.jpg",
+    pos: "50% 25%",
+    enLabel: "TIMBER GABLES & BRACKETS",
+    thLabel: "จั่วไม้และค้ำยันชายคา",
+    enAlt: "Pitched timber gable rooflines and brackets on Creston II at The Creston Hill",
+    thAlt: "แนวหลังคาจั่วไม้และค้ำยันชายคาของบ้านอ้างอิง Creston II",
+  },
+  {
+    src: "/assets/creston-i-exterior.jpg",
+    pos: "35% 58%",
+    enLabel: "NATURAL STONE",
+    thLabel: "หินธรรมชาติ",
+    enAlt: "Dressed natural stone piers and masonry on Creston I at The Creston Hill",
+    thAlt: "งานก่อหินธรรมชาติบนเสาและฐานอาคารของบ้านอ้างอิง Creston I",
+  },
+  {
+    src: "/assets/creston-iv-veranda.jpg",
+    pos: "50% 50%",
+    enLabel: "TIMBER JOINERY & VERANDAS",
+    thLabel: "งานไม้และเฉลียงกันแดด",
+    enAlt: "Warm natural timber veranda joinery and openings on Creston IV",
+    thAlt: "งานไม้ธรรมชาติและเฉลียงพักผ่อนของบ้านอ้างอิง Creston IV",
+  },
+  {
+    src: "/assets/creston-iv-arrival.jpg",
+    pos: "50% 42%",
+    enLabel: "STONE SURROUNDS",
+    thLabel: "กรอบช่องเปิดและเสาหิน",
+    enAlt: "Classical stone surrounds and arrival portico on Creston IV",
+    thAlt: "กรอบช่องเปิดหินธรรมชาติและทางเข้าของบ้านอ้างอิง Creston IV",
+  },
+  {
+    src: "/assets/creston-iii-exterior.jpg",
+    pos: "50% 45%",
+    enLabel: "WARM MASONRY & RENDER",
+    thLabel: "งานก่ออิฐและผนังฉาบสีอบอุ่น",
+    enAlt: "Warm masonry and textured render elevations on Creston III",
+    thAlt: "งานก่ออิฐและผนังฉาบโทนอบอุ่นของบ้านอ้างอิง Creston III",
+  },
+  {
+    src: "/assets/creston-i-dusk.jpg",
+    pos: "50% 52%",
+    enLabel: "BRONZE LANTERNS & HARDWARE",
+    thLabel: "โคมไฟและอุปกรณ์สถาปัตยกรรมสีบรอนซ์",
+    enAlt: "Warm exterior architectural lanterns glowing at dusk on Creston I",
+    thAlt: "แสงอบอุ่นจากโคมไฟสถาปัตยกรรมยามพลบค่ำของบ้านอ้างอิง Creston I",
+  },
+];
+
+function PrincipleIcon({ type }) {
+  const common = {
+    width: 44,
+    height: 36,
+    viewBox: "0 0 44 36",
+    fill: "none",
+    stroke: "#4A3B34",
+    strokeWidth: "1.1",
+    "aria-hidden": true,
+    className: "mx-auto",
+  };
+  if (type === "material") {
+    return (
+      <svg {...common}>
+        <rect x="4" y="6" width="36" height="24" />
+        <line x1="4" y1="14" x2="40" y2="14" />
+        <line x1="4" y1="22" x2="40" y2="22" />
+        <line x1="16" y1="6" x2="16" y2="14" />
+        <line x1="28" y1="6" x2="28" y2="14" />
+        <line x1="10" y1="14" x2="10" y2="22" />
+        <line x1="22" y1="14" x2="22" y2="22" />
+        <line x1="34" y1="14" x2="34" y2="22" />
+        <line x1="16" y1="22" x2="16" y2="30" />
+        <line x1="28" y1="22" x2="28" y2="30" />
+      </svg>
+    );
+  }
+  if (type === "detail") {
+    return (
+      <svg {...common}>
+        <rect x="8" y="6" width="28" height="4" />
+        <path d="M11 10 C11 14, 15 15, 16 15 L28 15 C29 15, 33 14, 33 10" />
+        <line x1="16" y1="15" x2="16" y2="30" />
+        <line x1="28" y1="15" x2="28" y2="30" />
+        <line x1="20" y1="15" x2="20" y2="30" />
+        <line x1="24" y1="15" x2="24" y2="30" />
+        <line x1="12" y1="30" x2="32" y2="30" />
+      </svg>
+    );
+  }
+  if (type === "harmony") {
+    return (
+      <svg {...common}>
+        <path d="M4 29 L16 12 L23 21 L29 14 L40 29 Z" />
+        <path d="M12 18 L16 15 L20 18" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <path d="M12 31 L12 16 A10 10 0 0 1 32 16 L32 31" />
+      <path d="M16 31 L16 16 A6 6 0 0 1 28 16 L28 31" />
+    </svg>
+  );
+}
+
+export default function ArchitecturalLanguage() {
+  const { lang } = useLanguage();
+  const isThai = lang === "th";
+
+  usePageMeta(
+    isThai
+      ? "ภาษาสถาปัตยกรรม — เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+      : "Architectural Language — The Creston Hill, Khao Yai",
+    isThai
+      ? "สถาปัตยกรรม American Contemporary ที่อบอุ่นและหยั่งรากในภูมิประเทศเขาใหญ่ ผ่านหินธรรมชาติ ไม้ และสัดส่วนที่กลมกลืน"
+      : "Warm, grounded American Contemporary architecture — natural stone, warm timber and balanced proportion in Khao Yai.",
+    { image: "/assets/creston-i-exterior.jpg" },
+  );
+
+  const principles = isThai
+    ? [
+        {
+          icon: "material",
+          title: "สัจจะของวัสดุ",
+          body: "หิน ไม้ อิฐ และผนังฉาบที่เลือกมาเพื่อให้งามขึ้นตามกาลเวลา",
+        },
+        {
+          icon: "detail",
+          title: "รายละเอียดที่พิถีพิถัน",
+          body: "ค้ำยัน กรอบหน้าต่าง และบานเกล็ดที่ชวนให้มองใกล้ขึ้น",
+        },
+        {
+          icon: "harmony",
+          title: "กลมกลืนกับภูมิประเทศ",
+          body: "บ้านที่วางตัวตามแนวลาดของหุบเขา ทิวทัศน์ และแสงธรรมชาติ",
+        },
+        {
+          icon: "proportion",
+          title: "สัดส่วนที่สมดุล",
+          body: "สัดส่วนคลาสสิกที่วางตัวอย่างสงบนิ่งท่ามกลางผืนป่าเขาใหญ่",
+        },
+      ]
+    : [
+        {
+          icon: "material",
+          title: "Material\nAuthenticity",
+          body: "Stone, timber, brick and render, chosen to weather gracefully.",
+        },
+        {
+          icon: "detail",
+          title: "Thoughtful\nDetail",
+          body: "Brackets, surrounds and shutters that reward a closer look.",
+        },
+        {
+          icon: "harmony",
+          title: "Site\nHarmony",
+          body: "Homes set to the valley’s slopes, views and light.",
+        },
+        {
+          icon: "proportion",
+          title: "Balanced\nProportion",
+          body: "Classic proportions that sit quietly within the landscape.",
+        },
+      ];
+
+  return (
+    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="architectural-language-page">
+      {/* Restored Full-Width Architectural Hero matching EN 09 · Architectural Language@1x.png */}
+      <FullBleedPhotoHero
+        image="/assets/creston-i-exterior.jpg"
+        alt={
+          isThai
+            ? "สถาปัตยกรรม American Contemporary หินธรรมชาติและไม้ ณ เดอะ เครสตัน ฮิลล์"
+            : "Completed American Contemporary stone and timber residence at The Creston Hill, Khao Yai"
+        }
+        objectPosition="50% 42%"
+        eyebrow={isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE"}
+        lines={
+          isThai
+            ? ["อบอุ่น มั่นคง", "American Contemporary"]
+            : ["WARM, GROUNDED,", "AMERICAN CONTEMPORARY."]
+        }
+        lead={
+          isThai
+            ? "วัสดุอันทรงคุณค่า รูปทรงที่มั่นคง และรายละเอียดอันประณีต ในภาษาที่สถาปนิกของเจ้าของบ้านทุกคนสามารถสื่อสารร่วมกันได้"
+            : "Rich materials, strong forms and thoughtful details, in a language every owner’s architect can speak."
+        }
+        primaryCta={{
+          label: isThai ? "ขอรับข้อกำหนดการออกแบบ" : "REQUEST THE GUIDELINES",
+          to: "/enquiry?interest=land",
+          variant: "outline",
+          testid: "arch-lang-request-guidelines",
+        }}
+        headerTone="light"
+        testid="architectural-language-hero"
+      />
+
+      {/* Restored Horizontal Descriptor Strip */}
+      <DescriptorStrip />
+
+      {/* Section 1: Materials Editorial Intro + Two-Column, Three-Row Material Grid */}
+      <section className="container-x py-20 md:py-24" data-testid="arch-lang-materials">
+        <EditorialDividerHeader label={isThai ? "วัสดุสถาปัตยกรรม" : "MATERIALS"} />
+
+        <Reveal className="mt-10 max-w-[560px] text-left">
+          <p
+            className={`text-[#4A3B34] ${
+              isThai
+                ? "font-editorial-sans text-[17px] leading-[1.82]"
+                : "font-display text-[21px] italic leading-[1.58] sm:text-[23px]"
+            }`}
+          >
+            {isThai
+              ? "บ้านแต่ละหลังได้รับการออกแบบภายใต้กรอบภาษาสถาปัตยกรรม American Contemporary เดียวกัน (แนวหลังคาทรงจั่ว หินธรรมชาติ ไม้โทนอบอุ่น และรายละเอียดฮาร์ดแวร์สีบรอนซ์) ขณะที่เจ้าของที่ดินแต่งตั้งสถาปนิกของตนเองเพื่อปรับผังและพื้นที่ภายในให้สอดคล้องกับวิถีชีวิตของครอบครัว"
+              : "Each home is designed within a unified American Contemporary architectural framework (pitched rooflines, natural stone, warm timber, bronze detailing), whilst landowners commission their chosen architects to adapt interior spaces and layouts to suit their family’s lifestyle."}
+          </p>
+        </Reveal>
+
+        {/* 2-Column × 3-Row Verified Project Material Photography Grid */}
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
+          {MATERIAL_PLATES.map((plate, idx) => (
+            <Reveal key={plate.enLabel} delay={(idx % 2) * 0.06}>
+              <figure className="relative aspect-[16/10] w-full overflow-hidden bg-[#4A3B34]">
+                <Img
+                  src={plate.src}
+                  alt={isThai ? plate.thAlt : plate.enAlt}
+                  sizes="(min-width: 768px) 48vw, 100vw"
+                  style={{ objectPosition: plate.pos }}
+                  className="h-full w-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(42,32,26,0) 0%, rgba(42,32,26,0.68) 100%)",
+                  }}
+                />
+                <figcaption
+                  className={`absolute bottom-4 left-5 font-editorial-sans text-[#F7F2EA] ${
+                    isThai
+                      ? "text-[13px] tracking-normal"
+                      : "text-[10.5px] font-medium uppercase tracking-[0.2em]"
+                  }`}
+                >
+                  {isThai ? plate.thLabel : plate.enLabel}
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+
+        <p className="mt-5 text-left font-editorial-sans text-[12px] text-[#625D58]">
+          {isThai
+            ? "ภาพถ่ายจากแบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง (Creston I–IV) ณ เดอะ เครสตัน ฮิลล์ · รายละเอียดวัสดุยืนยันตามข้อกำหนดการออกแบบของโครงการ"
+            : "Verified photographs of completed architectural references (Creston I–IV) at The Creston Hill · Specific material guidelines are confirmed in the Estate Design Guidelines."}
+        </p>
+      </section>
+
+      {/* Section 2: Four Principles Iconographic Composition */}
+      <section className="container-x pb-24 pt-6 md:pb-32" data-testid="arch-lang-principles">
+        <EditorialDividerHeader label={isThai ? "สี่หลักการสำคัญ" : "FOUR PRINCIPLES"} />
+
+        <div className="mt-14 grid grid-cols-1 divide-y divide-[#D8D0C5] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+          {principles.map((p, idx) => (
+            <Reveal
+              key={p.icon}
+              delay={idx * 0.05}
+              className="flex flex-col items-center px-6 py-8 text-center lg:py-4"
+            >
+              <PrincipleIcon type={p.icon} />
+              <h2
+                className={`mt-6 whitespace-pre-line font-display font-light text-[#4A3B34] ${
+                  isThai
+                    ? "text-[24px] leading-[1.35] tracking-normal"
+                    : "text-[26px] italic leading-[1.22]"
+                }`}
+              >
+                {p.title}
+              </h2>
+              <p className="mt-3.5 max-w-[26ch] font-editorial-sans text-[13.5px] leading-[1.7] text-[#625D58]">
+                {p.body}
+              </p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -2,51 +2,17 @@ import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import { useOverlayHeader } from "@/components/HeaderTone";
 import Img from "@/components/Img";
 import Lightbox from "@/components/Lightbox";
-import { ImageReveal, Reveal } from "@/components/motion";
+import { Reveal } from "@/components/motion";
+import {
+  DescriptorStrip,
+  EditorialDividerHeader,
+  FullBleedPhotoHero,
+} from "@/components/restored/RestoredPrimitives";
 import { RESIDENCES, coverOf, resolveResidence } from "@/data/estate";
 
-function GalleryPlate({
-  src,
-  caption,
-  onOpen,
-  className = "",
-  aspect = "aspect-[4/3]",
-  sizes = "(min-width: 1024px) 48vw, 100vw",
-  objectPosition,
-  testid,
-}) {
-  return (
-    <figure className={`group flex flex-col ${className}`}>
-      <button
-        type="button"
-        onClick={onOpen}
-        className="relative block flex-1 overflow-hidden bg-[#EFE7DC]"
-        data-testid={testid}
-      >
-        <Img
-          src={src}
-          alt={caption}
-          sizes={sizes}
-          style={objectPosition ? { objectPosition } : undefined}
-          className={`${aspect} w-full object-cover contrast-[0.98] saturate-[0.94]`}
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-walnut/8 opacity-0 transition-opacity duration-[500ms] ease-estate group-hover:opacity-100"
-        />
-      </button>
-      <figcaption className="caption mt-3 text-left transition-colors duration-[400ms] ease-estate group-hover:text-walnut">
-        {caption}
-      </figcaption>
-    </figure>
-  );
-}
-
 export default function ResidenceDetail() {
-  useOverlayHeader("dark");
   const { key } = useParams();
   const { lang, t, to } = useLanguage();
   const [open, setOpen] = useState(null);
@@ -64,377 +30,284 @@ export default function ResidenceDetail() {
 
   if (!residence || !data) return <Navigate to={to("/collections")} replace />;
 
-  const cover = coverOf(residence);
-  const heroImage = residence.heroImage || cover.src;
-  const heroObjectPosition = residence.heroPosition || "50% 50%";
-  const photos = residence.photos || [];
-  const galleryPhotos = photos.length > 1 ? photos.slice(1) : photos;
-  const highlights = Array.isArray(data.highlights) ? data.highlights : [];
-  const narrativeParagraphs = Array.isArray(data.designNarrative)
-    ? data.designNarrative
-    : data.body
-      ? [data.body]
-      : [];
+  const idx = RESIDENCES.findIndex((item) => item.key === residence.key);
+  const prevRes = idx > 0 ? RESIDENCES[idx - 1] : null;
+  const nextRes = idx < RESIDENCES.length - 1 ? RESIDENCES[idx + 1] : null;
 
-  // Reference Information — render ONLY confirmed fields; omit any missing field without placeholders.
-  const bedrooms = typeof residence.masters === "number" ? residence.masters + 2 : null;
-  const bathrooms = typeof residence.masters === "number" ? `${residence.masters + 2} + 1` : null;
-  const referenceFields = [
-    residence.area
-      ? {
-          label: r.facts.area,
-          value: `${residence.area} ${t.common.sqm}`,
-        }
-      : null,
-    residence.storeys && t.common.storeys?.[residence.storeys]
-      ? {
-          label: r.facts.storeys,
-          value: t.common.storeys[residence.storeys],
-        }
-      : null,
-    bedrooms
-      ? {
-          label: r.facts.bedrooms ?? (isThai ? "ห้องนอน" : "Bedrooms"),
-          value: String(bedrooms),
-        }
-      : null,
-    bathrooms
-      ? {
-          label: r.facts.bathrooms ?? (isThai ? "ห้องน้ำ" : "Bathrooms"),
-          value: bathrooms,
-        }
-      : null,
-    residence.garage
-      ? {
-          label: r.facts.parking ?? (isThai ? "ที่จอดรถ" : "Parking"),
-          value: residence.garage,
-        }
-      : null,
-  ].filter(Boolean);
+  const heroImage = residence.exterior || residence.heroImage || coverOf(residence).src;
+  const heroPosition = residence.key === "b" ? "50% 18%" : residence.heroPosition || "50% 45%";
+
+  const photos = residence.photos || [];
+  const galleryPhotos = photos.length > 1 ? photos.slice(1) : [];
+  const lightboxItems = galleryPhotos.map((p) => ({
+    src: p.src,
+    cap: r.photoCaps[p.cap] || data.type,
+  }));
+
+  const features = Array.isArray(data.features) ? data.features : [];
+  const half = Math.ceil(features.length / 2);
+  const leftFeatures = features.slice(0, half);
+  const rightFeatures = features.slice(half);
+
+  const storeysLabel = t.common.storeys?.[residence.storeys] || String(residence.storeys);
 
   return (
-    <div className="bg-[#F7F2EA] text-[#3E342C]" data-testid={`residence-${residence.slug}-page`}>
-      {/* 1. HERO — Architectural Editorial Cover (Verified Full-Bleed Photography Behind 100% Transparent Header) */}
-      <section
-        className="relative flex min-h-[92svh] w-full items-end overflow-hidden bg-[#4A3B34] text-[#F5F0E3]"
-        data-testid={`residence-${residence.key}-hero`}
-      >
-        <Img
-          src={heroImage}
-          alt={`${data.type} — ${r.completedCaption}`}
-          sizes="100vw"
-          priority
-          style={{ objectPosition: heroObjectPosition }}
-          className="absolute inset-0 h-full w-full object-cover contrast-[0.97] saturate-[0.96]"
-        />
+    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid={`residence-detail-${residence.slug}`}>
+      {/* Restored Full-Width Exterior Photography Hero matching EN 06 · Creston II@1x.png */}
+      <FullBleedPhotoHero
+        image={heroImage}
+        alt={`${data.type} — ${data.subtitle}`}
+        objectPosition={heroPosition}
+        eyebrow={data.eyebrow}
+        lines={[isThai ? data.type : data.type.toUpperCase()]}
+        lead={data.subtitle}
+        primaryCta={{
+          label: isThai ? "สอบถามข้อมูล →" : "ENQUIRE PRIVATELY →",
+          to: `/enquiry?interest=viewing&ref=${residence.slug}`,
+          variant: "solid",
+          testid: "residence-hero-enquire",
+        }}
+        secondaryCta={{
+          label: r.all,
+          to: "/collections",
+          variant: "outline",
+          testid: "residence-hero-back",
+        }}
+        headerTone={residence.key === "b" ? "dark" : "light"}
+        testid="residence-hero"
+      />
 
-        {/* Quiet bottom scrim for editorial cover typography only — top header band remains 100% clear */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(74,59,52,0) 48%, rgba(74,59,52,0.78) 100%)",
-          }}
-        />
+      {/* Restored Horizontal Descriptor Strip */}
+      <DescriptorStrip />
 
-        <div
-          className="container-editorial relative z-10 flex w-full flex-col justify-end pb-14 pt-40 text-left md:flex-row md:items-end md:justify-between md:pb-20"
-          style={{ textShadow: "0 2px 18px rgba(16, 11, 8, 0.42)" }}
-        >
-          <Reveal className="max-w-3xl">
-            <p
-              className={`font-editorial-sans text-[10.5px] font-medium text-[#EFE7DC]/85 ${
-                isThai ? "tracking-[0.04em]" : "uppercase tracking-[0.26em]"
+      {/* Section 1: Completed Architectural Reference — Two-Column Editorial Information Layout */}
+      <section className="container-x py-20 md:py-28" data-testid="residence-overview">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left Column: Narrative */}
+          <Reveal className="text-left lg:col-span-5">
+            <div className="flex items-center gap-3.5">
+              <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
+              <p
+                className={`font-editorial-sans text-[#625D58] ${
+                  isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.22em]"
+                }`}
+              >
+                {r.specEyebrow}
+              </p>
+            </div>
+
+            <h2
+              className={`mt-5 font-display font-light text-[#4A3B34] ${
+                isThai
+                  ? "text-[clamp(28px,3.2vw,42px)] leading-[1.34] tracking-normal"
+                  : "text-[clamp(34px,3.6vw,46px)] leading-[1.12] tracking-[-0.01em]"
               }`}
             >
-              {data.eyebrow}
+              {data.subtitle}
+            </h2>
+
+            <p
+              className={`mt-6 text-[#4A3B34]/90 ${
+                isThai
+                  ? "font-editorial-sans text-[16px] leading-[1.78]"
+                  : "font-display text-[20px] italic leading-[1.52]"
+              }`}
+            >
+              {data.desc}
             </p>
-            <h1 className="mt-5 font-display text-[clamp(44px,6vw,84px)] font-light leading-[1.03] tracking-[-0.015em] text-[#FFFFFF]">
-              {data.type}
-            </h1>
-            {data.subtitle && (
-              <p className="mt-4 max-w-xl font-display text-[clamp(18px,1.9vw,25px)] font-light leading-[1.4] text-[#F5F0E3]/88">
-                {data.subtitle}
+
+            {data.body && (
+              <p className="mt-5 font-editorial-sans text-[14.5px] leading-[1.78] text-[#625D58]">
+                {data.body}
               </p>
+            )}
+
+            <p className="mt-6 max-w-[44ch] font-editorial-sans text-[13px] leading-[1.7] text-[#625D58]">
+              {r.specNote}
+            </p>
+
+            {residence.key === "d" && r.crestonIvPlotNote && (
+              <div className="mt-7 border-l border-[#C4AD8A] pl-5 text-left" data-testid="creston-iv-viewing-note">
+                <p
+                  className={`font-editorial-sans text-[#625D58] ${
+                    isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
+                  }`}
+                >
+                  {r.crestonIvPlotNote.eyebrow}
+                </p>
+                <p className="mt-1.5 font-editorial-sans text-[14px] text-[#4A3B34]">
+                  {r.crestonIvPlotNote.headline} {r.crestonIvPlotNote.body}
+                </p>
+              </div>
             )}
           </Reveal>
 
-          {/* Tiny Sans Editorial Cover Metadata */}
-          <Reveal delay={0.1} className="mt-8 md:mt-0 md:text-right">
-            <p className="font-editorial-sans text-[10.5px] uppercase tracking-[0.26em] text-[#EFE7DC]/75">
-              Place · Land · Architecture
-            </p>
-            <p className="mt-2 font-editorial-sans text-[11px] tracking-[0.14em] text-[#EFE7DC]/65">
-              {isThai ? "แบบอ้างอิงทางสถาปัตยกรรม · เขาใหญ่" : "Architectural Reference · Khao Yai"}
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 2. NARRATIVE — Architectural Editorial Copy with Generous Whitespace */}
-      <section
-        className="v4-section-space border-b border-[#D8D0C5]"
-        data-testid={`residence-${residence.key}-introduction`}
-      >
-        <div className="container-editorial text-left">
-          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-20">
-            <Reveal className="lg:col-span-5">
-              <p className={isThai ? "v4-meta-th" : "v4-meta-en"}>{r.introEyebrow}</p>
-              <h2 className={`mt-5 text-[#4A3B34] ${isThai ? "v4-display-th" : "v4-display-en"}`}>{r.introHeading}</h2>
-              <span aria-hidden="true" className="mt-8 block h-px w-10 bg-[#C4AD8A]" />
-            </Reveal>
-
-            <Reveal
-              delay={0.08}
-              className="space-y-6 lg:col-span-6 lg:col-start-7"
-              data-testid={`residence-${residence.key}-narrative`}
+          {/* Right Column: Large Numerical Specifications + Two-Column Fine-Lined Spec Lists */}
+          <Reveal delay={0.08} className="text-left lg:col-span-7">
+            {/* Large Numerical Specifications Bar */}
+            <dl
+              className="grid grid-cols-1 gap-8 border-y border-[#D8D0C5] py-8 sm:grid-cols-3"
+              data-testid="residence-key-metrics"
             >
-              <p className="font-editorial-sans text-[16px] leading-[1.95] text-[#4A3B34] md:text-[17px]">
-                {data.introduction || data.desc}
-              </p>
-              {narrativeParagraphs[0] && narrativeParagraphs[0] !== data.introduction && (
-                <p className="font-editorial-sans text-[15px] leading-[1.9] text-[#5E5248]/90">
-                  {narrativeParagraphs[0]}
-                </p>
-              )}
-            </Reveal>
-          </div>
-
-          {/* Quiet Hairline Architectural Qualities (No Heavy Boxes) */}
-          {highlights.length > 0 && (
-            <div
-              className="mt-20 border-t border-[#E2D8CC] pt-14 md:mt-24"
-              data-testid={`residence-${residence.key}-highlights`}
-            >
-              <p className="eyebrow !text-[#625D58]">{r.highlightsEyebrow}</p>
-              <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
-                {highlights.map((item, idx) => (
-                  <Reveal
-                    key={item.title}
-                    delay={idx * 0.06}
-                    y={14}
-                    className="flex flex-col border-t border-[#C4AD8A]/60 pt-6"
-                  >
-                    <span className="font-editorial-sans text-[10.5px] tracking-[0.24em] text-[#625D58]">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="mt-4 font-display text-[24px] font-light leading-[1.22] text-[#2B2927]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-3 font-editorial-sans text-[14px] leading-[1.8] text-[#5E5248]/85">
-                      {item.detail}
-                    </p>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 3. PHOTOGRAPHY — 60% Visual Monograph Plates (Warm Morning Light · Stillness · Editorial Crop) */}
-      {galleryPhotos.length > 0 && (
-        <section
-          className="border-b border-[#E2D8CC] py-28 md:py-40"
-          data-testid={`residence-${residence.key}-photos`}
-        >
-          <div className="container-editorial text-left">
-            <Reveal className="flex flex-wrap items-end justify-between gap-6">
-              <div className="max-w-2xl">
-                <p className="eyebrow">{r.galleryEyebrow}</p>
-                <h2 className="display-lg mt-5 text-[#2B2927]">{r.galleryTitle}</h2>
-              </div>
-              <p className="font-editorial-sans text-[10.5px] uppercase tracking-[0.24em] text-[#7A6A58]">
-                {String(galleryPhotos.length).padStart(2, "0")} {isThai ? "ภาพสถาปัตยกรรม" : "ARCHITECTURAL PLATES"}
-              </p>
-            </Reveal>
-
-            <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-16">
-              {galleryPhotos.map((p, i) => {
-                const roomCap = r.photoCaps[p.cap];
-                const caption = roomCap ? `${roomCap} · ${r.completedCaption}` : r.completedCaption;
-                const isSingleOrLead = galleryPhotos.length === 1 || i === 0;
-                return (
-                  <ImageReveal
-                    key={p.src}
-                    delay={(i % 2) * 0.06}
-                    className={isSingleOrLead ? "md:col-span-2" : ""}
-                  >
-                    <GalleryPlate
-                      src={p.src}
-                      caption={caption}
-                      aspect={isSingleOrLead ? "aspect-[16/9]" : "aspect-[4/3]"}
-                      sizes={isSingleOrLead ? "100vw" : "(min-width: 768px) 48vw, 100vw"}
-                      objectPosition={p.objectPosition}
-                      onOpen={() => setOpen({ src: p.src, caption: `${data.type} · ${caption}` })}
-                      testid={`residence-${residence.key}-photo-${i}`}
-                    />
-                  </ImageReveal>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* 4. INFORMATION — Confirmed Reference Data Only + Quiet Architectural Context */}
-      <section
-        className="border-b border-[#E2D8CC] bg-[#EFE7DC]/40 py-28 md:py-36"
-        data-testid={`residence-${residence.key}-facts`}
-      >
-        <div className="container-editorial text-left">
-          <div className="flex flex-wrap items-end justify-between gap-8">
-            <Reveal className="max-w-2xl">
-              <p className="eyebrow">{r.infoEyebrow}</p>
-              <h2 className="display-lg mt-5 text-[#2B2927]">{r.infoTitle}</h2>
-            </Reveal>
-            <Reveal delay={0.08} className="flex flex-wrap items-center gap-8">
-              <Link to={to("/enquiry?interest=viewing")} className="link-line inline-flex items-center gap-2">
-                <span>{isThai ? "นัดหมายเข้าชม →" : "Private Viewing →"}</span>
-              </Link>
-            </Reveal>
-          </div>
-
-          {referenceFields.length > 0 && (
-            <dl className="mt-14 grid grid-cols-2 border-y border-[#E2D8CC] sm:grid-cols-3 lg:grid-cols-5">
-              {referenceFields.map((field, idx) => (
-                <div
-                  key={field.label}
-                  className={`py-8 ${
-                    idx > 0 ? "lg:border-l lg:border-[#E2D8CC] lg:pl-7" : ""
-                  } ${idx % 2 === 1 ? "border-l border-[#E2D8CC] pl-6 sm:pl-7 lg:pl-7" : "pr-6"} ${
-                    idx >= 2 ? "border-t border-[#E2D8CC] lg:border-t-0" : ""
+              <div>
+                <dd className="font-display text-[36px] font-light leading-[1.08] text-[#4A3B34] tabular-nums">
+                  {residence.area}
+                </dd>
+                <dt
+                  className={`mt-2.5 font-editorial-sans text-[#625D58] ${
+                    isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.2em]"
                   }`}
                 >
-                  <dt className="font-editorial-sans text-[11px] uppercase tracking-[0.16em] text-[#7A6A58]">
-                    {field.label}
-                  </dt>
-                  <dd className="mt-3 font-display text-[28px] font-light tabular-nums text-[#2B2927] sm:text-[34px]">
-                    {field.value}
-                  </dd>
-                </div>
-              ))}
+                  {isThai ? "ตร.ม. · พื้นที่ใช้สอยอ้างอิง" : "SQ M · REFERENCE HOME AREA"}
+                </dt>
+              </div>
+              <div>
+                <dd className="font-display text-[36px] font-light leading-[1.08] text-[#4A3B34]">
+                  {storeysLabel}
+                </dd>
+                <dt
+                  className={`mt-2.5 font-editorial-sans text-[#625D58] ${
+                    isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.2em]"
+                  }`}
+                >
+                  {isThai ? "จำนวนชั้น" : "STOREYS"}
+                </dt>
+              </div>
+              <div>
+                <dd className="font-display text-[36px] font-light leading-[1.08] text-[#4A3B34] tabular-nums">
+                  {residence.garage}
+                </dd>
+                <dt
+                  className={`mt-2.5 font-editorial-sans text-[#625D58] ${
+                    isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.2em]"
+                  }`}
+                >
+                  {isThai ? "โรงจอดรถ + ที่จอดรถ" : "GARAGE + PARKING"}
+                </dt>
+              </div>
             </dl>
-          )}
 
-          <p
-            className="mt-10 max-w-3xl border-l border-[#C4AD8A] pl-5 font-editorial-sans text-[13.5px] leading-[1.85] text-[#5E5248]"
-            data-testid="architectural-disclaimer"
-          >
-            {r.infoDisclaimer}
-          </p>
+            {/* Two-Column Fine-Lined Specification List */}
+            {features.length > 0 && (
+              <div className="mt-4 grid grid-cols-1 gap-x-10 sm:grid-cols-2" data-testid="residence-specs-list">
+                <ul className="divide-y divide-[#D8D0C5] border-b border-[#D8D0C5]">
+                  {leftFeatures.map((feat) => (
+                    <li key={feat} className="py-3.5 font-editorial-sans text-[14px] text-[#4A3B34]/90">
+                      {feat}
+                    </li>
+                  ))}
+                </ul>
+                <ul className="divide-y divide-[#D8D0C5] border-b border-[#D8D0C5]">
+                  {rightFeatures.map((feat) => (
+                    <li key={feat} className="py-3.5 font-editorial-sans text-[14px] text-[#4A3B34]/90">
+                      {feat}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </Reveal>
         </div>
       </section>
 
-      {/* 5. RELATED REFERENCES — All Four Architectural References (Creston I–IV) */}
-      <section
-        className="border-b border-[#E2D8CC] py-28 md:py-36"
-        data-testid={`residence-${residence.key}-related`}
-      >
-        <div className="container-editorial text-left">
-          <Reveal className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="eyebrow">{r.relatedEyebrow}</p>
-              <h2 className="display-lg mt-5 text-[#2B2927]">{r.relatedTitle}</h2>
-            </div>
-            <Link to={to("/collections")} className="link-line inline-flex items-center gap-2">
-              <span>{t.cta?.backCollections ?? r.all}</span>
-            </Link>
-          </Reveal>
+      {/* Section 2: Completed Photography Section (honest note for Creston II — zero fictional photos) */}
+      <section className="container-x pb-16 pt-4 md:pb-20" data-testid="residence-completed-photography">
+        <EditorialDividerHeader label={r.photosEyebrow} />
 
-          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {RESIDENCES.map((item) => {
-              const itemData = t.residencesData[item.key];
-              const itemCover = coverOf(item);
-              const isCurrent = item.key === residence.key;
-
-              if (isCurrent) {
-                return (
-                  <div
-                    key={item.key}
-                    aria-current="page"
-                    aria-disabled="true"
-                    className="flex cursor-default flex-col opacity-60"
-                    data-testid={`related-reference-${item.key}-current`}
-                  >
-                    <div className="aspect-[3/2] w-full overflow-hidden bg-[#EFE7DC]">
-                      <Img
-                        src={itemCover.src}
-                        alt={itemData.type}
-                        sizes="(min-width: 1024px) 22vw, 50vw"
-                        className="h-full w-full object-cover grayscale-[20%]"
-                      />
-                    </div>
-                    <p className="mt-5 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#625D58]">
-                      {r.currentLabel}
-                    </p>
-                    <p className="mt-1.5 font-display text-[26px] font-light text-[#2B2927]">
-                      {itemData.type}
-                    </p>
-                  </div>
-                );
-              }
-
+        {galleryPhotos.length > 0 ? (
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {galleryPhotos.map((photoItem, pIdx) => {
+              const cap = r.photoCaps[photoItem.cap] || data.type;
               return (
-                <Link
-                  key={item.key}
-                  to={to(`/collections/${item.slug}`)}
-                  className="group flex flex-col"
-                  data-testid={`related-reference-${item.key}-link`}
-                >
-                  <div className="aspect-[3/2] w-full overflow-hidden bg-[#EFE7DC]">
+                <figure key={photoItem.src} className="group text-left">
+                  <button
+                    type="button"
+                    onClick={() => setOpen(pIdx)}
+                    aria-label={`${cap} — ${t.common.viewFull}`}
+                    className="block w-full overflow-hidden bg-[#EFE7DC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
+                    data-testid={`residence-photo-${pIdx}`}
+                  >
                     <Img
-                      src={itemCover.src}
-                      alt={itemData.type}
-                      sizes="(min-width: 1024px) 22vw, 50vw"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
+                      src={photoItem.src}
+                      alt={`${data.type} — ${cap}`}
+                      sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+                      style={photoItem.objectPosition ? { objectPosition: photoItem.objectPosition } : undefined}
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
                     />
-                  </div>
-                  <p className="mt-5 font-editorial-sans text-[10.5px] uppercase tracking-[0.18em] text-[#7A6A58]">
-                    {itemData.eyebrow}
-                  </p>
-                  <p className="mt-1.5 font-display text-[26px] font-light text-[#2B2927] transition-colors duration-300 group-hover:text-[#5D4B43]">
-                    {itemData.type}
-                  </p>
-                  <span className="link-line mt-4 inline-flex w-fit">
-                    {isThai ? "ดูรายละเอียด →" : "Explore →"}
-                  </span>
-                </Link>
+                  </button>
+                  <figcaption className="mt-2.5 font-editorial-sans text-[12px] text-[#625D58]">
+                    {cap}
+                  </figcaption>
+                </figure>
               );
             })}
           </div>
-        </div>
+        ) : (
+          <p className="mt-8 max-w-[44ch] text-left font-editorial-sans text-[14px] leading-[1.7] text-[#625D58]">
+            {isThai
+              ? `ภาพถ่ายที่สร้างจริงของ ${data.type} ปัจจุบันประกอบด้วยภาพด้านหน้าอาคารที่แสดงด้านบน สามารถนัดหมายกับทีมที่ปรึกษาเพื่อรับชมข้อมูลเพิ่มเติมเป็นการส่วนตัว`
+              : `Completed photography of ${data.type} currently comprises the front elevation shown above; additional architectural reference briefs are shared during private consultation.`}
+          </p>
+        )}
       </section>
 
-      {/* 8. CONDITIONAL BLOCK — Creston IV ONLY (Plot A1 Appointment-Only Interior Viewing) */}
-      {residence.key === "d" && r.crestonIvPlotNote && (
-        <section
-          className="bg-[#EFE7DC] py-14 md:py-16"
-          data-testid="creston-iv-plot-a1-notice"
-        >
-          <div className="container-editorial flex flex-col items-start justify-between gap-6 border-l-2 border-[#C4AD8A] pl-6 text-left md:flex-row md:items-center">
-            <div>
-              <p className="eyebrow !text-[#625D58]">{r.crestonIvPlotNote.eyebrow}</p>
-              <p className="mt-2 font-display text-[26px] font-light leading-snug text-[#3E342C] sm:text-[30px]">
-                {r.crestonIvPlotNote.headline}
-              </p>
-              <p className="mt-1.5 font-editorial-sans text-[15px] leading-[1.75] text-[#5E5248]">
-                {r.crestonIvPlotNote.body}
-              </p>
-            </div>
-            <Link
-              to={to("/enquiry?interest=viewing")}
-              className="inline-flex shrink-0 items-center justify-center bg-[#4A3B34] px-7 py-3.5 font-editorial-sans text-[13.5px] font-medium tracking-[0.12em] text-[#F7F2EA] transition-colors duration-300 hover:bg-[#5D4B43]"
-            >
-              {r.crestonIvPlotNote.cta}
-            </Link>
+      {/* Section 3: Previous / Back to Collections / Next Residence Navigation */}
+      <nav
+        aria-label={isThai ? "นำทางระหว่างแบบอ้างอิง" : "Residence navigation"}
+        className="container-x pb-16 pt-4 md:pb-20"
+        data-testid="residence-prev-next"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-4 border-y border-[#D8D0C5] py-6">
+          <div className="min-w-[140px] text-left">
+            {prevRes && (
+              <Link
+                to={to(`/collections/${prevRes.slug}`)}
+                className={`inline-flex items-center gap-2 border-b border-[#4A3B34]/40 pb-1 font-editorial-sans text-[#4A3B34] transition-colors hover:border-[#4A3B34] ${
+                  isThai ? "text-[13.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
+                }`}
+                data-testid="residence-prev-link"
+              >
+                <span aria-hidden="true">←</span>
+                <span>{t.residencesData[prevRes.key].type}</span>
+              </Link>
+            )}
           </div>
-        </section>
-      )}
 
-      {/* 9. VISIT & FOOTER — Rendered directly below by global Footer (#private-viewing) */}
-      <Lightbox image={open} onClose={() => setOpen(null)} />
+          <Link
+            to={to("/collections")}
+            className={`inline-flex items-center border-b border-[#4A3B34]/40 pb-1 font-editorial-sans text-[#4A3B34] transition-colors hover:border-[#4A3B34] ${
+              isThai ? "text-[13.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
+            }`}
+            data-testid="residence-back-collections"
+          >
+            {r.all}
+          </Link>
+
+          <div className="min-w-[140px] text-right">
+            {nextRes && (
+              <Link
+                to={to(`/collections/${nextRes.slug}`)}
+                className={`inline-flex items-center gap-2 border-b border-[#4A3B34]/40 pb-1 font-editorial-sans text-[#4A3B34] transition-colors hover:border-[#4A3B34] ${
+                  isThai ? "text-[13.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
+                }`}
+                data-testid="residence-next-link"
+              >
+                <span>{t.residencesData[nextRes.key].type}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            )}
+          </div>
+        </div>
+      </nav>
+
+      {open !== null && (
+        <Lightbox
+          items={lightboxItems}
+          index={open}
+          onClose={() => setOpen(null)}
+          onChange={setOpen}
+        />
+      )}
     </div>
   );
 }

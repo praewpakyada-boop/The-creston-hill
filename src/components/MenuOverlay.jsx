@@ -50,6 +50,7 @@ export default function MenuOverlay({ open, onClose }) {
           aria-modal="true"
           aria-label={t.nav.index}
           className="fixed inset-0 z-[60] flex h-dvh flex-col overflow-y-auto overscroll-contain bg-[#4A3B34] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)] text-[#F7F2EA]"
+          data-cursor-theme="dark"
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
@@ -106,7 +107,7 @@ export default function MenuOverlay({ open, onClose }) {
                       )}
                     </NavLink>
                     {item.key === "collections" && (
-                      <div className="mt-2 pl-5">
+                      <div className="mt-2 flex flex-col gap-1.5 pl-5">
                         <NavLink
                           to={to("/collections/land")}
                           onClick={onClose}
@@ -119,6 +120,19 @@ export default function MenuOverlay({ open, onClose }) {
                         >
                           <span aria-hidden="true" className="inline-block h-px w-3 bg-[#C4AD8A]/80" />
                           <span>{t.land.editorial.landNavLabel}</span>
+                        </NavLink>
+                        <NavLink
+                          to={to("/collections/architectural-language")}
+                          onClick={onClose}
+                          className={({ isActive }) =>
+                            `inline-flex min-h-[38px] items-center gap-2.5 font-editorial-sans text-[12px] font-medium transition-colors duration-300 ${
+                              isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.2em]"
+                            } ${isActive ? "text-[#C4AD8A]" : "text-[#F4EFEA]/75 hover:text-[#F4EFEA]"}`
+                          }
+                          data-testid="menu-arch-lang-link"
+                        >
+                          <span aria-hidden="true" className="inline-block h-px w-3 bg-[#C4AD8A]/80" />
+                          <span>{isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE"}</span>
                         </NavLink>
                       </div>
                     )}
