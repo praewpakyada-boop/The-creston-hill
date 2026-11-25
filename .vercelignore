@@ -9,3 +9,9 @@ canva-code-brief
 *.zip
 *.log
 .DS_Store
+qa-accessibility-*
+ci-manual-upload
+the-creston-hill-latest
+adobe-ps-uxp-plugin
+public/media/*.sb-*
+*.xmp
