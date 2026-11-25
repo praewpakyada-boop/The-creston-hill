@@ -10,11 +10,11 @@ import { RESIDENCES } from "@/data/estate";
 
 const FILTERS = ["all", "land", "arch"];
 const COLLECTIONS_HERO_VIDEO = {
-  mp4: "/media/collections-hero.mp4?v=3",
-  width: 3840,
-  height: 2160,
+  mp4: "/media/collections-hero.mp4?v=4",
+  width: 1920,
+  height: 1080,
 };
-const COLLECTIONS_HERO_POSTER = "/media/collections-hero.jpg?v=3";
+const COLLECTIONS_HERO_POSTER = "/media/collections-hero.jpg?v=4";
 
 export default function Collections() {
   const { lang, t, to } = useLanguage();
