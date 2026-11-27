@@ -38,7 +38,8 @@ function PreferenceSwitch({ id, checked, onChange, label, enabledText, disabledT
 }
 
 export default function CookieConsent() {
-  const { t, to } = useLanguage();
+  const { lang, t, to } = useLanguage();
+  const isThai = lang === "th";
   const c = t.cookies;
   const reduce = useReducedMotion();
   const {
@@ -157,7 +158,9 @@ export default function CookieConsent() {
                 <p className="eyebrow !text-creston-ivory/90">{c.eyebrow}</p>
                 <Link
                   to={to("/privacy")}
-                  className="text-[11px] uppercase tracking-[0.18em] text-parchment/75 underline decoration-parchment/30 underline-offset-4 transition-colors hover:text-parchment"
+                  className={`text-parchment/75 underline decoration-parchment/30 underline-offset-4 transition-colors hover:text-parchment ${
+                    isThai ? "text-[12.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
+                  }`}
                   data-testid="cookie-banner-privacy-link"
                 >
                   {c.detailsLink}

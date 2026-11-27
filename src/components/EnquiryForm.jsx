@@ -48,7 +48,15 @@ function Field({ id, label, hint, error, isThai = false, children }) {
         >
           {label}
         </label>
-        {hint && <span className="shrink-0 font-editorial-sans text-[13px] tracking-[0.04em] text-[#4A3B34]/80">{hint}</span>}
+        {hint && (
+          <span
+            className={`shrink-0 font-editorial-sans text-[13px] text-[#4A3B34]/80 ${
+              isThai ? "tracking-normal" : "tracking-[0.04em]"
+            }`}
+          >
+            {hint}
+          </span>
+        )}
       </div>
       {children}
       {error && (

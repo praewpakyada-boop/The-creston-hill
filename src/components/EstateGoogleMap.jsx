@@ -333,8 +333,8 @@ export default function EstateGoogleMap({
           <button
             type="button"
             onClick={recenter}
-            aria-label={isThai ? "กลับสู่ตำแหน่ง เดอะ เครสตัน ฮิลล์" : "Center on The Creston Hill"}
-            title={isThai ? "กลับสู่ตำแหน่ง เดอะ เครสตัน ฮิลล์" : "Center on The Creston Hill"}
+            aria-label={isThai ? "กลับสู่ตำแหน่ง เดอะ เครสตัน ฮิลล์" : "Centre on The Creston Hill"}
+            title={isThai ? "กลับสู่ตำแหน่ง เดอะ เครสตัน ฮิลล์" : "Centre on The Creston Hill"}
             className="flex h-9 w-9 items-center justify-center border-t border-[#3B2A22]/15 transition-colors hover:bg-[#3B2A22] hover:text-[#F5F0E3]"
           >
             <Compass className="h-4 w-4" strokeWidth={1.5} />

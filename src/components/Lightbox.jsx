@@ -1,8 +1,11 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import { lockScroll } from "@/lib/scroll";
 
 export default function Lightbox({ image, onClose }) {
+  const { lang } = useLanguage();
+  const isThai = lang === "th";
   const dialogRef = useRef(null);
   const contentRef = useRef(null);
 
@@ -40,7 +43,7 @@ export default function Lightbox({ image, onClose }) {
     <dialog
       ref={dialogRef}
       closedby="any"
-      aria-label={image?.caption || "Image preview"}
+      aria-label={image?.caption || (isThai ? "ตัวอย่างภาพขนาดเต็ม" : "Image preview")}
       onClose={onClose}
       onClick={handleBackdropClick}
       className="estate-dialog text-porcelain"
@@ -52,7 +55,7 @@ export default function Lightbox({ image, onClose }) {
             <button
               type="submit"
               className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-porcelain/25 bg-espresso/85 text-porcelain transition-colors duration-[350ms] ease-estate hover:border-champagne hover:text-champagne"
-              aria-label="Close"
+              aria-label={isThai ? "ปิด" : "Close"}
               data-testid="lightbox-close-button"
             >
               <X className="h-5 w-5" aria-hidden="true" />
@@ -67,7 +70,11 @@ export default function Lightbox({ image, onClose }) {
               className="max-h-[78dvh] w-auto max-w-full bg-canvas object-contain"
             />
             {image.caption && (
-              <figcaption className="mt-4 text-center text-[12.5px] uppercase tracking-[0.18em] text-porcelain/85">
+              <figcaption
+                className={`mt-4 text-center text-[12.5px] text-porcelain/85 ${
+                  isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"
+                }`}
+              >
                 {image.caption}
               </figcaption>
             )}

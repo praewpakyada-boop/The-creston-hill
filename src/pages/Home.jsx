@@ -217,7 +217,11 @@ export default function Home({ preview = false }) {
                       ) : visualEditMode ? (
                         <EmptySlotAdminPlaceholder slotId={`${res.slug}.card.media`} className="aspect-[16/10]" />
                       ) : null}
-                      <figcaption className="mt-3.5 text-[10.5px] uppercase tracking-[0.18em] text-[#625D58]">
+                      <figcaption
+                      className={`mt-3.5 text-[#625D58] ${
+                        isThai ? "text-[12px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.18em]"
+                      }`}
+                    >
                         {t.residence.completedCaption}
                       </figcaption>
                     </figure>
@@ -294,7 +298,11 @@ export default function Home({ preview = false }) {
 
           <Reveal delay={0.12} className="mt-12 grid border-t border-[#D8D0C5] pt-8 text-left sm:grid-cols-3 sm:gap-8">
             <div className="py-3 sm:py-0">
-              <p className="font-editorial-sans text-[11px] uppercase tracking-[0.18em] text-[#625D58]">
+              <p
+                className={`font-editorial-sans text-[#625D58] ${
+                  isThai ? "text-[12.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
+                }`}
+              >
                 {isThai ? "จากกรุงเทพมหานคร" : "FROM BANGKOK"}
               </p>
               <p className="mt-2 font-display text-[26px] font-light text-[#4A3B34]">
@@ -302,7 +310,11 @@ export default function Home({ preview = false }) {
               </p>
             </div>
             <div className="border-t border-[#D8D0C5] py-3 sm:border-l sm:border-t-0 sm:pl-8 sm:py-0">
-              <p className="font-editorial-sans text-[11px] uppercase tracking-[0.18em] text-[#625D58]">
+              <p
+                className={`font-editorial-sans text-[#625D58] ${
+                  isThai ? "text-[12.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
+                }`}
+              >
                 {isThai ? "จากตัวเมืองปากช่อง" : "FROM PAK CHONG"}
               </p>
               <p className="mt-2 font-display text-[26px] font-light text-[#4A3B34]">
@@ -310,7 +322,11 @@ export default function Home({ preview = false }) {
               </p>
             </div>
             <div className="border-t border-[#D8D0C5] py-3 sm:border-l sm:border-t-0 sm:pl-8 sm:py-0">
-              <p className="font-editorial-sans text-[11px] uppercase tracking-[0.18em] text-[#625D58]">
+              <p
+                className={`font-editorial-sans text-[#625D58] ${
+                  isThai ? "text-[12.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
+                }`}
+              >
                 {isThai ? "ที่ตั้งโครงการ" : "SETTING"}
               </p>
               <p className="mt-2 font-display text-[26px] font-light text-[#4A3B34]">

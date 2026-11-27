@@ -7,7 +7,8 @@ import { lockScroll } from "@/lib/scroll";
 import { formatSlideCounter, nextSlideIndex, prevSlideIndex, wrapIndex } from "@/utils/lightbox";
 
 export default function LightboxGallery({ images, activeIndex, onChangeIndex, onClose }) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const isThai = lang === "th";
   const lb = t.lightbox;
   const reduce = useReducedMotion();
   const dialogRef = useRef(null);
@@ -136,7 +137,11 @@ export default function LightboxGallery({ images, activeIndex, onChangeIndex, on
                 {formatSlideCounter(safeIndex, images.length)}
               </span>
               <span aria-hidden="true" className="hidden h-3.5 w-px bg-parchment/20 sm:block" />
-              <p className="hidden truncate font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.28em] text-parchment/70 sm:block">
+              <p
+                className={`hidden truncate font-editorial-sans text-[10.5px] font-medium text-parchment/70 sm:block ${
+                  isThai ? "text-[12px] tracking-normal" : "uppercase tracking-[0.28em]"
+                }`}
+              >
                 {lb.eyebrow}
               </p>
             </div>
@@ -146,7 +151,9 @@ export default function LightboxGallery({ images, activeIndex, onChangeIndex, on
               type="button"
               onClick={onClose}
               aria-label={lb.close}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2.5 border border-parchment/30 bg-espresso/75 px-3.5 text-[10.5px] font-medium uppercase tracking-[0.22em] text-parchment transition-colors duration-200 ease-estate hover:border-creston-ivory hover:bg-parchment hover:text-espresso sm:px-4"
+              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2.5 border border-parchment/30 bg-espresso/75 px-3.5 font-medium text-parchment transition-colors duration-200 ease-estate hover:border-creston-ivory hover:bg-parchment hover:text-espresso sm:px-4 ${
+                isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.22em]"
+              }`}
               data-testid="lightbox-close"
             >
               <span className="hidden sm:inline">{t.common.close}</span>
@@ -217,7 +224,11 @@ export default function LightboxGallery({ images, activeIndex, onChangeIndex, on
                 >
                   {activeImage.cap}
                 </p>
-                <p className="mt-1 hidden text-[11px] uppercase tracking-[0.2em] text-parchment/55 md:block">
+                <p
+                  className={`mt-1 hidden text-parchment/55 md:block ${
+                    isThai ? "text-[12px] tracking-normal" : "text-[11px] uppercase tracking-[0.2em]"
+                  }`}
+                >
                   {lb.hint}
                 </p>
               </div>
