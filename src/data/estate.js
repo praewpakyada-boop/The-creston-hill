@@ -118,7 +118,6 @@ export const RESIDENCES = [
       { src: "/assets/creston-iii-master-upper.jpg", cap: "upperMaster" },
       { src: "/assets/creston-iii-bedroom.jpg", cap: "guestBedroom" },
       { src: "/assets/creston-iii-staircase.jpg", cap: "staircase", objectPosition: "50% 45%" },
-      { src: "/assets/creston-iii-staircase-gallery.jpg", cap: "staircaseGallery", objectPosition: "50% 58%" },
       { src: "/assets/creston-iii-bathroom.jpg", cap: "bathroom" },
     ],
   },
