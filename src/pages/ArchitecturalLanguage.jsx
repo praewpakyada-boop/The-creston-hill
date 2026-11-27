@@ -9,47 +9,47 @@ import {
 } from "@/components/restored/RestoredPrimitives";
 import { EditableMediaElement, EmptySlotAdminPlaceholder } from "@/components/media/EditableMedia";
 
-// 6 Material Plates using 100% verified Creston Hill architectural photography (zero AI imagery, zero red F1 pills)
+// 6 Material Plates using Creston Hill architectural detail photography
 const MATERIAL_PLATES = [
   {
-    src: "/assets/creston-ii-exterior.jpg",
-    pos: "50% 25%",
+    src: "/assets/arch-material-timber-gables.webp",
+    pos: "50% 45%",
     enLabel: "TIMBER GABLES & BRACKETS",
     thLabel: "จั่วไม้และค้ำยันชายคา",
-    enAlt: "Pitched timber gable rooflines and brackets on Creston II at The Creston Hill",
-    thAlt: "แนวหลังคาจั่วไม้และค้ำยันชายคาของบ้านอ้างอิง Creston II",
+    enAlt: "Pitched timber gable rooflines, curved walnut brackets and shingle eaves at The Creston Hill",
+    thAlt: "แนวหลังคาจั่วไม้ ค้ำยันชายคา และหลังคาชิงเกิล ณ เดอะ เครสตัน ฮิลล์",
   },
   {
-    src: "/assets/creston-i-exterior.jpg",
-    pos: "35% 58%",
+    src: "/assets/arch-material-natural-stone.webp",
+    pos: "50% 50%",
     enLabel: "NATURAL STONE",
     thLabel: "หินธรรมชาติ",
-    enAlt: "Dressed natural stone piers and masonry on Creston I at The Creston Hill",
-    thAlt: "งานก่อหินธรรมชาติบนเสาและฐานอาคารของบ้านอ้างอิง Creston I",
+    enAlt: "Dressed natural stone piers, masonry walls and timber shutters at The Creston Hill",
+    thAlt: "งานก่อหินธรรมชาติบนเสา ผนัง และบานเกล็ดไม้ ณ เดอะ เครสตัน ฮิลล์",
   },
   {
-    src: "/assets/creston-iv-veranda.jpg",
+    src: "/assets/arch-material-timber-joinery.webp",
     pos: "50% 50%",
     enLabel: "TIMBER JOINERY & VERANDAS",
     thLabel: "งานไม้และเฉลียงกันแดด",
-    enAlt: "Warm natural timber veranda joinery and openings on Creston IV",
-    thAlt: "งานไม้ธรรมชาติและเฉลียงพักผ่อนของบ้านอ้างอิง Creston IV",
+    enAlt: "Warm natural timber eave joinery, rafters and stone piers at The Creston Hill",
+    thAlt: "งานเข้าไม้ธรรมชาติ คานชายคา และเสาหิน ณ เดอะ เครสตัน ฮิลล์",
   },
   {
-    src: "/assets/creston-iv-arrival.jpg",
-    pos: "50% 42%",
+    src: "/assets/arch-material-stone-surrounds.webp",
+    pos: "50% 48%",
     enLabel: "STONE SURROUNDS",
     thLabel: "กรอบช่องเปิดและเสาหิน",
-    enAlt: "Classical stone surrounds and arrival portico on Creston IV",
-    thAlt: "กรอบช่องเปิดหินธรรมชาติและทางเข้าของบ้านอ้างอิง Creston IV",
+    enAlt: "Classical arched limestone window surround and stacked stone base on Creston I",
+    thAlt: "กรอบหน้าต่างโค้งหินปูนและฐานหินธรรมชาติของบ้านอ้างอิง Creston I",
   },
   {
-    src: "/assets/creston-iii-exterior.jpg",
-    pos: "50% 45%",
+    src: "/assets/arch-material-warm-masonry.webp",
+    pos: "50% 50%",
     enLabel: "WARM MASONRY & RENDER",
     thLabel: "งานก่ออิฐและผนังฉาบสีอบอุ่น",
-    enAlt: "Warm masonry and textured render elevations on Creston III",
-    thAlt: "งานก่ออิฐและผนังฉาบโทนอบอุ่นของบ้านอ้างอิง Creston III",
+    enAlt: "Warm brick masonry and dressed limestone window opening overlooking the valley",
+    thAlt: "งานก่ออิฐโทนอบอุ่นและกรอบหน้าต่างหินปูนเปิดรับทิวทัศน์หุบเขา",
   },
   {
     src: "/assets/creston-i-dusk.jpg",

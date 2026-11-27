@@ -278,11 +278,11 @@ export const MEDIA_SLOTS = [
     defaultAlt: { en: "Warm American Contemporary architecture at The Creston Hill", th: "สถาปัตยกรรม American Contemporary ณ เดอะ เครสตัน ฮิลล์" },
   },
   ...[
-    ["1", "/assets/creston-ii-exterior.jpg", { x: 50, y: 25 }, "Timber Gables & Brackets", "จั่วไม้และค้ำยันชายคา"],
-    ["2", "/assets/creston-i-exterior.jpg", { x: 35, y: 58 }, "Natural Stone", "หินธรรมชาติ"],
-    ["3", "/assets/creston-iv-veranda.jpg", { x: 50, y: 50 }, "Timber Joinery & Verandas", "งานไม้และเฉลียงกันแดด"],
-    ["4", "/assets/creston-iv-arrival.jpg", { x: 50, y: 42 }, "Stone Surrounds", "กรอบช่องเปิดและเสาหิน"],
-    ["5", "/assets/creston-iii-exterior.jpg", { x: 50, y: 45 }, "Warm Masonry & Render", "งานก่ออิฐและผนังฉาบสีอบอุ่น"],
+    ["1", "/assets/arch-material-timber-gables.webp", { x: 50, y: 45 }, "Timber Gables & Brackets", "จั่วไม้และค้ำยันชายคา"],
+    ["2", "/assets/arch-material-natural-stone.webp", { x: 50, y: 50 }, "Natural Stone", "หินธรรมชาติ"],
+    ["3", "/assets/arch-material-timber-joinery.webp", { x: 50, y: 50 }, "Timber Joinery & Verandas", "งานไม้และเฉลียงกันแดด"],
+    ["4", "/assets/arch-material-stone-surrounds.webp", { x: 50, y: 48 }, "Stone Surrounds", "กรอบช่องเปิดและเสาหิน"],
+    ["5", "/assets/arch-material-warm-masonry.webp", { x: 50, y: 50 }, "Warm Masonry & Render", "งานก่ออิฐและผนังฉาบสีอบอุ่น"],
     ["6", "/assets/creston-i-dusk.jpg", { x: 50, y: 52 }, "Bronze Lanterns & Hardware", "โคมไฟและอุปกรณ์สถาปัตยกรรมสีบรอนซ์"],
   ].map(([idx, src, focal, en, th]) => ({
     id: `archlang.material-${idx}`,
