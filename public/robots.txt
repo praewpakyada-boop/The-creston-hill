@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /th/admin
+Disallow: /api
 Disallow: /private
 Disallow: /th/private
 Disallow: /login
