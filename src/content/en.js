@@ -80,10 +80,10 @@ const en = {
     "metaDesc": "Private valley land in a secluded Khao Yai valley — unified by an American Contemporary architectural theme and thoughtful design guidelines.",
     "hero": {
       "eyebrow": "THE CRESTON HILL · KHAO YAI",
-      "title": "Some Places Take Time.",
+      "title": "At Home in Khao Yai.",
       "lines": [
-        "Some Places",
-        "Take Time."
+        "At Home",
+        "in Khao Yai."
       ],
       "lead": "Terrain, time, and quiet restraint shape this valley.",
       "primary": "EXPLORE →",
@@ -1160,7 +1160,7 @@ const en = {
     "form": {
       "eyebrow": "PRIVATE CLIENT DESK",
       "title": "We Look Forward to Welcoming You.",
-      "lead": "Some places are understood only by standing within them. Share a note below, and our estate team will arrange your private visit across the valley.",
+      "lead": "Walk the contours of the valley in person. Share a note below, and our advisory team will arrange your private visit.",
       "name": "FULL NAME",
       "namePlaceholder": "Enter your full name",
       "email": "EMAIL ADDRESS",

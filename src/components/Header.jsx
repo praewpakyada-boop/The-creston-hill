@@ -464,7 +464,7 @@ export default function Header() {
                     <div className="pointer-events-none invisible absolute left-0 top-full z-40 pt-3 opacity-0 transition-all duration-200 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
                       <ul className="min-w-[230px] border border-[#D8D0C5] bg-[#F7F2EA] py-2 text-left text-[#4A3B34] shadow-[0_16px_36px_-16px_rgba(74,59,52,0.22)]">
                         {[
-                          { path: "/collections/land", label: isThai ? "คอลเลกชันที่ดิน" : "Land Collection" },
+                          { path: "/collections/land", label: isThai ? "ที่ดินในโครงการ" : "Land Collection" },
                           { path: "/collections/architectural-language", label: isThai ? "ภาษาสถาปัตยกรรม" : "Architectural Language" },
                           { path: "/collections/creston-i", label: "Creston I" },
                           { path: "/collections/creston-ii", label: "Creston II" },

@@ -260,13 +260,13 @@ export default function HomeHero() {
           >
             {isThai ? (
               <>
-                <span className="block">บางสถานที่</span>
-                <span className="block text-[#EFE7DC]">ต้องให้เวลา</span>
+                <span className="block">บ้านในเขาใหญ่</span>
+                <span className="block text-[#EFE7DC]">ในแบบของคุณ</span>
               </>
             ) : (
               <>
-                <span className="block">Some Places,</span>
-                <em className="block font-light italic">Take Time.</em>
+                <span className="block">At Home</span>
+                <em className="block font-light italic">in Khao Yai.</em>
               </>
             )}
           </motion.h1>
@@ -285,7 +285,7 @@ export default function HomeHero() {
               }`}
               data-testid="home-hero-primary"
             >
-              <span>{isThai ? "สำรวจผืนดิน" : "EXPLORE THE LAND"}</span>
+              <span>{isThai ? "ดูรายละเอียดที่ดิน" : "EXPLORE THE LAND"}</span>
               <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
             </a>
             <Link
@@ -302,7 +302,7 @@ export default function HomeHero() {
         </div>
       </motion.div>
 
-      {/* Bottom Composition: STILL/FORM Horizon Metadata Bar + Poetic Lead + Azimute Controls */}
+      {/* Bottom Composition: STILL/FORM Horizon Metadata Bar + Hero Lead + Azimute Controls */}
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-10 sm:px-8 lg:px-10 xl:px-12">
         <div
           className={`hidden grid-cols-4 border-y border-[#F7F3E8]/25 py-3.5 font-editorial-sans text-[10.5px] font-medium text-[#F7F3E8]/90 md:grid ${
@@ -324,8 +324,8 @@ export default function HomeHero() {
             data-testid="home-hero-lead"
           >
             {isThai
-              ? "ผืนดินในหุบเขาเงียบสงบของเขาใหญ่ ที่คุมภาพรวมด้วยสถาปัตยกรรม American Contemporary และพื้นที่ว่างที่ให้ธรรมชาติเป็นพระเอก"
-              : "Secluded valley land in Khao Yai — unified by American Contemporary architecture and the quiet room to build at your own pace."}
+              ? "เลือกที่ดินสำหรับบ้านที่อยากสร้าง พร้อมชมตัวอย่างสถาปัตยกรรม American Contemporary"
+              : "Land for your own home. Architecture to inspire it."}
           </p>
 
           <div className="flex items-center gap-2.5 md:col-span-3 md:justify-end">

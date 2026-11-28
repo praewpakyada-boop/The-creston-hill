@@ -63,7 +63,7 @@ function resolveBannerConfig(pathname, isThai, hoursValue) {
     slotId: "banner.default",
     image: "/assets/footer-private-viewing.jpg",
     heading: isThai ? "สัมผัสหุบเขาด้วยตัวคุณเอง" : "EXPERIENCE THE VALLEY IN PERSON.",
-    line1: isThai ? "สถานที่บางแห่งเข้าใจได้จริงเมื่อได้มายืนอยู่ตรงนั้น นัดหมายเดินชมผืนดินเป็นการส่วนตัวกับทีมงานของเรา" : "Some places are understood only by standing within them. Arrange a quiet walk across the land with our estate team.",
+    line1: isThai ? "มาเดินดูผืนดินและบรรยากาศจริงในหุบเขา นัดหมายเข้าชมส่วนตัวกับทีมที่ปรึกษาของเรา" : "Walk the contours of the valley in person. Arrange a private visit across the land with our advisory team.",
     line2: hoursLine,
     cta: isThai ? "นัดหมายเข้าชม →" : "PRIVATE VIEWING →",
   };

@@ -46,16 +46,16 @@ const MATERIAL_TRIO = [
 
 const STILLNESS_QUOTES = [
   {
-    en: "“Slow mornings, long conversations and afternoons spent doing very little.”",
-    th: "“เช้าที่ไม่ต้องรีบ บทสนทนายาวๆ และบ่ายวันที่ปล่อยเวลาให้เดินไปตามจังหวะของมัน”",
+    en: "“The land comes first. Architecture follows the contour of the valley, not the other way around.”",
+    th: "“เริ่มจากผืนดินและแนวลาดของหุบเขาก่อน แล้วค่อยให้สถาปัตยกรรมวางตัวตามอย่างพอดี”",
   },
   {
-    en: "“Terrain first. Architecture follows — quiet enough to let the mountains stay the true presence.”",
-    th: "“เริ่มจากผืนดินก่อน แล้วค่อยให้สถาปัตยกรรมตามมา — นิ่งพอที่จะปล่อยให้ทิวเขาเป็นพระเอกของบ้าน”",
+    en: "“One unified American Contemporary guideline keeps every ridge view and neighbouring boundary calm for decades.”",
+    th: "“แนวทางสถาปัตยกรรม American Contemporary เดียวกันทั้งโครงการ ช่วยรักษาวิวทิวเขาและระยะห่างที่สงบไว้ในระยะยาว”",
   },
   {
-    en: "“A home begins with the land, the changing highland light and the room to make it your own.”",
-    th: "“บ้านหนึ่งหลังเริ่มจากผืนดิน แสงเขาใหญ่ที่เปลี่ยนไปในแต่ละฤดู และพื้นที่สำหรับใช้ชีวิตในแบบของคุณ”",
+    en: "“Natural stone, pitched timber eaves and deep verandas built to weather Khao Yai’s sun, rain and highland mist.”",
+    th: "“หินธรรมชาติ ชายคาไม้ทรงจั่ว และเฉลียงลึกที่ออกแบบมาให้อยู่กับแดด ฝน และลมเย็นของเขาใหญ่ได้จริง”",
   },
 ];
 

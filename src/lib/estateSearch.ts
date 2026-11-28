@@ -136,7 +136,7 @@ export function buildEstateSearchIndex(lang: SearchLang = "en"): EstateSearchDoc
       "creston iii",
       "creston iv",
       "คอลเลกชัน",
-      "คอลเลกชันที่ดิน",
+      "ที่ดินในโครงการ",
       "แบบอ้างอิงทางสถาปัตยกรรม",
     ],
     body: [
