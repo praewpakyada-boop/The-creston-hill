@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/typography.css";
 
 @theme {
   /* THE CRESTON HILL — 9 Architectural Neutral Colours (Master CI Standard) */
@@ -67,19 +69,9 @@
 
 @layer base {
   :root {
-    /* THE CRESTON HILL — 9 Architectural Neutral Colours */
-    --pearl-ivory: #F7F2EA;
-    --warm-ivory: #EFE7DC;
-    --limestone: #D8D0C5;
-    --champagne: #C4AD8A;
-    --soft-taupe: #A49386;
-    --mushroom: #81736A;
-    --smoked-glass: #625D58;
-    --warm-walnut: #5D4B43;
-    --dark-walnut: #4A3B34;
-    --dark-walnut-rgb: 74, 59, 52;
-    --charcoal: #4A3B34;
-    --near-black: #4A3B34;
+    /* Core Palette Tokens imported from src/styles/tokens.css (Single Source of Truth) */
+    --charcoal: var(--dark-walnut);
+    --near-black: var(--dark-walnut);
 
     /* Core Editorial Token Aliases */
     --bg-ivory: #F7F2EA;

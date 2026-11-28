@@ -324,7 +324,7 @@ export default function HomeHero() {
             data-testid="home-hero-lead"
           >
             {isThai
-              ? "เลือกที่ดินสำหรับบ้านที่อยากสร้าง พร้อมชมตัวอย่างสถาปัตยกรรม American Contemporary"
+              ? "เลือกที่ดินสำหรับบ้านที่อยากสร้าง พร้อมชมแนวทางสถาปัตยกรรมของโครงการ"
               : "Land for your own home. Architecture to inspire it."}
           </p>
 

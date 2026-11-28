@@ -2,6 +2,7 @@ import { useSearchParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
+import { useOverlayHeader } from "@/components/HeaderTone";
 import EnquiryForm, { normalizeInterest } from "@/components/EnquiryForm";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import Img from "@/components/Img";
@@ -9,6 +10,7 @@ import { Reveal } from "@/components/motion";
 import { CONTACT } from "@/data/estate";
 
 export default function Enquiry() {
+  useOverlayHeader("dark");
   const { lang, t } = useLanguage();
   const { resolveSlot } = useMedia();
   const isThai = lang === "th";

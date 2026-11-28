@@ -1,0 +1,175 @@
+/* ==========================================================
+   THE CRESTON HILL
+   CORPORATE DESIGN TOKENS — R06
+   Candidate C.1 · Single Source of Truth
+   ========================================================== */
+
+:root {
+  /* 01 — Corporate Palette (9 Architectural Neutrals) */
+  --pearl-ivory: #F7F2EA;
+  --warm-ivory: #EFE7DC;
+  --limestone: #D8D0C5;
+  --champagne-stone: #C4AD8A;
+  --champagne: var(--champagne-stone);
+  --soft-taupe: #A49386;
+  --mushroom: #81736A;
+  --smoked-glass: #625D58;
+  --warm-walnut: #5D4B43;
+  --dark-walnut: #4A3B34;
+  --dark-walnut-rgb: 74, 59, 52;
+
+  /* 02 — Semantic Colours */
+  --bg-primary: var(--pearl-ivory);
+  --bg-secondary: var(--warm-ivory);
+  --bg-dark: var(--dark-walnut);
+
+  --text-primary: var(--dark-walnut);
+  --text-secondary: var(--smoked-glass);
+  --text-muted: var(--smoked-glass);
+  --text-light: var(--pearl-ivory);
+
+  --hairline: var(--limestone);
+  --hairline-interactive: var(--mushroom);
+  --hairline-light: rgba(247, 242, 234, 0.24);
+
+  --focus-ring: currentColor;
+
+  /* 03 — Typography */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", "Noto Sans Thai", sans-serif;
+  --font-thai: "Noto Sans Thai", sans-serif;
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+
+  --type-display-en: clamp(2.75rem, 5.2vw, 5rem);
+  --type-heading-en: clamp(2rem, 3.8vw, 3.5rem);
+  --type-subheading-en: clamp(1.375rem, 2vw, 1.875rem);
+
+  --type-display-th: clamp(2.15rem, 4vw, 3.75rem);
+  --type-heading-th: clamp(1.75rem, 3vw, 2.75rem);
+  --type-subheading-th: clamp(1.2rem, 1.8vw, 1.55rem);
+
+  --type-body: clamp(1rem, 1.1vw, 1.125rem);
+  --type-caption: 0.8125rem;
+  --type-input: 1rem;
+
+  /* 04 — Layout */
+  --container-max: 1512px;
+  --canvas-reference: 1920px;
+
+  --gutter: clamp(20px, 5vw, 96px);
+  --section-desktop: clamp(112px, 9vw, 160px);
+  --section-mobile: clamp(56px, 8vw, 80px);
+  --section-space: var(--section-desktop);
+
+  --grid-columns: 12;
+  --grid-gap: clamp(16px, 3vw, 48px);
+
+  --space-01: 4px;
+  --space-02: 8px;
+  --space-03: 12px;
+  --space-04: 16px;
+  --space-05: 24px;
+  --space-06: 32px;
+  --space-07: 48px;
+  --space-08: 64px;
+  --space-09: 80px;
+  --space-10: 112px;
+  --space-11: 160px;
+
+  /* 05 — Geometry */
+  --border-width: 1px;
+  --radius-image: 0;
+  --radius-field: 0;
+  --radius-card: 0;
+  --radius-control-round: 50%;
+
+  --touch-target: 44px;
+
+  --ratio-architecture: 4 / 5;
+  --ratio-material: 3 / 4;
+  --ratio-editorial: 4 / 3;
+  --ratio-film: 16 / 9;
+
+  /* 06 — Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --duration-hover: 220ms;
+  --duration-focus: 180ms;
+  --duration-transition: 500ms;
+  --duration-type-reveal: 500ms;
+  --duration-image-reveal: 800ms;
+  --duration-curtain: 1100ms;
+
+  --reveal-distance: 24px;
+  --parallax-distance: 32px;
+
+  /* 07 — Layer Management */
+  --z-content: 1;
+  --z-header: 100;
+  --z-controls: 110;
+  --z-overlay: 200;
+  --z-drawer: 300;
+  --z-dialog: 400;
+  --z-curtain: 500;
+}
+
+/* 08 — Light Surface */
+[data-surface="light"] {
+  --text-primary: var(--dark-walnut);
+  --text-secondary: var(--smoked-glass);
+  --text-muted: var(--smoked-glass);
+  --hairline: var(--limestone);
+  --hairline-interactive: var(--mushroom);
+
+  color: var(--text-primary);
+  background-color: var(--pearl-ivory);
+}
+
+/* 09 — Dark Surface */
+[data-surface="dark"] {
+  --text-primary: var(--pearl-ivory);
+  --text-secondary: var(--warm-ivory);
+  --text-muted: var(--limestone);
+  --hairline: var(--hairline-light);
+  --hairline-interactive: var(--soft-taupe);
+
+  color: var(--text-primary);
+  background-color: var(--dark-walnut);
+}
+
+/* 10 — Responsive Context */
+@media (max-width: 767px) {
+  :root {
+    --section-space: var(--section-mobile);
+    --grid-columns: 4;
+    --grid-gap: 16px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --grid-columns: 8;
+    --grid-gap: 24px;
+  }
+}
+
+/* 11 — Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-hover: 0ms;
+    --duration-focus: 0ms;
+    --duration-transition: 0ms;
+    --duration-type-reveal: 0ms;
+    --duration-image-reveal: 0ms;
+    --duration-curtain: 0ms;
+    --reveal-distance: 0px;
+    --parallax-distance: 0px;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
