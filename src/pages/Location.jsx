@@ -24,7 +24,7 @@ export default function Location() {
     : [
         { place: "Don Mueang Airport", value: "155 km" },
         { place: "Suvarnabhumi Airport", value: "179 km" },
-        { place: "Pak Chong shopping", value: "~20 min" },
+        { place: "Pak Chong town", value: "~20 min" },
         { place: "Bangkok Hospital Pak Chong", value: "25 min" },
         { place: "HomePro Khao Yai", value: "20 min" },
       ];
@@ -42,7 +42,7 @@ export default function Location() {
 
   return (
     <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="location-page">
-      {/* Restored Full-Width Landscape Hero matching EN 11 · Location@1x.png */}
+      {/* Full-Bleed Landscape Hero */}
       <FullBleedPhotoHero
         slotId="location.hero"
         image="/assets/estate-valley-sunset.jpg"
@@ -65,54 +65,76 @@ export default function Location() {
         testid="location-hero"
       />
 
-      {/* Restored Horizontal Editorial Descriptor Strip */}
+      {/* Horizontal Editorial Descriptor Strip */}
       <DescriptorStrip />
 
-      {/* Restored Two-Column Location Composition: Architectural Map (Left) + Distances & Address (Right) */}
+      {/* Velaa-Inspired Travelling to The Creston Hill: Monochrome Warm-Stone Map (Left) + 1px Divided Routes (Right) */}
       <section
         id="getting-here"
-        className="container-x py-20 md:py-28 lg:py-32"
+        className="container-x py-24 md:py-32 lg:py-36"
         data-testid="location-getting-here"
       >
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left: Interactive Muted Topographic Estate Map */}
+        <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-20">
+          {/* Left: Monochromatic Warm-Stone Interactive Estate Map */}
           <Reveal className="lg:col-span-6">
-            <EstateGoogleMap className="mt-0" heightClass="h-[420px] sm:h-[500px] lg:h-[540px]" />
-            <p className="mt-3 text-left font-editorial-sans text-[12px] leading-relaxed text-[#625D58]">
+            <div className="border border-[#D8D0C5] bg-[#EFE7DC]">
+              <EstateGoogleMap className="mt-0" heightClass="h-[440px] sm:h-[520px] lg:h-[580px]" />
+            </div>
+            <p className="mt-3.5 text-left font-editorial-sans text-[12px] leading-relaxed text-[#625D58]">
               {isThai
                 ? "แผนที่แสดงตำแหน่งโดยสังเขป — ไม่ได้ยึดตามมาตราส่วนจริง กรุณาใช้ Google Maps สำหรับการนำทางแบบเลี้ยวต่อเลี้ยว"
                 : "Illustrative regional map — not to scale. Use Google Maps for turn-by-turn navigation."}
             </p>
           </Reveal>
 
-          {/* Right: Getting Here + Travel Distances + Address + Hours + Google Maps */}
+          {/* Right: Travelling to The Creston Hill + 1px Hairline Travel Blocks */}
           <Reveal delay={0.08} className="text-left lg:col-span-6">
-            <div className="flex items-center gap-3.5">
-              <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
-              <p
-                className={`font-editorial-sans text-[#625D58] ${
-                  isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.22em]"
-                }`}
-              >
-                {isThai ? "การเดินทาง" : "GETTING HERE"}
-              </p>
-            </div>
+            <p
+              className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}
+            >
+              {isThai ? "การเดินทาง" : "GETTING HERE"}
+            </p>
 
             <h2
-              className={`mt-5 font-display font-light text-[#4A3B34] ${
+              className={`mt-4 font-display font-light text-[#4A3B34] ${
                 isThai
-                  ? "text-[clamp(30px,3.2vw,42px)] leading-[1.35] tracking-normal"
-                  : "text-[clamp(34px,3.6vw,46px)] leading-[1.12] tracking-[-0.01em]"
+                  ? "text-[clamp(32px,3.6vw,46px)] leading-[1.35] tracking-normal"
+                  : "text-[clamp(38px,4.4vw,58px)] leading-[1.06] tracking-[-0.01em]"
               }`}
             >
-              {isThai ? "สงบเป็นส่วนตัว แต่ไม่ไกลเกินเอื้อม" : "Quiet, Yet Within Reach."}
+              {isThai ? "การเดินทางสู่ เดอะ เครสตัน ฮิลล์" : <>Travelling to <em className="italic">The Creston Hill</em></>}
             </h2>
 
-            {/* Fine-lined Travel Distances List */}
-            <dl className="mt-8 divide-y divide-[#D8D0C5] border-y border-[#D8D0C5]" data-testid="location-distances-table">
+            {/* Structured Travel Notes separated by 1px Architectural Hairlines */}
+            <div className="mt-10 divide-y divide-[#D8D0C5] border-y border-[#D8D0C5]">
+              <div className="py-6">
+                <h3 className="font-display text-[24px] font-normal text-[#4A3B34]">
+                  {isThai ? "จากกรุงเทพฯ และสนามบิน" : "From Bangkok & Airports"}
+                </h3>
+                <p className="mt-2.5 max-w-[50ch] font-editorial-sans text-[14.5px] leading-[1.8] text-[#625D58]">
+                  {isThai
+                    ? "เดินทางจากกรุงเทพฯ ราว 2 ชั่วโมง — ห่างจากท่าอากาศยานดอนเมือง 155 กม. และท่าอากาศยานสุวรรณภูมิ 179 กม."
+                    : "Accessible north-east from Bangkok — 155 km from Don Mueang International Airport and 179 km from Suvarnabhumi International Airport."}
+                </p>
+              </div>
+
+              <div className="py-6">
+                <h3 className="font-display text-[24px] font-normal text-[#4A3B34]">
+                  {isThai ? "ปากช่อง และเชิงเขาใหญ่" : "Pak Chong & Khao Yai Foothills"}
+                </h3>
+                <p className="mt-2.5 max-w-[50ch] font-editorial-sans text-[14.5px] leading-[1.8] text-[#625D58]">
+                  {isThai
+                    ? "ตั้งอยู่ในตำบลหมูสี ใกล้อุทยานแห่งชาติเขาใหญ่ ขับรถเข้าตัวเมืองปากช่องหรือโฮมโปร เขาใหญ่ ราว 20 นาที และโรงพยาบาลกรุงเทพปากช่อง 25 นาที"
+                    : "Situated in Mu Si near Khao Yai National Park, within ~20 minutes of Pak Chong town, 20 minutes of HomePro Khao Yai, and 25 minutes of Bangkok Hospital Pak Chong."}
+                </p>
+              </div>
+            </div>
+
+            {/* Verified Travel Distances Table */}
+            <dl className="mt-8 divide-y divide-[#D8D0C5] border-b border-[#D8D0C5]" data-testid="location-distances-table">
               {distances.map((row) => (
-                <div key={row.place} className="flex items-baseline justify-between gap-4 py-4">
-                  <dt className="font-editorial-sans text-[15px] font-normal text-[#4A3B34]">
+                <div key={row.place} className="flex items-baseline justify-between gap-4 py-3.5">
+                  <dt className="font-editorial-sans text-[14.5px] font-normal text-[#4A3B34]">
                     {row.place}
                   </dt>
                   <dd className="shrink-0 font-display text-[19px] font-normal text-[#4A3B34] tabular-nums">
@@ -123,7 +145,7 @@ export default function Location() {
             </dl>
 
             {/* Address & Authorised Opening Hours */}
-            <dl className="mt-8 divide-y divide-[#D8D0C5] border-b border-[#D8D0C5]">
+            <dl className="mt-6 divide-y divide-[#D8D0C5] border-b border-[#D8D0C5]">
               <div className="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline">
                 <dt
                   className={`font-editorial-sans text-[#625D58] sm:col-span-3 ${
@@ -155,13 +177,10 @@ export default function Location() {
                 href={CONTACT.googleMaps}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#D8D0C5] bg-transparent px-7 py-3 font-editorial-sans text-[#4A3B34] transition-colors duration-200 hover:border-[#4A3B34] hover:bg-[#4A3B34] hover:text-[#F7F2EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4 ${
-                  isThai ? "text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
-                }`}
-                data-testid="location-google-maps-cta"
+                className="link-line inline-flex items-center gap-2"
+                data-testid="location-open-google-maps"
               >
-                <span>{isThai ? "เปิดใน Google Maps" : "OPEN IN GOOGLE MAPS"}</span>
-                <span aria-hidden="true">↗</span>
+                <span>{isThai ? "เปิดใน Google Maps ↗" : "OPEN IN GOOGLE MAPS ↗"}</span>
               </a>
             </div>
           </Reveal>

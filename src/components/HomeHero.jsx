@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { ArrowDown, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
-import { Lines } from "@/components/motion";
 import { EDITORIAL_EASE } from "@/lib/editorialMotion";
 
 const HERO_POSTER = "/media/hero-valley.jpg?v=5";
@@ -14,7 +13,7 @@ const HERO_VIDEO_MP4 = "/media/hero-valley.mp4?v=5";
 const LOOP_CROSSFADE_THRESHOLD_SECONDS = 0.6;
 const FADE_IN_MS = 400;
 const FADE_OUT_MS = 600;
-const HERO_TEXT_SHADOW = { textShadow: "0 1px 12px rgba(0,0,0,0.25)" };
+const HERO_TEXT_SHADOW = { textShadow: "0 2px 20px rgba(24,16,12,0.34)" };
 
 function detectShouldUseVideo() {
   if (typeof window === "undefined") return false;
@@ -39,7 +38,7 @@ export default function HomeHero() {
     kind: "video",
     src: HERO_VIDEO_MP4,
     poster: HERO_POSTER,
-    objectPosition: "50% 40%",
+    objectPosition: "50% 42%",
   });
   const hasHeroMedia = !heroMedia.empty && Boolean(heroMedia.src);
   const heroIsVideo = hasHeroMedia && heroMedia.kind === "video";
@@ -56,10 +55,10 @@ export default function HomeHero() {
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, -40]);
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.18]);
+  const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
+  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -32]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.22]);
 
   const [allowVideo, setAllowVideo] = useState(() => detectShouldUseVideo());
   const [paused, setPaused] = useState(false);
@@ -71,26 +70,18 @@ export default function HomeHero() {
     const update = () => {
       const next = detectShouldUseVideo();
       setAllowVideo(next);
-      if (!next) {
-        setPosterOpaque(true);
-      }
+      if (!next) setPosterOpaque(true);
     };
 
     update();
     window.addEventListener("resize", update, { passive: true });
     const mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-    if (mq && mq.addEventListener) {
-      mq.addEventListener("change", update);
-    }
+    if (mq && mq.addEventListener) mq.addEventListener("change", update);
 
     return () => {
       window.removeEventListener("resize", update);
-      if (mq && mq.removeEventListener) {
-        mq.removeEventListener("change", update);
-      }
-      if (loopTimerRef.current) {
-        window.clearTimeout(loopTimerRef.current);
-      }
+      if (mq && mq.removeEventListener) mq.removeEventListener("change", update);
+      if (loopTimerRef.current) window.clearTimeout(loopTimerRef.current);
     };
   }, []);
 
@@ -98,14 +89,10 @@ export default function HomeHero() {
     const video = videoRef.current;
     if (!video || loopingRef.current) return;
     loopingRef.current = true;
-
-    // Fade overlaid poster to opacity 1 over 400ms to conceal the shot seam.
     setPosterDurationMs(FADE_IN_MS);
     setPosterOpaque(true);
 
-    if (loopTimerRef.current) {
-      window.clearTimeout(loopTimerRef.current);
-    }
+    if (loopTimerRef.current) window.clearTimeout(loopTimerRef.current);
 
     loopTimerRef.current = window.setTimeout(() => {
       const el = videoRef.current;
@@ -116,7 +103,7 @@ export default function HomeHero() {
       try {
         el.currentTime = 0;
       } catch {
-        // Ignore seek errors if metadata is resetting.
+        // Ignore seek errors while resetting metadata.
       }
       const playResult = el.play();
       const finishFadeOut = () => {
@@ -168,11 +155,11 @@ export default function HomeHero() {
   return (
     <section
       ref={heroRef}
-      className="relative flex min-h-[max(680px,100svh)] w-full items-end overflow-hidden bg-[#4A3B34] pt-[var(--header-h,85px)] md:items-center"
+      className="relative flex min-h-[max(680px,100svh)] w-full flex-col justify-between overflow-hidden bg-[#4A3B34] pt-[calc(var(--header-h,85px)+24px)]"
       data-cursor-theme="dark"
       data-testid="home-hero"
     >
-      {/* Background Video & Poster with Bvlgari-inspired scroll-away depth parallax */}
+      {/* Full-Bleed Architectural Valley Film & Poster with subtle depth parallax */}
       <motion.div
         className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
         style={reduce ? undefined : { y: mediaY, scale: mediaScale }}
@@ -201,7 +188,6 @@ export default function HomeHero() {
           </video>
         )}
 
-        {/* Overlaid poster image or static hero photograph (falls back gracefully to Dark Walnut text-only hero when empty) */}
         {hasHeroMedia && heroPosterSrc && (
           <img
             src={heroPosterSrc}
@@ -226,39 +212,33 @@ export default function HomeHero() {
       </motion.div>
       <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
 
-      {/* Independent lower-left headline readability scrim — strictly below the transparent header band */}
+      {/* Restrained Atmospheric Readability Scrim (STILL / FORM × Velaa clarity) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 68% 68% at 0% 66%, rgba(74,59,52,0.82) 0%, rgba(74,59,52,0.52) 44%, rgba(74,59,52,0) 74%)",
+            "linear-gradient(180deg, rgba(42,31,26,0.48) 0%, rgba(42,31,26,0.16) 36%, rgba(42,31,26,0.22) 68%, rgba(42,31,26,0.72) 100%), radial-gradient(ellipse 64% 62% at 14% 34%, rgba(42,31,26,0.52) 0%, rgba(42,31,26,0) 70%)",
         }}
       />
 
-      {/* Foreground Content aligned strictly to the nav HOME left edge */}
+      {/* Top-Left Editorial Display Headline (Roman + Italic Serif) + Restrained Text Links */}
       <motion.div
         style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}
-        className="relative z-10 mx-auto w-full max-w-[1440px] pb-[max(6.5rem,13svh)] pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] pt-14 will-change-transform sm:px-8 md:pb-20 md:pt-16 lg:px-5 xl:px-12"
+        className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pt-6 will-change-transform sm:px-8 md:pt-12 lg:px-10 xl:px-12"
       >
-        <div className="max-w-[580px] text-left">
+        <div className="max-w-[760px] text-left">
           <motion.div
             className="flex items-center gap-3.5"
-            initial={reduce ? false : { opacity: 0, y: 12 }}
+            initial={reduce ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE, delay: 0.08 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.55, ease: EDITORIAL_EASE, delay: 0.06 }}
           >
-            <motion.span
-              aria-hidden="true"
-              initial={reduce ? false : { scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE, delay: 0.1 }}
-              className="block h-px w-8 shrink-0 origin-left bg-[#C4AD8A]"
-            />
+            <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
             <p
               style={HERO_TEXT_SHADOW}
-              className={`font-editorial-sans text-[11.5px] font-medium text-[#F5F0E3] ${
-                isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.22em]"
+              className={`font-editorial-sans text-[11px] font-medium text-[#F7F3E8] ${
+                isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.24em]"
               }`}
               data-testid="home-hero-eyebrow"
             >
@@ -266,135 +246,129 @@ export default function HomeHero() {
             </p>
           </motion.div>
 
-          <h1
+          <motion.h1
+            initial={reduce ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.6, ease: EDITORIAL_EASE, delay: 0.14 }}
             style={HERO_TEXT_SHADOW}
-            className={`mt-5 font-display font-light text-[#F5F0E3] ${
+            className={`mt-5 font-display font-light text-[#F7F3E8] ${
               isThai
-                ? "text-[clamp(28px,3.8vw,50px)] leading-[1.45] tracking-normal"
-                : "text-[clamp(34px,4.4vw,62px)] leading-[1.08] tracking-[-0.015em]"
+                ? "text-[clamp(34px,4.8vw,64px)] leading-[1.32] tracking-normal"
+                : "text-[clamp(48px,7vw,104px)] leading-[0.98] tracking-[-0.015em]"
             }`}
             data-testid="home-hero-heading"
           >
-            <Lines lines={hero.lines} delay={0.14} />
-          </h1>
+            {isThai ? (
+              <>
+                <span className="block">บางสถานที่</span>
+                <span className="block text-[#EFE7DC]">ต้องให้เวลา</span>
+              </>
+            ) : (
+              <>
+                <span className="block">Some Places,</span>
+                <em className="block font-light italic">Take Time.</em>
+              </>
+            )}
+          </motion.h1>
 
-          <motion.p
-            initial={reduce ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={reduce ? { duration: 0 } : { duration: 1.0, ease: EDITORIAL_EASE, delay: 0.34 }}
-            style={{ textShadow: "0 1px 14px rgba(18,14,10,0.45)" }}
-            className={`mt-6 max-w-[52ch] text-[17px] font-normal leading-[1.72] text-[#FFFFFF] sm:text-[18px] ${
-              isThai ? "font-editorial-sans tracking-normal" : "font-editorial-sans"
-            }`}
-            data-testid="home-hero-lead"
-          >
-            {hero.lead}
-          </motion.p>
-
-          {/* V3 Primary CTA (ดูรายละเอียด → / #vision) + Secondary Button (นัดหมายเข้าชม → /enquiry?interest=viewing) */}
+          {/* STILL / FORM Restrained Underlined Text CTAs */}
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: 16 }}
+            initial={reduce ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={reduce ? { duration: 0 } : { duration: 0.95, ease: EDITORIAL_EASE, delay: 0.46 }}
-            className="mt-9 flex flex-wrap items-center gap-3.5"
+            transition={reduce ? { duration: 0 } : { duration: 0.55, ease: EDITORIAL_EASE, delay: 0.28 }}
+            className="mt-8 flex flex-wrap items-center gap-x-9 gap-y-4"
           >
             <a
               href="#vision"
-              className={`inline-flex min-h-[50px] min-w-[200px] items-center justify-center border border-[#4A3B34] bg-[#4A3B34] px-9 font-editorial-sans text-[12px] font-medium text-[#F7F2EA] transition-[background-color,border-color,transform] duration-300 ease-estate hover:-translate-y-[1.5px] hover:border-[#5D4B43] hover:bg-[#5D4B43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F7F2EA] focus-visible:outline-offset-4 ${
-                isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.15em]"
+              className={`group inline-flex min-h-[44px] items-center gap-2.5 border-b border-[#F7F3E8]/75 pb-1.5 font-editorial-sans text-[11.5px] font-medium text-[#F7F3E8] transition-all duration-200 hover:border-[#F7F3E8] hover:text-[#EFE7DC] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F7F3E8] focus-visible:outline-offset-4 ${
+                isThai ? "text-[14px] tracking-normal" : "uppercase tracking-[0.2em]"
               }`}
               data-testid="home-hero-primary"
             >
-              <span>{hero.primary}</span>
+              <span>{isThai ? "สำรวจผืนดิน" : "EXPLORE THE LAND"}</span>
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
             </a>
             <Link
               to={to("/enquiry?interest=viewing")}
-              className={`inline-flex min-h-[50px] items-center justify-center border border-[#F5F0E3] bg-transparent px-7 font-editorial-sans text-[12px] font-medium text-[#F5F0E3] transition-all duration-300 ease-estate hover:-translate-y-[1.5px] hover:bg-[#F5F0E3] hover:text-[#4A3B34] ${
-                isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.15em]"
+              className={`group inline-flex min-h-[44px] items-center gap-2.5 border-b border-[#F7F3E8]/45 pb-1.5 font-editorial-sans text-[11.5px] font-medium text-[#F7F3E8]/90 transition-all duration-200 hover:border-[#F7F3E8] hover:text-[#F7F3E8] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F7F3E8] focus-visible:outline-offset-4 ${
+                isThai ? "text-[14px] tracking-normal" : "uppercase tracking-[0.2em]"
               }`}
               data-testid="home-hero-secondary"
             >
-              <span>{hero.secondary}</span>
+              <span>{isThai ? "นัดหมายเข้าชมส่วนตัว" : "ARRANGE A PRIVATE VIEWING"}</span>
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
             </Link>
           </motion.div>
         </div>
       </motion.div>
 
-      {/* Quiet Right-Edge Vertical Hairline Micro-Label (WV Private Monograph Style) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-10 top-1/2 z-10 hidden -translate-y-1/2 items-stretch gap-4 lg:flex xl:right-14"
-      >
-        <span className="w-px bg-[#F5F0E3]/40" />
+      {/* Bottom Composition: STILL/FORM Horizon Metadata Bar + Poetic Lead + Azimute Controls */}
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-10 sm:px-8 lg:px-10 xl:px-12">
         <div
-          style={HERO_TEXT_SHADOW}
-          className={`flex flex-col justify-center gap-2.5 font-editorial-sans text-[10.5px] font-medium text-[#F5F0E3]/90 ${
-            isThai ? "tracking-[0.04em]" : "uppercase tracking-[0.24em]"
+          className={`hidden grid-cols-4 border-y border-[#F7F3E8]/25 py-3.5 font-editorial-sans text-[10.5px] font-medium text-[#F7F3E8]/90 md:grid ${
+            isThai ? "text-[12.5px] tracking-normal" : "uppercase tracking-[0.22em]"
           }`}
         >
-          <span>{isThai ? "ผืนดิน" : "LAND"}</span>
-          <span>{isThai ? "หุบเขา" : "VALLEY"}</span>
-          <span>{isThai ? "สถาปัตยกรรม" : "ARCHITECTURE"}</span>
+          <span>{isThai ? "หุบเขาเขาใหญ่" : "KHAO YAI VALLEY"}</span>
+          <span className="text-center">{isThai ? "ที่ดินส่วนบุคคล" : "LAND COLLECTION"}</span>
+          <span className="text-center">AMERICAN CONTEMPORARY</span>
+          <span className="text-right">{isThai ? "นัดหมายส่วนตัว" : "BY APPOINTMENT"}</span>
         </div>
-      </div>
 
-      {/* Bottom Caption & Translucent Dark Glass Video Control Group */}
-      <div className="absolute bottom-[max(1.75rem,env(safe-area-inset-bottom))] left-[max(1.5rem,env(safe-area-inset-left))] z-10 flex flex-col items-start gap-2.5 sm:left-8 md:left-auto md:right-8 md:items-end xl:right-12">
-        <p
-          className={`hidden border border-[#F5F0E3]/50 bg-[#1E1612]/25 px-3 py-1 font-editorial-sans text-[11px] font-medium text-[#F5F0E3] backdrop-blur-[8px] md:block ${
-            isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.2em]"
-          }`}
-          data-testid="home-hero-caption"
-        >
-          {hero.caption}
-        </p>
-
-        {allowVideo && (
-          <div
-            role="group"
-            aria-label={isThai ? "ควบคุมวิดีโอ" : "Video controls"}
-            className="inline-flex items-center gap-1 border border-[#F5F0E3]/50 bg-[#1E1612]/25 p-1 text-[#F5F0E3] backdrop-blur-[8px]"
+        <div className="mt-6 grid grid-cols-1 items-end gap-5 md:grid-cols-12">
+          <p
+            style={HERO_TEXT_SHADOW}
+            className={`font-editorial-sans text-[14.5px] leading-[1.7] text-[#F7F3E8]/92 md:col-span-6 md:col-start-4 md:text-center ${
+              isThai ? "tracking-normal" : ""
+            }`}
+            data-testid="home-hero-lead"
           >
-            <button
-              type="button"
-              onClick={togglePlayback}
-              aria-label={
-                paused
-                  ? isThai ? "เล่น — วิดีโอพื้นหลัง" : "Play background video"
-                  : isThai ? "หยุด — วิดีโอพื้นหลัง" : "Pause background video"
-              }
-              aria-pressed={paused}
-              data-testid="hero-video-toggle"
-              className="inline-flex h-10 items-center gap-2 px-3 font-editorial-sans text-[11px] font-medium uppercase tracking-[0.14em] text-[#F5F0E3] transition-colors duration-300 hover:bg-[#F5F0E3]/15 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F5F0E3]"
+            {isThai
+              ? "ผืนดินในหุบเขาเงียบสงบของเขาใหญ่ ที่คุมภาพรวมด้วยสถาปัตยกรรม American Contemporary และพื้นที่ว่างที่ให้ธรรมชาติเป็นพระเอก"
+              : "Secluded valley land in Khao Yai — unified by American Contemporary architecture and the quiet room to build at your own pace."}
+          </p>
+
+          <div className="flex items-center gap-2.5 md:col-span-3 md:justify-end">
+            <a
+              href="#vision"
+              aria-label={isThai ? "เลื่อนลงเพื่อดูเนื้อหา" : "Scroll to explore"}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F7F3E8]/45 bg-[#1E1612]/25 text-[#F7F3E8] backdrop-blur-[8px] transition-colors duration-200 hover:bg-[#F7F3E8] hover:text-[#4A3B34]"
             >
-              {paused ? (
-                <Play className="h-3.5 w-3.5" aria-hidden="true" />
-              ) : (
-                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-              <span>{paused ? (isThai ? "เล่น" : "PLAY") : isThai ? "หยุด" : "PAUSE"}</span>
-            </button>
-            <button
-              type="button"
-              onClick={toggleMute}
-              aria-label={
-                muted
-                  ? isThai ? "เปิดเสียง — วิดีโอพื้นหลัง" : "Unmute background video"
-                  : isThai ? "ปิดเสียง — วิดีโอพื้นหลัง" : "Mute background video"
-              }
-              aria-pressed={!muted}
-              data-testid="hero-video-mute"
-              className="inline-flex h-10 items-center gap-2 px-3 font-editorial-sans text-[11px] font-medium uppercase tracking-[0.14em] text-[#F5F0E3] transition-colors duration-300 hover:bg-[#F5F0E3]/15 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F5F0E3]"
-            >
-              {muted ? (
-                <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
-              ) : (
-                <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-              <span>{muted ? (isThai ? "เปิดเสียง" : "UNMUTE") : isThai ? "ปิดเสียง" : "MUTE"}</span>
-            </button>
+              <ArrowDown className="h-4 w-4" strokeWidth={1.4} aria-hidden="true" />
+            </a>
+
+            {allowVideo && (
+              <div
+                role="group"
+                aria-label={isThai ? "ควบคุมวิดีโอ" : "Video controls"}
+                className="inline-flex items-center gap-1 border border-[#F7F3E8]/40 bg-[#1E1612]/30 p-1 text-[#F7F3E8] backdrop-blur-[8px]"
+              >
+                <button
+                  type="button"
+                  onClick={togglePlayback}
+                  aria-label={paused ? (isThai ? "เล่นวิดีโอ" : "Play background video") : (isThai ? "หยุดวิดีโอ" : "Pause background video")}
+                  aria-pressed={paused}
+                  data-testid="hero-video-toggle"
+                  className="inline-flex h-8 items-center gap-1.5 px-2.5 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#F7F3E8] transition-colors duration-200 hover:bg-[#F7F3E8]/15"
+                >
+                  {paused ? <Play className="h-3 w-3" aria-hidden="true" /> : <Pause className="h-3 w-3" aria-hidden="true" />}
+                  <span className={isThai ? "normal-case tracking-normal" : ""}>{paused ? (isThai ? "เล่น" : "PLAY") : isThai ? "หยุด" : "PAUSE"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  aria-label={muted ? (isThai ? "เปิดเสียง" : "Unmute background video") : (isThai ? "ปิดเสียง" : "Mute background video")}
+                  aria-pressed={!muted}
+                  data-testid="hero-video-mute"
+                  className="inline-flex h-8 items-center gap-1.5 px-2.5 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#F7F3E8] transition-colors duration-200 hover:bg-[#F7F3E8]/15"
+                >
+                  {muted ? <VolumeX className="h-3 w-3" aria-hidden="true" /> : <Volume2 className="h-3 w-3" aria-hidden="true" />}
+                  <span className={isThai ? "normal-case tracking-normal" : ""}>{muted ? (isThai ? "เสียง" : "SOUND") : isThai ? "ปิดเสียง" : "MUTE"}</span>
+                </button>
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

@@ -5,6 +5,7 @@ import usePageMeta from "@/hooks/usePageMeta";
 import EnquiryForm, { normalizeInterest } from "@/components/EnquiryForm";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import Img from "@/components/Img";
+import { Reveal } from "@/components/motion";
 import { CONTACT } from "@/data/estate";
 
 export default function Enquiry() {
@@ -23,7 +24,7 @@ export default function Enquiry() {
   const foyerMedia = resolveSlot("enquiry.hero.foyer", lang, {
     src: "/assets/creston-iv-foyer.jpg",
     alt: foyerAlt,
-    objectPosition: "58% 50%",
+    objectPosition: "58% 45%",
   });
   const hasFoyer = !foyerMedia.empty && Boolean(foyerMedia.src);
 
@@ -39,99 +40,126 @@ export default function Enquiry() {
   ];
 
   return (
-    <div className="bg-[#F7F2EA]" data-testid="enquiry-page">
-      {/* Full-Bleed Soft-Wash Split flowing behind the transparent header at scrollY = 0 */}
-      <section className="relative overflow-hidden bg-[#F7F2EA]" data-testid="contact-enquiry">
-        {/* Desktop Background Photograph (right 65%) with Soft Ivory Wash into Form Column */}
-        {hasFoyer && (
+    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="enquiry-page">
+      {/* Architectural Foyer Panoramic Header */}
+      {hasFoyer && (
+        <div className="relative h-[42svh] min-h-[300px] w-full overflow-hidden bg-[#4A3B34]">
+          <Img
+            src={foyerMedia.src}
+            alt={foyerMedia.alt || foyerAlt}
+            priority
+            sizes="100vw"
+            style={buildCropStyle(foyerMedia)}
+            className="h-full w-full object-cover"
+          />
           <div
-            className="pointer-events-none absolute inset-y-0 left-[32%] right-0 hidden overflow-hidden lg:block"
             aria-hidden="true"
-          >
-            <Img
-              src={foyerMedia.src}
-              alt={foyerMedia.alt || foyerAlt}
-              priority
-              sizes="68vw"
-              style={buildCropStyle(foyerMedia)}
-              className="h-full w-full object-cover"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(90deg, #F7F2EA 0%, rgba(247,242,234,0.92) 14%, rgba(247,242,234,0.48) 30%, rgba(247,242,234,0) 50%)",
-              }}
-            />
-          </div>
-        )}
-        <VisualSlotBadge slotId="enquiry.hero.foyer" empty={!hasFoyer} position="bottom-right" />
-
-        {/* Left Copy + Form Column */}
-        <div className="container-editorial relative z-10 pb-14 pt-[124px] text-left lg:pb-20 lg:pt-[144px]">
-          <div className="w-full max-w-[500px]" data-testid="contact-hero">
-            <div className="flex items-center gap-3.5">
-              <p className={isThai ? "v4-meta-th" : "v4-meta-en"}>
-                {c.hero.eyebrow}
-              </p>
-              <span aria-hidden="true" className="block h-px w-10 bg-[#C4AD8A]" />
-            </div>
-
-            <h1
-              className={`mt-6 font-display font-normal text-[#4A3B34] ${
-                isThai
-                  ? "text-[clamp(34px,4.2vw,52px)] leading-[1.35] tracking-normal"
-                  : "text-[clamp(42px,4.4vw,58px)] leading-[1.04] tracking-[-0.005em]"
-              }`}
-            >
-              {c.hero.lines.map((line, i) => (
-                <span key={i} className="block">
-                  {line}
-                </span>
-              ))}
-            </h1>
-
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(42,31,26,0.52) 0%, rgba(42,31,26,0.18) 55%, rgba(42,31,26,0.62) 100%)",
+            }}
+          />
+          <div className="container-x absolute inset-x-0 bottom-8 z-10 text-left md:bottom-12">
             <p
-              className={`mt-5 max-w-[40ch] text-[#4A3B34]/85 ${
-                isThai
-                  ? "font-editorial-sans text-[16px] leading-[1.75]"
-                  : "font-display text-[20px] leading-[1.5]"
+              className={`font-editorial-sans text-[11px] font-medium text-[#F7F3E8]/90 ${
+                isThai ? "text-[13px] tracking-normal" : "uppercase tracking-[0.24em]"
               }`}
             >
-              {c.form.lead}
+              {c.hero.eyebrow}
             </p>
+            <h1
+              className={`mt-3 font-display font-light text-[#F7F3E8] ${
+                isThai
+                  ? "text-[clamp(34px,4.5vw,56px)] leading-[1.3] tracking-normal"
+                  : "text-[clamp(44px,5.8vw,84px)] leading-[0.98] tracking-[-0.015em]"
+              }`}
+              data-testid="contact-hero"
+            >
+              {isThai ? "ติดต่อและนัดหมายเข้าชม" : "Contact"}
+            </h1>
+          </div>
+          <VisualSlotBadge slotId="enquiry.hero.foyer" empty={!hasFoyer} position="bottom-right" />
+        </div>
+      )}
 
-            <div className="mt-9">
-              <EnquiryForm initialInterest={initialInterest} />
-            </div>
+      {/* Velaa-Inspired Two-Column Contact & Underline-Only Form */}
+      <section className="bg-[#F7F2EA] py-20 md:py-28 lg:py-32" data-testid="contact-enquiry">
+        <div className="container-x">
+          <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-20">
+            {/* Left Column: Get in touch + Verified Direct Contact */}
+            <Reveal className="text-left lg:col-span-5" data-testid="contact-details-column">
+              <h2
+                className={`font-display font-light text-[#4A3B34] ${
+                  isThai
+                    ? "text-[clamp(30px,3.2vw,42px)] leading-[1.35] tracking-normal"
+                    : "text-[clamp(38px,4.2vw,58px)] leading-[1.06]"
+                }`}
+              >
+                {isThai ? "พูดคุยกับทีมโครงการ" : "Get in touch"}
+              </h2>
+              <p className="mt-5 max-w-[38ch] font-editorial-sans text-[15px] leading-[1.8] text-[#625D58]">
+                {c.form.lead}
+              </p>
+
+              <dl className="mt-12 space-y-8 border-t border-[#D8D0C5] pt-10">
+                {details.map((d) => (
+                  <div key={d.label} className="text-left" data-testid={d.testid}>
+                    <dt
+                      className={`font-editorial-sans text-[12px] font-medium text-[#625D58] ${
+                        isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"
+                      }`}
+                    >
+                      {d.label}
+                    </dt>
+                    <dd className="mt-2 font-editorial-sans text-[15.5px] leading-relaxed text-[#4A3B34]">
+                      {d.href ? (
+                        <a
+                          href={d.href}
+                          target={d.external ? "_blank" : undefined}
+                          rel={d.external ? "noopener noreferrer" : undefined}
+                          className="inline-block border-b border-transparent pb-0.5 transition-colors duration-200 hover:border-[#4A3B34]"
+                        >
+                          {d.value}
+                        </a>
+                      ) : (
+                        d.value
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+
+            {/* Right Column: We are here for you + Thin Underline-Only EnquiryForm */}
+            <Reveal delay={0.08} className="text-left lg:col-span-7">
+              <h2
+                className={`font-display font-light text-[#4A3B34] ${
+                  isThai
+                    ? "text-[clamp(30px,3.2vw,42px)] leading-[1.35] tracking-normal"
+                    : "text-[clamp(38px,4.2vw,58px)] leading-[1.06]"
+                }`}
+              >
+                {isThai ? "ฝากข้อความเพื่อให้นัดหมาย" : "We are here for you"}
+              </h2>
+              <div className="mt-10">
+                <EnquiryForm initialInterest={initialInterest} />
+              </div>
+            </Reveal>
           </div>
         </div>
-
-        {/* Mobile / Tablet Photograph below Form */}
-        {hasFoyer && (
-          <div className="relative h-[340px] w-full overflow-hidden bg-[#4A3B34] sm:h-[420px] lg:hidden">
-            <Img
-              src={foyerMedia.src}
-              alt={foyerMedia.alt || foyerAlt}
-              priority
-              sizes="100vw"
-              style={buildCropStyle(foyerMedia)}
-              className="h-full w-full object-cover object-center"
-            />
-          </div>
-        )}
       </section>
 
-      {/* Visit Cards: I · II · III (Cormorant espresso 60%, pure architectural neutral hairlines, 1px espresso-12% top & inner dividers, no outer side borders) */}
-      <section className="border-t border-[#4A3B34]/12 bg-[#F7F2EA]" data-testid="enquiry-pillars">
+      {/* Visit Pillars: I · II · III */}
+      <section className="border-t border-[#D8D0C5] bg-[#EFE7DC]" data-testid="enquiry-pillars">
         <div className="container-x">
           <div className="grid grid-cols-1 md:grid-cols-3 md:gap-6">
             {c.pillars.map((pillar, i) => (
               <div
                 key={pillar.title}
-                className={`flex h-full flex-col py-10 text-left md:py-14 ${
+                className={`flex h-full flex-col py-12 text-left md:py-16 ${
                   i > 0
-                    ? "border-t border-[#4A3B34]/12 md:border-l md:border-t-0 md:pl-10"
+                    ? "border-t border-[#D8D0C5] md:border-l md:border-t-0 md:pl-10"
                     : ""
                 } ${i < c.pillars.length - 1 ? "md:pr-10" : ""}`}
               >
@@ -141,45 +169,12 @@ export default function Enquiry() {
                 <h2 className="mt-4 font-display text-[26px] font-normal leading-[1.2] text-[#4A3B34]">
                   {pillar.title}
                 </h2>
-                <p className="mt-3 max-w-[36ch] font-editorial-sans text-[15px] leading-[1.7] text-[#4A3B34]/80">
+                <p className="mt-3 max-w-[36ch] font-editorial-sans text-[15px] leading-[1.7] text-[#625D58]">
                   {pillar.text}
                 </p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Direct Estate Contact Strip (Confirmed Phone, Email & Address — pure architectural neutral hairlines) */}
-      <section className="border-t border-[#4A3B34]/12 bg-[#F7F2EA] py-12" data-testid="contact-details-column">
-        <div className="container-x">
-          <dl className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4 md:gap-8">
-            {details.map((d) => (
-              <div key={d.label} className="text-left" data-testid={d.testid}>
-                <dt
-                  className={`font-editorial-sans text-[14px] font-medium text-[#625D58] ${
-                    isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"
-                  }`}
-                >
-                  {d.label}
-                </dt>
-                <dd className="mt-2 text-[15px] leading-relaxed text-[#4A3B34] tabular-nums">
-                  {d.href ? (
-                    <a
-                      href={d.href}
-                      target={d.external ? "_blank" : undefined}
-                      rel={d.external ? "noopener noreferrer" : undefined}
-                      className="font-display text-[21px] font-normal transition-opacity duration-200 hover:opacity-75"
-                    >
-                      {d.value}
-                    </a>
-                  ) : (
-                    d.value
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
     </div>

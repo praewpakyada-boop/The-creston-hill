@@ -3,7 +3,6 @@ import "@/assets/cursor/creston-cursor.css";
 import { Suspense, lazy, useEffect, useLayoutEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useParams, Navigate } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
-import Lenis from "lenis";
 import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
 import { CookieConsentProvider } from "@/context/CookieConsentContext";
 import { MediaProvider } from "@/context/MediaContext";
@@ -17,7 +16,7 @@ import PageLoader from "@/components/PageLoader";
 import Preloader from "@/components/Preloader";
 import SitePasswordGate from "@/components/SitePasswordGate";
 import { Toaster } from "@/components/ui/sonner";
-import { scrollToHashTarget, scrollToTopImmediate, setLenis } from "@/lib/scroll";
+import { scrollToHashTarget, scrollToTopImmediate } from "@/lib/scroll";
 import { MOVED } from "@/data/nav";
 import { isJournalLive } from "@/data/journal";
 
@@ -137,27 +136,7 @@ function App() {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    // Weighted silk-inertia scroll on fine-pointer desktop (Bvlgari Residences–inspired pacing).
-    // Let iOS/touch devices keep native inertial scrolling.
-    if (window.matchMedia("(pointer: coarse)").matches) return undefined;
-    const lenis = new Lenis({
-      lerp: 0.068,
-      wheelMultiplier: 0.85,
-      smoothWheel: true,
-    });
-    setLenis(lenis);
-    let raf;
-    const loop = (time) => {
-      lenis.raf(time);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(raf);
-      setLenis(null);
-      lenis.destroy();
-    };
+    // Candidate C Motion Standard: Native scroll only (no scroll hijacking).
   }, []);
 
   return (
