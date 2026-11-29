@@ -1,18 +1,19 @@
+/* Strictly 9 Approved Corporate Architectural Neutrals (Master CI Standard) */
 .root {
-  --tch-ivory: #F7F2EA;
-  --tch-parchment: #F1ECE4;
-  --tch-limestone: #ECE6DC;
-  --tch-mist: #D8D0C5;
-  --tch-champagne: #C4AD8A;
-  --tch-taupe: #7D746D;
-  --tch-bronze: #6B5B4E;
-  --tch-walnut: #4A3B34;
-  --tch-ink: #3B322C;
+  --ci-pearl-ivory: #F7F2EA;
+  --ci-warm-ivory: #EFE7DC;
+  --ci-limestone: #D8D0C5;
+  --ci-champagne: #C4AD8A;
+  --ci-soft-taupe: #A49386;
+  --ci-mushroom: #81736A;
+  --ci-smoked-glass: #625D58;
+  --ci-warm-walnut: #5D4B43;
+  --ci-dark-walnut: #4A3B34;
 
   position: relative;
   width: 100%;
-  background-color: var(--tch-ivory);
-  color: var(--tch-ink);
+  background-color: var(--ci-pearl-ivory);
+  color: var(--ci-dark-walnut);
   overflow-x: clip;
 }
 
@@ -21,7 +22,7 @@
   position: fixed;
   inset: 0;
   z-index: 120;
-  background-color: var(--tch-ivory);
+  background-color: var(--ci-pearl-ivory);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
@@ -37,7 +38,7 @@
   position: relative;
   width: 100%;
   height: 580vh;
-  background-color: var(--tch-ivory);
+  background-color: var(--ci-pearl-ivory);
 }
 
 .stickyStage {
@@ -46,7 +47,7 @@
   width: 100%;
   height: 100vh;
   overflow: hidden;
-  background-color: var(--tch-ivory);
+  background-color: var(--ci-pearl-ivory);
 }
 
 /* Minimal Top Whisper Bar */
@@ -98,28 +99,35 @@
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--tch-walnut);
+  color: var(--ci-dark-walnut);
   text-decoration: none;
   position: relative;
   transition: color 0.25s ease;
 }
 
+.whisperBtnThai,
+.whisperLinkThai {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13px;
+}
+
 .whisperBtn:hover,
 .whisperLink:hover {
-  color: var(--tch-bronze);
+  color: var(--ci-warm-walnut);
 }
 
 .soundDot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--tch-mist);
+  background-color: var(--ci-limestone);
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .soundDotOn {
-  background-color: var(--tch-bronze);
-  box-shadow: 0 0 0 4px rgba(196, 173, 138, 0.32);
+  background-color: var(--ci-warm-walnut);
+  box-shadow: 0 0 0 4px rgba(196, 173, 138, 0.34);
 }
 
 /* Background Topographic Plane (0.42x) */
@@ -134,46 +142,28 @@
 .contourSvg {
   width: 100%;
   height: 100%;
-  opacity: 0.5;
+  opacity: 0.55;
 }
 
-/* Foreground Authentic Translucent Foliage Edges (1.45x) */
+/* Foreground Sculptural Botanical Silhouettes (Pure CI Neutrals — Zero Duplicate Lake Photo) */
 .fgFoliageLeft,
 .fgFoliageRight {
   position: absolute;
-  top: -6%;
-  bottom: -6%;
-  width: 26vw;
-  max-width: 400px;
+  top: -4%;
+  bottom: -4%;
+  width: 24vw;
+  max-width: 380px;
   z-index: 35;
   pointer-events: none;
-  overflow: hidden;
   will-change: transform, opacity;
 }
 
 .fgFoliageLeft {
-  left: -4%;
-  -webkit-mask-image: radial-gradient(ellipse 88% 72% at 8% 54%, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.32) 52%, rgba(0, 0, 0, 0) 88%);
-  mask-image: radial-gradient(ellipse 88% 72% at 8% 54%, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.32) 52%, rgba(0, 0, 0, 0) 88%);
+  left: -3%;
 }
 
 .fgFoliageRight {
-  right: -4%;
-  -webkit-mask-image: radial-gradient(ellipse 88% 72% at 92% 48%, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.32) 52%, rgba(0, 0, 0, 0) 88%);
-  mask-image: radial-gradient(ellipse 88% 72% at 92% 48%, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.32) 52%, rgba(0, 0, 0, 0) 88%);
-}
-
-.fgFoliageImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(100%) brightness(1.52) contrast(0.72) sepia(12%);
-  opacity: 0.28;
-  transform: scale(1.18);
-}
-
-.fgFoliageRight .fgFoliageImg {
-  transform: scaleX(-1.18) scaleY(1.18);
+  right: -3%;
 }
 
 /* Right-Edge Quiet Chapter Rail */
@@ -200,12 +190,12 @@
   gap: 10px;
   font-size: 10px;
   letter-spacing: 0.18em;
-  color: var(--tch-taupe);
+  color: var(--ci-mushroom);
   transition: color 0.25s ease;
 }
 
 .railItemActive {
-  color: var(--tch-walnut);
+  color: var(--ci-dark-walnut);
   font-weight: 600;
 }
 
@@ -213,13 +203,13 @@
   display: block;
   height: 1px;
   width: 14px;
-  background-color: var(--tch-mist);
+  background-color: var(--ci-limestone);
   transition: width 0.3s ease, background-color 0.3s ease;
 }
 
 .railItemActive .railLine {
   width: 28px;
-  background-color: var(--tch-walnut);
+  background-color: var(--ci-dark-walnut);
 }
 
 /* Act Layer */
@@ -239,7 +229,7 @@
 .revealPlate {
   position: relative;
   overflow: hidden;
-  background-color: var(--tch-parchment);
+  background-color: var(--ci-warm-ivory);
   --rx: 50%;
   --ry: 50%;
   --reveal-r: 185px;
@@ -259,7 +249,7 @@
 }
 
 .plateBaseImg {
-  filter: grayscale(86%) brightness(1.13) contrast(0.88) sepia(13%);
+  filter: grayscale(86%) brightness(1.12) contrast(0.88) sepia(12%);
 }
 
 .plateColorImg {
@@ -333,7 +323,7 @@
   -webkit-clip-path: polygon(10% 100%, 34% 0%, 66% 0%, 90% 100%);
   position: relative;
   overflow: hidden;
-  background-color: #DFD6C9;
+  background-color: var(--ci-limestone);
 }
 
 .act01PathwayVeil {
@@ -341,9 +331,9 @@
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(223, 214, 201, 0.68) 0%,
-    rgba(214, 204, 189, 0.48) 55%,
-    rgba(205, 193, 176, 0.65) 100%
+    rgba(216, 208, 197, 0.72) 0%,
+    rgba(239, 231, 220, 0.45) 55%,
+    rgba(216, 208, 197, 0.68) 100%
   );
   pointer-events: none;
   transition: opacity 0.55s ease;
@@ -408,11 +398,11 @@
   width: 70%;
   aspect-ratio: 16 / 9;
   z-index: 4;
-  box-shadow: 0 24px 56px rgba(59, 50, 44, 0.12);
+  box-shadow: 0 24px 56px rgba(74, 59, 52, 0.12);
   will-change: transform;
 }
 
-/* ACT 03 · SEQUENTIAL ARCHITECTURAL DISCOVERY (ONE HOUSE AT A TIME) */
+/* ACT 03 · SEQUENTIAL ARCHITECTURAL DISCOVERY */
 .act03Stage {
   width: 100%;
   max-width: 1180px;
@@ -439,14 +429,14 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 28px;
+  margin-top: 24px;
 }
 
 .residencePill {
   appearance: none;
-  border: 1px solid var(--tch-mist);
+  border: 1px solid var(--ci-limestone);
   background: transparent;
-  color: var(--tch-taupe);
+  color: var(--ci-mushroom);
   padding: 7px 14px;
   font-size: 11px;
   letter-spacing: 0.18em;
@@ -456,9 +446,9 @@
 }
 
 .residencePillActive {
-  border-color: var(--tch-walnut);
-  background-color: var(--tch-walnut);
-  color: var(--tch-ivory);
+  border-color: var(--ci-dark-walnut);
+  background-color: var(--ci-dark-walnut);
+  color: var(--ci-pearl-ivory);
 }
 
 /* ACT 04 · MATERIALITY */
@@ -485,8 +475,9 @@
 /* Mobile & Reduced-Motion Flow */
 .mobileFlow {
   display: none;
+  position: relative;
   width: 100%;
-  background-color: var(--tch-ivory);
+  background-color: var(--ci-pearl-ivory);
 }
 
 .mobileWhisperBar {
