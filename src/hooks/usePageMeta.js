@@ -42,11 +42,15 @@ export default function usePageMeta(title, description, options = {}) {
     const lang = pathname === "/th" || pathname.startsWith("/th/") ? "th" : "en";
     const url = `${SITE_URL}${localePath(lang, base)}`;
     const imageUrl = image.startsWith("http") ? image : `${SITE_URL}${image}`;
+    const isPreviewHost = typeof window !== "undefined" && (window.location.hostname.endsWith(".vercel.app") || window.location.hostname === "localhost");
+
+    document.documentElement.lang = lang;
+    document.documentElement.setAttribute("data-lang", lang);
 
     if (title) document.title = title;
     if (description) setMeta("name", "description", description);
     const publicationApproved = PUBLICATION_GATES.canonicalLogoSvgApproved && PUBLICATION_GATES.cadastralGeometryApproved && PUBLICATION_GATES.developerLegalNameApproved && PUBLICATION_GATES.officialContactApproved && PUBLICATION_GATES.enquiryBackendVerified;
-    setMeta("name", "robots", noindex || !publicationApproved ? "noindex, nofollow" : "index, follow");
+    setMeta("name", "robots", noindex || isPreviewHost || !publicationApproved ? "noindex, nofollow" : "index, follow");
 
     setLink("canonical", url);
     setLink("alternate", `${SITE_URL}${localePath("en", base)}`, "en");
@@ -56,6 +60,7 @@ export default function usePageMeta(title, description, options = {}) {
     setMeta("property", "og:type", type);
     setMeta("property", "og:site_name", "The Creston Hill");
     setMeta("property", "og:locale", lang === "th" ? "th_TH" : "en_GB");
+    setMeta("property", "og:locale:alternate", lang === "th" ? "en_GB" : "th_TH");
     setMeta("property", "og:url", url);
     setMeta("property", "og:image", imageUrl);
     if (title) setMeta("property", "og:title", title);

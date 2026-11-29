@@ -76,8 +76,8 @@ const en = {
     "sourceNote": "Presented as an estate-wide spatial overview. Specific details are confirmed directly with the estate advisory team."
   },
   "home": {
-    "metaTitle": "The Creston Hill — Private Valley Land in Khao Yai",
-    "metaDesc": "Private valley land in a secluded Khao Yai valley — unified by an American Contemporary architectural theme and thoughtful design guidelines.",
+    "metaTitle": "The Creston Hill — At Home in Khao Yai",
+    "metaDesc": "Land for your own home in Khao Yai, guided by one cohesive American Contemporary architectural language and thoughtful design guidelines.",
     "hero": {
       "eyebrow": "THE CRESTON HILL · KHAO YAI",
       "title": "At Home in Khao Yai.",
@@ -90,7 +90,7 @@ const en = {
       "secondary": "PRIVATE VIEWING →",
       "caption": "KHAO YAI · THE ESTATE"
     },
-    "marquee": "KHAO YAI · PRIVATE VALLEY LAND · NATURE · ARCHITECTURE · LEGACY · A LIFE WELL PLACED",
+    "marquee": "KHAO YAI · LOW-DENSITY VALLEY LAND · ARCHITECTURAL GUIDELINES · AMERICAN CONTEMPORARY",
     "intro": {
       "kicker": "THE VISION",
       "eyebrow": "THE CRESTON HILL",
@@ -504,7 +504,7 @@ const en = {
         "POSSIBILITIES,",
         "BUILT IN PLACE."
       ],
-      "lead": "Private valley land and four completed architectural references—built not as fixed templates, but to show how architecture answers this landscape."
+      "lead": "Low-density valley land and four completed architectural references—built not as fixed templates, but to show how architecture answers this landscape."
     },
     "filters": {
       "all": "ALL COLLECTIONS",
@@ -519,7 +519,7 @@ const en = {
     "imageryNote": "Completed architectural references illustrating The Creston Hill’s unified design language—not homes offered for sale. Every home is commissioned independently within the estate’s design guidelines.",
     "land": {
       "eyebrow": "LAND COLLECTION",
-      "title": "Private Valley Land",
+      "title": "Low-Density Valley Land",
       "text": "Generous titled parcels shaped by the valley’s contours. Each home is designed with your own architect within The Creston Hill’s shared American Contemporary language.",
       "cta": "DISCOVER LAND COLLECTION",
       "alt": "Spatial aerial view of the private land parcels within The Creston Hill"
@@ -802,7 +802,7 @@ const en = {
   },
   "legacy": {
     "metaTitle": "Philosophy — The Creston Hill, Khao Yai",
-    "metaDesc": "Private valley land in Khao Yai, where a unified American Contemporary architectural theme and thoughtful design guidelines keep the entire valley harmonious.",
+    "metaDesc": "Low-density valley land in Khao Yai, where a unified American Contemporary architectural theme and thoughtful design guidelines keep the entire valley harmonious.",
     "hero": {
       "eyebrow": "PHILOSOPHY",
       "lines": [
