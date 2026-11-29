@@ -77,7 +77,7 @@ export default function Location() {
         <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-20">
           {/* Left: Monochromatic Warm-Stone Interactive Estate Map */}
           <Reveal className="lg:col-span-6">
-            <div className="border border-[#D8D0C5] bg-[#EFE7DC]">
+            <div className="border border-[#D8D0C5] bg-[#EFE7DC]" data-motion-exclude="true">
               <EstateGoogleMap className="mt-0" heightClass="h-[440px] sm:h-[520px] lg:h-[580px]" />
             </div>
             <p className="mt-3.5 text-left font-editorial-sans text-[12px] leading-relaxed text-[#625D58]">

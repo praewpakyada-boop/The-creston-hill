@@ -380,7 +380,9 @@ export default function Home({ preview = false }) {
       {/* 04 / THE PLEASURES OF BEING HOME — 360° VALLEY + LEGACY */}
       <section id="legacy" className="relative overflow-hidden border-y border-[#D8D0C5] bg-[#F7F2EA] text-[#4A3B34]" data-testid="home-legacy">
         <div className="grid lg:grid-cols-2">
-          <VirtualReality360Viewer isThai={isThai} className="min-h-[56svh] lg:min-h-[76svh]" />
+          <div data-motion-exclude="true">
+            <VirtualReality360Viewer isThai={isThai} className="min-h-[56svh] lg:min-h-[76svh]" />
+          </div>
           <div className="flex items-center px-6 py-20 text-left sm:px-10 lg:px-14 xl:px-20">
             <Reveal className="max-w-lg">
               <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>{h.legacy.eyebrow}</p>

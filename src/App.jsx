@@ -1,12 +1,13 @@
 import "@/App.css";
 import "@/assets/cursor/creston-cursor.css";
-import { Suspense, lazy, useEffect, useLayoutEffect } from "react";
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useParams, Navigate } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
 import { CookieConsentProvider } from "@/context/CookieConsentContext";
 import { MediaProvider } from "@/context/MediaContext";
 import { HeaderToneProvider } from "@/components/HeaderTone";
+import { useImmersiveMotion } from "@/hooks/useImmersiveMotion";
 import { VisualEditFloatingBar } from "@/components/media/EditableMedia";
 import { PageTransition, ScrollProgressBar } from "@/components/motion";
 import Header from "@/components/Header";
@@ -74,6 +75,8 @@ function Moved({ path }) {
 // One language's site. English is mounted at "/", Thai at "/th".
 function LocaleSite({ lang }) {
   const location = useLocation();
+  const mainRef = useRef(null);
+  useImmersiveMotion(mainRef, location.pathname);
 
   return (
     <LanguageProvider lang={lang}>
@@ -83,7 +86,7 @@ function LocaleSite({ lang }) {
         </a>
         <ScrollProgressBar />
         <Header />
-        <main id="main" className="w-full overflow-x-clip">
+        <main id="main" ref={mainRef} className="w-full overflow-x-clip">
           <ErrorBoundary resetKey={location.pathname}>
             <Suspense fallback={<PageLoader />}>
               <PageTransition routeKey={location.pathname}>

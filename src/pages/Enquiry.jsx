@@ -86,7 +86,7 @@ export default function Enquiry() {
       )}
 
       {/* Velaa-Inspired Two-Column Contact & Underline-Only Form */}
-      <section className="bg-[#F7F2EA] py-20 md:py-28 lg:py-32" data-testid="contact-enquiry">
+      <section className="bg-[#F7F2EA] py-20 md:py-28 lg:py-32" data-testid="contact-enquiry" data-motion-exclude="true">
         <div className="container-x">
           <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-20">
             {/* Left Column: Get in touch + Verified Direct Contact */}

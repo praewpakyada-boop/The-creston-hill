@@ -8,7 +8,7 @@ export const EDITORIAL_EASE: readonly [number, number, number, number] = [0.22, 
 export const IMMERSIVE_TOKENS = {
   curtainDuration: 1.05,        // 1,050 ms (spec: 900–1,200 ms)
   curtainExitDuration: 0.95,    // 950 ms   (spec: 900–1,200 ms)
-  pageTransitionDuration: 0.48, // 480 ms   (spec: 400–600 ms)
+  pageTransitionDuration: 0.5,  // 500 ms   (spec: 400–600 ms)
   imageRevealDuration: 0.9,     // 900 ms   (spec: 800–1,000 ms)
   typeRevealDuration: 0.7,      // 700 ms   (spec: 600–800 ms)
   staggerStep: 0.1,             // 100 ms   (spec: 80–120 ms)

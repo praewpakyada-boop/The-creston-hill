@@ -1,56 +1,21 @@
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-
 /**
- * Bvlgari Residences–inspired scroll-linked parallax photography frame.
- * Glides interior media subtly across the scroll axis with a gentle cinema de-zoom
- * while keeping outer frame geometry 100% fixed (zero CLS, GPU transform only).
- * Automatically falls back to static stillness under prefers-reduced-motion.
+ * Dedicated R07 Parallax Frame & Motion Layer.
+ * Uses separate DOM layers ([data-parallax-frame] > [data-parallax-layer]) driven by
+ * useImmersiveMotion.ts via CSS custom property --parallax-offset (clamped to ±4% and available bleed).
+ * Zero permanent will-change, zero transform collision with media hover, static under reduced motion.
  */
 export default function ParallaxFrame({
   children,
   className = "",
-  range = 4,
-  zoom = true,
 }) {
-  const containerRef = useRef(null);
-  const reduce = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
-  });
-
-  // Strict R07 Immersive Spec: maximum 4% parallax displacement, GPU transform only.
-  const safeRange = Math.max(1, Math.min(4, Number(range) || 4));
-  const y = useTransform(scrollYProgress, [0, 1], [`-${safeRange}%`, `${safeRange}%`]);
-  const baseScale = 1 + (safeRange * 2) / 100;
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 0.5, 1],
-    zoom ? [baseScale + 0.02, baseScale, baseScale + 0.01] : [baseScale, baseScale, baseScale],
-  );
-
-  if (reduce) {
-    return (
-      <div className={`relative overflow-hidden ${className}`}>
-        <div className="h-full w-full">{children}</div>
-      </div>
-    );
-  }
-
   return (
     <div
-      ref={containerRef}
-      className={`relative overflow-hidden ${className}`}
-      data-motion-parallax="active"
+      className={`ch-immersive-media relative overflow-hidden ${className}`}
+      data-parallax-frame="true"
     >
-      <motion.div
-        className="h-full w-full will-change-transform"
-        style={{ y, scale }}
-      >
+      <div data-parallax-layer="true">
         {children}
-      </motion.div>
+      </div>
     </div>
   );
 }
