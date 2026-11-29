@@ -10,7 +10,7 @@ import { Reveal } from "@/components/motion";
 import { CONTACT } from "@/data/estate";
 
 export default function Enquiry() {
-  useOverlayHeader("dark");
+  useOverlayHeader(false);
   const { lang, t } = useLanguage();
   const { resolveSlot } = useMedia();
   const isThai = lang === "th";
@@ -42,7 +42,7 @@ export default function Enquiry() {
   ];
 
   return (
-    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="enquiry-page">
+    <div className="bg-[#F7F2EA] pt-[var(--header-h,88px)] text-[#4A3B34]" data-testid="enquiry-page">
       {/* Architectural Foyer Panoramic Header */}
       {hasFoyer && (
         <div className="relative h-[42svh] min-h-[300px] w-full overflow-hidden bg-[#4A3B34]">

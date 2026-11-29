@@ -70,7 +70,7 @@ export const JOURNAL_ARTICLES = [
   {
     slug: "land-first-choosing-a-legacy-plot",
     title_en: "Land First: The Art of Choosing a Legacy Plot in a Low-Density Valley",
-    title_th: "ผืนดินมาก่อน: ศิลปะแห่งการเลือกแปลงที่ดินเพื่อส่งต่อเป็นมรดกข้ามรุ่น",
+    title_th: "เริ่มต้นจากที่ดิน: แนวทางการเลือกแปลงที่ดินเพื่อการอยู่อาศัยระยะยาว",
     excerpt_en:
       "Before a single line is drawn on paper, the orientation, elevation and stillness of the land shape the character of a generational home.",
     excerpt_th:

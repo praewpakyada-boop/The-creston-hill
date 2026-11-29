@@ -212,13 +212,13 @@ export default function HomeHero() {
       </motion.div>
       <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
 
-      {/* Restrained Atmospheric Readability Scrim (STILL / FORM × Velaa clarity) */}
+      {/* Lighter Editorial Readability Scrim (Candidate C.2 R07 — preserves valley light) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(42,31,26,0.48) 0%, rgba(42,31,26,0.16) 36%, rgba(42,31,26,0.22) 68%, rgba(42,31,26,0.72) 100%), radial-gradient(ellipse 64% 62% at 14% 34%, rgba(42,31,26,0.52) 0%, rgba(42,31,26,0) 70%)",
+            "linear-gradient(180deg, rgba(42,31,26,0.28) 0%, rgba(42,31,26,0.10) 45%, rgba(42,31,26,0.56) 100%), radial-gradient(ellipse 56% 52% at 14% 34%, rgba(42,31,26,0.30) 0%, rgba(42,31,26,0) 70%)",
         }}
       />
 

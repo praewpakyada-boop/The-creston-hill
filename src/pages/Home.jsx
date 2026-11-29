@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Compass, Layers, Trees } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -17,52 +16,41 @@ import { RESIDENCES, coverOf } from "@/data/estate";
 const MATERIAL_TRIO = [
   {
     src: "/assets/tch-material-02-timber-joinery.webp",
-    enTitle: "Timber.",
-    thTitle: "ไม้ธรรมชาติ",
-    enCopy: "Warmth in its most natural form — exposed eaves, beams and joinery.",
-    thCopy: "โครงสร้างชายคา คาน และงานเข้าไม้ที่ให้ความอบอุ่นและอยู่ได้นาน",
+    enTitle: "Timber",
+    thTitle: "งานไม้และโครงสร้าง",
+    enCopy: "Natural warmth across structure, eaves and soffits.",
+    thCopy: "โทนไม้ธรรมชาติที่ให้ความอบอุ่นและกลมกลืนกับภูมิทัศน์",
     enAlt: "Exposed American Contemporary timber roof eaves, beams and rafters framed against Khao Yai trees",
     thAlt: "โครงสร้างชายคาไม้ คาน และจันทันสถาปัตยกรรม American Contemporary ท่ามกลางทิวไม้เขาใหญ่",
   },
   {
     src: "/assets/tch-material-01-craftsmanship.webp",
-    enTitle: "Stone.",
-    thTitle: "หินธรรมชาติ",
-    enCopy: "Texture, depth and quiet character connecting architecture to the valley.",
-    thCopy: "ผนังหินธรรมชาติ เสาไม้ และบานเกล็ดที่เชื่อมตัวบ้านเข้ากับภูมิทัศน์โดยรอบ",
+    enTitle: "Stone",
+    thTitle: "พื้นผิวหิน",
+    enCopy: "Textured stone walls that ground the house in Khao Yai.",
+    thCopy: "แนวหินธรรมชาติที่สร้างมิติและความมั่นคงให้ตัวบ้าน",
     enAlt: "Dressed natural stone facade, warm timber column and shuttered window reflecting valley foliage at The Creston Hill, Khao Yai",
     thAlt: "ผนังหินธรรมชาติ เสาไม้ บานเฟี้ยมไม้ และหน้าต่างสะท้อนแมกไม้ ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่",
   },
   {
     src: "/assets/tch-material-03-stone-woodwork.webp",
-    enTitle: "Woodwork.",
-    thTitle: "งานไม้ภายใน",
-    enCopy: "Beauty in the finer details — walnut panelling, stone reveals and daylight.",
-    thCopy: "รอยต่อระหว่างผนังไม้วอลนัท หินธรรมชาติ และกรอบหน้าต่างที่เปิดรับวิวหุบเขา",
+    enTitle: "Woodwork",
+    thTitle: "รายละเอียดงานไม้",
+    enCopy: "Measured joinery and tactile surfaces crafted to endure.",
+    thCopy: "งานเข้าไม้และผิวสัมผัสที่ประณีต รองรับการใช้งานจริง",
     enAlt: "Walnut interior panelling meeting rough-hewn natural stone and a timber window framing Khao Yai greenery",
     thAlt: "ผนังไม้วอลนัทเชื่อมต่อกับแนวหินธรรมชาติและกรอบหน้าต่างไม้ที่เปิดรับทิวทัศน์หุบเขาเขาใหญ่",
   },
 ];
 
-const STILLNESS_QUOTES = [
-  {
-    en: "“The land comes first. Architecture follows the contour of the valley, not the other way around.”",
-    th: "“เริ่มจากผืนดินและแนวลาดของหุบเขาก่อน แล้วค่อยให้สถาปัตยกรรมวางตัวตามอย่างพอดี”",
-  },
-  {
-    en: "“One unified American Contemporary guideline keeps every ridge view and neighbouring boundary calm for decades.”",
-    th: "“แนวทางสถาปัตยกรรม American Contemporary เดียวกันทั้งโครงการ ช่วยรักษาวิวทิวเขาและระยะห่างที่สงบไว้ในระยะยาว”",
-  },
-  {
-    en: "“Natural stone, pitched timber eaves and deep verandas built to weather Khao Yai’s sun, rain and highland mist.”",
-    th: "“หินธรรมชาติ ชายคาไม้ทรงจั่ว และเฉลียงลึกที่ออกแบบมาให้อยู่กับแดด ฝน และลมเย็นของเขาใหญ่ได้จริง”",
-  },
-];
+const EDITORIAL_QUOTE = {
+  en: "“Land shapes how a home meets morning light, valley wind and the years ahead.”",
+  th: "“ลักษณะของที่ดิน ทิศทางแสง และสายลม คือจุดเริ่มต้นของการออกแบบบ้านที่อยู่สบายในระยะยาว”",
+};
 
 export default function Home({ preview = false }) {
   const { lang, t, to } = useLanguage();
   const { resolveSlot, visualEditMode } = useMedia();
-  const [quoteIdx, setQuoteIdx] = useState(0);
   const isThai = lang === "th";
   const h = t.home;
   const estatePhoto = resolveSlot("home.estate.photograph", lang, {
@@ -85,7 +73,7 @@ export default function Home({ preview = false }) {
         <div className="grid items-start gap-14 text-left lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-7">
             <p className={`eyebrow ${isThai ? "!tracking-normal" : ""}`}>
-              {isThai ? "01 · ผืนดินและจุดเริ่มต้น" : "01 · THE LAND"}
+              {isThai ? "01 · ที่ดินและการออกแบบ" : "01 · THE LAND"}
             </p>
             <h2
               className={`mt-6 font-display font-light text-[#4A3B34] ${
@@ -95,7 +83,7 @@ export default function Home({ preview = false }) {
               }`}
             >
               {isThai ? (
-                <>ผืนดินมาก่อน<br />บ้านค่อยตามมา</>
+                <>ที่ดินสำหรับ<br />บ้านที่อยากสร้าง</>
               ) : (
                 <>
                   The Land. <em className="italic">Your Home.</em>
@@ -105,8 +93,8 @@ export default function Home({ preview = false }) {
             <span aria-hidden="true" className="mt-8 block h-px w-12 bg-[#C4AD8A]" />
             <p className="lead mt-8 max-w-xl !leading-[1.88] text-[#625D58]">
               {isThai
-                ? "สำรวจผืนดิน ทิศแดด ทิศลม และบรรยากาศจริงของหุบเขาเขาใหญ่ ก่อนเริ่มวางแบบบ้านที่คุณต้องการ — ภายใต้แนวทางสถาปัตยกรรม American Contemporary ที่ช่วยรักษาภาพรวมและวิวของทั้งโครงการไว้ในระยะยาว"
-                : "Explore the setting before imagining the home you want to build. At The Creston Hill, low-density valley land is shaped by one cohesive American Contemporary architectural language — protecting the horizon, the trees and the stillness of the entire valley."}
+                ? "ทำความรู้จักพื้นที่ มุมมอง และบรรยากาศรอบโครงการ ก่อนวางแผนสร้างบ้านในเขาใหญ่ ที่ดินแต่ละแปลงวางผังตามแนวเนินเขาภายใต้กรอบสถาปัตยกรรมอเมริกัน คอนเทมโพรารีที่กลมกลืนกัน"
+                : "Explore the setting, elevation and valley views before planning your own home in Khao Yai. Private land plots guided by one cohesive American Contemporary language."}
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-8">
               <Link
@@ -114,7 +102,7 @@ export default function Home({ preview = false }) {
                 className="link-line inline-flex items-center gap-2"
                 data-testid="home-vision-legacy-link"
               >
-                <span>{isThai ? "สำรวจที่ดินในโครงการ →" : "DISCOVER THE LAND →"}</span>
+                <span>{isThai ? "ดูรายละเอียดที่ดิน →" : "DISCOVER THE LAND →"}</span>
               </Link>
               <Link
                 to={to("/masterplan")}
@@ -228,33 +216,18 @@ export default function Home({ preview = false }) {
           </div>
         ) : null}
 
-        {/* Velaa-Inspired Interactive Quote Pause */}
+        {/* Candidate C.2 R07 — Single Substantive Editorial Quote Pause (No Carousel Dots) */}
         <Reveal
           className="border-b border-[#D8D0C5] bg-[#EFE7DC] px-6 py-24 text-center md:py-32"
           data-testid="home-photograph-quote"
         >
           <div className="mx-auto flex max-w-4xl flex-col items-center">
-            <div className="mb-10 flex items-center gap-2.5" role="tablist" aria-label={isThai ? "เลือกข้อความ" : "Select editorial quote"}>
-              {STILLNESS_QUOTES.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  role="tab"
-                  aria-selected={quoteIdx === idx}
-                  aria-label={isThai ? `ข้อความที่ ${idx + 1}` : `Quote ${idx + 1}`}
-                  onClick={() => setQuoteIdx(idx)}
-                  className={`h-2 w-2 rounded-full transition-all duration-300 ${
-                    quoteIdx === idx ? "scale-125 bg-[#4A3B34]" : "bg-[#4A3B34]/25 hover:bg-[#4A3B34]/50"
-                  }`}
-                />
-              ))}
-            </div>
             <blockquote
-              className={`font-display text-[clamp(26px,3.4vw,46px)] font-light text-[#4A3B34] transition-opacity duration-300 ${
-                isThai ? "not-italic leading-[1.52] tracking-normal" : "italic leading-[1.22]"
+              className={`font-display text-[clamp(26px,3.4vw,44px)] font-light text-[#4A3B34] ${
+                isThai ? "not-italic leading-[1.52] tracking-normal" : "italic leading-[1.24]"
               }`}
             >
-              {isThai ? STILLNESS_QUOTES[quoteIdx].th : STILLNESS_QUOTES[quoteIdx].en}
+              {isThai ? EDITORIAL_QUOTE.th : EDITORIAL_QUOTE.en}
             </blockquote>
             <p className={`eyebrow mt-8 !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
               {isThai ? "เดอะ เครสตัน ฮิลล์ · เขาใหญ่" : "THE CRESTON HILL · KHAO YAI"}
@@ -271,7 +244,7 @@ export default function Home({ preview = false }) {
         <div className="container-x">
           <Reveal className="max-w-3xl text-left">
             <p className={`eyebrow ${isThai ? "!tracking-normal" : ""}`}>
-              {isThai ? "02 · สถาปัตยกรรม" : "02 · ARCHITECTURE"}
+              {isThai ? "02 · แนวทางสถาปัตยกรรม" : "02 · ARCHITECTURE"}
             </p>
             <h2
               className={`mt-6 font-display font-light text-[#4A3B34] ${
@@ -281,7 +254,7 @@ export default function Home({ preview = false }) {
               }`}
             >
               {isThai ? (
-                <>สี่มุมมองของบ้าน<br />ในหุบเขาเดียวกัน</>
+                "บ้านสี่หลัง สี่แนวทางการออกแบบ"
               ) : (
                 <>
                   Four Perspectives <em className="italic">on Home.</em>
@@ -348,7 +321,7 @@ export default function Home({ preview = false }) {
           <div className="grid items-end gap-8 lg:grid-cols-12">
             <Reveal className="text-left lg:col-span-7">
               <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
-                {isThai ? "03 · วัสดุและงานฝีมือ" : "03 · MATERIALITY · CRAFTSMANSHIP"}
+                {isThai ? "03 · วัสดุและงานช่าง" : "03 · MATERIALITY"}
               </p>
               <h2
                 className={`mt-5 font-display font-light text-[#4A3B34] ${
@@ -358,7 +331,7 @@ export default function Home({ preview = false }) {
                 }`}
               >
                 {isThai ? (
-                  <>วัสดุ รูปทรง<br />และรายละเอียดที่จริงใจ</>
+                  "วัสดุและรายละเอียดของบ้าน"
                 ) : (
                   <>
                     Material, Form <em className="italic">and Detail.</em>
@@ -418,7 +391,7 @@ export default function Home({ preview = false }) {
                     : "text-[clamp(36px,4vw,54px)] leading-[1.08]"
                 }`}
               >
-                {isThai ? "ความสุขเรียบง่ายของการอยู่บ้าน" : <>The Pleasures of <em className="italic">Being Home.</em></>}
+                {isThai ? "วันธรรมดาในเขาใหญ่" : <>Life in the <em className="italic">Valley.</em></>}
               </h2>
               <p className="lead mt-6 !text-[#625D58]">{h.legacy.text}</p>
               <Link to={to("/legacy")} className="link-line mt-10 !text-[#4A3B34]" data-testid="home-legacy-link">
@@ -435,7 +408,7 @@ export default function Home({ preview = false }) {
           <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-16">
             <Reveal className="text-left lg:col-span-7">
               <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
-                {isThai ? "นัดหมายเข้าชมโครงการ" : "PRIVATE VIEWING · KHAO YAI"}
+                {isThai ? "05 · นัดหมายเข้าชมโครงการ" : "05 · PRIVATE VIEWING & LOCATION"}
               </p>
               <h2
                 className={`mt-5 font-display font-light text-[#4A3B34] ${
@@ -444,7 +417,7 @@ export default function Home({ preview = false }) {
                     : "text-[clamp(38px,4.5vw,60px)] leading-[1.06]"
                 }`}
               >
-                {isThai ? "นัดหมายเดินชมพื้นที่จริง" : <>Visit <em className="italic">The Creston Hill.</em></>}
+                {isThai ? "นัดหมายเข้าชมโครงการ" : <>Visit <em className="italic">The Creston Hill.</em></>}
               </h2>
               <p className="mt-5 max-w-[46ch] font-editorial-sans text-[16px] leading-[1.8] text-[#5D4B43]">
                 {isThai

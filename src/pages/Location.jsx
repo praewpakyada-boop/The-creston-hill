@@ -37,7 +37,7 @@ export default function Location() {
     t.common.hours?.confirmed === true && t.common.hours?.value
       ? t.common.hours.value
       : isThai
-        ? "ทุกวัน 09.00–18.00 น."
+        ? "ทุกวัน 09:00–18:00 น."
         : "Daily, 09:00–18:00";
 
   return (
