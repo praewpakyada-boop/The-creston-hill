@@ -20,8 +20,8 @@ import { Toaster } from "@/components/ui/sonner";
 import { scrollToHashTarget, scrollToTopImmediate } from "@/lib/scroll";
 import { MOVED } from "@/data/nav";
 import { isJournalLive } from "@/data/journal";
+import Home from "@/pages/Home";
 
-const Home = lazy(() => import("@/pages/Home"));
 const Estate = lazy(() => import("@/pages/Estate"));
 const Masterplan = lazy(() => import("@/pages/Masterplan"));
 const Collections = lazy(() => import("@/pages/Collections"));
@@ -86,7 +86,7 @@ function LocaleSite({ lang }) {
         </a>
         <ScrollProgressBar />
         <Header />
-        <main id="main" ref={mainRef} className="w-full overflow-x-clip">
+        <main id="main" ref={mainRef} className="min-h-dvh w-full overflow-x-clip">
           <ErrorBoundary resetKey={location.pathname}>
             <Suspense fallback={<PageLoader />}>
               <PageTransition routeKey={location.pathname}>
