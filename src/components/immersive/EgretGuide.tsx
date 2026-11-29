@@ -171,21 +171,21 @@ export const EgretGuide: FC<EgretGuideProps> = ({
 
         const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(360, 260);
+        renderer.setSize(420, 300);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.05;
+        renderer.toneMappingExposure = 1.06;
 
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(35, 360 / 260, 0.1, 100);
-        camera.position.set(0, 2.8, 3.2);
-        camera.lookAt(0, 0, 0);
+        const camera = new THREE.PerspectiveCamera(34, 420 / 300, 0.1, 100);
+        camera.position.set(0, 4.4, 2.2);
+        camera.lookAt(0, 0, -0.05);
 
-        const hemi = new THREE.HemisphereLight(0xf7f2ea, 0xd8d0c5, 1.45);
-        const key = new THREE.DirectionalLight(0xfefbf6, 1.35);
-        key.position.set(3, 6, 4);
-        const rim = new THREE.DirectionalLight(0xc4ad8a, 0.65);
-        rim.position.set(-4, 2, -3);
+        const hemi = new THREE.HemisphereLight(0xf7f2ea, 0x81736a, 1.35);
+        const key = new THREE.DirectionalLight(0xf7f2ea, 1.55);
+        key.position.set(3.5, 6.5, 3.0);
+        const rim = new THREE.DirectionalLight(0xc4ad8a, 0.9);
+        rim.position.set(-4.0, 2.5, -3.5);
         scene.add(hemi, key, rim);
 
         const loader = new GLTFLoader();
@@ -307,8 +307,9 @@ export const EgretGuide: FC<EgretGuideProps> = ({
         ref={canvasHostRef}
         style={{
           display: renderMode === "glb" ? "block" : "none",
-          width: 360,
-          height: 260,
+          width: 420,
+          height: 300,
+          filter: "drop-shadow(0 18px 24px rgba(74, 59, 52, 0.14))",
         }}
       />
 

@@ -1,6 +1,6 @@
 {
   "characterId": "TCH_EGRET_01",
-  "glbReady": false,
+  "glbReady": true,
   "url": "/assets/3d/TCH_EGRET_01.glb",
   "clips": ["Idle", "Takeoff", "Flight", "Glide", "Landing"],
   "maxSizeMb": 5,
