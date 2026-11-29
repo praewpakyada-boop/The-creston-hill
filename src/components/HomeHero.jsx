@@ -242,7 +242,7 @@ export default function HomeHero() {
               }`}
               data-testid="home-hero-eyebrow"
             >
-              {hero.eyebrow}
+              {isThai ? "เดอะ เครสตัน ฮิลล์ · เขาใหญ่" : "THE CRESTON HILL · KHAO YAI"}
             </p>
           </motion.div>
 
@@ -260,13 +260,13 @@ export default function HomeHero() {
           >
             {isThai ? (
               <>
-                <span className="block">บ้านในเขาใหญ่</span>
-                <span className="block text-[#EFE7DC]">ในแบบของคุณ</span>
+                <span className="block">หยั่งรากในธรรมชาติ</span>
+                <span className="block text-[#EFE7DC]">นิยามด้วยงานออกแบบ</span>
               </>
             ) : (
               <>
-                <span className="block">At Home</span>
-                <em className="block font-light italic">in Khao Yai.</em>
+                <span className="block">Rooted in Nature.</span>
+                <em className="block font-light italic">Defined by Design.</em>
               </>
             )}
           </motion.h1>
@@ -278,8 +278,8 @@ export default function HomeHero() {
             transition={reduce ? { duration: 0 } : { duration: 0.55, ease: EDITORIAL_EASE, delay: 0.28 }}
             className="mt-8 flex flex-wrap items-center gap-x-9 gap-y-4"
           >
-            <a
-              href="#vision"
+            <Link
+              to={to("/collections/land")}
               className={`group inline-flex min-h-[44px] items-center gap-2.5 border-b border-[#F7F3E8]/75 pb-1.5 font-editorial-sans text-[11.5px] font-medium text-[#F7F3E8] transition-all duration-200 hover:border-[#F7F3E8] hover:text-[#EFE7DC] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F7F3E8] focus-visible:outline-offset-4 ${
                 isThai ? "text-[14px] tracking-normal" : "uppercase tracking-[0.2em]"
               }`}
@@ -287,7 +287,17 @@ export default function HomeHero() {
             >
               <span>{isThai ? "ดูรายละเอียดที่ดิน" : "EXPLORE THE LAND"}</span>
               <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
-            </a>
+            </Link>
+            <Link
+              to={to("/immersive")}
+              className={`group inline-flex min-h-[44px] items-center gap-2.5 border-b border-[#C4AD8A]/80 pb-1.5 font-editorial-sans text-[11.5px] font-medium text-[#F7F3E8]/95 transition-all duration-200 hover:border-[#F7F3E8] hover:text-[#F7F3E8] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F7F3E8] focus-visible:outline-offset-4 ${
+                isThai ? "text-[14px] tracking-normal" : "uppercase tracking-[0.2em]"
+              }`}
+              data-testid="home-hero-immersive"
+            >
+              <span>{isThai ? "การเดินทางผ่านหุบเขา (V4)" : "A FLIGHT THROUGH THE VALLEY"}</span>
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+            </Link>
             <Link
               to={to("/enquiry?interest=viewing")}
               className={`group inline-flex min-h-[44px] items-center gap-2.5 border-b border-[#F7F3E8]/45 pb-1.5 font-editorial-sans text-[11.5px] font-medium text-[#F7F3E8]/90 transition-all duration-200 hover:border-[#F7F3E8] hover:text-[#F7F3E8] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F7F3E8] focus-visible:outline-offset-4 ${
