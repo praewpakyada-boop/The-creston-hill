@@ -21,14 +21,16 @@ function shouldSkipPreloader() {
 export default function Preloader() {
   const reduce = useReducedMotion();
   const [visible, setVisible] = useState(() => !shouldSkipPreloader());
+  const [skipped, setSkipped] = useState(false);
   const [progress, setProgress] = useState(0);
 
-  const dismiss = useCallback(() => {
+  const dismiss = useCallback((immediate = false) => {
     try {
       window.sessionStorage.setItem(SESSION_KEY, "1");
     } catch {
       // Ignore storage errors.
     }
+    if (immediate) setSkipped(true);
     setVisible(false);
   }, []);
 
@@ -91,8 +93,8 @@ export default function Preloader() {
           data-testid="site-preloader"
           initial={{ opacity: 1, y: "0%" }}
           exit={
-            reduce
-              ? { opacity: 0, transition: { duration: 0 } }
+            reduce || skipped
+              ? { opacity: 0, transition: { duration: skipped ? 0.16 : 0 } }
               : { y: "-100%", transition: { duration: 0.95, ease: EASE } }
           }
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#351712] px-6 text-[#F7F3E8]"
@@ -132,7 +134,7 @@ export default function Preloader() {
 
           <button
             type="button"
-            onClick={dismiss}
+            onClick={() => dismiss(true)}
             data-testid="preloader-skip"
             className={`absolute bottom-7 right-7 z-10 border-b border-[#D8D0C5]/40 pb-1 font-editorial-sans text-[11px] text-[#D8D0C5] transition-colors duration-200 hover:border-[#F7F3E8] hover:text-[#F7F3E8] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F7F3E8] focus-visible:outline-offset-4 ${
               isThai ? "tracking-normal" : "uppercase tracking-[0.2em]"
