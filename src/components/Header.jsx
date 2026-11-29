@@ -579,7 +579,6 @@ export default function Header() {
             ref={registerItem("lang")}
             to={alternate}
             hrefLang={lang === "th" ? "en" : "th"}
-            aria-label={lang === "th" ? "EN TH — Switch to English" : "EN TH — เปลี่ยนเป็นภาษาไทย"}
             style={{ color: inkFor("lang") }}
             className="creston-header-lang creston-header-focus transition-colors duration-150 hover:opacity-85"
             data-testid="header-language-link"
@@ -589,6 +588,9 @@ export default function Header() {
             <span className={lang === "en" ? "font-medium opacity-100" : "font-normal opacity-100"}>EN</span>
             <span aria-hidden="true" className="font-normal opacity-100">/</span>
             <span className={lang === "th" ? "font-medium opacity-100" : "font-normal opacity-100"}>TH</span>
+            <span className="sr-only">
+              {lang === "th" ? " — Switch to English" : " — เปลี่ยนเป็นภาษาไทย"}
+            </span>
           </Link>
         </div>
       </header>

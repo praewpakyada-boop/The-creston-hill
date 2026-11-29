@@ -357,7 +357,7 @@ export default function HomeHero() {
                 <button
                   type="button"
                   onClick={toggleMute}
-                  aria-label={muted ? (isThai ? "เปิดเสียง" : "Unmute background video") : (isThai ? "ปิดเสียง" : "Mute background video")}
+                  aria-label={muted ? (isThai ? "เสียง — เปิดเสียงวิดีโอพื้นหลัง" : "Sound — unmute background video") : (isThai ? "ปิดเสียง — ปิดเสียงวิดีโอพื้นหลัง" : "Mute — mute background video")}
                   aria-pressed={!muted}
                   data-testid="hero-video-mute"
                   className="inline-flex h-8 items-center gap-1.5 px-2.5 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#F7F3E8] transition-colors duration-200 hover:bg-[#F7F3E8]/15"
