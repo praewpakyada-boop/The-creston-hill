@@ -50,7 +50,7 @@ export interface LazyImageFadeOptions {
 export function getStaggerDelay(
   index: number,
   step: number = IMMERSIVE_TOKENS.staggerStep,
-  maxDelay = 0.36,
+  maxDelay = 0.3,
 ): number {
   const safeIndex = Math.max(0, Math.floor(index));
   return Number(Math.min(safeIndex * step, maxDelay).toFixed(3));

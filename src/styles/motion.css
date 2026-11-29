@@ -20,12 +20,13 @@
   opacity: 1;
 }
 
-/* Entry animations apply only after IntersectionObserver marks entry */
+/* Entry animations apply only after IntersectionObserver marks entry (stagger capped at 300ms) */
 [data-reveal="type"][data-motion-entered="true"] {
   animation:
     chTypeEnter
     var(--dur-type-reveal)
     var(--ease-immersive)
+    min(calc(var(--stagger-index, 0) * var(--duration-stagger, 100ms)), 300ms)
     both;
 }
 
@@ -34,6 +35,7 @@
     chImageEnter
     var(--dur-image-reveal)
     var(--ease-immersive)
+    min(calc(var(--stagger-index, 0) * var(--duration-stagger, 100ms)), 300ms)
     both;
 }
 
@@ -111,7 +113,12 @@
     transform: none;
   }
 
-  [data-parallax-frame] > [data-parallax-layer],
+  [data-parallax-frame] > [data-parallax-layer] {
+    inset: 0;
+    transform: none;
+    transition: none;
+  }
+
   .ch-immersive-media img {
     transform: none;
     transition: none;
