@@ -93,18 +93,21 @@
   --ratio-editorial: 4 / 3;
   --ratio-film: 16 / 9;
 
-  /* 06 — Motion */
+  /* 06 — Motion (Candidate C.2 · R07 Immersive System) */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --duration-hover: 220ms;
+  --duration-hover: 650ms;
   --duration-focus: 180ms;
-  --duration-transition: 500ms;
-  --duration-type-reveal: 500ms;
-  --duration-image-reveal: 800ms;
-  --duration-curtain: 1100ms;
+  --duration-transition: 480ms;
+  --duration-type-reveal: 700ms;
+  --duration-image-reveal: 900ms;
+  --duration-curtain: 1050ms;
+  --duration-stagger: 100ms;
 
-  --reveal-distance: 24px;
-  --parallax-distance: 32px;
+  --hover-scale: 1.035;
+  --reveal-distance: 22px;
+  --parallax-max: 4%;
+  --parallax-distance: 24px;
 
   /* 07 — Layer Management */
   --z-content: 1;
@@ -165,7 +168,10 @@
     --duration-type-reveal: 0ms;
     --duration-image-reveal: 0ms;
     --duration-curtain: 0ms;
+    --duration-stagger: 0ms;
+    --hover-scale: 1;
     --reveal-distance: 0px;
+    --parallax-max: 0%;
     --parallax-distance: 0px;
   }
 

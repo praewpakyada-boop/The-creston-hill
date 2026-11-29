@@ -55,8 +55,8 @@ export default function Preloader() {
         ? Promise.resolve()
         : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
 
-    // Strict 900-1200ms motion standard upper cap so initial paint is never delayed.
-    const maxCap = window.setTimeout(finish, 1100);
+    // Strict R07 900-1200ms motion standard upper cap (1,050ms) so initial paint is never delayed.
+    const maxCap = window.setTimeout(finish, 1050);
 
     Promise.all([minTimer, fontsReady, docReady]).then(() => {
       window.clearTimeout(maxCap);
@@ -92,8 +92,8 @@ export default function Preloader() {
           initial={{ opacity: 1, y: "0%" }}
           exit={
             reduce
-              ? { opacity: 0, transition: { duration: 0.2 } }
-              : { y: "-100%", transition: { duration: 0.9, ease: EASE } }
+              ? { opacity: 0, transition: { duration: 0 } }
+              : { y: "-100%", transition: { duration: 0.95, ease: EASE } }
           }
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#351712] px-6 text-[#F7F3E8]"
         >

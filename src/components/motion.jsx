@@ -2,6 +2,7 @@ import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import {
   EDITORIAL_EASE,
   EDITORIAL_VIEWPORT,
+  IMMERSIVE_TOKENS,
   getContentRevealProps,
   getImageRevealProps,
 } from "@/lib/editorialMotion";
@@ -9,15 +10,14 @@ import {
 export const EASE = EDITORIAL_EASE;
 
 /**
- * Editorial content reveal: glides content blocks upward with Bvlgari-inspired
- * long expo-out deceleration as they enter the viewport.
+ * Editorial typography & content reveal (R07: 700ms, 22px -> 0, cubic-bezier(0.22, 1, 0.36, 1)).
  * Renders statically when prefers-reduced-motion is enabled.
  */
 export function Reveal({
   children,
   delay = 0,
-  y = 32,
-  duration = 1.05,
+  y = 22,
+  duration = IMMERSIVE_TOKENS.typeRevealDuration,
   className = "",
   as = "div",
   ...rest
@@ -58,9 +58,9 @@ export function Reveal({
 export function ImageReveal({
   children,
   delay = 0,
-  y = 26,
-  scale = 1.06,
-  duration = 1.25,
+  y = 18,
+  scale = IMMERSIVE_TOKENS.hoverScale,
+  duration = IMMERSIVE_TOKENS.imageRevealDuration,
   priority = false,
   className = "",
   as = "div",
@@ -101,7 +101,7 @@ export function ImageReveal({
         initial={{ scale }}
         whileInView={{ scale: 1 }}
         viewport={EDITORIAL_VIEWPORT}
-        transition={{ duration: duration + 0.2, ease: EDITORIAL_EASE, delay }}
+        transition={{ duration, ease: EDITORIAL_EASE, delay }}
       >
         {children}
       </motion.div>
@@ -111,9 +111,8 @@ export function ImageReveal({
 
 /**
  * Masked architectural headline lines rising smoothly from behind an overflow veil.
- * Set `inView={true}` for scroll-triggered section headings; default animates on mount (heroes).
  */
-export function Lines({ lines, delay = 0.16, inView = false, className = "" }) {
+export function Lines({ lines, delay = 0.12, inView = false, className = "" }) {
   const reduce = useReducedMotion();
   return lines.map((line, i) => (
     <span
@@ -122,7 +121,7 @@ export function Lines({ lines, delay = 0.16, inView = false, className = "" }) {
     >
       <motion.span
         className="block will-change-transform"
-        initial={reduce ? false : { y: "106%", opacity: 0.01 }}
+        initial={reduce ? false : { y: "104%", opacity: 0.01 }}
         {...(inView
           ? {
               whileInView: { y: "0%", opacity: 1 },
@@ -134,7 +133,11 @@ export function Lines({ lines, delay = 0.16, inView = false, className = "" }) {
         transition={
           reduce
             ? { duration: 0 }
-            : { duration: 1.15, ease: EDITORIAL_EASE, delay: delay + i * 0.11 }
+            : {
+                duration: IMMERSIVE_TOKENS.typeRevealDuration,
+                ease: EDITORIAL_EASE,
+                delay: delay + i * IMMERSIVE_TOKENS.staggerStep,
+              }
         }
       >
         {line}
@@ -144,8 +147,7 @@ export function Lines({ lines, delay = 0.16, inView = false, className = "" }) {
 }
 
 /**
- * Whisper-thin Muted Gold scroll-progress hairline pinned along the very top edge.
- * Mirrors ultra-luxury monograph websites without adding any visual weight.
+ * Whisper-thin Champagne Stone scroll-progress hairline pinned along the very top edge.
  */
 export function ScrollProgressBar() {
   const reduce = useReducedMotion();
@@ -169,7 +171,7 @@ export function ScrollProgressBar() {
 }
 
 /**
- * Silky route-entrance fade & settle on navigation between pages.
+ * Lightweight route transition (R07: 480ms, transform + opacity only).
  */
 export function PageTransition({ routeKey, children }) {
   const reduce = useReducedMotion();
@@ -179,9 +181,9 @@ export function PageTransition({ routeKey, children }) {
   return (
     <motion.div
       key={routeKey}
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
+      transition={{ duration: IMMERSIVE_TOKENS.pageTransitionDuration, ease: EDITORIAL_EASE }}
     >
       {children}
     </motion.div>

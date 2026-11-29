@@ -10,7 +10,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 export default function ParallaxFrame({
   children,
   className = "",
-  range = 8,
+  range = 4,
   zoom = true,
 }) {
   const containerRef = useRef(null);
@@ -21,13 +21,14 @@ export default function ParallaxFrame({
     offset: ["start end", "end start"],
   });
 
-  const safeRange = Math.max(2, Math.min(14, Number(range) || 8));
+  // Strict R07 Immersive Spec: maximum 4% parallax displacement, GPU transform only.
+  const safeRange = Math.max(1, Math.min(4, Number(range) || 4));
   const y = useTransform(scrollYProgress, [0, 1], [`-${safeRange}%`, `${safeRange}%`]);
-  const baseScale = 1 + (safeRange * 2 + 2) / 100;
+  const baseScale = 1 + (safeRange * 2) / 100;
   const scale = useTransform(
     scrollYProgress,
     [0, 0.5, 1],
-    zoom ? [baseScale + 0.04, baseScale, baseScale + 0.02] : [baseScale, baseScale, baseScale],
+    zoom ? [baseScale + 0.02, baseScale, baseScale + 0.01] : [baseScale, baseScale, baseScale],
   );
 
   if (reduce) {

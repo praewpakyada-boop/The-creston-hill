@@ -271,24 +271,24 @@ export default function Home({ preview = false }) {
               const cardMedia = resolveSlot(`${res.slug}.card.media`, lang, { src: cover.src, poster: cover.src });
               const cardImgSrc = cardMedia.empty ? null : (cardMedia.kind === "video" ? cardMedia.poster || cover.src : cardMedia.src || cover.src);
               return (
-                <Reveal key={res.key} delay={i * 0.06}>
+                <Reveal key={res.key} delay={i * 0.1}>
                   <Link
                     to={to(`/collections/${res.slug}`)}
-                    className="group block text-left transition-transform duration-300 ease-estate hover:-translate-y-1"
+                    className="group block text-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
                     data-testid={`home-reference-${res.slug}`}
                   >
                     <figure>
                       {cardImgSrc ? (
-                        <div className="relative aspect-[4/5] overflow-hidden bg-[#D8D0C5]">
+                        <ImageReveal delay={i * 0.1} className="relative aspect-[4/5] bg-[#D8D0C5]">
                           <Img
                             src={cardImgSrc}
                             alt={cardMedia.alt || `${info.type} — ${t.residence.completedCaption}`}
                             sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw"
                             style={buildCropStyle(cardMedia)}
-                            className="h-full w-full object-cover transition-transform duration-700 ease-estate group-hover:scale-[1.03]"
+                            className="h-full w-full object-cover transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
                           />
                           <VisualSlotBadge slotId={`${res.slug}.card.media`} position="top-right" />
-                        </div>
+                        </ImageReveal>
                       ) : visualEditMode ? (
                         <EmptySlotAdminPlaceholder slotId={`${res.slug}.card.media`} className="aspect-[4/5]" />
                       ) : null}
@@ -350,18 +350,18 @@ export default function Home({ preview = false }) {
             {MATERIAL_TRIO.map((item, idx) => (
               <Reveal
                 key={item.enTitle}
-                delay={idx * 0.08}
+                delay={idx * 0.1}
                 className={idx === 1 ? "md:mt-10" : idx === 2 ? "md:mt-20" : ""}
               >
-                <figure className="text-left">
-                  <div className="aspect-[3/4] overflow-hidden bg-[#D8D0C5]">
+                <figure className="group text-left">
+                  <ImageReveal delay={idx * 0.1} className="aspect-[3/4] bg-[#D8D0C5]">
                     <Img
                       src={item.src}
                       alt={isThai ? item.thAlt : item.enAlt}
                       sizes="(min-width: 768px) 30vw, 100vw"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-estate hover:scale-[1.02]"
+                      className="h-full w-full object-cover transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
                     />
-                  </div>
+                  </ImageReveal>
                   <figcaption className="mt-5">
                     <h3 className="font-display text-[28px] font-light text-[#4A3B34]">
                       {isThai ? item.thTitle : item.enTitle}
