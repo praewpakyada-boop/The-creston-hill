@@ -1049,33 +1049,14 @@ export default function ImmersiveV4() {
                   : "THE CRESTON HILL SALES GALLERY · KHAO YAI · DAILY 09:00 – 18:00"}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <div className="mt-8 flex items-center justify-center">
                 <a
-                  href={to("/collections/land")}
-                  onClick={navigateWithMist(to("/collections/land"))}
-                  className={`bg-[#4A3B34] px-8 py-4 font-editorial-sans text-[11px] font-medium text-[#F7F2EA] transition-colors hover:bg-[#5D4B43] ${
-                    isThai ? "font-thai text-[14px] tracking-normal" : "uppercase tracking-[0.2em]"
-                  }`}
+                  href={to("/")}
+                  onClick={navigateWithMist(to("/"))}
+                  data-testid="v4-discover-home"
+                  className="bg-[#4A3B34] px-12 py-4 font-editorial-sans text-[11px] font-medium uppercase tracking-[0.26em] text-[#F7F2EA] transition-colors hover:bg-[#5D4B43]"
                 >
-                  {isThai ? "สำรวจที่ดินในหุบเขา →" : "EXPLORE THE LAND →"}
-                </a>
-                <a
-                  href={to("/masterplan")}
-                  onClick={navigateWithMist(to("/masterplan"))}
-                  className={`border border-[#C4AD8A] px-7 py-3.5 font-editorial-sans text-[11px] font-medium text-[#4A3B34] transition-colors hover:border-[#4A3B34] ${
-                    isThai ? "font-thai text-[14px] tracking-normal" : "uppercase tracking-[0.2em]"
-                  }`}
-                >
-                  {isThai ? "ผังแม่บทอินเทอร์แอกทีฟ →" : "INTERACTIVE MASTERPLAN →"}
-                </a>
-                <a
-                  href={to("/enquiry?interest=viewing")}
-                  onClick={navigateWithMist(to("/enquiry?interest=viewing"))}
-                  className={`border border-[#D8D0C5] px-7 py-3.5 font-editorial-sans text-[11px] font-medium text-[#4A3B34] transition-colors hover:border-[#4A3B34] ${
-                    isThai ? "font-thai text-[14px] tracking-normal" : "uppercase tracking-[0.2em]"
-                  }`}
-                >
-                  {isThai ? "นัดหมายเข้าชมส่วนตัว →" : "PRIVATE VIEWING →"}
+                  DISCOVER
                 </a>
               </div>
             </div>
@@ -1269,13 +1250,12 @@ export default function ImmersiveV4() {
             Where Nature Shapes a Finer Life.
           </p>
           <a
-            href={to("/collections/land")}
-            onClick={navigateWithMist(to("/collections/land"))}
-            className={`w-full bg-[#4A3B34] px-6 py-4 font-editorial-sans text-[11px] font-medium text-[#F7F2EA] ${
-              isThai ? "font-thai text-[14px] tracking-normal" : "uppercase tracking-[0.2em]"
-            }`}
+            href={to("/")}
+            onClick={navigateWithMist(to("/"))}
+            data-testid="v4-discover-home-mobile"
+            className="w-full max-w-[260px] bg-[#4A3B34] px-8 py-4 font-editorial-sans text-[11px] font-medium uppercase tracking-[0.26em] text-[#F7F2EA] transition-colors hover:bg-[#5D4B43]"
           >
-            {isThai ? "สำรวจที่ดินในหุบเขา →" : "EXPLORE THE LAND →"}
+            DISCOVER
           </a>
         </section>
       </div>
