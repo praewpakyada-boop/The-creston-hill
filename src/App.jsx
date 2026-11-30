@@ -15,6 +15,7 @@ import Footer from "@/components/Footer";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import PageLoader from "@/components/PageLoader";
 import Preloader from "@/components/Preloader";
+import SiteEditorBridge from "@/components/SiteEditorBridge";
 import SitePasswordGate from "@/components/SitePasswordGate";
 import { Toaster } from "@/components/ui/sonner";
 import { scrollToHashTarget, scrollToTopImmediate } from "@/lib/scroll";
@@ -140,6 +141,7 @@ function LocaleSite({ lang }) {
         </main>
         {!isImmersiveRoute && <Footer />}
         <VisualEditFloatingBar />
+        <SiteEditorBridge />
       </HeaderToneProvider>
     </LanguageProvider>
   );

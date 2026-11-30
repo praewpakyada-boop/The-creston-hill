@@ -567,3 +567,79 @@ export function importOverridesBundle(bundle) {
     writeGalleryOverrides(bundle.galleries);
   }
 }
+
+// ── CSV & GOOGLE SHEETS SYNC HELPERS ─────────────────────────────────────────
+
+function csvEscape(value) {
+  const str = String(value ?? "");
+  if (/[",\r\n]/.test(str)) {
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+  return str;
+}
+
+export function buildCopyCsv(rows) {
+  const header = ["path", "label", "en", "th"];
+  const lines = [header.join(",")];
+  for (const r of rows) {
+    lines.push([r.path, r.label, r.currentEn, r.currentTh].map(csvEscape).join(","));
+  }
+  // UTF-8 BOM ensures Thai text renders cleanly in Excel and Google Sheets
+  return `\uFEFF${lines.join("\r\n")}`;
+}
+
+export function parseCsvTable(csvText) {
+  const text = String(csvText || "").replace(/^\uFEFF/, "");
+  const rows = [];
+  let row = [];
+  let field = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          field += '"';
+          i += 1;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      row.push(field);
+      field = "";
+    } else if (ch === "\r" || ch === "\n") {
+      if (ch === "\r" && text[i + 1] === "\n") i += 1;
+      row.push(field);
+      if (row.some((cell) => cell.trim() !== "")) rows.push(row);
+      row = [];
+      field = "";
+    } else {
+      field += ch;
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    if (row.some((cell) => cell.trim() !== "")) rows.push(row);
+  }
+  return rows;
+}
+
+export function normalizeGoogleSheetCsvUrl(rawUrl) {
+  const trimmed = String(rawUrl || "").trim();
+  if (!trimmed) return "";
+  const match = trimmed.match(/docs\.google\.com\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+  if (match && !trimmed.includes("format=csv") && !trimmed.includes("output=csv")) {
+    const sheetId = match[1];
+    const gidMatch = trimmed.match(/[?&#]gid=(\d+)/);
+    const gid = gidMatch ? `&gid=${gidMatch[1]}` : "";
+    return `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv${gid}`;
+  }
+  return trimmed;
+}
+

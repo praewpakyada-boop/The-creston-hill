@@ -13,8 +13,10 @@ import {
   History,
   Image as ImageIcon,
   Layers,
+  Link2,
   Loader2,
   Monitor,
+  MousePointerClick,
   Plus,
   RefreshCw,
   RotateCcw,
@@ -22,6 +24,7 @@ import {
   Search,
   Send,
   Smartphone,
+  Table2,
   Trash2,
   Type,
   Upload,
@@ -31,6 +34,7 @@ import { CONTENT } from "@/content";
 import { PrimaryLogo } from "@/components/Logo";
 import { GALLERIES_BY_ID, MEDIA_GALLERIES, MEDIA_SLOTS } from "@/data/mediaSlots";
 import {
+  buildCopyCsv,
   clearAllGalleryOverrides,
   clearAllMediaOverrides,
   clearAllTextOverrides,
@@ -42,6 +46,8 @@ import {
   fetchCloudEditorState,
   flattenContentStrings,
   importOverridesBundle,
+  normalizeGoogleSheetCsvUrl,
+  parseCsvTable,
   publishCloudSnapshot,
   readGalleryOverrides,
   readMediaOverrides,
@@ -218,18 +224,21 @@ function formatBytes(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function buildPreviewUrl(route, lang, previewState) {
+function buildPreviewUrl(route, lang, previewState, clickToEdit = true) {
   const clean = route.startsWith("/") ? route : `/${route}`;
   const localized = lang === "th" ? (clean === "/" ? "/th" : `/th${clean}`) : clean;
-  return `${localized}?editorPreview=${previewState}`;
+  return `${localized}?editorPreview=${previewState}&editorBridge=1&clickToEdit=${clickToEdit ? "1" : "0"}`;
 }
 
 export default function SiteEditor() {
-  const [mode, setMode] = useState("media"); // "media" | "text" | "galleries" | "revisions"
+  const [mode, setMode] = useState("media"); // "media" | "text" | "sheets" | "galleries" | "revisions"
   const [pageId, setPageId] = useState("collections");
   const [previewLang, setPreviewLang] = useState("en");
   const [previewState, setPreviewState] = useState("draft"); // "draft" | "published"
   const [viewport, setViewport] = useState("desktop"); // "desktop" | "mobile"
+  const [clickToEdit, setClickToEdit] = useState(true);
+  const [sheetUrl, setSheetUrl] = useState("");
+  const [syncingSheet, setSyncingSheet] = useState(false);
   const [search, setSearch] = useState("");
   const [onlyModified, setOnlyModified] = useState(false);
   const [showAllPagesMedia, setShowAllPagesMedia] = useState(false);
@@ -260,6 +269,8 @@ export default function SiteEditor() {
   const fileInputRef = useRef(null);
   const galleryFileInputRef = useRef(null);
   const importInputRef = useRef(null);
+  const csvImportInputRef = useRef(null);
+  const iframeRef = useRef(null);
 
   const showToast = useCallback((text, tone = "ok") => {
     setNotice({ text, tone });
@@ -340,6 +351,96 @@ export default function SiteEditor() {
     () => EDITOR_PAGES.find((p) => p.id === pageId) || EDITOR_PAGES[0],
     [pageId],
   );
+
+  // Sync Click-to-Edit toggle with live preview iframe
+  useEffect(() => {
+    try {
+      iframeRef.current?.contentWindow?.postMessage(
+        { type: "ch-editor:set-click-mode", enabled: clickToEdit },
+        window.location.origin,
+      );
+    } catch {
+      // ignore cross-origin or unloaded iframe
+    }
+  }, [clickToEdit]);
+
+  // Listen for Click-to-Edit selections from SiteEditorBridge inside the preview iframe
+  useEffect(() => {
+    const onMessage = (e) => {
+      if (e.origin !== window.location.origin) return;
+      const msg = e.data;
+      if (!msg || typeof msg !== "object") return;
+
+      if (msg.type === "ch-editor:select-slot" && msg.slotId) {
+        const slot = MEDIA_SLOTS.find((s) => s.id === msg.slotId);
+        if (slot) {
+          setMode("media");
+          setShowAllPagesMedia(true);
+          setSelectedSlotId(slot.id);
+          showToast(`Selected media slot: ${slot.label}`);
+        }
+        return;
+      }
+
+      if (msg.type === "ch-editor:select-media-src" && msg.src) {
+        const cleanSrc = String(msg.src).split("?")[0];
+        const match = MEDIA_SLOTS.find((s) => {
+          const ov = mediaOverrides[s.id];
+          const curSrc = (ov?.src || s.defaultSrc || "").split("?")[0];
+          return curSrc && (curSrc === cleanSrc || cleanSrc.endsWith(curSrc));
+        });
+        if (match) {
+          setMode("media");
+          setShowAllPagesMedia(true);
+          setSelectedSlotId(match.id);
+          showToast(`Selected media slot: ${match.label}`);
+        } else {
+          setMode("media");
+          showToast("Switched to Photo & Video editor.");
+        }
+        return;
+      }
+
+      if (msg.type === "ch-editor:select-text" && msg.text) {
+        const needle = String(msg.text).trim().toLowerCase();
+        if (!needle) return;
+        const langKey = msg.lang === "th" ? "th" : "en";
+
+        // Search current page keys first, then all pages
+        const orderedPages = [
+          activePage,
+          ...EDITOR_PAGES.filter((p) => p.id !== activePage.id),
+        ];
+        for (const page of orderedPages) {
+          for (const rootKey of page.contentKeys) {
+            const flat = flattenContentStrings(CONTENT[langKey]?.[rootKey], rootKey);
+            const ovBucket = textOverrides[langKey] || {};
+            const hit = flat.find((item) => {
+              const effective = (ovBucket[item.path] ?? item.value).trim().toLowerCase();
+              return (
+                effective === needle ||
+                (needle.length >= 6 && (effective.includes(needle) || needle.includes(effective)))
+              );
+            });
+            if (hit) {
+              setPageId(page.id);
+              setMode("text");
+              setSearch(hit.path);
+              showToast(`Editing "${formatFieldLabel(hit.path)}" (${page.label})`);
+              return;
+            }
+          }
+        }
+        // Fallback: open Copy tab with clicked snippet pre-filled in search
+        setMode("text");
+        setSearch(String(msg.text).trim().slice(0, 32));
+        showToast("Opened Copy Editor — matching text filtered.");
+      }
+    };
+
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [activePage, mediaOverrides, textOverrides, showToast]);
 
   // Build editable copy rows for active page
   const copyRows = useMemo(() => {
@@ -704,6 +805,127 @@ export default function SiteEditor() {
     }
   };
 
+  // ── SPREADSHEET / CSV / GOOGLE SHEETS OPERATIONS ──────────────────────────
+
+  const handleExportCsv = (allPages = false) => {
+    const targetPages = allPages ? EDITOR_PAGES : [activePage];
+    const seen = new Set();
+    const rows = [];
+    for (const page of targetPages) {
+      for (const rootKey of page.contentKeys) {
+        if (seen.has(rootKey)) continue;
+        seen.add(rootKey);
+        const enFlat = flattenContentStrings(CONTENT.en?.[rootKey], rootKey);
+        const thMap = new Map(
+          flattenContentStrings(CONTENT.th?.[rootKey], rootKey).map((item) => [item.path, item.value]),
+        );
+        for (const item of enFlat) {
+          rows.push({
+            path: item.path,
+            label: formatFieldLabel(item.path),
+            currentEn: textOverrides.en?.[item.path] ?? item.value,
+            currentTh: textOverrides.th?.[item.path] ?? thMap.get(item.path) ?? "",
+          });
+        }
+      }
+    }
+    const csv = buildCopyCsv(rows);
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `creston-hill-copy-${allPages ? "all-pages" : activePage.id}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`Exported ${rows.length} EN/TH rows to CSV (ready for Excel & Google Sheets).`);
+  };
+
+  const applyCsvTextToDraft = (csvText) => {
+    const table = parseCsvTable(csvText);
+    if (table.length < 2) {
+      throw new Error("CSV must have a header row (path, label, en, th) and at least one data row.");
+    }
+    const headers = table[0].map((h) => h.trim().toLowerCase());
+    const pathIdx = headers.indexOf("path");
+    const enIdx = headers.indexOf("en");
+    const thIdx = headers.indexOf("th");
+    if (pathIdx === -1 || (enIdx === -1 && thIdx === -1)) {
+      throw new Error('CSV headers must include "path" and at least "en" or "th".');
+    }
+
+    // Build default lookup maps so unchanged rows don't pollute overrides
+    const defaultEnMap = new Map(flattenContentStrings(CONTENT.en).map((i) => [i.path, i.value]));
+    const defaultThMap = new Map(flattenContentStrings(CONTENT.th).map((i) => [i.path, i.value]));
+
+    const nextText = readTextOverrides();
+    let updatedCount = 0;
+
+    for (let i = 1; i < table.length; i += 1) {
+      const row = table[i];
+      const dotPath = (row[pathIdx] || "").trim();
+      if (!dotPath) continue;
+
+      if (enIdx !== -1 && row[enIdx] !== undefined) {
+        const val = row[enIdx];
+        if (defaultEnMap.has(dotPath)) {
+          if (val === defaultEnMap.get(dotPath)) {
+            delete nextText.en[dotPath];
+          } else {
+            nextText.en[dotPath] = val;
+            updatedCount += 1;
+          }
+        }
+      }
+      if (thIdx !== -1 && row[thIdx] !== undefined) {
+        const val = row[thIdx];
+        if (defaultThMap.has(dotPath)) {
+          if (val === defaultThMap.get(dotPath)) {
+            delete nextText.th[dotPath];
+          } else {
+            nextText.th[dotPath] = val;
+            updatedCount += 1;
+          }
+        }
+      }
+    }
+
+    writeTextOverrides(nextText);
+    return updatedCount;
+  };
+
+  const handleImportCsvFile = async (file) => {
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const count = applyCsvTextToDraft(text);
+      showToast(`Imported CSV into Draft (${count} customized EN/TH fields). Click Publish Live when ready.`);
+    } catch (err) {
+      showToast(err?.message || "Could not import CSV file.", "err");
+    }
+  };
+
+  const handleSyncGoogleSheet = async () => {
+    const csvUrl = normalizeGoogleSheetCsvUrl(sheetUrl);
+    if (!csvUrl) {
+      showToast("Paste a published Google Sheet URL or CSV link first.", "err");
+      return;
+    }
+    setSyncingSheet(true);
+    try {
+      const res = await fetch(csvUrl, { cache: "no-store" });
+      if (!res.ok) {
+        throw new Error(`Could not fetch sheet (HTTP ${res.status}). Make sure the Google Sheet is shared as "Anyone with link can view".`);
+      }
+      const csvText = await res.text();
+      const count = applyCsvTextToDraft(csvText);
+      showToast(`Synced Google Sheet into Draft (${count} customized fields)! Click Publish Live when ready.`);
+    } catch (err) {
+      showToast(err?.message || "Failed to sync Google Sheet.", "err");
+    } finally {
+      setSyncingSheet(false);
+    }
+  };
+
   const handleResetLocal = async () => {
     if (!window.confirm("Reset all working draft edits back to the original baseline?")) return;
     clearAllTextOverrides();
@@ -743,6 +965,7 @@ export default function SiteEditor() {
       : activePage.route,
     previewLang,
     previewState,
+    clickToEdit,
   );
   const activePreview = activeSlot ? resolvePreviewMedia(activeSlot) : null;
   const cloudLibrary = cloudState?.library || [];
@@ -779,13 +1002,14 @@ export default function SiteEditor() {
             </div>
           </Link>
 
-          {/* 4 Full-Operation Mode Tabs */}
+          {/* 5 All-in-One Studio Mode Tabs */}
           <div className="flex items-center border border-[#F7F2EA]/20 bg-[#3B2E28] p-0.5">
             {[
               { id: "media", label: "Photo & Video", icon: ImageIcon, count: totalMediaEdits },
               { id: "text", label: "Copy (EN/TH)", icon: Type, count: totalTextEdits },
+              { id: "sheets", label: "Table & Sheets", icon: Table2, count: 0 },
               { id: "galleries", label: "Galleries", icon: Layers, count: totalGalleryEdits },
-              { id: "revisions", label: "History & Library", icon: History, count: cloudRevisions.length },
+              { id: "revisions", label: "History & Tools", icon: History, count: cloudRevisions.length },
             ].map((tab) => {
               const Icon = tab.icon;
               return (
@@ -1392,6 +1616,134 @@ export default function SiteEditor() {
               </div>
             )}
 
+            {/* ── TAB 2B: TABLE & GOOGLE SHEETS BULK EDITOR ── */}
+            {mode === "sheets" && (
+              <div className="space-y-4">
+                {/* Google Sheets & CSV Sync Card */}
+                <div className="border border-[#4A3B34] bg-white p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="font-editorial-sans text-[10px] uppercase tracking-[0.18em] text-[#625D58]">
+                        Google Sheets · Excel · Notion CSV Sync
+                      </p>
+                      <h3 className="mt-0.5 font-display text-[20px] font-normal text-[#4A3B34]">
+                        Bulk Spreadsheet Editor
+                      </h3>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleExportCsv(false)}
+                        className="inline-flex h-8 items-center gap-1 border border-[#D8D0C5] bg-[#F7F2EA] px-2.5 text-[10.5px] uppercase tracking-[0.1em] text-[#4A3B34] hover:border-[#4A3B34]"
+                      >
+                        <Download className="h-3 w-3" />
+                        CSV (Page)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleExportCsv(true)}
+                        className="inline-flex h-8 items-center gap-1 border border-[#4A3B34] bg-[#4A3B34] px-2.5 text-[10.5px] uppercase tracking-[0.1em] text-[#F7F2EA] hover:bg-[#5D4B43]"
+                      >
+                        <Download className="h-3 w-3" />
+                        CSV (All Pages)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => csvImportInputRef.current?.click()}
+                        className="inline-flex h-8 items-center gap-1 border border-[#4A3B34] bg-white px-2.5 text-[10.5px] uppercase tracking-[0.1em] text-[#4A3B34] hover:bg-[#EFE7DC]"
+                      >
+                        <Upload className="h-3 w-3" />
+                        Import CSV
+                      </button>
+                      <input
+                        ref={csvImportInputRef}
+                        type="file"
+                        accept=".csv,text/csv"
+                        className="hidden"
+                        onChange={(e) => {
+                          handleImportCsvFile(e.target.files?.[0]);
+                          e.target.value = "";
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Live Google Sheet URL Sync */}
+                  <div className="mt-3 border-t border-[#D8D0C5] pt-3">
+                    <label className="mb-1 block font-editorial-sans text-[10px] uppercase tracking-[0.14em] text-[#625D58]">
+                      Connect Google Sheet URL (Share: &ldquo;Anyone with link can view&rdquo;)
+                    </label>
+                    <div className="flex gap-1.5">
+                      <input
+                        type="url"
+                        value={sheetUrl}
+                        onChange={(e) => setSheetUrl(e.target.value)}
+                        placeholder="https://docs.google.com/spreadsheets/d/..."
+                        className="h-8 min-w-0 flex-1 border border-[#D8D0C5] bg-[#F7F2EA] px-2.5 text-[12px] text-[#4A3B34] outline-none focus:border-[#4A3B34]"
+                      />
+                      <button
+                        type="button"
+                        disabled={syncingSheet}
+                        onClick={handleSyncGoogleSheet}
+                        className="inline-flex h-8 items-center gap-1.5 bg-[#4A3B34] px-3 text-[10.5px] uppercase tracking-[0.12em] text-[#F7F2EA] hover:bg-[#5D4B43] disabled:opacity-50"
+                      >
+                        {syncingSheet ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Link2 className="h-3.5 w-3.5" />}
+                        <span>Sync Sheet</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Inline Rapid Spreadsheet Table */}
+                <div className="overflow-x-auto border border-[#D8D0C5] bg-white">
+                  <table className="w-full border-collapse text-left font-editorial-sans text-[12px]">
+                    <thead>
+                      <tr className="border-b border-[#D8D0C5] bg-[#EFE7DC] text-[10px] uppercase tracking-[0.14em] text-[#4A3B34]">
+                        <th className="w-1/4 px-2.5 py-2">Field</th>
+                        <th className="w-[37.5%] px-2.5 py-2">English (EN)</th>
+                        <th className="w-[37.5%] px-2.5 py-2">ภาษาไทย (TH)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {copyRows.map((row) => (
+                        <tr
+                          key={row.path}
+                          className={`border-b border-[#D8D0C5]/60 align-top ${
+                            row.isModified ? "bg-[#EFE7DC]/45" : ""
+                          }`}
+                        >
+                          <td className="px-2.5 py-2">
+                            <p className="text-[10.5px] font-medium text-[#4A3B34]">{row.label}</p>
+                            <p className="font-mono text-[9px] text-[#625D58]">{row.path}</p>
+                          </td>
+                          <td className="p-1.5">
+                            <textarea
+                              rows={2}
+                              value={row.currentEn}
+                              onChange={(e) =>
+                                setTextOverride("en", row.path, e.target.value, row.defaultEn)
+                              }
+                              className="w-full border border-transparent bg-transparent p-1 text-[12px] text-[#4A3B34] outline-none focus:border-[#4A3B34] focus:bg-white"
+                            />
+                          </td>
+                          <td className="p-1.5">
+                            <textarea
+                              rows={2}
+                              value={row.currentTh}
+                              onChange={(e) =>
+                                setTextOverride("th", row.path, e.target.value, row.defaultTh)
+                              }
+                              className="w-full border border-transparent bg-transparent p-1 text-[12px] text-[#4A3B34] outline-none focus:border-[#4A3B34] focus:bg-white"
+                            />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
             {/* ── TAB 3: GALLERIES MANAGER ── */}
             {mode === "galleries" && (
               <div className="space-y-4">
@@ -1657,6 +2009,53 @@ export default function SiteEditor() {
                     </div>
                   )}
                 </div>
+                {/* External Editing Tools & Headless Integrations */}
+                <div className="border-t border-[#D8D0C5] pt-5">
+                  <h3 className="mb-2.5 font-editorial-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4A3B34]">
+                    Connected Tools &amp; Headless CMS Feed
+                  </h3>
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-3 border border-[#D8D0C5] bg-white p-3">
+                      <div>
+                        <p className="font-editorial-sans text-[12.5px] font-medium text-[#4A3B34]">
+                          Wix Studio Editor (My Site 10)
+                        </p>
+                        <p className="text-[11px] text-[#625D58]">
+                          Drag-and-drop alternative workspace (unpublished draft)
+                        </p>
+                      </div>
+                      <a
+                        href="https://manage.wix.com/dashboard/34d83d6f-d41c-492b-a5d9-0f5bf4461542/home"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex shrink-0 items-center gap-1 border border-[#4A3B34] px-2.5 py-1.5 text-[10.5px] uppercase tracking-[0.12em] text-[#4A3B34] hover:bg-[#4A3B34] hover:text-[#F7F2EA]"
+                      >
+                        <span>Open Wix</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 border border-[#D8D0C5] bg-white p-3">
+                      <div className="min-w-0">
+                        <p className="font-editorial-sans text-[12.5px] font-medium text-[#4A3B34]">
+                          Cloud CMS JSON API (Storyblok / Sanity / Webhook Ready)
+                        </p>
+                        <p className="truncate font-mono text-[10.5px] text-[#625D58]">
+                          {typeof window !== "undefined" ? `${window.location.origin}/api/editor?action=state` : "/api/editor?action=state"}
+                        </p>
+                      </div>
+                      <a
+                        href="/api/editor?action=state"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex shrink-0 items-center gap-1 border border-[#D8D0C5] px-2.5 py-1.5 text-[10.5px] uppercase tracking-[0.12em] text-[#4A3B34] hover:border-[#4A3B34]"
+                      >
+                        <span>Inspect JSON</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
               </div>
             )}
           </div>
@@ -1671,6 +2070,22 @@ export default function SiteEditor() {
             </div>
 
             <div className="flex items-center gap-1.5">
+              {/* Click-to-Edit Visual Mode Toggle */}
+              <button
+                type="button"
+                onClick={() => setClickToEdit((v) => !v)}
+                className={`inline-flex h-7 items-center gap-1 border px-2.5 text-[10.5px] uppercase tracking-[0.1em] transition-colors ${
+                  clickToEdit
+                    ? "border-[#4A3B34] bg-[#C4AD8A] font-semibold text-[#4A3B34]"
+                    : "border-[#D8D0C5] bg-[#F7F2EA] text-[#625D58]"
+                }`}
+                title="Click directly on any text, photo, or video in the preview to edit it"
+                data-testid="editor-click-to-edit-toggle"
+              >
+                <MousePointerClick className="h-3.5 w-3.5" />
+                <span>{clickToEdit ? "Click-to-Edit ON" : "Browse Mode"}</span>
+              </button>
+
               {/* Draft vs Published Preview Switch */}
               <div className="flex border border-[#D8D0C5] bg-[#F7F2EA]">
                 {[
@@ -1732,6 +2147,7 @@ export default function SiteEditor() {
               }`}
             >
               <iframe
+                ref={iframeRef}
                 key={`${previewUrl}-${iframeKey}`}
                 src={previewUrl}
                 title="Live Site Preview"
