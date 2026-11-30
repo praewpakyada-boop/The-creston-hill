@@ -214,6 +214,21 @@ export async function fetchCloudEditorState(force = false) {
   return inflightCloudPromise;
 }
 
+export async function fetchAdminEditorState(pin = "") {
+  const res = await fetch(`/api/editor?action=admin-state&t=${Date.now()}`, {
+    cache: "no-store",
+    headers: pin ? { "x-editor-pin": pin } : {},
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data?.error || `Admin authentication failed (${res.status})`);
+    err.status = res.status;
+    throw err;
+  }
+  setCachedCloudState(data);
+  return data;
+}
+
 function editorHeaders(pin = "") {
   const headers = { "Content-Type": "application/json" };
   if (pin) headers["x-editor-pin"] = pin;

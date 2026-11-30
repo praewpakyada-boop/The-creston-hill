@@ -15,6 +15,8 @@ import {
   Layers,
   Link2,
   Loader2,
+  Lock,
+  LogOut,
   Monitor,
   MousePointerClick,
   Plus,
@@ -23,6 +25,7 @@ import {
   Save,
   Search,
   Send,
+  ShieldCheck,
   Smartphone,
   Table2,
   Trash2,
@@ -43,6 +46,7 @@ import {
   clearTextOverride,
   deleteCloudAsset,
   exportOverridesBundle,
+  fetchAdminEditorState,
   fetchCloudEditorState,
   flattenContentStrings,
   importOverridesBundle,
@@ -251,9 +255,19 @@ export default function SiteEditor() {
   // Cloud CMS state
   const [cloudLoading, setCloudLoading] = useState(true);
   const [cloudEnabled, setCloudEnabled] = useState(false);
+  const [productionHold, setProductionHold] = useState(true);
   const [cloudState, setCloudState] = useState(null);
-  const [pinRequired, setPinRequired] = useState(false);
-  const [editorPin, setEditorPin] = useState("");
+  const [pinRequired, setPinRequired] = useState(true);
+  const [editorPin, setEditorPin] = useState(() => {
+    try {
+      return window.sessionStorage.getItem("ch_editor_pin") || "";
+    } catch {
+      return "";
+    }
+  });
+  const [adminAuthed, setAdminAuthed] = useState(false);
+  const [authBusy, setAuthBusy] = useState(false);
+  const [authError, setAuthError] = useState("");
   const [publishNote, setPublishNote] = useState("");
   const [showPublishBox, setShowPublishBox] = useState(false);
   const [busyAction, setBusyAction] = useState(""); // "" | "uploading" | "saving" | "publishing" | "rollback"
@@ -304,32 +318,86 @@ export default function SiteEditor() {
     resolveAllMediaBlobUrls(nextMedia).then(setBlobUrls);
   }, []);
 
-  // Load Cloud state on mount and hydrate working draft if local is empty
-  const loadCloud = useCallback(async (hydrateLocal = false) => {
+  const hydrateFromCloudSnapshot = useCallback((data) => {
+    const source = data?.draft?.hasUnpublishedChanges ? data.draft : data?.published;
+    if (!source) return;
+    const localText = readTextOverrides();
+    const localMedia = readMediaOverrides();
+    const localGalleries = readGalleryOverrides();
+
+    writeTextOverrides({
+      en: { ...(source?.text?.en || {}), ...(localText.en || {}) },
+      th: { ...(source?.text?.th || {}), ...(localText.th || {}) },
+    });
+    writeMediaOverrides({ ...(source?.media || {}), ...(localMedia || {}) });
+    writeGalleryOverrides({ ...(source?.galleries || {}), ...(localGalleries || {}) });
+  }, []);
+
+  const unlockAdminSession = useCallback(
+    async (pinToUse, silent = false) => {
+      const trimmed = String(pinToUse || "").trim();
+      if (!trimmed) {
+        if (!silent) setAuthError("Please enter the administrator PIN.");
+        return false;
+      }
+      setAuthBusy(true);
+      setAuthError("");
+      try {
+        const adminData = await fetchAdminEditorState(trimmed);
+        setCloudEnabled(Boolean(adminData.cloudEnabled));
+        setProductionHold(adminData.productionHold !== false);
+        setCloudState(adminData);
+        setAdminAuthed(true);
+        try {
+          window.sessionStorage.setItem("ch_editor_pin", trimmed);
+        } catch {
+          // ignore
+        }
+        hydrateFromCloudSnapshot(adminData);
+        if (!silent) showToast("Administrator session unlocked. Private Cloud Draft is ready.");
+        return true;
+      } catch (err) {
+        setAdminAuthed(false);
+        try {
+          window.sessionStorage.removeItem("ch_editor_pin");
+        } catch {
+          // ignore
+        }
+        if (!silent) {
+          setAuthError(err?.message || "Invalid administrator PIN.");
+        }
+        return false;
+      } finally {
+        setAuthBusy(false);
+      }
+    },
+    [hydrateFromCloudSnapshot, showToast],
+  );
+
+  const lockAdminSession = useCallback(() => {
+    setAdminAuthed(false);
+    setEditorPin("");
+    setAuthError("");
+    try {
+      window.sessionStorage.removeItem("ch_editor_pin");
+    } catch {
+      // ignore
+    }
+    showToast("Administrator session locked.");
+  }, [showToast]);
+
+  // Load public Cloud state on mount; if a session PIN exists, verify against /api/editor?action=admin-state
+  const loadCloud = useCallback(async () => {
     setCloudLoading(true);
     try {
       const data = await fetchCloudEditorState(true);
       if (data) {
         setCloudEnabled(Boolean(data.cloudEnabled));
-        setPinRequired(Boolean(data.pinRequired));
+        setPinRequired(data.pinRequired !== false);
+        setProductionHold(data.productionHold !== false);
         setCloudState(data);
-
-        if (hydrateLocal) {
-          const source = data.draft?.hasUnpublishedChanges ? data.draft : data.published;
-          const localText = readTextOverrides();
-          const localMedia = readMediaOverrides();
-          const localGalleries = readGalleryOverrides();
-
-          const mergedText = {
-            en: { ...(source?.text?.en || {}), ...(localText.en || {}) },
-            th: { ...(source?.text?.th || {}), ...(localText.th || {}) },
-          };
-          const mergedMedia = { ...(source?.media || {}), ...(localMedia || {}) };
-          const mergedGalleries = { ...(source?.galleries || {}), ...(localGalleries || {}) };
-
-          writeTextOverrides(mergedText);
-          writeMediaOverrides(mergedMedia);
-          writeGalleryOverrides(mergedGalleries);
+        if (data.cloudEnabled && editorPin) {
+          await unlockAdminSession(editorPin, true);
         }
       }
     } catch {
@@ -337,11 +405,11 @@ export default function SiteEditor() {
     } finally {
       setCloudLoading(false);
     }
-  }, []);
+  }, [editorPin, unlockAdminSession]);
 
   useEffect(() => {
     refreshLocalState();
-    loadCloud(true);
+    loadCloud();
     return subscribeOverridesChanged(() => {
       refreshLocalState();
     });
@@ -632,7 +700,7 @@ export default function SiteEditor() {
     setBusyAction("uploading");
     try {
       const prev = mediaOverrides[activeSlot.id] || {};
-      if (cloudEnabled) {
+      if (cloudEnabled && adminAuthed) {
         const uploaded = await uploadFileToCloud(file, editorPin);
         setMediaOverride(activeSlot.id, {
           kind: uploaded.kind,
@@ -738,7 +806,7 @@ export default function SiteEditor() {
     try {
       let url;
       const isVideo = file.type.startsWith("video/") || /\.(mp4|webm|mov|m4v)$/i.test(file.name);
-      if (cloudEnabled) {
+      if (cloudEnabled && adminAuthed) {
         const uploaded = await uploadFileToCloud(file, editorPin);
         url = uploaded.url;
         if (uploaded.library) {
@@ -1040,14 +1108,26 @@ export default function SiteEditor() {
 
         {/* Right Cloud Actions */}
         <div className="flex flex-wrap items-center gap-2">
-          {pinRequired && (
-            <input
-              type="password"
-              value={editorPin}
-              onChange={(e) => setEditorPin(e.target.value)}
-              placeholder="Editor PIN"
-              className="h-8 w-24 border border-[#F7F2EA]/30 bg-[#3B2E28] px-2 text-[11px] text-[#F7F2EA] outline-none focus:border-[#C4AD8A]"
-            />
+          {productionHold && (
+            <span
+              className="inline-flex h-8 items-center gap-1 border border-[#C4AD8A]/50 bg-[#3B2E28] px-2 font-editorial-sans text-[10px] uppercase tracking-[0.14em] text-[#C4AD8A]"
+              title="Server-side Production HOLD is active: live publish, rollback, and asset deletion are locked."
+            >
+              <Lock className="h-3 w-3" />
+              <span>HOLD</span>
+            </span>
+          )}
+
+          {adminAuthed && (
+            <button
+              type="button"
+              onClick={lockAdminSession}
+              className="inline-flex h-8 items-center gap-1 border border-[#2C5E3B] bg-[#2C5E3B]/30 px-2 font-editorial-sans text-[10.5px] text-[#E6F6EC] hover:bg-[#2C5E3B]/50"
+              title="Lock administrator session"
+            >
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <LogOut className="h-3 w-3" />
+            </button>
           )}
 
           <select
@@ -1081,9 +1161,10 @@ export default function SiteEditor() {
 
           <button
             type="button"
-            disabled={Boolean(busyAction)}
+            disabled={Boolean(busyAction) || (cloudEnabled && !adminAuthed)}
             onClick={handleSaveDraft}
-            className="inline-flex h-8 items-center gap-1.5 border border-[#C4AD8A]/60 bg-[#3B2E28] px-2.5 font-editorial-sans text-[11px] uppercase tracking-[0.12em] text-[#F7F2EA] hover:border-[#F7F2EA] disabled:opacity-50"
+            className="inline-flex h-8 items-center gap-1.5 border border-[#C4AD8A]/60 bg-[#3B2E28] px-2.5 font-editorial-sans text-[11px] uppercase tracking-[0.12em] text-[#F7F2EA] hover:border-[#F7F2EA] disabled:opacity-45"
+            title={cloudEnabled && !adminAuthed ? "Unlock with Administrator PIN to save to Private Cloud" : "Save Draft to Private Cloud"}
             data-testid="editor-save-draft"
           >
             {busyAction === "saving" ? (
@@ -1096,9 +1177,16 @@ export default function SiteEditor() {
 
           <button
             type="button"
-            disabled={Boolean(busyAction) || !cloudEnabled}
+            disabled={Boolean(busyAction) || !cloudEnabled || !adminAuthed || productionHold}
             onClick={() => setShowPublishBox((v) => !v)}
-            className="inline-flex h-8 items-center gap-1.5 bg-[#C4AD8A] px-3 font-editorial-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4A3B34] hover:bg-[#D5C2A3] disabled:opacity-50"
+            className="inline-flex h-8 items-center gap-1.5 bg-[#C4AD8A] px-3 font-editorial-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4A3B34] hover:bg-[#D5C2A3] disabled:opacity-40"
+            title={
+              productionHold
+                ? "Production HOLD: live publish is locked on the server. Save Draft is available."
+                : !adminAuthed
+                  ? "Unlock with Administrator PIN first"
+                  : "Publish live to all visitors"
+            }
             data-testid="editor-publish-toggle"
           >
             {busyAction === "publishing" ? (
@@ -1106,7 +1194,7 @@ export default function SiteEditor() {
             ) : (
               <Send className="h-3.5 w-3.5" />
             )}
-            <span>Publish Live</span>
+            <span>{productionHold ? "Publish (HOLD)" : "Publish Live"}</span>
           </button>
 
           <button
@@ -1148,6 +1236,57 @@ export default function SiteEditor() {
           </a>
         </div>
       </header>
+
+      {/* Administrator PIN Unlock Banner (when Private Cloud CMS is configured) */}
+      {!cloudLoading && cloudEnabled && !adminAuthed && (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            unlockAdminSession(editorPin, false);
+          }}
+          className="flex shrink-0 flex-wrap items-center justify-between gap-2.5 border-b border-[#C4AD8A] bg-[#EFE7DC] px-4 py-2"
+          data-testid="editor-admin-auth-bar"
+        >
+          <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#4A3B34]">
+            <Lock className="h-3.5 w-3.5 text-[#4A3B34]" />
+            <span className="font-medium">Private Cloud CMS Locked:</span>
+            <span className="text-[#625D58]">
+              Enter Administrator PIN to load Private Draft, upload media, and save changes.
+            </span>
+            {authError && <span className="font-medium text-[#8C2F1B]">({authError})</span>}
+          </div>
+          <div className="flex items-center gap-2">
+            <input
+              type="password"
+              value={editorPin}
+              onChange={(e) => setEditorPin(e.target.value)}
+              placeholder="Administrator PIN (24+ chars)"
+              className="h-8 w-56 border border-[#D8D0C5] bg-white px-2.5 font-mono text-[11.5px] text-[#4A3B34] outline-none focus:border-[#4A3B34]"
+              data-testid="editor-pin-input"
+            />
+            <button
+              type="submit"
+              disabled={authBusy}
+              className="inline-flex h-8 items-center gap-1.5 bg-[#4A3B34] px-3.5 font-editorial-sans text-[11px] uppercase tracking-[0.12em] text-[#F7F2EA] hover:bg-[#5D4B43] disabled:opacity-50"
+              data-testid="editor-pin-submit"
+            >
+              {authBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ShieldCheck className="h-3.5 w-3.5" />}
+              <span>Unlock</span>
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* Configuration Notice when Private Blob Token or 24+ char PIN is not yet set on Vercel */}
+      {!cloudLoading && !cloudEnabled && (
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#D8D0C5] bg-[#EFE7DC]/80 px-4 py-1.5 text-[11.5px] text-[#625D58]">
+          <span>
+            <strong className="text-[#4A3B34]">Local Preview Mode:</strong> To enable Private Cloud Drafts, set{" "}
+            <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PRIVATE_BLOB_TOKEN</code> and{" "}
+            <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PIN</code> (24+ chars) in Vercel Environment Variables.
+          </span>
+        </div>
+      )}
 
       {/* Publish Confirmation Drawer */}
       {showPublishBox && (
@@ -1882,12 +2021,12 @@ export default function SiteEditor() {
                     </h3>
                     <button
                       type="button"
-                      disabled={!cloudEnabled || Boolean(busyAction)}
+                      disabled={!cloudEnabled || !adminAuthed || productionHold || Boolean(busyAction)}
                       onClick={() => handleRollback("baseline", "Original Baseline Website")}
-                      className="inline-flex items-center gap-1 border border-[#D8D0C5] bg-white px-2.5 py-1 text-[10.5px] text-[#4A3B34] hover:border-[#4A3B34]"
+                      className="inline-flex items-center gap-1 border border-[#D8D0C5] bg-white px-2.5 py-1 text-[10.5px] text-[#4A3B34] hover:border-[#4A3B34] disabled:opacity-40"
                     >
                       <RotateCcw className="h-3 w-3" />
-                      Restore Original Baseline
+                      {productionHold ? "Restore Locked (HOLD)" : "Restore Original Baseline"}
                     </button>
                   </div>
 
@@ -1917,12 +2056,12 @@ export default function SiteEditor() {
                               {formatDate(rev.createdAt)} · {rev.revisionId}
                             </p>
                           </div>
-                          {i > 0 && (
+                          {i > 0 && !productionHold && (
                             <button
                               type="button"
-                              disabled={Boolean(busyAction)}
+                              disabled={Boolean(busyAction) || !adminAuthed}
                               onClick={() => handleRollback(rev.revisionId, rev.note)}
-                              className="inline-flex shrink-0 items-center gap-1 border border-[#4A3B34] px-2.5 py-1 text-[10.5px] uppercase tracking-[0.12em] text-[#4A3B34] hover:bg-[#4A3B34] hover:text-[#F7F2EA]"
+                              className="inline-flex shrink-0 items-center gap-1 border border-[#4A3B34] px-2.5 py-1 text-[10.5px] uppercase tracking-[0.12em] text-[#4A3B34] hover:bg-[#4A3B34] hover:text-[#F7F2EA] disabled:opacity-40"
                             >
                               <RotateCcw className="h-3 w-3" />
                               Rollback
@@ -1984,25 +2123,27 @@ export default function SiteEditor() {
                                 Use in Slot
                               </button>
                             )}
-                            <button
-                              type="button"
-                              onClick={async () => {
-                                if (!window.confirm(`Delete "${asset.fileName}" from Cloud Library?`)) return;
-                                try {
-                                  const res = await deleteCloudAsset(asset.url, editorPin);
-                                  if (res?.library) {
-                                    setCloudState((s) => (s ? { ...s, library: res.library } : s));
+                            {!productionHold && adminAuthed && (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  if (!window.confirm(`Delete "${asset.fileName}" from Cloud Library?`)) return;
+                                  try {
+                                    const res = await deleteCloudAsset(asset.url, editorPin);
+                                    if (res?.library) {
+                                      setCloudState((s) => (s ? { ...s, library: res.library } : s));
+                                    }
+                                    showToast(`Deleted "${asset.fileName}" from Cloud.`);
+                                  } catch (err) {
+                                    showToast(err?.message || "Delete failed.", "err");
                                   }
-                                  showToast(`Deleted "${asset.fileName}" from Cloud.`);
-                                } catch (err) {
-                                  showToast(err?.message || "Delete failed.", "err");
-                                }
-                              }}
-                              className="border border-[#D8D0C5] p-1 text-[#7A2E22] hover:bg-[#FCECE8]"
-                              title="Delete from Cloud"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </button>
+                                }}
+                                className="border border-[#D8D0C5] p-1 text-[#7A2E22] hover:bg-[#FCECE8]"
+                                title="Delete from Cloud"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            )}
                           </div>
                         </div>
                       ))}

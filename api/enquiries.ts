@@ -39,7 +39,11 @@ function makeReferenceId(date: Date): string {
   return `TCH-${y}${m}${d}-${code}`;
 }
 
-// PDPA-safe AES-256-GCM encryption at rest so no plaintext PII is ever exposed in Blob storage
+function privateBlobToken(): string {
+  return (process.env.SITE_EDITOR_PRIVATE_BLOB_TOKEN || "").trim();
+}
+
+// PDPA-safe AES-256-GCM encryption at rest stored exclusively in Private Blob storage.
 function encryptRecord(record: EnquiryRecord, secret: string): string {
   const key = crypto.createHash("sha256").update(secret).digest();
   const iv = crypto.randomBytes(12);
@@ -48,7 +52,7 @@ function encryptRecord(record: EnquiryRecord, secret: string): string {
   const encrypted = Buffer.concat([cipher.update(plaintext), cipher.final()]);
   const authTag = cipher.getAuthTag();
   return JSON.stringify({
-    v: 1,
+    v: 2,
     alg: "aes-256-gcm",
     referenceId: record.referenceId,
     receivedAt: record.receivedAt,
@@ -60,9 +64,10 @@ function encryptRecord(record: EnquiryRecord, secret: string): string {
 
 export default async function handler(req: any, res: any) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
+  res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
 
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed." });
+    return res.status(405).json({ ok: false, error: "Method not allowed." });
   }
 
   const body = parseBody(req);
@@ -110,6 +115,18 @@ export default async function handler(req: any, res: any) {
     });
   }
 
+  // Fail closed: NEVER report enquiry success unless private encrypted storage is configured and succeeds.
+  const token = privateBlobToken();
+  if (!token) {
+    return res.status(503).json({
+      ok: false,
+      message:
+        lang === "th"
+          ? "ระบบจัดเก็บข้อมูลยังไม่พร้อมใช้งานชั่วคราว กรุณาติดต่อทีมงานโดยตรงทางโทรศัพท์หรืออีเมล"
+          : "Private enquiry storage is temporarily unavailable. Please contact our team directly by phone or email.",
+    });
+  }
+
   const now = new Date();
   const receivedAt = now.toISOString();
   const referenceId = makeReferenceId(now);
@@ -129,27 +146,29 @@ export default async function handler(req: any, res: any) {
   };
 
   try {
-    const token = process.env.BLOB_READ_WRITE_TOKEN;
-    if (token) {
-      const sealed = encryptRecord(record, token);
-      await put(`enquiries/${referenceId}.enc.json`, sealed, {
-        access: "public",
-        contentType: "application/json",
-        addRandomSuffix: true,
-        cacheControlMaxAge: 0,
-      });
-    }
+    const sealed = encryptRecord(record, token);
+    await put(`enquiries/${referenceId}.enc.json`, sealed, {
+      token,
+      access: "private",
+      contentType: "application/json",
+      addRandomSuffix: true,
+      cacheControlMaxAge: 0,
+    });
+
     return res.status(200).json({
       ok: true,
       referenceId,
       receivedAt,
       pdpaConsentRecorded: true,
-      persisted: Boolean(token),
+      persisted: true,
     });
-  } catch (err: any) {
-    return res.status(500).json({
+  } catch {
+    return res.status(503).json({
       ok: false,
-      message: err?.message || "Unable to record enquiry right now.",
+      message:
+        lang === "th"
+          ? "ไม่สามารถบันทึกข้อมูลได้ในขณะนี้ กรุณาลองใหม่อีกครั้งหรือติดต่อทีมงานโดยตรง"
+          : "Unable to record your enquiry right now. Please try again or contact our team directly.",
     });
   }
 }
