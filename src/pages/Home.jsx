@@ -5,7 +5,6 @@ import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import HomeHero from "@/components/HomeHero";
 import MonographCarousel from "@/components/MonographCarousel";
-import VirtualReality360Viewer from "@/components/VirtualReality360Viewer";
 import Img from "@/components/Img";
 import ParallaxFrame from "@/components/ParallaxFrame";
 import { ImageReveal, Reveal } from "@/components/motion";
@@ -377,11 +376,15 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-      {/* 04 / THE PLEASURES OF BEING HOME — 360° VALLEY + LEGACY */}
+      {/* 04 / THE PLEASURES OF BEING HOME — ESTATE LAKE + LEGACY */}
       <section id="legacy" className="relative overflow-hidden border-y border-[#D8D0C5] bg-[#F7F2EA] text-[#4A3B34]" data-testid="home-legacy">
         <div className="grid lg:grid-cols-2">
-          <div data-motion-exclude="true">
-            <VirtualReality360Viewer isThai={isThai} className="min-h-[56svh] lg:min-h-[76svh]" />
+          <div className="relative min-h-[48svh] overflow-hidden bg-[#EFE7DC] lg:min-h-[72svh]">
+            <Img
+              src="/assets/estate-lake.webp"
+              alt={isThai ? "ทะเลสาบและทิวเขา ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Estate lake and Khao Yai hills at The Creston Hill"}
+              className="h-full w-full object-cover"
+            />
           </div>
           <div className="flex items-center px-6 py-20 text-left sm:px-10 lg:px-14 xl:px-20">
             <Reveal className="max-w-lg">

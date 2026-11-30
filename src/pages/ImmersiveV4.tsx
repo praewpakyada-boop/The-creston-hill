@@ -166,6 +166,7 @@ export default function ImmersiveV4() {
   const fgRightRef = useRef<HTMLDivElement | null>(null);
   const mountainRef = useRef<HTMLDivElement | null>(null);
   const pathwayRef = useRef<HTMLDivElement | null>(null);
+  const pathwayVeilRef = useRef<HTMLDivElement | null>(null);
   const aerialRef = useRef<HTMLDivElement | null>(null);
   const lakeRef = useRef<HTMLDivElement | null>(null);
   const actRefs = useRef<Array<HTMLElement | null>>([null, null, null, null, null]);
@@ -253,16 +254,28 @@ export default function ImmersiveV4() {
       mountainRef.current.style.transform = `translate3d(${(pointerX * -8).toFixed(1)}px, ${lerp(0, 26, act1Out).toFixed(1)}px, 0)`;
     }
     if (pathwayRef.current) {
-      const scale = lerp(1, 1.38, smoothstep(0, 0.2, progress));
-      pathwayRef.current.style.transform = `translateX(-50%) scale(${scale.toFixed(3)})`;
+      // Smoothly expand trapezoid portal all the way to FULL-FRAME 100vw x 100vh atmosphere!
+      const expand = smoothstep(0.02, 0.19, progress);
+      const topLeftX = lerp(39, 0, expand);
+      const topRightX = lerp(61, 100, expand);
+      const topY = lerp(66, 0, expand);
+      const botLeftX = lerp(26, 0, expand);
+      const botRightX = lerp(74, 100, expand);
+      pathwayRef.current.style.clipPath = `polygon(${topLeftX.toFixed(2)}% ${topY.toFixed(2)}%, ${topRightX.toFixed(2)}% ${topY.toFixed(2)}%, ${botRightX.toFixed(2)}% 100%, ${botLeftX.toFixed(2)}% 100%)`;
+      if (pathwayVeilRef.current) {
+        pathwayVeilRef.current.style.opacity = lerp(0.68, 0.0, expand).toFixed(3);
+      }
     }
     if (aerialRef.current) {
-      const y = lerp(18, -18, smoothstep(0.16, 0.38, progress));
-      aerialRef.current.style.transform = `translate3d(${(pointerX * -6).toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      const t2 = smoothstep(0.16, 0.38, progress);
+      const scale = lerp(1.0, 1.09, t2);
+      aerialRef.current.style.transform = `translate3d(${(pointerX * -14).toFixed(1)}px, ${(pointerY * -10).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
     }
     if (lakeRef.current) {
-      const y = lerp(34, -26, smoothstep(0.16, 0.38, progress));
-      lakeRef.current.style.transform = `translate3d(${(pointerX * 10).toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      const lakeFade = smoothstep(0.25, 0.34, progress);
+      const scale = lerp(1.04, 1.11, lakeFade);
+      lakeRef.current.style.opacity = lakeFade.toFixed(3);
+      lakeRef.current.style.transform = `translate3d(${(pointerX * -18).toFixed(1)}px, ${(pointerY * -12).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
     }
 
     // Discrete state transitions only
@@ -591,15 +604,19 @@ export default function ImmersiveV4() {
                 </svg>
               </div>
 
-              {/* Centered Perspective Valley Pathway Portal */}
-              <div ref={pathwayRef} className={styles.act01PathwayWrap}>
+              {/* Centered Perspective Valley Pathway -> Expands to FULL-FRAME 3D Atmosphere */}
+              <div
+                ref={pathwayRef}
+                className={styles.act01PathwayWrap}
+                style={{ clipPath: "polygon(39% 66%, 61% 66%, 74% 100%, 26% 100%)" }}
+              >
                 <div className={styles.act01PathwayClip}>
-                  <RevealPlate
+                  <img
                     src={MEDIA.valleySunset}
                     alt={isThai ? "ทิวทัศน์หุบเขาเดอะ เครสตัน ฮิลล์ ยามเย็น" : "The Creston Hill Khao Yai valley at sunset"}
-                    style={{ width: "100%", height: "100%" }}
+                    className="h-full w-full object-cover"
                   />
-                  <div className={styles.act01PathwayVeil} aria-hidden="true" />
+                  <div ref={pathwayVeilRef} className={styles.act01PathwayVeil} aria-hidden="true" />
                 </div>
               </div>
 
@@ -652,22 +669,41 @@ export default function ImmersiveV4() {
             </div>
           </section>
 
-          {/* ACT 02 · THE VALLEY — TAKE FLIGHT */}
-          <section ref={(el) => { actRefs.current[1] = el; }} className={styles.actLayer}>
-            <div className={styles.act02Grid}>
-              <div className="pr-3 text-left">
+          {/* ACT 02 · FULL-FRAME 3D VALLEY ATMOSPHERE + EDITORIAL NARRATION PANEL */}
+          <section ref={(el) => { actRefs.current[1] = el; }} className={styles.actLayer} style={{ padding: 0 }}>
+            <div className={styles.act02FullFrame}>
+              {/* Full-Frame 3D Parallax Aerial Khao Yai Backdrop */}
+              <div ref={aerialRef} className={styles.act02BackdropLayer}>
+                <img
+                  src={MEDIA.aerial}
+                  alt={isThai ? "ภาพมุมสูงโครงการเดอะ เครสตัน ฮิลล์" : "Aerial view of The Creston Hill valley"}
+                  className={styles.act02BackdropImg}
+                />
+              </div>
+
+              {/* Full-Frame Cross-Dissolve Estate Lake Backdrop */}
+              <div ref={lakeRef} className={styles.act02BackdropLayer} style={{ opacity: 0 }}>
+                <img
+                  src={MEDIA.lake}
+                  alt={isThai ? "ทะเลสาบและพื้นที่สีเขียวภายในโครงการ" : "Still lake and greenery at The Creston Hill"}
+                  className={styles.act02BackdropImg}
+                />
+              </div>
+
+              {/* Floating Pearl Ivory Editorial Narration Box ("แบบช่องนี้") */}
+              <div className={styles.act02NarrationBox}>
                 <p
-                  className={`mb-3.5 font-editorial-sans text-[11px] font-medium text-[#81736A] ${
+                  className={`mb-3 font-editorial-sans text-[11px] font-medium text-[#81736A] ${
                     isThai ? "font-thai text-[13px] tracking-normal" : "uppercase tracking-[0.24em]"
                   }`}
                 >
                   {isThai ? "บทที่ 02 · สู่หุบเขาเขาใหญ่" : "CHAPTER 02 · TAKE FLIGHT"}
                 </p>
                 <h2
-                  className={`mb-6 text-[#4A3B34] ${
+                  className={`mb-4 text-[#4A3B34] ${
                     isThai
-                      ? "font-thai text-[clamp(30px,3.2vw,46px)] font-light leading-[1.35] tracking-normal not-italic"
-                      : "font-display text-[clamp(34px,3.5vw,52px)] font-normal leading-[1.12]"
+                      ? "font-thai text-[clamp(26px,2.6vw,38px)] font-light leading-[1.35] tracking-normal not-italic"
+                      : "font-display text-[clamp(30px,3vw,42px)] font-normal leading-[1.12]"
                   }`}
                 >
                   {isThai ? (
@@ -684,25 +720,20 @@ export default function ImmersiveV4() {
                   )}
                 </h2>
                 <p
-                  className={`mb-5 text-[#4A3B34] ${
+                  className={`mb-4 text-[#4A3B34] ${
                     isThai
-                      ? "font-thai text-[17px] leading-[1.85] tracking-normal"
-                      : "font-display text-[clamp(19px,1.55vw,23px)] leading-[1.68]"
+                      ? "font-thai text-[15.5px] leading-[1.8] tracking-normal"
+                      : "font-display text-[19px] leading-[1.6]"
                   }`}
                 >
-                  {!isThai && (
-                    <span className="float-left pr-3 pt-1 font-display text-[64px] leading-[0.82] text-[#5D4B43]">
-                      T
-                    </span>
-                  )}
                   {isThai
                     ? "หุบเขาค่อย ๆ เปิดมุมมองออกทีละชั้น — ที่ดินส่วนบุคคลที่วางผังตามแนวเนินเขาและสายลมธรรมชาติ เผยให้เห็นแนวทิวเขาและผืนน้ำอันเงียบสงบในทุกฤดูกาล"
-                    : "he valley unfolds in quiet layers — private land plots oriented toward Khao Yai’s forested ridgelines, where morning mist drifts softly across still water and open lawns."}
+                    : "The valley unfolds in quiet layers — private land plots oriented toward Khao Yai’s forested ridgelines, where morning mist drifts softly across still water and open lawns."}
                 </p>
                 <p
-                  className={`max-w-md text-[#625D58] ${
+                  className={`text-[#625D58] ${
                     isThai
-                      ? "font-thai text-[14px] leading-[1.8] tracking-normal"
+                      ? "font-thai text-[13.5px] leading-[1.75] tracking-normal"
                       : "font-editorial-sans text-[12.5px] leading-[1.75]"
                   }`}
                 >
@@ -712,36 +743,8 @@ export default function ImmersiveV4() {
                 </p>
               </div>
 
-              <div className={styles.depthPlatesWrap}>
-                <div ref={aerialRef} className={styles.plateAerial}>
-                  <div
-                    className={`mb-2 font-editorial-sans text-[10px] text-[#81736A] ${
-                      isThai ? "font-thai text-[12px] tracking-normal" : "uppercase tracking-[0.2em]"
-                    }`}
-                  >
-                    {isThai ? "มุมมองทางอากาศ · หุบเขาเขาใหญ่" : "ELEVATION · KHAO YAI VALLEY"}
-                  </div>
-                  <RevealPlate
-                    src={MEDIA.aerial}
-                    alt={isThai ? "ภาพมุมสูงโครงการเดอะ เครสตัน ฮิลล์" : "Aerial view of The Creston Hill valley"}
-                    style={{ width: "100%", height: "100%" }}
-                  />
-                </div>
-
-                <div ref={lakeRef} className={styles.plateLake}>
-                  <RevealPlate
-                    src={MEDIA.lake}
-                    alt={isThai ? "ทะเลสาบและพื้นที่สีเขียวภายในโครงการ" : "Still lake and greenery at The Creston Hill"}
-                    style={{ width: "100%", height: "100%" }}
-                  />
-                  <div
-                    className={`mt-2 font-editorial-sans text-[10px] text-[#81736A] ${
-                      isThai ? "font-thai text-[12px] tracking-normal" : "uppercase tracking-[0.2em]"
-                    }`}
-                  >
-                    {isThai ? "ผืนน้ำสงบ · ทะเลสาบโครงการ" : "STILL WATER · ESTATE LAKE"}
-                  </div>
-                </div>
+              <div className={styles.act02AtmoBadge}>
+                {isThai ? "หุบเขาเขาใหญ่ · มุมมอง 3 มิติเต็มเฟรม" : "KHAO YAI VALLEY · FULL-FRAME ATMOSPHERE"}
               </div>
             </div>
           </section>

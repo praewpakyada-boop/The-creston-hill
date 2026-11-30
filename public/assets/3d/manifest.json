@@ -1,8 +1,9 @@
 {
   "characterId": "TCH_EGRET_01",
+  "version": "4.3-photorealistic",
   "glbReady": true,
-  "url": "/assets/3d/TCH_EGRET_01.glb",
+  "url": "/assets/3d/TCH_EGRET_01_PHOTO.glb",
   "clips": ["Idle", "Takeoff", "Flight", "Glide", "Landing"],
   "maxSizeMb": 5,
-  "compression": "Meshopt/KTX2"
+  "compression": "EXT_meshopt_compression"
 }
