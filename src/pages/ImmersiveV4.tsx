@@ -273,7 +273,7 @@ export default function ImmersiveV4() {
     });
   }, []);
 
-  const altLangPath = isThai ? "/immersive" : "/th/immersive";
+  const altLangPath = isThai ? "/" : "/th";
 
   return (
     <div
@@ -316,9 +316,9 @@ export default function ImmersiveV4() {
             </div>
 
             <a
-              href={to("/")}
+              href={to("/home")}
               className={styles.whisperCenter}
-              onClick={navigateWithMist(to("/"))}
+              onClick={navigateWithMist(to("/home"))}
               aria-label="The Creston Hill Home"
             >
               <PrimaryLogo className="h-[54px] w-auto" />
@@ -334,9 +334,9 @@ export default function ImmersiveV4() {
                 {isThai ? "EN" : "TH"}
               </a>
               <a
-                href={to("/")}
+                href={to("/home")}
                 className={`${styles.whisperLink} ${isThai ? styles.whisperLinkThai : ""}`}
-                onClick={navigateWithMist(to("/"))}
+                onClick={navigateWithMist(to("/home"))}
                 data-testid="v4-close"
               >
                 {isThai ? "ปิด" : "CLOSE"}
@@ -603,8 +603,8 @@ export default function ImmersiveV4() {
                     : "Step through the arrival gate into the estate."}
                 </p>
                 <a
-                  href={to("/")}
-                  onClick={navigateWithMist(to("/"))}
+                  href={to("/home")}
+                  onClick={navigateWithMist(to("/home"))}
                   data-testid="v4-discover-home"
                   className="inline-flex w-full items-center justify-center bg-[#4A3B34] px-8 py-3.5 font-editorial-sans text-[11px] font-medium uppercase tracking-[0.26em] text-[#F7F2EA] transition-colors hover:bg-[#5D4B43]"
                 >
@@ -635,7 +635,7 @@ export default function ImmersiveV4() {
               <span>{soundOn ? (isThai ? "เปิดเสียง" : "SOUND ON") : isThai ? "ปิดเสียง" : "SOUND OFF"}</span>
             </button>
           </div>
-          <a href={to("/")} className={styles.whisperCenter} onClick={navigateWithMist(to("/"))}>
+          <a href={to("/home")} className={styles.whisperCenter} onClick={navigateWithMist(to("/home"))}>
             <PrimaryLogo className="h-10 w-auto" />
           </a>
           <div className={styles.whisperRight}>
@@ -643,9 +643,9 @@ export default function ImmersiveV4() {
               {isThai ? "EN" : "TH"}
             </a>
             <a
-              href={to("/")}
+              href={to("/home")}
               className={`${styles.whisperLink} ${isThai ? styles.whisperLinkThai : ""}`}
-              onClick={navigateWithMist(to("/"))}
+              onClick={navigateWithMist(to("/home"))}
             >
               {isThai ? "ปิด" : "CLOSE"}
             </a>
@@ -750,8 +750,8 @@ export default function ImmersiveV4() {
                 : "Step through the arrival gate into the estate."}
             </p>
             <a
-              href={to("/")}
-              onClick={navigateWithMist(to("/"))}
+              href={to("/home")}
+              onClick={navigateWithMist(to("/home"))}
               data-testid="v4-discover-home-mobile"
               className="w-full max-w-[260px] bg-[#4A3B34] px-8 py-4 font-editorial-sans text-[11px] font-medium uppercase tracking-[0.26em] text-[#F7F2EA] transition-colors hover:bg-[#5D4B43]"
             >

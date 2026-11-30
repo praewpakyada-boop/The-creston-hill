@@ -80,6 +80,9 @@ function LocaleSite({ lang }) {
   const mainRef = useRef(null);
   useImmersiveMotion(mainRef, location.pathname);
   const isImmersiveRoute =
+    location.pathname === "/" ||
+    location.pathname === "/th" ||
+    location.pathname === "/th/" ||
     location.pathname === "/immersive" ||
     location.pathname === "/th/immersive" ||
     location.pathname.endsWith("/immersive/");
@@ -97,7 +100,8 @@ function LocaleSite({ lang }) {
             <Suspense fallback={<PageLoader />}>
               <PageTransition routeKey={location.pathname}>
                 <Routes>
-                <Route index element={<Home />} />
+                <Route index element={<ImmersiveV4 />} />
+                <Route path="home" element={<Home />} />
                 <Route path="immersive" element={<ImmersiveV4 />} />
                 <Route path="estate" element={<Estate />} />
                 <Route path="legacy" element={<Legacy />} />

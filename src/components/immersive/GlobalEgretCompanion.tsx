@@ -48,6 +48,9 @@ export const GlobalEgretCompanion: FC = () => {
   const reduce = useReducedMotion() ?? false;
 
   const isSuppressedRoute =
+    pathname === "/" ||
+    pathname === "/th" ||
+    pathname === "/th/" ||
     pathname === "/immersive" ||
     pathname === "/th/immersive" ||
     pathname.endsWith("/immersive/") ||
