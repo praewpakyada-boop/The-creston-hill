@@ -17,7 +17,6 @@ import PageLoader from "@/components/PageLoader";
 import Preloader from "@/components/Preloader";
 import SitePasswordGate from "@/components/SitePasswordGate";
 import { Toaster } from "@/components/ui/sonner";
-import { GlobalEgretCompanion } from "@/components/immersive/GlobalEgretCompanion";
 import { scrollToHashTarget, scrollToTopImmediate } from "@/lib/scroll";
 import { MOVED } from "@/data/nav";
 import { isJournalLive } from "@/data/journal";
@@ -161,7 +160,6 @@ function App() {
             <BrowserRouter>
               <Preloader />
               <ScrollToTop />
-              <GlobalEgretCompanion />
               <div className="min-h-dvh w-full overflow-x-clip bg-canvas font-body text-walnut">
                 <Routes>
                   <Route
