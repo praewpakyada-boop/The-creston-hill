@@ -72,14 +72,14 @@ function computeFlightPose(
   reducedMotion: boolean,
 ) {
   if (mode === "mobile") {
-    const wave = Math.sin(progress * Math.PI * 4);
-    const xVw = 24 + wave * 12;
-    const yVh = lerp(36, 18, progress);
-    const scale = lerp(0.5, 0.4, progress);
-    const rotateDeg = -10 + wave * 12;
-    const opacity = progress > 0.94 ? lerp(0.85, 0.3, (progress - 0.94) / 0.06) : 0.85;
+    const wave = Math.sin(progress * Math.PI * 3);
+    const xVw = 30 + wave * 6;
+    const yVh = lerp(-34, -38, progress);
+    const scale = 0.34;
+    const rotateDeg = -8 + wave * 8;
+    const opacity = progress > 0.92 ? lerp(0.48, 0.18, (progress - 0.92) / 0.08) : 0.48;
     const unfurl = smoothstep(0.0, 0.12, progress);
-    const glideBeat = reducedMotion ? 0 : Math.sin(progress * Math.PI * 16);
+    const glideBeat = reducedMotion ? 0 : Math.sin(progress * Math.PI * 14);
     return {
       xVw,
       yVh,
@@ -88,21 +88,21 @@ function computeFlightPose(
       scale,
       rotateDeg,
       opacity,
-      leftWingAngle: lerp(-24, 0, unfurl) + glideBeat * 8,
-      rightWingAngle: lerp(24, 0, unfurl) - glideBeat * 8,
-      wingSpanScale: lerp(0.72, 1.0, unfurl),
+      leftWingAngle: lerp(-22, 0, unfurl) + glideBeat * 6,
+      rightWingAngle: lerp(22, 0, unfurl) - glideBeat * 6,
+      wingSpanScale: lerp(0.75, 1.0, unfurl),
     };
   }
 
   if (mode === "homeEntrance") {
     return {
-      xVw: 12,
+      xVw: 14,
       yVh: -12,
-      bankX: reducedMotion ? 0 : pointerX * 14,
-      bankY: reducedMotion ? 0 : pointerY * 8,
-      scale: 1.0,
+      bankX: reducedMotion ? 0 : pointerX * 12,
+      bankY: reducedMotion ? 0 : pointerY * 7,
+      scale: 0.96,
       rotateDeg: 4,
-      opacity: 0.96,
+      opacity: 0.94,
       leftWingAngle: 0,
       rightWingAngle: 0,
       wingSpanScale: 1,
@@ -113,29 +113,32 @@ function computeFlightPose(
   const p2 = smoothstep(0.28, 0.56, progress);
   const pGateOut = smoothstep(0.51, 0.58, progress);
 
-  let xVw = 0;
-  let yVh = 9;
-  let scale = 0.92;
-  let rotateDeg = 0;
+  // V4.4 Cinematic Direction:
+  // Start perched/taking off at the right shoreline edge of the rectangular landscape aperture
+  // (never floating awkwardly at center water, never obstructing headlines or navigation),
+  // then arc gracefully across the valley sky in Act 02 before handing off to the 3D Gatehouse.
+  let xVw = 24;
+  let yVh = 22;
+  let scale = 0.72;
+  let rotateDeg = -4;
   let opacity = 1;
 
   if (progress < 0.28) {
-    xVw = lerp(0, 10, p1);
-    yVh = lerp(9, -6, p1);
-    scale = lerp(0.92, 1.1, p1);
-    rotateDeg = lerp(0, 8, p1);
+    xVw = lerp(24, 16, p1);
+    yVh = lerp(22, -6, p1);
+    scale = lerp(0.72, 0.98, p1);
+    rotateDeg = lerp(-4, 6, p1);
   } else if (progress < 0.58) {
-    xVw = lerp(10, 16, p2);
+    xVw = lerp(16, 20, p2);
     yVh = lerp(-6, -12, p2);
-    scale = lerp(1.1, 0.96, p2);
-    rotateDeg = lerp(8, -8, p2);
+    scale = lerp(0.98, 0.9, p2);
+    rotateDeg = lerp(6, -6, p2);
     // Seamlessly hand off to the in-world 3D Egret inside GatehouseLandingScene
     opacity = 1 - pGateOut;
   } else {
-    // Hidden while in-world 3D Egret lands & settles at the Gatehouse
-    xVw = 16;
+    xVw = 20;
     yVh = -14;
-    scale = 0.92;
+    scale = 0.88;
     rotateDeg = -6;
     opacity = 0;
   }
@@ -280,13 +283,14 @@ export const EgretGuide: FC<EgretGuideProps> = ({
         // Sole owner of skeletal animation
         threeRuntime.mixer.update(dtMs / 1000);
 
-        // Separate camera choreography
-        const flightBlend = smoothstep(0.04, 0.3, progress);
-        const camX = lerp(0.95, 1.35, flightBlend) + pointerX * 0.24;
-        const camY = lerp(0.55, 0.95, flightBlend) - pointerY * 0.15;
-        const camZ = lerp(2.15, -1.85, flightBlend);
+        // Separate camera choreography — V4.4 Three-Quarter / Side-Facing Editorial Orientation
+        // Replaces stiff frontal standing pose with graceful 3/4 profile leading the eye into the valley
+        const flightBlend = smoothstep(0.04, 0.34, progress);
+        const camX = lerp(2.15, 1.5, flightBlend) + pointerX * 0.2;
+        const camY = lerp(0.42, 0.88, flightBlend) - pointerY * 0.14;
+        const camZ = lerp(0.88, -1.7, flightBlend);
         threeRuntime.camera.position.set(camX, camY, camZ);
-        threeRuntime.camera.lookAt(0, 0.02, 0);
+        threeRuntime.camera.lookAt(0, 0.04, 0);
 
         const renderStart = performance.now();
         threeRuntime.renderer.render(threeRuntime.scene, threeRuntime.camera);
@@ -307,9 +311,11 @@ export const EgretGuide: FC<EgretGuideProps> = ({
     // Start single loop immediately (runs SVG choreography while GLB lazy-loads)
     tick(performance.now());
 
-    // Lazy-load Three.js + GLB on desktop when motion is allowed
+    // Lazy-load Three.js + GLB on desktop viewports (>960px) only when motion is allowed
+    // Prevents hidden desktop WebGL contexts from consuming GPU/CPU on mobile & tablet
     async function initThreeIfGlbReady() {
       if (reducedMotion || mode === "mobile") return;
+      if (typeof window !== "undefined" && window.innerWidth <= 960) return;
       try {
         const res = await fetch("/assets/3d/manifest.json", { cache: "no-store" });
         if (!res.ok) return;

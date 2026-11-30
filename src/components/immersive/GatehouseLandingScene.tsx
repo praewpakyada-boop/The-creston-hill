@@ -117,6 +117,11 @@ export const GatehouseLandingScene: FC<GatehouseLandingSceneProps> = ({
     async function initScene() {
       const host = hostRef.current;
       if (!host) return;
+      // Engineering Review: Prevent hidden desktop WebGL context from consuming resources on mobile/tablet
+      if (typeof window !== "undefined" && window.innerWidth <= 960) {
+        setFallbackMode(true);
+        return;
+      }
 
       const probeCanvas = document.createElement("canvas");
       const probeCtx = probeCanvas.getContext("webgl2") || probeCanvas.getContext("webgl");

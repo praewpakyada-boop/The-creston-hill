@@ -37,46 +37,19 @@ function lerp(a: number, b: number, t: number) {
   return a + (b - a) * t;
 }
 
-type RevealPlateProps = {
+type NaturalPhotoPlateProps = {
   src: string;
   alt: string;
   className?: string;
   style?: CSSProperties;
 };
 
-const RevealPlate: FC<RevealPlateProps> = ({ src, alt, className, style }) => {
-  const plateRef = useRef<HTMLDivElement | null>(null);
-
-  const handleMove = useCallback((e: MouseEvent<HTMLDivElement>) => {
-    const el = plateRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    el.style.setProperty("--rx", `${x.toFixed(1)}%`);
-    el.style.setProperty("--ry", `${y.toFixed(1)}%`);
-  }, []);
-
-  const handleLeave = useCallback(() => {
-    const el = plateRef.current;
-    if (!el) return;
-    el.style.setProperty("--rx", "50%");
-    el.style.setProperty("--ry", "50%");
-  }, []);
-
-  return (
-    <div
-      ref={plateRef}
-      className={`${styles.revealPlate} ${className ?? ""}`}
-      style={style}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-    >
-      <img src={src} alt={alt} className={styles.plateBaseImg} loading="eager" />
-      <img src={src} alt="" aria-hidden="true" className={styles.plateColorImg} loading="eager" />
-    </div>
-  );
-};
+/** V4.4 Authentic Natural-Color Photography — Zero artificial grayscale/sepia/blur */
+const NaturalPhotoPlate: FC<NaturalPhotoPlateProps> = ({ src, alt, className, style }) => (
+  <div className={`${styles.revealPlate} ${className ?? ""}`} style={style}>
+    <img src={src} alt={alt} className={styles.plateBaseImg} loading="eager" />
+  </div>
+);
 
 export default function ImmersiveV4() {
   const { lang, to } = useLanguage() as unknown as {
@@ -89,11 +62,11 @@ export default function ImmersiveV4() {
 
   usePageMeta(
     isThai
-      ? "เดอะ เครสตัน ฮิลล์ | การเดินทางผ่านหุบเขาเขาใหญ่ (Immersive)"
-      : "The Creston Hill | A Flight Through the Valley (Immersive)",
+      ? "เดอะ เครสตัน ฮิลล์ | การเดินทางผ่านหุบเขาเขาใหญ่ (Immersive V4.4)"
+      : "The Creston Hill | A Flight Through the Valley (Immersive V4.4)",
     isThai
       ? "ประสบการณ์เชิงพื้นที่แห่งหุบเขาเขาใหญ่ นำทางโดยนกยางขาวร่อนลงสู่หน้าป้อมทางเข้าโครงการเดอะ เครสตัน ฮิลล์"
-      : "A spatial storytelling arrival into Khao Yai guided by the White Egret landing before The Creston Hill gatehouse.",
+      : "A photographic spatial arrival into Khao Yai guided by the White Egret landing before The Creston Hill gatehouse.",
   );
 
   // Imperative motion refs — ZERO React re-renders on scroll or pointer move
@@ -104,12 +77,9 @@ export default function ImmersiveV4() {
   const soundRef = useRef<ValleySoundEngine | null>(null);
 
   // DOM refs for 60fps imperative transforms
-  const bgPlaneRef = useRef<HTMLDivElement | null>(null);
-  const fgLeftRef = useRef<HTMLDivElement | null>(null);
-  const fgRightRef = useRef<HTMLDivElement | null>(null);
-  const mountainRef = useRef<HTMLDivElement | null>(null);
-  const pathwayRef = useRef<HTMLDivElement | null>(null);
-  const pathwayVeilRef = useRef<HTMLDivElement | null>(null);
+  const apertureRef = useRef<HTMLDivElement | null>(null);
+  const headlineRef = useRef<HTMLDivElement | null>(null);
+  const scrollPromptRef = useRef<HTMLDivElement | null>(null);
   const aerialRef = useRef<HTMLDivElement | null>(null);
   const lakeRef = useRef<HTMLDivElement | null>(null);
   const discoverBoxRef = useRef<HTMLDivElement | null>(null);
@@ -126,13 +96,13 @@ export default function ImmersiveV4() {
     const { progress, pointerX, pointerY } = motionRef.current;
 
     // 3-Act Lobby Opacity & Y Curves:
-    // Act 01 (0.00 - 0.28): Arrival Portal Expansion
-    // Act 02 (0.28 - 0.56): Full-Frame Valley Flight
+    // Act 01 (0.00 - 0.28): Generous Rectangular Landscape Aperture -> Full-Frame
+    // Act 02 (0.28 - 0.56): Full-Frame Valley Flight (One authentic photo at a time)
     // Act 03 (0.56 - 1.00): Real 3D Gatehouse Landing + Slow-Reveal DISCOVER Box
-    const act1Out = smoothstep(0.20, 0.30, progress);
+    const act1Out = smoothstep(0.22, 0.30, progress);
     const act1Opacity = 1 - act1Out;
 
-    const act2In = smoothstep(0.24, 0.33, progress);
+    const act2In = smoothstep(0.24, 0.32, progress);
     const act2Out = smoothstep(0.50, 0.58, progress);
     const act2Opacity = act2In * (1 - act2Out);
 
@@ -141,9 +111,9 @@ export default function ImmersiveV4() {
 
     const opacities = [act1Opacity, act2Opacity, act3Opacity];
     const yOffsets = [
-      lerp(0, -24, act1Out),
-      lerp(24, -20, smoothstep(0.24, 0.58, progress)),
-      0, // Pin 3D WebGL Gatehouse scene cleanly to full viewport
+      0,
+      lerp(18, -14, smoothstep(0.24, 0.58, progress)),
+      0,
     ];
 
     for (let i = 0; i < 3; i++) {
@@ -162,63 +132,45 @@ export default function ImmersiveV4() {
       }
     }
 
+    // V4.4 Rectangular Landscape Aperture: Generous editorial frame -> Smooth full-frame expansion
+    const expand = smoothstep(0.02, 0.24, progress);
+    if (apertureRef.current) {
+      const topPct = lerp(33.5, 0, expand);
+      const sidePct = lerp(11.0, 0, expand);
+      const botPct = lerp(6.0, 0, expand);
+      apertureRef.current.style.clipPath = `inset(${topPct.toFixed(2)}% ${sidePct.toFixed(2)}% ${botPct.toFixed(2)}% ${sidePct.toFixed(2)}%)`;
+    }
+
+    // Headline gently lifts and recedes as the rectangular landscape expands to full-frame
+    const headFade = smoothstep(0.04, 0.16, progress);
+    if (headlineRef.current) {
+      headlineRef.current.style.opacity = (1 - headFade).toFixed(3);
+      headlineRef.current.style.transform = `translate3d(0, ${lerp(0, -20, headFade).toFixed(1)}px, 0)`;
+    }
+    if (scrollPromptRef.current) {
+      scrollPromptRef.current.style.opacity = (1 - smoothstep(0.01, 0.09, progress)).toFixed(3);
+    }
+
     // Slow-appearing DISCOVER box right after the White Egret touches down at the Gatehouse
     const discoverReveal = smoothstep(0.84, 0.96, progress);
     if (discoverBoxRef.current) {
       discoverBoxRef.current.style.opacity = discoverReveal.toFixed(3);
-      discoverBoxRef.current.style.transform = `translate3d(0, ${lerp(26, 0, discoverReveal).toFixed(1)}px, 0)`;
+      discoverBoxRef.current.style.transform = `translate3d(0, ${lerp(24, 0, discoverReveal).toFixed(1)}px, 0)`;
       discoverBoxRef.current.style.pointerEvents = discoverReveal > 0.25 ? "auto" : "none";
       discoverBoxRef.current.setAttribute("aria-hidden", discoverReveal < 0.25 ? "true" : "false");
     }
 
-    // 3-Plane Spatial Parallax
-    const bgY = lerp(0, -64, progress);
-    const bgX = pointerX * -10;
-    if (bgPlaneRef.current) {
-      bgPlaneRef.current.style.transform = `translate3d(${bgX.toFixed(1)}px, ${bgY.toFixed(1)}px, 0)`;
-    }
-
-    const fgShiftY = lerp(0, -140, progress);
-    const fgPartX = lerp(0, 52, smoothstep(0, 0.5, progress));
-    const fgPx = pointerX * 16;
-    const fgPy = pointerY * 10;
-    const fgGateHide = 1 - act3Opacity;
-    const fgOp = (lerp(1, 0.38, progress) * fgGateHide).toFixed(3);
-
-    if (fgLeftRef.current) {
-      fgLeftRef.current.style.transform = `translate3d(${(-fgPartX + fgPx).toFixed(1)}px, ${(fgShiftY + fgPy).toFixed(1)}px, 0)`;
-      fgLeftRef.current.style.opacity = fgOp;
-    }
-    if (fgRightRef.current) {
-      fgRightRef.current.style.transform = `translate3d(${(fgPartX + fgPx).toFixed(1)}px, ${(fgShiftY * 0.9 + fgPy).toFixed(1)}px, 0)`;
-      fgRightRef.current.style.opacity = fgOp;
-    }
-
-    if (mountainRef.current) {
-      mountainRef.current.style.transform = `translate3d(${(pointerX * -8).toFixed(1)}px, ${lerp(0, 26, act1Out).toFixed(1)}px, 0)`;
-    }
-    if (pathwayRef.current) {
-      const expand = smoothstep(0.02, 0.26, progress);
-      const topLeftX = lerp(39, 0, expand);
-      const topRightX = lerp(61, 100, expand);
-      const topY = lerp(66, 0, expand);
-      const botLeftX = lerp(26, 0, expand);
-      const botRightX = lerp(74, 100, expand);
-      pathwayRef.current.style.clipPath = `polygon(${topLeftX.toFixed(2)}% ${topY.toFixed(2)}%, ${topRightX.toFixed(2)}% ${topY.toFixed(2)}%, ${botRightX.toFixed(2)}% 100%, ${botLeftX.toFixed(2)}% 100%)`;
-      if (pathwayVeilRef.current) {
-        pathwayVeilRef.current.style.opacity = lerp(0.68, 0.0, expand).toFixed(3);
-      }
-    }
+    // Act 02 Full-Frame Authentic Photography (gentle depth drift)
     if (aerialRef.current) {
       const t2 = smoothstep(0.24, 0.56, progress);
-      const scale = lerp(1.0, 1.09, t2);
-      aerialRef.current.style.transform = `translate3d(${(pointerX * -14).toFixed(1)}px, ${(pointerY * -10).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+      const scale = lerp(1.0, 1.07, t2);
+      aerialRef.current.style.transform = `translate3d(${(pointerX * -12).toFixed(1)}px, ${(pointerY * -8).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
     }
     if (lakeRef.current) {
-      const lakeFade = smoothstep(0.40, 0.52, progress);
-      const scale = lerp(1.04, 1.11, lakeFade);
+      const lakeFade = smoothstep(0.42, 0.52, progress);
+      const scale = lerp(1.02, 1.08, lakeFade);
       lakeRef.current.style.opacity = lakeFade.toFixed(3);
-      lakeRef.current.style.transform = `translate3d(${(pointerX * -18).toFixed(1)}px, ${(pointerY * -12).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+      lakeRef.current.style.transform = `translate3d(${(pointerX * -14).toFixed(1)}px, ${(pointerY * -10).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
     }
 
     const nextChapter: 1 | 2 | 3 = progress < 0.28 ? 1 : progress < 0.56 ? 2 : 3;
@@ -297,6 +249,10 @@ export default function ImmersiveV4() {
     (path: string) => (e: MouseEvent<HTMLAnchorElement>) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
+      if (soundRef.current) {
+        soundRef.current.stop();
+        setSoundOn(false);
+      }
       setTransitioning(true);
       window.setTimeout(() => {
         navigate(path);
@@ -322,7 +278,7 @@ export default function ImmersiveV4() {
   return (
     <div
       className={styles.root}
-      data-immersive-version="v4.3"
+      data-immersive-version="v4.4"
       data-testid="immersive-v4-page"
     >
       <div
@@ -330,7 +286,7 @@ export default function ImmersiveV4() {
         aria-hidden="true"
       />
 
-      {/* DESKTOP 3-ACT SPATIAL LOBBY EXPERIENCE */}
+      {/* DESKTOP 3-ACT PHOTOGRAPHIC SPATIAL LOBBY (V4.4) */}
       <div ref={trackRef} className={styles.desktopTrack}>
         <div className={styles.stickyStage} onMouseMove={handleStageMouseMove}>
           {/* Minimal Top Whisper Bar */}
@@ -388,74 +344,7 @@ export default function ImmersiveV4() {
             </div>
           </header>
 
-          {/* Background Plane (0.42x): Topographic Contours */}
-          <div ref={bgPlaneRef} className={styles.bgPlane} aria-hidden="true">
-            <svg viewBox="0 0 1440 900" fill="none" className={styles.contourSvg}>
-              <path
-                d="M-60 660 C 210 560, 440 610, 720 530 C 980 455, 1210 510, 1500 430"
-                stroke="#C4AD8A"
-                strokeWidth="1"
-              />
-              <path
-                d="M-60 720 C 250 630, 520 675, 810 595 C 1070 520, 1260 570, 1500 505"
-                stroke="#D8D0C5"
-                strokeWidth="1"
-              />
-              <ellipse
-                cx="720"
-                cy="450"
-                rx="540"
-                ry="290"
-                stroke="#D8D0C5"
-                strokeWidth="0.7"
-                strokeDasharray="3 8"
-              />
-            </svg>
-          </div>
-
-          {/* Foreground Plane (1.45x): Sculptural CI-Neutral Botanical Vignettes */}
-          <div ref={fgLeftRef} className={styles.fgFoliageLeft} aria-hidden="true">
-            <svg viewBox="0 0 360 900" fill="none" className="h-full w-full">
-              <path
-                d="M-20 80 C 120 70, 210 155, 195 270 C 180 375, 95 410, -20 420 Z"
-                fill="#EFE7DC"
-                opacity="0.78"
-              />
-              <path
-                d="M-30 390 C 135 370, 235 470, 210 600 C 185 715, 90 770, -30 780 Z"
-                fill="#EFE7DC"
-                opacity="0.64"
-              />
-              <path
-                d="M-10 210 C 95 230, 155 310, 140 430"
-                stroke="#D8D0C5"
-                strokeWidth="1"
-                opacity="0.7"
-              />
-            </svg>
-          </div>
-          <div ref={fgRightRef} className={styles.fgFoliageRight} aria-hidden="true">
-            <svg viewBox="0 0 360 900" fill="none" className="h-full w-full">
-              <path
-                d="M380 60 C 240 80, 155 170, 170 285 C 185 385, 265 420, 380 435 Z"
-                fill="#EFE7DC"
-                opacity="0.78"
-              />
-              <path
-                d="M390 400 C 230 385, 130 485, 155 610 C 178 720, 275 770, 390 785 Z"
-                fill="#EFE7DC"
-                opacity="0.64"
-              />
-              <path
-                d="M370 220 C 265 245, 205 325, 220 445"
-                stroke="#D8D0C5"
-                strokeWidth="1"
-                opacity="0.7"
-              />
-            </svg>
-          </div>
-
-          {/* Three.js GLB White Egret Spatial Guide (Acts 01 & 02; hands off to GatehouseLandingScene in Act 03) */}
+          {/* Living 3D White Egret Guide (Three-Quarter Profile; hands off to GatehouseLandingScene in Act 03) */}
           <EgretGuide motionRef={motionRef} mode="desktop" reducedMotion={reduce} />
 
           {/* Right-Edge 3-Chapter Rail */}
@@ -474,14 +363,14 @@ export default function ImmersiveV4() {
             ))}
           </nav>
 
-          {/* ACT 01 · ARRIVAL — THE AWAKENING */}
+          {/* ACT 01 · ARRIVAL — GENEROUS RECTANGULAR LANDSCAPE APERTURE (ZERO ABSTRACT GEOMETRY) */}
           <section
             ref={(el) => { actRefs.current[0] = el; }}
             className={styles.actLayer}
             style={{ padding: 0 }}
           >
             <div className={styles.act01Canvas}>
-              <div className={styles.act01HeadlineBlock}>
+              <div ref={headlineRef} className={styles.act01HeadlineBlock}>
                 <p
                   className={`font-editorial-sans text-[11px] font-medium text-[#81736A] ${
                     isThai ? "font-thai tracking-normal" : "uppercase tracking-[0.24em]"
@@ -490,10 +379,10 @@ export default function ImmersiveV4() {
                   {isThai ? "เดอะ เครสตัน ฮิลล์ · เขาใหญ่" : "THE CRESTON HILL · KHAO YAI"}
                 </p>
                 <h1
-                  className={`mt-3 text-[#4A3B34] ${
+                  className={`mt-2.5 text-[#4A3B34] ${
                     isThai
-                      ? "font-thai text-[clamp(34px,4.4vw,58px)] font-light leading-[1.3] tracking-normal not-italic"
-                      : "font-display text-[clamp(46px,5.4vw,76px)] font-medium leading-[1.03] tracking-[-0.015em]"
+                      ? "font-thai text-[clamp(32px,3.8vw,52px)] font-light leading-[1.28] tracking-normal not-italic"
+                      : "font-display text-[clamp(42px,4.8vw,68px)] font-medium leading-[1.03] tracking-[-0.015em]"
                   }`}
                 >
                   {isThai ? (
@@ -511,10 +400,10 @@ export default function ImmersiveV4() {
                   )}
                 </h1>
                 <p
-                  className={`mt-4 text-[#4A3B34] ${
+                  className={`mt-3 text-[#4A3B34] ${
                     isThai
-                      ? "font-thai text-[17px] leading-[1.7] tracking-normal"
-                      : "font-display text-[clamp(18px,1.5vw,22px)]"
+                      ? "font-thai text-[16px] leading-[1.65] tracking-normal"
+                      : "font-display text-[clamp(17px,1.4vw,21px)]"
                   }`}
                 >
                   {isThai
@@ -523,38 +412,22 @@ export default function ImmersiveV4() {
                 </p>
               </div>
 
-              {/* Layered Sculptural Khao Yai Mountain Horizon */}
-              <div ref={mountainRef} className={styles.act01MountainHorizon} aria-hidden="true">
-                <svg viewBox="0 0 1440 460" preserveAspectRatio="none" className="block h-full w-full">
-                  <path
-                    d="M0 460 L260 220 L460 315 L720 115 L990 295 L1210 195 L1440 330 L1440 460 Z"
-                    fill="#EFE7DC"
-                  />
-                  <path
-                    d="M0 460 L230 250 L435 340 L720 175 L965 325 L1185 215 L1440 365 L1440 460 Z"
-                    fill="#D8D0C5"
-                    opacity="0.55"
-                  />
-                </svg>
-              </div>
-
-              {/* Centered Perspective Valley Pathway -> Expands to FULL-FRAME 3D Atmosphere */}
+              {/* Generous Rectangular Landscape Aperture -> Expands Smoothly to Full-Frame Valley */}
               <div
-                ref={pathwayRef}
-                className={styles.act01PathwayWrap}
-                style={{ clipPath: "polygon(39% 66%, 61% 66%, 74% 100%, 26% 100%)" }}
+                ref={apertureRef}
+                className={styles.act01ApertureWrap}
+                style={{ clipPath: "inset(33.5% 11% 6% 11%)" }}
               >
-                <div className={styles.act01PathwayClip}>
+                <div className={styles.act01ApertureInner}>
                   <img
                     src={MEDIA.valleySunset}
                     alt={isThai ? "ทิวทัศน์หุบเขาเดอะ เครสตัน ฮิลล์ ยามเย็น" : "The Creston Hill Khao Yai valley at sunset"}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-center"
                   />
-                  <div ref={pathwayVeilRef} className={styles.act01PathwayVeil} aria-hidden="true" />
                 </div>
               </div>
 
-              <div className={styles.act01ScrollPrompt}>
+              <div ref={scrollPromptRef} className={styles.act01ScrollPrompt}>
                 <span
                   className={`font-editorial-sans text-[10px] font-medium text-[#4A3B34] ${
                     isThai ? "font-thai text-[12px] tracking-normal" : "uppercase tracking-[0.24em]"
@@ -562,14 +435,14 @@ export default function ImmersiveV4() {
                 >
                   {isThai ? "เลื่อนลงเพื่อเริ่มต้นการเดินทาง" : "SCROLL TO EXPLORE"}
                 </span>
-                <span className="font-display text-base leading-none text-[#4A3B34]" aria-hidden="true">
+                <span className="font-display text-sm leading-none text-[#4A3B34]" aria-hidden="true">
                   ↓
                 </span>
               </div>
             </div>
           </section>
 
-          {/* ACT 02 · FULL-FRAME 3D VALLEY ATMOSPHERE + EDITORIAL NARRATION PANEL */}
+          {/* ACT 02 · FULL-FRAME VALLEY ATMOSPHERE + EDITORIAL NARRATION PANEL */}
           <section ref={(el) => { actRefs.current[1] = el; }} className={styles.actLayer} style={{ padding: 0 }}>
             <div className={styles.act02FullFrame}>
               <div ref={aerialRef} className={styles.act02BackdropLayer}>
@@ -657,7 +530,6 @@ export default function ImmersiveV4() {
                 isThai={isThai}
               />
 
-              {/* Floating Pearl Ivory Editorial Narration Box */}
               <div className={styles.act02NarrationBox}>
                 <p
                   className={`mb-3 font-editorial-sans text-[11px] font-medium text-[#81736A] ${
@@ -752,7 +624,7 @@ export default function ImmersiveV4() {
         </div>
       </div>
 
-      {/* MOBILE & REDUCED-MOTION 3-ACT EDITORIAL LOBBY */}
+      {/* MOBILE & TABLET (<=960px) + REDUCED-MOTION 3-ACT EDITORIAL LOBBY */}
       <div ref={mobileFlowRef} className={styles.mobileFlow}>
         <EgretGuide motionRef={mobileMotionRef} mode="mobile" reducedMotion={reduce} />
 
@@ -788,19 +660,19 @@ export default function ImmersiveV4() {
           </div>
         </header>
 
-        <section className="flex flex-col items-center gap-6 px-5 py-12 text-center">
+        <section className="mx-auto flex max-w-[680px] flex-col items-center gap-5 px-4 py-10 text-center sm:px-6">
           <p
             className={`font-editorial-sans text-[11px] text-[#81736A] ${
-              isThai ? "font-thai text-[13px] tracking-normal" : "uppercase tracking-[0.22em]"
+              isThai ? "font-thai text-[12.5px] tracking-normal" : "uppercase tracking-[0.22em]"
             }`}
           >
             {isThai ? "เดอะ เครสตัน ฮิลล์ · เขาใหญ่" : "THE CRESTON HILL · KHAO YAI"}
           </p>
           <h1
-            className={`text-[#4A3B34] ${
+            className={`text-balance text-[#4A3B34] ${
               isThai
-                ? "font-thai text-[34px] font-light leading-[1.3] tracking-normal not-italic"
-                : "font-display text-[38px] font-medium leading-[1.1]"
+                ? "font-thai text-[clamp(24px,7.2vw,36px)] font-light leading-[1.35] tracking-normal not-italic"
+                : "font-display text-[clamp(32px,8vw,44px)] font-medium leading-[1.1]"
             }`}
           >
             {isThai ? (
@@ -817,63 +689,70 @@ export default function ImmersiveV4() {
               </>
             )}
           </h1>
-          <p className={`text-[#4A3B34] ${isThai ? "font-thai text-[16px]" : "font-display text-[19px]"}`}>
+          <p
+            className={`max-w-[34ch] text-[#4A3B34] ${
+              isThai ? "font-thai text-[14.5px] leading-[1.7] tracking-normal" : "font-display text-[18px] leading-[1.45]"
+            }`}
+          >
             {isThai
               ? "เลือกที่ดินสำหรับบ้านที่อยากสร้าง พร้อมชมแนวทางสถาปัตยกรรมของโครงการ"
               : "Land for your own home. Architecture to inspire it."}
           </p>
-          <RevealPlate
+          <NaturalPhotoPlate
             src={MEDIA.valleySunset}
-            alt="The Creston Hill Khao Yai valley"
-            className="aspect-[16/10] w-full"
+            alt={isThai ? "ทิวทัศน์หุบเขาเดอะ เครสตัน ฮิลล์ ยามเย็น" : "The Creston Hill Khao Yai valley"}
+            className="mt-1 aspect-[16/10] w-full"
           />
         </section>
 
-        <section className="flex flex-col gap-6 px-5 py-10">
+        <section className="mx-auto flex max-w-[680px] flex-col gap-5 px-4 py-8 sm:px-6">
           <p
             className={`font-editorial-sans text-[11px] text-[#81736A] ${
-              isThai ? "font-thai text-[13px] tracking-normal" : "uppercase tracking-[0.22em]"
+              isThai ? "font-thai text-[12.5px] tracking-normal" : "uppercase tracking-[0.22em]"
             }`}
           >
             {isThai ? "บทที่ 02 · สู่หุบเขาเขาใหญ่" : "CHAPTER 02 · TAKE FLIGHT"}
           </p>
           <h2
-            className={`text-[#4A3B34] ${
+            className={`text-balance text-[#4A3B34] ${
               isThai
-                ? "font-thai text-[28px] font-light leading-[1.35] not-italic"
-                : "font-display text-[32px] leading-[1.15]"
+                ? "font-thai text-[clamp(22px,6.4vw,30px)] font-light leading-[1.38] tracking-normal not-italic"
+                : "font-display text-[clamp(28px,6.5vw,34px)] leading-[1.15]"
             }`}
           >
             {isThai ? "ที่ซึ่งความสูงสงบนิ่งบรรจบผืนน้ำ" : "Where Elevation Meets Stillness."}
           </h2>
-          <RevealPlate src={MEDIA.aerial} alt="Aerial valley view" className="aspect-[16/10] w-full" />
-          <RevealPlate src={MEDIA.lake} alt="Estate lake" className="aspect-[16/10] w-full" />
+          <NaturalPhotoPlate
+            src={MEDIA.aerial}
+            alt={isThai ? "ภาพมุมสูงโครงการเดอะ เครสตัน ฮิลล์" : "Aerial valley view"}
+            className="aspect-[16/10] w-full"
+          />
         </section>
 
-        <section className="flex flex-col gap-6 px-5 py-10">
+        <section className="mx-auto flex max-w-[680px] flex-col gap-5 px-4 py-8 pb-14 sm:px-6">
           <p
             className={`font-editorial-sans text-[11px] text-[#81736A] ${
-              isThai ? "font-thai text-[13px] tracking-normal" : "uppercase tracking-[0.22em]"
+              isThai ? "font-thai text-[12.5px] tracking-normal" : "uppercase tracking-[0.22em]"
             }`}
           >
             {isThai ? "บทที่ 03 · สู่หน้าป้อมทางเข้าโครงการ" : "CHAPTER 03 · THE ARRIVAL GATE"}
           </p>
           <h2
-            className={`text-[#4A3B34] ${
+            className={`text-balance text-[#4A3B34] ${
               isThai
-                ? "font-thai text-[28px] font-light leading-[1.35] not-italic"
-                : "font-display text-[32px] leading-[1.15]"
+                ? "font-thai text-[clamp(22px,6.4vw,30px)] font-light leading-[1.38] tracking-normal not-italic"
+                : "font-display text-[clamp(28px,6.5vw,34px)] leading-[1.15]"
             }`}
           >
             {isThai ? "ร่อนลงสู่ประตูแห่งหุบเขาส่วนตัว" : "Touchdown at the Private Threshold."}
           </h2>
-          <RevealPlate
+          <NaturalPhotoPlate
             src={MEDIA.gatehouse}
             alt={isThai ? "หน้าป้อมทางเข้าโครงการเดอะ เครสตัน ฮิลล์" : "The Creston Hill entrance gatehouse"}
             className="aspect-[16/10] w-full"
           />
-          <div className="mt-4 flex flex-col items-center gap-4 border border-[#C4AD8A]/50 bg-[#F7F2EA] p-6 text-center">
-            <p className={`text-[#4A3B34] ${isThai ? "font-thai text-[15px]" : "font-display text-[20px]"}`}>
+          <div className="mt-3 flex flex-col items-center gap-4 border border-[#C4AD8A]/50 bg-[#F7F2EA] p-6 text-center">
+            <p className={`text-[#4A3B34] ${isThai ? "font-thai text-[15px] tracking-normal" : "font-display text-[20px]"}`}>
               {isThai
                 ? "เข้าสู่โลกของเดอะ เครสตัน ฮิลล์"
                 : "Step through the arrival gate into the estate."}
