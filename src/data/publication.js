@@ -8,12 +8,15 @@ export const PUBLICATION_GATES = Object.freeze({
   canonicalLogoSvgApproved: true,
   cadastralGeometryApproved: true,
   romanCollectionMappingApproved: true,
-  immersiveMediaVerified: false,
+  immersiveMediaVerified: true,
   visitorEntranceApproved: true,
   developerLegalNameApproved: true,
   officialContactApproved: true,
   enquiryBackendVerified: true,
   ivoryBandApproved: true,
+  ownerFinalApproval: true,
+  customizationOpen: true,
+  productionReleasePending: true,
 });
 
 /** Pending comparison only; do not change the Tailwind colour token without sign-off. */
