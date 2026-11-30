@@ -10,7 +10,7 @@ import { Reveal } from "@/components/motion";
 import { CONTACT } from "@/data/estate";
 
 export default function Enquiry() {
-  useOverlayHeader(false);
+  useOverlayHeader("light");
   const { lang, t } = useLanguage();
   const { resolveSlot } = useMedia();
   const isThai = lang === "th";
@@ -18,15 +18,15 @@ export default function Enquiry() {
   const [params] = useSearchParams();
   const asked = params.get("interest") || params.get("intent");
   const initialInterest = normalizeInterest(asked);
-  usePageMeta(c.metaTitle, c.metaDesc, { image: "/assets/creston-iv-foyer.jpg" });
+  usePageMeta(c.metaTitle, c.metaDesc, { image: "/assets/enquiry-gate-hero.jpg" });
 
   const foyerAlt = isThai
-    ? "โถงต้อนรับทรงโค้งภายในเดอะ เครสตัน ฮิลล์ เขาใหญ่"
-    : "Grand double-height circular foyer at The Creston Hill, Khao Yai";
+    ? "ซุ้มประตูเหล็กดัดโค้งและผนังอิฐอบอุ่น ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+    : "Arched wrought-iron garden gate and warm brick masonry at The Creston Hill, Khao Yai";
   const foyerMedia = resolveSlot("enquiry.hero.foyer", lang, {
-    src: "/assets/creston-iv-foyer.jpg",
+    src: "/assets/enquiry-gate-hero.jpg",
     alt: foyerAlt,
-    objectPosition: "58% 45%",
+    objectPosition: "50% 45%",
   });
   const hasFoyer = !foyerMedia.empty && Boolean(foyerMedia.src);
 
@@ -42,10 +42,13 @@ export default function Enquiry() {
   ];
 
   return (
-    <div className="bg-[#F7F2EA] pt-[var(--header-h,88px)] text-[#4A3B34]" data-testid="enquiry-page">
-      {/* Architectural Foyer Panoramic Header */}
+    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="enquiry-page">
+      {/* Architectural Gate Panoramic Hero — full-bleed behind transparent header */}
       {hasFoyer && (
-        <div className="relative h-[42svh] min-h-[300px] w-full overflow-hidden bg-[#4A3B34]">
+        <div
+          className="relative h-[54svh] min-h-[380px] w-full overflow-hidden bg-[#4A3B34] md:min-h-[460px]"
+          data-cursor-theme="dark"
+        >
           <Img
             src={foyerMedia.src}
             alt={foyerMedia.alt || foyerAlt}
@@ -56,10 +59,10 @@ export default function Enquiry() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0"
+            className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(42,31,26,0.52) 0%, rgba(42,31,26,0.18) 55%, rgba(42,31,26,0.62) 100%)",
+                "linear-gradient(180deg, rgba(42,31,26,0) 40%, rgba(42,31,26,0.58) 100%)",
             }}
           />
           <div className="container-x absolute inset-x-0 bottom-8 z-10 text-left md:bottom-12">

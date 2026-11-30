@@ -257,9 +257,10 @@ export const MEDIA_SLOTS = [
     acceptedKinds: ["image", "video"],
     aspectRatio: "16:9",
     essential: true,
-    defaultKind: "image",
-    defaultSrc: "/assets/type-c-photo-lakeside.webp",
-    defaultFocal: { x: 50, y: 42 },
+    defaultKind: "video",
+    defaultSrc: "/media/collections-hero.mp4",
+    defaultPoster: "/assets/type-c-photo-lakeside.webp",
+    defaultFocal: { x: 50, y: 50 },
     defaultAlt: { en: "Lakeside architectural reference at The Creston Hill", th: "แบบอ้างอิงทางสถาปัตยกรรมริมผืนน้ำ เดอะ เครสตัน ฮิลล์" },
   },
 
@@ -501,9 +502,12 @@ export const MEDIA_SLOTS = [
     aspectRatio: "4:3",
     essential: false,
     defaultKind: "image",
-    defaultSrc: "/assets/creston-iv-foyer.jpg",
-    defaultFocal: { x: 58, y: 50 },
-    defaultAlt: { en: "Grand circular foyer at The Creston Hill", th: "โถงต้อนรับทรงโค้ง เดอะ เครสตัน ฮิลล์" },
+    defaultSrc: "/assets/enquiry-gate-hero.jpg",
+    defaultFocal: { x: 50, y: 45 },
+    defaultAlt: {
+      en: "Arched wrought-iron garden gate and warm brick masonry at The Creston Hill, Khao Yai",
+      th: "ซุ้มประตูเหล็กดัดโค้งและผนังอิฐอบอุ่น ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่",
+    },
   },
 
   // ── SHARED PHOTOGRAPHIC APPOINTMENT BANNERS ─────────────────────────────────

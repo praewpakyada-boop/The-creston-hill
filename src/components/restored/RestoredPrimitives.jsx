@@ -107,6 +107,8 @@ export function EditorialDividerHeader({ label, className = "" }) {
 export function FullBleedPhotoHero({
   slotId = null,
   image,
+  video = null,
+  poster = null,
   alt,
   objectPosition = "50% 45%",
   eyebrow,
@@ -136,8 +138,22 @@ export function FullBleedPhotoHero({
   const copyOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.22]);
 
   const resolved = slotId
-    ? resolveSlot(slotId, lang, { src: image, alt, objectPosition })
-    : { empty: false, kind: "image", src: image, alt, objectPosition, crop: null, poster: null };
+    ? resolveSlot(slotId, lang, {
+        kind: video ? "video" : undefined,
+        src: video || image,
+        poster: poster || (video ? image : null),
+        alt,
+        objectPosition,
+      })
+    : {
+        empty: false,
+        kind: video ? "video" : "image",
+        src: video || image,
+        alt,
+        objectPosition,
+        crop: null,
+        poster: poster || (video ? image : null),
+      };
   const hasMedia = !resolved.empty && Boolean(resolved.src);
   const mediaStyle = buildCropStyle(resolved);
 

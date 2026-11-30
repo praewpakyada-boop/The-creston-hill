@@ -12,7 +12,8 @@ import {
 } from "@/components/restored/RestoredPrimitives";
 import { RESIDENCES } from "@/data/estate";
 
-const COLLECTIONS_HERO_IMAGE = "/assets/type-c-photo-lakeside.webp";
+const COLLECTIONS_HERO_VIDEO = "/media/collections-hero.mp4";
+const COLLECTIONS_HERO_POSTER = "/assets/type-c-photo-lakeside.webp";
 
 export default function Collections() {
   const { lang, t, to } = useLanguage();
@@ -20,7 +21,7 @@ export default function Collections() {
   const r = t.residences;
   const [filter, setFilter] = useState("all");
 
-  usePageMeta(r.metaTitle, r.metaDesc, { image: COLLECTIONS_HERO_IMAGE });
+  usePageMeta(r.metaTitle, r.metaDesc, { image: COLLECTIONS_HERO_POSTER });
 
   const showArch = filter === "all" || filter === "arch";
 
@@ -28,9 +29,11 @@ export default function Collections() {
     <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="collections-page">
       <FullBleedPhotoHero
         slotId="collections.hero"
-        image={COLLECTIONS_HERO_IMAGE}
+        video={COLLECTIONS_HERO_VIDEO}
+        poster={COLLECTIONS_HERO_POSTER}
+        image={COLLECTIONS_HERO_POSTER}
         alt={r.hero.lines.join(" ")}
-        objectPosition="50% 42%"
+        objectPosition="50% 50%"
         eyebrow={r.hero.eyebrow}
         lines={r.hero.lines}
         lead={r.hero.lead}
