@@ -1,9 +1,12 @@
 import crypto from "node:crypto";
-import { del, list, put } from "@vercel/blob";
+import { get, list, put } from "@vercel/blob";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 
 const STATE_PATHNAME = "site-editor/state.json";
 const MAX_REVISIONS = 25;
+// Owner release approval is a separate code change; never bypass from CMS.
+const PRODUCTION_HOLD = true;
+const PRIVATE_STATE_PATH = "site-editor/private-state-v3.json";
 
 interface TextOverrides {
   en: Record<string, string>;
@@ -91,58 +94,68 @@ function sanitizeSnapshot(raw: any): EditorSnapshot {
   };
 }
 
+function privateToken(): string {
+  return (process.env.SITE_EDITOR_PRIVATE_BLOB_TOKEN || "").trim();
+}
+function editorSecret(): string {
+  return (process.env.SITE_EDITOR_PIN || "").trim();
+}
 function isCloudConfigured(): boolean {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+  return Boolean(privateToken() && process.env.BLOB_READ_WRITE_TOKEN && editorSecret().length >= 24);
 }
-
 function checkPin(req: any): boolean {
-  const expected = (process.env.SITE_EDITOR_PIN || "").trim();
-  if (!expected) return true;
-  const provided = String(req?.headers?.["x-editor-pin"] || "").trim();
-  return provided === expected;
+  const expected = editorSecret();
+  const provided = req?.headers?.["x-editor-pin"];
+  if (expected.length < 24 || typeof provided !== "string" || provided.length > 512) return false;
+  const hash = (value: string) => crypto.createHash("sha256").update(value).digest();
+  return crypto.timingSafeEqual(hash(expected), hash(provided));
 }
-
+function normalizeState(parsed: any): SiteEditorCloudState {
+  if (!parsed || typeof parsed !== "object" || !parsed.published || !parsed.draft) {
+    throw new Error("Invalid CMS state.");
+  }
+  return {
+    schemaVersion: 2,
+    updatedAt: parsed.updatedAt || new Date().toISOString(),
+    published: {
+      ...sanitizeSnapshot(parsed.published),
+      revisionId: parsed.published.revisionId || "baseline",
+      publishedAt: parsed.published.publishedAt || null,
+    },
+    draft: {
+      ...sanitizeSnapshot(parsed.draft),
+      updatedAt: parsed.draft.updatedAt || null,
+      hasUnpublishedChanges: Boolean(parsed.draft.hasUnpublishedChanges),
+    },
+    library: Array.isArray(parsed.library) ? parsed.library : [],
+    revisions: Array.isArray(parsed.revisions) ? parsed.revisions : [],
+  };
+}
 async function readCloudState(): Promise<SiteEditorCloudState> {
-  if (!isCloudConfigured()) {
-    return createInitialState();
-  }
-  try {
-    const { blobs } = await list({ prefix: STATE_PATHNAME, limit: 5 });
-    const exact = blobs.find((b) => b.pathname === STATE_PATHNAME) || blobs[0];
-    if (!exact?.url) {
-      return createInitialState();
+  const token = privateToken();
+  if (token) {
+    const result = await get(PRIVATE_STATE_PATH, { access: "private", token, useCache: false });
+    if (result) {
+      if (result.statusCode !== 200 || !result.stream) throw new Error("Private CMS state unavailable.");
+      return normalizeState(JSON.parse(await new Response(result.stream).text()));
     }
-    const resp = await fetch(`${exact.url}?t=${Date.now()}`, { cache: "no-store" });
-    if (!resp.ok) {
-      return createInitialState();
-    }
-    const parsed = await resp.json();
-    const base = createInitialState();
-    return {
-      schemaVersion: 2,
-      updatedAt: parsed?.updatedAt || base.updatedAt,
-      published: {
-        ...sanitizeSnapshot(parsed?.published),
-        revisionId: parsed?.published?.revisionId || "baseline",
-        publishedAt: parsed?.published?.publishedAt || null,
-      },
-      draft: {
-        ...sanitizeSnapshot(parsed?.draft),
-        updatedAt: parsed?.draft?.updatedAt || null,
-        hasUnpublishedChanges: Boolean(parsed?.draft?.hasUnpublishedChanges),
-      },
-      library: Array.isArray(parsed?.library) ? parsed.library : [],
-      revisions: Array.isArray(parsed?.revisions) ? parsed.revisions : [],
-    };
-  } catch {
-    return createInitialState();
   }
+  // Read-only migration fallback: preserve the existing published revision and drafts.
+  // Never write another public state file. Remove the legacy blob after verified migration.
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return createInitialState();
+  const { blobs } = await list({ prefix: STATE_PATHNAME, limit: 5 });
+  const exact = blobs.find((b) => b.pathname === STATE_PATHNAME);
+  if (!exact) return createInitialState();
+  const resp = await fetch(exact.url, { cache: "no-store" });
+  if (!resp.ok) throw new Error("Legacy CMS state unavailable.");
+  return normalizeState(await resp.json());
 }
-
 async function writeCloudState(state: SiteEditorCloudState): Promise<void> {
+  if (!isCloudConfigured()) throw new Error("Private CMS storage or editor authentication is not configured.");
   state.updatedAt = new Date().toISOString();
-  await put(STATE_PATHNAME, JSON.stringify(state), {
-    access: "public",
+  await put(PRIVATE_STATE_PATH, JSON.stringify(state), {
+    token: privateToken(),
+    access: "private",
     contentType: "application/json",
     addRandomSuffix: false,
     allowOverwrite: true,
@@ -179,34 +192,37 @@ export default async function handler(req: any, res: any) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
   const action = resolveAction(req);
   const cloudEnabled = isCloudConfigured();
-  const pinRequired = Boolean((process.env.SITE_EDITOR_PIN || "").trim());
+  const pinRequired = true;
+  res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
 
-  // ── GET STATE (Public visitors & Editor) ───────────────────────────────────
+  // Public readers receive only the published snapshot, never draft or revision history.
   if (req.method === "GET" && action === "state") {
-    const state = await readCloudState();
-    return res.status(200).json({
-      cloudEnabled,
-      pinRequired,
-      ...state,
-    });
+    try {
+      const state = await readCloudState();
+      return res.status(200).json({ cloudEnabled, pinRequired, productionHold: PRODUCTION_HOLD, published: state.published });
+    } catch {
+      return res.status(503).json({ error: "Published CMS state unavailable." });
+    }
   }
-
-  // All write endpoints require POST + Cloud Blob token + optional PIN
+  if (!cloudEnabled) {
+    return res.status(503).json({ error: "Secure CMS configuration required.", cloudEnabled: false, pinRequired });
+  }
+  if (!checkPin(req)) {
+    return res.status(401).json({ error: "Administrator authentication required.", pinRequired });
+  }
+  if (req.method === "GET" && action === "admin-state") {
+    try {
+      return res.status(200).json({ cloudEnabled, pinRequired, productionHold: PRODUCTION_HOLD, ...await readCloudState() });
+    } catch {
+      return res.status(503).json({ error: "Private CMS state unavailable." });
+    }
+  }
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed." });
   }
-
-  if (!cloudEnabled) {
-    return res.status(503).json({
-      error: "Cloud storage (BLOB_READ_WRITE_TOKEN) is not configured on this environment.",
-      cloudEnabled: false,
-    });
+  if (PRODUCTION_HOLD && ["publish", "rollback", "delete-asset"].includes(action)) {
+    return res.status(423).json({ error: "Production HOLD: live changes are locked." });
   }
-
-  if (!checkPin(req)) {
-    return res.status(401).json({ error: "Invalid editor PIN.", pinRequired: true });
-  }
-
   const body = parseBody(req);
 
   // ── CLIENT BLOB UPLOAD TOKEN (Supports large MP4/WebM videos up to 250MB) ──
@@ -235,7 +251,7 @@ export default async function handler(req: any, res: any) {
       });
       return res.status(200).json(jsonResponse);
     } catch (err: any) {
-      return res.status(400).json({ error: err?.message || "Upload token generation failed." });
+      return res.status(400).json({ error: "Upload token generation failed." });
     }
   }
 
@@ -252,7 +268,7 @@ export default async function handler(req: any, res: any) {
       await writeCloudState(state);
       return res.status(200).json({ ok: true, cloudEnabled: true, ...state });
     } catch (err: any) {
-      return res.status(500).json({ error: err?.message || "Failed to save draft." });
+      return res.status(500).json({ error: "Failed to save draft." });
     }
   }
 
@@ -294,7 +310,7 @@ export default async function handler(req: any, res: any) {
       await writeCloudState(state);
       return res.status(200).json({ ok: true, cloudEnabled: true, ...state });
     } catch (err: any) {
-      return res.status(500).json({ error: err?.message || "Failed to publish changes." });
+      return res.status(500).json({ error: "Failed to publish changes." });
     }
   }
 
@@ -344,7 +360,7 @@ export default async function handler(req: any, res: any) {
       await writeCloudState(state);
       return res.status(200).json({ ok: true, cloudEnabled: true, ...state });
     } catch (err: any) {
-      return res.status(500).json({ error: err?.message || "Rollback failed." });
+      return res.status(500).json({ error: "Rollback failed." });
     }
   }
 
@@ -352,7 +368,10 @@ export default async function handler(req: any, res: any) {
   if (action === "register-asset") {
     try {
       const url = String(body?.url || "").trim();
-      if (!url) return res.status(400).json({ error: "Missing asset URL." });
+      const pathname = String(body?.pathname || "");
+      if (!/^site-editor\/(photos|videos)\//.test(pathname)) return res.status(400).json({ error: "Invalid asset pathname." });
+      const { blobs } = await list({ prefix: pathname, limit: 5 });
+      if (!blobs.some((blob) => blob.pathname === pathname && blob.url === url)) return res.status(400).json({ error: "Asset is not registered in this media store." });
       const state = await readCloudState();
       const asset: LibraryAsset = {
         id: `ast_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`,
@@ -368,28 +387,12 @@ export default async function handler(req: any, res: any) {
       await writeCloudState(state);
       return res.status(200).json({ ok: true, asset, library: state.library });
     } catch (err: any) {
-      return res.status(500).json({ error: err?.message || "Failed to register asset." });
+      return res.status(500).json({ error: "Failed to register asset." });
     }
   }
 
-  // ── DELETE ASSET FROM LIBRARY & BLOB ───────────────────────────────────────
-  if (action === "delete-asset") {
-    try {
-      const url = String(body?.url || "").trim();
-      if (!url) return res.status(400).json({ error: "Missing asset URL." });
-      const state = await readCloudState();
-      try {
-        await del(url);
-      } catch {
-        // Ignore if blob was already removed
-      }
-      state.library = state.library.filter((a) => a.url !== url);
-      await writeCloudState(state);
-      return res.status(200).json({ ok: true, library: state.library });
-    } catch (err: any) {
-      return res.status(500).json({ error: err?.message || "Failed to delete asset." });
-    }
-  }
+  // Destructive asset deletion remains disabled until separately approved.
+  if (action === "delete-asset") return res.status(423).json({ error: "Asset deletion is locked." });
 
   return res.status(400).json({ error: `Unknown action: ${action}` });
 }
