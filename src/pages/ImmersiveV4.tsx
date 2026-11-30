@@ -7,6 +7,7 @@ import usePageMeta from "@/hooks/usePageMeta";
 import { PrimaryLogo } from "@/components/Logo";
 import { EgretGuide } from "@/components/immersive/EgretGuide";
 import type { EgretMotionState } from "@/components/immersive/EgretGuide";
+import { GatehouseLandingScene } from "@/components/immersive/GatehouseLandingScene";
 import { ValleySoundEngine } from "@/components/immersive/valleySoundEngine";
 import { RESIDENCES as ESTATE_RESIDENCES } from "@/data/estate";
 import styles from "./ImmersiveV4.module.css";
@@ -15,6 +16,7 @@ const MEDIA = {
   valleySunset: "/assets/estate-valley-sunset.jpg",
   aerial: "/assets/project-aerial.webp",
   lake: "/assets/estate-lake.webp",
+  gatehouse: "/assets/gatehouse-arrival.webp",
   timber: "/assets/tch-material-02-timber-joinery.webp",
   stone: "/assets/tch-material-01-craftsmanship.webp",
   woodwork: "/assets/tch-material-03-stone-woodwork.webp",
@@ -43,10 +45,11 @@ const MATERIALS = [
 
 const CHAPTERS = [
   { id: 1, label: "01", anchorProgress: 0.0 },
-  { id: 2, label: "02", anchorProgress: 0.26 },
+  { id: 2, label: "02", anchorProgress: 0.22 },
   { id: 3, label: "03", anchorProgress: 0.44 },
-  { id: 4, label: "04", anchorProgress: 0.78 },
-  { id: 5, label: "05", anchorProgress: 0.96 },
+  { id: 4, label: "04", anchorProgress: 0.58 },
+  { id: 5, label: "05", anchorProgress: 0.82 },
+  { id: 6, label: "06", anchorProgress: 0.96 },
 ] as const;
 
 type ResidenceContentMap = Record<
@@ -169,49 +172,58 @@ export default function ImmersiveV4() {
   const pathwayVeilRef = useRef<HTMLDivElement | null>(null);
   const aerialRef = useRef<HTMLDivElement | null>(null);
   const lakeRef = useRef<HTMLDivElement | null>(null);
-  const actRefs = useRef<Array<HTMLElement | null>>([null, null, null, null, null]);
+  const actRefs = useRef<Array<HTMLElement | null>>([null, null, null, null, null, null]);
 
-  // Discrete UI state ONLY (changes at most ~8 times across entire page scroll)
-  const [activeChapter, setActiveChapter] = useState<1 | 2 | 3 | 4 | 5>(1);
+  // Discrete UI state ONLY (changes at most ~10 times across entire page scroll)
+  const [activeChapter, setActiveChapter] = useState<1 | 2 | 3 | 4 | 5 | 6>(1);
   const [activeResidenceIdx, setActiveResidenceIdx] = useState(0);
   const [soundOn, setSoundOn] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
 
-  const chapterRef = useRef<1 | 2 | 3 | 4 | 5>(1);
+  const chapterRef = useRef<1 | 2 | 3 | 4 | 5 | 6>(1);
   const residenceRef = useRef(0);
 
   const applyFrameToDom = useCallback(() => {
     const { progress, pointerX, pointerY } = motionRef.current;
 
-    // 5-Act Opacity & Y Curves
-    const act1Out = smoothstep(0.14, 0.21, progress);
+    // 6-Act Opacity & Y Curves (Act 03 = Real 3D Immersive Gatehouse Landing!)
+    const act1Out = smoothstep(0.11, 0.17, progress);
     const act1Opacity = 1 - act1Out;
 
-    const act2In = smoothstep(0.16, 0.23, progress);
-    const act2Out = smoothstep(0.32, 0.38, progress);
+    const act2In = smoothstep(0.13, 0.19, progress);
+    const act2Out = smoothstep(0.28, 0.34, progress);
     const act2Opacity = act2In * (1 - act2Out);
 
-    const act3In = smoothstep(0.34, 0.40, progress);
-    const act3Out = smoothstep(0.68, 0.74, progress);
+    // Act 03: Real 3D Immersive Gatehouse Landing (0.32 -> 0.52)
+    const act3In = smoothstep(0.29, 0.34, progress);
+    const act3Out = smoothstep(0.49, 0.54, progress);
     const act3Opacity = act3In * (1 - act3Out);
 
-    const act4In = smoothstep(0.70, 0.76, progress);
-    const act4Out = smoothstep(0.84, 0.89, progress);
+    // Act 04: Creston I-IV Sequential Discovery (0.52 -> 0.76)
+    const act4In = smoothstep(0.51, 0.56, progress);
+    const act4Out = smoothstep(0.74, 0.79, progress);
     const act4Opacity = act4In * (1 - act4Out);
 
-    const act5In = smoothstep(0.86, 0.92, progress);
-    const act5Opacity = act5In;
+    // Act 05: Materiality (0.76 -> 0.89)
+    const act5In = smoothstep(0.76, 0.81, progress);
+    const act5Out = smoothstep(0.87, 0.91, progress);
+    const act5Opacity = act5In * (1 - act5Out);
 
-    const opacities = [act1Opacity, act2Opacity, act3Opacity, act4Opacity, act5Opacity];
+    // Act 06: Your Place in the Valley (0.89 -> 1.00)
+    const act6In = smoothstep(0.89, 0.94, progress);
+    const act6Opacity = act6In;
+
+    const opacities = [act1Opacity, act2Opacity, act3Opacity, act4Opacity, act5Opacity, act6Opacity];
     const yOffsets = [
       lerp(0, -24, act1Out),
-      lerp(28, -24, smoothstep(0.16, 0.38, progress)),
-      lerp(24, -18, smoothstep(0.34, 0.74, progress)),
-      lerp(28, -20, smoothstep(0.70, 0.89, progress)),
-      lerp(24, 0, act5In),
+      lerp(24, -20, smoothstep(0.13, 0.34, progress)),
+      0, // Keep 3D WebGL Gatehouse scene pinned at full viewport with zero vertical seam
+      lerp(24, -18, smoothstep(0.51, 0.79, progress)),
+      lerp(28, -20, smoothstep(0.76, 0.91, progress)),
+      lerp(24, 0, act6In),
     ];
 
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
       const el = actRefs.current[i];
       if (!el) continue;
       const op = opacities[i];
@@ -239,7 +251,9 @@ export default function ImmersiveV4() {
     const fgPartX = lerp(0, 52, smoothstep(0, 0.45, progress));
     const fgPx = pointerX * 16;
     const fgPy = pointerY * 10;
-    const fgOp = lerp(1, 0.38, progress).toFixed(3);
+    // Fade foreground botanical silhouettes cleanly away during the full-frame 3D Gatehouse Landing
+    const fgGateHide = 1 - act3Opacity;
+    const fgOp = (lerp(1, 0.38, progress) * fgGateHide).toFixed(3);
 
     if (fgLeftRef.current) {
       fgLeftRef.current.style.transform = `translate3d(${(-fgPartX + fgPx).toFixed(1)}px, ${(fgShiftY + fgPy).toFixed(1)}px, 0)`;
@@ -255,7 +269,7 @@ export default function ImmersiveV4() {
     }
     if (pathwayRef.current) {
       // Smoothly expand trapezoid portal all the way to FULL-FRAME 100vw x 100vh atmosphere!
-      const expand = smoothstep(0.02, 0.19, progress);
+      const expand = smoothstep(0.02, 0.16, progress);
       const topLeftX = lerp(39, 0, expand);
       const topRightX = lerp(61, 100, expand);
       const topY = lerp(66, 0, expand);
@@ -267,28 +281,38 @@ export default function ImmersiveV4() {
       }
     }
     if (aerialRef.current) {
-      const t2 = smoothstep(0.16, 0.38, progress);
+      const t2 = smoothstep(0.13, 0.34, progress);
       const scale = lerp(1.0, 1.09, t2);
       aerialRef.current.style.transform = `translate3d(${(pointerX * -14).toFixed(1)}px, ${(pointerY * -10).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
     }
     if (lakeRef.current) {
-      const lakeFade = smoothstep(0.25, 0.34, progress);
+      const lakeFade = smoothstep(0.22, 0.30, progress);
       const scale = lerp(1.04, 1.11, lakeFade);
       lakeRef.current.style.opacity = lakeFade.toFixed(3);
       lakeRef.current.style.transform = `translate3d(${(pointerX * -18).toFixed(1)}px, ${(pointerY * -12).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
     }
 
     // Discrete state transitions only (+ gentle acoustic chapter chime when sound is ON)
-    const nextChapter: 1 | 2 | 3 | 4 | 5 =
-      progress < 0.19 ? 1 : progress < 0.36 ? 2 : progress < 0.72 ? 3 : progress < 0.87 ? 4 : 5;
+    const nextChapter: 1 | 2 | 3 | 4 | 5 | 6 =
+      progress < 0.16
+        ? 1
+        : progress < 0.32
+          ? 2
+          : progress < 0.52
+            ? 3
+            : progress < 0.76
+              ? 4
+              : progress < 0.89
+                ? 5
+                : 6;
     if (nextChapter !== chapterRef.current) {
       chapterRef.current = nextChapter;
       setActiveChapter(nextChapter);
       soundRef.current?.playChapterChime();
     }
 
-    const act3Local = clamp01((progress - 0.36) / (0.70 - 0.36));
-    const nextResIdx = Math.min(residences.length - 1, Math.floor(act3Local * residences.length));
+    const act4Local = clamp01((progress - 0.53) / (0.75 - 0.53));
+    const nextResIdx = Math.min(residences.length - 1, Math.floor(act4Local * residences.length));
     if (nextResIdx !== residenceRef.current) {
       residenceRef.current = nextResIdx;
       setActiveResidenceIdx(nextResIdx);
@@ -750,8 +774,77 @@ export default function ImmersiveV4() {
             </div>
           </section>
 
-          {/* ACT 03 · ARCHITECTURE — SEQUENTIAL DISCOVERY (OFFICIAL PROJECT DATA) */}
-          <section ref={(el) => { actRefs.current[2] = el; }} className={styles.actLayer}>
+          {/* ACT 03 · THE ARRIVAL GATE — REAL 3D IMMERSIVE GATEHOUSE LANDING (หน้าป้อมโครงการ) */}
+          <section ref={(el) => { actRefs.current[2] = el; }} className={styles.actLayer} style={{ padding: 0 }}>
+            <div className={styles.act02FullFrame}>
+              <GatehouseLandingScene
+                motionRef={motionRef}
+                startProgress={0.32}
+                endProgress={0.52}
+                reducedMotion={reduce}
+                isThai={isThai}
+              />
+
+              {/* Floating Pearl Ivory Editorial Narration Box ("แบบช่องนี้") */}
+              <div className={styles.act02NarrationBox}>
+                <p
+                  className={`mb-3 font-editorial-sans text-[11px] font-medium text-[#81736A] ${
+                    isThai ? "font-thai text-[13px] tracking-normal" : "uppercase tracking-[0.24em]"
+                  }`}
+                >
+                  {isThai ? "บทที่ 03 · สู่หน้าป้อมทางเข้าโครงการ" : "CHAPTER 03 · THE ARRIVAL GATE"}
+                </p>
+                <h2
+                  className={`mb-4 text-[#4A3B34] ${
+                    isThai
+                      ? "font-thai text-[clamp(26px,2.5vw,36px)] font-light leading-[1.35] tracking-normal not-italic"
+                      : "font-display text-[clamp(30px,2.9vw,40px)] font-normal leading-[1.12]"
+                  }`}
+                >
+                  {isThai ? (
+                    <>
+                      ร่อนลงสู่{" "}
+                      <span className="not-italic text-[#5D4B43]">ประตูแห่งหุบเขาส่วนตัว</span>
+                    </>
+                  ) : (
+                    <>
+                      Touchdown at the{" "}
+                      <em className="italic text-[#5D4B43]">Private Threshold.</em>
+                    </>
+                  )}
+                </h2>
+                <p
+                  className={`mb-4 text-[#4A3B34] ${
+                    isThai
+                      ? "font-thai text-[15.5px] leading-[1.8] tracking-normal"
+                      : "font-display text-[19px] leading-[1.6]"
+                  }`}
+                >
+                  {isThai
+                    ? "จากฟากฟ้าเหนือทิวเขาเขาใหญ่ นกยางขาวค่อย ๆ ร่อนลงแตะพื้นหน้าซุ้มประตูไม้สีเข้มสองชั้นและแนวสนฉัตรสูงสง่า — จุดเริ่มต้นของการก้าวเข้าสู่โลกแห่งความสงบของเดอะ เครสตัน ฮิลล์"
+                    : "Descending from the mountain ridge, the White Egret flares its wings and settles before the dark-timber gatehouse framed by tall Norfolk pines — the quiet threshold into The Creston Hill."}
+                </p>
+                <p
+                  className={`text-[#625D58] ${
+                    isThai
+                      ? "font-thai text-[13.5px] leading-[1.75] tracking-normal"
+                      : "font-editorial-sans text-[12.5px] leading-[1.75]"
+                  }`}
+                >
+                  {isThai
+                    ? "ระบบรักษาความปลอดภัยตลอด 24 ชั่วโมงและสถาปัตยกรรมหน้าโครงการที่กลมกลืนกับภูเขา โอบล้อมความเป็นส่วนตัวตั้งแต่วินาทีแรกที่เดินทางมาถึง"
+                    : "24-hour estate security and timber-and-stone arrival architecture establish an immediate sense of sanctuary from the moment you arrive."}
+                </p>
+              </div>
+
+              <div className={styles.act02AtmoBadge}>
+                {isThai ? "หน้าป้อมทางเข้าโครงการ · ประสบการณ์ 3 มิติ" : "THE GATEHOUSE · 3D IMMERSIVE LANDING"}
+              </div>
+            </div>
+          </section>
+
+          {/* ACT 04 · ARCHITECTURE — SEQUENTIAL DISCOVERY (OFFICIAL PROJECT DATA) */}
+          <section ref={(el) => { actRefs.current[3] = el; }} className={styles.actLayer}>
             <div className={styles.act03Stage}>
               <div className={styles.residenceFrame} data-testid="v4-sequential-residence">
                 {residences.map((res, idx) => {
@@ -837,7 +930,7 @@ export default function ImmersiveV4() {
                     <button
                       key={res.key}
                       type="button"
-                      onClick={() => jumpToProgress(0.39 + idx * 0.085)}
+                      onClick={() => jumpToProgress(0.55 + idx * 0.055)}
                       className={`${styles.residencePill} ${idx === activeResidenceIdx ? styles.residencePillActive : ""}`}
                     >
                       {res.index}
@@ -848,15 +941,15 @@ export default function ImmersiveV4() {
             </div>
           </section>
 
-          {/* ACT 04 · MATERIALITY — A CLOSER LOOK */}
-          <section ref={(el) => { actRefs.current[3] = el; }} className={styles.actLayer}>
+          {/* ACT 05 · MATERIALITY — A CLOSER LOOK */}
+          <section ref={(el) => { actRefs.current[4] = el; }} className={styles.actLayer}>
             <div className="flex w-full max-w-[1120px] flex-col items-center">
               <p
                 className={`font-editorial-sans text-[11px] font-medium text-[#81736A] ${
                   isThai ? "font-thai text-[13px] tracking-normal" : "uppercase tracking-[0.24em]"
                 }`}
               >
-                {isThai ? "บทที่ 04 · วัสดุและงานช่าง" : "CHAPTER 04 · A CLOSER LOOK"}
+                {isThai ? "บทที่ 05 · วัสดุและงานช่าง" : "CHAPTER 05 · A CLOSER LOOK"}
               </p>
               <h2
                 className={`mt-3 text-center text-[#4A3B34] ${
@@ -916,15 +1009,15 @@ export default function ImmersiveV4() {
             </div>
           </section>
 
-          {/* ACT 05 · YOUR PLACE IN THE VALLEY */}
-          <section ref={(el) => { actRefs.current[4] = el; }} className={styles.actLayer}>
+          {/* ACT 06 · YOUR PLACE IN THE VALLEY */}
+          <section ref={(el) => { actRefs.current[5] = el; }} className={styles.actLayer}>
             <div className="flex max-w-[780px] flex-col items-center text-center">
               <p
                 className={`font-editorial-sans text-[11px] font-medium text-[#81736A] ${
                   isThai ? "font-thai text-[13px] tracking-normal" : "uppercase tracking-[0.24em]"
                 }`}
               >
-                {isThai ? "บทที่ 05 · พื้นที่ของคุณในหุบเขา" : "CHAPTER 05 · YOUR PLACE IN THE VALLEY"}
+                {isThai ? "บทที่ 06 · พื้นที่ของคุณในหุบเขา" : "CHAPTER 06 · YOUR PLACE IN THE VALLEY"}
               </p>
               <h2
                 className={`mt-4 text-[#4A3B34] ${
@@ -1088,13 +1181,37 @@ export default function ImmersiveV4() {
           <RevealPlate src={MEDIA.lake} alt="Estate lake" className="aspect-[16/10] w-full" />
         </section>
 
+        <section className="flex flex-col gap-6 px-5 py-10">
+          <p
+            className={`font-editorial-sans text-[11px] text-[#81736A] ${
+              isThai ? "font-thai text-[13px] tracking-normal" : "uppercase tracking-[0.22em]"
+            }`}
+          >
+            {isThai ? "บทที่ 03 · สู่หน้าป้อมทางเข้าโครงการ" : "CHAPTER 03 · THE ARRIVAL GATE"}
+          </p>
+          <h2
+            className={`text-[#4A3B34] ${
+              isThai
+                ? "font-thai text-[28px] font-light leading-[1.35] not-italic"
+                : "font-display text-[32px] leading-[1.15]"
+            }`}
+          >
+            {isThai ? "ร่อนลงสู่ประตูแห่งหุบเขาส่วนตัว" : "Touchdown at the Private Threshold."}
+          </h2>
+          <RevealPlate
+            src={MEDIA.gatehouse}
+            alt={isThai ? "หน้าป้อมทางเข้าโครงการเดอะ เครสตัน ฮิลล์" : "The Creston Hill entrance gatehouse"}
+            className="aspect-[16/10] w-full"
+          />
+        </section>
+
         <section className="flex flex-col gap-8 px-5 py-10">
           <p
             className={`font-editorial-sans text-[11px] text-[#81736A] ${
               isThai ? "font-thai text-[13px] tracking-normal" : "uppercase tracking-[0.22em]"
             }`}
           >
-            {isThai ? "บทที่ 03 · สถาปัตยกรรม CRESTON I–IV" : "CHAPTER 03 · CRESTON I–IV"}
+            {isThai ? "บทที่ 04 · สถาปัตยกรรม CRESTON I–IV" : "CHAPTER 04 · CRESTON I–IV"}
           </p>
           {residences.map((res) => (
             <a
@@ -1121,7 +1238,7 @@ export default function ImmersiveV4() {
               isThai ? "font-thai text-[13px] tracking-normal" : "uppercase tracking-[0.22em]"
             }`}
           >
-            {isThai ? "บทที่ 04 · วัสดุและงานช่าง" : "CHAPTER 04 · MATERIALITY"}
+            {isThai ? "บทที่ 05 · วัสดุและงานช่าง" : "CHAPTER 05 · MATERIALITY"}
           </p>
           {MATERIALS.map((mat) => (
             <div key={mat.num} className="flex flex-col gap-2">

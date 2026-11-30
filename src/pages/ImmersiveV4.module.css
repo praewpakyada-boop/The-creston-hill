@@ -33,11 +33,11 @@
   pointer-events: auto;
 }
 
-/* Desktop 760vh Slower Meditative Native-Scroll Track */
+/* Desktop 880vh Slower Meditative Native-Scroll Track (6 Acts incl. 3D Gatehouse Landing) */
 .desktopTrack {
   position: relative;
   width: 100%;
-  height: 760vh;
+  height: 880vh;
   background-color: var(--ci-pearl-ivory);
 }
 
