@@ -1,6 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { GALLERIES_BY_ID, SLOTS_BY_ID } from "@/data/mediaSlots";
 import {
+  fetchCloudEditorState,
+  getCachedCloudState,
+  isDraftPreviewMode,
+  readGalleryOverrides,
   readMediaOverrides,
   resolveAllMediaBlobUrls,
   subscribeOverridesChanged,
@@ -33,6 +37,13 @@ export function MediaProvider({ children }) {
     () => typeof window !== "undefined" && window.innerWidth < 768,
   );
   const [localMediaOverrides, setLocalMediaOverrides] = useState(() => readMediaOverrides());
+  const [localGalleryOverrides, setLocalGalleryOverrides] = useState(() => readGalleryOverrides());
+  const [cloudMediaOverrides, setCloudMediaOverrides] = useState(
+    () => getCachedCloudState()?.published?.media || {},
+  );
+  const [cloudGalleryOverrides, setCloudGalleryOverrides] = useState(
+    () => getCachedCloudState()?.published?.galleries || {},
+  );
   const [localBlobUrls, setLocalBlobUrls] = useState({});
 
   useEffect(() => {
@@ -40,13 +51,35 @@ export function MediaProvider({ children }) {
     const syncLocalMedia = () => {
       const overrides = readMediaOverrides();
       setLocalMediaOverrides(overrides);
+      setLocalGalleryOverrides(readGalleryOverrides());
       resolveAllMediaBlobUrls(overrides).then((urls) => {
         if (active) setLocalBlobUrls(urls);
       });
     };
+    const syncCloudMedia = (force = false) => {
+      fetchCloudEditorState(force).then((state) => {
+        if (!active || !state?.published) return;
+        setCloudMediaOverrides(state.published.media || {});
+        setCloudGalleryOverrides(state.published.galleries || {});
+      });
+    };
+
     syncLocalMedia();
+    syncCloudMedia(false);
+
     const unsub = subscribeOverridesChanged((scope) => {
-      if (scope === "all" || scope === "media") syncLocalMedia();
+      if (scope === "all" || scope === "media" || scope === "gallery") {
+        syncLocalMedia();
+      }
+      if (scope === "all" || scope === "cloud") {
+        const cached = getCachedCloudState();
+        if (cached?.published) {
+          setCloudMediaOverrides(cached.published.media || {});
+          setCloudGalleryOverrides(cached.published.galleries || {});
+        } else {
+          syncCloudMedia(true);
+        }
+      }
     });
     return () => {
       active = false;
@@ -138,8 +171,9 @@ export function MediaProvider({ children }) {
     (slotId, lang = "en", fallbackOverrides = {}) => {
       const def = SLOTS_BY_ID[slotId] || {};
 
-      // Site Editor live local overrides (photo/video uploaded or replaced in /edit)
-      const localOv = localMediaOverrides?.[slotId];
+      // Site Editor live overrides (local draft layered over cloud published)
+      const draftAllowed = isDraftPreviewMode();
+      const localOv = (draftAllowed ? localMediaOverrides?.[slotId] : null) || cloudMediaOverrides?.[slotId];
       if (localOv) {
         const resolvedLocalSrc = localOv.blobKey ? localBlobUrls?.[slotId] : localOv.src;
         if (resolvedLocalSrc) {
@@ -265,12 +299,36 @@ export function MediaProvider({ children }) {
         isCustom: Boolean(assignment),
       };
     },
-    [payload, isMobileViewport, localMediaOverrides, localBlobUrls],
+    [payload, isMobileViewport, localMediaOverrides, cloudMediaOverrides, localBlobUrls],
   );
 
   const resolveGallery = useCallback(
     (galleryId, lang = "en") => {
       const def = GALLERIES_BY_ID[galleryId];
+      const draftAllowed = isDraftPreviewMode();
+      const editorGal =
+        (draftAllowed ? localGalleryOverrides?.[galleryId] : null) ||
+        cloudGalleryOverrides?.[galleryId];
+
+      if (editorGal && Array.isArray(editorGal.items)) {
+        const resolvedEditor = editorGal.items
+          .map((item) => {
+            const src = item.src || item.legacySrc || null;
+            if (!src) return null;
+            return {
+              ...item,
+              kind: item.kind || "image",
+              src,
+              poster: item.poster || null,
+              objectPosition: item.focal ? focalToObjectPosition(item.focal) : "50% 50%",
+              resolvedAlt: (lang === "th" ? item.alt?.th : item.alt?.en) || "",
+              resolvedCaption: (lang === "th" ? item.caption?.th : item.caption?.en) || "",
+            };
+          })
+          .filter(Boolean);
+        return { galleryId, empty: resolvedEditor.length === 0, items: resolvedEditor };
+      }
+
       const assignment = payload.galleries?.[galleryId];
 
       if (assignment?.empty === true) {
@@ -310,7 +368,7 @@ export function MediaProvider({ children }) {
 
       return { galleryId, empty: resolved.length === 0, items: resolved };
     },
-    [payload, isMobileViewport, localMediaOverrides, localBlobUrls],
+    [payload, isMobileViewport, localGalleryOverrides, cloudGalleryOverrides],
   );
 
   const value = useMemo(

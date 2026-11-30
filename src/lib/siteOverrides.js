@@ -1,11 +1,14 @@
-// Live Site Editor overrides store:
-// - Text copy overrides (EN / TH) persisted in localStorage
-// - Media slot metadata persisted in localStorage
-// - Uploaded image & video binary blobs persisted in IndexedDB (supports large MP4/WebM files)
-// - Real-time cross-tab / iframe sync via BroadcastChannel + window event
+// Full-Operation Site Editor overrides & Cloud CMS client:
+// - Cloud persistence via Vercel Blob (/api/editor) for ALL visitors across all devices
+// - Direct browser-to-Blob upload (@vercel/blob/client) supporting high-res photos & videos up to 250MB
+// - Local instant draft cache (localStorage + IndexedDB fallback) for zero-latency live preview
+// - Real-time cross-tab / iframe sync via BroadcastChannel + window events
+
+import { upload as blobUpload } from "@vercel/blob/client";
 
 export const TEXT_OVERRIDES_KEY = "ch_site_text_overrides_v1";
 export const MEDIA_OVERRIDES_KEY = "ch_site_media_overrides_v1";
+export const GALLERY_OVERRIDES_KEY = "ch_site_gallery_overrides_v1";
 export const OVERRIDES_EVENT = "ch:site-overrides-updated";
 
 const DB_NAME = "ch_site_editor_media_db";
@@ -144,7 +147,7 @@ export function notifyOverridesChanged(scope = "all") {
   try {
     getChannel()?.postMessage({ scope, ts: Date.now() });
   } catch {
-    // ignore channel errors
+    // ignore
   }
 }
 
@@ -152,7 +155,12 @@ export function subscribeOverridesChanged(callback) {
   if (!hasBrowser()) return () => {};
   const onCustom = (e) => callback(e?.detail?.scope || "all");
   const onStorage = (e) => {
-    if (e.key === TEXT_OVERRIDES_KEY || e.key === MEDIA_OVERRIDES_KEY || e.key === null) {
+    if (
+      e.key === TEXT_OVERRIDES_KEY ||
+      e.key === MEDIA_OVERRIDES_KEY ||
+      e.key === GALLERY_OVERRIDES_KEY ||
+      e.key === null
+    ) {
       callback("all");
     }
   };
@@ -168,6 +176,152 @@ export function subscribeOverridesChanged(callback) {
     window.removeEventListener("storage", onStorage);
     if (ch) ch.removeEventListener("message", onMessage);
   };
+}
+
+// ── CLOUD PUBLISHED CACHE (Shared across LanguageContext & MediaContext) ─────
+
+let cachedCloudState = null;
+let inflightCloudPromise = null;
+
+export function getCachedCloudState() {
+  return cachedCloudState;
+}
+
+export function setCachedCloudState(state) {
+  cachedCloudState = state;
+  notifyOverridesChanged("cloud");
+}
+
+export async function fetchCloudEditorState(force = false) {
+  if (!hasBrowser()) return null;
+  if (cachedCloudState && !force) return cachedCloudState;
+  if (inflightCloudPromise && !force) return inflightCloudPromise;
+
+  inflightCloudPromise = fetch(`/api/editor?action=state&t=${Date.now()}`, {
+    cache: "no-store",
+  })
+    .then(async (res) => {
+      if (!res.ok) return null;
+      const data = await res.json();
+      cachedCloudState = data;
+      return data;
+    })
+    .catch(() => null)
+    .finally(() => {
+      inflightCloudPromise = null;
+    });
+
+  return inflightCloudPromise;
+}
+
+function editorHeaders(pin = "") {
+  const headers = { "Content-Type": "application/json" };
+  if (pin) headers["x-editor-pin"] = pin;
+  return headers;
+}
+
+export async function saveCloudDraft(snapshot, pin = "") {
+  const res = await fetch("/api/editor?action=save-draft", {
+    method: "POST",
+    headers: editorHeaders(pin),
+    body: JSON.stringify(snapshot),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data?.error || `Save draft failed (${res.status})`);
+  }
+  setCachedCloudState(data);
+  return data;
+}
+
+export async function publishCloudSnapshot(snapshot, note = "", pin = "") {
+  const res = await fetch("/api/editor?action=publish", {
+    method: "POST",
+    headers: editorHeaders(pin),
+    body: JSON.stringify({ ...snapshot, note }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data?.error || `Publish failed (${res.status})`);
+  }
+  setCachedCloudState(data);
+  return data;
+}
+
+export async function rollbackCloudRevision(revisionId, pin = "") {
+  const res = await fetch("/api/editor?action=rollback", {
+    method: "POST",
+    headers: editorHeaders(pin),
+    body: JSON.stringify({ revisionId }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data?.error || `Rollback failed (${res.status})`);
+  }
+  setCachedCloudState(data);
+  return data;
+}
+
+export async function uploadFileToCloud(file, pin = "") {
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const isVideo = file.type.startsWith("video/") || /\.(mp4|webm|mov|m4v)$/i.test(file.name);
+  const folder = isVideo ? "site-editor/videos" : "site-editor/photos";
+  const pathname = `${folder}/${Date.now()}-${safeName}`;
+
+  const blob = await blobUpload(pathname, file, {
+    access: "public",
+    handleUploadUrl: "/api/editor?action=upload-token",
+    headers: pin ? { "x-editor-pin": pin } : undefined,
+  });
+
+  // Register in cloud media library
+  const regRes = await fetch("/api/editor?action=register-asset", {
+    method: "POST",
+    headers: editorHeaders(pin),
+    body: JSON.stringify({
+      url: blob.url,
+      pathname: blob.pathname,
+      kind: isVideo ? "video" : "image",
+      mime: file.type || (isVideo ? "video/mp4" : "image/jpeg"),
+      fileName: file.name,
+      size: file.size,
+    }),
+  });
+  const regData = await regRes.json().catch(() => ({}));
+  return {
+    url: blob.url,
+    pathname: blob.pathname,
+    kind: isVideo ? "video" : "image",
+    mime: file.type || (isVideo ? "video/mp4" : "image/jpeg"),
+    fileName: file.name,
+    size: file.size,
+    library: regData?.library || null,
+  };
+}
+
+export async function deleteCloudAsset(url, pin = "") {
+  const res = await fetch("/api/editor?action=delete-asset", {
+    method: "POST",
+    headers: editorHeaders(pin),
+    body: JSON.stringify({ url }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data?.error || "Failed to delete cloud asset.");
+  }
+  return data;
+}
+
+export function isDraftPreviewMode() {
+  if (!hasBrowser()) return false;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("editorPreview") === "published") return false;
+    if (params.get("editorPreview") === "draft") return true;
+  } catch {
+    // ignore
+  }
+  return true;
 }
 
 // ── TEXT OVERRIDES ───────────────────────────────────────────────────────────
@@ -219,7 +373,6 @@ export function clearAllTextOverrides() {
   writeTextOverrides({ en: {}, th: {} });
 }
 
-// Non-destructive deep apply of dot-path overrides (supports array indices like "home.hero.lines.0")
 export function applyTextOverrides(baseContent, flatMap) {
   if (!flatMap || typeof flatMap !== "object") return baseContent;
   const entries = Object.entries(flatMap);
@@ -247,7 +400,6 @@ export function applyTextOverrides(baseContent, flatMap) {
   return clone;
 }
 
-// Flatten an object tree into [{ path, value }] for all editable string leaves
 export function flattenContentStrings(obj, prefix = "") {
   const results = [];
   if (obj == null) return results;
@@ -267,7 +419,6 @@ export function flattenContentStrings(obj, prefix = "") {
 
   if (typeof obj === "object") {
     for (const [key, val] of Object.entries(obj)) {
-      // Skip non-editorial technical flags
       if (key === "confirmed" || key === "href" || key === "to" || key === "key" || key === "slug") {
         continue;
       }
@@ -339,27 +490,66 @@ export async function resolveAllMediaBlobUrls(mediaOverrides) {
   return urls;
 }
 
-export function countActiveOverrides() {
-  const text = readTextOverrides();
-  const media = readMediaOverrides();
-  return {
-    textEn: Object.keys(text.en || {}).length,
-    textTh: Object.keys(text.th || {}).length,
-    media: Object.keys(media || {}).length,
-    total:
-      Object.keys(text.en || {}).length +
-      Object.keys(text.th || {}).length +
-      Object.keys(media || {}).length,
-  };
+// ── GALLERY OVERRIDES ────────────────────────────────────────────────────────
+
+export function readGalleryOverrides() {
+  if (!hasBrowser()) return {};
+  try {
+    const raw = window.localStorage.getItem(GALLERY_OVERRIDES_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
 }
 
-export function exportOverridesBundle() {
-  return {
-    schemaVersion: 1,
-    exportedAt: new Date().toISOString(),
-    project: "The Creston Hill",
+export function writeGalleryOverrides(next) {
+  if (!hasBrowser()) return;
+  window.localStorage.setItem(
+    GALLERY_OVERRIDES_KEY,
+    JSON.stringify(next && typeof next === "object" ? next : {}),
+  );
+  notifyOverridesChanged("gallery");
+}
+
+export function setGalleryOverride(galleryId, items) {
+  const current = readGalleryOverrides();
+  writeGalleryOverrides({
+    ...current,
+    [galleryId]: {
+      items,
+      updatedAt: new Date().toISOString(),
+    },
+  });
+}
+
+export function clearGalleryOverride(galleryId) {
+  const current = readGalleryOverrides();
+  const next = { ...current };
+  delete next[galleryId];
+  writeGalleryOverrides(next);
+}
+
+export function clearAllGalleryOverrides() {
+  writeGalleryOverrides({});
+}
+
+// ── EXPORT / IMPORT ──────────────────────────────────────────────────────────
+
+export function exportOverridesBundle(snapshot = null) {
+  const snap = snapshot || {
     text: readTextOverrides(),
     media: readMediaOverrides(),
+    galleries: readGalleryOverrides(),
+  };
+  return {
+    schemaVersion: 2,
+    exportedAt: new Date().toISOString(),
+    project: "The Creston Hill",
+    text: snap.text || { en: {}, th: {} },
+    media: snap.media || {},
+    galleries: snap.galleries || {},
   };
 }
 
@@ -372,5 +562,8 @@ export function importOverridesBundle(bundle) {
   }
   if (bundle.media && typeof bundle.media === "object") {
     writeMediaOverrides(bundle.media);
+  }
+  if (bundle.galleries && typeof bundle.galleries === "object") {
+    writeGalleryOverrides(bundle.galleries);
   }
 }
