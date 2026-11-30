@@ -7,7 +7,7 @@ import MenuOverlay from "@/components/MenuOverlay";
 import { PRIMARY_NAV } from "@/data/nav";
 
 const LEFT_NAV = PRIMARY_NAV.slice(0, 4);
-const RIGHT_NAV = PRIMARY_NAV.slice(4, 7);
+const RIGHT_NAV = PRIMARY_NAV.slice(4, 6);
 
 // Canonical Nine Architectural Neutrals foreground tokens
 const INK_LIGHT_HEX = "#F7F2EA"; // Pearl Ivory
@@ -462,10 +462,8 @@ export default function Header() {
                       )}
                     </NavLink>
                     <div className="pointer-events-none invisible absolute left-0 top-full z-40 pt-3 opacity-0 transition-all duration-200 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
-                      <ul className="min-w-[230px] border border-[#D8D0C5] bg-[#F7F2EA] py-2 text-left text-[#4A3B34] shadow-[0_16px_36px_-16px_rgba(74,59,52,0.22)]">
+                      <ul className="min-w-[190px] border border-[#D8D0C5] bg-[#F7F2EA] py-2 text-left text-[#4A3B34] shadow-[0_16px_36px_-16px_rgba(74,59,52,0.22)]">
                         {[
-                          { path: "/collections/land", label: isThai ? "ที่ดินในโครงการ" : "Land Collection" },
-                          { path: "/collections/architectural-language", label: isThai ? "ภาษาสถาปัตยกรรม" : "Architectural Language" },
                           { path: "/collections/creston-i", label: "Creston I" },
                           { path: "/collections/creston-ii", label: "Creston II" },
                           { path: "/collections/creston-iii", label: "Creston III" },
@@ -499,7 +497,9 @@ export default function Header() {
                   >
                     {({ isActive }) => (
                       <>
-                        <span>{t.nav[item.key]}</span>
+                        <span>
+                          {item.key === "lifestyles" && !isThai ? "Life & Gallery" : t.nav[item.key]}
+                        </span>
                         {isActive && activeUnderline}
                       </>
                     )}
