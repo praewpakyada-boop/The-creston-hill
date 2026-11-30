@@ -17,8 +17,9 @@
     --ch-cursor: var(--ch-cursor-light);
     cursor: var(--ch-cursor), auto;
   }
+  /* Clear visual distinction between resting brand cursor and clickable interactive controls */
   html[data-brand-cursor="on"] :where(a[href], button:not(:disabled), [role="button"], summary, label[for]) {
-    cursor: var(--ch-cursor), pointer;
+    cursor: pointer;
   }
   html[data-brand-cursor="on"] :where(input, textarea, select, [contenteditable]:not([contenteditable="false"])) { cursor: auto; }
   html[data-brand-cursor="on"] :where(textarea, input:not([type]), input[type="text"], input[type="email"], input[type="search"], input[type="password"], input[type="tel"], input[type="url"], [contenteditable]:not([contenteditable="false"]), [data-cursor-native="text"]) { cursor: text; }
