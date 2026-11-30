@@ -216,20 +216,9 @@ export default function HomeHero() {
 
       <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
 
-      {/* Clean Bottom Horizon Bar + Video Controls */}
+      {/* Clean Bottom Action Row + Video Controls (Pure Uncluttered Full-Frame Video) */}
       <div className="absolute inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[1440px] px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-8 lg:px-10 xl:px-12">
-        <div
-          className={`hidden grid-cols-4 border-y border-[#F7F2EA]/30 py-3 font-editorial-sans text-[10.5px] font-medium text-[#F7F2EA]/92 md:grid ${
-            isThai ? "font-thai text-[12.5px] tracking-normal" : "uppercase tracking-[0.22em]"
-          }`}
-        >
-          <span>{isThai ? "หุบเขาเขาใหญ่" : "KHAO YAI VALLEY"}</span>
-          <span className="text-center">{isThai ? "ที่ดินส่วนบุคคล" : "LAND COLLECTION"}</span>
-          <span className="text-center">AMERICAN CONTEMPORARY</span>
-          <span className="text-right">{isThai ? "นัดหมายส่วนตัว" : "BY APPOINTMENT"}</span>
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-6">
             <Link
               to={to("/collections/land")}

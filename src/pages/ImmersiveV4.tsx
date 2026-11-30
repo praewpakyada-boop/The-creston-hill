@@ -512,10 +512,6 @@ export default function ImmersiveV4() {
                     : "Low-density masterplanning preserves unobstructed horizon lines, natural breezes, and a lasting architectural harmony across every season."}
                 </p>
               </div>
-
-              <div className={styles.act02AtmoBadge}>
-                {isThai ? "หุบเขาเขาใหญ่ · มุมมอง 3 มิติเต็มเฟรม" : "KHAO YAI VALLEY · FULL-FRAME ATMOSPHERE"}
-              </div>
             </div>
           </section>
 
@@ -614,10 +610,6 @@ export default function ImmersiveV4() {
                 >
                   DISCOVER
                 </a>
-              </div>
-
-              <div className={styles.act02AtmoBadge}>
-                {isThai ? "หน้าป้อมทางเข้าโครงการ · ประสบการณ์ 3 มิติ" : "THE GATEHOUSE · 3D IMMERSIVE LANDING"}
               </div>
             </div>
           </section>
