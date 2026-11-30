@@ -54,7 +54,7 @@ export default function Preloader() {
       aria-label={isThai ? "กำลังเปิดหน้าเว็บไซต์ เดอะ เครสตัน ฮิลล์" : "Loading The Creston Hill"}
       data-testid="site-preloader"
       data-curtain-phase={phase}
-      className="ch-curtain fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#351712] px-6 text-[#F7F3E8]"
+      className="ch-curtain fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#4A3B34] px-6 text-[#F7F2EA]"
     >
       {/* Subtle Khao Yai valley contour hairlines */}
       <svg
@@ -72,7 +72,7 @@ export default function Preloader() {
           KHAO YAI · THAILAND
         </p>
         <PrimaryLogo dark className="h-20 w-auto sm:h-24" />
-        <div className="mt-8 h-px w-44 overflow-hidden bg-[#F7F3E8]/15">
+        <div className="mt-8 h-px w-44 overflow-hidden bg-[#F7F2EA]/15">
           <div
             aria-hidden="true"
             style={{ width: `${progress}%` }}
@@ -88,7 +88,7 @@ export default function Preloader() {
         type="button"
         onClick={skip}
         data-testid="preloader-skip"
-        className={`absolute bottom-7 right-7 z-10 border-b border-[#D8D0C5]/40 pb-1 font-editorial-sans text-[11px] text-[#D8D0C5] transition-colors duration-200 hover:border-[#F7F3E8] hover:text-[#F7F3E8] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F7F3E8] focus-visible:outline-offset-4 ${
+        className={`absolute bottom-7 right-7 z-10 border-b border-[#D8D0C5]/40 pb-1 font-editorial-sans text-[11px] text-[#D8D0C5] transition-colors duration-200 hover:border-[#F7F2EA] hover:text-[#F7F2EA] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F7F2EA] focus-visible:outline-offset-4 ${
           isThai ? "tracking-normal" : "uppercase tracking-[0.2em]"
         }`}
       >
