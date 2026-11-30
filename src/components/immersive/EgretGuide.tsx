@@ -46,31 +46,22 @@ function lerp(a: number, b: number, t: number) {
 }
 
 /**
- * Section 04 Cinematic Direction — Exact 6-Act Clip Mapping:
- * - Act I   (0.00–0.16): Idle -> Takeoff
- * - Act II  (0.16–0.32): Flight -> Glide (Full-Frame Valley)
- * - Act III (0.32–0.52): In-world 3D Gatehouse Landing owns the bird (overlay fades to 0)
- * - Act IV  (0.52–0.76): Controlled Flight revealing Creston I–IV
- * - Act V   (0.76–0.89): Glide toward edge, letting Materiality photography lead
- * - Act VI  (0.89–1.00): Graceful Flight toward the horizon
+ * 3-Act Lobby Cinematic Direction:
+ * - Act I   (0.00–0.28): Idle -> Takeoff (Valley Portal Expansion)
+ * - Act II  (0.28–0.56): Flight -> Glide (Full-Frame Valley Atmosphere)
+ * - Act III (0.56–1.00): In-world 3D Gatehouse Landing owns the bird (overlay fades to 0)
  */
 function getTargetClipName(
   progress: number,
   mode: "desktop" | "homeEntrance" | "mobile",
 ): EgretClipName {
   if (mode === "homeEntrance") {
-    if (progress < 0.08) return "Idle";
-    if (progress < 0.36) return "Takeoff";
-    if (progress < 0.78) return "Flight";
-    return "Glide";
+    return progress < 0.35 ? "Flight" : "Glide";
   }
-  if (progress < 0.04) return "Idle";
-  if (progress < 0.16) return "Takeoff";
-  if (progress < 0.25) return "Flight";
-  if (progress < 0.34) return "Glide";
-  if (progress < 0.76) return "Flight";
-  if (progress < 0.89) return "Glide";
-  return "Flight";
+  if (progress < 0.06) return "Idle";
+  if (progress < 0.28) return "Takeoff";
+  if (progress < 0.44) return "Flight";
+  return "Glide";
 }
 
 function computeFlightPose(
@@ -104,29 +95,23 @@ function computeFlightPose(
   }
 
   if (mode === "homeEntrance") {
-    const tFlight = smoothstep(0.0, 0.65, progress);
-    const tFadeOut = smoothstep(0.72, 0.96, progress);
     return {
-      xVw: lerp(0, 14, tFlight),
-      yVh: lerp(8, -14, tFlight),
+      xVw: 12,
+      yVh: -12,
       bankX: reducedMotion ? 0 : pointerX * 14,
       bankY: reducedMotion ? 0 : pointerY * 8,
-      scale: lerp(0.92, 1.16, smoothstep(0.0, 0.55, progress)) * lerp(1, 0.72, tFadeOut),
-      rotateDeg: lerp(0, 8, tFlight),
-      opacity: 1 - tFadeOut,
+      scale: 1.0,
+      rotateDeg: 4,
+      opacity: 0.96,
       leftWingAngle: 0,
       rightWingAngle: 0,
       wingSpanScale: 1,
     };
   }
 
-  const p1 = smoothstep(0.0, 0.16, progress);
-  const p2 = smoothstep(0.16, 0.32, progress);
-  const pGateOut = smoothstep(0.28, 0.34, progress);
-  const pGateReturn = smoothstep(0.50, 0.56, progress);
-  const p4 = smoothstep(0.52, 0.76, progress);
-  const p5Exit = smoothstep(0.75, 0.83, progress);
-  const p6Enter = smoothstep(0.89, 0.96, progress);
+  const p1 = smoothstep(0.0, 0.28, progress);
+  const p2 = smoothstep(0.28, 0.56, progress);
+  const pGateOut = smoothstep(0.51, 0.58, progress);
 
   let xVw = 0;
   let yVh = 9;
@@ -134,44 +119,25 @@ function computeFlightPose(
   let rotateDeg = 0;
   let opacity = 1;
 
-  if (progress < 0.16) {
+  if (progress < 0.28) {
     xVw = lerp(0, 10, p1);
     yVh = lerp(9, -6, p1);
     scale = lerp(0.92, 1.1, p1);
     rotateDeg = lerp(0, 8, p1);
-  } else if (progress < 0.34) {
+  } else if (progress < 0.58) {
     xVw = lerp(10, 16, p2);
     yVh = lerp(-6, -12, p2);
     scale = lerp(1.1, 0.96, p2);
     rotateDeg = lerp(8, -8, p2);
     // Seamlessly hand off to the in-world 3D Egret inside GatehouseLandingScene
     opacity = 1 - pGateOut;
-  } else if (progress < 0.50) {
-    // Hidden while in-world 3D Egret executes Landing at the Gatehouse
+  } else {
+    // Hidden while in-world 3D Egret lands & settles at the Gatehouse
     xVw = 16;
-    yVh = -18;
+    yVh = -14;
     scale = 0.92;
     rotateDeg = -6;
     opacity = 0;
-  } else if (progress < 0.76) {
-    const wave = Math.sin(p4 * Math.PI * 2);
-    xVw = lerp(16, -14, p4);
-    yVh = -26 + wave * 5;
-    scale = lerp(0.94, 0.82, p4);
-    rotateDeg = lerp(-8, 12, p4) + wave * 4;
-    opacity = pGateReturn;
-  } else if (progress < 0.89) {
-    xVw = lerp(-14, 52, p5Exit);
-    yVh = lerp(-26, -54, p5Exit);
-    scale = lerp(0.82, 0.56, p5Exit);
-    rotateDeg = lerp(12, 22, p5Exit);
-    opacity = 1 - p5Exit;
-  } else {
-    xVw = lerp(-20, 0, p6Enter);
-    yVh = lerp(-14, -26, p6Enter);
-    scale = lerp(0.68, 0.52, p6Enter);
-    rotateDeg = lerp(10, 0, p6Enter);
-    opacity = p6Enter * 0.92;
   }
 
   const unfurl = smoothstep(0.0, 0.14, progress);
