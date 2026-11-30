@@ -1,5 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { GALLERIES_BY_ID, SLOTS_BY_ID } from "@/data/mediaSlots";
+import {
+  readMediaOverrides,
+  resolveAllMediaBlobUrls,
+  subscribeOverridesChanged,
+} from "@/lib/siteOverrides";
 
 const MediaContext = createContext(null);
 
@@ -27,6 +32,27 @@ export function MediaProvider({ children }) {
   const [isMobileViewport, setIsMobileViewport] = useState(
     () => typeof window !== "undefined" && window.innerWidth < 768,
   );
+  const [localMediaOverrides, setLocalMediaOverrides] = useState(() => readMediaOverrides());
+  const [localBlobUrls, setLocalBlobUrls] = useState({});
+
+  useEffect(() => {
+    let active = true;
+    const syncLocalMedia = () => {
+      const overrides = readMediaOverrides();
+      setLocalMediaOverrides(overrides);
+      resolveAllMediaBlobUrls(overrides).then((urls) => {
+        if (active) setLocalBlobUrls(urls);
+      });
+    };
+    syncLocalMedia();
+    const unsub = subscribeOverridesChanged((scope) => {
+      if (scope === "all" || scope === "media") syncLocalMedia();
+    });
+    return () => {
+      active = false;
+      unsub();
+    };
+  }, []);
 
   useEffect(() => {
     const onResize = () => setIsMobileViewport(window.innerWidth < 768);
@@ -111,6 +137,38 @@ export function MediaProvider({ children }) {
   const resolveSlot = useCallback(
     (slotId, lang = "en", fallbackOverrides = {}) => {
       const def = SLOTS_BY_ID[slotId] || {};
+
+      // Site Editor live local overrides (photo/video uploaded or replaced in /edit)
+      const localOv = localMediaOverrides?.[slotId];
+      if (localOv) {
+        const resolvedLocalSrc = localOv.blobKey ? localBlobUrls?.[slotId] : localOv.src;
+        if (resolvedLocalSrc) {
+          const localAlt =
+            (lang === "th" ? localOv.alt?.th : localOv.alt?.en) ||
+            fallbackOverrides.alt ||
+            (lang === "th" ? def.defaultAlt?.th : def.defaultAlt?.en) ||
+            "";
+          const fallbackPos = fallbackOverrides.objectPosition || focalToObjectPosition(def.defaultFocal);
+          return {
+            slotId,
+            empty: false,
+            essential: Boolean(def.essential),
+            kind: localOv.kind || def.defaultKind || "image",
+            mime: localOv.mime || (localOv.kind === "video" ? "video/mp4" : undefined),
+            src: resolvedLocalSrc,
+            desktopSrc: resolvedLocalSrc,
+            mobileSrc: resolvedLocalSrc,
+            poster: localOv.poster || fallbackOverrides.poster || def.defaultPoster || null,
+            alt: localAlt,
+            caption: "",
+            objectPosition: focalToObjectPosition(localOv.focal, fallbackPos),
+            crop: localOv.zoom && Number(localOv.zoom) !== 1 ? { zoom: Number(localOv.zoom) } : null,
+            assetId: null,
+            isCustom: true,
+          };
+        }
+      }
+
       const assignment = payload.slots?.[slotId];
 
       // Explicit Owner Empty State (§02)
@@ -207,7 +265,7 @@ export function MediaProvider({ children }) {
         isCustom: Boolean(assignment),
       };
     },
-    [payload, isMobileViewport],
+    [payload, isMobileViewport, localMediaOverrides, localBlobUrls],
   );
 
   const resolveGallery = useCallback(
@@ -252,7 +310,7 @@ export function MediaProvider({ children }) {
 
       return { galleryId, empty: resolved.length === 0, items: resolved };
     },
-    [payload, isMobileViewport],
+    [payload, isMobileViewport, localMediaOverrides, localBlobUrls],
   );
 
   const value = useMemo(

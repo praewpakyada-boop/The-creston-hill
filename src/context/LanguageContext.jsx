@@ -1,6 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, useMemo } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { CONTENT } from "@/content";
+import {
+  applyTextOverrides,
+  readTextOverrides,
+  subscribeOverridesChanged,
+} from "@/lib/siteOverrides";
 
 // English lives at the root ("/legacy"), Thai under a "/th" prefix ("/th/legacy").
 export const LOCALES = ["en", "th"];
@@ -19,6 +24,15 @@ export function localePath(lang, path) {
 
 export function LanguageProvider({ lang, children }) {
   const location = useLocation();
+  const [textOverrides, setTextOverrides] = useState(() => readTextOverrides());
+
+  useEffect(() => {
+    return subscribeOverridesChanged((scope) => {
+      if (scope === "all" || scope === "text") {
+        setTextOverrides(readTextOverrides());
+      }
+    });
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-lang", lang);
@@ -33,7 +47,15 @@ export function LanguageProvider({ lang, children }) {
     return `${localePath(other, stripLocale(location.pathname))}${location.search}${location.hash}`;
   }, [lang, location.pathname, location.search, location.hash]);
 
-  const value = useMemo(() => ({ lang, t: CONTENT[lang], to, alternate }), [lang, to, alternate]);
+  const mergedCopy = useMemo(
+    () => applyTextOverrides(CONTENT[lang], textOverrides?.[lang]),
+    [lang, textOverrides],
+  );
+
+  const value = useMemo(
+    () => ({ lang, t: mergedCopy, to, alternate }),
+    [lang, mergedCopy, to, alternate],
+  );
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 

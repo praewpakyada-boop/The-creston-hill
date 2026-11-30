@@ -33,7 +33,7 @@
       ]
     },
     {
-      "source": "/(admin|th/admin|private|th/private|login|th/login|api)(.*)",
+      "source": "/(admin|th/admin|edit|th/edit|private|th/private|login|th/login|api)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

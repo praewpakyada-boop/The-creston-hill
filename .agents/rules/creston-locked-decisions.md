@@ -14,8 +14,8 @@ These decisions are locked. Do not reword, soften or reintroduce banned strings.
 
 ## Brand name
 - EN: "The Creston Hill"
-- TH: "ดิ เครสตัน ฮิลล์"
-- Banned: "เดอะ เครสตัน ฮิลล์", "เดอะ", "Creston Hills", "The Creston Hills".
+- TH: "เดอะ เครสตัน ฮิลล์"
+- Banned: "ดิ เครสตัน ฮิลล์", "ดิ", "Creston Hills", "The Creston Hills".
 - Legal entity name appears only where law requires it.
 
 ## CTA — one action, one form
@@ -67,10 +67,10 @@ These decisions are locked. Do not reword, soften or reintroduce banned strings.
   (check `\d+\s?M\b` hits by hand; distances can match).
 
 ## Wording rules (TH)
-- Prefer "ที่ดิน" / "พื้นที่" / "ดิ เครสตัน ฮิลล์" over "โครงการ" and "เอสเตท" in buttons and headings.
+- Prefer "ที่ดิน" / "พื้นที่" / "เดอะ เครสตัน ฮิลล์" over "โครงการ" and "เอสเตท" in buttons and headings.
 - Thai nav labels: "หน้าแรก" · "เรื่องราว" · "ผังแม่บท" · "คอลเลกชัน" · "ไลฟ์สไตล์และแกลเลอรี" · "ทำเลที่ตั้ง".
 - No English collection names inside Thai sentences: "LAND Collection" → "คอลเลกชันที่ดิน".
-- Public TH grep acceptance: zero hits for "เดอะ", "(?<!เ)ท่าน(?!้ำ)", "จำเป็น", "12 /".
+- Public TH grep acceptance: zero hits for "ดิ เครสตัน", "(?<!เ)ท่าน(?!้ำ)", "จำเป็น", "12 /".
 
 ## The Journal publish gate
 - Never add to the desktop top nav (6 items max).

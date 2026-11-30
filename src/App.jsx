@@ -37,6 +37,7 @@ const Location = lazy(() => import("@/pages/Location"));
 const Enquiry = lazy(() => import("@/pages/Enquiry"));
 const CreativeStudio = lazy(() => import("@/pages/CreativeStudio"));
 const AdminMedia = lazy(() => import("@/pages/AdminMedia"));
+const SiteEditor = lazy(() => import("@/pages/SiteEditor"));
 const ImmersiveV4 = lazy(() => import("@/pages/ImmersiveV4"));
 const Privacy = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Privacy })));
 const Terms = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Terms })));
@@ -174,6 +175,19 @@ function App() {
                       </LanguageProvider>
                     }
                   />
+                  <Route
+                    path="/edit"
+                    element={
+                      <LanguageProvider lang="en">
+                        <ErrorBoundary resetKey="/edit">
+                          <Suspense fallback={<PageLoader />}>
+                            <SiteEditor />
+                          </Suspense>
+                        </ErrorBoundary>
+                      </LanguageProvider>
+                    }
+                  />
+                  <Route path="/admin/edit" element={<Navigate to="/edit" replace />} />
                   <Route path="/th/*" element={<LocaleSite lang="th" />} />
                   <Route path="/*" element={<LocaleSite lang="en" />} />
                 </Routes>
