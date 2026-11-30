@@ -1,12 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDown, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
-import { EgretGuide } from "@/components/immersive/EgretGuide";
 
 const HERO_POSTER = "/media/hero-valley.jpg?v=5";
 const HERO_VIDEO_MP4 = "/media/hero-valley.mp4?v=5";
@@ -45,10 +43,8 @@ export default function HomeHero() {
   const heroMediaStyle = buildCropStyle(heroMedia);
 
   const videoRef = useRef(null);
-  const motionRef = useRef({ progress: 0.2, pointerX: 0, pointerY: 0 });
   const loopingRef = useRef(false);
   const loopTimerRef = useRef(null);
-  const reduce = useReducedMotion();
 
   const [allowVideo, setAllowVideo] = useState(() => detectShouldUseVideo());
   const [paused, setPaused] = useState(false);
@@ -142,14 +138,8 @@ export default function HomeHero() {
     setMuted(video.muted);
   }, []);
 
-  const handleMouseMove = useCallback((e) => {
-    motionRef.current.pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
-    motionRef.current.pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
-  }, []);
-
   return (
     <section
-      onMouseMove={handleMouseMove}
       className="relative h-[100svh] w-full overflow-hidden bg-[#4A3B34] lg:h-screen"
       data-testid="home-hero"
     >
@@ -199,11 +189,6 @@ export default function HomeHero() {
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         />
       )}
-
-      {/* Living 3D White Egret Gliding Across the Full-Frame Valley Sky */}
-      <div className="pointer-events-none absolute inset-0 z-20 hidden lg:block">
-        <EgretGuide motionRef={motionRef} mode="homeEntrance" reducedMotion={Boolean(reduce)} />
-      </div>
 
       {/* Subtle Bottom Readability Gradient ONLY */}
       <div
