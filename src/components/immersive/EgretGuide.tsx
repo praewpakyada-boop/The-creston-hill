@@ -7,14 +7,30 @@ export type EgretMotionState = {
   pointerY: number;
 };
 
+type EgretClipName = "Idle" | "Takeoff" | "Flight" | "Glide" | "Landing";
+
 type EgretGuideProps = {
   /** Ref updated imperatively by native scroll/pointer listeners (zero React re-renders) */
   motionRef: MutableRefObject<EgretMotionState>;
-  /** Desktop full 5-act flight path, Home entrance flight, or Mobile floating guide */
+  /** Desktop 5-act flight path, Home entrance flight, or Mobile floating guide */
   mode?: "desktop" | "homeEntrance" | "mobile";
   /** Respects prefers-reduced-motion */
   reducedMotion?: boolean;
 };
+
+declare global {
+  interface Window {
+    __TCH_EGRET_TELEMETRY__?: {
+      renderer: "glb" | "svg";
+      glbUrl: string | null;
+      glbLoadMs: number | null;
+      clips: string[];
+      activeClip: string | null;
+      contextLost: boolean;
+      frameSamplesMs: number[];
+    };
+  }
+}
 
 function clamp01(v: number) {
   return v < 0 ? 0 : v > 1 ? 1 : v;
@@ -29,21 +45,31 @@ function lerp(a: number, b: number, t: number) {
   return a + (b - a) * t;
 }
 
+/**
+ * Section 04 Cinematic Direction — Exact 5-Act Clip Mapping:
+ * - Act I   (0.00–0.19): Idle -> Takeoff
+ * - Act II  (0.19–0.36): Flight -> Glide
+ * - Act III (0.36–0.69): Controlled Flight revealing Creston I–IV
+ * - Act IV  (0.69–0.85): Glide toward edge, letting Materiality photography lead
+ * - Act V   (0.85–1.00): Graceful Flight toward the horizon (Landing retained in GLB, never forced artificially)
+ */
 function getTargetClipName(
   progress: number,
   mode: "desktop" | "homeEntrance" | "mobile",
-): "Idle" | "Takeoff" | "Flight" | "Glide" | "Landing" {
+): EgretClipName {
   if (mode === "homeEntrance") {
     if (progress < 0.08) return "Idle";
     if (progress < 0.36) return "Takeoff";
     if (progress < 0.78) return "Flight";
     return "Glide";
   }
-  if (progress < 0.04) return "Idle";
-  if (progress < 0.17) return "Takeoff";
-  if (progress < 0.68) return "Flight";
-  if (progress < 0.88) return "Glide";
-  return "Landing";
+  if (progress < 0.05) return "Idle";
+  if (progress < 0.19) return "Takeoff";
+  if (progress < 0.28) return "Flight";
+  if (progress < 0.36) return "Glide";
+  if (progress < 0.69) return "Flight";
+  if (progress < 0.85) return "Glide";
+  return "Flight";
 }
 
 function computeFlightPose(
@@ -77,32 +103,22 @@ function computeFlightPose(
   }
 
   if (mode === "homeEntrance") {
-    // Starts cleanly BELOW the headline & subtitle (never overlaps text),
-    // takes flight directly INTO the expanding full-frame valley video, then clears the frame.
     const tFlight = smoothstep(0.0, 0.65, progress);
     const tFadeOut = smoothstep(0.72, 0.96, progress);
-    const xVw = lerp(0, 14, tFlight);
-    const yVh = lerp(8, -14, tFlight);
-    const scale = lerp(0.92, 1.18, smoothstep(0.0, 0.55, progress)) * lerp(1, 0.72, tFadeOut);
-    const rotateDeg = lerp(0, 8, tFlight);
-    const opacity = 1 - tFadeOut;
-    const bankX = reducedMotion ? 0 : pointerX * 14;
-    const bankY = reducedMotion ? 0 : pointerY * 8;
     return {
-      xVw,
-      yVh,
-      bankX,
-      bankY,
-      scale,
-      rotateDeg,
-      opacity,
+      xVw: lerp(0, 14, tFlight),
+      yVh: lerp(8, -14, tFlight),
+      bankX: reducedMotion ? 0 : pointerX * 14,
+      bankY: reducedMotion ? 0 : pointerY * 8,
+      scale: lerp(0.92, 1.16, smoothstep(0.0, 0.55, progress)) * lerp(1, 0.72, tFadeOut),
+      rotateDeg: lerp(0, 8, tFlight),
+      opacity: 1 - tFadeOut,
       leftWingAngle: 0,
       rightWingAngle: 0,
       wingSpanScale: 1,
     };
   }
 
-  // Desktop 5-Act Immersive V4.3
   const p1 = smoothstep(0.0, 0.19, progress);
   const p2 = smoothstep(0.19, 0.36, progress);
   const p3 = smoothstep(0.36, 0.72, progress);
@@ -110,7 +126,7 @@ function computeFlightPose(
   const p5Enter = smoothstep(0.85, 0.94, progress);
 
   let xVw = 0;
-  let yVh = 9; // Cleanly below "Land for your own home." — zero text overlap!
+  let yVh = 9;
   let scale = 0.92;
   let rotateDeg = 0;
   let opacity = 1;
@@ -118,19 +134,18 @@ function computeFlightPose(
   if (progress < 0.19) {
     xVw = lerp(0, 10, p1);
     yVh = lerp(9, -6, p1);
-    scale = lerp(0.92, 1.12, p1);
+    scale = lerp(0.92, 1.1, p1);
     rotateDeg = lerp(0, 8, p1);
   } else if (progress < 0.36) {
-    // Flies gracefully through the right/upper-center of the full-frame 3D atmosphere
     xVw = lerp(10, 16, p2);
     yVh = lerp(-6, -12, p2);
-    scale = lerp(1.12, 0.98, p2);
+    scale = lerp(1.1, 0.96, p2);
     rotateDeg = lerp(8, -8, p2);
   } else if (progress < 0.69) {
     const wave = Math.sin(p3 * Math.PI * 2);
     xVw = lerp(16, -14, p3);
     yVh = -26 + wave * 5;
-    scale = lerp(0.98, 0.82, p3);
+    scale = lerp(0.96, 0.82, p3);
     rotateDeg = lerp(-8, 12, p3) + wave * 4;
   } else if (progress < 0.85) {
     xVw = lerp(-14, 52, p4Exit);
@@ -141,24 +156,20 @@ function computeFlightPose(
   } else {
     xVw = lerp(-20, 0, p5Enter);
     yVh = lerp(-14, -26, p5Enter);
-    scale = lerp(0.68, 0.54, p5Enter);
+    scale = lerp(0.68, 0.52, p5Enter);
     rotateDeg = lerp(10, 0, p5Enter);
-    opacity = p5Enter * 0.94;
+    opacity = p5Enter * 0.92;
   }
 
   const unfurl = smoothstep(0.0, 0.14, progress);
   const glideBeat = reducedMotion ? 0 : Math.sin(progress * Math.PI * 14);
-  const bankX = reducedMotion ? 0 : pointerX * 14;
-  const bankY = reducedMotion ? 0 : pointerY * 9;
-  const bankTilt = reducedMotion ? 0 : pointerX * 5;
-
   return {
     xVw,
     yVh,
-    bankX,
-    bankY,
+    bankX: reducedMotion ? 0 : pointerX * 14,
+    bankY: reducedMotion ? 0 : pointerY * 9,
     scale,
-    rotateDeg: rotateDeg + bankTilt,
+    rotateDeg: rotateDeg + (reducedMotion ? 0 : pointerX * 5),
     opacity,
     leftWingAngle: lerp(-28, 0, unfurl) + glideBeat * 7,
     rightWingAngle: lerp(28, 0, unfurl) - glideBeat * 7,
@@ -167,10 +178,12 @@ function computeFlightPose(
 }
 
 /**
- * V4.3 Photorealistic White Egret Spatial Guide (TCH_EGRET_01_PHOTO.glb):
- * - Loads the Meshopt-compressed 29,416-triangle rigged Hyper3D White Egret with
- *   5 validated animation clips (Idle, Takeoff, Flight, Glide, Landing).
- * - Automatic SVG fallback when WebGL is unavailable or prefers-reduced-motion is enabled.
+ * V4.3.1 Living Egret Runtime (TCH_EGRET_01_4INF.glb):
+ * - Single unified requestAnimationFrame loop (zero duplicate loops).
+ * - AnimationMixer is the sole owner of skeletal animation (zero manual bone writes).
+ * - Separates skeletal animation from scene position/scale/camera choreography.
+ * - Deterministic scroll-aware clip blending & reverse-scroll safe.
+ * - Handles WebGL context loss, off-screen/hidden pause, and full GPU disposal.
  */
 export const EgretGuide: FC<EgretGuideProps> = ({
   motionRef,
@@ -184,13 +197,140 @@ export const EgretGuide: FC<EgretGuideProps> = ({
 
   const [renderMode, setRenderMode] = useState<"svg" | "glb">("svg");
 
-  // 1. Probe /assets/3d/manifest.json & mount Three.js GLB renderer
   useEffect(() => {
-    if (reducedMotion || mode === "mobile") return;
     let cancelled = false;
-    let disposeThree: (() => void) | null = null;
+    let isPageVisible = typeof document !== "undefined" ? document.visibilityState !== "hidden" : true;
+    let isIntersecting = true;
+    let contextLost = false;
+    let rafId = 0;
 
+    // Three.js runtime handles (populated lazily when GLB loads)
+    type ThreeRuntime = {
+      renderer: import("three").WebGLRenderer;
+      scene: import("three").Scene;
+      camera: import("three").PerspectiveCamera;
+      mixer: import("three").AnimationMixer;
+      actions: Map<string, import("three").AnimationAction>;
+      currentClip: string;
+      lastTimeMs: number;
+      prevProgress: number;
+      dispose: () => void;
+    };
+    let threeRuntime: ThreeRuntime | null = null;
+
+    if (typeof window !== "undefined") {
+      window.__TCH_EGRET_TELEMETRY__ = {
+        renderer: "svg",
+        glbUrl: null,
+        glbLoadMs: null,
+        clips: [],
+        activeClip: null,
+        contextLost: false,
+        frameSamplesMs: [],
+      };
+    }
+
+    const onVisibilityChange = () => {
+      isPageVisible = document.visibilityState !== "hidden";
+      if (threeRuntime && isPageVisible) {
+        threeRuntime.lastTimeMs = performance.now();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined" && wrapperRef.current) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          isIntersecting = entries[0]?.isIntersecting ?? true;
+        },
+        { rootMargin: "200px" },
+      );
+      observer.observe(wrapperRef.current);
+    }
+
+    // Single unified 60fps loop driving wrapper choreography + Three.js render when visible
+    const tick = (nowMs: number) => {
+      if (cancelled) return;
+
+      const el = wrapperRef.current;
+      const { progress, pointerX, pointerY } = motionRef.current;
+      const pose = computeFlightPose(progress, pointerX, pointerY, mode, reducedMotion);
+
+      if (el) {
+        el.style.opacity = pose.opacity.toFixed(3);
+        el.style.transform = `translate3d(calc(-50% + ${pose.xVw.toFixed(2)}vw + ${pose.bankX.toFixed(1)}px), calc(-50% + ${pose.yVh.toFixed(2)}vh + ${pose.bankY.toFixed(1)}px), 0) scale(${pose.scale.toFixed(3)}) rotate(${pose.rotateDeg.toFixed(1)}deg)`;
+
+        if (!threeRuntime) {
+          if (leftWingRef.current) {
+            leftWingRef.current.style.transform = `rotate(${pose.leftWingAngle.toFixed(1)}deg) scaleX(${pose.wingSpanScale.toFixed(3)})`;
+          }
+          if (rightWingRef.current) {
+            rightWingRef.current.style.transform = `rotate(${pose.rightWingAngle.toFixed(1)}deg) scaleX(${pose.wingSpanScale.toFixed(3)})`;
+          }
+        }
+      }
+
+      if (threeRuntime && isPageVisible && isIntersecting && !contextLost && pose.opacity > 0.01) {
+        const dtMs = Math.max(0, Math.min(nowMs - threeRuntime.lastTimeMs, 50));
+        threeRuntime.lastTimeMs = nowMs;
+
+        // Deterministic scroll-driven clip selection & reverse-scroll safe blending
+        const desiredClip = getTargetClipName(progress, mode);
+        if (desiredClip !== threeRuntime.currentClip && threeRuntime.actions.has(desiredClip)) {
+          const nextAction = threeRuntime.actions.get(desiredClip)!;
+          const prevAction = threeRuntime.currentClip ? threeRuntime.actions.get(threeRuntime.currentClip) : undefined;
+          const isReverse = progress < threeRuntime.prevProgress;
+          const fadeSec = isReverse ? 0.3 : 0.42;
+
+          nextAction.enabled = true;
+          nextAction.setEffectiveTimeScale(1);
+          nextAction.setEffectiveWeight(1);
+          nextAction.reset();
+          if (prevAction && prevAction !== nextAction) {
+            prevAction.crossFadeTo(nextAction, fadeSec, false);
+          }
+          nextAction.play();
+          threeRuntime.currentClip = desiredClip;
+          if (window.__TCH_EGRET_TELEMETRY__) {
+            window.__TCH_EGRET_TELEMETRY__.activeClip = desiredClip;
+          }
+        }
+        threeRuntime.prevProgress = progress;
+
+        // Sole owner of skeletal animation
+        threeRuntime.mixer.update(dtMs / 1000);
+
+        // Separate camera choreography
+        const flightBlend = smoothstep(0.04, 0.3, progress);
+        const camX = lerp(0.95, 1.35, flightBlend) + pointerX * 0.24;
+        const camY = lerp(0.55, 0.95, flightBlend) - pointerY * 0.15;
+        const camZ = lerp(2.15, -1.85, flightBlend);
+        threeRuntime.camera.position.set(camX, camY, camZ);
+        threeRuntime.camera.lookAt(0, 0.02, 0);
+
+        const renderStart = performance.now();
+        threeRuntime.renderer.render(threeRuntime.scene, threeRuntime.camera);
+        const renderElapsed = performance.now() - renderStart;
+
+        if (window.__TCH_EGRET_TELEMETRY__ && window.__TCH_EGRET_TELEMETRY__.frameSamplesMs.length < 180) {
+          window.__TCH_EGRET_TELEMETRY__.frameSamplesMs.push(Number(renderElapsed.toFixed(2)));
+        }
+      } else if (threeRuntime) {
+        threeRuntime.lastTimeMs = nowMs;
+      }
+
+      if (!reducedMotion) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    // Start single loop immediately (runs SVG choreography while GLB lazy-loads)
+    tick(performance.now());
+
+    // Lazy-load Three.js + GLB on desktop when motion is allowed
     async function initThreeIfGlbReady() {
+      if (reducedMotion || mode === "mobile") return;
       try {
         const res = await fetch("/assets/3d/manifest.json", { cache: "no-store" });
         if (!res.ok) return;
@@ -200,10 +340,15 @@ export const EgretGuide: FC<EgretGuideProps> = ({
         const host = canvasHostRef.current;
         if (!host) return;
 
+        // Verify WebGL availability before loading heavy Three.js chunks
+        const probeCanvas = document.createElement("canvas");
+        const probeCtx = probeCanvas.getContext("webgl2") || probeCanvas.getContext("webgl");
+        if (!probeCtx) return;
+
+        const t0 = performance.now();
         const THREE = await import("three");
         const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
         const { MeshoptDecoder } = await import("three/examples/jsm/libs/meshopt_decoder.module.js");
-
         if (cancelled) return;
 
         const W = 440;
@@ -214,6 +359,26 @@ export const EgretGuide: FC<EgretGuideProps> = ({
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.08;
+
+        const onContextLost = (e: Event) => {
+          e.preventDefault();
+          contextLost = true;
+          if (window.__TCH_EGRET_TELEMETRY__) {
+            window.__TCH_EGRET_TELEMETRY__.contextLost = true;
+            window.__TCH_EGRET_TELEMETRY__.renderer = "svg";
+          }
+          setRenderMode("svg");
+        };
+        const onContextRestored = () => {
+          contextLost = false;
+          if (window.__TCH_EGRET_TELEMETRY__) {
+            window.__TCH_EGRET_TELEMETRY__.contextLost = false;
+            window.__TCH_EGRET_TELEMETRY__.renderer = "glb";
+          }
+          setRenderMode("glb");
+        };
+        renderer.domElement.addEventListener("webglcontextlost", onContextLost, false);
+        renderer.domElement.addEventListener("webglcontextrestored", onContextRestored, false);
 
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(34, W / H, 0.05, 50);
@@ -235,7 +400,6 @@ export const EgretGuide: FC<EgretGuideProps> = ({
         }
 
         const model = gltf.scene;
-        // Auto-center and normalize scale for consistent framing
         const box = new THREE.Box3().setFromObject(model);
         const size = box.getSize(new THREE.Vector3());
         const center = box.getCenter(new THREE.Vector3());
@@ -249,93 +413,80 @@ export const EgretGuide: FC<EgretGuideProps> = ({
         scene.add(pivot);
 
         const mixer = new THREE.AnimationMixer(model);
-        const actions = new Map<string, ReturnType<typeof mixer.clipAction>>();
+        const actions = new Map<string, import("three").AnimationAction>();
         for (const clip of gltf.animations) {
           actions.set(clip.name, mixer.clipAction(clip));
         }
 
-        let currentClip = "";
-        const clock = new THREE.Clock();
+        const initialClip = getTargetClipName(motionRef.current.progress, mode);
+        const initialAction = actions.get(initialClip);
+        if (initialAction) {
+          initialAction.reset().play();
+        }
 
         host.innerHTML = "";
         host.appendChild(renderer.domElement);
-        setRenderMode("glb");
 
-        let raf = 0;
-        const tick = () => {
-          if (cancelled) return;
-          const dt = Math.min(clock.getDelta(), 0.05);
-          const { progress, pointerX, pointerY } = motionRef.current;
+        const loadMs = Number((performance.now() - t0).toFixed(1));
+        if (window.__TCH_EGRET_TELEMETRY__) {
+          window.__TCH_EGRET_TELEMETRY__.renderer = "glb";
+          window.__TCH_EGRET_TELEMETRY__.glbUrl = manifest.url;
+          window.__TCH_EGRET_TELEMETRY__.glbLoadMs = loadMs;
+          window.__TCH_EGRET_TELEMETRY__.clips = gltf.animations.map((c) => c.name);
+          window.__TCH_EGRET_TELEMETRY__.activeClip = initialClip;
+        }
 
-          const desiredClip = getTargetClipName(progress, mode);
-          if (desiredClip !== currentClip && actions.has(desiredClip)) {
-            const nextAction = actions.get(desiredClip)!;
-            const prevAction = currentClip ? actions.get(currentClip) : undefined;
-            nextAction.reset().fadeIn(0.38).play();
-            if (prevAction && prevAction !== nextAction) prevAction.fadeOut(0.38);
-            currentClip = desiredClip;
-          }
-
-          mixer.update(dt);
-
-          // Cinematic 3D camera shift: graceful 3/4 standing -> soaring rear-3/4 flight
-          const flightBlend = smoothstep(0.04, 0.3, progress);
-          const camX = lerp(0.95, 1.35, flightBlend) + pointerX * 0.25;
-          const camY = lerp(0.55, 0.95, flightBlend) - pointerY * 0.16;
-          const camZ = lerp(2.15, -1.85, flightBlend);
-          camera.position.set(camX, camY, camZ);
-          camera.lookAt(0, 0.02, 0);
-
-          renderer.render(scene, camera);
-          raf = window.requestAnimationFrame(tick);
-        };
-        raf = window.requestAnimationFrame(tick);
-
-        disposeThree = () => {
-          window.cancelAnimationFrame(raf);
+        const dispose = () => {
+          renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
+          renderer.domElement.removeEventListener("webglcontextrestored", onContextRestored);
           mixer.stopAllAction();
+          mixer.uncacheRoot(model);
+          scene.traverse((obj) => {
+            const mesh = obj as import("three").Mesh;
+            if (mesh.geometry) mesh.geometry.dispose();
+            const mats = Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : [];
+            for (const mat of mats) {
+              const std = mat as import("three").MeshStandardMaterial;
+              std.map?.dispose();
+              std.normalMap?.dispose();
+              std.roughnessMap?.dispose();
+              std.metalnessMap?.dispose();
+              std.aoMap?.dispose();
+              mat.dispose();
+            }
+          });
           renderer.dispose();
           if (host) host.innerHTML = "";
         };
+
+        threeRuntime = {
+          renderer,
+          scene,
+          camera,
+          mixer,
+          actions,
+          currentClip: initialClip,
+          lastTimeMs: performance.now(),
+          prevProgress: motionRef.current.progress,
+          dispose,
+        };
+        setRenderMode("glb");
       } catch {
         if (!cancelled) setRenderMode("svg");
       }
     }
 
     void initThreeIfGlbReady();
+
     return () => {
       cancelled = true;
-      if (disposeThree) disposeThree();
-    };
-  }, [mode, motionRef, reducedMotion]);
-
-  // 2. Imperative 60fps transform loop driven purely by motionRef (ZERO React re-renders)
-  useEffect(() => {
-    let rafId = 0;
-    const updateFrame = () => {
-      const el = wrapperRef.current;
-      if (el) {
-        const { progress, pointerX, pointerY } = motionRef.current;
-        const pose = computeFlightPose(progress, pointerX, pointerY, mode, reducedMotion);
-
-        el.style.opacity = pose.opacity.toFixed(3);
-        el.style.transform = `translate3d(calc(-50% + ${pose.xVw.toFixed(2)}vw + ${pose.bankX.toFixed(1)}px), calc(-50% + ${pose.yVh.toFixed(2)}vh + ${pose.bankY.toFixed(1)}px), 0) scale(${pose.scale.toFixed(3)}) rotate(${pose.rotateDeg.toFixed(1)}deg)`;
-
-        if (leftWingRef.current) {
-          leftWingRef.current.style.transform = `rotate(${pose.leftWingAngle.toFixed(1)}deg) scaleX(${pose.wingSpanScale.toFixed(3)})`;
-        }
-        if (rightWingRef.current) {
-          rightWingRef.current.style.transform = `rotate(${pose.rightWingAngle.toFixed(1)}deg) scaleX(${pose.wingSpanScale.toFixed(3)})`;
-        }
-      }
-      if (!reducedMotion) {
-        rafId = window.requestAnimationFrame(updateFrame);
-      }
-    };
-
-    updateFrame();
-    return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      if (observer) observer.disconnect();
+      if (threeRuntime) {
+        threeRuntime.dispose();
+        threeRuntime = null;
+      }
     };
   }, [mode, motionRef, reducedMotion]);
 
@@ -354,7 +505,7 @@ export const EgretGuide: FC<EgretGuideProps> = ({
         willChange: "transform, opacity",
       }}
     >
-      {/* Three.js WebGL Host (Photorealistic TCH_EGRET_01_PHOTO.glb) */}
+      {/* Three.js WebGL Host (Normalized 4-Influence TCH_EGRET_01_4INF.glb) */}
       <div
         ref={canvasHostRef}
         style={{

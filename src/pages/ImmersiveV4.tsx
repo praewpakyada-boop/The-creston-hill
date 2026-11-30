@@ -278,12 +278,13 @@ export default function ImmersiveV4() {
       lakeRef.current.style.transform = `translate3d(${(pointerX * -18).toFixed(1)}px, ${(pointerY * -12).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
     }
 
-    // Discrete state transitions only
+    // Discrete state transitions only (+ gentle acoustic chapter chime when sound is ON)
     const nextChapter: 1 | 2 | 3 | 4 | 5 =
       progress < 0.19 ? 1 : progress < 0.36 ? 2 : progress < 0.72 ? 3 : progress < 0.87 ? 4 : 5;
     if (nextChapter !== chapterRef.current) {
       chapterRef.current = nextChapter;
       setActiveChapter(nextChapter);
+      soundRef.current?.playChapterChime();
     }
 
     const act3Local = clamp01((progress - 0.36) / (0.70 - 0.36));

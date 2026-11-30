@@ -33,11 +33,11 @@
   pointer-events: auto;
 }
 
-/* Desktop 580vh Native-Scroll Track */
+/* Desktop 760vh Slower Meditative Native-Scroll Track */
 .desktopTrack {
   position: relative;
   width: 100%;
-  height: 580vh;
+  height: 760vh;
   background-color: var(--ci-pearl-ivory);
 }
 

@@ -133,7 +133,7 @@ function LocaleSite({ lang }) {
             </Suspense>
           </ErrorBoundary>
         </main>
-        <Footer />
+        {!isImmersiveRoute && <Footer />}
         <VisualEditFloatingBar />
       </HeaderToneProvider>
     </LanguageProvider>
