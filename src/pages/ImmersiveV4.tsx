@@ -657,40 +657,6 @@ export default function ImmersiveV4() {
                   ↓
                 </span>
               </div>
-
-              {/* Floating Bottom-Right Editorial Aside */}
-              <aside className={styles.act01Aside}>
-                <p
-                  className={`mb-3 text-[#4A3B34] ${
-                    isThai
-                      ? "font-thai text-[21px] font-normal leading-[1.4] tracking-normal"
-                      : "font-display text-[clamp(22px,1.9vw,28px)] font-medium leading-[1.2]"
-                  }`}
-                >
-                  {isThai ? (
-                    <>
-                      ภูมิทัศน์กำหนด
-                      <br />
-                      จังหวะแห่งการอยู่อาศัย
-                    </>
-                  ) : (
-                    <>
-                      The landscape
-                      <br />
-                      sets the rhythm.
-                    </>
-                  )}
-                </p>
-                <a
-                  href={to("/collections/land")}
-                  onClick={navigateWithMist(to("/collections/land"))}
-                  className={`border-b border-[#4A3B34]/40 pb-0.5 text-[#4A3B34] transition-colors hover:border-[#5D4B43] hover:text-[#5D4B43] ${
-                    isThai ? "font-thai text-[15px]" : "font-display text-[17px]"
-                  }`}
-                >
-                  {isThai ? "สำรวจที่ดินในหุบเขา" : "Discover the land."}
-                </a>
-              </aside>
             </div>
           </section>
 
