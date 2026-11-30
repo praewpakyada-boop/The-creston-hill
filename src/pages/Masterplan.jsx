@@ -8,6 +8,7 @@ import { ImageReveal, Reveal } from "@/components/motion";
 import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import { IMG } from "@/data/estate";
 
+const MASTERPLAN_HERO_VIDEO = "/media/masterplan-hero.mp4";
 const MASTERPLAN_HERO_POSTER = IMG.lakeside;
 
 export default function Masterplan() {
@@ -42,9 +43,11 @@ export default function Masterplan() {
       {/* Unified Restored Full-Bleed Hero + Descriptor Strip matching all sibling editorial chapters */}
       <FullBleedPhotoHero
         slotId="masterplan.hero"
+        video={MASTERPLAN_HERO_VIDEO}
+        poster={MASTERPLAN_HERO_POSTER}
         image={MASTERPLAN_HERO_POSTER}
         alt={m.aerial.alt}
-        objectPosition="50% 45%"
+        objectPosition="50% 50%"
         eyebrow={m.hero.eyebrow}
         lines={m.hero.lines}
         lead={m.hero.lead}
