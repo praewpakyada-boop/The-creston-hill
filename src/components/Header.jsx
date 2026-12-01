@@ -7,7 +7,7 @@ import MenuOverlay from "@/components/MenuOverlay";
 import { PRIMARY_NAV } from "@/data/nav";
 
 const LEFT_NAV = PRIMARY_NAV.slice(0, 4);
-const RIGHT_NAV = PRIMARY_NAV.slice(4, 8);
+const RIGHT_NAV = PRIMARY_NAV.slice(4, 7);
 
 // Canonical Nine Architectural Neutrals foreground tokens
 const INK_LIGHT_HEX = "#F7F2EA"; // Pearl Ivory
@@ -487,6 +487,12 @@ export default function Header() {
                     : "ENQUIRY"
                   : t.nav[item.key]}
             </span>
+            {item.key === "enquiry" && !isActive && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 -bottom-[4px] h-px bg-current opacity-45"
+              />
+            )}
             {isActive && activeUnderline}
           </>
         )}
