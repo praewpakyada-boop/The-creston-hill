@@ -47,10 +47,15 @@ export default function HomeHero() {
   const loopTimerRef = useRef(null);
 
   const [allowVideo, setAllowVideo] = useState(() => detectShouldUseVideo());
+  const [videoFailed, setVideoFailed] = useState(false);
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(true);
   const [posterOpaque, setPosterOpaque] = useState(true);
   const [posterDurationMs, setPosterDurationMs] = useState(FADE_OUT_MS);
+
+  useEffect(() => {
+    setVideoFailed(false);
+  }, [heroMedia.src]);
 
   useEffect(() => {
     const update = () => {
@@ -146,7 +151,7 @@ export default function HomeHero() {
       data-testid="home-hero"
     >
       {/* Full-Frame Valley Film — Opens Immediately at 100vw x 100vh (Zero Minimization) */}
-      {allowVideo && heroIsVideo && (
+      {allowVideo && heroIsVideo && !videoFailed && (
         <video
           key={heroMedia.src}
           ref={videoRef}
@@ -161,6 +166,10 @@ export default function HomeHero() {
           onPlaying={handleVideoReady}
           onTimeUpdate={handleTimeUpdate}
           onEnded={triggerSeamlessRestart}
+          onError={() => {
+            setVideoFailed(true);
+            setPosterOpaque(true);
+          }}
           aria-hidden="true"
           data-testid="hero-ambient-video"
           style={heroMediaStyle}
@@ -183,7 +192,7 @@ export default function HomeHero() {
           data-testid="hero-poster-overlay"
           style={{
             ...heroMediaStyle,
-            opacity: allowVideo && heroIsVideo ? (posterOpaque ? 1 : 0) : 1,
+            opacity: allowVideo && heroIsVideo && !videoFailed ? (posterOpaque ? 1 : 0) : 1,
             transitionProperty: "opacity",
             transitionDuration: `${posterDurationMs}ms`,
             transitionTimingFunction: "ease-in-out",
@@ -210,8 +219,8 @@ export default function HomeHero() {
             <Link
               to={to("/enquiry")}
               data-testid="home-hero-primary"
-              className={`border-b border-[#F7F2EA]/75 pb-1 font-editorial-sans text-[11px] font-medium text-[#F7F2EA] transition-colors hover:border-[#F7F2EA] ${
-                isThai ? "font-thai text-[14px] tracking-normal" : "uppercase tracking-[0.2em]"
+              className={`inline-flex min-h-11 items-center border-b border-[#F7F2EA]/75 font-editorial-sans font-medium text-[#F7F2EA] transition-colors duration-200 hover:border-[#F7F2EA] ${
+                isThai ? "font-thai text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.2em]"
               }`}
             >
               {isThai ? "สอบถามข้อมูล →" : "ENQUIRE →"}
@@ -222,12 +231,12 @@ export default function HomeHero() {
             <a
               href="#vision"
               aria-label={isThai ? "เลื่อนลงเพื่อดูเนื้อหา" : "Scroll to explore"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F7F2EA]/45 bg-[#4A3B34]/35 text-[#F7F2EA] backdrop-blur-[8px] transition-colors duration-200 hover:bg-[#F7F2EA] hover:text-[#4A3B34]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#F7F2EA]/45 bg-[#4A3B34]/35 text-[#F7F2EA] backdrop-blur-[8px] transition-colors duration-200 hover:bg-[#F7F2EA] hover:text-[#4A3B34]"
             >
               <ArrowDown className="h-4 w-4" strokeWidth={1.4} aria-hidden="true" />
             </a>
 
-            {allowVideo && heroIsVideo && (
+            {allowVideo && heroIsVideo && !videoFailed && (
               <div
                 role="group"
                 aria-label={isThai ? "ควบคุมวิดีโอ" : "Video controls"}

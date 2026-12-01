@@ -28,6 +28,7 @@ import {
   ShieldCheck,
   Smartphone,
   Table2,
+  Tablet,
   Trash2,
   Type,
   Upload,
@@ -2256,8 +2257,21 @@ export default function SiteEditor() {
                     ? "border-[#4A3B34] bg-[#4A3B34] text-[#F7F2EA]"
                     : "border-[#D8D0C5] bg-[#F7F2EA] text-[#4A3B34]"
                 }`}
+                title="Desktop viewport (100%)"
               >
                 <Monitor className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewport("tablet")}
+                className={`inline-flex h-7 items-center gap-1 border px-2 text-[11px] ${
+                  viewport === "tablet"
+                    ? "border-[#4A3B34] bg-[#4A3B34] text-[#F7F2EA]"
+                    : "border-[#D8D0C5] bg-[#F7F2EA] text-[#4A3B34]"
+                }`}
+                title="Tablet viewport (768px)"
+              >
+                <Tablet className="h-3.5 w-3.5" />
               </button>
               <button
                 type="button"
@@ -2267,6 +2281,7 @@ export default function SiteEditor() {
                     ? "border-[#4A3B34] bg-[#4A3B34] text-[#F7F2EA]"
                     : "border-[#D8D0C5] bg-[#F7F2EA] text-[#4A3B34]"
                 }`}
+                title="Mobile viewport (390px)"
               >
                 <Smartphone className="h-3.5 w-3.5" />
               </button>
@@ -2284,7 +2299,11 @@ export default function SiteEditor() {
           <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto p-3">
             <div
               className={`h-full overflow-hidden border border-[#D8D0C5] bg-white shadow-lg transition-all duration-300 ${
-                viewport === "mobile" ? "w-[390px] max-w-full" : "w-full"
+                viewport === "mobile"
+                  ? "w-[390px] max-w-full"
+                  : viewport === "tablet"
+                    ? "w-[768px] max-w-full"
+                    : "w-full"
               }`}
             >
               <iframe

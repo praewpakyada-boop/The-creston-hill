@@ -6,9 +6,11 @@ import { PrimaryLogo } from "@/components/Logo";
 import MenuOverlay from "@/components/MenuOverlay";
 import { PRIMARY_NAV } from "@/data/nav";
 
-const DESKTOP_NAV = PRIMARY_NAV.filter((item) => item.key !== "journal" && item.key !== "enquiry");
-const LEFT_NAV = DESKTOP_NAV.slice(0, 4);
-const RIGHT_NAV = DESKTOP_NAV.slice(4, 6);
+const DESKTOP_NAV = PRIMARY_NAV.filter(({ key }) =>
+  ["home", "legacy", "philosophy", "masterplan", "collections", "lifestyles", "location"].includes(key),
+);
+const LEFT_NAV = DESKTOP_NAV.slice(0, 3);
+const RIGHT_NAV = DESKTOP_NAV.slice(3, 6);
 
 // Canonical Nine Architectural Neutrals foreground tokens
 const INK_LIGHT_HEX = "#F7F2EA"; // Pearl Ivory
@@ -314,8 +316,8 @@ export default function Header() {
 
   const evaluateAdaptiveTones = useCallback(() => {
     if (typeof window === "undefined" || typeof document === "undefined") return;
-    // Scroll-away header sits at y = 0..76px; skip re-probing when scrolled out of view.
-    if (window.scrollY > 120) return;
+    // Scroll-away header sits at y = 0..76px; skip re-probing when scrolled out of view or tab is hidden.
+    if (document.hidden || window.scrollY > 120) return;
     const cur = decisionsRef.current;
     let changed = false;
     const next = { ...cur };
@@ -410,107 +412,103 @@ export default function Header() {
     />
   );
 
+  const renderDesktopNavItem = (item) =>
+    item.key === "collections" ? (
+      <div key={item.key} className="group relative flex items-end">
+        <NavLink
+          ref={registerItem(item.key)}
+          to={to(item.path)}
+          style={{ color: inkFor(item.key) }}
+          className={`creston-header-link creston-header-focus inline-flex flex-row items-center gap-1 whitespace-nowrap transition-colors duration-200 ${linkLangClass}`}
+          data-testid={`header-${item.key}-link`}
+          data-fg-tone={toneOf(item.key)}
+          data-fg-contrast={contrastOf(item.key)}
+        >
+          {({ isActive }) => (
+            <>
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                <span>{t.nav[item.key]}</span>
+                <svg
+                  width="8"
+                  height="5"
+                  viewBox="0 0 9 6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.25"
+                  aria-hidden="true"
+                  className="shrink-0 opacity-75 transition-transform duration-200 group-hover:rotate-180"
+                >
+                  <path d="M1 1.25L4.5 4.75L8 1.25" />
+                </svg>
+              </span>
+              {isActive && activeUnderline}
+            </>
+          )}
+        </NavLink>
+        <div className="pointer-events-none invisible absolute left-0 top-full z-40 pt-3 opacity-0 transition-all duration-200 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
+          <ul className="min-w-[190px] border border-[#D8D0C5] bg-[#F7F2EA] py-2 text-left text-[#4A3B34] shadow-[0_16px_36px_-16px_rgba(74,59,52,0.22)]">
+            {[
+              { path: "/collections/creston-i", label: "Creston I" },
+              { path: "/collections/creston-ii", label: "Creston II" },
+              { path: "/collections/creston-iii", label: "Creston III" },
+              { path: "/collections/creston-iv", label: "Creston IV" },
+            ].map((sub) => (
+              <li key={sub.path}>
+                <Link
+                  to={to(sub.path)}
+                  className={`block px-5 py-2.5 font-editorial-sans text-[#4A3B34] transition-colors duration-150 hover:bg-[#EFE7DC] ${
+                    isThai ? "text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.16em]"
+                  }`}
+                >
+                  {sub.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ) : (
+      <NavLink
+        key={item.key}
+        ref={registerItem(item.key)}
+        to={to(item.path)}
+        end={item.path === "/"}
+        style={{ color: inkFor(item.key) }}
+        className={`creston-header-link creston-header-focus transition-colors duration-200 ${linkLangClass}`}
+        data-testid={`header-${item.key}-link`}
+        data-fg-tone={toneOf(item.key)}
+        data-fg-contrast={contrastOf(item.key)}
+      >
+        {({ isActive }) => (
+          <>
+            <span>
+              {item.key === "lifestyles" && !isThai ? "Life & Gallery" : t.nav[item.key]}
+            </span>
+            {isActive && activeUnderline}
+          </>
+        )}
+      </NavLink>
+    );
+
   return (
     <>
       <header
         ref={headerRef}
         className="creston-header"
         style={headerStyle}
-        onFocusCapture={() => {
-          if (typeof window !== "undefined" && window.scrollY > 16) {
-            window.scrollTo({ top: 0, behavior: "instant" });
-          }
-        }}
         data-testid="site-header"
         data-header-mode="transparent-per-element"
         data-header-behavior="transparent-scroll-away"
         data-header-fg={toneOf("brand")}
       >
         <div className="creston-header-inner">
-          {/* Column 1: Left Primary Nav — Per-Element Adaptive Foreground */}
+          {/* Column 1: Left Primary Nav (3 balanced items) */}
           <div className="flex w-full min-w-0 items-end justify-end max-[1099px]:hidden">
             <nav
               aria-label="Primary"
               className={`creston-header-nav creston-header-nav--left ${navLangClass}`}
             >
-              {LEFT_NAV.map((item) =>
-                item.key === "collections" ? (
-                  <div key={item.key} className="group relative flex items-end">
-                    <NavLink
-                      ref={registerItem(item.key)}
-                      to={to(item.path)}
-                      style={{ color: inkFor(item.key) }}
-                      className={`creston-header-link creston-header-focus inline-flex flex-row items-center gap-1 whitespace-nowrap transition-colors duration-300 ${linkLangClass}`}
-                      data-testid={`header-${item.key}-link`}
-                      data-fg-tone={toneOf(item.key)}
-                      data-fg-contrast={contrastOf(item.key)}
-                    >
-                      {({ isActive }) => (
-                        <>
-                          <span className="inline-flex items-center gap-1 whitespace-nowrap">
-                            <span>{t.nav[item.key]}</span>
-                            <svg
-                              width="8"
-                              height="5"
-                              viewBox="0 0 9 6"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.25"
-                              aria-hidden="true"
-                              className="shrink-0 opacity-75 transition-transform duration-200 group-hover:rotate-180"
-                            >
-                              <path d="M1 1.25L4.5 4.75L8 1.25" />
-                            </svg>
-                          </span>
-                          {isActive && activeUnderline}
-                        </>
-                      )}
-                    </NavLink>
-                    <div className="pointer-events-none invisible absolute left-0 top-full z-40 pt-3 opacity-0 transition-all duration-200 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
-                      <ul className="min-w-[190px] border border-[#D8D0C5] bg-[#F7F2EA] py-2 text-left text-[#4A3B34] shadow-[0_16px_36px_-16px_rgba(74,59,52,0.22)]">
-                        {[
-                          { path: "/collections/creston-i", label: "Creston I" },
-                          { path: "/collections/creston-ii", label: "Creston II" },
-                          { path: "/collections/creston-iii", label: "Creston III" },
-                          { path: "/collections/creston-iv", label: "Creston IV" },
-                        ].map((sub) => (
-                          <li key={sub.path}>
-                            <Link
-                              to={to(sub.path)}
-                              className={`block px-5 py-2.5 font-editorial-sans text-[#4A3B34] transition-colors duration-150 hover:bg-[#EFE7DC] ${
-                                isThai ? "text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.16em]"
-                              }`}
-                            >
-                              {sub.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                ) : (
-                  <NavLink
-                    key={item.key}
-                    ref={registerItem(item.key)}
-                    to={to(item.path)}
-                    end={item.path === "/"}
-                    style={{ color: inkFor(item.key) }}
-                    className={`creston-header-link creston-header-focus transition-colors duration-300 ${linkLangClass}`}
-                    data-testid={`header-${item.key}-link`}
-                    data-fg-tone={toneOf(item.key)}
-                    data-fg-contrast={contrastOf(item.key)}
-                  >
-                    {({ isActive }) => (
-                      <>
-                        <span>
-                          {item.key === "lifestyles" && !isThai ? "Life & Gallery" : t.nav[item.key]}
-                        </span>
-                        {isActive && activeUnderline}
-                      </>
-                    )}
-                  </NavLink>
-                ),
-              )}
+              {LEFT_NAV.map(renderDesktopNavItem)}
             </nav>
           </div>
 
@@ -531,31 +529,13 @@ export default function Header() {
             />
           </Link>
 
-          {/* Column 3: Right Secondary Nav | Mobile Hamburger — Per-Element Adaptive Foreground */}
+          {/* Column 3: Right Secondary Nav (3 balanced items) | Mobile Hamburger */}
           <div className="flex w-full min-w-0 items-end justify-start max-[1099px]:w-auto max-[1099px]:items-center max-[1099px]:justify-end">
             <nav
               aria-label="Secondary"
               className={`creston-header-nav creston-header-nav--right ${navLangClass}`}
             >
-              {RIGHT_NAV.map((item) => (
-                <NavLink
-                  key={item.key}
-                  ref={registerItem(item.key)}
-                  to={to(item.path)}
-                  style={{ color: inkFor(item.key) }}
-                  className={`creston-header-link creston-header-focus transition-colors duration-300 ${linkLangClass}`}
-                  data-testid={`header-${item.key}-link`}
-                  data-fg-tone={toneOf(item.key)}
-                  data-fg-contrast={contrastOf(item.key)}
-                >
-                  {({ isActive }) => (
-                    <>
-                      <span>{t.nav[item.key]}</span>
-                      {isActive && activeUnderline}
-                    </>
-                  )}
-                </NavLink>
-              ))}
+              {RIGHT_NAV.map(renderDesktopNavItem)}
             </nav>
 
             <button

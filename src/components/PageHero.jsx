@@ -118,7 +118,7 @@ function ImagePageHero({ eyebrow, lines, lead, image, video, caption, children, 
   return (
     <section
       ref={ref}
-      className={`relative flex items-end overflow-clip bg-walnut ${height === "full" ? "h-[100svh] min-h-[600px] lg:h-screen" : "h-[100svh] min-h-[600px] lg:h-screen"}`}
+      className={`relative flex items-end overflow-clip bg-walnut ${height === "full" ? "min-h-[100svh]" : "min-h-[72svh] lg:min-h-[82svh]"}`}
       data-testid={testid}
     >
       <motion.div style={{ y }} className="absolute inset-0 will-change-transform">

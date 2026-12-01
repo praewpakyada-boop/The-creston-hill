@@ -116,7 +116,7 @@ export function FullBleedPhotoHero({
   lead,
   primaryCta = null, // { label, to?, href?, onClick?, variant?: 'solid' | 'outline' }
   secondaryCta = null,
-  minHeight = "h-[100svh] min-h-[600px] lg:h-screen",
+  minHeight = "min-h-[100svh]",
   headerTone = "light",
   testid = "restored-hero",
 }) {
@@ -132,8 +132,8 @@ export function FullBleedPhotoHero({
     offset: ["start start", "end start"],
   });
 
-  const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
-  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+  const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "4%"]);
+  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.03]);
   const copyY = useTransform(scrollYProgress, [0, 1], [0, -34]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.22]);
 
