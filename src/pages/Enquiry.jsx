@@ -90,9 +90,9 @@ export default function Enquiry() {
       <section className="bg-[#F7F2EA] py-20 md:py-28 lg:py-32" data-testid="contact-enquiry" data-motion-exclude="true">
         <div className="container-x">
           <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-20">
-            {/* Left Column: Framed Architectural Timber Plaque + Get in touch + Direct Contact */}
+            {/* Left Column: Frameless Architectural Timber Plaque + Get in touch + Direct Contact */}
             <Reveal className="text-left lg:col-span-5" data-testid="contact-details-column">
-              <figure className="mb-10 overflow-hidden border border-[#D8D0C5] bg-[#FBF8F3] p-2 shadow-[0_24px_56px_-30px_rgba(74,59,52,0.24)]">
+              <figure className="mb-10 overflow-hidden">
                 <div className="aspect-[16/10] w-full overflow-hidden bg-[#4A3B34]">
                   <Img
                     src="/assets/enquiry-timber-sign.jpg"

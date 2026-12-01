@@ -432,15 +432,6 @@ export default function SiteEditor() {
       const msg = e.data;
       if (!msg || typeof msg !== "object") return;
 
-      if (msg.type === "ch-editor:route-changed" && typeof msg.pathname === "string") {
-        const cleanPath = msg.pathname.replace(/^\/th(?=\/|$)/, "") || "/";
-        const matchedPage = EDITOR_PAGES.find((p) => p.route === cleanPath);
-        if (matchedPage) {
-          setPageId((curr) => (matchedPage.id !== curr ? matchedPage.id : curr));
-        }
-        return;
-      }
-
       if (msg.type === "ch-editor:select-slot" && msg.slotId) {
         const slot = MEDIA_SLOTS.find((s) => s.id === msg.slotId);
         if (slot) {
@@ -2206,18 +2197,18 @@ export default function SiteEditor() {
 
         {/* RIGHT PANE: Live Interactive Preview */}
         <section className="hidden min-h-0 flex-col bg-[#E5DDD2] lg:col-span-7 lg:flex">
-          <div className="flex shrink-0 items-center justify-between border-b border-[#D8D0C5] bg-[#EFE7DC] px-4 py-2">
-            <div className="flex items-center gap-2 font-mono text-[11px] text-[#625D58]">
-              <Film className="h-3.5 w-3.5 text-[#4A3B34]" />
-              <span className="font-semibold text-[#4A3B34]">{previewUrl}</span>
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#D8D0C5] bg-[#EFE7DC] px-4 py-2">
+            <div className="flex min-w-0 flex-1 items-center gap-2 font-mono text-[11px] text-[#625D58]">
+              <Film className="h-3.5 w-3.5 shrink-0 text-[#4A3B34]" />
+              <span className="truncate font-semibold text-[#4A3B34]">{previewUrl}</span>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex shrink-0 items-center gap-1.5">
               {/* Click-to-Edit Visual Mode Toggle */}
               <button
                 type="button"
                 onClick={() => setClickToEdit((v) => !v)}
-                className={`inline-flex h-7 items-center gap-1 border px-2.5 text-[10.5px] uppercase tracking-[0.1em] transition-colors ${
+                className={`inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap border px-2.5 text-[10.5px] uppercase tracking-[0.1em] transition-colors ${
                   clickToEdit
                     ? "border-[#4A3B34] bg-[#C4AD8A] font-semibold text-[#4A3B34]"
                     : "border-[#D8D0C5] bg-[#F7F2EA] text-[#625D58]"

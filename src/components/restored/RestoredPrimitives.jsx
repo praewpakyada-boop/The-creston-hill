@@ -212,18 +212,17 @@ export function FullBleedPhotoHero({
             ) : (
               <video
                 key={resolved.src}
+                src={resolved.src}
                 autoPlay={!reduce}
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload={resolved.src?.startsWith("blob:") ? "auto" : "metadata"}
                 poster={resolved.poster || undefined}
                 aria-label={resolved.alt || alt}
                 style={mediaStyle}
                 className="h-full w-full object-cover"
-              >
-                <source src={resolved.src} type={resolved.mime || "video/mp4"} />
-              </video>
+              />
             )
           ) : (
             <Img

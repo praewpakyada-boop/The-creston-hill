@@ -292,7 +292,7 @@ export default function Home({ preview = false }) {
               >
                 <Reveal delay={idx * 0.1}>
                   <figure className="group text-left">
-                    <div className="relative overflow-hidden border border-[#D8D0C5]/90 bg-[#F7F2EA] p-2 shadow-[0_24px_56px_-28px_rgba(74,59,52,0.24)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:border-[#C4AD8A] group-hover:shadow-[0_36px_72px_-26px_rgba(74,59,52,0.34)]">
+                    <div className="relative overflow-hidden transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5">
                       <ImageReveal delay={idx * 0.1} className="aspect-[3/4] bg-[#D8D0C5]">
                         <Img
                           src={item.src}
@@ -365,7 +365,7 @@ export default function Home({ preview = false }) {
                 <Reveal key={res.key} delay={i * 0.1}>
                   <Link
                     to={to(`/collections/${res.slug}`)}
-                    className="group block border border-[#D8D0C5]/80 bg-[#FBF8F3] p-3 text-left shadow-[0_20px_48px_-30px_rgba(74,59,52,0.18)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_34px_70px_-28px_rgba(74,59,52,0.3)]"
+                    className="group block text-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5"
                     data-testid={`home-reference-${res.slug}`}
                   >
                     <figure>
