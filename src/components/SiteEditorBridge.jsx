@@ -12,7 +12,12 @@ export default function SiteEditorBridge() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
-    const enabled = params.get("editorBridge") === "1";
+    let enabled = false;
+    try {
+      enabled = window.parent !== window && window.parent.location.origin === window.location.origin && /^\/(?:th\/)?edit\/?$/.test(window.parent.location.pathname) && params.get("editorBridge") === "1";
+    } catch {
+      enabled = false;
+    }
     setActive(enabled);
     if (params.get("clickToEdit") === "0") {
       setClickMode(false);
@@ -22,8 +27,8 @@ export default function SiteEditorBridge() {
   useEffect(() => {
     if (!active) return;
     const onMessage = (e) => {
-      if (e.origin !== window.location.origin) return;
-      if (e.data?.type === "ch-editor:set-click-mode") {
+      if (e.origin !== window.location.origin || e.source !== window.parent) return;
+      if (e.data?.type === "ch-editor:set-click-mode" && typeof e.data.enabled === "boolean") {
         setClickMode(Boolean(e.data.enabled));
         if (!e.data.enabled) setHoverBox(null);
       }
