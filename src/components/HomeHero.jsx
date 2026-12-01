@@ -94,7 +94,7 @@ export default function HomeHero() {
         loopingRef.current = false;
       };
       if (playResult && typeof playResult.then === "function") {
-        playResult.then(finishFadeOut).catch(finishFadeOut);
+        playResult.then(finishFadeOut).catch(() => { loopingRef.current = false; setPaused(true); setPosterOpaque(true); });
       } else {
         finishFadeOut();
       }
@@ -126,6 +126,8 @@ export default function HomeHero() {
     if (video.paused) {
       video.play().then(() => setPaused(false)).catch(() => {});
     } else {
+      if (loopTimerRef.current) window.clearTimeout(loopTimerRef.current);
+      loopingRef.current = false;
       video.pause();
       setPaused(true);
     }
@@ -206,13 +208,13 @@ export default function HomeHero() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-6">
             <Link
-              to={to("/collections/land")}
+              to={to("/enquiry")}
               data-testid="home-hero-primary"
               className={`border-b border-[#F7F2EA]/75 pb-1 font-editorial-sans text-[11px] font-medium text-[#F7F2EA] transition-colors hover:border-[#F7F2EA] ${
                 isThai ? "font-thai text-[14px] tracking-normal" : "uppercase tracking-[0.2em]"
               }`}
             >
-              {isThai ? "สำรวจที่ดินในหุบเขา →" : "EXPLORE THE LAND →"}
+              {isThai ? "สอบถามข้อมูล →" : "ENQUIRE →"}
             </Link>
           </div>
 
@@ -225,7 +227,7 @@ export default function HomeHero() {
               <ArrowDown className="h-4 w-4" strokeWidth={1.4} aria-hidden="true" />
             </a>
 
-            {allowVideo && (
+            {allowVideo && heroIsVideo && (
               <div
                 role="group"
                 aria-label={isThai ? "ควบคุมวิดีโอ" : "Video controls"}
