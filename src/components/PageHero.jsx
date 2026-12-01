@@ -100,15 +100,14 @@ function ImagePageHero({ eyebrow, lines, lead, image, video, caption, children, 
     } else if (!userPaused) {
       el.play().then(() => setPaused(false)).catch(() => {});
     }
-  }, [inView, userPaused, videoState.attachSource]);
+  }, [inView, userPaused, videoState.attachSource, videoConfig?.mp4, videoConfig?.webm]);
 
   const toggleVideo = () => {
     const el = videoRef.current;
     if (!el) return;
     if (el.paused) {
       setUserPaused(false);
-      el.play().catch(() => {});
-      setPaused(false);
+      el.play().then(() => setPaused(false)).catch(() => setPaused(true));
     } else {
       setUserPaused(true);
       el.pause();
