@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
-import { formatReferenceCode, validateEnquiryPayload } from './src/utils/validation';
+import enquiryHandler from './api/enquiries';
 import {
   buildSiteGateCookieHeader,
   createSiteGateToken,
@@ -35,42 +35,6 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT || 3000);
 const IS_PROD = process.env.NODE_ENV === 'production';
-const DATA_DIR = path.resolve(__dirname, '.data');
-const ENQUIRIES_FILE = path.join(DATA_DIR, 'enquiries.json');
-
-interface StoredEnquiry {
-  referenceId: string;
-  receivedAt: string;
-  fullName: string;
-  email: string;
-  phone: string;
-  interest: string;
-  message: string;
-  privacyAccepted: boolean;
-  marketingConsent: boolean;
-  consentTimestamp: string;
-}
-
-function loadEnquiries(): StoredEnquiry[] {
-  try {
-    if (!fs.existsSync(ENQUIRIES_FILE)) {
-      return [];
-    }
-    const raw = fs.readFileSync(ENQUIRIES_FILE, 'utf-8');
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveEnquiry(record: StoredEnquiry): void {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  const existing = loadEnquiries();
-  existing.push(record);
-  fs.writeFileSync(ENQUIRIES_FILE, JSON.stringify(existing, null, 2), 'utf-8');
-}
-
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
@@ -155,48 +119,7 @@ async function startServer() {
     res.json({ apiKey });
   });
 
-  app.post('/api/enquiries', (req, res) => {
-    const lang = req.body?.lang === 'th' ? 'th' : 'en';
-    const check = validateEnquiryPayload(req.body ?? {}, lang);
-
-    if (!check.valid) {
-      res.status(400).json({
-        ok: false,
-        message:
-          lang === 'th'
-            ? 'กรุณาตรวจสอบข้อมูลที่กรอกให้ครบถ้วนและถูกต้อง'
-            : 'Please review the highlighted fields before submitting.',
-        errors: check.errors,
-      });
-      return;
-    }
-
-    const now = new Date();
-    const existing = loadEnquiries();
-    const referenceId = formatReferenceCode(now, existing.length + 1);
-    const record: StoredEnquiry = {
-      referenceId,
-      receivedAt: now.toISOString(),
-      ...check.normalized,
-    };
-
-    try {
-      saveEnquiry(record);
-      res.status(201).json({
-        ok: true,
-        referenceId: record.referenceId,
-        receivedAt: record.receivedAt,
-      });
-    } catch {
-      res.status(500).json({
-        ok: false,
-        message:
-          lang === 'th'
-            ? 'เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาลองใหม่อีกครั้ง'
-            : 'Unable to record your enquiry at this moment.',
-      });
-    }
-  });
+  app.all('/api/enquiries', (req, res) => enquiryHandler(req, res));
 
   const VALID_CATEGORIES: ReadonlySet<string> = new Set([
     'all',
