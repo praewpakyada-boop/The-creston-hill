@@ -6,11 +6,8 @@ import { PrimaryLogo } from "@/components/Logo";
 import MenuOverlay from "@/components/MenuOverlay";
 import { PRIMARY_NAV } from "@/data/nav";
 
-const DESKTOP_NAV = PRIMARY_NAV.filter(({ key }) =>
-  ["home", "legacy", "philosophy", "masterplan", "collections", "lifestyles", "location"].includes(key),
-);
-const LEFT_NAV = DESKTOP_NAV.slice(0, 3);
-const RIGHT_NAV = DESKTOP_NAV.slice(3, 6);
+const LEFT_NAV = PRIMARY_NAV.slice(0, 4);
+const RIGHT_NAV = PRIMARY_NAV.slice(4, 8);
 
 // Canonical Nine Architectural Neutrals foreground tokens
 const INK_LIGHT_HEX = "#F7F2EA"; // Pearl Ivory
@@ -482,7 +479,13 @@ export default function Header() {
         {({ isActive }) => (
           <>
             <span>
-              {item.key === "lifestyles" && !isThai ? "Life & Gallery" : t.nav[item.key]}
+              {item.key === "lifestyles" && !isThai
+                ? "Life & Gallery"
+                : item.key === "enquiry"
+                  ? isThai
+                    ? "สอบถามข้อมูล"
+                    : "ENQUIRY"
+                  : t.nav[item.key]}
             </span>
             {isActive && activeUnderline}
           </>
