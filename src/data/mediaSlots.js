@@ -259,7 +259,7 @@ export const MEDIA_SLOTS = [
     aspectRatio: "16:9",
     essential: true,
     defaultKind: "video",
-    defaultSrc: "/media/collections-hero.mp4",
+    defaultSrc: "/media/collections-hero.mp4?v=2",
     defaultPoster: "/assets/type-c-photo-lakeside.webp",
     defaultFocal: { x: 50, y: 50 },
     defaultAlt: { en: "Lakeside architectural reference at The Creston Hill", th: "แบบอ้างอิงทางสถาปัตยกรรมริมผืนน้ำ เดอะ เครสตัน ฮิลล์" },

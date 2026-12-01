@@ -12,7 +12,7 @@ import {
 } from "@/components/restored/RestoredPrimitives";
 import { RESIDENCES } from "@/data/estate";
 
-const COLLECTIONS_HERO_VIDEO = "/media/collections-hero.mp4";
+const COLLECTIONS_HERO_VIDEO = "/media/collections-hero.mp4?v=2";
 const COLLECTIONS_HERO_POSTER = "/assets/type-c-photo-lakeside.webp";
 
 export default function Collections() {
