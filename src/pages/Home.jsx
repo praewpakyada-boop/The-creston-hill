@@ -195,55 +195,77 @@ export default function Home({ preview = false }) {
         </Reveal>
       </section>
 
-      {/* PANORAMIC ESTATE PLATE + VELAA STILLNESS QUOTE PAUSE */}
-      <section className="bg-[#F7F2EA]" data-testid="home-photograph">
-        {!estatePhoto.empty && estatePhoto.src ? (
-          <ImageReveal as="figure" className="relative">
-            <ParallaxFrame className="aspect-[4/3] bg-[#D8D0C5] sm:aspect-[16/9] lg:aspect-[2.2/1]" range={5}>
-              <EditableMediaElement
-                slotId="home.estate.photograph"
-                fallbackSrc="/assets/estate-valley-sunset.jpg"
-                fallbackAlt={h.photograph.alt}
-                fallbackPosition="50% 54%"
-                className="h-full w-full object-cover"
-              />
-            </ParallaxFrame>
-          </ImageReveal>
-        ) : visualEditMode ? (
-          <div className="container-x py-6">
-            <EmptySlotAdminPlaceholder slotId="home.estate.photograph" className="aspect-[2.15/1]" />
+      {/* 02 / MATERIALITY · CRAFTSMANSHIP (STAGGERED 3:4 PORTRAIT EDITORIAL TRIO) */}
+      <section className="border-t border-[#D8D0C5] bg-[#EFE7DC] py-24 md:py-36" data-testid="home-materiality">
+        <div className="container-x">
+          <div className="grid items-end gap-8 lg:grid-cols-12">
+            <Reveal className="text-left lg:col-span-7">
+              <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
+                {isThai ? "02 · วัสดุและงานช่าง" : "02 · MATERIALITY"}
+              </p>
+              <h2
+                className={`mt-5 font-display font-light text-[#4A3B34] ${
+                  isThai
+                    ? "text-[clamp(32px,3.8vw,50px)] leading-[1.35] tracking-normal"
+                    : "text-[clamp(38px,4.6vw,64px)] leading-[1.06] tracking-[-0.01em]"
+                }`}
+              >
+                {isThai ? (
+                  "วัสดุและรายละเอียดของบ้าน"
+                ) : (
+                  <>
+                    Material, Form <em className="italic">and Detail.</em>
+                  </>
+                )}
+              </h2>
+            </Reveal>
+            <Reveal delay={0.08} className="text-left lg:col-span-5 lg:flex lg:justify-end">
+              <Link to={to("/collections/architectural-language")} className="link-line">
+                <span>{isThai ? "ชมภาษาสถาปัตยกรรม →" : "ARCHITECTURAL LANGUAGE →"}</span>
+              </Link>
+            </Reveal>
           </div>
-        ) : null}
 
-        {/* Candidate C.2 R07 — Single Substantive Editorial Quote Pause (No Carousel Dots) */}
-        <Reveal
-          className="border-b border-[#D8D0C5] bg-[#EFE7DC] px-6 py-24 text-center md:py-32"
-          data-testid="home-photograph-quote"
-        >
-          <div className="mx-auto flex max-w-4xl flex-col items-center">
-            <blockquote
-              className={`font-display text-[clamp(26px,3.4vw,44px)] font-light text-[#4A3B34] ${
-                isThai ? "not-italic leading-[1.52] tracking-normal" : "italic leading-[1.24]"
-              }`}
-            >
-              {isThai ? EDITORIAL_QUOTE.th : EDITORIAL_QUOTE.en}
-            </blockquote>
-            <p className={`eyebrow mt-8 !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
-              {isThai ? "เดอะ เครสตัน ฮิลล์ · เขาใหญ่" : "THE CRESTON HILL · KHAO YAI"}
-            </p>
+          <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">
+            {MATERIAL_TRIO.map((item, idx) => (
+              <Reveal
+                key={item.enTitle}
+                delay={idx * 0.1}
+                className={idx === 1 ? "md:mt-10" : idx === 2 ? "md:mt-20" : ""}
+              >
+                <figure className="group text-left">
+                  <ImageReveal delay={idx * 0.1} className="aspect-[3/4] bg-[#D8D0C5]">
+                    <Img
+                      src={item.src}
+                      alt={isThai ? item.thAlt : item.enAlt}
+                      sizes="(min-width: 768px) 30vw, 100vw"
+                      className="h-full w-full object-cover transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
+                    />
+                  </ImageReveal>
+                  <figcaption className="mt-5">
+                    <h3 className="font-display text-[28px] font-light text-[#4A3B34]">
+                      {isThai ? item.thTitle : item.enTitle}
+                    </h3>
+                    <p className="mt-2 font-editorial-sans text-[14px] leading-[1.7] text-[#625D58]">
+                      {isThai ? item.thCopy : item.enCopy}
+                    </p>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* CURATED MONOGRAPH FOLIO */}
       <MonographCarousel />
 
-      {/* 02 / ARCHITECTURE — FOUR PERSPECTIVES ON HOME (CRESTON I–IV) */}
+      {/* 03 / ARCHITECTURE — FOUR PERSPECTIVES ON HOME (CRESTON I–IV) */}
       <section id="architectural-references" className="py-24 md:py-36" data-testid="home-architectural-references">
         <div className="container-x">
           <Reveal className="max-w-3xl text-left">
             <p className={`eyebrow ${isThai ? "!tracking-normal" : ""}`}>
-              {isThai ? "02 · แนวทางสถาปัตยกรรม" : "02 · ARCHITECTURE"}
+              {isThai ? "03 · แนวทางสถาปัตยกรรม" : "03 · ARCHITECTURE"}
             </p>
             <h2
               className={`mt-6 font-display font-light text-[#4A3B34] ${
@@ -314,66 +336,44 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-      {/* 03 / MATERIALITY · CRAFTSMANSHIP (STAGGERED 3:4 PORTRAIT EDITORIAL TRIO) */}
-      <section className="border-t border-[#D8D0C5] bg-[#EFE7DC] py-24 md:py-36" data-testid="home-materiality">
-        <div className="container-x">
-          <div className="grid items-end gap-8 lg:grid-cols-12">
-            <Reveal className="text-left lg:col-span-7">
-              <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
-                {isThai ? "03 · วัสดุและงานช่าง" : "03 · MATERIALITY"}
-              </p>
-              <h2
-                className={`mt-5 font-display font-light text-[#4A3B34] ${
-                  isThai
-                    ? "text-[clamp(32px,3.8vw,50px)] leading-[1.35] tracking-normal"
-                    : "text-[clamp(38px,4.6vw,64px)] leading-[1.06] tracking-[-0.01em]"
-                }`}
-              >
-                {isThai ? (
-                  "วัสดุและรายละเอียดของบ้าน"
-                ) : (
-                  <>
-                    Material, Form <em className="italic">and Detail.</em>
-                  </>
-                )}
-              </h2>
-            </Reveal>
-            <Reveal delay={0.08} className="text-left lg:col-span-5 lg:flex lg:justify-end">
-              <Link to={to("/collections/architectural-language")} className="link-line">
-                <span>{isThai ? "ชมภาษาสถาปัตยกรรม →" : "ARCHITECTURAL LANGUAGE →"}</span>
-              </Link>
-            </Reveal>
+      {/* PANORAMIC ESTATE PLATE + VELAA STILLNESS QUOTE PAUSE */}
+      <section className="bg-[#F7F2EA]" data-testid="home-photograph">
+        {!estatePhoto.empty && estatePhoto.src ? (
+          <ImageReveal as="figure" className="relative">
+            <ParallaxFrame className="aspect-[4/3] bg-[#D8D0C5] sm:aspect-[16/9] lg:aspect-[2.2/1]" range={5}>
+              <EditableMediaElement
+                slotId="home.estate.photograph"
+                fallbackSrc="/assets/estate-valley-sunset.jpg"
+                fallbackAlt={h.photograph.alt}
+                fallbackPosition="50% 54%"
+                className="h-full w-full object-cover"
+              />
+            </ParallaxFrame>
+          </ImageReveal>
+        ) : visualEditMode ? (
+          <div className="container-x py-6">
+            <EmptySlotAdminPlaceholder slotId="home.estate.photograph" className="aspect-[2.15/1]" />
           </div>
+        ) : null}
 
-          <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">
-            {MATERIAL_TRIO.map((item, idx) => (
-              <Reveal
-                key={item.enTitle}
-                delay={idx * 0.1}
-                className={idx === 1 ? "md:mt-10" : idx === 2 ? "md:mt-20" : ""}
-              >
-                <figure className="group text-left">
-                  <ImageReveal delay={idx * 0.1} className="aspect-[3/4] bg-[#D8D0C5]">
-                    <Img
-                      src={item.src}
-                      alt={isThai ? item.thAlt : item.enAlt}
-                      sizes="(min-width: 768px) 30vw, 100vw"
-                      className="h-full w-full object-cover transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
-                    />
-                  </ImageReveal>
-                  <figcaption className="mt-5">
-                    <h3 className="font-display text-[28px] font-light text-[#4A3B34]">
-                      {isThai ? item.thTitle : item.enTitle}
-                    </h3>
-                    <p className="mt-2 font-editorial-sans text-[14px] leading-[1.7] text-[#625D58]">
-                      {isThai ? item.thCopy : item.enCopy}
-                    </p>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
+        {/* Candidate C.2 R07 — Single Substantive Editorial Quote Pause (No Carousel Dots) */}
+        <Reveal
+          className="border-b border-[#D8D0C5] bg-[#EFE7DC] px-6 py-24 text-center md:py-32"
+          data-testid="home-photograph-quote"
+        >
+          <div className="mx-auto flex max-w-4xl flex-col items-center">
+            <blockquote
+              className={`font-display text-[clamp(26px,3.4vw,44px)] font-light text-[#4A3B34] ${
+                isThai ? "not-italic leading-[1.52] tracking-normal" : "italic leading-[1.24]"
+              }`}
+            >
+              {isThai ? EDITORIAL_QUOTE.th : EDITORIAL_QUOTE.en}
+            </blockquote>
+            <p className={`eyebrow mt-8 !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
+              {isThai ? "เดอะ เครสตัน ฮิลล์ · เขาใหญ่" : "THE CRESTON HILL · KHAO YAI"}
+            </p>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* 04 / THE PLEASURES OF BEING HOME — ESTATE LAKE + LEGACY */}
