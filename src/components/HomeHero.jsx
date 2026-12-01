@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Pause, Play, Volume2, VolumeX } from "lucide-react";
-import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
@@ -29,7 +28,7 @@ function detectShouldUseVideo() {
 
 export default function HomeHero() {
   useOverlayHeader("light");
-  const { lang, to } = useLanguage();
+  const { lang } = useLanguage();
   const { resolveSlot } = useMedia();
   const isThai = lang === "th";
 
@@ -231,7 +230,7 @@ export default function HomeHero() {
 
       <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
 
-      {/* Clean Bottom Action Row + Video Controls (Choreographed Entrance & Scroll Glide) */}
+      {/* Centered Scroll-to-Explore Cue + Bottom-Right Video Controls */}
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
@@ -239,28 +238,40 @@ export default function HomeHero() {
         style={reduce ? undefined : { y: barY, opacity: barOpacity }}
         className="absolute inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[1440px] px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-8 lg:px-10 xl:px-12"
       >
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-6">
-            <Link
-              to={to("/enquiry")}
-              data-testid="home-hero-primary"
-              className={`inline-flex min-h-11 items-center border-b border-[#F7F2EA]/75 font-editorial-sans font-medium text-[#F7F2EA] transition-colors duration-200 hover:border-[#F7F2EA] ${
-                isThai ? "font-thai text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.2em]"
-              }`}
-            >
-              {isThai ? "สอบถามข้อมูล →" : "ENQUIRE →"}
-            </Link>
-          </div>
+        <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-[1fr_auto_1fr]">
+          <div aria-hidden="true" className="hidden sm:block" />
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex justify-center">
             <a
               href="#vision"
-              aria-label={isThai ? "เลื่อนลงเพื่อดูเนื้อหา" : "Scroll to explore"}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#F7F2EA]/45 bg-[#4A3B34]/35 text-[#F7F2EA] backdrop-blur-[8px] transition-colors duration-200 hover:bg-[#F7F2EA] hover:text-[#4A3B34]"
+              data-testid="home-hero-primary"
+              aria-label={isThai ? "สัมผัสประสบการณ์" : "Scroll to explore"}
+              className="group inline-flex min-h-11 flex-col items-center gap-2 px-4 py-1 text-[#F7F2EA] drop-shadow-[0_1px_10px_rgba(74,59,52,0.45)] transition-opacity duration-300 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7F2EA]"
             >
-              <ArrowDown className="h-4 w-4" strokeWidth={1.4} aria-hidden="true" />
+              <span
+                className={`font-editorial-sans font-medium text-[#F7F2EA] ${
+                  isThai ? "font-thai text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.26em]"
+                }`}
+              >
+                {isThai ? "สัมผัสประสบการณ์" : "SCROLL TO EXPLORE"}
+              </span>
+              <motion.span
+                aria-hidden="true"
+                animate={reduce ? undefined : { y: [0, 6, 0], opacity: [0.55, 1, 0.55] }}
+                transition={
+                  reduce
+                    ? undefined
+                    : { duration: 2.1, repeat: Infinity, ease: "easeInOut" }
+                }
+                className="inline-flex flex-col items-center text-[#F7F2EA]"
+              >
+                <span className="block h-3.5 w-px bg-[#F7F2EA]/70 transition-colors duration-300 group-hover:bg-[#F7F2EA]" />
+                <ArrowDown className="-mt-1 h-3.5 w-3.5" strokeWidth={1.35} />
+              </motion.span>
             </a>
+          </div>
 
+          <div className="flex items-center justify-center sm:justify-end">
             {allowVideo && heroIsVideo && !videoFailed && (
               <div
                 role="group"
