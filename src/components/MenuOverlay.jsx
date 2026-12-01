@@ -150,7 +150,7 @@ export default function MenuOverlay({ open, onClose }) {
                 }`}
                 data-testid="menu-enquire-link"
               >
-                <span>{t.home.hero.primary}</span>
+                <span>{isThai ? "สอบถามข้อมูล →" : "ENQUIRE →"}</span>
               </Link>
 
               <Link
