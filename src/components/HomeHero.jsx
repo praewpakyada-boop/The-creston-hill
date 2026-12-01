@@ -214,15 +214,6 @@ export default function HomeHero() {
             >
               {isThai ? "สำรวจที่ดินในหุบเขา →" : "EXPLORE THE LAND →"}
             </Link>
-            <Link
-              to={to("/immersive")}
-              data-testid="home-hero-immersive"
-              className={`border-b border-[#C4AD8A]/85 pb-1 font-editorial-sans text-[11px] font-medium text-[#F7F2EA]/92 transition-colors hover:border-[#F7F2EA] ${
-                isThai ? "font-thai text-[14px] tracking-normal" : "uppercase tracking-[0.2em]"
-              }`}
-            >
-              {isThai ? "ชมการเดินทาง 3 มิติเหนือหุบเขา →" : "IMMERSIVE FLIGHT EXPERIENCE →"}
-            </Link>
           </div>
 
           <div className="flex items-center gap-2.5">
