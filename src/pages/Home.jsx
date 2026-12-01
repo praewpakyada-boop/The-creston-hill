@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Compass, Layers, Trees } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
@@ -10,6 +12,7 @@ import ParallaxFrame from "@/components/ParallaxFrame";
 import { ImageReveal, Reveal } from "@/components/motion";
 import { DescriptorStrip } from "@/components/restored/RestoredPrimitives";
 import { EditableMediaElement, EmptySlotAdminPlaceholder, VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
+import { EDITORIAL_EASE, EDITORIAL_VIEWPORT } from "@/lib/editorialMotion";
 import { RESIDENCES, coverOf } from "@/data/estate";
 
 const MATERIAL_TRIO = [
@@ -50,8 +53,28 @@ const EDITORIAL_QUOTE = {
 export default function Home({ preview = false }) {
   const { lang, t, to } = useLanguage();
   const { resolveSlot, visualEditMode } = useMedia();
+  const reduce = useReducedMotion();
   const isThai = lang === "th";
   const h = t.home;
+
+  // Differential vertical scroll-parallax for 02 · Materiality trio + 04 · Legacy lake plate
+  const materialRef = useRef(null);
+  const { scrollYProgress: matProgress } = useScroll({
+    target: materialRef,
+    offset: ["start end", "end start"],
+  });
+  const matCol0Y = useTransform(matProgress, [0, 1], [16, -16]);
+  const matCol1Y = useTransform(matProgress, [0, 1], [0, 0]);
+  const matCol2Y = useTransform(matProgress, [0, 1], [-12, 20]);
+  const matColMotion = [matCol0Y, matCol1Y, matCol2Y];
+
+  const legacyRef = useRef(null);
+  const { scrollYProgress: legacyProgress } = useScroll({
+    target: legacyRef,
+    offset: ["start end", "end start"],
+  });
+  const legacyScale = useTransform(legacyProgress, [0, 1], [1.06, 1]);
+
   const estatePhoto = resolveSlot("home.estate.photograph", lang, {
     src: "/assets/estate-valley-sunset.jpg",
     alt: h.photograph.alt,
@@ -89,7 +112,14 @@ export default function Home({ preview = false }) {
                 </>
               )}
             </h2>
-            <span aria-hidden="true" className="mt-8 block h-px w-12 bg-[#C4AD8A]" />
+            <motion.span
+              aria-hidden="true"
+              initial={reduce ? false : { scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={EDITORIAL_VIEWPORT}
+              transition={reduce ? { duration: 0 } : { duration: 0.95, ease: EDITORIAL_EASE, delay: 0.12 }}
+              className="mt-8 block h-px w-16 origin-left bg-[#C4AD8A]"
+            />
             <p className="lead mt-8 max-w-xl !leading-[1.88] text-[#625D58]">
               {isThai
                 ? "ทำความรู้จักพื้นที่ มุมมอง และบรรยากาศรอบโครงการ ก่อนวางแผนสร้างบ้านในเขาใหญ่ ที่ดินแต่ละแปลงวางผังตามแนวเนินเขาภายใต้กรอบสถาปัตยกรรมอเมริกัน คอนเทมโพรารีที่กลมกลืนกัน"
@@ -112,7 +142,7 @@ export default function Home({ preview = false }) {
             </div>
           </Reveal>
 
-          {/* Right Vertical-Hairline Estate Directory */}
+          {/* Right Vertical-Hairline Estate Directory — Numbered Editorial Index with Champagne Hover Sweep */}
           <Reveal delay={0.08} className="lg:col-span-4 lg:col-start-9 lg:border-l lg:border-[#D8D0C5] lg:pl-10">
             <p
               className={`font-editorial-sans font-medium text-[#625D58] ${
@@ -130,16 +160,32 @@ export default function Home({ preview = false }) {
                 { label: isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE", path: "/collections/architectural-language" },
                 { label: isThai ? "ทำเลและการเดินทาง" : "LOCATION", path: "/location" },
                 { label: isThai ? "สอบถามข้อมูล" : "ENQUIRE", path: "/enquiry?interest=viewing" },
-              ].map((item) => (
+              ].map((item, idx) => (
                 <li key={item.path}>
                   <Link
                     to={to(item.path)}
-                    className={`group flex items-center justify-between gap-4 py-3.5 font-editorial-sans font-medium text-[#4A3B34] transition-colors duration-200 hover:text-[#625D58] ${
+                    className={`group relative flex items-center justify-between gap-4 py-3.5 font-editorial-sans font-medium text-[#4A3B34] transition-colors duration-200 hover:text-[#5D4B43] ${
                       isThai ? "text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
                     }`}
                   >
-                    <span>{item.label}</span>
-                    <span aria-hidden="true" className="text-[#81736A] transition-transform duration-200 group-hover:translate-x-1">→</span>
+                    <span className="inline-flex items-baseline gap-3.5">
+                      <span className="font-display text-[13px] font-light tracking-[0.1em] text-[#A49386] transition-colors duration-200 group-hover:text-[#4A3B34]">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
+                        {item.label}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="text-[#81736A] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 group-hover:text-[#4A3B34]"
+                    >
+                      →
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-[#C4AD8A] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                    />
                   </Link>
                 </li>
               ))}
@@ -147,56 +193,67 @@ export default function Home({ preview = false }) {
           </Reveal>
         </div>
 
-        {/* Framed Warm Ivory Brand Introduction Panel */}
-        <Reveal delay={0.1} className="mt-16 bg-[#EFE7DC] px-7 py-12 text-left sm:px-12 sm:py-16 md:mt-24">
-          <div className="grid items-start gap-8 border-b border-[#D8D0C5] pb-10 lg:grid-cols-12 lg:gap-12">
-            <blockquote
-              className={`font-display text-[clamp(24px,2.5vw,34px)] font-light text-[#4A3B34] lg:col-span-6 ${
-                isThai ? "not-italic leading-[1.45] tracking-normal" : "italic leading-[1.25]"
-              }`}
-            >
-              {isThai
-                ? "บ้านหนึ่งหลังเริ่มต้นขึ้นก่อนลงเสาเข็ม — จากความเข้าใจในผืนดิน แสงธรรมชาติ และวิถีชีวิตที่อยากใช้ในแต่ละวัน"
-                : "A home begins long before its foundations are laid — with an understanding of the land and the life that will unfold there."}
-            </blockquote>
-            <p className="font-editorial-sans text-[15px] leading-[1.82] text-[#625D58] lg:col-span-5 lg:col-start-8">
-              {isThai
-                ? "บ้านทุกหลังออกแบบภายใต้ธีมและแนวทางสถาปัตยกรรม American Contemporary เดียวกัน เพื่อรักษาทัศนียภาพและบรรยากาศสงบของทั้งหุบเขาเขาใหญ่"
-                : "Every residence is shaped within one unified American Contemporary architectural theme, protecting the stillness, horizon, and enduring value of the entire valley."}
-            </p>
-          </div>
+        {/* Double-Framed Sculpted Warm Ivory Brand Introduction Panel */}
+        <Reveal
+          delay={0.1}
+          className="relative mt-16 border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 text-left shadow-[0_32px_80px_-42px_rgba(74,59,52,0.22)] md:mt-24"
+        >
+          <div className="border border-[#D8D0C5]/75 bg-[#EFE7DC]/85 px-6 py-11 sm:px-11 sm:py-15">
+            <div className="grid items-start gap-8 border-b border-[#D8D0C5] pb-10 lg:grid-cols-12 lg:gap-12">
+              <blockquote
+                className={`font-display text-[clamp(24px,2.5vw,34px)] font-light text-[#4A3B34] lg:col-span-6 ${
+                  isThai ? "not-italic leading-[1.45] tracking-normal" : "italic leading-[1.25]"
+                }`}
+              >
+                {isThai
+                  ? "บ้านหนึ่งหลังเริ่มต้นขึ้นก่อนลงเสาเข็ม — จากความเข้าใจในผืนดิน แสงธรรมชาติ และวิถีชีวิตที่อยากใช้ในแต่ละวัน"
+                  : "A home begins long before its foundations are laid — with an understanding of the land and the life that will unfold there."}
+              </blockquote>
+              <p className="font-editorial-sans text-[15px] leading-[1.82] text-[#625D58] lg:col-span-5 lg:col-start-8">
+                {isThai
+                  ? "บ้านทุกหลังออกแบบภายใต้ธีมและแนวทางสถาปัตยกรรม American Contemporary เดียวกัน เพื่อรักษาทัศนียภาพและบรรยากาศสงบของทั้งหุบเขาเขาใหญ่"
+                  : "Every residence is shaped within one unified American Contemporary architectural theme, protecting the stillness, horizon, and enduring value of the entire valley."}
+              </p>
+            </div>
 
-          <ol className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-0">
-            {h.intro.pillars.map((pillar, i) => {
-              const PillarIcon = [Compass, Layers, Trees][i] || Compass;
-              return (
-                <li
-                  key={pillar.title}
-                  className={`${
-                    i > 0 ? "border-t border-[#D8D0C5] pt-8 md:border-l md:border-t-0 md:pl-8 md:pt-0" : ""
-                  } ${i < h.intro.pillars.length - 1 ? "md:pr-8" : ""}`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-display text-[28px] font-light leading-none text-[#625D58]">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <PillarIcon className="h-4 w-4 text-[#81736A]" strokeWidth={1.35} aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-5 font-display text-[23px] font-light leading-snug text-[#4A3B34]">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2 font-editorial-sans text-[13.5px] leading-[1.7] text-[#625D58]">
-                    {pillar.subtitle}
-                  </p>
-                </li>
-              );
-            })}
-          </ol>
+            <ol className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-0">
+              {h.intro.pillars.map((pillar, i) => {
+                const PillarIcon = [Compass, Layers, Trees][i] || Compass;
+                return (
+                  <li
+                    key={pillar.title}
+                    className={`group relative transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 ${
+                      i > 0 ? "border-t border-[#D8D0C5] pt-8 md:border-l md:border-t-0 md:pl-8 md:pt-0" : ""
+                    } ${i < h.intro.pillars.length - 1 ? "md:pr-8" : ""}`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-display text-[30px] font-light leading-none text-[#81736A] transition-colors duration-300 group-hover:text-[#4A3B34]">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8D0C5] bg-[#F7F2EA]/70 text-[#81736A] transition-all duration-300 group-hover:border-[#C4AD8A] group-hover:bg-[#F7F2EA] group-hover:text-[#4A3B34]">
+                        <PillarIcon className="h-4 w-4" strokeWidth={1.35} aria-hidden="true" />
+                      </span>
+                    </div>
+                    <h3 className="mt-5 font-display text-[23px] font-light leading-snug text-[#4A3B34]">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-2 font-editorial-sans text-[13.5px] leading-[1.7] text-[#625D58]">
+                      {pillar.subtitle}
+                    </p>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
         </Reveal>
       </section>
 
-      {/* 02 / MATERIALITY · CRAFTSMANSHIP (STAGGERED 3:4 PORTRAIT EDITORIAL TRIO) */}
-      <section className="border-t border-[#D8D0C5] bg-[#EFE7DC] py-24 md:py-36" data-testid="home-materiality">
+      {/* 02 / MATERIALITY · CRAFTSMANSHIP (STAGGERED 3:4 PORTRAIT EDITORIAL TRIO WITH DEPTH PARALLAX) */}
+      <section
+        ref={materialRef}
+        className="border-t border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2] py-24 md:py-36"
+        data-testid="home-materiality"
+      >
         <div className="container-x">
           <div className="grid items-end gap-8 lg:grid-cols-12">
             <Reveal className="text-left lg:col-span-7">
@@ -228,30 +285,43 @@ export default function Home({ preview = false }) {
 
           <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">
             {MATERIAL_TRIO.map((item, idx) => (
-              <Reveal
+              <motion.div
                 key={item.enTitle}
-                delay={idx * 0.1}
-                className={idx === 1 ? "md:mt-10" : idx === 2 ? "md:mt-20" : ""}
+                style={reduce ? undefined : { y: matColMotion[idx] }}
+                className={`will-change-transform ${idx === 1 ? "md:mt-10" : idx === 2 ? "md:mt-20" : ""}`}
               >
-                <figure className="group text-left">
-                  <ImageReveal delay={idx * 0.1} className="aspect-[3/4] bg-[#D8D0C5]">
-                    <Img
-                      src={item.src}
-                      alt={isThai ? item.thAlt : item.enAlt}
-                      sizes="(min-width: 768px) 30vw, 100vw"
-                      className="h-full w-full object-cover transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
-                    />
-                  </ImageReveal>
-                  <figcaption className="mt-5">
-                    <h3 className="font-display text-[28px] font-light text-[#4A3B34]">
-                      {isThai ? item.thTitle : item.enTitle}
-                    </h3>
-                    <p className="mt-2 font-editorial-sans text-[14px] leading-[1.7] text-[#625D58]">
-                      {isThai ? item.thCopy : item.enCopy}
-                    </p>
-                  </figcaption>
-                </figure>
-              </Reveal>
+                <Reveal delay={idx * 0.1}>
+                  <figure className="group text-left">
+                    <div className="relative overflow-hidden border border-[#D8D0C5]/90 bg-[#F7F2EA] p-2 shadow-[0_24px_56px_-28px_rgba(74,59,52,0.24)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:border-[#C4AD8A] group-hover:shadow-[0_36px_72px_-26px_rgba(74,59,52,0.34)]">
+                      <ImageReveal delay={idx * 0.1} className="aspect-[3/4] bg-[#D8D0C5]">
+                        <Img
+                          src={item.src}
+                          alt={isThai ? item.thAlt : item.enAlt}
+                          sizes="(min-width: 768px) 30vw, 100vw"
+                          className="h-full w-full object-cover transition-transform duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
+                        />
+                      </ImageReveal>
+                    </div>
+                    <figcaption className="mt-5">
+                      <div className="flex items-center gap-3">
+                        <span className="font-display text-[13px] tracking-[0.14em] text-[#A49386]">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="block h-px w-6 bg-[#C4AD8A] transition-all duration-300 group-hover:w-12"
+                        />
+                      </div>
+                      <h3 className="mt-2 font-display text-[28px] font-light text-[#4A3B34]">
+                        {isThai ? item.thTitle : item.enTitle}
+                      </h3>
+                      <p className="mt-2 font-editorial-sans text-[14px] leading-[1.7] text-[#625D58]">
+                        {isThai ? item.thCopy : item.enCopy}
+                      </p>
+                    </figcaption>
+                  </figure>
+                </Reveal>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -295,7 +365,7 @@ export default function Home({ preview = false }) {
                 <Reveal key={res.key} delay={i * 0.1}>
                   <Link
                     to={to(`/collections/${res.slug}`)}
-                    className="group block text-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
+                    className="group block border border-[#D8D0C5]/80 bg-[#FBF8F3] p-3 text-left shadow-[0_20px_48px_-30px_rgba(74,59,52,0.18)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_34px_70px_-28px_rgba(74,59,52,0.3)]"
                     data-testid={`home-reference-${res.slug}`}
                   >
                     <figure>
@@ -306,7 +376,7 @@ export default function Home({ preview = false }) {
                             alt={cardMedia.alt || `${info.type} — ${t.residence.completedCaption}`}
                             sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw"
                             style={buildCropStyle(cardMedia)}
-                            className="h-full w-full object-cover transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
+                            className="h-full w-full object-cover transition-transform duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
                           />
                           <VisualSlotBadge slotId={`${res.slug}.card.media`} position="top-right" />
                         </ImageReveal>
@@ -321,13 +391,13 @@ export default function Home({ preview = false }) {
                         {t.residence.completedCaption}
                       </figcaption>
                     </figure>
-                    <div className="mt-3.5 flex items-baseline justify-between gap-5 border-b border-[#D8D0C5] pb-3.5">
+                    <div className="mt-3 flex items-baseline justify-between gap-4 border-b border-[#D8D0C5] pb-3.5">
                       <h3 className="font-display text-[24px] font-light text-[#4A3B34] transition-colors duration-300 group-hover:text-[#625D58]">
                         {info.type}
                       </h3>
                       <span className="font-display text-sm tracking-[0.14em] text-[#625D58]">{res.area} m²</span>
                     </div>
-                    <span className="link-line mt-4 inline-flex">{info.viewCta}</span>
+                    <span className="link-line mt-3.5 inline-flex">{info.viewCta}</span>
                   </Link>
                 </Reveal>
               );
@@ -356,12 +426,20 @@ export default function Home({ preview = false }) {
           </div>
         ) : null}
 
-        {/* Candidate C.2 R07 — Single Substantive Editorial Quote Pause (No Carousel Dots) */}
+        {/* Candidate C.2 R07 — Single Substantive Editorial Quote Pause with Animated Hairline Ornaments */}
         <Reveal
-          className="border-b border-[#D8D0C5] bg-[#EFE7DC] px-6 py-24 text-center md:py-32"
+          className="border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2] px-6 py-24 text-center md:py-32"
           data-testid="home-photograph-quote"
         >
           <div className="mx-auto flex max-w-4xl flex-col items-center">
+            <motion.span
+              aria-hidden="true"
+              initial={reduce ? false : { scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={EDITORIAL_VIEWPORT}
+              transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE }}
+              className="mb-10 block h-px w-16 bg-[#C4AD8A]"
+            />
             <blockquote
               className={`font-display text-[clamp(26px,3.4vw,44px)] font-light text-[#4A3B34] ${
                 isThai ? "not-italic leading-[1.52] tracking-normal" : "italic leading-[1.24]"
@@ -377,14 +455,24 @@ export default function Home({ preview = false }) {
       </section>
 
       {/* 04 / THE PLEASURES OF BEING HOME — ESTATE LAKE + LEGACY */}
-      <section id="legacy" className="relative overflow-hidden border-y border-[#D8D0C5] bg-[#F7F2EA] text-[#4A3B34]" data-testid="home-legacy">
+      <section
+        ref={legacyRef}
+        id="legacy"
+        className="relative overflow-hidden border-y border-[#D8D0C5] bg-[#F7F2EA] text-[#4A3B34]"
+        data-testid="home-legacy"
+      >
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-[48svh] overflow-hidden bg-[#EFE7DC] lg:min-h-[72svh]">
-            <Img
-              src="/assets/estate-lake.webp"
-              alt={isThai ? "ทะเลสาบและทิวเขา ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Estate lake and Khao Yai hills at The Creston Hill"}
-              className="h-full w-full object-cover"
-            />
+            <motion.div
+              style={reduce ? undefined : { scale: legacyScale }}
+              className="h-full w-full will-change-transform"
+            >
+              <Img
+                src="/assets/estate-lake.webp"
+                alt={isThai ? "ทะเลสาบและทิวเขา ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Estate lake and Khao Yai hills at The Creston Hill"}
+                className="h-full w-full object-cover"
+              />
+            </motion.div>
           </div>
           <div className="flex items-center px-6 py-20 text-left sm:px-10 lg:px-14 xl:px-20">
             <Reveal className="max-w-lg">

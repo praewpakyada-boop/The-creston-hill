@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
+import { EDITORIAL_EASE } from "@/lib/editorialMotion";
 
 const HERO_POSTER = "/media/hero-valley.jpg?v=5";
 const HERO_VIDEO_MP4 = "/media/hero-valley.mp4?v=6";
@@ -42,9 +44,20 @@ export default function HomeHero() {
   const heroPosterSrc = heroIsVideo ? (heroMedia.poster || HERO_POSTER) : heroMedia.src;
   const heroMediaStyle = buildCropStyle(heroMedia);
 
+  const heroRef = useRef(null);
   const videoRef = useRef(null);
   const loopingRef = useRef(false);
   const loopTimerRef = useRef(null);
+  const reduce = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "4%"]);
+  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
+  const barY = useTransform(scrollYProgress, [0, 0.7], [0, -18]);
+  const barOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0.15]);
 
   const [allowVideo, setAllowVideo] = useState(() => detectShouldUseVideo());
   const [videoFailed, setVideoFailed] = useState(false);
@@ -147,59 +160,65 @@ export default function HomeHero() {
 
   return (
     <section
+      ref={heroRef}
       className="relative h-[100svh] w-full overflow-hidden bg-[#4A3B34] lg:h-screen"
       data-testid="home-hero"
     >
-      {/* Full-Frame Valley Film — Opens Immediately at 100vw x 100vh (Zero Minimization) */}
-      {allowVideo && heroIsVideo && !videoFailed && (
-        <video
-          key={heroMedia.src}
-          ref={videoRef}
-          autoPlay
-          muted={muted}
-          playsInline
-          preload="metadata"
-          poster={heroPosterSrc}
-          width={1280}
-          height={720}
-          onCanPlay={handleVideoReady}
-          onPlaying={handleVideoReady}
-          onTimeUpdate={handleTimeUpdate}
-          onEnded={triggerSeamlessRestart}
-          onError={() => {
-            setVideoFailed(true);
-            setPosterOpaque(true);
-          }}
-          aria-hidden="true"
-          data-testid="hero-ambient-video"
-          style={heroMediaStyle}
-          className="absolute inset-0 h-full w-full object-cover"
-        >
-          <source src={heroMedia.src} type={heroMedia.mime || "video/mp4"} />
-        </video>
-      )}
+      {/* Full-Frame Valley Film with Restrained 4% Cinematic Scroll Depth */}
+      <motion.div
+        className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
+        style={reduce ? undefined : { y: mediaY, scale: mediaScale }}
+      >
+        {allowVideo && heroIsVideo && !videoFailed && (
+          <video
+            key={heroMedia.src}
+            ref={videoRef}
+            autoPlay
+            muted={muted}
+            playsInline
+            preload="metadata"
+            poster={heroPosterSrc}
+            width={1280}
+            height={720}
+            onCanPlay={handleVideoReady}
+            onPlaying={handleVideoReady}
+            onTimeUpdate={handleTimeUpdate}
+            onEnded={triggerSeamlessRestart}
+            onError={() => {
+              setVideoFailed(true);
+              setPosterOpaque(true);
+            }}
+            aria-hidden="true"
+            data-testid="hero-ambient-video"
+            style={heroMediaStyle}
+            className="absolute inset-0 h-full w-full object-cover"
+          >
+            <source src={heroMedia.src} type={heroMedia.mime || "video/mp4"} />
+          </video>
+        )}
 
-      {hasHeroMedia && heroPosterSrc && (
-        <img
-          src={heroPosterSrc}
-          alt={heroMedia.alt || "The Creston Hill Khao Yai valley"}
-          width={1280}
-          height={720}
-          fetchPriority="high"
-          decoding="async"
-          draggable={false}
-          aria-hidden="true"
-          data-testid="hero-poster-overlay"
-          style={{
-            ...heroMediaStyle,
-            opacity: allowVideo && heroIsVideo && !videoFailed ? (posterOpaque ? 1 : 0) : 1,
-            transitionProperty: "opacity",
-            transitionDuration: `${posterDurationMs}ms`,
-            transitionTimingFunction: "ease-in-out",
-          }}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        />
-      )}
+        {hasHeroMedia && heroPosterSrc && (
+          <img
+            src={heroPosterSrc}
+            alt={heroMedia.alt || "The Creston Hill Khao Yai valley"}
+            width={1280}
+            height={720}
+            fetchPriority="high"
+            decoding="async"
+            draggable={false}
+            aria-hidden="true"
+            data-testid="hero-poster-overlay"
+            style={{
+              ...heroMediaStyle,
+              opacity: allowVideo && heroIsVideo && !videoFailed ? (posterOpaque ? 1 : 0) : 1,
+              transitionProperty: "opacity",
+              transitionDuration: `${posterDurationMs}ms`,
+              transitionTimingFunction: "ease-in-out",
+            }}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+      </motion.div>
 
       {/* Subtle Bottom Readability Gradient ONLY */}
       <div
@@ -212,8 +231,14 @@ export default function HomeHero() {
 
       <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
 
-      {/* Clean Bottom Action Row + Video Controls (Pure Uncluttered Full-Frame Video) */}
-      <div className="absolute inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[1440px] px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-8 lg:px-10 xl:px-12">
+      {/* Clean Bottom Action Row + Video Controls (Choreographed Entrance & Scroll Glide) */}
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE, delay: 0.2 }}
+        style={reduce ? undefined : { y: barY, opacity: barOpacity }}
+        className="absolute inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[1440px] px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-8 lg:px-10 xl:px-12"
+      >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-6">
             <Link
@@ -268,7 +293,7 @@ export default function HomeHero() {
             )}
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
