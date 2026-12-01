@@ -119,6 +119,7 @@ export function FullBleedPhotoHero({
   minHeight = "min-h-[100svh]",
   headerTone = "light",
   videoPlaybackRate = 1,
+  videoLoopMaxRatio = 1,
   testid = "restored-hero",
 }) {
   useOverlayHeader(headerTone);
@@ -226,6 +227,14 @@ export function FullBleedPhotoHero({
                 }}
                 onPlay={(e) => {
                   e.currentTarget.playbackRate = videoPlaybackRate;
+                }}
+                onTimeUpdate={(e) => {
+                  if (videoLoopMaxRatio < 1) {
+                    const v = e.currentTarget;
+                    if (v.duration && Number.isFinite(v.duration) && v.currentTime >= v.duration * videoLoopMaxRatio) {
+                      v.currentTime = 0;
+                    }
+                  }
                 }}
                 style={mediaStyle}
                 className="h-full w-full object-cover"
