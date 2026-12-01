@@ -1,6 +1,6 @@
 {
   "name": "The Creston Hill — At Home in Khao Yai",
-  "short_name": "Creston Hill",
+  "short_name": "The Creston Hill",
   "description": "Land for your own home in Khao Yai, guided by one cohesive American Contemporary architectural language.",
   "start_url": "/",
   "display": "standalone",
@@ -18,5 +18,7 @@
       "sizes": "64x64",
       "type": "image/png"
     }
-  ]
+  ],
+  "id": "/",
+  "scope": "/"
 }
