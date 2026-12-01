@@ -116,7 +116,7 @@ export function FullBleedPhotoHero({
   lead,
   primaryCta = null, // { label, to?, href?, onClick?, variant?: 'solid' | 'outline' }
   secondaryCta = null,
-  minHeight = "min-h-[580px] md:min-h-[650px] lg:min-h-[680px]",
+  minHeight = "h-[100svh] min-h-[600px] lg:h-screen",
   headerTone = "light",
   testid = "restored-hero",
 }) {

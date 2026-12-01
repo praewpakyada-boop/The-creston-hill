@@ -46,7 +46,7 @@ export default function Enquiry() {
       {/* Architectural Gate Panoramic Hero — full-bleed behind transparent header */}
       {hasFoyer && (
         <div
-          className="relative h-[54svh] min-h-[380px] w-full overflow-hidden bg-[#4A3B34] md:min-h-[460px]"
+          className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-[#4A3B34] lg:h-screen"
           data-cursor-theme="dark"
         >
           <Img
