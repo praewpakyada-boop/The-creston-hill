@@ -48,8 +48,8 @@ const en = {
       "confirmed": true
     },
     "hours": {
-      "value": "Daily, 09:00–18:00",
-      "confirmed": true
+      "value": "",
+      "confirmed": false
     },
     "sqm": "sq m",
     "ref": "Ref.",
@@ -86,8 +86,8 @@ const en = {
         "in Khao Yai."
       ],
       "lead": "Terrain, time, and quiet restraint shape this valley.",
-      "primary": "EXPLORE →",
-      "secondary": "PRIVATE VIEWING →",
+      "primary": "ENQUIRE →",
+      "secondary": "ENQUIRE →",
       "caption": "KHAO YAI · THE ESTATE"
     },
     "marquee": "KHAO YAI · LOW-DENSITY VALLEY LAND · ARCHITECTURAL GUIDELINES · AMERICAN CONTEMPORARY",
@@ -331,7 +331,7 @@ const en = {
     "enquiry": {
       "eyebrow": "06 / 06 · PRIVATE VIEWING",
       "title": "A Private Viewing",
-      "text": "Each guided viewing is arranged individually. Our team will accompany you across the land and the architectural references, including the interior of Creston IV.",
+      "text": "Each viewing is arranged individually. Our team will accompany you across the land and the show houses.",
       "cta": "ENQUIRE →"
     }
   },
@@ -492,7 +492,7 @@ const en = {
       "eyebrow": "PRIVATE VIEWING",
       "title": "A Quiet Dialogue with the Land.",
       "text": "Walk the contours in person with our estate team to experience each zone’s elevation, natural light and the Estate Design Guidelines firsthand.",
-      "cta": "PRIVATE VIEWING →"
+      "cta": "ENQUIRE →"
     }
   },
   "residences": {
@@ -516,7 +516,7 @@ const en = {
       "heading": "Four Built References.",
       "sub": "Each completed residence speaks the same American Contemporary language in its own quiet register—showing what may be crafted within The Creston Hill."
     },
-    "imageryNote": "Completed architectural references illustrating The Creston Hill’s unified design language—not homes offered for sale. Every home is commissioned independently within the estate’s design guidelines.",
+    "imageryNote": "Completed architectural references illustrating The Creston Hill’s unified design language. Every home is commissioned independently within the estate’s design guidelines.",
     "land": {
       "eyebrow": "LAND COLLECTION",
       "title": "Low-Density Valley Land",
@@ -541,7 +541,7 @@ const en = {
   "residence": {
     "all": "BACK TO COLLECTIONS",
     "completedCaption": "COMPLETED ARCHITECTURAL REFERENCE · THE CRESTON HILL",
-    "crestonIvInteriorViewing": "Interior viewing by confirmed appointment only",
+    "crestonIvInteriorViewing": "Interior viewing by appointment",
     "specEyebrow": "COMPLETED ARCHITECTURAL REFERENCE",
     "specNote": "Creston I to IV are four completed architectural references showing what may be crafted within The Creston Hill’s shared design guidelines. Each landowner commissions their own home with their chosen architect.",
     "disclaimer": "Creston I to IV are four completed architectural references showing what may be crafted within The Creston Hill’s shared design guidelines. Each landowner commissions their own home with their chosen architect.",
@@ -575,14 +575,14 @@ const en = {
     "narrativeTitle": "Between Architecture and Place",
     "infoEyebrow": "REFERENCE INFORMATION",
     "infoTitle": "Built Reference Specifications",
-    "infoDisclaimer": "Specifications of a completed architectural reference built to illustrate The Creston Hill's unified design theme. Not offered for sale; every residence must be designed within the estate's architectural theme and guidelines.",
+    "infoDisclaimer": "Specifications of a completed architectural reference built to illustrate The Creston Hill's unified design theme. Every residence must be designed within the estate's architectural theme and guidelines.",
     "relatedEyebrow": "RELATED REFERENCES",
     "relatedTitle": "Other Architectural References",
     "currentLabel": "CURRENT REFERENCE",
     "crestonIvPlotNote": {
       "eyebrow": "INTERIOR VIEWING · PLOT A1",
-      "headline": "Creston IV is located on Plot A1.",
-      "body": "Interior viewing is available by confirmed private appointment only.",
+      "headline": "Creston IV is the show house on plot A1.",
+      "body": "Interior viewing by appointment",
       "cta": "ARRANGE A VIEWING →"
     },
     "photoCaps": {
@@ -1134,13 +1134,13 @@ const en = {
       "call": "TELEPHONE",
       "write": "EMAIL",
       "hours": "ADVISORY HOURS",
-      "hoursValue": "Daily, 09:00–18:00"
+      "hoursValue": ""
     },
     "pillars": [
       {
         "numeral": "01",
         "title": "Estate Visits",
-        "text": "Visitors are welcome daily to experience the stillness of the valley; guided walks of the land and interior viewings of Creston IV on Plot A1 are arranged by confirmed appointment."
+        "text": "Visits welcome. Guided viewings by confirmed appointment."
       },
       {
         "numeral": "02",
@@ -1177,15 +1177,15 @@ const en = {
       "consentPre": "I agree that Phu Pob Fa Co., Ltd., data controller for The Creston Hill, may use these details to respond to my enquiry, in line with the",
       "consentLink": "Privacy Notice",
       "marketingConsent": "I would like to receive occasional news from The Creston Hill.",
-      "submit": "ENQUIRE PRIVATELY →",
+      "submit": "ENQUIRE →",
       "sending": "SENDING",
       "confidentiality": "Your details are used only to respond to your enquiry and are never sold or passed to third parties.",
       "verticalLabel": "KHAO YAI · THE CRESTON HILL",
       "illustrativeBadge": "ILLUSTRATIVE IMAGE",
       "referenceLabel": "Enquiry reference",
       "interests": {
-        "land": "Estate land",
-        "viewing": "Guided viewing",
+        "land": "Land",
+        "viewing": "Arrange a viewing",
         "both": "Both"
       },
       "errors": {
@@ -1323,7 +1323,7 @@ const en = {
         "Site orientation, access and utility provisions.",
         "Private consultation and full estate documentation shared directly through our advisory team."
       ],
-      "cta": "ENQUIRE PRIVATELY →"
+      "cta": "ENQUIRE →"
     }
   },
   "location": {
@@ -1490,7 +1490,7 @@ const en = {
         "text": "Visits welcome. Guided viewings by confirmed appointment.",
         "confirmed": true
       },
-      "cta": "PRIVATE VIEWING →",
+      "cta": "ENQUIRE →",
       "alt": "Golden hour light over the misty valley hills and tranquil lake at The Creston Hill, Khao Yai"
     },
     "taglineLines": [
