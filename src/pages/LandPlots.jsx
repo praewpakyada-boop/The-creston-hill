@@ -232,7 +232,7 @@ export default function LandPlots() {
               data-testid="land-collections-rail"
             >
               <p
-                className={`font-editorial-sans text-[11px] font-medium text-[#4A3B34] ${
+                className={`whitespace-nowrap font-editorial-sans text-[11px] font-medium text-[#4A3B34] ${
                   isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.2em]"
                 }`}
               >

@@ -24,7 +24,6 @@ import { isJournalLive } from "@/data/journal";
 import Home from "@/pages/Home";
 
 const Estate = lazy(() => import("@/pages/Estate"));
-const Masterplan = lazy(() => import("@/pages/Masterplan"));
 const Collections = lazy(() => import("@/pages/Collections"));
 const ArchitecturalLanguage = lazy(() => import("@/pages/ArchitecturalLanguage"));
 const CollectionDetail = lazy(() => import("@/pages/CollectionDetail"));
@@ -98,9 +97,9 @@ function LocaleSite({ lang }) {
                 <Route path="immersive" element={<Moved path="/" />} />
                 <Route path="estate" element={<Estate />} />
                 <Route path="legacy" element={<Legacy />} />
-                <Route path="masterplan" element={<Masterplan />} />
+                <Route path="masterplan" element={<LandPlots />} />
                 <Route path="collections" element={<Collections />} />
-                <Route path="collections/land" element={<LandPlots />} />
+                <Route path="collections/land" element={<Moved path="/masterplan" />} />
                 <Route path="collections/architectural-language" element={<ArchitecturalLanguage />} />
                 <Route path="architectural-language" element={<Moved path="/collections/architectural-language" />} />
                 <Route path="collections/:key" element={<CollectionDetail />} />
