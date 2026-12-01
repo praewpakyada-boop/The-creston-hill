@@ -142,7 +142,7 @@ export default function Legacy() {
           lines: ["สถาปัตยกรรม", "American Contemporary"],
           body: "ภายใต้ภาษาสถาปัตยกรรมเดียวกัน บ้านทุกหลังยังคงสะท้อนตัวตนของครอบครัว ด้วยสถาปนิก แบบบ้าน และวิถีชีวิตที่คุณเลือกเอง",
           tags: ["ความหนาแน่นต่ำ", "ความเป็นส่วนตัว", "ความยั่งยืน"],
-          img: "/media/philosophy-pillar-3.mov",
+          img: "/media/philosophy-pillar-3.mp4",
           poster: "/assets/creston-iv-veranda.jpg",
           imgLeft: false,
         },
@@ -174,7 +174,7 @@ export default function Legacy() {
           lines: ["American Contemporary,", "Built as Your Own."],
           body: "Within the estate’s shared American Contemporary framework, the home is entirely yours—with the architect, layout and way of living you choose.",
           tags: ["Low Density", "Privacy", "Permanence"],
-          img: "/media/philosophy-pillar-3.mov",
+          img: "/media/philosophy-pillar-3.mp4",
           poster: "/assets/creston-iv-veranda.jpg",
           imgLeft: false,
         },
@@ -331,7 +331,9 @@ export default function Legacy() {
                         fallbackPoster={pillar.poster}
                         fallbackAlt={pillar.lines.join(" ")}
                         sizes="(min-width: 1024px) 48vw, 100vw"
-                        className="h-full w-full object-cover"
+                        className={`h-full w-full object-cover ${
+                          pillar.id === "pillar-3" ? "brightness-[0.98] contrast-[1.03] saturate-[0.9] sepia-[0.08]" : ""
+                        }`}
                       />
                     </ParallaxFrame>
                   </ImageReveal>

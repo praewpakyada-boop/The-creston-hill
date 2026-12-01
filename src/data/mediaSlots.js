@@ -148,7 +148,7 @@ export const MEDIA_SLOTS = [
     aspectRatio: "4:3",
     essential: false,
     defaultKind: "video",
-    defaultSrc: "/media/philosophy-pillar-3.mov",
+    defaultSrc: "/media/philosophy-pillar-3.mp4",
     defaultPoster: "/assets/creston-iv-veranda.jpg",
     defaultFocal: { x: 50, y: 50 },
     defaultAlt: { en: "Private custom residence veranda", th: "เฉลียงบ้านส่วนตัวที่ออกแบบตามวิถีเจ้าของบ้าน" },
