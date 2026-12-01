@@ -9,7 +9,7 @@
       "destination": "/api/media?endpoint=:endpoint"
     },
     {
-      "source": "/((?!api/|assets/|media/|brand/|favicon|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!api/|assets/|media/|brand/|favicon|apple-touch-icon|og-image|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ],
@@ -38,6 +38,23 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
         }
       ]
     }
