@@ -90,11 +90,11 @@ const EDITOR_PAGES = [
   },
   {
     id: "masterplan",
-    label: "Masterplan",
-    labelTh: "ผังแม่บท",
+    label: "Masterplan & Land",
+    labelTh: "ผังแม่บทและที่ดิน",
     route: "/masterplan",
-    contentKeys: ["masterplan"],
-    mediaPages: ["masterplan"],
+    contentKeys: ["masterplan", "land"],
+    mediaPages: ["masterplan", "land"],
   },
   {
     id: "collections",
@@ -135,14 +135,6 @@ const EDITOR_PAGES = [
     route: "/collections/creston-iv",
     contentKeys: ["residencesData"],
     mediaPages: ["creston-iv"],
-  },
-  {
-    id: "land",
-    label: "Land Collection",
-    labelTh: "ที่ดินในโครงการ",
-    route: "/collections/land",
-    contentKeys: ["land"],
-    mediaPages: ["land"],
   },
   {
     id: "architectural-language",
@@ -439,6 +431,15 @@ export default function SiteEditor() {
       if (e.origin !== window.location.origin || e.source !== iframeRef.current?.contentWindow) return;
       const msg = e.data;
       if (!msg || typeof msg !== "object") return;
+
+      if (msg.type === "ch-editor:route-changed" && typeof msg.pathname === "string") {
+        const cleanPath = msg.pathname.replace(/^\/th(?=\/|$)/, "") || "/";
+        const matchedPage = EDITOR_PAGES.find((p) => p.route === cleanPath);
+        if (matchedPage) {
+          setPageId((curr) => (matchedPage.id !== curr ? matchedPage.id : curr));
+        }
+        return;
+      }
 
       if (msg.type === "ch-editor:select-slot" && msg.slotId) {
         const slot = MEDIA_SLOTS.find((s) => s.id === msg.slotId);

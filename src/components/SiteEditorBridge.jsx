@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 // Lightweight Click-to-Edit bridge mounted inside the app.
 // Completely dormant (renders null, attaches zero listeners) unless loaded inside /edit
 // with ?editorBridge=1.
 
 export default function SiteEditorBridge() {
+  const location = useLocation();
   const [active, setActive] = useState(false);
   const [clickMode, setClickMode] = useState(true);
   const [hoverBox, setHoverBox] = useState(null);
@@ -23,6 +25,19 @@ export default function SiteEditorBridge() {
       setClickMode(false);
     }
   }, []);
+
+  // Notify parent SiteEditor when internal SPA navigation occurs inside the preview iframe
+  useEffect(() => {
+    if (!active) return;
+    try {
+      window.parent?.postMessage(
+        { type: "ch-editor:route-changed", pathname: location.pathname },
+        window.location.origin,
+      );
+    } catch {
+      // ignore cross-origin
+    }
+  }, [active, location.pathname]);
 
   useEffect(() => {
     if (!active) return;
