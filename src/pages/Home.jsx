@@ -129,7 +129,7 @@ export default function Home({ preview = false }) {
                 { label: isThai ? "แบบอ้างอิง Creston I–IV" : "CRESTON I–IV", path: "/collections" },
                 { label: isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE", path: "/collections/architectural-language" },
                 { label: isThai ? "ทำเลและการเดินทาง" : "LOCATION", path: "/location" },
-                { label: isThai ? "นัดหมายเข้าชมส่วนตัว" : "PRIVATE VIEWING", path: "/enquiry?interest=viewing" },
+                { label: isThai ? "สอบถามข้อมูล" : "ENQUIRE", path: "/enquiry?interest=viewing" },
               ].map((item) => (
                 <li key={item.path}>
                   <Link
@@ -432,7 +432,7 @@ export default function Home({ preview = false }) {
             </Reveal>
             <Reveal delay={0.08} className="flex flex-wrap gap-8 lg:col-span-5 lg:justify-end">
               <Link to={to("/enquiry?interest=viewing")} className="link-line">
-                <span>{isThai ? "นัดหมายเข้าชมส่วนตัว →" : "ARRANGE A PRIVATE VIEWING →"}</span>
+                <span>{isThai ? "สอบถามข้อมูล →" : "ENQUIRE →"}</span>
               </Link>
               <Link to={to("/location")} className="link-line" data-testid="home-location-link">
                 <span>{h.location.cta}</span>

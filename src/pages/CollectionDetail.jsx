@@ -67,7 +67,7 @@ export default function ResidenceDetail() {
         lines={[isThai ? data.type : data.type.toUpperCase()]}
         lead={data.subtitle}
         primaryCta={{
-          label: isThai ? "สอบถามข้อมูล →" : "ENQUIRE PRIVATELY →",
+          label: isThai ? "สอบถามข้อมูล →" : "ENQUIRE →",
           to: `/enquiry?interest=viewing&ref=${residence.slug}`,
           variant: "solid",
           testid: "residence-hero-enquire",
@@ -131,6 +131,7 @@ export default function ResidenceDetail() {
               {r.specNote}
             </p>
 
+            {residence.key !== "d" && <p className="mt-5 text-sm">{isThai ? "เปิดให้ชมภายนอก" : "Exterior viewing only."}</p>}
             {residence.key === "d" && r.crestonIvPlotNote && (
               <div className="mt-7 border-l border-[#C4AD8A] pl-5 text-left" data-testid="creston-iv-viewing-note">
                 <p

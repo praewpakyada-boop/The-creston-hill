@@ -6,8 +6,9 @@ import { PrimaryLogo } from "@/components/Logo";
 import MenuOverlay from "@/components/MenuOverlay";
 import { PRIMARY_NAV } from "@/data/nav";
 
-const LEFT_NAV = PRIMARY_NAV.slice(0, 4);
-const RIGHT_NAV = PRIMARY_NAV.slice(4, 7);
+const DESKTOP_NAV = PRIMARY_NAV.filter((item) => item.key !== "journal" && item.key !== "enquiry");
+const LEFT_NAV = DESKTOP_NAV.slice(0, 4);
+const RIGHT_NAV = DESKTOP_NAV.slice(4, 6);
 
 // Canonical Nine Architectural Neutrals foreground tokens
 const INK_LIGHT_HEX = "#F7F2EA"; // Pearl Ivory
@@ -169,9 +170,9 @@ function selectContrastTone(stats, prevTone, prevContrast = 0) {
   const worstLight = contrastRatio(L_LIGHT, stats.p90);
   const worstDark = contrastRatio(L_DARK, stats.p10);
 
-  // Weighted reliability score combines mean contrast (60%) and worst-decile contrast (40%)
-  const scoreLight = 0.6 * meanLight + 0.4 * worstLight;
-  const scoreDark = 0.6 * meanDark + 0.4 * worstDark;
+  // Prefer the tone with reliable worst-decile contrast; sampling is not a WCAG guarantee.
+  const scoreLight = worstLight >= WCAG_AA_TARGET ? 100 + worstLight : worstLight;
+  const scoreDark = worstDark >= WCAG_AA_TARGET ? 100 + worstDark : worstDark;
 
   const bestTone = scoreLight >= scoreDark ? "light" : "dark";
   const bestScore = bestTone === "light" ? scoreLight : scoreDark;
@@ -192,7 +193,7 @@ function selectContrastTone(stats, prevTone, prevContrast = 0) {
     }
   }
 
-  const chosenContrast = chosenTone === "light" ? meanLight : meanDark;
+  const chosenContrast = chosenTone === "light" ? worstLight : worstDark;
   return {
     tone: chosenTone,
     contrast: Number(chosenContrast.toFixed(2)),
@@ -297,6 +298,10 @@ export default function Header() {
           const m = medias[i];
           const stats = sampleMediaRectLuminance(m, sampleBox, canvasRef, secBg.mean);
           if (stats) return stats;
+        }
+        if (medias.length && overlay) {
+          const l = overlay === "light" ? 0.12 : L_PEARL_BG;
+          return { mean: l, p10: l, p90: l };
         }
         return secBg;
       }

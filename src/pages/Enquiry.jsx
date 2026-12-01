@@ -35,9 +35,7 @@ export default function Enquiry() {
       ? [{ label: c.details.call, value: t.common.phone.value, href: `tel:${CONTACT.tel}`, testid: "contact-phone" }]
       : []),
     { label: c.details.write, value: CONTACT.email, href: `mailto:${CONTACT.email}`, testid: "contact-email" },
-    ...(t.common.hours?.confirmed === true && t.common.hours?.value
-      ? [{ label: c.details.hours, value: t.common.hours.value, testid: "contact-hours" }]
-      : []),
+    { label: isThai ? "การเยี่ยมชม" : "VISITS", value: isThai ? "ยินดีต้อนรับการเยี่ยมชม การพาชมโดยทีมงานกรุณานัดหมายล่วงหน้า" : "Visits welcome. Guided viewings by confirmed appointment.", testid: "contact-visit-policy" },
     { label: c.details.visit, value: c.details.address, href: CONTACT.googleMaps, external: true, testid: "contact-address" },
   ];
 

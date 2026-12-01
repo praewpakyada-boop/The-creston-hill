@@ -22,6 +22,11 @@ const th = await load("th");
 const problems = [];
 const LATIN_SENTENCE = /^[A-Za-z][A-Za-z ,.'’-]{24,}$/;
 
+const ALLOW_EMPTY_WHEN_UNCONFIRMED = new Set([
+  "content.common.hours.value",
+  "content.contact.details.hoursValue",
+]);
+
 const walk = (a, b, path) => {
   if (typeof a !== typeof b || Array.isArray(a) !== Array.isArray(b)) return problems.push(`${path}: type differs`);
   if (Array.isArray(a)) {
@@ -34,8 +39,14 @@ const walk = (a, b, path) => {
     for (const k of Object.keys(b)) if (!(k in a)) problems.push(`${path}.${k}: missing in EN`);
     for (const k of Object.keys(a)) if (k in b) walk(a[k], b[k], `${path}.${k}`);
   } else if (typeof a === "string") {
-    if (!a.trim()) problems.push(`${path}: empty in EN`);
-    if (!b.trim()) problems.push(`${path}: empty in TH`);
+    const isUnconfirmedHours =
+      ALLOW_EMPTY_WHEN_UNCONFIRMED.has(path) &&
+      en?.common?.hours?.confirmed === false &&
+      th?.common?.hours?.confirmed === false;
+    if (!isUnconfirmedHours) {
+      if (!a.trim()) problems.push(`${path}: empty in EN`);
+      if (!b.trim()) problems.push(`${path}: empty in TH`);
+    }
     if (a.length > 24 && a === b && LATIN_SENTENCE.test(b)) problems.push(`${path}: TH is untranslated English`);
   }
 };
