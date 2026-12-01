@@ -435,7 +435,7 @@ export default function SiteEditor() {
   // Listen for Click-to-Edit selections from SiteEditorBridge inside the preview iframe
   useEffect(() => {
     const onMessage = (e) => {
-      if (e.origin !== window.location.origin) return;
+      if (e.origin !== window.location.origin || e.source !== iframeRef.current?.contentWindow) return;
       const msg = e.data;
       if (!msg || typeof msg !== "object") return;
 
@@ -450,7 +450,7 @@ export default function SiteEditor() {
         return;
       }
 
-      if (msg.type === "ch-editor:select-media-src" && msg.src) {
+      if (msg.type === "ch-editor:select-media-src" && typeof msg.src === "string" && msg.src.length <= 4096) {
         const cleanSrc = String(msg.src).split("?")[0];
         const match = MEDIA_SLOTS.find((s) => {
           const ov = mediaOverrides[s.id];
@@ -469,7 +469,7 @@ export default function SiteEditor() {
         return;
       }
 
-      if (msg.type === "ch-editor:select-text" && msg.text) {
+      if (msg.type === "ch-editor:select-text" && typeof msg.text === "string" && msg.text.length <= 320) {
         const needle = String(msg.text).trim().toLowerCase();
         if (!needle) return;
         const langKey = msg.lang === "th" ? "th" : "en";
