@@ -33,12 +33,7 @@ export default function Location() {
     ? "555 หมู่ 3 ต.หมูสี อ.ปากช่อง จ.นครราชสีมา 30450"
     : "555 Moo 3, Mu Si, Pak Chong, Nakhon Ratchasima 30450";
 
-  const hoursText =
-    t.common.hours?.confirmed === true && t.common.hours?.value
-      ? t.common.hours.value
-      : isThai
-        ? "ทุกวัน 09:00–18:00 น."
-        : "Daily, 09:00–18:00";
+  const visitPolicy = isThai ? "ยินดีต้อนรับการเยี่ยมชม การพาชมโดยทีมงานกรุณานัดหมายล่วงหน้า" : "Visits welcome. Guided viewings by confirmed appointment.";
 
   return (
     <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="location-page">
@@ -164,10 +159,10 @@ export default function Location() {
                     isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
                   }`}
                 >
-                  {isThai ? "เวลาทำการ" : "HOURS"}
+                  {isThai ? "การเยี่ยมชม" : "VISITS"}
                 </dt>
                 <dd className="font-editorial-sans text-[14.5px] text-[#4A3B34] tabular-nums sm:col-span-9">
-                  {hoursText}
+                  {visitPolicy}
                 </dd>
               </div>
             </dl>
