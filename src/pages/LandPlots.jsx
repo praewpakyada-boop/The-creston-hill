@@ -9,6 +9,7 @@ import Img from "@/components/Img";
 import Lightbox from "@/components/Lightbox";
 import NextLinks from "@/components/NextLinks";
 import { Reveal } from "@/components/motion";
+import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import {
   EditableMediaElement,
   EmptySlotAdminPlaceholder,
@@ -17,6 +18,9 @@ import {
 } from "@/components/media/EditableMedia";
 import { IMG, RESIDENCES, ZONES } from "@/data/estate";
 import { PUBLICATION_GATES } from "@/data/publication";
+
+const MASTERPLAN_HERO_VIDEO = "/media/masterplan-hero.mp4";
+const MASTERPLAN_HERO_POSTER = IMG.lakeside;
 
 const LAND_STRIP_PHOTOS = [
   "/assets/estate-valley-sunset.jpg",
@@ -173,6 +177,7 @@ export default function LandPlots() {
   const { resolveSlot, resolveGallery, visualEditMode } = useMedia();
   const reduce = useReducedMotion();
   const l = t.land;
+  const m = t.masterplan;
   const ed = l.editorial;
   const isThai = lang === "th";
   const [lightboxImage, setLightboxImage] = useState(null);
@@ -216,9 +221,39 @@ export default function LandPlots() {
 
   return (
     <div data-testid="land-page" className="bg-[#F7F2EA]">
-      {/* Topographic Editorial Opening Spread */}
+      {/* Full-Screen Masterplan Valley Video Hero */}
+      <FullBleedPhotoHero
+        slotId="masterplan.hero"
+        video={MASTERPLAN_HERO_VIDEO}
+        poster={MASTERPLAN_HERO_POSTER}
+        image={MASTERPLAN_HERO_POSTER}
+        alt={m.aerial.alt}
+        objectPosition="50% 50%"
+        eyebrow={m.hero.eyebrow}
+        lines={m.hero.lines}
+        lead={m.hero.lead}
+        primaryCta={{
+          label: m.hero.exploreCta,
+          href: "#land-collection",
+          variant: "outline",
+          testid: "masterplan-hero-explore",
+        }}
+        secondaryCta={{
+          label: isThai ? "สอบถามข้อมูล →" : "ENQUIRE →",
+          to: "/enquiry?interest=land",
+          variant: "solid",
+          testid: "masterplan-hero-enquire",
+        }}
+        headerTone="light"
+        testid="masterplan-hero"
+      />
+
+      <DescriptorStrip />
+
+      {/* Topographic Editorial Spread (shifted below Video Hero) */}
       <section
-        className="relative overflow-hidden border-b border-[#D8D0C5] pb-14 pt-[calc(var(--header-h,85px)+2.75rem)] md:pb-20 md:pt-[calc(var(--header-h,85px)+3.5rem)]"
+        id="land-collection"
+        className="relative scroll-mt-12 overflow-hidden border-b border-[#D8D0C5] py-16 md:py-24"
         data-testid="land-hero"
       >
         <TopographicContours />
@@ -283,7 +318,7 @@ export default function LandPlots() {
                 </Reveal>
 
                 <Reveal delay={0.08}>
-                  <h1
+                  <h2
                     className={`mt-5 font-display font-light text-[#2B2927] ${
                       isThai
                         ? "text-[clamp(28px,3.8vw,50px)] leading-[1.38] tracking-normal"
@@ -296,7 +331,7 @@ export default function LandPlots() {
                         {line}
                       </span>
                     ))}
-                  </h1>
+                  </h2>
                 </Reveal>
 
                 <Reveal delay={0.14}>
