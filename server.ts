@@ -1,6 +1,5 @@
 import 'dotenv/config';
 import express from 'express';
-import fs from 'fs';
 import os from 'node:os';
 import path from 'path';
 import { fileURLToPath } from 'url';
