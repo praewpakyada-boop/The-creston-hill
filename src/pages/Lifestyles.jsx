@@ -172,6 +172,8 @@ export default function Lifestyles() {
       {/* Restored Full-Width Photographic Hero matching EN 10 · Lifestyle & Gallery@1x.png */}
       <FullBleedPhotoHero
         slotId="lifestyles.hero"
+        video="/media/lifestyles-hero.mp4"
+        poster="/assets/estate-lakeside.webp"
         image="/assets/estate-lakeside.webp"
         alt={isThai ? "วิถีชีวิตและแกลเลอรี ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Lush Khao Yai valley ridges and lakeside grounds at The Creston Hill"}
         objectPosition="50% 35%"
