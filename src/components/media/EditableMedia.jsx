@@ -133,20 +133,19 @@ export function EditableMediaElement({
         ) : (
           <video
             key={resolved.src}
+            src={resolved.src}
             autoPlay={!reduce}
             muted
             loop
             playsInline
             controls={Boolean(reduce)}
-            preload="metadata"
+            preload={resolved.src?.startsWith("blob:") ? "auto" : "metadata"}
             poster={resolved.poster || undefined}
             aria-label={resolved.alt || fallbackAlt || ""}
             style={mediaStyle}
             className={className}
             data-media-slot={slotId}
-          >
-            <source src={resolved.src} type={resolved.mime || "video/mp4"} />
-          </video>
+          />
         )
       ) : (
         <Img

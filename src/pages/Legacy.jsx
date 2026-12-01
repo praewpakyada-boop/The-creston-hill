@@ -122,7 +122,8 @@ export default function Legacy() {
           lines: ["ผืนดิน", "เป็นผู้กำหนด"],
           body: "แต่ละแปลงวางตามแนวลาดธรรมชาติของหุบเขา เปิดรับทิวทัศน์และแสงธรรมชาติ ถนนภายในและระบบสาธารณูปโภคแฝงตัวอย่างกลมกลืนกับภูมิทัศน์",
           tags: ["หุบเขา", "แนวลาด", "สันเขา"],
-          img: "/assets/estate-valley-sunset.jpg",
+          img: "/media/philosophy-pillar-1.mov",
+          poster: "/assets/estate-valley-sunset.jpg",
           imgLeft: false,
         },
         {
@@ -151,7 +152,8 @@ export default function Legacy() {
           lines: ["The Land", "Leads."],
           body: "Each plot follows the valley’s natural slopes, opening towards views and daylight. Internal lanes and utilities sit quietly within the landscape.",
           tags: ["Valley", "Contours", "Ridges"],
-          img: "/assets/estate-valley-sunset.jpg",
+          img: "/media/philosophy-pillar-1.mov",
+          poster: "/assets/estate-valley-sunset.jpg",
           imgLeft: false,
         },
         {
@@ -322,6 +324,7 @@ export default function Legacy() {
                       <EditableMediaElement
                         slotId={slotId}
                         fallbackSrc={pillar.img}
+                        fallbackPoster={pillar.poster}
                         fallbackAlt={pillar.lines.join(" ")}
                         sizes="(min-width: 1024px) 48vw, 100vw"
                         className="h-full w-full object-cover"
