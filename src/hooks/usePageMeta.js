@@ -50,7 +50,7 @@ export default function usePageMeta(title, description, options = {}) {
     if (title) document.title = title;
     if (description) setMeta("name", "description", description);
     const publicationApproved = PUBLICATION_GATES.canonicalLogoSvgApproved && PUBLICATION_GATES.cadastralGeometryApproved && PUBLICATION_GATES.developerLegalNameApproved && PUBLICATION_GATES.officialContactApproved && PUBLICATION_GATES.enquiryBackendVerified;
-    setMeta("name", "robots", noindex || isPreviewHost || !publicationApproved ? "noindex, nofollow" : "index, follow");
+    setMeta("name", "robots", noindex || isPreviewHost || PUBLICATION_GATES.productionReleasePending || !publicationApproved ? "noindex, nofollow" : "index, follow");
 
     setLink("canonical", url);
     setLink("alternate", `${SITE_URL}${localePath("en", base)}`, "en");
