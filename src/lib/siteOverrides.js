@@ -330,13 +330,13 @@ export async function deleteCloudAsset(url, pin = "") {
 export function isDraftPreviewMode() {
   if (!hasBrowser()) return false;
   try {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("editorPreview") === "published") return false;
-    if (params.get("editorPreview") === "draft") return true;
+    return window.parent !== window &&
+      window.parent.location.origin === window.location.origin &&
+      /^\/(?:th\/)?edit\/?$/.test(window.parent.location.pathname) &&
+      new URLSearchParams(window.location.search).get("editorPreview") === "draft";
   } catch {
-    // ignore
+    return false;
   }
-  return true;
 }
 
 // ── TEXT OVERRIDES ───────────────────────────────────────────────────────────
