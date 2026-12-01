@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom";
+import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
@@ -13,6 +14,7 @@ export default function Enquiry() {
   useOverlayHeader("light");
   const { lang, t } = useLanguage();
   const { resolveSlot } = useMedia();
+  const reduce = useReducedMotion();
   const isThai = lang === "th";
   const c = t.contact;
   const [params] = useSearchParams();
@@ -21,10 +23,12 @@ export default function Enquiry() {
   usePageMeta(c.metaTitle, c.metaDesc, { image: "/assets/enquiry-gate-hero.jpg" });
 
   const foyerAlt = isThai
-    ? "ซุ้มประตูเหล็กดัดโค้งและผนังอิฐอบอุ่น ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
-    : "Arched wrought-iron garden gate and warm brick masonry at The Creston Hill, Khao Yai";
+    ? "บรรยากาศหุบเขาและสถาปัตยกรรม ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+    : "Khao Yai valley estate and architecture at The Creston Hill";
   const foyerMedia = resolveSlot("enquiry.hero.foyer", lang, {
-    src: "/assets/enquiry-gate-hero.jpg",
+    kind: "video",
+    src: "/media/enquiry-hero.mp4?v=1",
+    poster: "/assets/enquiry-gate-hero.jpg",
     alt: foyerAlt,
     objectPosition: "50% 45%",
   });
@@ -41,20 +45,37 @@ export default function Enquiry() {
 
   return (
     <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="enquiry-page">
-      {/* Architectural Gate Panoramic Hero — full-bleed behind transparent header */}
+      {/* Architectural Panoramic Hero — full-bleed behind transparent header */}
       {hasFoyer && (
         <div
           className="relative min-h-[100svh] w-full overflow-hidden bg-[#4A3B34]"
           data-cursor-theme="dark"
+          data-media-slot="enquiry.hero.foyer"
         >
-          <Img
-            src={foyerMedia.src}
-            alt={foyerMedia.alt || foyerAlt}
-            priority
-            sizes="100vw"
-            style={buildCropStyle(foyerMedia)}
-            className="h-full w-full object-cover"
-          />
+          {foyerMedia.kind === "video" && !reduce ? (
+            <video
+              key={foyerMedia.src}
+              src={foyerMedia.src}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload={foyerMedia.src?.startsWith("blob:") ? "auto" : "metadata"}
+              poster={foyerMedia.poster || "/assets/enquiry-gate-hero.jpg"}
+              aria-label={foyerMedia.alt || foyerAlt}
+              style={buildCropStyle(foyerMedia)}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : (
+            <Img
+              src={foyerMedia.kind === "video" ? foyerMedia.poster || "/assets/enquiry-gate-hero.jpg" : foyerMedia.src}
+              alt={foyerMedia.alt || foyerAlt}
+              priority
+              sizes="100vw"
+              style={buildCropStyle(foyerMedia)}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          )}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
