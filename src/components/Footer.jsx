@@ -11,61 +11,30 @@ import { FOOTER_NAV } from "@/data/nav";
 import { CONTACT } from "@/data/estate";
 import { isJournalLive } from "@/data/journal";
 
-function resolveBannerConfig(pathname, isThai, hoursValue) {
-  const clean = pathname.replace(/^\/th/, "") || "/";
-  const hoursLine = isThai
-    ? `ยินดีต้อนรับผู้เยี่ยมชมทุกวัน ${hoursValue || "09.00–18.00 น."}`
-    : `Walk-in visitors are welcome daily, ${hoursValue ? hoursValue.replace(/^Daily,\s*/i, "") : "09:00–18:00"}.`;
-
+function resolveBannerConfig(pathname, isThai) {
+  const clean = pathname.replace(/^\/th(?=\/|$)/, "") || "/";
+  let slotId = "banner.default";
+  let image = "/assets/footer-private-viewing.jpg";
   if (clean.startsWith("/location")) {
-    return {
-      slotId: "banner.location",
-      image: "/assets/creston-iv-veranda.jpg",
-      heading: isThai ? "ยินดีต้อนรับสู่เชิงเขาใหญ่" : "A QUIET ARRIVAL AWAITS.",
-      line1: isThai ? "ก้าวออกจากความเร่งรีบสู่หุบเขาอันเงียบสงบ ทีมงานของเรายินดีต้อนรับและดูแลการเข้าชมเป็นการส่วนตัว" : "Step away from the city into the foothills of Khao Yai. Our estate team will welcome you for a private visit.",
-      line2: hoursLine,
-      cta: isThai ? "นัดหมายเข้าชม →" : "PRIVATE VIEWING →",
-    };
-  }
-  if (clean.startsWith("/collections/architectural-language")) {
-    return {
-      slotId: "banner.archlang",
-      image: "/assets/estate-lakeside.webp",
-      heading: isThai ? "สัมผัสงานสถาปัตยกรรมท่ามกลางผืนดินจริง" : "SEE THE CRAFT IN ITS SETTING.",
-      line1: isThai ? "หินธรรมชาติ ไม้ และแสงแห่งขุนเขา เข้าใจได้ดีที่สุดเมื่อได้ยืนสัมผัสในหุบเขาจริง" : "Stone, timber and mountain light are best experienced within the valley itself. Arrange a private visit with our estate team.",
-      line2: hoursLine,
-      cta: isThai ? "นัดหมายเข้าชม →" : "PRIVATE VIEWING →",
-    };
-  }
-  if (/^\/collections\/(creston-|[abcd]$)/.test(clean)) {
-    return {
-      slotId: "banner.residence",
-      image: "/assets/estate-lakeside.webp",
-      heading: isThai ? "แบ่งปันรายละเอียดเป็นการส่วนตัว" : "SHARED PRIVATELY, IN PERSON.",
-      line1: isThai
-        ? "แบบแนวทางสถาปัตยกรรม ข้อมูลเฉพาะแปลง และข้อกำหนดการออกแบบ แบ่งปันโดยตรงผ่านทีมงานของเรา"
-        : "Architectural briefs, site specifications and the estate’s design guidelines are shared personally by our estate team.",
-      line2: null,
-      cta: isThai ? "นัดหมายเข้าชม →" : "PRIVATE VIEWING →",
-    };
-  }
-  if (clean.startsWith("/lifestyles")) {
-    return {
-      slotId: "banner.lifestyles",
-      image: "/assets/estate-lake.webp",
-      heading: isThai ? "มาสัมผัสหุบเขาด้วยตัวคุณเอง" : "COME AND SEE THE VALLEY.",
-      line1: isThai ? "เฝ้ามองแสงที่เคลื่อนเปลี่ยนเหนือแนวเขาและผิวน้ำด้วยตัวคุณเอง นัดหมายเข้าชมเป็นการส่วนตัวกับทีมงานของเรา" : "Watch the light shift across the hills and still water in person. Arrange a private visit with our estate team.",
-      line2: hoursLine,
-      cta: isThai ? "นัดหมายเข้าชม →" : "PRIVATE VIEWING →",
-    };
+    slotId = "banner.location";
+    image = "/assets/creston-iv-veranda.jpg";
+  } else if (clean.startsWith("/collections/architectural-language")) {
+    slotId = "banner.archlang";
+    image = "/assets/estate-lakeside.webp";
+  } else if (/^\/collections\/(creston-|[abcd]$)/.test(clean)) {
+    slotId = "banner.residence";
+    image = "/assets/estate-lakeside.webp";
+  } else if (clean.startsWith("/lifestyles")) {
+    slotId = "banner.lifestyles";
+    image = "/assets/estate-lake.webp";
   }
   return {
-    slotId: "banner.default",
-    image: "/assets/footer-private-viewing.jpg",
-    heading: isThai ? "สัมผัสหุบเขาด้วยตัวคุณเอง" : "EXPERIENCE THE VALLEY IN PERSON.",
-    line1: isThai ? "มาเดินดูผืนดินและบรรยากาศจริงในหุบเขา นัดหมายเข้าชมส่วนตัวกับทีมที่ปรึกษาของเรา" : "Walk the contours of the valley in person. Arrange a private visit across the land with our advisory team.",
-    line2: hoursLine,
-    cta: isThai ? "นัดหมายเข้าชม →" : "PRIVATE VIEWING →",
+    slotId, image,
+    tag: isThai ? "06 / 06 · นัดหมายเข้าชม" : "06 / 06 · PRIVATE VIEWING",
+    heading: isThai ? "นัดหมายเข้าชมเป็นการส่วนตัว" : "A Private Viewing",
+    line1: isThai ? "การเข้าชมแต่ละครั้งจัดเป็นการเฉพาะ ทีมงานจะพาคุณชมแปลงที่ดินและบ้านตัวอย่างด้วยตนเอง" : "Each viewing is arranged individually. Our team will accompany you across the land and the show houses.",
+    line2: isThai ? "ยินดีต้อนรับการเยี่ยมชม การพาชมโดยทีมงานกรุณานัดหมายล่วงหน้า" : "Visits welcome. Guided viewings by confirmed appointment.",
+    cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE →",
   };
 }
 
@@ -77,8 +46,7 @@ export default function Footer() {
   const isThai = lang === "th";
   const hideAppointment = /\/(enquiry|enquire)$/.test(pathname);
   const f = t.footer;
-  const hoursValue = t.common.hours?.confirmed === true ? t.common.hours.value : null;
-  const banner = resolveBannerConfig(pathname, isThai, hoursValue);
+  const banner = resolveBannerConfig(pathname, isThai);
   const resolvedBanner = resolveSlot(banner.slotId, lang, { src: banner.image, alt: f.appointment.alt });
   const bannerHasPhoto = !resolvedBanner.empty && Boolean(resolvedBanner.src);
 
@@ -136,11 +104,12 @@ export default function Footer() {
             }}
           />
           <Reveal y={14} duration={0.5} className="relative z-10 mx-auto flex max-w-4xl flex-col items-center">
+            <p className={`mb-4 font-editorial-sans text-[12px] text-[#4A3B34] ${isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"}`}>{banner.tag}</p>
             <h2
               className={`font-display font-light text-[#4A3B34] ${
                 isThai
                   ? "text-[30px] leading-[1.35] tracking-normal sm:text-[38px]"
-                  : "text-[28px] uppercase leading-[1.18] tracking-[0.04em] sm:text-[36px] md:text-[40px]"
+                  : "text-[28px] leading-[1.18] tracking-[0.04em] sm:text-[36px] md:text-[40px]"
               }`}
               data-testid="footer-appointment-heading"
             >
