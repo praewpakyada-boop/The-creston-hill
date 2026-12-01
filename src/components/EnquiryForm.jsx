@@ -22,6 +22,7 @@ export function normalizeInterest(value) {
   const v = String(value).toLowerCase();
   if (v === "viewing" || v === "visit") return "viewing";
   if (v === "both") return "both";
+  if (v === "land") return "land";
   return "";
 }
 
@@ -145,6 +146,7 @@ export default function EnquiryForm({ initialInterest = "land" }) {
 
   const submit = async (e) => {
     e.preventDefault();
+    if (status === "sending") return;
     const allTouched = { name: true, email: true, phone: true, interest: true, message: true, consent: true };
     setTouched(allTouched);
 
@@ -175,6 +177,7 @@ export default function EnquiryForm({ initialInterest = "land" }) {
         lang,
       });
 
+      if (res.data?.ok !== true || res.data?.persisted !== true || !res.data?.referenceId) throw new Error("Enquiry persistence not confirmed.");
       setReceipt({
         referenceId: res.data?.referenceId || null,
         receivedAt: res.data?.receivedAt || null,
