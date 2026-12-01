@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
-import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
@@ -19,7 +19,7 @@ import {
 import { IMG, RESIDENCES, ZONES } from "@/data/estate";
 import { PUBLICATION_GATES } from "@/data/publication";
 
-const MASTERPLAN_HERO_VIDEO = "/media/masterplan-hero.mp4";
+const MASTERPLAN_HERO_VIDEO = "/media/masterplan-hero.mp4?v=2";
 const MASTERPLAN_HERO_POSTER = IMG.lakeside;
 
 const LAND_STRIP_PHOTOS = [
@@ -183,12 +183,11 @@ export default function LandPlots() {
   const [lightboxImage, setLightboxImage] = useState(null);
   const videoRef = useRef(null);
   const [filmPlaying, setFilmPlaying] = useState(!reduce);
-  const [filmMuted, setFilmMuted] = useState(true);
   const stripGallery = resolveGallery("land.strip.gallery", lang);
   const aerialOverview = resolveSlot("land.aerial.overview", lang, { src: IMG.estateAerial, alt: l.alt });
   const valleyFilm = resolveSlot("land.aerial.film", lang, {
     kind: "video",
-    src: "/media/land-valley-reel.mp4",
+    src: "/media/land-valley-reel.mp4?v=2",
     poster: "/media/land-valley-reel-poster.jpg",
     alt: isThai
       ? "ภาพเคลื่อนไหวมุมสูงเหนือผืนน้ำ ที่ดินหุบเขาส่วนตัว และแนวสันเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
@@ -203,17 +202,6 @@ export default function LandPlots() {
     } else {
       el.pause();
       setFilmPlaying(false);
-    }
-  };
-
-  const toggleFilmMute = () => {
-    const el = videoRef.current;
-    if (!el) return;
-    const nextMuted = !filmMuted;
-    el.muted = nextMuted;
-    setFilmMuted(nextMuted);
-    if (!nextMuted && el.paused) {
-      el.play().then(() => setFilmPlaying(true)).catch(() => {});
     }
   };
 
@@ -474,46 +462,13 @@ export default function LandPlots() {
                           : "Play Film"}
                     </span>
                   </button>
-
-                  <button
-                    type="button"
-                    onClick={toggleFilmMute}
-                    className={`inline-flex items-center gap-2.5 border border-[#4A3B34]/30 px-4 py-2.5 font-editorial-sans text-[#4A3B34] transition-colors hover:border-[#4A3B34] hover:bg-[#EFE7DC] ${
-                      isThai ? "text-[13px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
-                    }`}
-                    aria-label={
-                      filmMuted
-                        ? isThai
-                          ? "เปิดเสียงวิดีโอ"
-                          : "Unmute aerial film"
-                        : isThai
-                          ? "ปิดเสียงวิดีโอ"
-                          : "Mute aerial film"
-                    }
-                    data-testid="land-film-mute-toggle"
-                  >
-                    {filmMuted ? (
-                      <VolumeX className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                    ) : (
-                      <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                    )}
-                    <span>
-                      {filmMuted
-                        ? isThai
-                          ? "เปิดเสียง"
-                          : "Sound Off"
-                        : isThai
-                          ? "ปิดเสียง"
-                          : "Sound On"}
-                    </span>
-                  </button>
                 </div>
               )}
             </Reveal>
 
             <Reveal delay={0.12} className="flex justify-center lg:col-span-6 lg:col-start-7 lg:justify-end">
-              <figure className="w-full max-w-[380px] sm:max-w-[400px]">
-                <div className="relative aspect-[9/16] w-full overflow-hidden border border-[#D8D0C5] bg-[#1B1816]">
+              <figure className="w-full max-w-[560px]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1B1816]">
                   {valleyFilm.empty ? (
                     <EmptySlotAdminPlaceholder slotId="land.aerial.film" className="h-full w-full" />
                   ) : valleyFilm.kind === "video" ? (
@@ -523,7 +478,7 @@ export default function LandPlots() {
                       src={valleyFilm.src}
                       poster={valleyFilm.poster}
                       autoPlay={!reduce}
-                      muted={filmMuted}
+                      muted
                       loop
                       playsInline
                       preload="metadata"
