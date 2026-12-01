@@ -132,7 +132,8 @@ export default function Legacy() {
           lines: ["ข้อกำหนด", "ไม่ใช่แบบสำเร็จรูป"],
           body: "คุณแต่งตั้งสถาปนิกของคุณเอง บ้านทุกหลังออกแบบตามข้อกำหนดการออกแบบของโครงการ เดอะ เครสตัน ฮิลล์ ไม่ใช่ผู้รับเหมาและไม่ได้สร้างบ้านให้ผู้ซื้อ",
           tags: ["American Contemporary", "สถาปนิกของคุณ", "การพิจารณาแบบ"],
-          img: "/assets/estate-lakeside.webp",
+          img: "/media/philosophy-pillar-2.mov",
+          poster: "/assets/estate-lakeside.webp",
           imgLeft: true,
         },
         {
@@ -162,7 +163,8 @@ export default function Legacy() {
           lines: ["Guidelines,", "Not Templates."],
           body: "You appoint your own architect. Every home is designed within our estate architectural guidelines; The Creston Hill does not act as a building contractor.",
           tags: ["American Contemporary", "Your Architect", "Design Review"],
-          img: "/assets/estate-lakeside.webp",
+          img: "/media/philosophy-pillar-2.mov",
+          poster: "/assets/estate-lakeside.webp",
           imgLeft: true,
         },
         {
