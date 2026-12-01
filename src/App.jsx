@@ -39,7 +39,6 @@ const Enquiry = lazy(() => import("@/pages/Enquiry"));
 const CreativeStudio = lazy(() => import("@/pages/CreativeStudio"));
 const AdminMedia = lazy(() => import("@/pages/AdminMedia"));
 const SiteEditor = lazy(() => import("@/pages/SiteEditor"));
-const ImmersiveV4 = lazy(() => import("@/pages/ImmersiveV4"));
 const Privacy = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Privacy })));
 const Terms = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Terms })));
 const NotFound = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.NotFound })));
@@ -80,13 +79,6 @@ function LocaleSite({ lang }) {
   const location = useLocation();
   const mainRef = useRef(null);
   useImmersiveMotion(mainRef, location.pathname);
-  const isImmersiveRoute =
-    location.pathname === "/" ||
-    location.pathname === "/th" ||
-    location.pathname === "/th/" ||
-    location.pathname === "/immersive" ||
-    location.pathname === "/th/immersive" ||
-    location.pathname.endsWith("/immersive/");
 
   return (
     <LanguageProvider lang={lang}>
@@ -95,15 +87,15 @@ function LocaleSite({ lang }) {
           {lang === "th" ? "ข้ามไปยังเนื้อหา" : "Skip to content"}
         </a>
         <ScrollProgressBar />
-        {!isImmersiveRoute && <Header />}
+        <Header />
         <main id="main" ref={mainRef} className="min-h-dvh w-full overflow-x-clip">
           <ErrorBoundary resetKey={location.pathname}>
             <Suspense fallback={<PageLoader />}>
               <PageTransition routeKey={location.pathname}>
                 <Routes>
-                <Route index element={<ImmersiveV4 />} />
-                <Route path="home" element={<Home />} />
-                <Route path="immersive" element={<ImmersiveV4 />} />
+                <Route index element={<Home />} />
+                <Route path="home" element={<Moved path="/" />} />
+                <Route path="immersive" element={<Moved path="/" />} />
                 <Route path="estate" element={<Estate />} />
                 <Route path="legacy" element={<Legacy />} />
                 <Route path="masterplan" element={<Masterplan />} />
@@ -139,7 +131,7 @@ function LocaleSite({ lang }) {
             </Suspense>
           </ErrorBoundary>
         </main>
-        {!isImmersiveRoute && <Footer />}
+        <Footer />
         <VisualEditFloatingBar />
         <SiteEditorBridge />
       </HeaderToneProvider>

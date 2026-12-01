@@ -169,7 +169,7 @@ export default function Footer() {
         <div className="flex flex-col items-start justify-between gap-8 py-10 md:flex-row md:items-center md:py-12">
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-7">
             <Link
-              to={to("/home")}
+              to={to("/")}
               aria-label="The Creston Hill — Home"
               className="inline-block shrink-0 transition-opacity duration-200 hover:opacity-85"
               data-testid="footer-logo-link"

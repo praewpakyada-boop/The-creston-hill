@@ -75,7 +75,7 @@ const EDITOR_PAGES = [
     id: "home",
     label: "Homepage",
     labelTh: "หน้าแรก",
-    route: "/home",
+    route: "/",
     contentKeys: ["home", "estate"],
     mediaPages: ["home"],
   },
@@ -187,7 +187,7 @@ const EDITOR_PAGES = [
     id: "global",
     label: "Header, Navigation & Footer",
     labelTh: "เมนูและส่วนท้ายเว็บ",
-    route: "/home",
+    route: "/",
     contentKeys: ["nav", "cta", "footer", "common"],
     mediaPages: ["banners"],
   },
@@ -1047,7 +1047,7 @@ export default function SiteEditor() {
       {/* Top Studio Bar */}
       <header className="flex shrink-0 flex-wrap items-center justify-between gap-2.5 border-b border-[#5D4B43] bg-[#4A3B34] px-4 py-2 text-[#F7F2EA]">
         <div className="flex flex-wrap items-center gap-3">
-          <Link to="/home" className="flex items-center gap-2.5 hover:opacity-85">
+          <Link to="/" className="flex items-center gap-2.5 hover:opacity-85">
             <PrimaryLogo dark className="h-7 w-auto" />
             <div className="border-l border-[#F7F2EA]/25 pl-2.5">
               <div className="flex items-center gap-2">

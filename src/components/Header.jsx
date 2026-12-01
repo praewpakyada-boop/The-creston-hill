@@ -512,7 +512,7 @@ export default function Header() {
           {/* Column 2: Centered Primary Stacked Logo — Independent Positive / Reverse Selection */}
           <Link
             ref={registerItem("brand")}
-            to={to("/home")}
+            to={to("/")}
             aria-label={isThai ? "เดอะ เครสตัน ฮิลล์ — หน้าแรก" : "The Creston Hill — home"}
             className="creston-header-focus flex shrink-0 items-center justify-center transition-opacity duration-200 hover:opacity-85"
             style={{ color: inkFor("brand") }}
