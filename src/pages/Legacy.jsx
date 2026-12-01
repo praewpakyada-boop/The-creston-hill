@@ -234,6 +234,7 @@ export default function Legacy() {
           testid: "legacy-hero-role-cta",
         }}
         headerTone="light"
+        videoPlaybackRate={0.6}
         testid="legacy-hero"
       />
 
