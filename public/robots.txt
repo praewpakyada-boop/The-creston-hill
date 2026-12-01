@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /th/admin
+Disallow: /edit
+Disallow: /th/edit
 Disallow: /api
 Disallow: /private
 Disallow: /th/private
