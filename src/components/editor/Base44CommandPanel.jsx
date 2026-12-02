@@ -3,10 +3,11 @@ import { AlertTriangle, CheckCircle2, Send, Sparkles, Wand2 } from "lucide-react
 
 const QUICK_CHIPS = [
   { label: "3D Render Studio", prompt: "open 3d render studio" },
+  { label: "360° Interior", prompt: "open 360 interior panorama" },
+  { label: "3D Masterplan", prompt: "open 3d masterplan" },
+  { label: "Private Portal", prompt: "open portal" },
   { label: "Warm Grade", prompt: "apply warm tone" },
   { label: "Slow-Mo 0.5x", prompt: "slow down video 0.5x" },
-  { label: "Reset Slot", prompt: "reset current slot" },
-  { label: "Toggle Grid", prompt: "toggle architectural grid" },
   { label: "Switch EN / TH", prompt: "toggle language" },
   { label: "Fix Brand Rules", prompt: "fix brand rules" },
 ];

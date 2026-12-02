@@ -11,6 +11,7 @@ import {
   Download,
   ExternalLink,
   Film,
+  Globe,
   Grid3X3,
   History,
   Image as ImageIcon,
@@ -46,6 +47,7 @@ import AdobeInspectorPanel from "@/components/editor/AdobeInspectorPanel";
 import Base44CommandPanel from "@/components/editor/Base44CommandPanel";
 import CanvaBrandKitPanel from "@/components/editor/CanvaBrandKitPanel";
 import Render3DControlPanel from "@/components/editor/Render3DControlPanel";
+import WebflowPortalPanel from "@/components/editor/WebflowPortalPanel";
 import {
   DEFAULT_RENDER3D_CONFIG,
   LIGHTING_PRESETS,
@@ -1238,9 +1240,23 @@ export default function SiteEditor() {
       return fixed > 0 ? `Auto-fixed ${fixed} brand compliance issue(s)` : "Verified Brand Rules: 0 violations found";
     }
 
-    // 3D Render Studio commands
+    // Stage 3 Portal / Webflow navigation
+    if (q.includes("portal") || q.includes("webflow") || q.includes("booking") || q.includes("dossier")) {
+      setMode("portal");
+      setCanvasStage("site");
+      setShowLeftDrawer(true);
+      return "Opened Website & Private Client Portal studio";
+    }
+
+    // 3D Render Studio, 360 Panorama & Interactive Masterplan commands
     if (
       q.includes("3d") ||
+      q.includes("360") ||
+      q.includes("panorama") ||
+      q.includes("interior") ||
+      q.includes("playcanvas") ||
+      q.includes("lumion") ||
+      q.includes("corona") ||
       q.includes("render") ||
       q.includes("เรนเดอร์") ||
       q.includes("dusk") ||
@@ -1251,6 +1267,10 @@ export default function SiteEditor() {
       setMode("render3d");
       setCanvasStage("render3d");
       setShowLeftDrawer(true);
+      if (q.includes("360") || q.includes("panorama") || q.includes("interior") || q.includes("ภายใน")) {
+        setRender3dConfig((prev) => ({ ...prev, scene: "interior-360" }));
+        return "Opened 360° Interior Panorama Studio (Stage 1)";
+      }
       if (q.includes("dusk") || q.includes("พลบค่ำ")) {
         const preset = LIGHTING_PRESETS.find((m) => m.id === "blue-dusk");
         if (preset) {
@@ -1265,9 +1285,9 @@ export default function SiteEditor() {
           return "Opened 3D Render Studio in Morning Mist lighting";
         }
       }
-      if (q.includes("masterplan") || q.includes("ผัง")) {
+      if (q.includes("masterplan") || q.includes("playcanvas") || q.includes("ผัง")) {
         setRender3dConfig((prev) => ({ ...prev, scene: "masterplan-terrain", cameraPreset: "birdseye" }));
-        return "Opened 3D Masterplan Topographic Render";
+        return "Opened Interactive 3D Khao Yai Masterplan (Stage 2)";
       }
       if (q.includes("lake") || q.includes("ทะเลสาบ")) {
         setRender3dConfig((prev) => ({ ...prev, scene: "valley-lake", cameraPreset: "lakeside" }));
@@ -1285,7 +1305,7 @@ export default function SiteEditor() {
       return `Switched canvas to ${pageMatch.label}`;
     }
 
-    return "Command noted — try 'open 3d render studio', 'warm tone', '0.5x', 'grid', 'mobile', or 'thai'.";
+    return "Command noted — try 'open 360 interior', 'open 3d masterplan', 'open portal', 'warm tone', or '0.5x'.";
   };
 
   const triggerDownloadFile = (file, filename) => {
@@ -1326,11 +1346,51 @@ export default function SiteEditor() {
     }
   };
 
+  const handleCapture360 = async (applyToSlot) => {
+    if (!render3dRef.current) return;
+    setRenderBusy(applyToSlot ? "apply-360" : "download-360");
+    try {
+      const file = await render3dRef.current.capturePanorama360(4096, 2048);
+      if (applyToSlot) {
+        if (!activeSlot) throw new Error("Select a target media slot first.");
+        await handleFileUpload(file);
+        setCanvasStage("site");
+        setShowInspector(true);
+      } else {
+        triggerDownloadFile(file, `creston-360-panorama-${render3dConfig.scene}.jpg`);
+        showToast("Downloaded 4K Equirectangular 360° Panorama (4096×2048 JPG)!");
+      }
+    } catch (err) {
+      showToast(err?.message || "Could not capture 360° panorama.", "err");
+    } finally {
+      setRenderBusy("");
+    }
+  };
+
+  const handleFlyToZone = (zoneKey, lakeSightline = false) => {
+    setRender3dConfig((prev) => ({ ...prev, selectedZoneKey: zoneKey }));
+    render3dRef.current?.flyToZone(zoneKey, lakeSightline);
+  };
+
+  const handleBookZone = (zone, lakeSightlineOnly = false) => {
+    if (lakeSightlineOnly) {
+      render3dRef.current?.flyToZone(zone.key, true);
+      showToast(`Viewing Lake Sightline from ${zone.label} (${zone.range})`);
+      return;
+    }
+    setPageId("enquiry");
+    setCanvasStage("site");
+    setMode("portal");
+    showToast(`Opened Private Viewing booking flow for ${zone.label} (${zone.range})`);
+  };
+
   const handleRecord3DVideo = async (applyToSlot) => {
     if (!render3dRef.current) return;
     setRenderBusy(applyToSlot ? "apply-video" : "download-video");
     try {
-      const file = await render3dRef.current.recordFlythrough(6, setRecordProgress);
+      const duration = render3dConfig.flythroughDuration || 6;
+      const pathType = render3dConfig.flythroughPath || "orbit";
+      const file = await render3dRef.current.recordFlythrough(duration, pathType, setRecordProgress);
       if (applyToSlot) {
         if (!activeSlot) throw new Error("Select a target media slot first.");
         await handleFileUpload(file);
@@ -1338,8 +1398,8 @@ export default function SiteEditor() {
         setShowInspector(true);
       } else {
         const ext = file.type.includes("mp4") ? "mp4" : "webm";
-        triggerDownloadFile(file, `creston-hill-3d-flythrough-${render3dConfig.scene}.${ext}`);
-        showToast("Downloaded 6-second 3D Cinematic Flythrough!");
+        triggerDownloadFile(file, `creston-hill-3d-${pathType}-${render3dConfig.scene}.${ext}`);
+        showToast(`Downloaded ${duration}s 3D Architectural Flythrough!`);
       }
     } catch (err) {
       showToast(err?.message || "Could not record 3D flythrough.", "err");
@@ -1782,7 +1842,8 @@ export default function SiteEditor() {
             {[
               { id: "media", label: "Layers", icon: ImageIcon, count: totalMediaEdits },
               { id: "text", label: "Copy", icon: Type, count: totalTextEdits },
-              { id: "render3d", label: "3D Render", icon: Box, count: 0 },
+              { id: "render3d", label: "3D Studio", icon: Box, count: 0 },
+              { id: "portal", label: "Portal", icon: Globe, count: 0 },
               { id: "brand", label: "Brand", icon: Palette, count: 0 },
               { id: "ai", label: "Base44", icon: Sparkles, count: 0 },
               { id: "sheets", label: "Sheets", icon: Table2, count: 0 },
@@ -1798,7 +1859,7 @@ export default function SiteEditor() {
                   onClick={() => {
                     if (item.id === "render3d") {
                       setCanvasStage("render3d");
-                    } else if (["media", "text", "sheets", "galleries", "revisions"].includes(item.id)) {
+                    } else if (["media", "text", "portal", "sheets", "galleries", "revisions"].includes(item.id)) {
                       setCanvasStage("site");
                     }
                     if (mode === item.id && showLeftDrawer) {
@@ -2053,8 +2114,45 @@ export default function SiteEditor() {
                 recordingProgress={recordProgress}
                 onApplyStill={handleApply3DStill}
                 onDownload4K={handleDownload4KStill}
+                onApply360={() => handleCapture360(true)}
+                onDownload360={() => handleCapture360(false)}
                 onApplyVideo={() => handleRecord3DVideo(true)}
                 onDownloadVideo={() => handleRecord3DVideo(false)}
+                onFlyToZone={handleFlyToZone}
+              />
+            )}
+
+            {/* ── TAB 2C-ALT: STAGE 3 WEBFLOW ENTERPRISE & PRIVATE PORTAL ── */}
+            {mode === "portal" && (
+              <WebflowPortalPanel
+                onJumpPage={(slug) => {
+                  setPageId(slug);
+                  setCanvasStage("site");
+                  showToast(`Switched preview to ${slug}`);
+                }}
+                onOpenStage={(stage) => {
+                  setMode("render3d");
+                  setCanvasStage("render3d");
+                  setShowLeftDrawer(true);
+                  if (stage === "stage1-interior") {
+                    setRender3dConfig((prev) => ({ ...prev, scene: "interior-360" }));
+                  } else if (stage === "stage2-masterplan") {
+                    setRender3dConfig((prev) => ({ ...prev, scene: "masterplan-terrain", cameraPreset: "birdseye" }));
+                  }
+                }}
+                onOpenGallery={(galleryId) => {
+                  setSelectedGalleryId(galleryId);
+                  setMode("galleries");
+                  setCanvasStage("site");
+                  setShowLeftDrawer(true);
+                }}
+                onPreviewPortalUrl={(_url, langKey) => {
+                  setPageId("enquiry");
+                  setPreviewLang(langKey || "en");
+                  setCanvasStage("site");
+                  showToast("Opened Private Client Viewing Portal in preview canvas!");
+                }}
+                showToast={showToast}
               />
             )}
 
@@ -2673,6 +2771,8 @@ export default function SiteEditor() {
                     ref={render3dRef}
                     config={render3dConfig}
                     onConfigChange={setRender3dConfig}
+                    onSelectZone={(key) => handleFlyToZone(key, false)}
+                    onBookZone={handleBookZone}
                     activeSlotImage={
                       activePreview?.kind === "image"
                         ? activePreview.src

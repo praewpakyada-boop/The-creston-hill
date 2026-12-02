@@ -1,15 +1,16 @@
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { Compass, Video } from "lucide-react";
+import { Calendar, Compass, Eye, MapPin, Video } from "lucide-react";
 import {
   CAMERA_PRESETS,
   LIGHTING_PRESETS,
+  MASTERPLAN_ZONES_3D,
   MATERIAL_FINISHES,
   RENDER3D_SCENES,
 } from "./render3dPresets";
 
-export { RENDER3D_SCENES, LIGHTING_PRESETS, MATERIAL_FINISHES, CAMERA_PRESETS };
+export { RENDER3D_SCENES, LIGHTING_PRESETS, MATERIAL_FINISHES, CAMERA_PRESETS, MASTERPLAN_ZONES_3D };
 
 function disposeObjectTree(root) {
   if (!root) return;
@@ -39,6 +40,13 @@ function sunVectorFromAngles(elevDeg, azimDeg, dist = 120) {
     dist * Math.cos(phi),
     dist * Math.sin(phi) * Math.cos(theta),
   );
+}
+
+function masterplanHeight(x, z) {
+  const radial = Math.hypot(x * 0.82, z * 0.9);
+  const valley = Math.pow(Math.max(0, radial - 16) * 0.145, 1.28);
+  const undulate = 0.72 * Math.sin(x * 0.08) * Math.cos(z * 0.08);
+  return valley + undulate - 0.5;
 }
 
 function createSkyDome() {
@@ -171,7 +179,6 @@ function buildEstateVillaScene(finish) {
   });
   glowMeshes.push(warmGlowMat);
 
-  // Sculpted valley backdrop ridges (leaving center level for villa pad)
   const terrain = createTerrainMesh(
     220,
     220,
@@ -188,29 +195,23 @@ function buildEstateVillaScene(finish) {
   );
   group.add(terrain);
 
-  // Foreground reflecting lake beyond terrace
   const lakeGeo = new THREE.PlaneGeometry(180, 62, 36, 18);
   lakeGeo.rotateX(-Math.PI / 2);
-  const lakeMat = new THREE.MeshPhysicalMaterial({
-    color: "#2D4249",
-    roughness: 0.12,
-    metalness: 0.35,
-    clearcoat: 1,
-  });
-  const lake = new THREE.Mesh(lakeGeo, lakeMat);
+  const lake = new THREE.Mesh(
+    lakeGeo,
+    new THREE.MeshPhysicalMaterial({ color: "#2D4249", roughness: 0.12, metalness: 0.35, clearcoat: 1 }),
+  );
   lake.position.set(0, -1.05, 42);
   lake.receiveShadow = true;
   waterMeshes.push(lake);
   group.add(lake);
 
-  // Travertine Arrival Plinth
   const plinth = new THREE.Mesh(new THREE.BoxGeometry(28, 0.9, 19), terraceMat);
   plinth.position.set(0, 0.35, 1);
   plinth.receiveShadow = true;
   plinth.castShadow = true;
   group.add(plinth);
 
-  // Infinity Reflection Pool on terrace
   const poolFrame = new THREE.Mesh(new THREE.BoxGeometry(14, 0.45, 5.4), stoneMat);
   poolFrame.position.set(2, 0.72, 7.2);
   poolFrame.receiveShadow = true;
@@ -226,7 +227,6 @@ function buildEstateVillaScene(finish) {
   waterMeshes.push(poolWater);
   group.add(poolWater);
 
-  // Main American Contemporary Residence Wings
   const mainWing = new THREE.Mesh(new THREE.BoxGeometry(15.5, 4.2, 8.2), stoneMat);
   mainWing.position.set(-1.5, 2.9, -2.5);
   mainWing.castShadow = true;
@@ -239,14 +239,12 @@ function buildEstateVillaScene(finish) {
   upperWing.receiveShadow = true;
   group.add(upperWing);
 
-  // Timber Wing & Veranda Pergola
   const timberPavilion = new THREE.Mesh(new THREE.BoxGeometry(7.2, 3.8, 7.8), timberMat);
   timberPavilion.position.set(8.6, 2.7, -1.4);
   timberPavilion.castShadow = true;
   timberPavilion.receiveShadow = true;
   group.add(timberPavilion);
 
-  // Deep Cantilevered Gable & Hip Roofs
   const upperRoof = new THREE.Mesh(new THREE.ConeGeometry(8.6, 2.6, 4), roofMat);
   upperRoof.rotation.y = Math.PI / 4;
   upperRoof.scale.set(1.18, 1, 0.92);
@@ -266,13 +264,11 @@ function buildEstateVillaScene(finish) {
   eavesTrim.castShadow = true;
   group.add(eavesTrim);
 
-  // Limestone Chimney
   const chimney = new THREE.Mesh(new THREE.BoxGeometry(1.4, 10.6, 1.4), stoneMat);
   chimney.position.set(-6.9, 5.3, -3.5);
   chimney.castShadow = true;
   group.add(chimney);
 
-  // Glazed Curtain Facades + Warm Interior Glow Backing
   const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(11.6, 3.1, 0.2), glassMat);
   frontGlass.position.set(-1.5, 2.7, 1.66);
   group.add(frontGlass);
@@ -289,7 +285,6 @@ function buildEstateVillaScene(finish) {
   interiorLight2.position.set(-2.4, 6.2, 0.74);
   group.add(interiorLight2);
 
-  // Timber Veranda Columns
   for (let i = 0; i < 5; i += 1) {
     const col = new THREE.Mesh(new THREE.BoxGeometry(0.28, 3.9, 0.28), timberMat);
     col.position.set(-6.8 + i * 3.1, 2.7, 3.1);
@@ -301,7 +296,6 @@ function buildEstateVillaScene(finish) {
   pergolaBeam.castShadow = true;
   group.add(pergolaBeam);
 
-  // Bollard Accent Uplights along pool edge
   for (let i = 0; i < 6; i += 1) {
     const bollard = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.55, 8), accentMat);
     bollard.position.set(-4.5 + i * 2.5, 1.05, 10.2);
@@ -311,8 +305,7 @@ function buildEstateVillaScene(finish) {
     group.add(tip);
   }
 
-  // Framing Khao Yai Trees
-  const treeSpots = [
+  for (const [tx, tz, sc, hs] of [
     [-16, -6, 1.4, -0.02],
     [-19, 3, 1.15, 0.01],
     [-14, 11, 1.25, 0.02],
@@ -323,12 +316,136 @@ function buildEstateVillaScene(finish) {
     [6, -15, 1.45, 0.02],
     [24, -14, 1.75, -0.01],
     [-25, -13, 1.6, 0.01],
-  ];
-  for (const [tx, tz, sc, hs] of treeSpots) {
+  ]) {
     group.add(createKhaoYaiTree(tx, tz, sc, hs));
   }
 
-  return { group, glowMeshes, waterMeshes, defaultTarget: [0, 3.5, 0] };
+  return { group, glowMeshes, waterMeshes, defaultPos: [28, 15, 32], defaultTarget: [0, 3.5, 0] };
+}
+
+function buildInterior360Scene(finish) {
+  const group = new THREE.Group();
+  const glowMeshes = [];
+  const waterMeshes = [];
+
+  const stoneMat = new THREE.MeshStandardMaterial({ color: finish.stone, roughness: 0.85, side: THREE.DoubleSide });
+  const timberMat = new THREE.MeshStandardMaterial({ color: finish.timber, roughness: 0.62 });
+  const plasterMat = new THREE.MeshStandardMaterial({ color: finish.terrace, roughness: 0.9, side: THREE.DoubleSide });
+  const sofaMat = new THREE.MeshStandardMaterial({ color: "#E9E1D4", roughness: 0.92 });
+  const rugMat = new THREE.MeshStandardMaterial({ color: "#BCAE9C", roughness: 0.96 });
+  const warmGlowMat = new THREE.MeshStandardMaterial({
+    color: "#FFE3B5",
+    emissive: new THREE.Color("#FFB55E"),
+    emissiveIntensity: 1.35,
+  });
+  glowMeshes.push(warmGlowMat);
+
+  // Exterior Khao Yai mountains visible through floor-to-ceiling pavilion glazing
+  const outdoorValley = createTerrainMesh(
+    220,
+    220,
+    60,
+    (x, z) => {
+      const dist = Math.hypot(x, z);
+      if (dist < 18) return -0.8;
+      return Math.pow((dist - 18) * 0.14, 1.3) * (0.8 + 0.3 * Math.sin(x * 0.08 + z * 0.07)) - 0.8;
+    },
+    "#47593C",
+    "#2A3B28",
+  );
+  group.add(outdoorValley);
+
+  const lake = new THREE.Mesh(
+    new THREE.PlaneGeometry(140, 80),
+    new THREE.MeshPhysicalMaterial({ color: "#2D4750", roughness: 0.12, metalness: 0.35 }),
+  );
+  lake.rotation.x = -Math.PI / 2;
+  lake.position.set(0, -0.45, -38);
+  group.add(lake);
+
+  // Interior Wide-Plank Walnut Flooring
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(18, 0.3, 14), timberMat);
+  floor.position.set(0, 0, 0);
+  floor.receiveShadow = true;
+  group.add(floor);
+
+  // Ceiling + Double-Height Exposed Walnut Trusses
+  const ceiling = new THREE.Mesh(new THREE.BoxGeometry(18.4, 0.3, 14.4), plasterMat);
+  ceiling.position.set(0, 7.6, 0);
+  group.add(ceiling);
+  for (let i = -6; i <= 6; i += 3) {
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.55, 14.2), timberMat);
+    beam.position.set(i, 7.25, 0);
+    beam.castShadow = true;
+    group.add(beam);
+  }
+
+  // Left & Back Limestone Walls + Hearth Fireplace
+  const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.4, 7.6, 14.2), plasterMat);
+  leftWall.position.set(-9, 3.8, 0);
+  group.add(leftWall);
+
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(18.2, 7.6, 0.4), stoneMat);
+  backWall.position.set(0, 3.8, 7);
+  group.add(backWall);
+
+  const hearth = new THREE.Mesh(new THREE.BoxGeometry(4.2, 7.5, 1.2), stoneMat);
+  hearth.position.set(-4.2, 3.75, 6.2);
+  hearth.castShadow = true;
+  group.add(hearth);
+
+  const fireGlow = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.1, 0.5), warmGlowMat);
+  fireGlow.position.set(-4.2, 1.0, 5.75);
+  group.add(fireGlow);
+
+  // Panoramic Mullion Window Columns (North & East walls open to valley vistas)
+  for (let x = -8.8; x <= 8.8; x += 4.4) {
+    const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.22, 7.6, 0.22), timberMat);
+    mullion.position.set(x, 3.8, -7);
+    group.add(mullion);
+  }
+  for (let z = -6.8; z <= 6.8; z += 4.5) {
+    const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.22, 7.6, 0.22), timberMat);
+    mullion.position.set(9, 3.8, z);
+    group.add(mullion);
+  }
+
+  // Living Room Ensemble (Rug, 2 Sofas, Travertine Coffee Table, Pendant Chandelier)
+  const rug = new THREE.Mesh(new THREE.BoxGeometry(8.8, 0.06, 6.4), rugMat);
+  rug.position.set(0, 0.17, 0);
+  rug.receiveShadow = true;
+  group.add(rug);
+
+  for (const [sx, sy, sz, rotY] of [
+    [0, 0.55, 2.3, 0],
+    [-3.1, 0.55, -0.2, Math.PI / 2],
+  ]) {
+    const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.65, 1.4), sofaMat);
+    sofaBase.position.set(sx, sy, sz);
+    sofaBase.rotation.y = rotY;
+    sofaBase.castShadow = true;
+    sofaBase.receiveShadow = true;
+    group.add(sofaBase);
+  }
+
+  const table = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.45, 1.5), stoneMat);
+  table.position.set(0.2, 0.42, -0.2);
+  table.castShadow = true;
+  group.add(table);
+
+  // Architectural Ring Chandelier
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.06, 10, 48), timberMat);
+  ring.rotation.x = Math.PI / 2;
+  ring.position.set(0, 5.2, 0);
+  group.add(ring);
+  for (let i = 0; i < 6; i += 1) {
+    const ang = (i / 6) * Math.PI * 2;
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 10), warmGlowMat);
+    bulb.position.set(Math.cos(ang) * 1.75, 5.1, Math.sin(ang) * 1.75);
+    group.add(bulb);
+  }
+
+  return { group, glowMeshes, waterMeshes, defaultPos: [0, 2.6, 3.6], defaultTarget: [0, 2.4, -3.5] };
 }
 
 function buildValleyLakeScene(finish) {
@@ -346,7 +463,6 @@ function buildValleyLakeScene(finish) {
   });
   glowMeshes.push(warmGlowMat);
 
-  // Valley shoreline & mountain amphitheater
   const terrain = createTerrainMesh(
     240,
     240,
@@ -362,7 +478,6 @@ function buildValleyLakeScene(finish) {
   );
   group.add(terrain);
 
-  // Large Reflective Lake
   const lakeGeo = new THREE.PlaneGeometry(180, 180, 48, 48);
   lakeGeo.rotateX(-Math.PI / 2);
   const lake = new THREE.Mesh(
@@ -374,7 +489,6 @@ function buildValleyLakeScene(finish) {
   waterMeshes.push(lake);
   group.add(lake);
 
-  // Stone Jetty & Viewing Pavilion over the water
   const jetty = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.7, 20), stoneMat);
   jetty.position.set(0, 0.15, 2);
   jetty.castShadow = true;
@@ -399,7 +513,6 @@ function buildValleyLakeScene(finish) {
   pavRoof.castShadow = true;
   group.add(pavRoof);
 
-  // Hanging Warm Lanterns + Jetty Bollards
   for (const [lx, ly, lz] of [[-2.5, 3.9, -7.5], [2.5, 3.9, -7.5], [-2.8, 0.9, 1], [2.8, 0.9, 1], [-2.8, 0.9, 7], [2.8, 0.9, 7]]) {
     const orb = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 10), warmGlowMat);
     orb.position.set(lx, ly, lz);
@@ -412,91 +525,103 @@ function buildValleyLakeScene(finish) {
     group.add(tree);
   }
 
-  return { group, glowMeshes, waterMeshes, defaultTarget: [0, 2.5, -4] };
+  return { group, glowMeshes, waterMeshes, defaultPos: [-22, 8, 26], defaultTarget: [0, 2.5, -4] };
 }
 
-function buildMasterplanScene(finish) {
+function buildMasterplanScene(finish, selectedZoneKey = "a") {
   const group = new THREE.Group();
   const glowMeshes = [];
   const waterMeshes = [];
-
-  const accentGlowMat = new THREE.MeshStandardMaterial({
-    color: "#E8D5B0",
-    emissive: new THREE.Color(finish.accent),
-    emissiveIntensity: 0.7,
-    roughness: 0.35,
-  });
-  glowMeshes.push(accentGlowMat);
+  const interactiveMeshes = [];
 
   const terrain = createTerrainMesh(
     200,
     200,
     84,
-    (x, z) => {
-      const radial = Math.hypot(x * 0.82, z * 0.9);
-      const valley = Math.pow(Math.max(0, radial - 16) * 0.13, 1.25);
-      const undulate = 0.65 * Math.sin(x * 0.08) * Math.cos(z * 0.08);
-      return valley + undulate - 0.5;
-    },
+    masterplanHeight,
     "#606D52",
     "#33442F",
   );
   group.add(terrain);
 
-  // Central Water Sanctuary
-  const lakeGeo = new THREE.CircleGeometry(14, 40);
+  // Central Reflective Water Sanctuary
+  const lakeGeo = new THREE.CircleGeometry(14.5, 48);
   lakeGeo.rotateX(-Math.PI / 2);
   const lake = new THREE.Mesh(
     lakeGeo,
-    new THREE.MeshPhysicalMaterial({ color: "#32535D", roughness: 0.12, metalness: 0.35 }),
+    new THREE.MeshPhysicalMaterial({ color: "#32535D", roughness: 0.1, metalness: 0.35, clearcoat: 1 }),
   );
-  lake.position.y = 0.05;
+  lake.position.y = 0.06;
   waterMeshes.push(lake);
   group.add(lake);
 
-  // Estate Boulevard Ring + Radial Spines
-  const roadMat = new THREE.MeshStandardMaterial({ color: finish.terrace, roughness: 0.9 });
-  const ringRoad = new THREE.Mesh(new THREE.RingGeometry(21, 22.8, 64), roadMat);
-  ringRoad.rotation.x = -Math.PI / 2;
-  ringRoad.position.y = 0.25;
-  group.add(ringRoad);
+  // Subtle Topographic Contour Rings
+  const contourMat = new THREE.MeshBasicMaterial({ color: "#C4AD8A", transparent: true, opacity: 0.25, side: THREE.DoubleSide });
+  for (const r of [20, 26, 32, 38, 44]) {
+    const ring = new THREE.Mesh(new THREE.RingGeometry(r, r + 0.16, 64), contourMat);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = Math.max(0.25, masterplanHeight(r, 0) * 0.85 + 0.15);
+    group.add(ring);
+  }
 
-  // 8 Quiet Zone Plot Massing Blocks arranged radially
-  const padMat = new THREE.MeshStandardMaterial({ color: finish.stone, roughness: 0.78 });
-  for (let i = 0; i < 8; i += 1) {
-    const angle = (i / 8) * Math.PI * 2 + 0.2;
+  // Clickable 8 Estate Zones (matching ZONES a..g from estate.js)
+  const padMat = new THREE.MeshStandardMaterial({ color: finish.stone, roughness: 0.72 });
+  const padSelectedMat = new THREE.MeshStandardMaterial({
+    color: "#FFF3DC",
+    emissive: new THREE.Color("#C4AD8A"),
+    emissiveIntensity: 0.45,
+    roughness: 0.5,
+  });
+
+  for (const zone of MASTERPLAN_ZONES_3D) {
+    const isSel = zone.key === selectedZoneKey;
+    const beaconMat = new THREE.MeshStandardMaterial({
+      color: isSel ? "#FFFFFF" : "#E8D5B0",
+      emissive: new THREE.Color(isSel ? "#FFE0A3" : zone.color),
+      emissiveIntensity: isSel ? 1.5 : 0.7,
+      roughness: 0.3,
+    });
+    glowMeshes.push(beaconMat);
+
     for (let sub = -1; sub <= 1; sub += 1) {
-      const a = angle + sub * 0.16;
-      const radius = 29 + Math.abs(sub) * 6.5;
-      const px = Math.cos(a) * radius;
-      const pz = Math.sin(a) * radius;
-      const radial = Math.hypot(px * 0.82, pz * 0.9);
-      const py = Math.pow(Math.max(0, radial - 16) * 0.13, 1.25) + 0.65 * Math.sin(px * 0.08) * Math.cos(pz * 0.08);
+      const a = zone.angle + sub * 0.15;
+      const rad = zone.radius + Math.abs(sub) * 2.8;
+      const px = Math.cos(a) * rad;
+      const pz = Math.sin(a) * rad;
+      const py = masterplanHeight(px, pz);
 
-      const massing = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.1, 2.6), padMat);
-      massing.position.set(px, py + 0.1, pz);
-      massing.rotation.y = -a;
-      massing.castShadow = true;
-      massing.receiveShadow = true;
-      group.add(massing);
+      const pad = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.35, 3.1), isSel ? padSelectedMat : padMat);
+      pad.position.set(px, py + 0.35, pz);
+      pad.rotation.y = -a;
+      pad.castShadow = true;
+      pad.receiveShadow = true;
+      pad.userData.zoneKey = zone.key;
+      interactiveMeshes.push(pad);
+      group.add(pad);
 
-      const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 10), accentGlowMat);
-      beacon.position.set(px, py + 1.05, pz);
+      // Architectural clickable beacon sphere above each cluster center
+      const beacon = new THREE.Mesh(
+        new THREE.SphereGeometry(sub === 0 ? (isSel ? 0.85 : 0.62) : 0.38, 12, 12),
+        beaconMat,
+      );
+      beacon.position.set(px, py + (sub === 0 ? 2.1 : 1.5), pz);
+      beacon.userData.zoneKey = zone.key;
+      interactiveMeshes.push(beacon);
       group.add(beacon);
     }
   }
 
-  for (let t = 0; t < 18; t += 1) {
-    const ang = (t / 18) * Math.PI * 2;
-    const rad = 46 + (t % 3) * 5;
+  for (let t = 0; t < 20; t += 1) {
+    const ang = (t / 20) * Math.PI * 2;
+    const rad = 47 + (t % 3) * 5;
     const tx = Math.cos(ang) * rad;
     const tz = Math.sin(ang) * rad;
     const tree = createKhaoYaiTree(tx, tz, 1.35, (t % 4) * 0.01);
-    tree.position.y = 2.6;
+    tree.position.y = masterplanHeight(tx, tz);
     group.add(tree);
   }
 
-  return { group, glowMeshes, waterMeshes, defaultTarget: [0, 1.5, 0] };
+  return { group, glowMeshes, waterMeshes, interactiveMeshes, defaultPos: [0, 44, 34], defaultTarget: [0, 1.5, 0] };
 }
 
 function buildPhotoDioramaScene(finish, imageUrl) {
@@ -504,7 +629,6 @@ function buildPhotoDioramaScene(finish, imageUrl) {
   const glowMeshes = [];
   const waterMeshes = [];
 
-  // Dark Espresso Museum Gallery Floor
   const floor = new THREE.Mesh(
     new THREE.CircleGeometry(70, 48),
     new THREE.MeshStandardMaterial({ color: "#1B1714", roughness: 0.35, metalness: 0.2 }),
@@ -514,9 +638,8 @@ function buildPhotoDioramaScene(finish, imageUrl) {
   floor.receiveShadow = true;
   group.add(floor);
 
-  // Curved IMAX Exhibition Screen displaying active slot image
   const screenGeo = new THREE.CylinderGeometry(28, 28, 16, 48, 1, true, Math.PI * 0.66, Math.PI * 0.68);
-  screenGeo.scale(-1, 1, 1); // Flip normals inward toward viewer
+  screenGeo.scale(-1, 1, 1);
   const screenMat = new THREE.MeshBasicMaterial({ color: "#FFFFFF", side: THREE.FrontSide });
   const screen = new THREE.Mesh(screenGeo, screenMat);
   screen.position.set(0, 8.2, 6);
@@ -538,7 +661,6 @@ function buildPhotoDioramaScene(finish, imageUrl) {
     },
   );
 
-  // Architectural Champagne Plinth Rim
   const rim = new THREE.Mesh(
     new THREE.TorusGeometry(28, 0.22, 12, 64, Math.PI * 0.68),
     new THREE.MeshStandardMaterial({ color: finish.accent, roughness: 0.35, metalness: 0.5 }),
@@ -548,7 +670,6 @@ function buildPhotoDioramaScene(finish, imageUrl) {
   rim.position.set(0, 0.25, 6);
   group.add(rim);
 
-  // Floating sunlit pollen/mist particles
   const pCount = 260;
   const pPos = new Float32Array(pCount * 3);
   for (let i = 0; i < pCount; i += 1) {
@@ -562,14 +683,22 @@ function buildPhotoDioramaScene(finish, imageUrl) {
   const points = new THREE.Points(pGeo, pMat);
   group.add(points);
 
-  return { group, glowMeshes, waterMeshes, particles: points, defaultTarget: [0, 7.5, -14] };
+  return { group, glowMeshes, waterMeshes, particles: points, defaultPos: [0, 8.5, 22], defaultTarget: [0, 7.5, -14] };
 }
 
 /**
- * WebGL Three.js Architectural 3D Render Engine with 4K Still Capture & 6s Flythrough Video Recording.
+ * Stage 1 (Corona / Lumion 360° & Flythrough) + Stage 2 (PlayCanvas / UE5 Interactive Masterplan).
  */
 const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
-  { config, onConfigChange, activeSlotImage, recordingProgress = 0, busyLabel = "" },
+  {
+    config,
+    onConfigChange,
+    onSelectZone,
+    onBookZone,
+    activeSlotImage,
+    recordingProgress = 0,
+    busyLabel = "",
+  },
   ref,
 ) {
   const containerRef = useRef(null);
@@ -578,12 +707,17 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
   configRef.current = config;
 
   const [webglError, setWebglError] = useState("");
+  const [hoverZoneKey, setHoverZoneKey] = useState("");
   const currentSceneMeta = useMemo(
     () => RENDER3D_SCENES.find((s) => s.id === config.scene) || RENDER3D_SCENES[0],
     [config.scene],
   );
+  const activeZoneMeta = useMemo(
+    () => MASTERPLAN_ZONES_3D.find((z) => z.key === (config.selectedZoneKey || "a")) || MASTERPLAN_ZONES_3D[0],
+    [config.selectedZoneKey],
+  );
 
-  // Initialize Three.js WebGLRenderer, Camera, Controls, Sky, Lights
+  // Initialize Three.js WebGLRenderer, Camera, Controls, Sky, Lights & Raycaster
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return undefined;
@@ -623,9 +757,9 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.maxPolarAngle = Math.PI * 0.48;
-    controls.minDistance = 8;
-    controls.maxDistance = 95;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.minDistance = 0.5;
+    controls.maxDistance = 105;
     controls.target.set(...startPreset.target);
     controls.update();
 
@@ -660,9 +794,51 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
       camGoalPos: null,
       camGoalTarget: null,
       recordingActive: false,
-      recordOrbitSpeed: 0,
+      recordPath: "orbit",
+      recordStartMs: 0,
+      recordDurationMs: 6000,
+      recordStartPos: new THREE.Vector3(),
+      recordStartTarget: new THREE.Vector3(),
+      recordOrbitSpeed: 2.1,
     };
     engineRef.current = engine;
+
+    // Interactive PlayCanvas-style Raycaster for 3D Masterplan zones
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let downPos = { x: 0, y: 0 };
+
+    const pickZoneFromEvent = (ev) => {
+      const interactives = engine.worldExtras?.interactiveMeshes;
+      if (!interactives || !interactives.length) return "";
+      const rect = renderer.domElement.getBoundingClientRect();
+      if (!rect.width || !rect.height) return "";
+      pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(interactives, false);
+      return hits[0]?.object?.userData?.zoneKey || "";
+    };
+
+    const onPointerMove = (ev) => {
+      const key = pickZoneFromEvent(ev);
+      setHoverZoneKey(key);
+    };
+    const onPointerDown = (ev) => {
+      downPos = { x: ev.clientX, y: ev.clientY };
+    };
+    const onPointerUp = (ev) => {
+      const dist = Math.hypot(ev.clientX - downPos.x, ev.clientY - downPos.y);
+      if (dist > 6) return;
+      const key = pickZoneFromEvent(ev);
+      if (key) {
+        onSelectZone?.(key);
+      }
+    };
+
+    renderer.domElement.addEventListener("pointermove", onPointerMove);
+    renderer.domElement.addEventListener("pointerdown", onPointerDown);
+    renderer.domElement.addEventListener("pointerup", onPointerUp);
 
     const ro = new ResizeObserver(() => {
       if (!container || engine.recordingActive) return;
@@ -681,7 +857,6 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
       const elapsed = clock.getElapsedTime();
       const cfg = configRef.current;
 
-      // Animate water waves + floating particles
       const extras = engine.worldExtras;
       if (extras?.waterMeshes) {
         for (const wMesh of extras.waterMeshes) {
@@ -699,18 +874,47 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
         extras.particles.rotation.y = elapsed * 0.03;
       }
 
-      // Smooth camera transition toward preset
-      if (engine.camGoalPos && engine.camGoalTarget) {
-        camera.position.lerp(engine.camGoalPos, 0.08);
-        controls.target.lerp(engine.camGoalTarget, 0.08);
-        if (camera.position.distanceTo(engine.camGoalPos) < 0.08) {
-          engine.camGoalPos = null;
-          engine.camGoalTarget = null;
+      if (engine.recordingActive) {
+        const t = THREE.MathUtils.clamp(
+          (Date.now() - engine.recordStartMs) / engine.recordDurationMs,
+          0,
+          1,
+        );
+        if (engine.recordPath === "dolly-in") {
+          const closerPos = engine.recordStartPos.clone().lerp(engine.recordStartTarget, 0.42);
+          camera.position.lerpVectors(engine.recordStartPos, closerPos, t);
+          controls.autoRotate = false;
+        } else if (engine.recordPath === "horizon-sweep") {
+          const offsetAngle = (t - 0.5) * 0.85;
+          const rel = engine.recordStartPos.clone().sub(engine.recordStartTarget);
+          rel.applyAxisAngle(new THREE.Vector3(0, 1, 0), offsetAngle);
+          camera.position.copy(engine.recordStartTarget).add(rel);
+          controls.autoRotate = false;
+        } else if (engine.recordPath === "interior-pan") {
+          const yaw = t * Math.PI * 2;
+          controls.target.set(
+            camera.position.x + Math.sin(yaw) * 4,
+            camera.position.y - 0.1,
+            camera.position.z - Math.cos(yaw) * 4,
+          );
+          controls.autoRotate = false;
+        } else {
+          controls.autoRotate = true;
+          controls.autoRotateSpeed = engine.recordOrbitSpeed;
         }
+      } else {
+        if (engine.camGoalPos && engine.camGoalTarget) {
+          camera.position.lerp(engine.camGoalPos, 0.08);
+          controls.target.lerp(engine.camGoalTarget, 0.08);
+          if (camera.position.distanceTo(engine.camGoalPos) < 0.08) {
+            engine.camGoalPos = null;
+            engine.camGoalTarget = null;
+          }
+        }
+        controls.autoRotate = Boolean(cfg.autoOrbit);
+        controls.autoRotateSpeed = (cfg.orbitSpeed ?? 0.45) * 1.6;
       }
 
-      controls.autoRotate = Boolean(cfg.autoOrbit || engine.recordingActive);
-      controls.autoRotateSpeed = engine.recordingActive ? engine.recordOrbitSpeed : (cfg.orbitSpeed ?? 0.45) * 1.6;
       controls.update();
       renderer.render(scene, camera);
     };
@@ -719,6 +923,9 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      renderer.domElement.removeEventListener("pointermove", onPointerMove);
+      renderer.domElement.removeEventListener("pointerdown", onPointerDown);
+      renderer.domElement.removeEventListener("pointerup", onPointerUp);
       controls.dispose();
       disposeObjectTree(engine.worldGroup);
       disposeObjectTree(sky.mesh);
@@ -730,7 +937,7 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
     };
   }, []);
 
-  // Rebuild architectural scene only when scene ID, material finish, or activeSlotImage (for diorama) changes
+  // Rebuild architectural scene on scene ID, finish, diorama image, or masterplan active zone change
   useEffect(() => {
     const engine = engineRef.current;
     if (!engine) return;
@@ -741,10 +948,12 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
 
     const finish = MATERIAL_FINISHES.find((f) => f.id === config.materialFinish) || MATERIAL_FINISHES[0];
     let built;
-    if (config.scene === "valley-lake") {
+    if (config.scene === "interior-360") {
+      built = buildInterior360Scene(finish);
+    } else if (config.scene === "valley-lake") {
       built = buildValleyLakeScene(finish);
     } else if (config.scene === "masterplan-terrain") {
-      built = buildMasterplanScene(finish);
+      built = buildMasterplanScene(finish, config.selectedZoneKey || "a");
     } else if (config.scene === "photo-depth-3d") {
       built = buildPhotoDioramaScene(finish, activeSlotImage);
     } else {
@@ -754,12 +963,18 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
     engine.worldGroup = built.group;
     engine.worldExtras = built;
     engine.scene.add(built.group);
-    if (built.defaultTarget) {
+    if (built.defaultPos && built.defaultTarget) {
+      engine.camGoalPos = new THREE.Vector3(...built.defaultPos);
       engine.camGoalTarget = new THREE.Vector3(...built.defaultTarget);
     }
-  }, [config.scene, config.materialFinish, config.scene === "photo-depth-3d" ? activeSlotImage : ""]);
+  }, [
+    config.scene,
+    config.materialFinish,
+    config.scene === "masterplan-terrain" ? config.selectedZoneKey : "",
+    config.scene === "photo-depth-3d" ? activeSlotImage : "",
+  ]);
 
-  // Live Lighting, Sky Shader, Fog & Exposure update (instant 60fps — no geometry rebuild)
+  // Live Lighting, Sky Shader, Fog & Exposure update
   useEffect(() => {
     const engine = engineRef.current;
     if (!engine) return;
@@ -784,8 +999,7 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
     engine.scene.fog.density = config.fogDensity;
     engine.renderer.toneMappingExposure = config.exposure;
 
-    // Brighten interior architectural lights dynamically toward dusk
-    const duskBoost = config.sunElevation < 28 ? 1.5 - (config.sunElevation / 28) * 1.0 : 0.35;
+    const duskBoost = config.sunElevation < 28 ? 1.5 - (config.sunElevation / 28) * 1.0 : 0.45;
     if (engine.worldExtras?.glowMeshes) {
       for (const mat of engine.worldExtras.glowMeshes) {
         mat.emissiveIntensity = duskBoost;
@@ -803,8 +1017,26 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
     engine.camGoalTarget = new THREE.Vector3(...preset.target);
   }, [config.cameraPreset]);
 
-  // Expose High-Res Still Capture & 6s Flythrough Video Recorder
   useImperativeHandle(ref, () => ({
+    flyToZone(zoneKey, lakeSightline = false) {
+      const engine = engineRef.current;
+      const zone = MASTERPLAN_ZONES_3D.find((z) => z.key === zoneKey);
+      if (!engine || !zone) return;
+      const px = Math.cos(zone.angle) * zone.radius;
+      const pz = Math.sin(zone.angle) * zone.radius;
+      const py = masterplanHeight(px, pz);
+
+      if (lakeSightline) {
+        // Stand at hillside plot elevation looking inward across the central valley lake
+        engine.camGoalPos = new THREE.Vector3(px, py + 3.2, pz);
+        engine.camGoalTarget = new THREE.Vector3(0, 1.0, 0);
+      } else {
+        // Elevated architectural overview of the plot cluster
+        engine.camGoalPos = new THREE.Vector3(px * 1.55, py + 15, pz * 1.55);
+        engine.camGoalTarget = new THREE.Vector3(px * 0.75, py + 1.2, pz * 0.75);
+      }
+    },
+
     async captureStill(width = 2560, height = 1440, mime = "image/jpeg", quality = 0.94) {
       const engine = engineRef.current;
       const container = containerRef.current;
@@ -835,7 +1067,77 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
       return new File([blob], `creston-3d-${configRef.current.scene}-${Date.now()}.${ext}`, { type: mime });
     },
 
-    async recordFlythrough(durationSeconds = 6, onProgress) {
+    async capturePanorama360(width = 4096, height = 2048) {
+      const engine = engineRef.current;
+      const container = containerRef.current;
+      if (!engine || !container) throw new Error("3D render viewport is not ready yet.");
+
+      const cubeRenderTarget = new THREE.WebGLCubeRenderTarget(1024, {
+        type: THREE.UnsignedByteType,
+        colorSpace: THREE.SRGBColorSpace,
+      });
+      const cubeCam = new THREE.CubeCamera(0.1, 400, cubeRenderTarget);
+      if (configRef.current.scene === "interior-360") {
+        cubeCam.position.set(0, 2.5, 0);
+      } else {
+        cubeCam.position.copy(engine.camera.position);
+      }
+      cubeCam.update(engine.renderer, engine.scene);
+
+      const eqScene = new THREE.Scene();
+      const eqCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      const eqGeo = new THREE.PlaneGeometry(2, 2);
+      const eqMat = new THREE.ShaderMaterial({
+        uniforms: { tCube: { value: cubeRenderTarget.texture } },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform samplerCube tCube;
+          varying vec2 vUv;
+          const float PI = 3.141592653589793;
+          void main() {
+            float theta = (vUv.x - 0.5) * 2.0 * PI;
+            float phi = (vUv.y - 0.5) * PI;
+            vec3 dir = vec3(cos(phi) * sin(theta), sin(phi), cos(phi) * cos(theta));
+            gl_FragColor = textureCube(tCube, dir);
+          }
+        `,
+      });
+      const quad = new THREE.Mesh(eqGeo, eqMat);
+      eqScene.add(quad);
+
+      const prevW = container.clientWidth || 960;
+      const prevH = container.clientHeight || 540;
+      const prevDpr = engine.renderer.getPixelRatio();
+
+      engine.renderer.setPixelRatio(1);
+      engine.renderer.setSize(width, height, false);
+      engine.renderer.render(eqScene, eqCam);
+
+      const blob = await new Promise((resolve) =>
+        engine.renderer.domElement.toBlob((b) => resolve(b), "image/jpeg", 0.94),
+      );
+
+      engine.renderer.setPixelRatio(prevDpr);
+      engine.renderer.setSize(prevW, prevH, false);
+      engine.renderer.render(engine.scene, engine.camera);
+
+      eqGeo.dispose();
+      eqMat.dispose();
+      cubeRenderTarget.dispose();
+
+      if (!blob) throw new Error("Could not encode 360° panorama.");
+      return new File([blob], `creston-360-panorama-${configRef.current.scene}-${Date.now()}.jpg`, {
+        type: "image/jpeg",
+      });
+    },
+
+    async recordFlythrough(durationSeconds = 6, pathType = "orbit", onProgress) {
       const engine = engineRef.current;
       const container = containerRef.current;
       if (!engine || !container) throw new Error("3D render viewport is not ready yet.");
@@ -857,8 +1159,14 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
       const prevH = container.clientHeight || 540;
       const prevDpr = engine.renderer.getPixelRatio();
 
-      engine.recordingActive = true;
+      engine.recordPath = pathType || "orbit";
+      engine.recordStartMs = Date.now();
+      engine.recordDurationMs = durationSeconds * 1000;
+      engine.recordStartPos.copy(engine.camera.position);
+      engine.recordStartTarget.copy(engine.controls.target);
       engine.recordOrbitSpeed = 2.1;
+      engine.recordingActive = true;
+
       engine.renderer.setPixelRatio(1);
       engine.renderer.setSize(1280, 720, false);
       engine.camera.aspect = 16 / 9;
@@ -898,7 +1206,7 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
             reject(new Error("Recorded 3D video was empty."));
             return;
           }
-          resolve(new File([blob], `creston-3d-flythrough-${configRef.current.scene}-${Date.now()}.${ext}`, { type: cleanMime }));
+          resolve(new File([blob], `creston-3d-${pathType}-${configRef.current.scene}-${Date.now()}.${ext}`, { type: cleanMime }));
         };
         recorder.onerror = () => {
           window.clearInterval(timer);
@@ -927,24 +1235,80 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#141214]" data-testid="render3d-viewport">
-      <div ref={containerRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
+      <div
+        ref={containerRef}
+        className={`h-full w-full ${hoverZoneKey ? "cursor-pointer" : "cursor-grab active:cursor-grabbing"}`}
+      />
 
       {/* Top-Left HUD Badge */}
       <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 rounded bg-[#161518]/80 px-3 py-1.5 text-[#F7F2EA] backdrop-blur">
         <Compass className="h-3.5 w-3.5 text-[#C4AD8A]" />
         <div>
           <p className="font-editorial-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C4AD8A]">
-            WebGL 3D Render Studio · {currentSceneMeta.label}
+            3D Render Studio · {currentSceneMeta.label}
           </p>
           <p className="text-[10px] text-[#A49386]">
-            Drag to orbit · Scroll to zoom · Right-drag to pan
+            {config.scene === "masterplan-terrain"
+              ? "Click any illuminated hillside plot · Drag to orbit · Scroll to zoom"
+              : "Drag to orbit 360° · Scroll to zoom · Right-drag to pan"}
           </p>
         </div>
       </div>
 
+      {/* Stage 2 Floating PlayCanvas-style Interactive Zone Card (visible on masterplan-terrain) */}
+      {config.scene === "masterplan-terrain" && (
+        <div
+          className="absolute right-3 top-3 z-10 w-[248px] rounded border border-[#C4AD8A]/45 bg-[#161518]/90 p-3 text-[#F7F2EA] shadow-2xl backdrop-blur"
+          data-testid="render3d-zone-hud"
+        >
+          <div className="flex items-center justify-between text-[9.5px] uppercase tracking-[0.14em] text-[#C4AD8A]">
+            <span className="inline-flex items-center gap-1">
+              <MapPin className="h-3 w-3" />
+              Interactive Hillside Map
+            </span>
+            <span>{activeZoneMeta.range}</span>
+          </div>
+          <p className="mt-1 font-display text-[20px] leading-tight text-white">{activeZoneMeta.label}</p>
+          <p className="mt-0.5 text-[10.5px] text-[#E5DDD2]">{activeZoneMeta.sightline}</p>
+
+          {/* Contour Tier Progress Bar */}
+          <div className="mt-2">
+            <div className="flex justify-between text-[9.5px] text-[#A49386]">
+              <span>Elevation Tier</span>
+              <span className="text-[#F7F2EA]">{activeZoneMeta.contourTier}</span>
+            </div>
+            <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full bg-[#C4AD8A] transition-all duration-300"
+                style={{ width: `${activeZoneMeta.elevationPct}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+            <button
+              type="button"
+              onClick={() => onBookZone?.(activeZoneMeta, true)}
+              className="inline-flex items-center justify-center gap-1 border border-[#C4AD8A]/60 bg-[#2B2521] px-2 py-1 text-[9.5px] uppercase tracking-[0.08em] text-[#F7F2EA] hover:bg-[#3B322C]"
+            >
+              <Eye className="h-3 w-3 text-[#C4AD8A]" />
+              <span>Lake View</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onBookZone?.(activeZoneMeta, false)}
+              className="inline-flex items-center justify-center gap-1 bg-[#C4AD8A] px-2 py-1 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#161518] hover:bg-[#D5C2A3]"
+            >
+              <Calendar className="h-3 w-3" />
+              <span>Book Zone →</span>
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Top-Right Recording / Busy Pill */}
       {(recordingProgress > 0 || busyLabel) && (
-        <div className="pointer-events-none absolute right-3 top-3 flex items-center gap-2 rounded border border-[#C4AD8A]/60 bg-[#161518]/90 px-3 py-1.5 font-mono text-[11px] text-[#F7F2EA] backdrop-blur">
+        <div className="pointer-events-none absolute right-3 top-3 z-20 flex items-center gap-2 rounded border border-[#C4AD8A]/60 bg-[#161518]/95 px-3 py-1.5 font-mono text-[11px] text-[#F7F2EA] backdrop-blur">
           <Video className="h-3.5 w-3.5 animate-pulse text-red-400" />
           <span>{recordingProgress > 0 ? `Recording Flythrough ${recordingProgress}%` : busyLabel}</span>
         </div>
