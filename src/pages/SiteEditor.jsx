@@ -1270,35 +1270,35 @@ export default function SiteEditor() {
       setShowLeftDrawer(true);
       if (q.includes("360") || q.includes("panorama") || q.includes("interior") || q.includes("ภายใน")) {
         setRender3dConfig((prev) => ({ ...prev, scene: "interior-360" }));
-        return "Opened 360° Interior Panorama Studio (Stage 1)";
+        return "Selected illustrative interior scene; open concept sandbox to view.";
       }
       if (q.includes("dusk") || q.includes("พลบค่ำ")) {
         const preset = LIGHTING_PRESETS.find((m) => m.id === "blue-dusk");
         if (preset) {
           setRender3dConfig((prev) => ({ ...prev, ...preset, mood: preset.id }));
-          return "Opened 3D Render Studio in Blue Dusk lighting";
+          return "Selected concept Blue Dusk lighting.";
         }
       }
       if (q.includes("mist") || q.includes("morning") || q.includes("หมอกเช้า")) {
         const preset = LIGHTING_PRESETS.find((m) => m.id === "morning-mist");
         if (preset) {
           setRender3dConfig((prev) => ({ ...prev, ...preset, mood: preset.id }));
-          return "Opened 3D Render Studio in Morning Mist lighting";
+          return "Selected concept Morning Mist lighting.";
         }
       }
       if (q.includes("masterplan") || q.includes("playcanvas") || q.includes("ผัง")) {
         setRender3dConfig((prev) => ({ ...prev, scene: "masterplan-terrain", cameraPreset: "birdseye" }));
-        return "Opened Interactive 3D Khao Yai Masterplan (Stage 2)";
+        return "Selected illustrative masterplan; open concept sandbox to view.";
       }
       if (q.includes("lake") || q.includes("ทะเลสาบ")) {
         setRender3dConfig((prev) => ({ ...prev, scene: "valley-lake", cameraPreset: "lakeside" }));
-        return "Opened 3D Lakeside Pavilion Render";
+        return "Selected illustrative lakeside scene; open concept sandbox to view.";
       }
       if (q.includes("photo") || q.includes("ภาพ")) {
         setRender3dConfig((prev) => ({ ...prev, scene: "photo-depth-3d" }));
-        return "Opened Photo → 3D Immersive Diorama Stage";
+        return "Selected photo projection; open concept sandbox to view.";
       }
-      return "Opened WebGL Immersive 3D Render Studio";
+      return "Opened Project Visuals; concept sandbox is optional.";
     }
 
     if (pageMatch) {
@@ -2736,7 +2736,7 @@ export default function SiteEditor() {
                   <div className="flex h-full min-h-0 flex-col text-[#F7F2EA]">
                     <div className="shrink-0 border-b border-white/15 px-4 py-3">
                       <p className="font-editorial-sans text-xs uppercase tracking-[0.14em] text-[#C4AD8A]">Source media · {activeSlot?.label || "No slot selected"}</p>
-                      <p className="mt-1 text-xs text-[#D8D0C5]">Original media preview — no generated geometry or replacement.</p>
+                      <p className="mt-1 text-xs text-[#D8D0C5]">Current slot source — no generated geometry or replacement.</p>
                     </div>
                     <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden p-3">
                       {!activePreview?.src ? (
