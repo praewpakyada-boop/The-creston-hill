@@ -6,7 +6,7 @@ const en = {
     "legacy": "PHILOSOPHY",
     "masterplan": "MASTERPLAN",
     "collections": "COLLECTIONS",
-    "lifestyles": "LIFE & GALLERY",
+    "lifestyles": "LIFESTYLE & GALLERY",
     "location": "LOCATION",
     "journal": "JOURNAL",
     "enquiry": "PRIVATE ENQUIRY",
@@ -1512,7 +1512,7 @@ const en = {
       "legacy": "PHILOSOPHY",
       "masterplan": "MASTERPLAN",
       "collections": "COLLECTIONS",
-      "lifestyles": "LIFE & GALLERY",
+      "lifestyles": "LIFESTYLE & GALLERY",
       "location": "LOCATION",
       "journal": "JOURNAL"
     },

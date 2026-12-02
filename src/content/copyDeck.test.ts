@@ -19,7 +19,7 @@ function collectLeafStrings(value: unknown, out: string[] = []): string[] {
 test('Locked v5 FINAL Shared UI, Navigation & Footer strings match verbatim', () => {
   assert.deepEqual(
     PRIMARY_NAV.map((item) => en.nav[item.key as keyof typeof en.nav]),
-    ['HOME', 'PHILOSOPHY', 'MASTERPLAN', 'COLLECTIONS', 'LIFE & GALLERY', 'LOCATION'],
+    ['HOME', 'PHILOSOPHY', 'MASTERPLAN', 'COLLECTIONS', 'LIFESTYLE & GALLERY', 'LOCATION'],
   );
   assert.deepEqual(
     PRIMARY_NAV.map((item) => th.nav[item.key as keyof typeof th.nav]),

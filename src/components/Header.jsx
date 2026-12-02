@@ -480,7 +480,7 @@ export default function Header() {
           <>
             <span>
               {item.key === "lifestyles" && !isThai
-                ? "Life & Gallery"
+                ? "Lifestyle & Gallery"
                 : item.key === "enquiry"
                   ? isThai
                     ? "สอบถามข้อมูล"

@@ -7,7 +7,7 @@ import en from '../content/en.js';
 test('footer navigation has exact six labels in exact order mapped to existing routes', () => {
   assert.deepEqual(
     FOOTER_NAV.map((item) => item.label),
-    ['HOME', 'PHILOSOPHY', 'MASTERPLAN', 'COLLECTIONS', 'LIFE & GALLERY', 'LOCATION'],
+    ['HOME', 'PHILOSOPHY', 'MASTERPLAN', 'COLLECTIONS', 'LIFESTYLE & GALLERY', 'LOCATION'],
   );
 
   assert.deepEqual(
@@ -17,7 +17,7 @@ test('footer navigation has exact six labels in exact order mapped to existing r
 
   assert.deepEqual(
     FOOTER_NAV.map((item) => en.footer.nav[item.key as keyof typeof en.footer.nav]),
-    ['HOME', 'PHILOSOPHY', 'MASTERPLAN', 'COLLECTIONS', 'LIFE & GALLERY', 'LOCATION'],
+    ['HOME', 'PHILOSOPHY', 'MASTERPLAN', 'COLLECTIONS', 'LIFESTYLE & GALLERY', 'LOCATION'],
   );
 });
 
