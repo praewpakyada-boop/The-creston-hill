@@ -57,6 +57,7 @@ import { GALLERIES_BY_ID, MEDIA_GALLERIES, MEDIA_SLOTS } from "@/data/mediaSlots
 
 const Immersive3DRenderStudio = lazy(() => import("@/components/editor/Immersive3DRenderStudio"));
 const RealAsset3DViewer = lazy(() => import("@/components/editor/RealAsset3DViewer"));
+const GoogleEarth3DViewer = lazy(() => import("@/components/editor/GoogleEarth3DViewer"));
 import {
   buildCopyCsv,
   clearAllGalleryOverrides,
@@ -2116,8 +2117,9 @@ export default function SiteEditor() {
                     </p>
                     <div className="grid grid-cols-2 gap-1.5">
                       {[
-                        { id: "source", label: "Source Media", sub: "ภาพ/วิดีโอจริง" },
+                        { id: "earth3d", label: "Google Earth 3D", sub: "เขาใหญ่ 3D จริง" },
                         { id: "masterplan", label: "Real Masterplan", sub: "ผังจริง ↔ โดรน" },
+                        { id: "source", label: "Source Media", sub: "ภาพ/วิดีโอจริง" },
                         { id: "glb", label: "3D Model (.GLB)", sub: "SketchUp / Revit" },
                         { id: "pano360", label: "360° Panorama", sub: "ภาพ 360° จริง" },
                       ].map((m) => (
@@ -2928,7 +2930,20 @@ export default function SiteEditor() {
             {canvasStage === "render3d" ? (
               <div className="relative h-full w-full overflow-hidden border border-[#2D2A30] bg-[#141214] shadow-2xl">
                 {!conceptEnabled ? (
-                  visualMode === "masterplan" ? (
+                  visualMode === "earth3d" ? (
+                    <Suspense
+                      fallback={
+                        <div className="flex h-full w-full items-center justify-center text-[#F7F2EA]">
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#C4AD8A]" />
+                          <span className="font-editorial-sans text-[12px] uppercase tracking-[0.14em]">
+                            Loading Google Earth 3D...
+                          </span>
+                        </div>
+                      }
+                    >
+                      <GoogleEarth3DViewer />
+                    </Suspense>
+                  ) : visualMode === "masterplan" ? (
                     <RealMasterplanOverlay
                       onOpenMasterplanPage={() => {
                         setPageId("masterplan");
