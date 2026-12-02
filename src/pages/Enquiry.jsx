@@ -77,14 +77,9 @@ export default function Enquiry() {
             />
           )}
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(42,31,26,0) 40%, rgba(42,31,26,0.58) 100%)",
-            }}
-          />
-          <div className="container-x absolute inset-x-0 bottom-8 z-10 text-left md:bottom-12">
+            className="container-x absolute inset-x-0 bottom-8 z-10 text-left md:bottom-12"
+            style={{ textShadow: "0 2px 16px rgba(24,18,14,0.45)" }}
+          >
             <p
               className={`font-editorial-sans text-[11px] font-medium text-[#F7F3E8]/90 ${
                 isThai ? "text-[13px] tracking-normal" : "uppercase tracking-[0.24em]"

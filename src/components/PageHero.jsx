@@ -122,7 +122,7 @@ function ImagePageHero({ eyebrow, lines, lead, image, video, caption, children, 
       data-testid={testid}
     >
       <motion.div style={{ y }} className="absolute inset-0 will-change-transform">
-        <Img src={image} alt="" priority className="h-full w-full object-cover contrast-[0.97] saturate-[0.96]" />
+        <Img src={image} alt="" priority className="h-full w-full object-cover" />
         {videoConfig && !reduce && (
           <video
             ref={videoRef}
@@ -149,15 +149,6 @@ function ImagePageHero({ eyebrow, lines, lead, image, video, caption, children, 
             )}
           </video>
         )}
-        {/* Independent bottom/lower-left hero headline readability scrim — top header band remains 100% clear */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(var(--dark-walnut-rgb), 0) 38%, rgba(var(--dark-walnut-rgb), 0.80) 100%), radial-gradient(ellipse 66% 60% at 0% 84%, rgba(var(--dark-walnut-rgb), 0.66) 0%, rgba(var(--dark-walnut-rgb), 0) 74%)",
-          }}
-        />
       </motion.div>
 
       <div

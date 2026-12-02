@@ -219,15 +219,6 @@ export default function HomeHero() {
         )}
       </motion.div>
 
-      {/* Subtle Bottom Readability Gradient ONLY */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-44"
-        style={{
-          background: "linear-gradient(180deg, rgba(74,59,52,0) 0%, rgba(74,59,52,0.52) 100%)",
-        }}
-      />
-
       <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
 
       {/* Centered Scroll-to-Explore Cue + Bottom-Right Video Controls */}

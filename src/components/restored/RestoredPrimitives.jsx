@@ -253,21 +253,12 @@ export function FullBleedPhotoHero({
         </motion.div>
       )}
       {slotId && <VisualSlotBadge slotId={slotId} empty={!hasMedia} position="bottom-right" />}
-      {/* Left-focused readability scrim scoped below the transparent header band */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 68% 72% at 6% 62%, rgba(42,32,26,0.72) 0%, rgba(42,32,26,0.42) 48%, rgba(42,32,26,0) 78%), linear-gradient(180deg, rgba(42,32,26,0) 42%, rgba(42,32,26,0.42) 100%)",
-        }}
-      />
 
       <motion.div
         className="container-x relative z-10 py-16 text-left will-change-transform md:py-24"
         style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}
       >
-        <div className="max-w-[660px] text-[#F7F2EA]">
+        <div className="max-w-[660px] text-[#F7F2EA]" style={{ textShadow: "0 2px 16px rgba(24,18,14,0.42)" }}>
           {eyebrow && (
             <motion.div
               className="flex items-center gap-3.5"
