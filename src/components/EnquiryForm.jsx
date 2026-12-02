@@ -5,16 +5,11 @@ import { ArrowRight, Calendar, CheckCircle2, ChevronDown, Loader2, Lock } from "
 import { useLanguage } from "@/context/LanguageContext";
 import { isValidEmail, isValidPhone } from "@/utils/validation";
 
-const API = `${import.meta.env.VITE_BACKEND_URL || ""}/api`;
+const API = "/api";
 export const INTERESTS = ["", "land", "viewing", "both"];
 
 function getTomorrowIso() {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
+  return new Date(Date.now() + 31 * 3600000).toISOString().slice(0, 10);
 }
 
 export function normalizeInterest(value) {
@@ -129,6 +124,10 @@ export default function EnquiryForm({ initialInterest = "land" }) {
   const set = (k) => (e) => {
     const value = e.target.type === "checkbox" ? e.target.checked : e.target.value;
     const nextForm = { ...form, [k]: value };
+    if (k === "interest" && value !== "viewing" && value !== "both") {
+      nextForm.preferredDate = "";
+      setErrors((cur) => ({ ...cur, preferredDate: undefined }));
+    }
     setForm(nextForm);
     if (status === "failed") {
       setStatus("idle");
@@ -161,19 +160,15 @@ export default function EnquiryForm({ initialInterest = "land" }) {
     setServerError("");
 
     try {
-      const interestLabel = f.interests[form.interest] || form.interest;
-      const composedMessage = form.preferredDate
-        ? `[${f.preferredDate}: ${form.preferredDate}]\n${form.message.trim()}`
-        : form.message.trim();
       const res = await axios.post(`${API}/enquiries`, {
         fullName: form.name.trim(),
         email: form.email.trim(),
         phone: form.phone.trim(),
-        interest: interestLabel,
-        message: composedMessage,
+        interest: form.interest,
+        preferredDate: form.interest === "land" ? null : form.preferredDate || null,
+        message: form.message.trim(),
         privacyAccepted: form.consent,
         marketingConsent: form.marketingConsent,
-        consentTimestamp: new Date().toISOString(),
         lang,
       });
 
@@ -194,6 +189,7 @@ export default function EnquiryForm({ initialInterest = "land" }) {
         if (data.errors.phone) mapped.phone = data.errors.phone;
         if (data.errors.interest) mapped.interest = data.errors.interest;
         if (data.errors.message) mapped.message = data.errors.message;
+        if (data.errors.preferredDate) mapped.preferredDate = data.errors.preferredDate;
         if (data.errors.privacyAccepted) mapped.consent = data.errors.privacyAccepted;
         setErrors((cur) => ({ ...cur, ...mapped }));
       }
@@ -240,7 +236,7 @@ export default function EnquiryForm({ initialInterest = "land" }) {
     );
   }
 
-  const showViewingDate = form.interest !== "land";
+  const showViewingDate = form.interest === "viewing" || form.interest === "both";
 
   const inputBase =
     "mt-2 min-h-[44px] w-full rounded-none border-0 border-b bg-transparent px-0 py-2.5 font-editorial-sans text-[17px] font-normal text-[#4A3B34] outline-none transition-colors duration-300 ease-estate placeholder:font-editorial-sans placeholder:text-[17px] placeholder:font-normal placeholder:text-[#7A6A5E]/75 focus:ring-0 disabled:opacity-60";
@@ -353,7 +349,7 @@ export default function EnquiryForm({ initialInterest = "land" }) {
         </Field>
 
         {showViewingDate && (
-          <Field id="enq-preferred-date" label={f.preferredDate} hint={f.preferredDateHint} isThai={isThai}>
+          <Field id="enq-preferred-date" label={f.preferredDate} hint={f.preferredDateHint} error={errors.preferredDate} isThai={isThai}>
             <div className="relative">
               <input
                 id="enq-preferred-date"
@@ -363,6 +359,8 @@ export default function EnquiryForm({ initialInterest = "land" }) {
                 disabled={busy}
                 value={form.preferredDate}
                 onChange={set("preferredDate")}
+                aria-invalid={!!errors.preferredDate}
+                aria-describedby={errors.preferredDate ? "enq-preferred-date-error" : undefined}
                 className={`${inputClass("preferredDate")} estate-date-input pr-8`}
                 data-testid="enquiry-date-input"
               />

@@ -1,174 +1,139 @@
 import crypto from "node:crypto";
 import { put } from "@vercel/blob";
 
+const INTERESTS = ["land", "viewing", "both"] as const;
+type Interest = typeof INTERESTS[number];
+type Lang = "en" | "th";
+
 interface EnquiryRecord {
   referenceId: string;
   receivedAt: string;
   fullName: string;
   email: string;
   phone: string;
-  interest: string;
+  interest: Interest;
+  preferredDate: string | null;
   message: string;
-  privacyAccepted: boolean;
+  privacyAccepted: true;
   marketingConsent: boolean;
   consentTimestamp: string;
-  lang: string;
+  privacyNoticeVersion: string;
+  lang: Lang;
 }
 
-function parseBody(req: any): any {
-  if (!req?.body) return {};
-  if (typeof req.body === "string") {
-    try {
-      return JSON.parse(req.body);
-    } catch {
-      return {};
-    }
+type Persist = (pathname: string, sealed: string, token: string) => Promise<void>;
+interface Dependencies {
+  env: NodeJS.ProcessEnv;
+  now: () => Date;
+  persist: Persist;
+}
+
+function parseBody(raw: unknown): Record<string, unknown> | null {
+  try {
+    if (typeof raw === "string" && Buffer.byteLength(raw) > 32768) return null;
+    const body: unknown = typeof raw === "string" ? JSON.parse(raw) : raw;
+    if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+    if (Buffer.byteLength(JSON.stringify(body)) > 32768) return null;
+    return body as Record<string, unknown>;
+  } catch {
+    return null;
   }
-  return req.body;
 }
 
-function isValidEmail(val: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+const readString = (v: unknown): string => typeof v === "string" ? v.trim() : "";
+const isInterest = (v: string): v is Interest => INTERESTS.some(i => i === v);
+const isEmail = (v: string) => v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const isPhone = (v: string) => !v || (v.length <= 40 && /^[+\d().\s-]+$/.test(v) && v.replace(/\D/g, "").length >= 7 && v.replace(/\D/g, "").length <= 15);
+function validViewingDate(v: string, now: Date): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const d = new Date(v + "T00:00:00Z");
+  if (!Number.isFinite(d.getTime()) || d.toISOString().slice(0, 10) !== v) return false;
+  const bangkokToday = new Date(now.getTime() + 7 * 3600000).toISOString().slice(0, 10);
+  return v > bangkokToday;
 }
 
-function makeReferenceId(date: Date): string {
-  const y = date.getUTCFullYear();
-  const m = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const d = String(date.getUTCDate()).padStart(2, "0");
-  const code = crypto.randomBytes(2).toString("hex").toUpperCase();
-  return `TCH-${y}${m}${d}-${code}`;
+function encryptionKey(raw: string): Buffer | null {
+  if (!/^[A-Za-z0-9+/]{43}=$/.test(raw)) return null;
+  const key = Buffer.from(raw, "base64");
+  return key.length === 32 && key.toString("base64") === raw ? key : null;
 }
 
-function privateBlobToken(): string {
-  return (process.env.SITE_EDITOR_PRIVATE_BLOB_TOKEN || "").trim();
-}
-
-// PDPA-safe AES-256-GCM encryption at rest stored exclusively in Private Blob storage.
-function encryptRecord(record: EnquiryRecord, secret: string): string {
-  const key = crypto.createHash("sha256").update(secret).digest();
+function encryptRecord(record: EnquiryRecord, key: Buffer): string {
   const iv = crypto.randomBytes(12);
   const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
-  const plaintext = Buffer.from(JSON.stringify(record), "utf8");
-  const encrypted = Buffer.concat([cipher.update(plaintext), cipher.final()]);
-  const authTag = cipher.getAuthTag();
+  const encrypted = Buffer.concat([cipher.update(JSON.stringify(record), "utf8"), cipher.final()]);
   return JSON.stringify({
-    v: 2,
-    alg: "aes-256-gcm",
-    referenceId: record.referenceId,
-    receivedAt: record.receivedAt,
+    v: 3, alg: "aes-256-gcm",
     iv: iv.toString("base64"),
-    tag: authTag.toString("base64"),
+    tag: cipher.getAuthTag().toString("base64"),
     ciphertext: encrypted.toString("base64"),
   });
 }
 
-export default async function handler(req: any, res: any) {
-  res.setHeader("Cache-Control", "no-store, max-age=0");
-  res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
+const persist: Persist = async (pathname, sealed, token) => {
+  await put(pathname, sealed, {
+    token, access: "private", contentType: "application/json",
+    addRandomSuffix: false, allowOverwrite: false,
+  });
+};
 
-  if (req.method !== "POST") {
-    return res.status(405).json({ ok: false, error: "Method not allowed." });
-  }
-
-  const body = parseBody(req);
-  const fullName = String(body.fullName || "").trim();
-  const email = String(body.email || "").trim();
-  const phone = String(body.phone || "").trim();
-  const interest = String(body.interest || "").trim();
-  const message = String(body.message || "").trim();
-  const privacyAccepted = body.privacyAccepted === true;
-  const marketingConsent = body.marketingConsent === true;
-  const lang = body.lang === "th" ? "th" : "en";
-  const consentTimestamp =
-    typeof body.consentTimestamp === "string" && body.consentTimestamp.trim()
-      ? body.consentTimestamp.trim()
-      : new Date().toISOString();
-
-  const errors: Record<string, string> = {};
-  if (fullName.length < 2) {
-    errors.fullName = lang === "th" ? "กรุณาระบุชื่อ-นามสกุล" : "Please enter your full name.";
-  }
-  if (!email || !isValidEmail(email)) {
-    errors.email = lang === "th" ? "กรุณาระบุอีเมลที่ถูกต้อง" : "Please enter a valid email address.";
-  }
-  if (!interest) {
-    errors.interest = lang === "th" ? "กรุณาเลือกหัวข้อที่สนใจ" : "Please select an area of interest.";
-  }
-  if (!message || message.length > 2000) {
-    errors.message =
-      lang === "th"
-        ? "กรุณาระบุข้อความ (ไม่เกิน 2,000 ตัวอักษร)"
-        : "Please enter a message (up to 2,000 characters).";
-  }
-  if (!privacyAccepted) {
-    errors.privacyAccepted =
-      lang === "th"
-        ? "กรุณายอมรับประกาศความเป็นส่วนตัว (PDPA) ก่อนส่งข้อมูล"
-        : "Please accept the Privacy Notice before submitting.";
-  }
-
-  if (Object.keys(errors).length > 0) {
-    return res.status(400).json({
-      ok: false,
-      message: lang === "th" ? "กรุณาตรวจสอบข้อมูลที่กรอก" : "Please review the highlighted fields.",
-      errors,
-    });
-  }
-
-  // Fail closed: NEVER report enquiry success unless private encrypted storage is configured and succeeds.
-  const token = privateBlobToken();
-  if (!token) {
-    return res.status(503).json({
-      ok: false,
-      message:
-        lang === "th"
-          ? "ระบบจัดเก็บข้อมูลยังไม่พร้อมใช้งานชั่วคราว กรุณาติดต่อทีมงานโดยตรงทางโทรศัพท์หรืออีเมล"
-          : "Private enquiry storage is temporarily unavailable. Please contact our team directly by phone or email.",
-    });
-  }
-
-  const now = new Date();
-  const receivedAt = now.toISOString();
-  const referenceId = makeReferenceId(now);
-
-  const record: EnquiryRecord = {
-    referenceId,
-    receivedAt,
-    fullName,
-    email,
-    phone,
-    interest,
-    message,
-    privacyAccepted,
-    marketingConsent,
-    consentTimestamp,
-    lang,
+export function createEnquiryHandler(deps: Dependencies) {
+  return async function handler(req: any, res: any) {
+    res.setHeader("Cache-Control", "no-store, max-age=0");
+    res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
+    if (req.method !== "POST") {
+      res.setHeader("Allow", "POST");
+      return res.status(405).json({ ok: false, error: "Method not allowed." });
+    }
+    const contentType = req.headers?.["content-type"];
+    if (typeof contentType !== "string" || contentType.split(";")[0].trim().toLowerCase() !== "application/json") {
+      return res.status(415).json({ ok: false, error: "JSON required." });
+    }
+    const body = parseBody(req.body);
+    if (!body) return res.status(400).json({ ok: false, error: "Invalid request body." });
+    const lang: Lang = body.lang === "th" ? "th" : "en";
+    const msg = (en: string, th: string) => lang === "th" ? th : en;
+    const fullName = readString(body.fullName);
+    const email = readString(body.email);
+    const phone = readString(body.phone);
+    const interest = readString(body.interest);
+    const preferredDate = readString(body.preferredDate);
+    const message = readString(body.message);
+    const now = deps.now();
+    const errors: Record<string, string> = {};
+    if (fullName.length < 2 || fullName.length > 160) errors.fullName = msg("Enter your full name (2–160 characters).", "กรุณาระบุชื่อ-นามสกุล (2–160 ตัวอักษร)");
+    if (!isEmail(email)) errors.email = msg("Enter a valid email address.", "กรุณาระบุอีเมลที่ถูกต้อง");
+    if ((body.phone != null && typeof body.phone !== "string") || !isPhone(phone)) errors.phone = msg("Enter a valid telephone number.", "กรุณาระบุหมายเลขโทรศัพท์ที่ถูกต้อง");
+    if (!isInterest(interest)) errors.interest = msg("Select an area of interest.", "กรุณาเลือกหัวข้อที่สนใจ");
+    if ((body.preferredDate != null && typeof body.preferredDate !== "string") || (preferredDate && (interest === "land" || !validViewingDate(preferredDate, now)))) errors.preferredDate = msg("Choose a future viewing date.", "กรุณาเลือกวันที่เข้าชมล่วงหน้า");
+    if (!message || message.length > 2000) errors.message = msg("Enter a message (up to 2,000 characters).", "กรุณาระบุข้อความไม่เกิน 2,000 ตัวอักษร");
+    if (body.privacyAccepted !== true) errors.privacyAccepted = msg("Please confirm you have read the Privacy Notice.", "กรุณายืนยันว่าคุณได้อ่านประกาศความเป็นส่วนตัว");
+    if (body.marketingConsent !== undefined && typeof body.marketingConsent !== "boolean") errors.marketingConsent = msg("Invalid marketing preference.", "ข้อมูลความยินยอมรับข่าวสารไม่ถูกต้อง");
+    if (Object.keys(errors).length || !isInterest(interest)) {
+      return res.status(400).json({ ok: false, message: msg("Please review the highlighted fields.", "กรุณาตรวจสอบข้อมูลที่กรอก"), errors });
+    }
+    const token = (deps.env.ENQUIRY_PRIVATE_BLOB_TOKEN || "").trim();
+    const key = encryptionKey((deps.env.ENQUIRY_ENCRYPTION_KEY || "").trim());
+    const privacyNoticeVersion = (deps.env.ENQUIRY_PRIVACY_NOTICE_VERSION || "").trim();
+    if (!token || !key || !privacyNoticeVersion || privacyNoticeVersion.length > 100) {
+      return res.status(503).json({ ok: false, message: msg("Enquiry storage is temporarily unavailable. Please contact our team directly.", "ระบบรับข้อมูลยังไม่พร้อมใช้งาน กรุณาติดต่อทีมงานโดยตรง") });
+    }
+    const receivedAt = now.toISOString();
+    const referenceId = "TCH-" + receivedAt.slice(0, 10).replace(/-/g, "") + "-" + crypto.randomUUID().toUpperCase();
+    const record: EnquiryRecord = {
+      referenceId, receivedAt, fullName, email, phone, interest,
+      preferredDate: preferredDate || null, message, privacyAccepted: true,
+      marketingConsent: body.marketingConsent === true,
+      consentTimestamp: receivedAt, privacyNoticeVersion, lang,
+    };
+    const scope = deps.env.VERCEL_ENV === "production" ? "production" : "preview";
+    try {
+      await deps.persist("enquiries/" + scope + "/" + referenceId + ".enc.json", encryptRecord(record, key), token);
+      return res.status(200).json({ ok: true, referenceId, receivedAt, pdpaConsentRecorded: true, persisted: true });
+    } catch {
+      return res.status(503).json({ ok: false, message: msg("Unable to record your enquiry right now. Please try again or contact our team directly.", "ไม่สามารถบันทึกข้อมูลได้ในขณะนี้ กรุณาลองใหม่อีกครั้งหรือติดต่อทีมงานโดยตรง") });
+    }
   };
-
-  try {
-    const sealed = encryptRecord(record, token);
-    await put(`enquiries/${referenceId}.enc.json`, sealed, {
-      token,
-      access: "private",
-      contentType: "application/json",
-      addRandomSuffix: true,
-      cacheControlMaxAge: 0,
-    });
-
-    return res.status(200).json({
-      ok: true,
-      referenceId,
-      receivedAt,
-      pdpaConsentRecorded: true,
-      persisted: true,
-    });
-  } catch {
-    return res.status(503).json({
-      ok: false,
-      message:
-        lang === "th"
-          ? "ไม่สามารถบันทึกข้อมูลได้ในขณะนี้ กรุณาลองใหม่อีกครั้งหรือติดต่อทีมงานโดยตรง"
-          : "Unable to record your enquiry right now. Please try again or contact our team directly.",
-    });
-  }
 }
+
+export default createEnquiryHandler({ env: process.env, now: () => new Date(), persist });

@@ -11,7 +11,8 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "check:publication": "node scripts/check-publication-gates.cjs",
-    "check:i18n": "node scripts/check-i18n.mjs"
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "test:enquiries": "tsx --test tests/enquiries.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
