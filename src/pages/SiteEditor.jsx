@@ -2431,6 +2431,7 @@ export default function SiteEditor() {
                 key={`${previewUrl}-${iframeKey}`}
                 src={previewUrl}
                 title="Live Site Preview"
+                allow="autoplay; fullscreen"
                 className="h-full w-full border-0"
               />
               {showGridOverlay && (

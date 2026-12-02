@@ -15,7 +15,6 @@ const FADE_OUT_MS = 600;
 
 function detectShouldUseVideo() {
   if (typeof window === "undefined") return false;
-  if (window.innerWidth < 768) return false;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return false;
   }
@@ -42,6 +41,7 @@ export default function HomeHero() {
   const heroIsVideo = hasHeroMedia && heroMedia.kind === "video";
   const heroPosterSrc = heroIsVideo ? (heroMedia.poster || HERO_POSTER) : heroMedia.src;
   const heroMediaStyle = buildCropStyle(heroMedia);
+  const effectivePlaybackRate = typeof heroMedia.playbackRate === "number" ? heroMedia.playbackRate : 1;
 
   const heroRef = useRef(null);
   const videoRef = useRef(null);
@@ -104,6 +104,7 @@ export default function HomeHero() {
       } catch {
         // Ignore seek errors while resetting metadata.
       }
+      el.playbackRate = effectivePlaybackRate;
       const playResult = el.play();
       const finishFadeOut = () => {
         setPosterDurationMs(FADE_OUT_MS);
@@ -116,7 +117,7 @@ export default function HomeHero() {
         finishFadeOut();
       }
     }, FADE_IN_MS);
-  }, []);
+  }, [effectivePlaybackRate]);
 
   const handleTimeUpdate = useCallback(() => {
     const video = videoRef.current;
@@ -136,6 +137,36 @@ export default function HomeHero() {
       setPosterOpaque(false);
     }
   }, []);
+
+  useEffect(() => {
+    if (!allowVideo || !heroIsVideo || videoFailed) return;
+    const el = videoRef.current;
+    if (!el) return;
+    el.defaultMuted = true;
+    el.muted = muted;
+    el.playbackRate = effectivePlaybackRate;
+    if (el.readyState >= 2) {
+      handleVideoReady();
+    }
+    const playPromise = el.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(() => {
+          setPaused(false);
+          setPosterOpaque(false);
+        })
+        .catch(() => {
+          setPaused(true);
+        });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allowVideo, heroIsVideo, videoFailed, heroMedia.src, effectivePlaybackRate, handleVideoReady]);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = effectivePlaybackRate;
+    }
+  }, [effectivePlaybackRate]);
 
   const togglePlayback = useCallback(() => {
     const video = videoRef.current;
@@ -162,6 +193,7 @@ export default function HomeHero() {
       ref={heroRef}
       className="relative h-[100svh] w-full overflow-hidden bg-[#4A3B34] lg:h-screen"
       data-testid="home-hero"
+      data-media-slot="home.hero.media"
     >
       {/* Full-Frame Valley Film with Restrained 4% Cinematic Scroll Depth */}
       <motion.div
@@ -172,15 +204,27 @@ export default function HomeHero() {
           <video
             key={heroMedia.src}
             ref={videoRef}
+            src={heroMedia.src}
             autoPlay
             muted={muted}
             playsInline
-            preload="metadata"
+            preload="auto"
             poster={heroPosterSrc}
             width={1280}
             height={720}
+            onLoadedMetadata={(e) => {
+              e.currentTarget.playbackRate = effectivePlaybackRate;
+            }}
+            onLoadedData={handleVideoReady}
             onCanPlay={handleVideoReady}
-            onPlaying={handleVideoReady}
+            onPlaying={(e) => {
+              e.currentTarget.playbackRate = effectivePlaybackRate;
+              handleVideoReady();
+            }}
+            onPlay={(e) => {
+              e.currentTarget.playbackRate = effectivePlaybackRate;
+              handleVideoReady();
+            }}
             onTimeUpdate={handleTimeUpdate}
             onEnded={triggerSeamlessRestart}
             onError={() => {
@@ -191,9 +235,7 @@ export default function HomeHero() {
             data-testid="hero-ambient-video"
             style={heroMediaStyle}
             className="absolute inset-0 h-full w-full object-cover"
-          >
-            <source src={heroMedia.src} type={heroMedia.mime || "video/mp4"} />
-          </video>
+          />
         )}
 
         {hasHeroMedia && heroPosterSrc && (
