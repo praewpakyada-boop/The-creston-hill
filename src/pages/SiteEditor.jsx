@@ -46,6 +46,7 @@ import { PrimaryLogo } from "@/components/Logo";
 import AdobeInspectorPanel from "@/components/editor/AdobeInspectorPanel";
 import Base44CommandPanel from "@/components/editor/Base44CommandPanel";
 import CanvaBrandKitPanel from "@/components/editor/CanvaBrandKitPanel";
+import RealMasterplanOverlay from "@/components/editor/RealMasterplanOverlay";
 import Render3DControlPanel from "@/components/editor/Render3DControlPanel";
 import WebflowPortalPanel from "@/components/editor/WebflowPortalPanel";
 import {
@@ -55,6 +56,7 @@ import {
 import { GALLERIES_BY_ID, MEDIA_GALLERIES, MEDIA_SLOTS } from "@/data/mediaSlots";
 
 const Immersive3DRenderStudio = lazy(() => import("@/components/editor/Immersive3DRenderStudio"));
+const RealAsset3DViewer = lazy(() => import("@/components/editor/RealAsset3DViewer"));
 import {
   buildCopyCsv,
   clearAllGalleryOverrides,
@@ -298,6 +300,10 @@ export default function SiteEditor() {
   const [canvasStage, setCanvasStage] = useState("site"); // "site" | "render3d"
   const [render3dConfig, setRender3dConfig] = useState(DEFAULT_RENDER3D_CONFIG);
   const [conceptEnabled, setConceptEnabled] = useState(false);
+  const [visualMode, setVisualMode] = useState("source"); // "source" | "masterplan" | "glb" | "pano360"
+  const [uploadedGlb, setUploadedGlb] = useState({ url: "", name: "" });
+  const [uploadedPano, setUploadedPano] = useState({ url: "", name: "" });
+  const [realViewerExposure, setRealViewerExposure] = useState(1.05);
   const [renderBusy, setRenderBusy] = useState("");
   const [recordProgress, setRecordProgress] = useState(0);
 
@@ -306,8 +312,23 @@ export default function SiteEditor() {
   const csvImportInputRef = useRef(null);
   const iframeRef = useRef(null);
   const render3dRef = useRef(null);
+  const realViewerRef = useRef(null);
+  const glbInputRef = useRef(null);
+  const panoInputRef = useRef(null);
   const lastSyncedHashRef = useRef("");
   const autoSaveTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (uploadedGlb.url) URL.revokeObjectURL(uploadedGlb.url);
+    };
+  }, [uploadedGlb.url]);
+
+  useEffect(() => {
+    return () => {
+      if (uploadedPano.url) URL.revokeObjectURL(uploadedPano.url);
+    };
+  }, [uploadedPano.url]);
 
   const showToast = useCallback((text, tone = "ok") => {
     setNotice({ text, tone });
@@ -2073,26 +2094,199 @@ export default function SiteEditor() {
               </div>
             )}
 
-            {/* ── TAB 2C: WEBGL 3D ARCHITECTURAL RENDER ENGINE ── */}
+            {/* ── TAB 2C: REFERENCE-FIRST PROJECT VISUALS & ISOLATED CONCEPT SANDBOX ── */}
             {mode === "render3d" && (
               <div className="space-y-3">
-                <div className="border border-[#D8D0C5] bg-[#F7F2EA] p-3 text-[#4A3B34]">
-                  <p className="font-display text-xl">Project Visuals</p>
-                  <p className="mt-2 text-xs leading-relaxed">Review the selected website media first. Verified building models, survey terrain and 360° source photography are required for accurate 3D visualisation.</p>
-                  <p className="mt-2 text-xs leading-relaxed font-thai">ตรวจภาพและวิดีโอที่เลือกก่อน ฉาก 3 มิติที่มีอยู่เป็นแบบจำลอง ไม่ใช่อาคารหรือผังที่ดินจริง</p>
-                  <button type="button" disabled={Boolean(renderBusy)} onClick={() => { setConceptEnabled(false); setCanvasStage("site"); setMode("media"); }} className="mt-3 w-full border border-[#4A3B34] px-3 py-2 text-xs">Edit website media</button>
-                  <button type="button" disabled={Boolean(renderBusy)} onClick={() => setConceptEnabled(v => !v)} className="mt-2 w-full bg-[#4A3B34] px-3 py-2 text-xs text-[#F7F2EA] disabled:opacity-50">{conceptEnabled ? "Return to source media" : "Open concept sandbox"}</button>
+                <div className="border border-[#4A3B34] bg-[#4A3B34] p-3 text-[#F7F2EA]">
+                  <p className="font-editorial-sans text-[10px] uppercase tracking-[0.16em] text-[#C4AD8A]">
+                    Real Asset First · Reference Studio
+                  </p>
+                  <p className="mt-0.5 font-display text-xl">Project Visuals</p>
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-[#E5DDD2]">
+                    Inspect verified Creston Hill photography, archive Masterplan ↔ Drone Aerial overlay, or import
+                    real architectural .GLB models &amp; 360° site panoramas.
+                  </p>
                 </div>
-                {conceptEnabled && <Render3DControlPanel
-                  config={render3dConfig}
-                  onConfigChange={setRender3dConfig}
-                  renderBusy={renderBusy}
-                  recordingProgress={recordProgress}
-                  onDownload4K={handleDownload4KStill}
-                  onDownload360={handleCapture360}
-                  onDownloadVideo={handleRecord3DVideo}
-                  onFlyToZone={handleFlyToZone}
-                />}
+
+                {/* 4 Reference-First Real Asset Modes */}
+                {!conceptEnabled && (
+                  <div className="space-y-3 border border-[#D8D0C5] bg-white p-3">
+                    <p className="font-editorial-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#625D58]">
+                      Verified Visual Mode
+                    </p>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {[
+                        { id: "source", label: "Source Media", sub: "ภาพ/วิดีโอจริง" },
+                        { id: "masterplan", label: "Real Masterplan", sub: "ผังจริง ↔ โดรน" },
+                        { id: "glb", label: "3D Model (.GLB)", sub: "SketchUp / Revit" },
+                        { id: "pano360", label: "360° Panorama", sub: "ภาพ 360° จริง" },
+                      ].map((m) => (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => setVisualMode(m.id)}
+                          className={`border p-2 text-left transition-colors ${
+                            visualMode === m.id
+                              ? "border-[#4A3B34] bg-[#EFE7DC]"
+                              : "border-[#D8D0C5] bg-[#F7F2EA] hover:border-[#4A3B34]/60"
+                          }`}
+                          data-testid={`visual-mode-${m.id}`}
+                        >
+                          <p className="font-editorial-sans text-[11px] font-semibold text-[#4A3B34]">{m.label}</p>
+                          <p className="truncate font-thai text-[10px] text-[#625D58]">{m.sub}</p>
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Real .GLB / .GLTF Architectural Model Controls */}
+                    {visualMode === "glb" && (
+                      <div className="space-y-2.5 border-t border-[#D8D0C5] pt-2.5">
+                        <button
+                          type="button"
+                          onClick={() => glbInputRef.current?.click()}
+                          className="inline-flex w-full items-center justify-center gap-2 bg-[#4A3B34] px-3 py-2 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.1em] text-[#F7F2EA] hover:bg-[#5D4B43]"
+                        >
+                          <Upload className="h-3.5 w-3.5" />
+                          <span>{uploadedGlb.name ? "Replace .GLB Model" : "Import .GLB / .GLTF Model"}</span>
+                        </button>
+                        {uploadedGlb.name && (
+                          <p className="truncate font-mono text-[10px] text-[#625D58]">Loaded: {uploadedGlb.name}</p>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Real 360° Equirectangular Panorama Controls */}
+                    {visualMode === "pano360" && (
+                      <div className="space-y-2.5 border-t border-[#D8D0C5] pt-2.5">
+                        <button
+                          type="button"
+                          onClick={() => panoInputRef.current?.click()}
+                          className="inline-flex w-full items-center justify-center gap-2 bg-[#4A3B34] px-3 py-2 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.1em] text-[#F7F2EA] hover:bg-[#5D4B43]"
+                        >
+                          <Upload className="h-3.5 w-3.5" />
+                          <span>{uploadedPano.name ? "Replace 360° Photo" : "Import 360° Panorama Photo"}</span>
+                        </button>
+                        {uploadedPano.name && (
+                          <p className="truncate font-mono text-[10px] text-[#625D58]">Loaded: {uploadedPano.name}</p>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Exposure & 4K Export for Real Loaded .GLB or 360° Asset */}
+                    {(visualMode === "glb" || visualMode === "pano360") && (
+                      <div className="space-y-2 border-t border-[#D8D0C5] pt-2.5">
+                        <div>
+                          <div className="flex justify-between text-[10.5px] text-[#625D58]">
+                            <span>Studio Exposure</span>
+                            <span className="font-mono text-[#4A3B34]">{realViewerExposure.toFixed(2)}</span>
+                          </div>
+                          <input
+                            type="range"
+                            min="0.6"
+                            max="1.6"
+                            step="0.02"
+                            value={realViewerExposure}
+                            onChange={(e) => setRealViewerExposure(Number(e.target.value))}
+                            className="w-full accent-[#4A3B34]"
+                          />
+                        </div>
+                        <button
+                          type="button"
+                          disabled={
+                            Boolean(renderBusy) ||
+                            (visualMode === "glb" ? !uploadedGlb.url : !uploadedPano.url)
+                          }
+                          onClick={async () => {
+                            if (!realViewerRef.current) return;
+                            setRenderBusy("download-4k");
+                            try {
+                              const file = await realViewerRef.current.captureStill(3840, 2160);
+                              triggerDownloadFile(file, file.name);
+                              showToast("Downloaded 4K PNG still from verified asset!");
+                            } catch (err) {
+                              showToast(err?.message || "Could not export 4K frame.", "err");
+                            } finally {
+                              setRenderBusy("");
+                            }
+                          }}
+                          className="inline-flex w-full items-center justify-center gap-1.5 border border-[#4A3B34] bg-[#EFE7DC] px-3 py-1.5 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.08em] text-[#4A3B34] hover:bg-[#C4AD8A] disabled:opacity-45"
+                        >
+                          <Download className="h-3.5 w-3.5" />
+                          <span>Download 4K Still (3840×2160)</span>
+                        </button>
+                      </div>
+                    )}
+
+                    <input
+                      ref={glbInputRef}
+                      type="file"
+                      accept=".glb,.gltf,model/gltf-binary,model/gltf+json"
+                      className="hidden"
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) {
+                          setUploadedGlb({ url: URL.createObjectURL(f), name: f.name });
+                          showToast(`Loaded real 3D model: ${f.name}`);
+                        }
+                        e.target.value = "";
+                      }}
+                    />
+                    <input
+                      ref={panoInputRef}
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) {
+                          setUploadedPano({ url: URL.createObjectURL(f), name: f.name });
+                          showToast(`Loaded real 360° panorama: ${f.name}`);
+                        }
+                        e.target.value = "";
+                      }}
+                    />
+                  </div>
+                )}
+
+                {/* Governance Footer: Back to Media Editor or Isolated Optional Concept Sandbox */}
+                <div className="border border-[#D8D0C5] bg-[#F7F2EA] p-3 text-[#4A3B34]">
+                  <p className="font-thai text-[11px] leading-relaxed text-[#625D58]">
+                    โหมด Concept Sandbox เป็นแบบจำลองสำหรับศึกษาเท่านั้น แยกขาดจากการเผยแพร่บนหน้าเว็บไซต์
+                  </p>
+                  <button
+                    type="button"
+                    disabled={Boolean(renderBusy)}
+                    onClick={() => {
+                      setConceptEnabled(false);
+                      setCanvasStage("site");
+                      setMode("media");
+                    }}
+                    className="mt-2.5 w-full border border-[#4A3B34] px-3 py-1.5 text-xs hover:bg-[#EFE7DC]"
+                  >
+                    Edit website media
+                  </button>
+                  <button
+                    type="button"
+                    disabled={Boolean(renderBusy)}
+                    onClick={() => setConceptEnabled((v) => !v)}
+                    className="mt-1.5 w-full bg-[#4A3B34] px-3 py-1.5 text-xs text-[#F7F2EA] hover:bg-[#5D4B43] disabled:opacity-50"
+                  >
+                    {conceptEnabled ? "Return to Real Asset Studio" : "Open isolated concept sandbox"}
+                  </button>
+                </div>
+
+                {conceptEnabled && (
+                  <Render3DControlPanel
+                    config={render3dConfig}
+                    onConfigChange={setRender3dConfig}
+                    renderBusy={renderBusy}
+                    recordingProgress={recordProgress}
+                    onDownload4K={handleDownload4KStill}
+                    onDownload360={handleCapture360}
+                    onDownloadVideo={handleRecord3DVideo}
+                    onFlyToZone={handleFlyToZone}
+                  />
+                )}
               </div>
             )}
 
@@ -2107,11 +2301,12 @@ export default function SiteEditor() {
                 onOpenStage={(stage) => {
                   setMode("render3d");
                   setCanvasStage("render3d");
+                  setConceptEnabled(false);
                   setShowLeftDrawer(true);
                   if (stage === "stage1-interior") {
-                    setRender3dConfig((prev) => ({ ...prev, scene: "interior-360" }));
+                    setVisualMode("pano360");
                   } else if (stage === "stage2-masterplan") {
-                    setRender3dConfig((prev) => ({ ...prev, scene: "masterplan-terrain", cameraPreset: "birdseye" }));
+                    setVisualMode("masterplan");
                   }
                 }}
                 onOpenGallery={(galleryId) => {
@@ -2733,22 +2928,73 @@ export default function SiteEditor() {
             {canvasStage === "render3d" ? (
               <div className="relative h-full w-full overflow-hidden border border-[#2D2A30] bg-[#141214] shadow-2xl">
                 {!conceptEnabled ? (
-                  <div className="flex h-full min-h-0 flex-col text-[#F7F2EA]">
-                    <div className="shrink-0 border-b border-white/15 px-4 py-3">
-                      <p className="font-editorial-sans text-xs uppercase tracking-[0.14em] text-[#C4AD8A]">Source media · {activeSlot?.label || "No slot selected"}</p>
-                      <p className="mt-1 text-xs text-[#D8D0C5]">Current slot source — no generated geometry or replacement.</p>
+                  visualMode === "masterplan" ? (
+                    <RealMasterplanOverlay
+                      onOpenMasterplanPage={() => {
+                        setPageId("masterplan");
+                        setCanvasStage("site");
+                      }}
+                    />
+                  ) : visualMode === "glb" || visualMode === "pano360" ? (
+                    <Suspense
+                      fallback={
+                        <div className="flex h-full w-full items-center justify-center text-[#F7F2EA]">
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#C4AD8A]" />
+                          <span className="font-editorial-sans text-[12px] uppercase tracking-[0.14em]">
+                            Loading Reference 3D Viewer...
+                          </span>
+                        </div>
+                      }
+                    >
+                      <RealAsset3DViewer
+                        ref={realViewerRef}
+                        mode={visualMode}
+                        assetUrl={visualMode === "glb" ? uploadedGlb.url : uploadedPano.url}
+                        assetName={visualMode === "glb" ? uploadedGlb.name : uploadedPano.name}
+                        exposure={realViewerExposure}
+                        onRequestUpload={() =>
+                          visualMode === "glb" ? glbInputRef.current?.click() : panoInputRef.current?.click()
+                        }
+                      />
+                    </Suspense>
+                  ) : (
+                    <div className="flex h-full min-h-0 flex-col text-[#F7F2EA]">
+                      <div className="shrink-0 border-b border-white/15 px-4 py-3">
+                        <p className="font-editorial-sans text-xs uppercase tracking-[0.14em] text-[#C4AD8A]">
+                          Source media · {activeSlot?.label || "No slot selected"}
+                        </p>
+                        <p className="mt-1 text-xs text-[#D8D0C5]">
+                          Current slot source — no generated geometry or replacement.
+                        </p>
+                      </div>
+                      <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden p-3">
+                        {!activePreview?.src ? (
+                          <p className="text-sm text-[#D8D0C5]">Select a media slot to preview its source.</p>
+                        ) : activePreview.kind === "video" ? (
+                          <video
+                            key={activePreview.src}
+                            src={activePreview.src}
+                            poster={activeSlot?.defaultPoster}
+                            controls
+                            playsInline
+                            preload="metadata"
+                            className="h-full w-full object-contain"
+                          />
+                        ) : (
+                          <img
+                            key={activePreview.src}
+                            src={activePreview.src}
+                            alt={activePreview.alt?.[previewLang] || activeSlot?.label || "Selected source media"}
+                            className="h-full w-full object-contain"
+                          />
+                        )}
+                      </div>
+                      <div className="shrink-0 border-t border-white/15 px-4 py-2 text-xs text-[#D8D0C5]">
+                        Use the media inspector to replace, crop or grade the selected asset. Switch to Real Masterplan,
+                        3D Model (.GLB), or 360° Panorama on the left to inspect verified architectural assets.
+                      </div>
                     </div>
-                    <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden p-3">
-                      {!activePreview?.src ? (
-                        <p className="text-sm text-[#D8D0C5]">Select a media slot to preview its source.</p>
-                      ) : activePreview.kind === "video" ? (
-                        <video key={activePreview.src} src={activePreview.src} poster={activeSlot?.defaultPoster} controls playsInline preload="metadata" className="h-full w-full object-contain" />
-                      ) : (
-                        <img key={activePreview.src} src={activePreview.src} alt={activePreview.alt?.[previewLang] || activeSlot?.label || "Selected source media"} className="h-full w-full object-contain" />
-                      )}
-                    </div>
-                    <div className="shrink-0 border-t border-white/15 px-4 py-2 text-xs text-[#D8D0C5]">Use the media inspector to replace, crop or grade the selected asset. Accurate 3D requires approved source models.</div>
-                  </div>
+                  )
                 ) : <Suspense
                   fallback={
                     <div className="flex h-full w-full items-center justify-center text-[#F7F2EA]">
