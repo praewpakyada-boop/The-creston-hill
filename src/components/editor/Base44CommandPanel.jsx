@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { AlertTriangle, CheckCircle2, Send, Sparkles, Wand2 } from "lucide-react";
 
 const QUICK_CHIPS = [
+  { label: "3D Render Studio", prompt: "open 3d render studio" },
   { label: "Warm Grade", prompt: "apply warm tone" },
   { label: "Slow-Mo 0.5x", prompt: "slow down video 0.5x" },
   { label: "Reset Slot", prompt: "reset current slot" },

@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowDown,
   ArrowUp,
+  Box,
   Check,
   Cloud,
   CloudOff,
@@ -44,7 +45,14 @@ import { PrimaryLogo } from "@/components/Logo";
 import AdobeInspectorPanel from "@/components/editor/AdobeInspectorPanel";
 import Base44CommandPanel from "@/components/editor/Base44CommandPanel";
 import CanvaBrandKitPanel from "@/components/editor/CanvaBrandKitPanel";
+import Render3DControlPanel from "@/components/editor/Render3DControlPanel";
+import {
+  DEFAULT_RENDER3D_CONFIG,
+  LIGHTING_PRESETS,
+} from "@/components/editor/render3dPresets";
 import { GALLERIES_BY_ID, MEDIA_GALLERIES, MEDIA_SLOTS } from "@/data/mediaSlots";
+
+const Immersive3DRenderStudio = lazy(() => import("@/components/editor/Immersive3DRenderStudio"));
 import {
   buildCopyCsv,
   clearAllGalleryOverrides,
@@ -285,11 +293,16 @@ export default function SiteEditor() {
   const [mediaOverrides, setMediaOverrides] = useState(() => readMediaOverrides());
   const [galleryOverrides, setGalleryOverrides] = useState(() => readGalleryOverrides());
   const [blobUrls, setBlobUrls] = useState({});
+  const [canvasStage, setCanvasStage] = useState("site"); // "site" | "render3d"
+  const [render3dConfig, setRender3dConfig] = useState(DEFAULT_RENDER3D_CONFIG);
+  const [renderBusy, setRenderBusy] = useState("");
+  const [recordProgress, setRecordProgress] = useState(0);
 
   const galleryFileInputRef = useRef(null);
   const importInputRef = useRef(null);
   const csvImportInputRef = useRef(null);
   const iframeRef = useRef(null);
+  const render3dRef = useRef(null);
   const lastSyncedHashRef = useRef("");
   const autoSaveTimerRef = useRef(null);
 
@@ -1225,12 +1238,115 @@ export default function SiteEditor() {
       return fixed > 0 ? `Auto-fixed ${fixed} brand compliance issue(s)` : "Verified Brand Rules: 0 violations found";
     }
 
+    // 3D Render Studio commands
+    if (
+      q.includes("3d") ||
+      q.includes("render") ||
+      q.includes("เรนเดอร์") ||
+      q.includes("dusk") ||
+      q.includes("พลบค่ำ") ||
+      q.includes("morning mist") ||
+      q.includes("หมอกเช้า")
+    ) {
+      setMode("render3d");
+      setCanvasStage("render3d");
+      setShowLeftDrawer(true);
+      if (q.includes("dusk") || q.includes("พลบค่ำ")) {
+        const preset = LIGHTING_PRESETS.find((m) => m.id === "blue-dusk");
+        if (preset) {
+          setRender3dConfig((prev) => ({ ...prev, ...preset, mood: preset.id }));
+          return "Opened 3D Render Studio in Blue Dusk lighting";
+        }
+      }
+      if (q.includes("mist") || q.includes("morning") || q.includes("หมอกเช้า")) {
+        const preset = LIGHTING_PRESETS.find((m) => m.id === "morning-mist");
+        if (preset) {
+          setRender3dConfig((prev) => ({ ...prev, ...preset, mood: preset.id }));
+          return "Opened 3D Render Studio in Morning Mist lighting";
+        }
+      }
+      if (q.includes("masterplan") || q.includes("ผัง")) {
+        setRender3dConfig((prev) => ({ ...prev, scene: "masterplan-terrain", cameraPreset: "birdseye" }));
+        return "Opened 3D Masterplan Topographic Render";
+      }
+      if (q.includes("lake") || q.includes("ทะเลสาบ")) {
+        setRender3dConfig((prev) => ({ ...prev, scene: "valley-lake", cameraPreset: "lakeside" }));
+        return "Opened 3D Lakeside Pavilion Render";
+      }
+      if (q.includes("photo") || q.includes("ภาพ")) {
+        setRender3dConfig((prev) => ({ ...prev, scene: "photo-depth-3d" }));
+        return "Opened Photo → 3D Immersive Diorama Stage";
+      }
+      return "Opened WebGL Immersive 3D Render Studio";
+    }
+
     if (pageMatch) {
       setPageId(pageMatch.id);
       return `Switched canvas to ${pageMatch.label}`;
     }
 
-    return "Command noted — try 'warm tone', '0.5x', 'grid', 'mobile', 'thai', or a page name.";
+    return "Command noted — try 'open 3d render studio', 'warm tone', '0.5x', 'grid', 'mobile', or 'thai'.";
+  };
+
+  const triggerDownloadFile = (file, filename) => {
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename || file.name;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleApply3DStill = async () => {
+    if (!render3dRef.current || !activeSlot) return;
+    setRenderBusy("apply-still");
+    try {
+      const file = await render3dRef.current.captureStill(2560, 1440, "image/jpeg", 0.94);
+      await handleFileUpload(file);
+      setCanvasStage("site");
+      setShowInspector(true);
+    } catch (err) {
+      showToast(err?.message || "Could not render 3D still.", "err");
+    } finally {
+      setRenderBusy("");
+    }
+  };
+
+  const handleDownload4KStill = async () => {
+    if (!render3dRef.current) return;
+    setRenderBusy("download-4k");
+    try {
+      const file = await render3dRef.current.captureStill(3840, 2160, "image/png", 1);
+      triggerDownloadFile(file, `creston-hill-3d-4k-${render3dConfig.scene}.png`);
+      showToast("Downloaded 4K Ultra-HD 3D Render (3840×2160 PNG)!");
+    } catch (err) {
+      showToast(err?.message || "Could not capture 4K still.", "err");
+    } finally {
+      setRenderBusy("");
+    }
+  };
+
+  const handleRecord3DVideo = async (applyToSlot) => {
+    if (!render3dRef.current) return;
+    setRenderBusy(applyToSlot ? "apply-video" : "download-video");
+    try {
+      const file = await render3dRef.current.recordFlythrough(6, setRecordProgress);
+      if (applyToSlot) {
+        if (!activeSlot) throw new Error("Select a target media slot first.");
+        await handleFileUpload(file);
+        setCanvasStage("site");
+        setShowInspector(true);
+      } else {
+        const ext = file.type.includes("mp4") ? "mp4" : "webm";
+        triggerDownloadFile(file, `creston-hill-3d-flythrough-${render3dConfig.scene}.${ext}`);
+        showToast("Downloaded 6-second 3D Cinematic Flythrough!");
+      }
+    } catch (err) {
+      showToast(err?.message || "Could not record 3D flythrough.", "err");
+    } finally {
+      setRecordProgress(0);
+      setRenderBusy("");
+    }
   };
 
   const resolvePreviewMedia = (slot) => {
@@ -1656,53 +1772,60 @@ export default function SiteEditor() {
       )}
 
       {/* Main 4-in-1 Studio Workspace: Far-Left Dock + Left Drawer + Center Canvas + Right Adobe Inspector */}
-      <div className="flex min-h-0 flex-1 overflow-hidden">
-        {/* FAR-LEFT WIX / CANVA ICON DOCK */}
-        <nav
-          aria-label="Studio Dock"
-          className="flex w-[66px] shrink-0 flex-col items-center gap-1 border-r border-[#2D2A30] bg-[#161518] py-2.5 text-[#A49386]"
-        >
-          {[
-            { id: "media", label: "Layers", icon: ImageIcon, count: totalMediaEdits },
-            { id: "text", label: "Copy", icon: Type, count: totalTextEdits },
-            { id: "brand", label: "Brand", icon: Palette, count: 0 },
-            { id: "ai", label: "Base44", icon: Sparkles, count: 0 },
-            { id: "sheets", label: "Sheets", icon: Table2, count: 0 },
-            { id: "galleries", label: "Gallery", icon: Layers, count: totalGalleryEdits },
-            { id: "revisions", label: "Cloud", icon: History, count: cloudRevisions.length },
-          ].map((item) => {
-            const Icon = item.icon;
-            const active = mode === item.id && showLeftDrawer;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  if (mode === item.id && showLeftDrawer) {
-                    setShowLeftDrawer(false);
-                  } else {
-                    setMode(item.id);
-                    setShowLeftDrawer(true);
-                  }
-                }}
-                className={`relative flex w-14 flex-col items-center justify-center gap-1 rounded py-2 text-center transition-colors ${
-                  active
-                    ? "bg-[#2C272D] text-[#C4AD8A]"
-                    : "text-[#A49386] hover:bg-[#242126] hover:text-[#F7F2EA]"
-                }`}
-                data-testid={`editor-tab-${item.id}`}
-              >
-                <Icon className="h-4 w-4" />
-                <span className="font-editorial-sans text-[9.5px] uppercase tracking-[0.06em]">{item.label}</span>
-                {item.count > 0 && (
-                  <span className="absolute right-1.5 top-1 rounded-full bg-[#C4AD8A] px-1 text-[8.5px] font-bold text-[#161518]">
-                    {item.count}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </nav>
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
+        <div className="flex min-h-0 flex-1 overflow-hidden lg:contents">
+          {/* FAR-LEFT WIX / CANVA ICON DOCK */}
+          <nav
+            aria-label="Studio Dock"
+            className="flex w-[66px] shrink-0 flex-col items-center gap-1 border-r border-[#2D2A30] bg-[#161518] py-2.5 text-[#A49386]"
+          >
+            {[
+              { id: "media", label: "Layers", icon: ImageIcon, count: totalMediaEdits },
+              { id: "text", label: "Copy", icon: Type, count: totalTextEdits },
+              { id: "render3d", label: "3D Render", icon: Box, count: 0 },
+              { id: "brand", label: "Brand", icon: Palette, count: 0 },
+              { id: "ai", label: "Base44", icon: Sparkles, count: 0 },
+              { id: "sheets", label: "Sheets", icon: Table2, count: 0 },
+              { id: "galleries", label: "Gallery", icon: Layers, count: totalGalleryEdits },
+              { id: "revisions", label: "Cloud", icon: History, count: cloudRevisions.length },
+            ].map((item) => {
+              const Icon = item.icon;
+              const active = mode === item.id && showLeftDrawer;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    if (item.id === "render3d") {
+                      setCanvasStage("render3d");
+                    } else if (["media", "text", "sheets", "galleries", "revisions"].includes(item.id)) {
+                      setCanvasStage("site");
+                    }
+                    if (mode === item.id && showLeftDrawer) {
+                      setShowLeftDrawer(false);
+                    } else {
+                      setMode(item.id);
+                      setShowLeftDrawer(true);
+                    }
+                  }}
+                  className={`relative flex w-14 flex-col items-center justify-center gap-1 rounded py-2 text-center transition-colors ${
+                    active
+                      ? "bg-[#2C272D] text-[#C4AD8A]"
+                      : "text-[#A49386] hover:bg-[#242126] hover:text-[#F7F2EA]"
+                  }`}
+                  data-testid={`editor-tab-${item.id}`}
+                >
+                  <Icon className="h-4 w-4" />
+                  <span className="font-editorial-sans text-[9px] uppercase tracking-[0.05em]">{item.label}</span>
+                  {item.count > 0 && (
+                    <span className="absolute right-1.5 top-1 rounded-full bg-[#C4AD8A] px-1 text-[8.5px] font-bold text-[#161518]">
+                      {item.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
 
         {/* COLLAPSIBLE LEFT DRAWER */}
         {showLeftDrawer && (
@@ -1920,7 +2043,22 @@ export default function SiteEditor() {
               </div>
             )}
 
-            {/* ── TAB 2C: CANVA BRAND KIT & ASSET PICKER ── */}
+            {/* ── TAB 2C: WEBGL 3D ARCHITECTURAL RENDER ENGINE ── */}
+            {mode === "render3d" && (
+              <Render3DControlPanel
+                config={render3dConfig}
+                onConfigChange={setRender3dConfig}
+                activeSlot={activeSlot}
+                renderBusy={renderBusy}
+                recordingProgress={recordProgress}
+                onApplyStill={handleApply3DStill}
+                onDownload4K={handleDownload4KStill}
+                onApplyVideo={() => handleRecord3DVideo(true)}
+                onDownloadVideo={() => handleRecord3DVideo(false)}
+              />
+            )}
+
+            {/* ── TAB 2D: CANVA BRAND KIT & ASSET PICKER ── */}
             {mode === "brand" && (
               <CanvaBrandKitPanel
                 activeSlot={activeSlot}
@@ -2423,13 +2561,50 @@ export default function SiteEditor() {
           </div>
         </aside>
         )}
+        </div>
 
-        {/* CENTER WIX CANVAS STAGE */}
-        <section className="hidden min-h-0 min-w-0 flex-1 flex-col bg-[#141214] lg:flex">
+        {/* CENTER WIX CANVAS / IMMERSIVE 3D RENDER STAGE */}
+        <section
+          className={
+            canvasStage === "render3d"
+              ? "flex h-[320px] shrink-0 flex-col bg-[#141214] lg:h-auto lg:min-h-0 lg:min-w-0 lg:flex-1"
+              : "hidden min-h-0 min-w-0 flex-1 flex-col bg-[#141214] lg:flex"
+          }
+        >
           <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#2D2A30] bg-[#1E1C20] px-4 py-1.5 text-[#E5DDD2]">
             <div className="flex min-w-0 flex-1 items-center gap-2 font-mono text-[11px] text-[#A49386]">
+              {/* Live Site <-> 3D Render Stage Switch */}
+              <div className="flex shrink-0 border border-white/15 bg-[#242126]">
+                {[
+                  { id: "site", label: "Live Site" },
+                  { id: "render3d", label: "3D Render" },
+                ].map((st) => (
+                  <button
+                    key={st.id}
+                    type="button"
+                    onClick={() => {
+                      setCanvasStage(st.id);
+                      if (st.id === "render3d") {
+                        setMode("render3d");
+                        setShowLeftDrawer(true);
+                      }
+                    }}
+                    className={`h-6 px-2 font-editorial-sans text-[9.5px] uppercase tracking-[0.08em] ${
+                      canvasStage === st.id
+                        ? "bg-[#C4AD8A] font-semibold text-[#161518]"
+                        : "text-[#A49386] hover:text-white"
+                    }`}
+                  >
+                    {st.label}
+                  </button>
+                ))}
+              </div>
               <Film className="h-3.5 w-3.5 shrink-0 text-[#C4AD8A]" />
-              <span className="truncate font-semibold text-[#F7F2EA]">{previewUrl}</span>
+              <span className="truncate font-semibold text-[#F7F2EA]">
+                {canvasStage === "render3d"
+                  ? `3D Engine · ${render3dConfig.scene} (${render3dConfig.mood})`
+                  : previewUrl}
+              </span>
             </div>
 
             <div className="flex shrink-0 items-center gap-1.5">
@@ -2482,42 +2657,70 @@ export default function SiteEditor() {
           </div>
 
           <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto p-3">
-            <div
-              style={
-                canvasZoom !== 100
-                  ? {
-                      transform: `scale(${canvasZoom / 100})`,
-                      transformOrigin: "center top",
-                    }
-                  : undefined
-              }
-              className={`relative h-full overflow-hidden border border-[#2D2A30] bg-white shadow-2xl transition-all duration-300 ${
-                viewport === "mobile"
-                  ? "w-[390px] max-w-full"
-                  : viewport === "tablet"
-                    ? "w-[768px] max-w-full"
-                    : "w-full"
-              }`}
-            >
-              <iframe
-                ref={iframeRef}
-                key={`${previewUrl}-${iframeKey}`}
-                src={previewUrl}
-                title="Live Site Preview"
-                allow="autoplay; fullscreen"
-                className="h-full w-full border-0"
-              />
-              {showGridOverlay && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-20 grid grid-cols-12 gap-3 px-4"
+            {canvasStage === "render3d" ? (
+              <div className="relative h-full w-full overflow-hidden border border-[#2D2A30] bg-[#141214] shadow-2xl">
+                <Suspense
+                  fallback={
+                    <div className="flex h-full w-full items-center justify-center text-[#F7F2EA]">
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#C4AD8A]" />
+                      <span className="font-editorial-sans text-[12px] uppercase tracking-[0.14em]">
+                        Initializing WebGL 3D Render Engine...
+                      </span>
+                    </div>
+                  }
                 >
-                  {Array.from({ length: 12 }).map((_, i) => (
-                    <div key={i} className="h-full border-x border-[#C4AD8A]/25 bg-[#C4AD8A]/10" />
-                  ))}
-                </div>
-              )}
-            </div>
+                  <Immersive3DRenderStudio
+                    ref={render3dRef}
+                    config={render3dConfig}
+                    onConfigChange={setRender3dConfig}
+                    activeSlotImage={
+                      activePreview?.kind === "image"
+                        ? activePreview.src
+                        : activeSlot?.defaultPoster || "/assets/creston-iv-exterior.jpg"
+                    }
+                    recordingProgress={recordProgress}
+                    busyLabel={renderBusy ? "Rendering 3D Output..." : ""}
+                  />
+                </Suspense>
+              </div>
+            ) : (
+              <div
+                style={
+                  canvasZoom !== 100
+                    ? {
+                        transform: `scale(${canvasZoom / 100})`,
+                        transformOrigin: "center top",
+                      }
+                    : undefined
+                }
+                className={`relative h-full overflow-hidden border border-[#2D2A30] bg-white shadow-2xl transition-all duration-300 ${
+                  viewport === "mobile"
+                    ? "w-[390px] max-w-full"
+                    : viewport === "tablet"
+                      ? "w-[768px] max-w-full"
+                      : "w-full"
+                }`}
+              >
+                <iframe
+                  ref={iframeRef}
+                  key={`${previewUrl}-${iframeKey}`}
+                  src={previewUrl}
+                  title="Live Site Preview"
+                  allow="autoplay; fullscreen"
+                  className="h-full w-full border-0"
+                />
+                {showGridOverlay && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-20 grid grid-cols-12 gap-3 px-4"
+                  >
+                    {Array.from({ length: 12 }).map((_, i) => (
+                      <div key={i} className="h-full border-x border-[#C4AD8A]/25 bg-[#C4AD8A]/10" />
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </section>
 
