@@ -95,7 +95,11 @@ function sanitizeSnapshot(raw: any): EditorSnapshot {
 }
 
 function privateToken(): string {
-  return (process.env.SITE_EDITOR_PRIVATE_BLOB_TOKEN || "").trim();
+  return (
+    process.env.SITE_EDITOR_PRIVATE_BLOB_TOKEN ||
+    process.env.SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN ||
+    ""
+  ).trim();
 }
 function editorSecret(): string {
   return (process.env.SITE_EDITOR_PIN || "").trim();

@@ -276,6 +276,7 @@ export default function SiteEditor() {
   const [publishNote, setPublishNote] = useState("");
   const [showPublishBox, setShowPublishBox] = useState(false);
   const [busyAction, setBusyAction] = useState(""); // "" | "uploading" | "saving" | "publishing" | "rollback"
+  const [autoSaveState, setAutoSaveState] = useState("idle"); // "idle" | "saving" | "saved" | "error"
   const [notice, setNotice] = useState(null);
   const [iframeKey, setIframeKey] = useState(0);
 
@@ -289,6 +290,8 @@ export default function SiteEditor() {
   const importInputRef = useRef(null);
   const csvImportInputRef = useRef(null);
   const iframeRef = useRef(null);
+  const lastSyncedHashRef = useRef("");
+  const autoSaveTimerRef = useRef(null);
 
   const showToast = useCallback((text, tone = "ok") => {
     setNotice({ text, tone });
@@ -358,6 +361,12 @@ export default function SiteEditor() {
           // ignore
         }
         hydrateFromCloudSnapshot(adminData);
+        lastSyncedHashRef.current = JSON.stringify({
+          text: readTextOverrides(),
+          media: readMediaOverrides(),
+          galleries: readGalleryOverrides(),
+        });
+        setAutoSaveState("saved");
         if (!silent) showToast("Administrator session unlocked. Private Cloud Draft is ready.");
         return true;
       } catch (err) {
@@ -419,6 +428,39 @@ export default function SiteEditor() {
     });
   }, [refreshLocalState, loadCloud]);
 
+  // Real-Time Cloud Auto-Save: debounce edits 1.4s and push draft silently when unlocked
+  useEffect(() => {
+    if (!cloudEnabled || !adminAuthed || !editorPin) return undefined;
+    const snap = {
+      text: textOverrides,
+      media: mediaOverrides,
+      galleries: galleryOverrides,
+    };
+    const hash = JSON.stringify(snap);
+    if (hash === lastSyncedHashRef.current) return undefined;
+
+    if (autoSaveTimerRef.current) {
+      window.clearTimeout(autoSaveTimerRef.current);
+    }
+    setAutoSaveState("saving");
+    autoSaveTimerRef.current = window.setTimeout(async () => {
+      try {
+        const updated = await saveCloudDraft(snap, editorPin);
+        lastSyncedHashRef.current = hash;
+        setCloudState(updated);
+        setAutoSaveState("saved");
+      } catch {
+        setAutoSaveState("error");
+      }
+    }, 1400);
+
+    return () => {
+      if (autoSaveTimerRef.current) {
+        window.clearTimeout(autoSaveTimerRef.current);
+      }
+    };
+  }, [cloudEnabled, adminAuthed, editorPin, textOverrides, mediaOverrides, galleryOverrides]);
+
   const activePage = useMemo(
     () => EDITOR_PAGES.find((p) => p.id === pageId) || EDITOR_PAGES[0],
     [pageId],
@@ -447,6 +489,8 @@ export default function SiteEditor() {
         const slot = MEDIA_SLOTS.find((s) => s.id === msg.slotId);
         if (slot) {
           setMode("media");
+          setShowLeftDrawer(true);
+          setShowInspector(true);
           setShowAllPagesMedia(true);
           setSelectedSlotId(slot.id);
           showToast(`Selected media slot: ${slot.label}`);
@@ -463,11 +507,15 @@ export default function SiteEditor() {
         });
         if (match) {
           setMode("media");
+          setShowLeftDrawer(true);
+          setShowInspector(true);
           setShowAllPagesMedia(true);
           setSelectedSlotId(match.id);
           showToast(`Selected media slot: ${match.label}`);
         } else {
           setMode("media");
+          setShowLeftDrawer(true);
+          setShowInspector(true);
           showToast("Switched to Photo & Video editor.");
         }
         return;
@@ -497,6 +545,7 @@ export default function SiteEditor() {
             if (hit) {
               setPageId(page.id);
               setMode("text");
+              setShowLeftDrawer(true);
               setSearch(hit.path);
               showToast(`Editing "${formatFieldLabel(hit.path)}" (${page.label})`);
               return;
@@ -505,6 +554,7 @@ export default function SiteEditor() {
         }
         // Fallback: open Copy tab with clicked snippet pre-filled in search
         setMode("text");
+        setShowLeftDrawer(true);
         setSearch(String(msg.text).trim().slice(0, 32));
         showToast("Opened Copy Editor — matching text filtered.");
       }
@@ -628,7 +678,10 @@ export default function SiteEditor() {
     }
     setBusyAction("saving");
     try {
-      const updated = await saveCloudDraft(currentSnapshot(), editorPin);
+      const snap = currentSnapshot();
+      const updated = await saveCloudDraft(snap, editorPin);
+      lastSyncedHashRef.current = JSON.stringify(snap);
+      setAutoSaveState("saved");
       setCloudState(updated);
       showToast("Draft saved to Vercel Cloud. Preview safely before publishing.");
     } catch (err) {
@@ -1247,6 +1300,23 @@ export default function SiteEditor() {
                   {cloudEnabled ? <Cloud className="h-2.5 w-2.5" /> : <CloudOff className="h-2.5 w-2.5" />}
                   {cloudLoading ? "Connecting..." : cloudEnabled ? "Cloud Live" : "Local Mode"}
                 </span>
+                {cloudEnabled && adminAuthed && (
+                  <span
+                    className={`hidden items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-medium sm:inline-flex ${
+                      autoSaveState === "saving"
+                        ? "bg-[#5D4B43] text-[#F7F2EA]"
+                        : autoSaveState === "error"
+                          ? "bg-[#7A2E22] text-[#F7F2EA]"
+                          : "bg-[#243B2E] text-[#CFEBD9]"
+                    }`}
+                  >
+                    {autoSaveState === "saving"
+                      ? "Syncing..."
+                      : autoSaveState === "error"
+                        ? "Sync Error"
+                        : "Auto-Save Live"}
+                  </span>
+                )}
               </div>
             </div>
           </Link>
@@ -1509,9 +1579,12 @@ export default function SiteEditor() {
       {!cloudLoading && !cloudEnabled && (
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#D8D0C5] bg-[#EFE7DC]/80 px-4 py-1.5 text-[11.5px] text-[#625D58]">
           <span>
-            <strong className="text-[#4A3B34]">Local Preview Mode:</strong> To enable Private Cloud Drafts, set{" "}
-            <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PRIVATE_BLOB_TOKEN</code> and{" "}
-            <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PIN</code> (24+ chars) in Vercel Environment Variables.
+            <strong className="text-[#4A3B34]">Local Live Mode:</strong> Real-time preview edits are active in this
+            browser. To sync Private Cloud Drafts across devices, connect{" "}
+            <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN</code> (or{" "}
+            <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PRIVATE_BLOB_TOKEN</code>) and{" "}
+            <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PIN</code> (24+ chars) in Vercel
+            Environment Variables.
           </span>
         </div>
       )}
