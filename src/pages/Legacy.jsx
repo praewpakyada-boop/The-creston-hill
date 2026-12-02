@@ -209,7 +209,7 @@ export default function Legacy() {
       {/* Restored Full-Width Photographic Hero matching TH 02 · ปรัชญา@1x.png */}
       <FullBleedPhotoHero
         slotId="philosophy.hero"
-        video="/media/philosophy-hero.mp4"
+        video="/media/philosophy-hero.mp4?v=2"
         poster="/assets/creston-iv-veranda.jpg"
         image="/assets/creston-iv-veranda.jpg"
         alt={
@@ -236,7 +236,7 @@ export default function Legacy() {
           testid: "legacy-hero-role-cta",
         }}
         headerTone="light"
-        videoPlaybackRate={0.6}
+        videoPlaybackRate={0.45}
         testid="legacy-hero"
       />
 

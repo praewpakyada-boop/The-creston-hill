@@ -182,7 +182,6 @@ export default function MonographCarousel() {
                     className="h-full w-full object-cover"
                   />
                 ))}
-              <div className="absolute inset-0" style={{ backgroundImage: slide.scrim }} />
             </div>
           );
         })}

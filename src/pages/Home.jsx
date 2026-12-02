@@ -76,7 +76,9 @@ export default function Home({ preview = false }) {
   const legacyScale = useTransform(legacyProgress, [0, 1], [1.06, 1]);
 
   const estatePhoto = resolveSlot("home.estate.photograph", lang, {
-    src: "/assets/estate-valley-sunset.jpg",
+    kind: "video",
+    src: "/media/home-estate-plate.mp4",
+    poster: "/assets/estate-valley-sunset.jpg",
     alt: h.photograph.alt,
     objectPosition: "50% 54%",
   });
@@ -413,7 +415,8 @@ export default function Home({ preview = false }) {
             <ParallaxFrame className="aspect-[4/3] bg-[#D8D0C5] sm:aspect-[16/9] lg:aspect-[2.2/1]" range={5}>
               <EditableMediaElement
                 slotId="home.estate.photograph"
-                fallbackSrc="/assets/estate-valley-sunset.jpg"
+                fallbackSrc="/media/home-estate-plate.mp4"
+                fallbackPoster="/assets/estate-valley-sunset.jpg"
                 fallbackAlt={h.photograph.alt}
                 fallbackPosition="50% 54%"
                 className="h-full w-full object-cover"
