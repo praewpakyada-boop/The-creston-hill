@@ -297,6 +297,7 @@ export default function SiteEditor() {
   const [blobUrls, setBlobUrls] = useState({});
   const [canvasStage, setCanvasStage] = useState("site"); // "site" | "render3d"
   const [render3dConfig, setRender3dConfig] = useState(DEFAULT_RENDER3D_CONFIG);
+  const [conceptEnabled, setConceptEnabled] = useState(false);
   const [renderBusy, setRenderBusy] = useState("");
   const [recordProgress, setRecordProgress] = useState(0);
 
@@ -1317,27 +1318,12 @@ export default function SiteEditor() {
     URL.revokeObjectURL(url);
   };
 
-  const handleApply3DStill = async () => {
-    if (!render3dRef.current || !activeSlot) return;
-    setRenderBusy("apply-still");
-    try {
-      const file = await render3dRef.current.captureStill(2560, 1440, "image/jpeg", 0.94);
-      await handleFileUpload(file);
-      setCanvasStage("site");
-      setShowInspector(true);
-    } catch (err) {
-      showToast(err?.message || "Could not render 3D still.", "err");
-    } finally {
-      setRenderBusy("");
-    }
-  };
-
   const handleDownload4KStill = async () => {
-    if (!render3dRef.current) return;
+    if (!conceptEnabled || !render3dRef.current) return;
     setRenderBusy("download-4k");
     try {
       const file = await render3dRef.current.captureStill(3840, 2160, "image/png", 1);
-      triggerDownloadFile(file, `creston-hill-3d-4k-${render3dConfig.scene}.png`);
+      triggerDownloadFile(file, `concept-only-4k-${render3dConfig.scene}.png`);
       showToast("Downloaded 4K Ultra-HD 3D Render (3840×2160 PNG)!");
     } catch (err) {
       showToast(err?.message || "Could not capture 4K still.", "err");
@@ -1346,20 +1332,13 @@ export default function SiteEditor() {
     }
   };
 
-  const handleCapture360 = async (applyToSlot) => {
-    if (!render3dRef.current) return;
-    setRenderBusy(applyToSlot ? "apply-360" : "download-360");
+  const handleCapture360 = async () => {
+    if (!conceptEnabled || !render3dRef.current) return;
+    setRenderBusy("download-360");
     try {
       const file = await render3dRef.current.capturePanorama360(4096, 2048);
-      if (applyToSlot) {
-        if (!activeSlot) throw new Error("Select a target media slot first.");
-        await handleFileUpload(file);
-        setCanvasStage("site");
-        setShowInspector(true);
-      } else {
-        triggerDownloadFile(file, `creston-360-panorama-${render3dConfig.scene}.jpg`);
-        showToast("Downloaded 4K Equirectangular 360° Panorama (4096×2048 JPG)!");
-      }
+      triggerDownloadFile(file, `concept-only-360-${render3dConfig.scene}.jpg`);
+      showToast("Downloaded concept panorama — not verified project imagery.");
     } catch (err) {
       showToast(err?.message || "Could not capture 360° panorama.", "err");
     } finally {
@@ -1378,29 +1357,19 @@ export default function SiteEditor() {
       showToast(`Viewing Lake Sightline from ${zone.label} (${zone.range})`);
       return;
     }
-    setPageId("enquiry");
-    setCanvasStage("site");
-    setMode("portal");
-    showToast(`Opened Private Viewing booking flow for ${zone.label} (${zone.range})`);
+    showToast("Concept zones are not verified plot data. Use the actual Enquiry page for viewing requests.", "err");
   };
 
-  const handleRecord3DVideo = async (applyToSlot) => {
-    if (!render3dRef.current) return;
-    setRenderBusy(applyToSlot ? "apply-video" : "download-video");
+  const handleRecord3DVideo = async () => {
+    if (!conceptEnabled || !render3dRef.current) return;
+    setRenderBusy("download-video");
     try {
       const duration = render3dConfig.flythroughDuration || 6;
       const pathType = render3dConfig.flythroughPath || "orbit";
       const file = await render3dRef.current.recordFlythrough(duration, pathType, setRecordProgress);
-      if (applyToSlot) {
-        if (!activeSlot) throw new Error("Select a target media slot first.");
-        await handleFileUpload(file);
-        setCanvasStage("site");
-        setShowInspector(true);
-      } else {
-        const ext = file.type.includes("mp4") ? "mp4" : "webm";
-        triggerDownloadFile(file, `creston-hill-3d-${pathType}-${render3dConfig.scene}.${ext}`);
-        showToast(`Downloaded ${duration}s 3D Architectural Flythrough!`);
-      }
+      const ext = file.type.includes("mp4") ? "mp4" : "webm";
+      triggerDownloadFile(file, `concept-only-${pathType}-${render3dConfig.scene}.${ext}`);
+      showToast("Downloaded concept flythrough — not verified project footage.");
     } catch (err) {
       showToast(err?.message || "Could not record 3D flythrough.", "err");
     } finally {
@@ -1462,7 +1431,7 @@ export default function SiteEditor() {
                   Creston Studio
                 </span>
                 <span className="hidden rounded bg-[#2A262B] px-1.5 py-0.5 font-mono text-[9px] text-[#A49386] xl:inline">
-                  Wix · Adobe · Canva · Base44
+                  Owner workspace
                 </span>
                 <span
                   className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-medium ${
@@ -1842,7 +1811,7 @@ export default function SiteEditor() {
             {[
               { id: "media", label: "Layers", icon: ImageIcon, count: totalMediaEdits },
               { id: "text", label: "Copy", icon: Type, count: totalTextEdits },
-              { id: "render3d", label: "3D Studio", icon: Box, count: 0 },
+              { id: "render3d", label: "Visuals", icon: Box, count: 0 },
               { id: "portal", label: "Portal", icon: Globe, count: 0 },
               { id: "brand", label: "Brand", icon: Palette, count: 0 },
               { id: "ai", label: "Base44", icon: Sparkles, count: 0 },
@@ -2106,20 +2075,25 @@ export default function SiteEditor() {
 
             {/* ── TAB 2C: WEBGL 3D ARCHITECTURAL RENDER ENGINE ── */}
             {mode === "render3d" && (
-              <Render3DControlPanel
-                config={render3dConfig}
-                onConfigChange={setRender3dConfig}
-                activeSlot={activeSlot}
-                renderBusy={renderBusy}
-                recordingProgress={recordProgress}
-                onApplyStill={handleApply3DStill}
-                onDownload4K={handleDownload4KStill}
-                onApply360={() => handleCapture360(true)}
-                onDownload360={() => handleCapture360(false)}
-                onApplyVideo={() => handleRecord3DVideo(true)}
-                onDownloadVideo={() => handleRecord3DVideo(false)}
-                onFlyToZone={handleFlyToZone}
-              />
+              <div className="space-y-3">
+                <div className="border border-[#D8D0C5] bg-[#F7F2EA] p-3 text-[#4A3B34]">
+                  <p className="font-display text-xl">Project Visuals</p>
+                  <p className="mt-2 text-xs leading-relaxed">Review the selected website media first. Verified building models, survey terrain and 360° source photography are required for accurate 3D visualisation.</p>
+                  <p className="mt-2 text-xs leading-relaxed font-thai">ตรวจภาพและวิดีโอที่เลือกก่อน ฉาก 3 มิติที่มีอยู่เป็นแบบจำลอง ไม่ใช่อาคารหรือผังที่ดินจริง</p>
+                  <button type="button" disabled={Boolean(renderBusy)} onClick={() => { setConceptEnabled(false); setCanvasStage("site"); setMode("media"); }} className="mt-3 w-full border border-[#4A3B34] px-3 py-2 text-xs">Edit website media</button>
+                  <button type="button" disabled={Boolean(renderBusy)} onClick={() => setConceptEnabled(v => !v)} className="mt-2 w-full bg-[#4A3B34] px-3 py-2 text-xs text-[#F7F2EA] disabled:opacity-50">{conceptEnabled ? "Return to source media" : "Open concept sandbox"}</button>
+                </div>
+                {conceptEnabled && <Render3DControlPanel
+                  config={render3dConfig}
+                  onConfigChange={setRender3dConfig}
+                  renderBusy={renderBusy}
+                  recordingProgress={recordProgress}
+                  onDownload4K={handleDownload4KStill}
+                  onDownload360={handleCapture360}
+                  onDownloadVideo={handleRecord3DVideo}
+                  onFlyToZone={handleFlyToZone}
+                />}
+              </div>
             )}
 
             {/* ── TAB 2C-ALT: STAGE 3 WEBFLOW ENTERPRISE & PRIVATE PORTAL ── */}
@@ -2675,7 +2649,7 @@ export default function SiteEditor() {
               <div className="flex shrink-0 border border-white/15 bg-[#242126]">
                 {[
                   { id: "site", label: "Live Site" },
-                  { id: "render3d", label: "3D Render" },
+                  { id: "render3d", label: "Project Visuals" },
                 ].map((st) => (
                   <button
                     key={st.id}
@@ -2700,7 +2674,7 @@ export default function SiteEditor() {
               <Film className="h-3.5 w-3.5 shrink-0 text-[#C4AD8A]" />
               <span className="truncate font-semibold text-[#F7F2EA]">
                 {canvasStage === "render3d"
-                  ? `3D Engine · ${render3dConfig.scene} (${render3dConfig.mood})`
+                  ? (conceptEnabled ? `Concept only · ${render3dConfig.scene}` : "Selected source media")
                   : previewUrl}
               </span>
             </div>
@@ -2709,6 +2683,7 @@ export default function SiteEditor() {
               {/* Click-to-Edit Visual Mode Toggle */}
               <button
                 type="button"
+                disabled={canvasStage !== "site"}
                 onClick={() => setClickToEdit((v) => !v)}
                 className={`inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap border px-2.5 text-[10px] uppercase tracking-[0.1em] transition-colors ${
                   clickToEdit
@@ -2719,7 +2694,7 @@ export default function SiteEditor() {
                 data-testid="editor-click-to-edit-toggle"
               >
                 <MousePointerClick className="h-3.5 w-3.5" />
-                <span>{clickToEdit ? "Click-to-Edit ON" : "Browse Mode"}</span>
+                <span>{canvasStage !== "site" ? "Site edit only" : clickToEdit ? "Click-to-Edit ON" : "Browse Mode"}</span>
               </button>
 
               {/* Draft vs Published Preview Switch */}
@@ -2757,7 +2732,24 @@ export default function SiteEditor() {
           <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto p-3">
             {canvasStage === "render3d" ? (
               <div className="relative h-full w-full overflow-hidden border border-[#2D2A30] bg-[#141214] shadow-2xl">
-                <Suspense
+                {!conceptEnabled ? (
+                  <div className="flex h-full min-h-0 flex-col text-[#F7F2EA]">
+                    <div className="shrink-0 border-b border-white/15 px-4 py-3">
+                      <p className="font-editorial-sans text-xs uppercase tracking-[0.14em] text-[#C4AD8A]">Source media · {activeSlot?.label || "No slot selected"}</p>
+                      <p className="mt-1 text-xs text-[#D8D0C5]">Original media preview — no generated geometry or replacement.</p>
+                    </div>
+                    <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden p-3">
+                      {!activePreview?.src ? (
+                        <p className="text-sm text-[#D8D0C5]">Select a media slot to preview its source.</p>
+                      ) : activePreview.kind === "video" ? (
+                        <video key={activePreview.src} src={activePreview.src} poster={activeSlot?.defaultPoster} controls playsInline preload="metadata" className="h-full w-full object-contain" />
+                      ) : (
+                        <img key={activePreview.src} src={activePreview.src} alt={activePreview.alt?.[previewLang] || activeSlot?.label || "Selected source media"} className="h-full w-full object-contain" />
+                      )}
+                    </div>
+                    <div className="shrink-0 border-t border-white/15 px-4 py-2 text-xs text-[#D8D0C5]">Use the media inspector to replace, crop or grade the selected asset. Accurate 3D requires approved source models.</div>
+                  </div>
+                ) : <Suspense
                   fallback={
                     <div className="flex h-full w-full items-center justify-center text-[#F7F2EA]">
                       <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#C4AD8A]" />
@@ -2781,7 +2773,7 @@ export default function SiteEditor() {
                     recordingProgress={recordProgress}
                     busyLabel={renderBusy ? "Rendering 3D Output..." : ""}
                   />
-                </Suspense>
+                </Suspense>}
               </div>
             ) : (
               <div
