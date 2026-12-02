@@ -25,9 +25,9 @@ export const RENDER3D_SCENES = [
   },
   {
     id: "photo-depth-3d",
-    label: "Photo → 3D Stage",
-    labelTh: "แปลงภาพเป็นฉาก 3 มิติ",
-    desc: "Project the selected slot photo onto a curved 3D diorama with drifting mist",
+    label: "Photo Projection",
+    labelTh: "ฉายภาพบนฉากจำลอง",
+    desc: "Curved photo projection; no depth reconstruction or measured geometry",
   },
 ];
 
@@ -245,7 +245,7 @@ export const DEFAULT_RENDER3D_CONFIG = {
   exposure: 1.15,
   materialFinish: "limestone-walnut",
   cameraPreset: "hero-aerial",
-  autoOrbit: true,
+  autoOrbit: false,
   orbitSpeed: 0.45,
   flythroughPath: "orbit",
   flythroughDuration: 6,
