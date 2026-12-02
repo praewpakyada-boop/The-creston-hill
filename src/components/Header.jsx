@@ -7,7 +7,7 @@ import MenuOverlay from "@/components/MenuOverlay";
 import { PRIMARY_NAV } from "@/data/nav";
 
 const LEFT_NAV = ["home", "legacy", "masterplan", "collections"].map(key => PRIMARY_NAV.find(item => item.key === key)).filter(Boolean);
-const RIGHT_NAV = ["lifestyles", "location", "enquiry"].map(key => PRIMARY_NAV.find(item => item.key === key)).filter(Boolean);
+const RIGHT_NAV = ["lifestyles", "location", "journal", "enquiry"].map(key => PRIMARY_NAV.find(item => item.key === key)).filter(Boolean);
 
 // Canonical Nine Architectural Neutrals foreground tokens
 const INK_LIGHT_HEX = "#F7F2EA"; // Pearl Ivory
