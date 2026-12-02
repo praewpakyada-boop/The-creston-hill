@@ -1,6 +1,5 @@
 import {
   Box,
-  Camera,
   Download,
   Eye,
   Film,
@@ -28,14 +27,10 @@ import {
 export default function Render3DControlPanel({
   config,
   onConfigChange,
-  activeSlot,
   renderBusy,
   recordingProgress,
-  onApplyStill,
   onDownload4K,
-  onApply360,
   onDownload360,
-  onApplyVideo,
   onDownloadVideo,
   onFlyToZone,
 }) {
@@ -60,27 +55,26 @@ export default function Render3DControlPanel({
         <div className="flex items-center justify-between gap-2 text-[9.5px] uppercase tracking-[0.14em] text-[#C4AD8A]">
           <span className="inline-flex items-center gap-1">
             <Box className="h-3.5 w-3.5" />
-            <span>3ds Max / Lumion / PlayCanvas ($0)</span>
+            <span>Three.js · Concept sandbox</span>
           </span>
         </div>
-        <p className="mt-1 font-display text-[19px] leading-tight">Immersive 3D Suite</p>
+        <p className="mt-1 font-display text-[19px] leading-tight">Unverified concept scenes</p>
         <p className="mt-1 text-[11px] text-[#E5DDD2]/85">
-          Target slot:{" "}
-          <strong className="text-white">{activeSlot ? activeSlot.label : "No media slot selected"}</strong>
+          Illustrative geometry only. Downloads are for internal studies, not website publication.
         </p>
       </div>
 
       {/* 1. 3D Scene Selector (Architecture, 360° Interior, Lake, Interactive Masterplan, Photo Diorama) */}
       <div>
         <p className="mb-2 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#4A3B34]">
-          1. Stage 1 &amp; 2 — 3D Environment
+          1. Concept environment
         </p>
         <div className="grid grid-cols-2 gap-1.5">
           {RENDER3D_SCENES.map((sc) => (
             <button
               key={sc.id}
               type="button"
-              onClick={() => onConfigChange((prev) => ({ ...prev, scene: sc.id }))}
+              onClick={() => onConfigChange((prev) => ({ ...prev, scene: sc.id, autoOrbit: false, cameraPreset: sc.id === "masterplan-terrain" ? "birdseye" : sc.id === "interior-360" ? "eye-level" : "hero-aerial" }))}
               className={`border p-2 text-left transition-colors ${
                 config.scene === sc.id
                   ? "border-[#4A3B34] bg-[#EFE7DC]"
@@ -100,7 +94,7 @@ export default function Render3DControlPanel({
         <div className="border border-[#C4AD8A] bg-[#EFE7DC] p-3">
           <p className="mb-2 flex items-center gap-1.5 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#4A3B34]">
             <MapPin className="h-3.5 w-3.5 text-[#4A3B34]" />
-            Stage 2 · Interactive Hillside Zones
+            Illustrative zone layout
           </p>
           <div className="grid grid-cols-4 gap-1">
             {MASTERPLAN_ZONES_3D.map((z) => (
@@ -128,7 +122,7 @@ export default function Render3DControlPanel({
               </span>
               <span className="text-[10px] text-[#625D58]">{selectedZone.contourTier}</span>
             </div>
-            <p className="mt-0.5 text-[10.5px] text-[#625D58]">Vista: {selectedZone.sightline}</p>
+            <p className="mt-0.5 text-[10.5px] text-[#625D58]">Illustrative vista: {selectedZone.sightline}</p>
             <div className="mt-2 grid grid-cols-2 gap-1.5">
               <button
                 type="button"
@@ -324,19 +318,10 @@ export default function Render3DControlPanel({
       <div className="space-y-2 border-t border-[#D8D0C5] pt-3">
         <p className="flex items-center gap-1.5 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#4A3B34]">
           <Sparkles className="h-3.5 w-3.5 text-[#81736A]" />
-          5. Deliver Stills, 360° &amp; Video
+          5. Download concept studies only
         </p>
 
-        <button
-          type="button"
-          disabled={Boolean(renderBusy) || !activeSlot}
-          onClick={onApplyStill}
-          className="inline-flex w-full items-center justify-center gap-2 bg-[#4A3B34] px-3 py-2 font-editorial-sans text-[11px] font-medium uppercase tracking-[0.1em] text-[#F7F2EA] hover:bg-[#5D4B43] disabled:opacity-50"
-          data-testid="render3d-apply-still"
-        >
-          {renderBusy === "apply-still" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Camera className="h-3.5 w-3.5" />}
-          <span>Apply 2.5K Still → Active Slot</span>
-        </button>
+        
 
         <button
           type="button"
@@ -346,20 +331,11 @@ export default function Render3DControlPanel({
           data-testid="render3d-download-4k"
         >
           {renderBusy === "download-4k" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
-          <span>Download 4K Ultra-HD Still (3840×2160)</span>
+          <span>Download concept still (3840×2160)</span>
         </button>
 
         <div className="grid grid-cols-2 gap-1.5">
-          <button
-            type="button"
-            disabled={Boolean(renderBusy) || !activeSlot}
-            onClick={onApply360}
-            className="inline-flex items-center justify-center gap-1.5 border border-[#4A3B34] bg-[#EFE7DC] px-2 py-2 font-editorial-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-[#4A3B34] hover:bg-[#C4AD8A] disabled:opacity-50"
-            data-testid="render3d-apply-360"
-          >
-            {renderBusy === "apply-360" ? <Loader2 className="h-3 w-3 animate-spin" /> : <Globe className="h-3 w-3" />}
-            <span>360° → Slot</span>
-          </button>
+          
           <button
             type="button"
             disabled={Boolean(renderBusy)}
@@ -368,24 +344,11 @@ export default function Render3DControlPanel({
             data-testid="render3d-download-360"
           >
             {renderBusy === "download-360" ? <Loader2 className="h-3 w-3 animate-spin" /> : <Globe className="h-3 w-3" />}
-            <span>4K 360° Pano</span>
+            <span>Concept 360°</span>
           </button>
         </div>
 
-        <button
-          type="button"
-          disabled={Boolean(renderBusy) || !activeSlot}
-          onClick={onApplyVideo}
-          className="inline-flex w-full items-center justify-center gap-2 bg-[#C4AD8A] px-3 py-2 font-editorial-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#161518] hover:bg-[#D5C2A3] disabled:opacity-50"
-          data-testid="render3d-apply-video"
-        >
-          {renderBusy === "apply-video" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Video className="h-3.5 w-3.5" />}
-          <span>
-            {renderBusy === "apply-video" && recordingProgress > 0
-              ? `Recording ${recordingProgress}%`
-              : `Record ${config.flythroughDuration || 6}s Flythrough → Slot`}
-          </span>
-        </button>
+        
 
         <button
           type="button"
@@ -398,7 +361,7 @@ export default function Render3DControlPanel({
           <span>
             {renderBusy === "download-video" && recordingProgress > 0
               ? `Recording ${recordingProgress}%`
-              : `Download ${config.flythroughDuration || 6}s 3D Video`}
+              : `Download ${config.flythroughDuration || 6}s concept video`}
           </span>
         </button>
       </div>
