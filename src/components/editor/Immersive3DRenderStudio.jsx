@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { Calendar, Compass, Eye, MapPin, Video } from "lucide-react";
+import { Compass, Eye, MapPin, Video } from "lucide-react";
 import {
   CAMERA_PRESETS,
   LIGHTING_PRESETS,
@@ -1245,11 +1245,11 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
         <Compass className="h-3.5 w-3.5 text-[#C4AD8A]" />
         <div>
           <p className="font-editorial-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C4AD8A]">
-            3D Render Studio · {currentSceneMeta.label}
+            Concept only · {currentSceneMeta.label}
           </p>
           <p className="text-[10px] text-[#A49386]">
             {config.scene === "masterplan-terrain"
-              ? "Click any illuminated hillside plot · Drag to orbit · Scroll to zoom"
+              ? "Illustrative zones · Drag to orbit · Scroll to zoom"
               : "Drag to orbit 360° · Scroll to zoom · Right-drag to pan"}
           </p>
         </div>
@@ -1264,7 +1264,7 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
           <div className="flex items-center justify-between text-[9.5px] uppercase tracking-[0.14em] text-[#C4AD8A]">
             <span className="inline-flex items-center gap-1">
               <MapPin className="h-3 w-3" />
-              Interactive Hillside Map
+              Illustrative map · not surveyed
             </span>
             <span>{activeZoneMeta.range}</span>
           </div>
@@ -1274,7 +1274,7 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
           {/* Contour Tier Progress Bar */}
           <div className="mt-2">
             <div className="flex justify-between text-[9.5px] text-[#A49386]">
-              <span>Elevation Tier</span>
+              <span>Illustrative elevation</span>
               <span className="text-[#F7F2EA]">{activeZoneMeta.contourTier}</span>
             </div>
             <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
@@ -1285,23 +1285,16 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
             </div>
           </div>
 
-          <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+          <div className="mt-2.5 grid grid-cols-1 gap-1.5">
             <button
               type="button"
               onClick={() => onBookZone?.(activeZoneMeta, true)}
               className="inline-flex items-center justify-center gap-1 border border-[#C4AD8A]/60 bg-[#2B2521] px-2 py-1 text-[9.5px] uppercase tracking-[0.08em] text-[#F7F2EA] hover:bg-[#3B322C]"
             >
               <Eye className="h-3 w-3 text-[#C4AD8A]" />
-              <span>Lake View</span>
+              <span>Simulated view</span>
             </button>
-            <button
-              type="button"
-              onClick={() => onBookZone?.(activeZoneMeta, false)}
-              className="inline-flex items-center justify-center gap-1 bg-[#C4AD8A] px-2 py-1 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#161518] hover:bg-[#D5C2A3]"
-            >
-              <Calendar className="h-3 w-3" />
-              <span>Book Zone →</span>
-            </button>
+            
           </div>
         </div>
       )}
