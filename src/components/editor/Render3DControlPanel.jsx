@@ -1,5 +1,6 @@
 import {
   Box,
+  Camera,
   Download,
   Eye,
   Film,
@@ -148,7 +149,7 @@ export default function Render3DControlPanel({
       <div className="border-t border-[#D8D0C5] pt-3">
         <p className="mb-2 flex items-center gap-1.5 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#4A3B34]">
           <Sun className="h-3.5 w-3.5 text-[#81736A]" />
-          2. Corona Sky &amp; Lighting
+          2. Simulated sky &amp; lighting
         </p>
 
         <div className="mb-3 grid grid-cols-2 gap-1.5">
@@ -249,7 +250,7 @@ export default function Render3DControlPanel({
         </div>
       </div>
 
-      {/* 4. Camera Angles & Lumion Movie Path */}
+      {/* 4. Camera Angles & Concept Movie Path */}
       <div className="border-t border-[#D8D0C5] pt-3">
         <p className="mb-2 flex items-center gap-1.5 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#4A3B34]">
           <Camera className="h-3.5 w-3.5 text-[#81736A]" />
