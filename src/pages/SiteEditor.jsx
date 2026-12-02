@@ -10,6 +10,7 @@ import {
   Download,
   ExternalLink,
   Film,
+  Grid3X3,
   History,
   Image as ImageIcon,
   Layers,
@@ -19,6 +20,9 @@ import {
   LogOut,
   Monitor,
   MousePointerClick,
+  Palette,
+  PanelLeft,
+  PanelRight,
   Plus,
   RefreshCw,
   RotateCcw,
@@ -27,6 +31,7 @@ import {
   Send,
   ShieldCheck,
   Smartphone,
+  Sparkles,
   Table2,
   Tablet,
   Trash2,
@@ -36,6 +41,9 @@ import {
 } from "lucide-react";
 import { CONTENT } from "@/content";
 import { PrimaryLogo } from "@/components/Logo";
+import AdobeInspectorPanel from "@/components/editor/AdobeInspectorPanel";
+import Base44CommandPanel from "@/components/editor/Base44CommandPanel";
+import CanvaBrandKitPanel from "@/components/editor/CanvaBrandKitPanel";
 import { GALLERIES_BY_ID, MEDIA_GALLERIES, MEDIA_SLOTS } from "@/data/mediaSlots";
 import {
   buildCopyCsv,
@@ -228,11 +236,15 @@ function buildPreviewUrl(route, lang, previewState, clickToEdit = true) {
 }
 
 export default function SiteEditor() {
-  const [mode, setMode] = useState("media"); // "media" | "text" | "sheets" | "galleries" | "revisions"
-  const [pageId, setPageId] = useState("collections");
+  const [mode, setMode] = useState("media"); // "media" | "text" | "brand" | "ai" | "sheets" | "galleries" | "revisions"
+  const [pageId, setPageId] = useState("home");
   const [previewLang, setPreviewLang] = useState("en");
   const [previewState, setPreviewState] = useState("draft"); // "draft" | "published"
-  const [viewport, setViewport] = useState("desktop"); // "desktop" | "mobile"
+  const [viewport, setViewport] = useState("desktop"); // "desktop" | "tablet" | "mobile"
+  const [canvasZoom, setCanvasZoom] = useState(100); // 100 | 75
+  const [showGridOverlay, setShowGridOverlay] = useState(false);
+  const [showLeftDrawer, setShowLeftDrawer] = useState(true);
+  const [showInspector, setShowInspector] = useState(true);
   const [clickToEdit, setClickToEdit] = useState(true);
   const [sheetUrl, setSheetUrl] = useState("");
   const [syncingSheet, setSyncingSheet] = useState(false);
@@ -273,7 +285,6 @@ export default function SiteEditor() {
   const [galleryOverrides, setGalleryOverrides] = useState(() => readGalleryOverrides());
   const [blobUrls, setBlobUrls] = useState({});
 
-  const fileInputRef = useRef(null);
   const galleryFileInputRef = useRef(null);
   const importInputRef = useRef(null);
   const csvImportInputRef = useRef(null);
@@ -995,6 +1006,180 @@ export default function SiteEditor() {
     showToast("Cleared local draft edits. Click Publish Live if you also want to reset the live cloud site.");
   };
 
+  const handleSelectLayer = (slotId) => {
+    setSelectedSlotId(slotId);
+    setShowInspector(true);
+    try {
+      iframeRef.current?.contentWindow?.postMessage(
+        { type: "ch-editor:focus-slot", slotId },
+        window.location.origin,
+      );
+    } catch {
+      // ignore unloaded iframe
+    }
+  };
+
+  const handleResetSlot = async (slotId) => {
+    await clearMediaOverride(slotId);
+    const slot = MEDIA_SLOTS.find((s) => s.id === slotId);
+    showToast(`Restored original media & grading for "${slot?.label || slotId}"`);
+  };
+
+  const handleApplyCanvaAsset = (asset) => {
+    if (!activeSlot || !asset?.src) return;
+    const prev = mediaOverrides[activeSlot.id] || {};
+    setMediaOverride(activeSlot.id, {
+      ...prev,
+      kind: asset.kind || "image",
+      blobKey: null,
+      src: asset.src,
+      poster: asset.poster || prev.poster || null,
+      fileName: asset.label || asset.src.split("/").pop(),
+      focal: prev.focal || activeSlot.defaultFocal || { x: 50, y: 50 },
+      zoom: prev.zoom || 1,
+      alt: prev.alt || activeSlot.defaultAlt || { en: "", th: "" },
+    });
+    showToast(`Swapped "${activeSlot.label}" with "${asset.label}"`);
+  };
+
+  const handleAutoFixBrand = () => {
+    const thBucket = textOverrides?.th || {};
+    let fixedCount = 0;
+    for (const [path, val] of Object.entries(thBucket)) {
+      const next = String(val || "")
+        .replace(/ดิ เครสตัน ฮิลล์/g, "เดอะ เครสตัน ฮิลล์")
+        .replace(/(^|\s)ดิ(?=\s|$)/g, "$1เดอะ");
+      if (next !== val) {
+        setTextOverride("th", path, next);
+        fixedCount += 1;
+      }
+    }
+    showToast(fixedCount > 0 ? `Auto-fixed ${fixedCount} Thai brand rule issue(s).` : "All brand rules already look clean.");
+    return fixedCount;
+  };
+
+  const handleBase44Command = (rawPrompt) => {
+    const q = rawPrompt.trim().toLowerCase();
+    if (!q) return "Empty command";
+
+    // Page navigation commands
+    const pageMatch = EDITOR_PAGES.find(
+      (p) =>
+        q.includes(p.id) ||
+        q.includes(p.label.toLowerCase()) ||
+        q.includes(p.labelTh.toLowerCase()) ||
+        (p.id === "home" && (q.includes("หน้าแรก") || q.includes("home"))) ||
+        (p.id === "philosophy" && q.includes("ปรัชญา")) ||
+        (p.id === "masterplan" && q.includes("ผังแม่บท")) ||
+        (p.id === "enquiry" && (q.includes("ติดต่อ") || q.includes("contact"))),
+    );
+    if ((q.includes("go") || q.includes("open") || q.includes("ไป") || q.includes("เปิด")) && pageMatch) {
+      setPageId(pageMatch.id);
+      return `Switched canvas to ${pageMatch.label}`;
+    }
+
+    // Video speed commands
+    if (q.includes("speed") || q.includes("slow") || q.includes("ช้า") || q.includes("เร็ว") || /\d(?:\.\d+)?x\b/.test(q)) {
+      const match = q.match(/(\d(?:\.\d+)?)x?\b/);
+      let rate = match ? Math.max(0.35, Math.min(1.5, Number(match[1]))) : null;
+      if (rate === null) {
+        if (q.includes("ช้า") || q.includes("slow")) rate = 0.5;
+        else if (q.includes("เร็ว") || q.includes("fast")) rate = 1.25;
+        else rate = 1;
+      }
+      if (activeSlot) {
+        handleUpdateSlotMeta({ playbackRate: rate });
+        return `Set "${activeSlot.label}" video speed to ${rate}x`;
+      }
+    }
+
+    // Color grade presets
+    if (q.includes("reset color") || q.includes("รีเซ็ตสี") || q.includes("original")) {
+      if (activeSlot) {
+        handleUpdateSlotMeta({ grade: { brightness: 100, contrast: 100, saturate: 100, sepia: 0, grayscale: 0 } });
+        return `Reset color grade on "${activeSlot.label}"`;
+      }
+    }
+    if (q.includes("warm") || q.includes("อบอุ่น")) {
+      if (activeSlot) {
+        handleUpdateSlotMeta({ grade: { brightness: 99, contrast: 103, saturate: 92, sepia: 10, grayscale: 0 } });
+        return `Applied "Creston Warm" tone to "${activeSlot.label}"`;
+      }
+    }
+    if (q.includes("gold") || q.includes("golden") || q.includes("ทอง")) {
+      if (activeSlot) {
+        handleUpdateSlotMeta({ grade: { brightness: 104, contrast: 105, saturate: 112, sepia: 14, grayscale: 0 } });
+        return `Applied "Golden Hour" grade to "${activeSlot.label}"`;
+      }
+    }
+    if (q.includes("bright") || q.includes("สว่าง")) {
+      if (activeSlot) {
+        handleUpdateSlotMeta({ grade: { brightness: 112, contrast: 104, saturate: 104, sepia: 0, grayscale: 0 } });
+        return `Brightened "${activeSlot.label}" (+12% exposure)`;
+      }
+    }
+    if (q.includes("mono") || q.includes("b&w") || q.includes("ขาวดำ")) {
+      if (activeSlot) {
+        handleUpdateSlotMeta({ grade: { brightness: 102, contrast: 112, saturate: 100, sepia: 0, grayscale: 100 } });
+        return `Applied Monochrome grade to "${activeSlot.label}"`;
+      }
+    }
+
+    // Reset slot
+    if (q.includes("reset") || q.includes("รีเซ็ต")) {
+      if (activeSlot) {
+        handleResetSlot(activeSlot.id);
+        return `Reset "${activeSlot.label}" back to baseline`;
+      }
+    }
+
+    // Grid overlay
+    if (q.includes("grid") || q.includes("กริด")) {
+      setShowGridOverlay((v) => !v);
+      return "Toggled 12-column Architectural Grid overlay";
+    }
+
+    // Language switch
+    if (q.includes("thai") || q.includes("ไทย") || q.includes("english") || q.includes("อังกฤษ") || q.includes("language") || q.includes("ภาษา")) {
+      const next = q.includes("thai") || q.includes("ไทย") ? "th" : q.includes("english") || q.includes("อังกฤษ") ? "en" : previewLang === "en" ? "th" : "en";
+      setPreviewLang(next);
+      return `Switched studio language to ${next.toUpperCase()}`;
+    }
+
+    // Viewport switch
+    if (q.includes("mobile") || q.includes("มือถือ")) {
+      setViewport("mobile");
+      return "Switched canvas to Mobile (390px)";
+    }
+    if (q.includes("tablet") || q.includes("แท็บเล็ต")) {
+      setViewport("tablet");
+      return "Switched canvas to Tablet (768px)";
+    }
+    if (q.includes("desktop") || q.includes("คอม")) {
+      setViewport("desktop");
+      return "Switched canvas to Desktop (100%)";
+    }
+
+    // Export
+    if (q.includes("export") || q.includes("backup") || q.includes("สำรอง")) {
+      handleExport();
+      return "Downloaded JSON draft backup";
+    }
+
+    // Brand rules
+    if (q.includes("brand") || q.includes("ดิ") || q.includes("fix")) {
+      const fixed = handleAutoFixBrand();
+      return fixed > 0 ? `Auto-fixed ${fixed} brand compliance issue(s)` : "Verified Brand Rules: 0 violations found";
+    }
+
+    if (pageMatch) {
+      setPageId(pageMatch.id);
+      return `Switched canvas to ${pageMatch.label}`;
+    }
+
+    return "Command noted — try 'warm tone', '0.5x', 'grid', 'mobile', 'thai', or a page name.";
+  };
+
   const resolvePreviewMedia = (slot) => {
     const ov = mediaOverrides[slot.id];
     if (ov) {
@@ -1037,20 +1222,23 @@ export default function SiteEditor() {
       className="flex h-dvh w-full flex-col overflow-hidden bg-[#F7F2EA] text-[#4A3B34]"
       data-testid="site-editor-page"
     >
-      {/* Top Studio Bar */}
-      <header className="flex shrink-0 flex-wrap items-center justify-between gap-2.5 border-b border-[#5D4B43] bg-[#4A3B34] px-4 py-2 text-[#F7F2EA]">
-        <div className="flex flex-wrap items-center gap-3">
-          <Link to="/" className="flex items-center gap-2.5 hover:opacity-85">
-            <PrimaryLogo dark className="h-7 w-auto" />
-            <div className="border-l border-[#F7F2EA]/25 pl-2.5">
-              <div className="flex items-center gap-2">
-                <span className="font-editorial-sans text-[10px] uppercase tracking-[0.2em] text-[#C4AD8A]">
-                  Site Editor
+      {/* Top Studio Bar — Unified Wix Studio + Adobe + Canva + Base44 Shell */}
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#2D2A30] bg-[#161518] px-3 py-2 text-[#F7F2EA]">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link to="/" className="flex items-center gap-2 hover:opacity-90">
+            <PrimaryLogo dark className="h-6 w-auto" />
+            <div className="border-l border-white/15 pl-2">
+              <div className="flex items-center gap-1.5">
+                <span className="font-editorial-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C4AD8A]">
+                  Creston Studio
+                </span>
+                <span className="hidden rounded bg-[#2A262B] px-1.5 py-0.5 font-mono text-[9px] text-[#A49386] xl:inline">
+                  Wix · Adobe · Canva · Base44
                 </span>
                 <span
-                  className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9.5px] font-medium ${
+                  className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-medium ${
                     cloudLoading
-                      ? "bg-[#5D4B43] text-[#F7F2EA]/80"
+                      ? "bg-[#3B332E] text-[#F7F2EA]/80"
                       : cloudEnabled
                         ? "bg-[#2C5E3B] text-[#E6F6EC]"
                         : "bg-[#6E4D2E] text-[#F7F2EA]"
@@ -1063,47 +1251,96 @@ export default function SiteEditor() {
             </div>
           </Link>
 
-          {/* 5 All-in-One Studio Mode Tabs */}
-          <div className="flex items-center border border-[#F7F2EA]/20 bg-[#3B2E28] p-0.5">
+          <select
+            aria-label="Select page"
+            value={pageId}
+            onChange={(e) => setPageId(e.target.value)}
+            className="h-7 border border-white/15 bg-[#242126] px-2 font-editorial-sans text-[11px] text-[#F7F2EA] outline-none focus:border-[#C4AD8A]"
+            data-testid="editor-page-select"
+          >
+            {EDITOR_PAGES.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.label} ({p.labelTh})
+              </option>
+            ))}
+          </select>
+
+          <div className="flex h-7 items-center border border-white/15 bg-[#242126]">
+            {["en", "th"].map((l) => (
+              <button
+                key={l}
+                type="button"
+                onClick={() => setPreviewLang(l)}
+                className={`h-full px-2 font-editorial-sans text-[10px] uppercase ${
+                  previewLang === l ? "bg-[#C4AD8A] font-semibold text-[#161518]" : "text-[#F7F2EA]/75 hover:text-white"
+                }`}
+              >
+                {l.toUpperCase()}
+              </button>
+            ))}
+          </div>
+
+          {/* Wix Studio Responsive Breakpoints, Zoom & 12-Col Architectural Grid */}
+          <div className="hidden items-center gap-1 border-l border-white/15 pl-2 md:flex">
             {[
-              { id: "media", label: "Photo & Video", icon: ImageIcon, count: totalMediaEdits },
-              { id: "text", label: "Copy (EN/TH)", icon: Type, count: totalTextEdits },
-              { id: "sheets", label: "Table & Sheets", icon: Table2, count: 0 },
-              { id: "galleries", label: "Galleries", icon: Layers, count: totalGalleryEdits },
-              { id: "revisions", label: "History & Tools", icon: History, count: cloudRevisions.length },
-            ].map((tab) => {
-              const Icon = tab.icon;
+              { id: "desktop", icon: Monitor, title: "Desktop viewport (100%)" },
+              { id: "tablet", icon: Tablet, title: "Tablet viewport (768px)" },
+              { id: "mobile", icon: Smartphone, title: "Mobile viewport (390px)" },
+            ].map((vp) => {
+              const Icon = vp.icon;
               return (
                 <button
-                  key={tab.id}
+                  key={vp.id}
                   type="button"
-                  onClick={() => setMode(tab.id)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 font-editorial-sans text-[10.5px] uppercase tracking-[0.12em] transition-colors ${
-                    mode === tab.id
-                      ? "bg-[#F7F2EA] font-medium text-[#4A3B34]"
-                      : "text-[#F7F2EA]/80 hover:text-[#F7F2EA]"
+                  onClick={() => setViewport(vp.id)}
+                  className={`inline-flex h-7 items-center border px-2 text-[11px] ${
+                    viewport === vp.id
+                      ? "border-[#C4AD8A] bg-[#C4AD8A] text-[#161518]"
+                      : "border-white/15 bg-[#242126] text-[#E5DDD2] hover:border-white/40"
                   }`}
-                  data-testid={`editor-tab-${tab.id}`}
+                  title={vp.title}
                 >
                   <Icon className="h-3.5 w-3.5" />
-                  <span className="hidden xl:inline">{tab.label}</span>
-                  <span className="xl:hidden">{tab.label.split(" ")[0]}</span>
-                  {tab.count > 0 && (
-                    <span className="rounded-full bg-[#C4AD8A] px-1.5 text-[9.5px] font-semibold text-[#4A3B34]">
-                      {tab.count}
-                    </span>
-                  )}
                 </button>
               );
             })}
+
+            <div className="flex h-7 items-center border border-white/15 bg-[#242126]">
+              {[75, 100].map((z) => (
+                <button
+                  key={z}
+                  type="button"
+                  onClick={() => setCanvasZoom(z)}
+                  className={`h-full px-1.5 font-mono text-[10px] ${
+                    canvasZoom === z ? "bg-white/15 font-semibold text-[#F7F2EA]" : "text-[#A49386] hover:text-white"
+                  }`}
+                  title={`Canvas Zoom ${z}%`}
+                >
+                  {z}%
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowGridOverlay((v) => !v)}
+              className={`inline-flex h-7 items-center gap-1 border px-2 text-[10px] uppercase tracking-[0.08em] ${
+                showGridOverlay
+                  ? "border-[#C4AD8A] bg-[#C4AD8A] font-semibold text-[#161518]"
+                  : "border-white/15 bg-[#242126] text-[#E5DDD2] hover:border-white/40"
+              }`}
+              title="Toggle 12-column Architectural Grid overlay"
+            >
+              <Grid3X3 className="h-3.5 w-3.5" />
+            </button>
           </div>
         </div>
 
-        {/* Right Cloud Actions */}
-        <div className="flex flex-wrap items-center gap-2">
+        {/* Right Cloud Actions + Drawer Toggles + Wix AI Button */}
+        <div className="flex flex-wrap items-center gap-1.5">
           {productionHold && (
             <span
-              className="inline-flex h-8 items-center gap-1 border border-[#C4AD8A]/50 bg-[#3B2E28] px-2 font-editorial-sans text-[10px] uppercase tracking-[0.14em] text-[#C4AD8A]"
+              className="inline-flex h-7 items-center gap-1 border border-[#C4AD8A]/50 bg-[#242126] px-2 font-editorial-sans text-[10px] uppercase tracking-[0.12em] text-[#C4AD8A]"
               title="Server-side Production HOLD is active: live publish, rollback, and asset deletion are locked."
             >
               <Lock className="h-3 w-3" />
@@ -1115,7 +1352,7 @@ export default function SiteEditor() {
             <button
               type="button"
               onClick={lockAdminSession}
-              className="inline-flex h-8 items-center gap-1 border border-[#2C5E3B] bg-[#2C5E3B]/30 px-2 font-editorial-sans text-[10.5px] text-[#E6F6EC] hover:bg-[#2C5E3B]/50"
+              className="inline-flex h-7 items-center gap-1 border border-[#2C5E3B] bg-[#2C5E3B]/30 px-2 font-editorial-sans text-[10px] text-[#E6F6EC] hover:bg-[#2C5E3B]/50"
               title="Lock administrator session"
             >
               <ShieldCheck className="h-3.5 w-3.5" />
@@ -1123,48 +1360,15 @@ export default function SiteEditor() {
             </button>
           )}
 
-          <select
-            aria-label="Select page"
-            value={pageId}
-            onChange={(e) => setPageId(e.target.value)}
-            className="h-8 border border-[#F7F2EA]/25 bg-[#3B2E28] px-2 font-editorial-sans text-[11.5px] text-[#F7F2EA] outline-none focus:border-[#C4AD8A]"
-            data-testid="editor-page-select"
-          >
-            {EDITOR_PAGES.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.label} ({p.labelTh})
-              </option>
-            ))}
-          </select>
-
-          <div className="flex h-8 items-center border border-[#F7F2EA]/25 bg-[#3B2E28]">
-            {["en", "th"].map((l) => (
-              <button
-                key={l}
-                type="button"
-                onClick={() => setPreviewLang(l)}
-                className={`h-full px-2 font-editorial-sans text-[10.5px] uppercase ${
-                  previewLang === l ? "bg-[#C4AD8A] font-semibold text-[#4A3B34]" : "text-[#F7F2EA]/80"
-                }`}
-              >
-                {l.toUpperCase()}
-              </button>
-            ))}
-          </div>
-
           <button
             type="button"
             disabled={Boolean(busyAction) || (cloudEnabled && !adminAuthed)}
             onClick={handleSaveDraft}
-            className="inline-flex h-8 items-center gap-1.5 border border-[#C4AD8A]/60 bg-[#3B2E28] px-2.5 font-editorial-sans text-[11px] uppercase tracking-[0.12em] text-[#F7F2EA] hover:border-[#F7F2EA] disabled:opacity-45"
+            className="inline-flex h-7 items-center gap-1 border border-[#C4AD8A]/50 bg-[#242126] px-2.5 font-editorial-sans text-[10.5px] uppercase tracking-[0.1em] text-[#F7F2EA] hover:border-[#F7F2EA] disabled:opacity-45"
             title={cloudEnabled && !adminAuthed ? "Unlock with Administrator PIN to save to Private Cloud" : "Save Draft to Private Cloud"}
             data-testid="editor-save-draft"
           >
-            {busyAction === "saving" ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            ) : (
-              <Save className="h-3.5 w-3.5" />
-            )}
+            {busyAction === "saving" ? <Loader2 className="h-3 w-3 animate-spin" /> : <Save className="h-3 w-3" />}
             <span>Save Draft</span>
           </button>
 
@@ -1172,7 +1376,7 @@ export default function SiteEditor() {
             type="button"
             disabled={Boolean(busyAction) || !cloudEnabled || !adminAuthed || productionHold}
             onClick={() => setShowPublishBox((v) => !v)}
-            className="inline-flex h-8 items-center gap-1.5 bg-[#C4AD8A] px-3 font-editorial-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4A3B34] hover:bg-[#D5C2A3] disabled:opacity-40"
+            className="inline-flex h-7 items-center gap-1 bg-[#C4AD8A] px-2.5 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#161518] hover:bg-[#D5C2A3] disabled:opacity-40"
             title={
               productionHold
                 ? "Production HOLD: live publish is locked on the server. Save Draft is available."
@@ -1182,18 +1386,14 @@ export default function SiteEditor() {
             }
             data-testid="editor-publish-toggle"
           >
-            {busyAction === "publishing" ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            ) : (
-              <Send className="h-3.5 w-3.5" />
-            )}
-            <span>{productionHold ? "Publish (HOLD)" : "Publish Live"}</span>
+            {busyAction === "publishing" ? <Loader2 className="h-3 w-3 animate-spin" /> : <Send className="h-3 w-3" />}
+            <span>{productionHold ? "Publish (HOLD)" : "Publish"}</span>
           </button>
 
           <button
             type="button"
             onClick={handleExport}
-            className="inline-flex h-8 items-center border border-[#F7F2EA]/25 px-2 text-[#F7F2EA] hover:border-[#C4AD8A]"
+            className="inline-flex h-7 items-center border border-white/15 bg-[#242126] px-2 text-[#E5DDD2] hover:border-[#C4AD8A]"
             title="Export JSON backup"
           >
             <Download className="h-3.5 w-3.5" />
@@ -1201,7 +1401,7 @@ export default function SiteEditor() {
           <button
             type="button"
             onClick={() => importInputRef.current?.click()}
-            className="inline-flex h-8 items-center border border-[#F7F2EA]/25 px-2 text-[#F7F2EA] hover:border-[#C4AD8A]"
+            className="inline-flex h-7 items-center border border-white/15 bg-[#242126] px-2 text-[#E5DDD2] hover:border-[#C4AD8A]"
             title="Import JSON backup"
           >
             <Upload className="h-3.5 w-3.5" />
@@ -1221,12 +1421,47 @@ export default function SiteEditor() {
             href={buildPreviewUrl(activePage.route, previewLang, "published")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-8 items-center gap-1 border border-[#F7F2EA]/30 px-2.5 font-editorial-sans text-[10.5px] uppercase tracking-[0.1em] text-[#F7F2EA] hover:bg-[#5D4B43]"
+            className="inline-flex h-7 items-center gap-1 border border-white/20 bg-[#242126] px-2 font-editorial-sans text-[10px] uppercase tracking-[0.08em] text-[#F7F2EA] hover:border-[#C4AD8A]"
             title="Open live published website"
           >
             <span>Live</span>
             <ExternalLink className="h-3 w-3" />
           </a>
+
+          <button
+            type="button"
+            onClick={() => setShowLeftDrawer((v) => !v)}
+            className={`inline-flex h-7 items-center border px-2 ${
+              showLeftDrawer ? "border-[#C4AD8A]/60 bg-[#2A262B] text-[#C4AD8A]" : "border-white/15 bg-[#242126] text-[#A49386]"
+            }`}
+            title="Toggle Left Studio Drawer"
+          >
+            <PanelLeft className="h-3.5 w-3.5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowInspector((v) => !v)}
+            className={`hidden h-7 items-center border px-2 lg:inline-flex ${
+              showInspector ? "border-[#C4AD8A]/60 bg-[#2A262B] text-[#C4AD8A]" : "border-white/15 bg-[#242126] text-[#A49386]"
+            }`}
+            title="Toggle Adobe Properties Inspector"
+          >
+            <PanelRight className="h-3.5 w-3.5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMode("ai");
+              setShowLeftDrawer(true);
+            }}
+            className="inline-flex h-7 items-center gap-1 rounded bg-[#2563EB] px-2.5 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-white hover:bg-[#1D4ED8]"
+            title="Open Base44 AI Studio Copilot"
+          >
+            <Sparkles className="h-3 w-3" />
+            <span>AI</span>
+          </button>
         </div>
       </header>
 
@@ -1347,10 +1582,58 @@ export default function SiteEditor() {
         </div>
       )}
 
-      {/* Main Split Workspace */}
-      <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-12">
-        {/* LEFT PANE */}
-        <aside className="flex min-h-0 flex-col border-r border-[#D8D0C5] bg-[#F7F2EA] lg:col-span-5">
+      {/* Main 4-in-1 Studio Workspace: Far-Left Dock + Left Drawer + Center Canvas + Right Adobe Inspector */}
+      <div className="flex min-h-0 flex-1 overflow-hidden">
+        {/* FAR-LEFT WIX / CANVA ICON DOCK */}
+        <nav
+          aria-label="Studio Dock"
+          className="flex w-[66px] shrink-0 flex-col items-center gap-1 border-r border-[#2D2A30] bg-[#161518] py-2.5 text-[#A49386]"
+        >
+          {[
+            { id: "media", label: "Layers", icon: ImageIcon, count: totalMediaEdits },
+            { id: "text", label: "Copy", icon: Type, count: totalTextEdits },
+            { id: "brand", label: "Brand", icon: Palette, count: 0 },
+            { id: "ai", label: "Base44", icon: Sparkles, count: 0 },
+            { id: "sheets", label: "Sheets", icon: Table2, count: 0 },
+            { id: "galleries", label: "Gallery", icon: Layers, count: totalGalleryEdits },
+            { id: "revisions", label: "Cloud", icon: History, count: cloudRevisions.length },
+          ].map((item) => {
+            const Icon = item.icon;
+            const active = mode === item.id && showLeftDrawer;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  if (mode === item.id && showLeftDrawer) {
+                    setShowLeftDrawer(false);
+                  } else {
+                    setMode(item.id);
+                    setShowLeftDrawer(true);
+                  }
+                }}
+                className={`relative flex w-14 flex-col items-center justify-center gap-1 rounded py-2 text-center transition-colors ${
+                  active
+                    ? "bg-[#2C272D] text-[#C4AD8A]"
+                    : "text-[#A49386] hover:bg-[#242126] hover:text-[#F7F2EA]"
+                }`}
+                data-testid={`editor-tab-${item.id}`}
+              >
+                <Icon className="h-4 w-4" />
+                <span className="font-editorial-sans text-[9.5px] uppercase tracking-[0.06em]">{item.label}</span>
+                {item.count > 0 && (
+                  <span className="absolute right-1.5 top-1 rounded-full bg-[#C4AD8A] px-1 text-[8.5px] font-bold text-[#161518]">
+                    {item.count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* COLLAPSIBLE LEFT DRAWER */}
+        {showLeftDrawer && (
+          <aside className="flex min-h-0 w-full flex-col border-r border-[#D8D0C5] bg-[#F7F2EA] lg:w-[320px] lg:shrink-0 xl:w-[355px]">
           {/* Search / Filter Bar for Media & Text */}
           {(mode === "media" || mode === "text") && (
             <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-[#D8D0C5] bg-[#EFE7DC]/70 px-4 py-2.5">
@@ -1492,10 +1775,15 @@ export default function SiteEditor() {
               </div>
             )}
 
-            {/* ── TAB 2: PHOTO & VIDEO REPLACER ── */}
+            {/* ── TAB 2: WIX LAYERS & MEDIA SLOTS ── */}
             {mode === "media" && (
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between border-b border-[#D8D0C5] pb-2 text-[10.5px] uppercase tracking-[0.14em] text-[#625D58]">
+                  <span>Media Slots ({visibleSlots.length})</span>
+                  <span>Click to focus in canvas</span>
+                </div>
+
+                <div className="space-y-1.5">
                   {visibleSlots.map((slot) => {
                     const preview = resolvePreviewMedia(slot);
                     const isSelected = slot.id === selectedSlotId;
@@ -1503,8 +1791,8 @@ export default function SiteEditor() {
                       <button
                         key={slot.id}
                         type="button"
-                        onClick={() => setSelectedSlotId(slot.id)}
-                        className={`flex items-center gap-2.5 border p-2 text-left transition-colors ${
+                        onClick={() => handleSelectLayer(slot.id)}
+                        className={`flex w-full items-center gap-2.5 border p-2 text-left transition-colors ${
                           isSelected
                             ? "border-[#4A3B34] bg-[#EFE7DC]"
                             : "border-[#D8D0C5] bg-[#F7F2EA] hover:border-[#4A3B34]/60"
@@ -1538,214 +1826,47 @@ export default function SiteEditor() {
                   })}
                 </div>
 
-                {activeSlot && activePreview && (
-                  <div className="border border-[#4A3B34] bg-white p-4">
-                    <div className="flex items-start justify-between gap-2 border-b border-[#D8D0C5] pb-2.5">
-                      <div>
-                        <p className="font-editorial-sans text-[10px] uppercase tracking-[0.18em] text-[#625D58]">
-                          {activeSlot.id} · {activeSlot.acceptedKinds.join(" / ").toUpperCase()}
-                        </p>
-                        <h2 className="mt-0.5 font-display text-[21px] font-normal text-[#4A3B34]">
-                          {activeSlot.label}
-                        </h2>
-                        <p className="font-editorial-sans text-[11.5px] text-[#625D58]">{activeSlot.labelTh}</p>
-                      </div>
-                      {activeSlotOverride && (
-                        <button
-                          type="button"
-                          onClick={async () => {
-                            await clearMediaOverride(activeSlot.id);
-                            showToast(`Restored default media for "${activeSlot.label}"`);
-                          }}
-                          className="inline-flex shrink-0 items-center gap-1 border border-[#D8D0C5] px-2 py-1 text-[10.5px] text-[#4A3B34] hover:border-[#4A3B34]"
-                        >
-                          <RotateCcw className="h-3 w-3" />
-                          Reset
-                        </button>
-                      )}
-                    </div>
-
-                    {/* Focal Point Preview */}
-                    <div className="mt-3.5">
-                      <div className="mb-1 flex items-center justify-between text-[10.5px] text-[#625D58]">
-                        <span className="inline-flex items-center gap-1">
-                          <Crosshair className="h-3 w-3" />
-                          Click preview to set focal point
-                        </span>
-                        <span className="font-mono">
-                          {activePreview.focal.x}% / {activePreview.focal.y}% · {activePreview.zoom.toFixed(2)}×
-                        </span>
-                      </div>
-                      <div
-                        onClick={handleFocalClick}
-                        className="relative aspect-[16/9] w-full cursor-crosshair overflow-hidden border border-[#D8D0C5] bg-[#4A3B34]"
-                      >
-                        {activePreview.kind === "video" ? (
-                          <video
-                            key={activePreview.src}
-                            src={activePreview.src}
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            style={{
-                              objectPosition: `${activePreview.focal.x}% ${activePreview.focal.y}%`,
-                              transform: activePreview.zoom !== 1 ? `scale(${activePreview.zoom})` : undefined,
-                            }}
-                            className="h-full w-full object-cover"
-                          />
-                        ) : (
-                          <img
-                            src={activePreview.src}
-                            alt={activePreview.alt?.en || activeSlot.label}
-                            style={{
-                              objectPosition: `${activePreview.focal.x}% ${activePreview.focal.y}%`,
-                              transform: activePreview.zoom !== 1 ? `scale(${activePreview.zoom})` : undefined,
-                            }}
-                            className="h-full w-full object-cover"
-                          />
-                        )}
-                        <span
-                          aria-hidden="true"
-                          style={{ left: `${activePreview.focal.x}%`, top: `${activePreview.focal.y}%` }}
-                          className="pointer-events-none absolute h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#F7F2EA] bg-[#4A3B34]/60 shadow"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Cloud Upload Dropzone */}
-                    <div
-                      onDragOver={(e) => e.preventDefault()}
-                      onDrop={(e) => {
-                        e.preventDefault();
-                        const f = e.dataTransfer.files?.[0];
-                        if (f) handleFileUpload(f);
-                      }}
-                      className="mt-3.5 flex flex-col items-center justify-center border border-dashed border-[#4A3B34]/50 bg-[#F7F2EA] px-4 py-4 text-center"
-                    >
-                      {busyAction === "uploading" ? (
-                        <Loader2 className="h-6 w-6 animate-spin text-[#4A3B34]" />
-                      ) : (
-                        <UploadCloud className="h-6 w-6 text-[#4A3B34]" />
-                      )}
-                      <p className="mt-1.5 font-editorial-sans text-[12px] font-medium text-[#4A3B34]">
-                        {busyAction === "uploading"
-                          ? "Uploading to Vercel Cloud CDN..."
-                          : "Drag & drop a Photo or Video (up to 250MB)"}
-                      </p>
-                      <p className="mt-0.5 font-editorial-sans text-[10.5px] text-[#625D58]">
-                        {cloudEnabled
-                          ? "Direct Vercel Blob CDN upload — works across all devices when published"
-                          : "JPG, PNG, WebP, MP4, WebM, MOV"}
-                      </p>
-                      <button
-                        type="button"
-                        disabled={busyAction === "uploading"}
-                        onClick={() => fileInputRef.current?.click()}
-                        className="mt-2.5 inline-flex items-center gap-1.5 bg-[#4A3B34] px-4 py-2 font-editorial-sans text-[10.5px] uppercase tracking-[0.16em] text-[#F7F2EA] hover:bg-[#5D4B43] disabled:opacity-50"
-                        data-testid="editor-upload-media-btn"
-                      >
-                        <Upload className="h-3.5 w-3.5" />
-                        Choose Photo or Video
-                      </button>
-                      <input
-                        ref={fileInputRef}
-                        type="file"
-                        accept="image/*,video/*"
-                        className="hidden"
-                        onChange={(e) => {
-                          const f = e.target.files?.[0];
-                          if (f) handleFileUpload(f);
-                          e.target.value = "";
-                        }}
-                      />
-                    </div>
-
-                    {/* Or Paste URL */}
-                    <div className="mt-3.5 border-t border-[#D8D0C5] pt-3">
-                      <label className="mb-1 block font-editorial-sans text-[10px] uppercase tracking-[0.14em] text-[#625D58]">
-                        Or Paste Photo / Video URL
-                      </label>
-                      <div className="flex gap-1.5">
-                        <select
-                          aria-label="Media type"
-                          value={urlKind}
-                          onChange={(e) => setUrlKind(e.target.value)}
-                          className="h-8 border border-[#D8D0C5] bg-[#F7F2EA] px-2 text-[11.5px] text-[#4A3B34]"
-                        >
-                          <option value="image">Photo</option>
-                          <option value="video">Video</option>
-                        </select>
-                        <input
-                          type="text"
-                          value={urlInput}
-                          onChange={(e) => setUrlInput(e.target.value)}
-                          placeholder="/assets/... or https://..."
-                          className="h-8 min-w-0 flex-1 border border-[#D8D0C5] bg-white px-2 text-[12px] text-[#4A3B34] outline-none focus:border-[#4A3B34]"
-                        />
-                        <button
-                          type="button"
-                          onClick={handleApplyUrl}
-                          className="h-8 bg-[#4A3B34] px-3 text-[10.5px] uppercase tracking-[0.12em] text-[#F7F2EA]"
-                        >
-                          Apply
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Zoom & Alt Text */}
-                    <div className="mt-3.5 space-y-2.5 border-t border-[#D8D0C5] pt-3">
-                      <div>
-                        <div className="flex items-center justify-between text-[10.5px] text-[#625D58]">
-                          <span>Crop Zoom</span>
-                          <span className="font-mono">{activePreview.zoom.toFixed(2)}×</span>
-                        </div>
-                        <input
-                          type="range"
-                          min="1"
-                          max="1.6"
-                          step="0.02"
-                          value={activePreview.zoom}
-                          onChange={(e) => handleUpdateSlotMeta({ zoom: Number(e.target.value) })}
-                          className="mt-1 w-full accent-[#4A3B34]"
-                        />
-                      </div>
-                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        <div>
-                          <label className="mb-0.5 block text-[10px] uppercase tracking-[0.12em] text-[#625D58]">
-                            Alt Text (EN)
-                          </label>
-                          <input
-                            type="text"
-                            value={activePreview.alt?.en || ""}
-                            onChange={(e) =>
-                              handleUpdateSlotMeta({
-                                alt: { ...(activePreview.alt || {}), en: e.target.value },
-                              })
-                            }
-                            className="w-full border border-[#D8D0C5] bg-white px-2 py-1 text-[12px] text-[#4A3B34]"
-                          />
-                        </div>
-                        <div>
-                          <label className="mb-0.5 block text-[10px] uppercase tracking-[0.12em] text-[#625D58]">
-                            Alt Text (TH)
-                          </label>
-                          <input
-                            type="text"
-                            value={activePreview.alt?.th || ""}
-                            onChange={(e) =>
-                              handleUpdateSlotMeta({
-                                alt: { ...(activePreview.alt || {}), th: e.target.value },
-                              })
-                            }
-                            className="w-full border border-[#D8D0C5] bg-white px-2 py-1 text-[12px] text-[#4A3B34]"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
+                {/* Small-screen fallback when Right Inspector column is hidden (< lg) */}
+                <div className="mt-3 overflow-hidden border border-[#3B332E] bg-[#221D1A] lg:hidden">
+                  <AdobeInspectorPanel
+                    activeSlot={activeSlot}
+                    activePreview={activePreview}
+                    activeSlotOverride={activeSlotOverride}
+                    onUpdateMeta={handleUpdateSlotMeta}
+                    onResetSlot={handleResetSlot}
+                    onFocalClick={handleFocalClick}
+                    onUploadFile={handleFileUpload}
+                    onApplyUrl={handleApplyUrl}
+                    urlInput={urlInput}
+                    setUrlInput={setUrlInput}
+                    urlKind={urlKind}
+                    setUrlKind={setUrlKind}
+                    busyAction={busyAction}
+                  />
+                </div>
               </div>
+            )}
+
+            {/* ── TAB 2C: CANVA BRAND KIT & ASSET PICKER ── */}
+            {mode === "brand" && (
+              <CanvaBrandKitPanel
+                activeSlot={activeSlot}
+                onApplyAsset={handleApplyCanvaAsset}
+                cloudLibrary={cloudLibrary}
+                showToast={showToast}
+              />
+            )}
+
+            {/* ── TAB 2D: BASE44 AI STUDIO COPILOT & BRAND GUARD ── */}
+            {mode === "ai" && (
+              <Base44CommandPanel
+                activePage={activePage}
+                activeSlot={activeSlot}
+                previewLang={previewLang}
+                textOverrides={textOverrides}
+                onExecuteCommand={handleBase44Command}
+                onAutoFixBrand={handleAutoFixBrand}
+              />
             )}
 
             {/* ── TAB 2B: TABLE & GOOGLE SHEETS BULK EDITOR ── */}
@@ -2188,19 +2309,54 @@ export default function SiteEditor() {
                         <ExternalLink className="h-3 w-3" />
                       </a>
                     </div>
+
+                    {/* Wix Studio Headless URLs Card */}
+                    <div className="border border-[#D8D0C5] bg-white p-3">
+                      <p className="font-editorial-sans text-[12px] font-medium text-[#4A3B34]">
+                        Wix Studio Headless URLs (No API Keys Exposed Client-Side)
+                      </p>
+                      <p className="mt-1 truncate font-mono text-[10px] text-[#625D58]">
+                        https://headless-swmylntgxpo-praewpakyada-140c.wix-site-host.com/
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        <a
+                          href="https://headless-swmylntgxpo-praewpakyada-140c.wix-site-host.com/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 border border-[#4A3B34] px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-[#4A3B34] hover:bg-[#4A3B34] hover:text-[#F7F2EA]"
+                        >
+                          <span>Wix Pages Domain</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            if (typeof window !== "undefined" && navigator?.clipboard) {
+                              await navigator.clipboard.writeText(window.location.origin);
+                              showToast(`Copied Frontend Link (${window.location.origin}) for Wix Headless Settings!`);
+                            }
+                          }}
+                          className="inline-flex items-center gap-1 border border-[#C4AD8A] bg-[#EFE7DC] px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-[#4A3B34] hover:bg-[#C4AD8A]"
+                        >
+                          <Link2 className="h-3 w-3" />
+                          <span>Copy Frontend Link</span>
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
             )}
           </div>
         </aside>
+        )}
 
-        {/* RIGHT PANE: Live Interactive Preview */}
-        <section className="hidden min-h-0 flex-col bg-[#E5DDD2] lg:col-span-7 lg:flex">
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#D8D0C5] bg-[#EFE7DC] px-4 py-2">
-            <div className="flex min-w-0 flex-1 items-center gap-2 font-mono text-[11px] text-[#625D58]">
-              <Film className="h-3.5 w-3.5 shrink-0 text-[#4A3B34]" />
-              <span className="truncate font-semibold text-[#4A3B34]">{previewUrl}</span>
+        {/* CENTER WIX CANVAS STAGE */}
+        <section className="hidden min-h-0 min-w-0 flex-1 flex-col bg-[#141214] lg:flex">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#2D2A30] bg-[#1E1C20] px-4 py-1.5 text-[#E5DDD2]">
+            <div className="flex min-w-0 flex-1 items-center gap-2 font-mono text-[11px] text-[#A49386]">
+              <Film className="h-3.5 w-3.5 shrink-0 text-[#C4AD8A]" />
+              <span className="truncate font-semibold text-[#F7F2EA]">{previewUrl}</span>
             </div>
 
             <div className="flex shrink-0 items-center gap-1.5">
@@ -2208,10 +2364,10 @@ export default function SiteEditor() {
               <button
                 type="button"
                 onClick={() => setClickToEdit((v) => !v)}
-                className={`inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap border px-2.5 text-[10.5px] uppercase tracking-[0.1em] transition-colors ${
+                className={`inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap border px-2.5 text-[10px] uppercase tracking-[0.1em] transition-colors ${
                   clickToEdit
-                    ? "border-[#4A3B34] bg-[#C4AD8A] font-semibold text-[#4A3B34]"
-                    : "border-[#D8D0C5] bg-[#F7F2EA] text-[#625D58]"
+                    ? "border-[#C4AD8A] bg-[#C4AD8A] font-semibold text-[#161518]"
+                    : "border-white/15 bg-[#242126] text-[#A49386]"
                 }`}
                 title="Click directly on any text, photo, or video in the preview to edit it"
                 data-testid="editor-click-to-edit-toggle"
@@ -2221,7 +2377,7 @@ export default function SiteEditor() {
               </button>
 
               {/* Draft vs Published Preview Switch */}
-              <div className="flex border border-[#D8D0C5] bg-[#F7F2EA]">
+              <div className="flex border border-white/15 bg-[#242126]">
                 {[
                   { id: "draft", label: "Draft" },
                   { id: "published", label: "Published" },
@@ -2230,10 +2386,10 @@ export default function SiteEditor() {
                     key={opt.id}
                     type="button"
                     onClick={() => setPreviewState(opt.id)}
-                    className={`h-7 px-2.5 text-[10.5px] uppercase tracking-[0.1em] ${
+                    className={`h-7 px-2.5 text-[10px] uppercase tracking-[0.1em] ${
                       previewState === opt.id
-                        ? "bg-[#4A3B34] font-medium text-[#F7F2EA]"
-                        : "text-[#625D58]"
+                        ? "bg-[#C4AD8A] font-semibold text-[#161518]"
+                        : "text-[#A49386] hover:text-white"
                     }`}
                   >
                     {opt.label}
@@ -2243,44 +2399,8 @@ export default function SiteEditor() {
 
               <button
                 type="button"
-                onClick={() => setViewport("desktop")}
-                className={`inline-flex h-7 items-center gap-1 border px-2 text-[11px] ${
-                  viewport === "desktop"
-                    ? "border-[#4A3B34] bg-[#4A3B34] text-[#F7F2EA]"
-                    : "border-[#D8D0C5] bg-[#F7F2EA] text-[#4A3B34]"
-                }`}
-                title="Desktop viewport (100%)"
-              >
-                <Monitor className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewport("tablet")}
-                className={`inline-flex h-7 items-center gap-1 border px-2 text-[11px] ${
-                  viewport === "tablet"
-                    ? "border-[#4A3B34] bg-[#4A3B34] text-[#F7F2EA]"
-                    : "border-[#D8D0C5] bg-[#F7F2EA] text-[#4A3B34]"
-                }`}
-                title="Tablet viewport (768px)"
-              >
-                <Tablet className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewport("mobile")}
-                className={`inline-flex h-7 items-center gap-1 border px-2 text-[11px] ${
-                  viewport === "mobile"
-                    ? "border-[#4A3B34] bg-[#4A3B34] text-[#F7F2EA]"
-                    : "border-[#D8D0C5] bg-[#F7F2EA] text-[#4A3B34]"
-                }`}
-                title="Mobile viewport (390px)"
-              >
-                <Smartphone className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
                 onClick={() => setIframeKey((k) => k + 1)}
-                className="inline-flex h-7 items-center border border-[#D8D0C5] bg-[#F7F2EA] px-2 text-[#4A3B34] hover:border-[#4A3B34]"
+                className="inline-flex h-7 items-center border border-white/15 bg-[#242126] px-2 text-[#E5DDD2] hover:border-[#C4AD8A]"
                 title="Reload preview"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
@@ -2290,7 +2410,15 @@ export default function SiteEditor() {
 
           <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto p-3">
             <div
-              className={`h-full overflow-hidden border border-[#D8D0C5] bg-white shadow-lg transition-all duration-300 ${
+              style={
+                canvasZoom !== 100
+                  ? {
+                      transform: `scale(${canvasZoom / 100})`,
+                      transformOrigin: "center top",
+                    }
+                  : undefined
+              }
+              className={`relative h-full overflow-hidden border border-[#2D2A30] bg-white shadow-2xl transition-all duration-300 ${
                 viewport === "mobile"
                   ? "w-[390px] max-w-full"
                   : viewport === "tablet"
@@ -2305,9 +2433,40 @@ export default function SiteEditor() {
                 title="Live Site Preview"
                 className="h-full w-full border-0"
               />
+              {showGridOverlay && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-20 grid grid-cols-12 gap-3 px-4"
+                >
+                  {Array.from({ length: 12 }).map((_, i) => (
+                    <div key={i} className="h-full border-x border-[#C4AD8A]/25 bg-[#C4AD8A]/10" />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </section>
+
+        {/* COLLAPSIBLE RIGHT ADOBE PROPERTIES INSPECTOR */}
+        {showInspector && (
+          <aside className="hidden min-h-0 w-[290px] shrink-0 flex-col border-l border-[#3B332E] bg-[#221D1A] lg:flex xl:w-[315px]">
+            <AdobeInspectorPanel
+              activeSlot={activeSlot}
+              activePreview={activePreview}
+              activeSlotOverride={activeSlotOverride}
+              onUpdateMeta={handleUpdateSlotMeta}
+              onResetSlot={handleResetSlot}
+              onFocalClick={handleFocalClick}
+              onUploadFile={handleFileUpload}
+              onApplyUrl={handleApplyUrl}
+              urlInput={urlInput}
+              setUrlInput={setUrlInput}
+              urlKind={urlKind}
+              setUrlKind={setUrlKind}
+              busyAction={busyAction}
+            />
+          </aside>
+        )}
       </div>
     </div>
   );

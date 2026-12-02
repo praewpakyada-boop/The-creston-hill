@@ -158,6 +158,8 @@ export function FullBleedPhotoHero({
       };
   const hasMedia = !resolved.empty && Boolean(resolved.src);
   const mediaStyle = buildCropStyle(resolved);
+  const effectivePlaybackRate =
+    typeof resolved.playbackRate === "number" ? resolved.playbackRate : videoPlaybackRate;
 
   const renderBtn = (cta, defaultVariant = "outline", keyName = "primary") => {
     if (!cta) return null;
@@ -223,10 +225,10 @@ export function FullBleedPhotoHero({
                 poster={resolved.poster || undefined}
                 aria-label={resolved.alt || alt}
                 onLoadedMetadata={(e) => {
-                  e.currentTarget.playbackRate = videoPlaybackRate;
+                  e.currentTarget.playbackRate = effectivePlaybackRate;
                 }}
                 onPlay={(e) => {
-                  e.currentTarget.playbackRate = videoPlaybackRate;
+                  e.currentTarget.playbackRate = effectivePlaybackRate;
                 }}
                 onTimeUpdate={(e) => {
                   if (videoLoopMaxRatio < 1) {

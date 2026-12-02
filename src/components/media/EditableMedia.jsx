@@ -17,6 +17,16 @@ export function buildCropStyle(resolved) {
     style.transform = `scale(${Number(resolved.crop.zoom).toFixed(2)})`;
     style.transformOrigin = resolved.objectPosition || "50% 50%";
   }
+  if (resolved.grade && typeof resolved.grade === "object") {
+    const b = Number(resolved.grade.brightness ?? 100);
+    const c = Number(resolved.grade.contrast ?? 100);
+    const s = Number(resolved.grade.saturate ?? 100);
+    const sep = Number(resolved.grade.sepia ?? 0);
+    const g = Number(resolved.grade.grayscale ?? 0);
+    if (b !== 100 || c !== 100 || s !== 100 || sep !== 0 || g !== 0) {
+      style.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%) sepia(${sep}%) grayscale(${g}%)`;
+    }
+  }
   return style;
 }
 
@@ -142,6 +152,16 @@ export function EditableMediaElement({
             preload={resolved.src?.startsWith("blob:") ? "auto" : "metadata"}
             poster={resolved.poster || undefined}
             aria-label={resolved.alt || fallbackAlt || ""}
+            onLoadedMetadata={(e) => {
+              if (typeof resolved.playbackRate === "number") {
+                e.currentTarget.playbackRate = resolved.playbackRate;
+              }
+            }}
+            onPlay={(e) => {
+              if (typeof resolved.playbackRate === "number") {
+                e.currentTarget.playbackRate = resolved.playbackRate;
+              }
+            }}
             style={mediaStyle}
             className={className}
             data-media-slot={slotId}

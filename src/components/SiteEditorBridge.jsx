@@ -41,15 +41,41 @@ export default function SiteEditorBridge() {
 
   useEffect(() => {
     if (!active) return;
+    let focusTimer = null;
     const onMessage = (e) => {
       if (e.origin !== window.location.origin || e.source !== window.parent) return;
       if (e.data?.type === "ch-editor:set-click-mode" && typeof e.data.enabled === "boolean") {
         setClickMode(Boolean(e.data.enabled));
         if (!e.data.enabled) setHoverBox(null);
       }
+      if (e.data?.type === "ch-editor:focus-slot" && typeof e.data.slotId === "string" && e.data.slotId.length <= 120) {
+        const safeId = typeof CSS !== "undefined" && CSS.escape ? CSS.escape(e.data.slotId) : e.data.slotId.replace(/"/g, "");
+        const el = document.querySelector(`[data-media-slot="${safeId}"]`);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          window.setTimeout(() => {
+            const rect = el.getBoundingClientRect();
+            if (rect.width >= 8 && rect.height >= 8) {
+              setHoverBox({
+                top: rect.top,
+                left: rect.left,
+                width: rect.width,
+                height: rect.height,
+                label: `Selected · ${e.data.slotId}`,
+                kind: "slot",
+              });
+              if (focusTimer) window.clearTimeout(focusTimer);
+              focusTimer = window.setTimeout(() => setHoverBox(null), 1600);
+            }
+          }, 320);
+        }
+      }
     };
     window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
+    return () => {
+      if (focusTimer) window.clearTimeout(focusTimer);
+      window.removeEventListener("message", onMessage);
+    };
   }, [active]);
 
   useEffect(() => {

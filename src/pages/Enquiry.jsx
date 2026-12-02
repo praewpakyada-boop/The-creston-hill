@@ -63,6 +63,16 @@ export default function Enquiry() {
               preload={foyerMedia.src?.startsWith("blob:") ? "auto" : "metadata"}
               poster={foyerMedia.poster || "/assets/enquiry-gate-hero.jpg"}
               aria-label={foyerMedia.alt || foyerAlt}
+              onLoadedMetadata={(e) => {
+                if (typeof foyerMedia.playbackRate === "number") {
+                  e.currentTarget.playbackRate = foyerMedia.playbackRate;
+                }
+              }}
+              onPlay={(e) => {
+                if (typeof foyerMedia.playbackRate === "number") {
+                  e.currentTarget.playbackRate = foyerMedia.playbackRate;
+                }
+              }}
               style={buildCropStyle(foyerMedia)}
               className="absolute inset-0 h-full w-full object-cover"
             />

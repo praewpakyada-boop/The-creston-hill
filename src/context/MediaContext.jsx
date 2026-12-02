@@ -197,6 +197,8 @@ export function MediaProvider({ children }) {
             caption: "",
             objectPosition: focalToObjectPosition(localOv.focal, fallbackPos),
             crop: localOv.zoom && Number(localOv.zoom) !== 1 ? { zoom: Number(localOv.zoom) } : null,
+            grade: localOv.grade || null,
+            playbackRate: typeof localOv.playbackRate === "number" ? localOv.playbackRate : null,
             assetId: null,
             isCustom: true,
           };
