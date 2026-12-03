@@ -513,7 +513,7 @@ export default function Home({ preview = false }) {
               >
                 {reduce ? (
                   <img
-                    src="/assets/valley-starry-night.jpg"
+                    src="/assets/valley-starry-night.jpg?v=2"
                     alt={
                       isThai
                         ? "ท้องฟ้ายามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
@@ -523,8 +523,8 @@ export default function Home({ preview = false }) {
                   />
                 ) : (
                   <video
-                    src="/media/valley-starry-night.mp4"
-                    poster="/assets/valley-starry-night.jpg"
+                    src="/media/valley-starry-night.mp4?v=2"
+                    poster="/assets/valley-starry-night.jpg?v=2"
                     autoPlay
                     muted
                     loop
