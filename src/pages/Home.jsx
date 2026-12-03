@@ -594,7 +594,7 @@ export default function Home({ preview = false }) {
         >
           {reduce ? (
             <img
-              src="/assets/valley-waterfall-poster.jpg?v=3"
+              src="/assets/valley-waterfall-poster.jpg?v=4"
               alt={
                 isThai
                   ? "แสงแดดยามเช้าและหุบเขาเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
@@ -604,8 +604,8 @@ export default function Home({ preview = false }) {
             />
           ) : (
             <video
-              src="/media/valley-waterfall-loop.mp4?v=3"
-              poster="/assets/valley-waterfall-poster.jpg?v=3"
+              src="/media/valley-waterfall-loop.mp4?v=4"
+              poster="/assets/valley-waterfall-poster.jpg?v=4"
               autoPlay
               muted
               loop
