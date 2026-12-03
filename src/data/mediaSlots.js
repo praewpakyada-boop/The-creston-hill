@@ -264,10 +264,10 @@ export const MEDIA_SLOTS = [
     aspectRatio: "16:9",
     essential: true,
     defaultKind: "video",
-    defaultSrc: "/media/collections-hero.mp4?v=2",
-    defaultPoster: "/assets/type-c-photo-lakeside.webp",
+    defaultSrc: "/media/collections-hero-starry.mp4?v=1",
+    defaultPoster: "/assets/collections-starry-poster.jpg",
     defaultFocal: { x: 50, y: 50 },
-    defaultAlt: { en: "Lakeside architectural reference at The Creston Hill", th: "แบบอ้างอิงทางสถาปัตยกรรมริมผืนน้ำ เดอะ เครสตัน ฮิลล์" },
+    defaultAlt: { en: "Starry twilight boardwalk and valley lake at The Creston Hill", th: "สะพานไม้ริมทะเลสาบใต้ท้องฟ้าประดับดาว ณ เดอะ เครสตัน ฮิลล์" },
   },
 
   // ── ARCHITECTURAL LANGUAGE ──────────────────────────────────────────────────
