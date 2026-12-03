@@ -1,7 +1,11 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import { ImageReveal, Reveal } from "@/components/motion";
+import ParallaxFrame from "@/components/ParallaxFrame";
 import {
   DescriptorStrip,
   EditorialDividerHeader,
@@ -118,9 +122,21 @@ function PrincipleIcon({ type }) {
 }
 
 export function ArchitecturalLanguageSection({ embedded = false }) {
-  const { lang } = useLanguage();
+  const { lang, to } = useLanguage();
   const { resolveSlot, visualEditMode } = useMedia();
+  const reduce = useReducedMotion();
   const isThai = lang === "th";
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+
+  const handle3DMove = (e) => {
+    if (reduce) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: -ny * 4.5, ry: nx * 4.5 });
+  };
+
+  const reset3D = () => setTilt({ rx: 0, ry: 0 });
 
   const principles = isThai
     ? [
@@ -174,36 +190,138 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
       className={`bg-[#F7F2EA] text-[#4A3B34] ${embedded ? "scroll-mt-24 border-t border-[#D8D0C5]/60" : ""}`}
       data-testid="architectural-language-page"
     >
-      {/* Full-Width Architectural Language Hero / Chapter Plate */}
-      <FullBleedPhotoHero
-        slotId="archlang.hero"
-        image="/assets/creston-i-exterior.jpg"
-        alt={
-          isThai
-            ? "สถาปัตยกรรม American Contemporary หินธรรมชาติและไม้ ณ เดอะ เครสตัน ฮิลล์"
-            : "Completed American Contemporary stone and timber residence at The Creston Hill, Khao Yai"
-        }
-        objectPosition="50% 42%"
-        eyebrow={isThai ? "IV · ภาษาสถาปัตยกรรม" : "IV · ARCHITECTURAL LANGUAGE"}
-        lines={
-          isThai
-            ? ["อบอุ่น มั่นคง", "American Contemporary"]
-            : ["WARM, GROUNDED,", "AMERICAN CONTEMPORARY."]
-        }
-        lead={
-          isThai
-            ? "วัสดุอันทรงคุณค่า รูปทรงที่มั่นคง และรายละเอียดอันประณีต ในภาษาที่สถาปนิกของเจ้าของบ้านทุกคนสามารถสื่อสารร่วมกันได้"
-            : "Rich materials, strong forms and thoughtful details, in a language every owner’s architect can speak."
-        }
-        primaryCta={{
-          label: isThai ? "ขอรับข้อกำหนดการออกแบบ" : "REQUEST THE GUIDELINES",
-          to: "/enquiry?interest=land",
-          variant: "outline",
-          testid: "arch-lang-request-guidelines",
-        }}
-        headerTone={embedded ? undefined : "light"}
-        testid="architectural-language-hero"
-      />
+      {/* 50/50 Split 3D-Depth Architectural Hero when embedded inside Philosophy; Full-Bleed when standalone */}
+      {embedded ? (
+        <section
+          className="grid min-h-[82svh] grid-cols-1 border-b border-[#D8D0C5] bg-[#F7F2EA] lg:grid-cols-2"
+          data-testid="architectural-language-hero"
+        >
+          {/* Left Half: Razor-Sharp 3D-Depth Architectural Detail Photograph */}
+          <div
+            className="relative min-h-[56svh] overflow-hidden bg-[#2E2520] p-6 sm:p-10 lg:min-h-[82svh] lg:p-12"
+            style={{ perspective: "1400px" }}
+            onMouseMove={handle3DMove}
+            onMouseLeave={reset3D}
+          >
+            <motion.div
+              animate={reduce ? undefined : { rotateX: tilt.rx, rotateY: tilt.ry }}
+              transition={{ type: "spring", stiffness: 120, damping: 18, mass: 0.6 }}
+              className="relative h-full w-full overflow-hidden border border-[#C4AD8A]/45 shadow-[0_38px_90px_-30px_rgba(20,14,10,0.62)] will-change-transform"
+              style={{ transformStyle: "preserve-3d" }}
+            >
+              <ParallaxFrame className="h-full w-full" range={6}>
+                <EditableMediaElement
+                  slotId="archlang.hero"
+                  fallbackSrc="/assets/arch-language-detail-master.jpg"
+                  fallbackAlt={
+                    isThai
+                      ? "รายละเอียดงานหินธรรมชาติ ไม้ชายคา และโคมไฟสีบรอนซ์ ณ เดอะ เครสตัน ฮิลล์"
+                      : "Architectural stone masonry, warm timber eaves and bronze lantern at The Creston Hill, Khao Yai"
+                  }
+                  fallbackPosition="50% 45%"
+                  sizes="(min-width: 1024px) 48vw, 100vw"
+                  className="h-full w-full object-cover [image-rendering:high-quality]"
+                />
+              </ParallaxFrame>
+              {/* Subtle directional architectural light sheen for dimensional 3D depth */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(255,248,236,0.08) 0%, rgba(255,248,236,0) 42%, rgba(24,18,14,0.22) 100%)",
+                }}
+              />
+            </motion.div>
+          </div>
+
+          {/* Right Half: Refined Architectural Statement */}
+          <div className="flex flex-col justify-center px-6 py-16 text-left sm:px-12 lg:px-16 xl:px-24">
+            <Reveal className="max-w-[520px]">
+              <div className="flex items-center gap-3.5">
+                <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
+                <p
+                  className={`font-editorial-sans text-[#625D58] ${
+                    isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.24em]"
+                  }`}
+                >
+                  {isThai ? "IV · ภาษาสถาปัตยกรรม" : "IV · ARCHITECTURAL LANGUAGE"}
+                </p>
+              </div>
+
+              <h2
+                className={`mt-6 font-display font-light text-[#4A3B34] ${
+                  isThai
+                    ? "text-[clamp(30px,3.2vw,44px)] leading-[1.32] tracking-normal"
+                    : "text-[clamp(34px,3.8vw,54px)] leading-[1.1] tracking-[-0.012em]"
+                }`}
+              >
+                {isThai ? (
+                  <>
+                    พื้นที่ที่เต็มไปด้วยความอบอุ่น
+                    <span className="mt-2 block text-[clamp(22px,2.2vw,30px)] italic text-[#625D58]">
+                      A Place Filled with Warm and Precious Moments
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    A Place Filled with{" "}
+                    <em className="italic">Warm and Precious Moments</em>
+                  </>
+                )}
+              </h2>
+
+              <p className="mt-6 max-w-[44ch] font-editorial-sans text-[15px] leading-[1.82] text-[#625D58]">
+                {isThai
+                  ? "วัสดุอันทรงคุณค่า รูปทรงที่มั่นคง และรายละเอียดอันประณีต ในภาษาที่สถาปนิกของเจ้าของบ้านทุกคนสามารถสื่อสารร่วมกันได้"
+                  : "Rich materials, strong forms and thoughtful details, in a language every owner’s architect can speak."}
+              </p>
+
+              <div className="mt-9">
+                <Link
+                  to={to("/enquiry?interest=land")}
+                  data-testid="arch-lang-request-guidelines"
+                  className={`inline-flex min-h-[46px] items-center justify-center border border-[#4A3B34]/65 px-7 py-3 font-editorial-sans text-[#4A3B34] transition-colors duration-200 hover:bg-[#4A3B34] hover:text-[#F7F2EA] ${
+                    isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.2em]"
+                  }`}
+                >
+                  {isThai ? "ขอรับข้อกำหนดการออกแบบ →" : "REQUEST THE GUIDELINES →"}
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      ) : (
+        <FullBleedPhotoHero
+          slotId="archlang.hero"
+          image="/assets/arch-language-detail-master.jpg"
+          alt={
+            isThai
+              ? "สถาปัตยกรรม American Contemporary หินธรรมชาติและไม้ ณ เดอะ เครสตัน ฮิลล์"
+              : "Completed American Contemporary stone and timber residence at The Creston Hill, Khao Yai"
+          }
+          objectPosition="50% 45%"
+          eyebrow={isThai ? "IV · ภาษาสถาปัตยกรรม" : "IV · ARCHITECTURAL LANGUAGE"}
+          lines={
+            isThai
+              ? ["พื้นที่ที่เต็มไปด้วยความอบอุ่น", "และช่วงเวลาอันล้ำค่า"]
+              : ["A PLACE FILLED WITH", "WARM AND PRECIOUS MOMENTS"]
+          }
+          lead={
+            isThai
+              ? "วัสดุอันทรงคุณค่า รูปทรงที่มั่นคง และรายละเอียดอันประณีต ในภาษาที่สถาปนิกของเจ้าของบ้านทุกคนสามารถสื่อสารร่วมกันได้"
+              : "Rich materials, strong forms and thoughtful details, in a language every owner’s architect can speak."
+          }
+          primaryCta={{
+            label: isThai ? "ขอรับข้อกำหนดการออกแบบ" : "REQUEST THE GUIDELINES",
+            to: "/enquiry?interest=land",
+            variant: "outline",
+            testid: "arch-lang-request-guidelines",
+          }}
+          headerTone="light"
+          testid="architectural-language-hero"
+        />
+      )}
 
       {!embedded && <DescriptorStrip />}
 
