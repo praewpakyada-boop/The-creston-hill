@@ -54,12 +54,7 @@ export default function ChapterRail({ chapters = [] }) {
             className="group pointer-events-auto flex items-center gap-3 py-1 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
           >
             <span
-              className={`font-editorial-sans text-[10px] uppercase tracking-[0.2em] transition-all duration-300 ${
-                isActive
-                  ? "translate-x-0 text-[#4A3B34] opacity-90"
-                  : "translate-x-1.5 text-[#625D58] opacity-0 group-hover:translate-x-0 group-hover:opacity-85"
-              }`}
-              style={{ textShadow: "0 1px 6px rgba(247,242,234,0.85)" }}
+              className="pointer-events-none translate-x-1.5 rounded-sm bg-[#F7F2EA]/92 px-2 py-0.5 font-editorial-sans text-[10px] uppercase tracking-[0.2em] text-[#4A3B34] opacity-0 backdrop-blur-xs transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-95"
             >
               {String(idx + 1).padStart(2, "0")} · {chapter.label}
             </span>
