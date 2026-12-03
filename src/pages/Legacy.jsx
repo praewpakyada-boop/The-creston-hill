@@ -267,6 +267,30 @@ export default function Legacy() {
         </div>
       </nav>
 
+      {/* Centered Monograph Opening Statement before Pillar I (The Land Leads) */}
+      <section
+        className="w-full bg-[#F7F2EA] pt-16 pb-4 md:pt-24 md:pb-6"
+        data-testid="legacy-intro-title"
+      >
+        <Reveal className="container-x text-center">
+          <div className="mx-auto mb-5 h-px w-10 bg-[#C4AD8A]" aria-hidden="true" />
+          {isThai && (
+            <p className="mb-3 font-editorial-sans text-[10.5px] uppercase tracking-[0.26em] text-[#625D58]">
+              PHILOSOPHY OF A LIVING LEGACY
+            </p>
+          )}
+          <h2
+            className={`mx-auto font-display font-light text-[#4A3B34] ${
+              isThai
+                ? "text-[clamp(28px,3.2vw,42px)] leading-[1.36] tracking-normal"
+                : "text-[clamp(32px,3.8vw,50px)] leading-[1.12] tracking-[-0.01em]"
+            }`}
+          >
+            {isThai ? "ปรัชญาแห่งมรดกที่มีชีวิต" : "Philosophy of a Living Legacy"}
+          </h2>
+        </Reveal>
+      </section>
+
       {/* Restored Roman Numeral Sections I, II & III — One Dedicated Full-Viewport Section per Message & Visual */}
       <div data-testid="legacy-pillars">
         {pillars.map((pillar, idx) => (
