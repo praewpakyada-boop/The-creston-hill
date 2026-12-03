@@ -107,57 +107,55 @@ export default function Footer() {
           <Reveal
             y={14}
             duration={0.55}
-            className="relative z-10 mx-auto w-full max-w-[680px] border border-[#C4AD8A]/45 bg-[#2A201A]/68 p-2 shadow-[0_40px_100px_-32px_rgba(16,11,8,0.72)] backdrop-blur-md"
+            className="relative z-10 mx-auto flex w-full max-w-[660px] flex-col items-center px-6 py-8 text-center"
           >
-            <div className="flex flex-col items-center border border-[#C4AD8A]/25 px-7 py-11 text-center sm:px-14 sm:py-14">
-              <div className="flex items-center justify-center gap-3.5">
-                <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
-                <p
-                  className={`font-editorial-sans text-[#C4AD8A] ${
-                    isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.26em]"
-                  }`}
-                >
-                  {isThai ? "การนัดหมายส่วนตัว" : "PRIVATE APPOINTMENT"}
-                </p>
-                <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
-              </div>
-
-              <p className="mt-6 max-w-[44ch] text-balance font-editorial-sans text-[15px] font-normal leading-[1.82] text-[#F7F2EA]/90">
-                {banner.line1}
+            <div className="flex items-center justify-center gap-3.5">
+              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+              <p
+                className={`font-editorial-sans text-[#C4AD8A] drop-shadow-[0_1px_8px_rgba(16,11,8,0.5)] ${
+                  isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.26em]"
+                }`}
+              >
+                {isThai ? "การนัดหมายส่วนตัว" : "PRIVATE APPOINTMENT"}
               </p>
-              {banner.line2 && (
-                <p
-                  className={`mt-5 border-t border-[#C4AD8A]/30 pt-4 font-editorial-sans text-[#C4AD8A]/90 ${
-                    isThai
-                      ? "text-[13px] tracking-normal"
-                      : "text-[10.5px] uppercase tracking-[0.2em]"
-                  }`}
-                >
-                  {banner.line2}
-                </p>
-              )}
-              <MagneticButton className="mt-8">
-                <Link
-                  to={to("/enquiry?interest=viewing")}
-                  className={`group inline-flex min-h-[48px] items-center justify-center overflow-hidden border border-[#C4AD8A] bg-transparent px-9 py-3 font-editorial-sans text-[11.5px] font-medium text-[#F7F2EA] transition-colors duration-400 hover:bg-[#C4AD8A] hover:text-[#2A201A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C4AD8A] focus-visible:outline-offset-4 ${
-                    isThai ? "text-[14px] tracking-normal" : "uppercase tracking-[0.2em]"
-                  }`}
-                  data-testid="footer-banner-cta"
-                >
-                  <span className="relative block overflow-hidden leading-[1.3]">
-                    <span className="block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
-                      {banner.cta}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 top-full block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full"
-                    >
-                      {banner.cta}
-                    </span>
-                  </span>
-                </Link>
-              </MagneticButton>
+              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
             </div>
+
+            <p className="mt-6 max-w-[44ch] text-balance font-editorial-sans text-[15.5px] font-normal leading-[1.82] text-[#F7F2EA] drop-shadow-[0_1px_10px_rgba(16,11,8,0.55)]">
+              {banner.line1}
+            </p>
+            {banner.line2 && (
+              <p
+                className={`mt-5 border-t border-[#C4AD8A]/35 pt-4 font-editorial-sans text-[#C4AD8A] drop-shadow-[0_1px_8px_rgba(16,11,8,0.5)] ${
+                  isThai
+                    ? "text-[13px] tracking-normal"
+                    : "text-[10.5px] uppercase tracking-[0.2em]"
+                }`}
+              >
+                {banner.line2}
+              </p>
+            )}
+            <MagneticButton className="mt-8">
+              <Link
+                to={to("/enquiry?interest=viewing")}
+                className={`group inline-flex min-h-[48px] items-center justify-center overflow-hidden border border-[#C4AD8A] bg-transparent px-9 py-3 font-editorial-sans text-[11.5px] font-medium text-[#F7F2EA] transition-colors duration-400 hover:bg-[#C4AD8A] hover:text-[#2A201A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C4AD8A] focus-visible:outline-offset-4 ${
+                  isThai ? "text-[14px] tracking-normal" : "uppercase tracking-[0.2em]"
+                }`}
+                data-testid="footer-banner-cta"
+              >
+                <span className="relative block overflow-hidden leading-[1.3]">
+                  <span className="block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
+                    {banner.cta}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-full block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full"
+                  >
+                    {banner.cta}
+                  </span>
+                </span>
+              </Link>
+            </MagneticButton>
           </Reveal>
         </section>
       )}
