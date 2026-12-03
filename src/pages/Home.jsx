@@ -74,12 +74,6 @@ export default function Home({ preview = false }) {
   const matColMotion = [matCol0Y, matCol1Y, matCol2Y];
 
   const legacyRef = useRef(null);
-  const { scrollYProgress: legacyProgress } = useScroll({
-    target: legacyRef,
-    offset: ["start end", "end start"],
-  });
-  const legacyScale = useTransform(legacyProgress, [0, 1], [1.03, 1]);
-  const legacyY = useTransform(legacyProgress, [0, 1], ["-1%", "1%"]);
 
   const estatePhoto = resolveSlot("home.estate.photograph", lang, {
     kind: "video",
@@ -164,15 +158,19 @@ export default function Home({ preview = false }) {
               className="mb-10 block h-px w-16 bg-[#C4AD8A]"
             />
             <blockquote
-              className={`font-display text-[clamp(26px,3.4vw,44px)] font-light text-[#4A3B34] ${
+              className={`text-balance font-display text-[clamp(26px,3.4vw,44px)] font-light text-[#3A2E28] ${
                 isThai ? "not-italic leading-[1.52] tracking-normal" : "italic leading-[1.24]"
               }`}
             >
               {isThai ? EDITORIAL_QUOTE.th : EDITORIAL_QUOTE.en}
             </blockquote>
-            <p className={`eyebrow mt-8 !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
+            <p className={`eyebrow mt-8 !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
               {isThai ? "เดอะ เครสตัน ฮิลล์ · เขาใหญ่" : "THE CRESTON HILL · KHAO YAI"}
             </p>
+            <span
+              aria-hidden="true"
+              className="mt-10 block h-14 w-px bg-gradient-to-b from-[#C4AD8A] to-transparent"
+            />
           </div>
         </Reveal>
       </section>
@@ -442,14 +440,21 @@ export default function Home({ preview = false }) {
       <section
         ref={materialRef}
         id="materiality"
-        className="border-t border-[#D8D0C5] bg-[#F7F2EA] pt-20 pb-10 md:pt-28 md:pb-14"
+        className="border-t border-[#D8D0C5] bg-[#F7F2EA] pt-20 pb-12 md:pt-28 md:pb-16"
         data-testid="home-materiality"
       >
         <div className="container-x">
           {/* Centered Editorial Monograph Heading */}
           <Reveal className="mx-auto max-w-2xl text-center">
+            <div className="mb-5 flex items-center justify-center gap-3.5">
+              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+              <p className={`eyebrow !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
+                {isThai ? "02 · วัสดุและรายละเอียด" : "02 · MATERIALITY"}
+              </p>
+              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+            </div>
             <h2
-              className={`font-display font-light text-[#4A3B34] ${
+              className={`font-display font-light text-[#3A2E28] ${
                 isThai
                   ? "text-[clamp(34px,4.2vw,56px)] leading-[1.28] tracking-normal"
                   : "text-[clamp(42px,5.2vw,72px)] leading-[1.02] tracking-[-0.015em]"
@@ -470,7 +475,7 @@ export default function Home({ preview = false }) {
             <div className="mt-6 flex justify-center">
               <Link
                 to={to("/legacy#architectural-language")}
-                className={`inline-flex items-center gap-2 font-editorial-sans text-[#4A3B34]/85 transition-colors hover:text-[#4A3B34] ${
+                className={`link-line inline-flex items-center gap-2 font-editorial-sans text-[#3A2E28] transition-colors hover:text-[#5D4B43] ${
                   isThai ? "text-[13px] tracking-normal" : "text-[11px] uppercase tracking-[0.22em]"
                 }`}
               >
@@ -552,14 +557,21 @@ export default function Home({ preview = false }) {
       </section>
 
       {/* 03 / ARCHITECTURE — FOUR PERSPECTIVES ON HOME (CRESTON I–IV) */}
-      <section id="architectural-references" className="pt-12 pb-16 md:pt-16 md:pb-20" data-testid="home-architectural-references">
+      <section
+        id="architectural-references"
+        className="bg-gradient-to-b from-[#F7F2EA] via-[#F4EDE3] to-[#F7F2EA] pt-14 pb-20 md:pt-20 md:pb-24"
+        data-testid="home-architectural-references"
+      >
         <div className="container-x">
           <Reveal className="max-w-3xl text-left">
-            <p className={`eyebrow ${isThai ? "!tracking-normal" : ""}`}>
-              {isThai ? "03 · แนวทางสถาปัตยกรรม" : "03 · ARCHITECTURE"}
-            </p>
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+              <p className={`eyebrow !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
+                {isThai ? "03 · แนวทางสถาปัตยกรรม" : "03 · ARCHITECTURE"}
+              </p>
+            </div>
             <h2
-              className={`mt-6 font-display font-light text-[#4A3B34] ${
+              className={`mt-6 font-display font-light text-[#3A2E28] ${
                 isThai
                   ? "text-[clamp(32px,3.8vw,50px)] leading-[1.35] tracking-normal"
                   : "text-[clamp(38px,4.6vw,64px)] leading-[1.06] tracking-[-0.01em]"
@@ -573,7 +585,7 @@ export default function Home({ preview = false }) {
                 </>
               )}
             </h2>
-            <p className="lead mt-6 text-[#625D58]">{h.architecturalReferences.body}</p>
+            <p className="lead mt-6 text-[#564D47]">{h.architecturalReferences.body}</p>
           </Reveal>
 
           <div className="mt-14">
@@ -590,26 +602,25 @@ export default function Home({ preview = false }) {
         data-cursor-theme="dark"
         data-testid="home-legacy"
       >
-        {/* Full-Bleed Edge-to-Edge Video Background */}
-        <motion.div
-          style={reduce ? undefined : { scale: legacyScale, y: legacyY }}
-          className="absolute inset-0 h-full w-full will-change-transform"
+        {/* Full-Bleed Edge-to-Edge 4K UHD Video Background (No transform scaling to keep native 4K sharpness) */}
+        <div
+          className="absolute inset-0 h-full w-full"
           data-testid="home-legacy-mountain-mask"
         >
           {reduce ? (
             <img
-              src="/assets/valley-waterfall-poster.jpg?v=4"
+              src="/assets/valley-waterfall-poster.jpg?v=5"
               alt={
                 isThai
                   ? "แสงแดดยามเช้าและหุบเขาเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
                   : "Golden morning light over the valley lake and ridges at The Creston Hill, Khao Yai"
               }
-              className="h-full w-full object-cover object-center"
+              className="h-full w-full object-cover object-center !filter-none"
             />
           ) : (
             <video
-              src="/media/valley-waterfall-loop.mp4?v=4"
-              poster="/assets/valley-waterfall-poster.jpg?v=4"
+              src="/media/valley-waterfall-loop.mp4?v=5"
+              poster="/assets/valley-waterfall-poster.jpg?v=5"
               autoPlay
               muted
               loop
@@ -620,10 +631,10 @@ export default function Home({ preview = false }) {
                   ? "แสงแดดยามเช้าและหุบเขาเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
                   : "Golden morning light over the valley lake and ridges at The Creston Hill, Khao Yai"
               }
-              className="h-full w-full object-cover object-center"
+              className="h-full w-full object-cover object-center !filter-none"
             />
           )}
-        </motion.div>
+        </div>
 
         {/* Subtle Top & Bottom Atmospheric Scrims for Legibility (Center stays crystal-clear) */}
         <div
@@ -638,21 +649,25 @@ export default function Home({ preview = false }) {
         {/* Top Eyebrow */}
         <div className="container-x relative z-10 flex w-full justify-center pt-14 text-center md:pt-20">
           <Reveal className="max-w-3xl">
-            <p className={`eyebrow !text-[#F7F2EA]/88 ${isThai ? "!tracking-normal" : ""}`}>
-              {h.legacy.eyebrow}
-            </p>
+            <div className="flex items-center justify-center gap-3.5">
+              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
+              <p className={`eyebrow !text-[#F7F2EA] drop-shadow-[0_1px_8px_rgba(24,18,14,0.45)] ${isThai ? "!tracking-normal" : ""}`}>
+                {isThai ? `04 · ${h.legacy.eyebrow}` : `04 · ${h.legacy.eyebrow}`}
+              </p>
+              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
+            </div>
           </Reveal>
         </div>
 
         {/* Bottom Caption & CTA (Leaves center video completely unobstructed) */}
         <div className="container-x relative z-10 flex w-full justify-center pb-14 text-center md:pb-20">
           <Reveal delay={0.12} className="flex max-w-xl flex-col items-center">
-            <p className="font-editorial-sans text-[15px] leading-[1.8] text-[#F7F2EA]/92">
+            <p className="font-editorial-sans text-[15.5px] leading-[1.8] text-[#F7F2EA] drop-shadow-[0_1px_10px_rgba(24,18,14,0.55)]">
               {h.legacy.text}
             </p>
             <Link
               to={to("/legacy")}
-              className="link-line mt-6 !text-[#F7F2EA] after:!bg-[#C4AD8A]"
+              className="link-line mt-6 !text-[#F7F2EA] drop-shadow-[0_1px_8px_rgba(24,18,14,0.45)] after:!bg-[#C4AD8A]"
               data-testid="home-legacy-link"
             >
               <span>{h.legacy.cta}</span>
