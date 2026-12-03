@@ -23,42 +23,79 @@ export function DescriptorStrip({ items = null, className = "" }) {
       ? ["เขาใหญ่", "หุบเขาส่วนตัวอันเงียบสงบ", "ผืนดิน", "ข้อกำหนดการออกแบบ", "AMERICAN CONTEMPORARY"]
       : ["KHAO YAI", "A QUIET VALLEY ESTATE", "LAND", "GUIDELINES", "AMERICAN CONTEMPORARY"]);
 
+  const renderGroup = (groupKey, hidden = false) => (
+    <div
+      key={groupKey}
+      aria-hidden={hidden || undefined}
+      className="flex shrink-0 items-center gap-8 pr-8 sm:gap-10 sm:pr-10"
+    >
+      {labels.map((label) => (
+        <div key={`${groupKey}-${label}`} className="inline-flex shrink-0 items-center gap-8 sm:gap-10">
+          <span
+            className={`whitespace-nowrap font-editorial-sans text-[#625D58] ${
+              isThai && !/^[A-Z0-9\s·-]+$/.test(label)
+                ? "text-[13px] font-normal tracking-normal"
+                : "text-[11px] font-normal uppercase tracking-[0.22em]"
+            }`}
+          >
+            {label}
+          </span>
+          <span aria-hidden="true" className="text-[10px] text-[#C4AD8A]">
+            ·
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+
   return (
     <div
-      className={`w-full border-b border-[#D8D0C5] bg-[#F7F2EA] ${className}`}
+      className={`w-full overflow-hidden border-b border-[#D8D0C5] bg-[#F7F2EA] ${className}`}
       data-testid="descriptor-strip"
     >
-      <div className="container-x flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-5 text-center sm:gap-x-8">
-        {labels.map((label, idx) => (
-          <motion.div
-            key={label}
-            className="inline-flex items-center gap-6 sm:gap-8"
-            initial={reduce ? false : { opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={EDITORIAL_VIEWPORT}
-            transition={
-              reduce
-                ? { duration: 0 }
-                : { duration: 0.75, ease: EDITORIAL_EASE, delay: idx * 0.055 }
-            }
-          >
-            <span
-              className={`font-editorial-sans text-[#625D58] ${
-                isThai && !/^[A-Z0-9\s·-]+$/.test(label)
-                  ? "text-[13px] font-normal tracking-normal"
-                  : "text-[11px] font-normal uppercase tracking-[0.22em]"
-              }`}
-            >
-              {label}
-            </span>
-            {idx < labels.length - 1 && (
-              <span aria-hidden="true" className="text-[10px] text-[#C4AD8A]">
-                ·
+      {reduce ? (
+        <div className="container-x flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-5 text-center sm:gap-x-8">
+          {labels.map((label, idx) => (
+            <div key={label} className="inline-flex items-center gap-6 sm:gap-8">
+              <span
+                className={`font-editorial-sans text-[#625D58] ${
+                  isThai && !/^[A-Z0-9\s·-]+$/.test(label)
+                    ? "text-[13px] font-normal tracking-normal"
+                    : "text-[11px] font-normal uppercase tracking-[0.22em]"
+                }`}
+              >
+                {label}
               </span>
-            )}
-          </motion.div>
-        ))}
-      </div>
+              {idx < labels.length - 1 && (
+                <span aria-hidden="true" className="text-[10px] text-[#C4AD8A]">
+                  ·
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div
+          className="relative w-full py-5"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+          }}
+        >
+          <div className="estate-marquee-track hover:[animation-play-state:paused]">
+            <div className="flex shrink-0 items-center">
+              {renderGroup("a1", false)}
+              {renderGroup("a2", true)}
+            </div>
+            <div className="flex shrink-0 items-center" aria-hidden="true">
+              {renderGroup("b1", true)}
+              {renderGroup("b2", true)}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
