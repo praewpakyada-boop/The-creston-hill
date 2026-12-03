@@ -117,10 +117,41 @@ export default function Home({ preview = false }) {
       {/* Horizontal Descriptor Strip */}
       <DescriptorStrip />
 
-      {/* Section 2 — Editorial Quote Statement directly below Hero */}
-      <section id="statement" className="flex min-h-[75svh] snap-start items-center justify-center border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2]" data-testid="home-quote-section">
+      {/* Section 2 — Editorial Quote Statement directly below Hero with Blended Mountain Crest Backdrop */}
+      <section
+        id="statement"
+        className="relative flex min-h-[75svh] snap-start items-center justify-center overflow-hidden border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2]"
+        data-testid="home-quote-section"
+      >
+        {/* Sculpted Creston Hill Mountain Crest Architectural Watermark — centered behind the quote */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none px-4"
+        >
+          <div className="relative flex w-full max-w-[1320px] items-center justify-center">
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 68% 58% at 50% 50%, rgba(196,173,138,0.16) 0%, rgba(239,231,220,0.05) 54%, rgba(243,236,226,0) 78%)",
+              }}
+            />
+            <img
+              src={logoMarkMask}
+              alt=""
+              className="relative w-[min(1180px,92vw)] object-contain opacity-[0.065] mix-blend-multiply"
+              style={{
+                WebkitMaskImage:
+                  "linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.95) 64%, rgba(0,0,0,0.22) 100%)",
+                maskImage:
+                  "linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.95) 64%, rgba(0,0,0,0.22) 100%)",
+              }}
+            />
+          </div>
+        </div>
+
         <Reveal
-          className="w-full px-6 py-24 text-center md:py-32"
+          className="relative z-10 w-full px-6 py-24 text-center md:py-32"
           data-testid="home-photograph-quote"
         >
           <div className="mx-auto flex max-w-4xl flex-col items-center">
@@ -407,41 +438,14 @@ export default function Home({ preview = false }) {
         </Reveal>
       </section>
 
-      {/* 02 / MATERIALITY · CRAFTSMANSHIP (ARCHITECTURAL DRAFTING STAGGERED TRIO WITH MOUNTAIN CREST BACKDROP) */}
+      {/* 02 / MATERIALITY · CRAFTSMANSHIP (ARCHITECTURAL DRAFTING STAGGERED TRIO) */}
       <section
         ref={materialRef}
         id="materiality"
-        className="relative overflow-hidden border-t border-[#D8D0C5] bg-gradient-to-b from-[#F7F2EA] via-[#F2EBE0] to-[#F7F2EA] pt-20 pb-10 md:pt-28 md:pb-14"
+        className="border-t border-[#D8D0C5] bg-[#F7F2EA] pt-20 pb-10 md:pt-28 md:pb-14"
         data-testid="home-materiality"
       >
-        {/* Sculpted Creston Hill Mountain Crest Architectural Watermark — blends seamlessly behind the 3 plates */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-[4%] z-0 flex justify-center select-none md:top-[6%]"
-        >
-          <div className="relative flex w-full max-w-[1380px] items-center justify-center px-4">
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse 68% 58% at 50% 48%, rgba(196,173,138,0.14) 0%, rgba(242,235,224,0.05) 52%, rgba(247,242,234,0) 78%)",
-              }}
-            />
-            <img
-              src={logoMarkMask}
-              alt=""
-              className="relative w-[min(1260px,94vw)] object-contain opacity-[0.06] mix-blend-multiply"
-              style={{
-                WebkitMaskImage:
-                  "linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.95) 58%, rgba(0,0,0,0.18) 100%)",
-                maskImage:
-                  "linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.95) 58%, rgba(0,0,0,0.18) 100%)",
-              }}
-            />
-          </div>
-        </div>
-
-        <div className="container-x relative z-10">
+        <div className="container-x">
           {/* Centered Editorial Monograph Heading */}
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2
