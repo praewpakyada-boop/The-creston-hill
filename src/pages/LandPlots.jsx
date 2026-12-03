@@ -511,8 +511,35 @@ export default function LandPlots() {
               </Reveal>
             ))}
           </dl>
+        </div>
 
-          <div className="mt-16 grid items-start gap-10 border-t border-[#D8D0C5] pt-14 text-left lg:grid-cols-12 lg:gap-16">
+        {/* Full-Bleed 4K Architectural Waterfall Interlude between Guidelines & Architectural Review */}
+        <div
+          className="relative my-16 w-full overflow-hidden border-y border-[#D8D0C5] bg-[#2E2520] md:my-24"
+          data-cursor-theme="dark"
+          data-testid="land-guidelines-interlude"
+        >
+          <div className="relative aspect-[16/9] w-full md:max-h-[82svh]">
+            <video
+              src="/media/masterplan-waterfall-interlude.mp4?v=1"
+              poster="/assets/masterplan-waterfall-interlude.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label={
+                isThai
+                  ? "ม่านน้ำตกหินธรรมชาติ สนามหญ้าสีเขียว และบ้านพักอาศัยท่ามกลางแสงแดดยามเช้า ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+                  : "Cascading stone weir waterfall, sunlit lawn and limestone residence at The Creston Hill, Khao Yai"
+              }
+              className="h-full w-full object-cover object-center !filter-none"
+            />
+          </div>
+        </div>
+
+        <div className="container-x">
+          <div className="grid items-start gap-10 text-left lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-5">
               <div className="flex items-center gap-3.5">
                 <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
