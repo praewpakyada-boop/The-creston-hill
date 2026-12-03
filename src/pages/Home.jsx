@@ -93,9 +93,9 @@ export default function Home({ preview = false }) {
       <DescriptorStrip />
 
       {/* Section 2 — Editorial Quote Statement directly below Hero */}
-      <section className="bg-[#F7F2EA]" data-testid="home-quote-section">
+      <section className="flex min-h-[75svh] snap-start items-center justify-center border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2]" data-testid="home-quote-section">
         <Reveal
-          className="border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2] px-6 py-24 text-center md:py-32"
+          className="w-full px-6 py-24 text-center md:py-32"
           data-testid="home-photograph-quote"
         >
           <div className="mx-auto flex max-w-4xl flex-col items-center">
@@ -122,7 +122,7 @@ export default function Home({ preview = false }) {
       </section>
 
       {/* 01 / THE LAND — STILL / FORM × Velaa Asymmetric Editorial Split */}
-      <section id="vision" className="container-x scroll-mt-24 py-24 md:py-36" data-testid="home-intro">
+      <section id="vision" className="container-x scroll-mt-24 snap-start py-24 md:py-36" data-testid="home-intro">
         <div className="grid items-start gap-14 text-left lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-7">
             <p className={`eyebrow ${isThai ? "!tracking-normal" : ""}`}>

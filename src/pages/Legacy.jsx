@@ -267,90 +267,95 @@ export default function Legacy() {
         </div>
       </nav>
 
-      {/* Restored Roman Numeral Sections I, II & III — Alternating Text & Photography */}
-      <section className="container-x py-16 md:py-24" data-testid="legacy-pillars">
-        <div className="space-y-24 md:space-y-32">
-          {pillars.map((pillar) => (
-            <div
-              key={pillar.id}
-              id={pillar.id}
-              className="grid scroll-mt-28 grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16"
-            >
-              {/* Text Column */}
-              <Reveal
-                className={`text-left lg:col-span-5 ${
-                  pillar.imgLeft ? "lg:order-2 lg:col-start-8" : "lg:order-1"
-                }`}
-              >
-                <p className="font-display text-[54px] font-light leading-none text-[#625D58]">
-                  {pillar.roman}
-                </p>
-                <h2
-                  className={`mt-5 font-display font-light text-[#4A3B34] ${
-                    isThai
-                      ? "text-[clamp(30px,3.2vw,42px)] leading-[1.35] tracking-normal"
-                      : "text-[clamp(34px,3.6vw,46px)] leading-[1.14]"
+      {/* Restored Roman Numeral Sections I, II & III — One Dedicated Full-Viewport Section per Message & Visual */}
+      <div data-testid="legacy-pillars">
+        {pillars.map((pillar, idx) => (
+          <section
+            key={pillar.id}
+            id={pillar.id}
+            className={`flex min-h-[calc(100svh-85px)] scroll-mt-[85px] snap-start items-center py-20 md:min-h-[100svh] md:py-28 ${
+              idx < pillars.length - 1 ? "border-b border-[#D8D0C5]/60" : ""
+            }`}
+            data-testid={`legacy-${pillar.id}`}
+          >
+            <div className="container-x w-full">
+              <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+                {/* Text Column */}
+                <Reveal
+                  className={`text-left lg:col-span-5 ${
+                    pillar.imgLeft ? "lg:order-2 lg:col-start-8" : "lg:order-1"
                   }`}
                 >
-                  {pillar.lines.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </h2>
-                <p className="mt-5 max-w-[44ch] font-editorial-sans text-[15px] leading-[1.82] text-[#625D58]">
-                  {pillar.body}
-                </p>
-                <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#D8D0C5] pt-4">
-                  {pillar.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className={`font-editorial-sans text-[#625D58] ${
-                        isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.18em]"
-                      }`}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </Reveal>
-
-              {/* Photography Column */}
-              {(() => {
-                const slotId = `philosophy.${pillar.id}`;
-                const pMedia = resolveSlot(slotId, lang, { src: pillar.img, alt: pillar.lines.join(" ") });
-                if (pMedia.empty && !visualEditMode) return null;
-                return (
-                  <ImageReveal
-                    delay={0.1}
-                    className={`lg:col-span-6 ${
-                      pillar.imgLeft ? "lg:order-1 lg:col-start-1" : "lg:order-2 lg:col-start-7"
+                  <p className="font-display text-[54px] font-light leading-none text-[#625D58]">
+                    {pillar.roman}
+                  </p>
+                  <h2
+                    className={`mt-5 font-display font-light text-[#4A3B34] ${
+                      isThai
+                        ? "text-[clamp(30px,3.2vw,42px)] leading-[1.35] tracking-normal"
+                        : "text-[clamp(34px,3.6vw,46px)] leading-[1.14]"
                     }`}
                   >
-                    <ParallaxFrame className="aspect-[4/3] w-full bg-[#EFE7DC]" range={7}>
-                      <EditableMediaElement
-                        slotId={slotId}
-                        fallbackSrc={pillar.img}
-                        fallbackPoster={pillar.poster}
-                        fallbackAlt={pillar.lines.join(" ")}
-                        sizes="(min-width: 1024px) 48vw, 100vw"
-                        className={`h-full w-full object-cover ${
-                          pillar.id === "pillar-3" ? "brightness-[0.98] contrast-[1.03] saturate-[0.9] sepia-[0.08]" : ""
+                    {pillar.lines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </h2>
+                  <p className="mt-5 max-w-[44ch] font-editorial-sans text-[15px] leading-[1.82] text-[#625D58]">
+                    {pillar.body}
+                  </p>
+                  <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#D8D0C5] pt-4">
+                    {pillar.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className={`font-editorial-sans text-[#625D58] ${
+                          isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.18em]"
                         }`}
-                      />
-                    </ParallaxFrame>
-                  </ImageReveal>
-                );
-              })()}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </Reveal>
+
+                {/* Photography Column */}
+                {(() => {
+                  const slotId = `philosophy.${pillar.id}`;
+                  const pMedia = resolveSlot(slotId, lang, { src: pillar.img, alt: pillar.lines.join(" ") });
+                  if (pMedia.empty && !visualEditMode) return null;
+                  return (
+                    <ImageReveal
+                      delay={0.1}
+                      className={`lg:col-span-6 ${
+                        pillar.imgLeft ? "lg:order-1 lg:col-start-1" : "lg:order-2 lg:col-start-7"
+                      }`}
+                    >
+                      <ParallaxFrame className="aspect-[4/3] w-full bg-[#EFE7DC]" range={7}>
+                        <EditableMediaElement
+                          slotId={slotId}
+                          fallbackSrc={pillar.img}
+                          fallbackPoster={pillar.poster}
+                          fallbackAlt={pillar.lines.join(" ")}
+                          sizes="(min-width: 1024px) 48vw, 100vw"
+                          className={`h-full w-full object-cover ${
+                            pillar.id === "pillar-3" ? "brightness-[0.98] contrast-[1.03] saturate-[0.9] sepia-[0.08]" : ""
+                          }`}
+                        />
+                      </ParallaxFrame>
+                    </ImageReveal>
+                  );
+                })()}
+              </div>
             </div>
-          ))}
-        </div>
-      </section>
+          </section>
+        ))}
+      </div>
 
       {/* Restored Project vs. Landowner Responsibility Comparison */}
       <section
         id="our-role"
-        className="container-x scroll-mt-24 py-16 md:py-24"
+        className="container-x flex min-h-[85svh] scroll-mt-24 snap-start flex-col justify-center py-20 md:py-28"
         data-testid="legacy-our-role"
       >
         <EditorialDividerHeader label={isThai ? "บทบาทของเรา" : "OUR ROLE"} />
