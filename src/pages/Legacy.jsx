@@ -236,18 +236,15 @@ export default function Legacy() {
         eyebrow={isThai ? "ปรัชญา" : "PHILOSOPHY"}
         lines={
           isThai
-            ? ["วิถีการถือครองที่ดิน", "อย่างมีความหมาย"]
-            : ["A CONSIDERED WAY", "TO HOLD LAND."]
+            ? ["ความงดงามอันเป็นนิรันดร์", "ที่รังสรรค์จากความบริสุทธิ์แห่งธรรมชาติ"]
+            : ["THE ETERNAL BEAUTY INSPIRED", "BY NATURE'S PURITY"]
         }
-        lead={
-          isThai
-            ? "ความเคารพต่อผืนดิน ข้อกำหนดการออกแบบ และสถาปัตยกรรม American Contemporary — ที่ดินส่วนบุคคลในเขาใหญ่ เพื่อส่งต่อหลายรุ่น"
-            : "Respect for the land, thoughtful guidelines and an American Contemporary architectural language—private Khao Yai land held for generations."
-        }
-        primaryCta={{
-          label: isThai ? "บทบาทของเรา ↓" : "OUR ROLE ↓",
+        align="bottom-left"
+        compactHeadline
+        italicSecondLine
+        bottomScrollCue={{
+          label: isThai ? "บทบาทของเรา" : "OUR ROLE",
           href: "#our-role",
-          variant: "outline",
           testid: "legacy-hero-role-cta",
         }}
         headerTone="light"

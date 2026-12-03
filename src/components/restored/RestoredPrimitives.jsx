@@ -153,6 +153,10 @@ export function FullBleedPhotoHero({
   lead,
   primaryCta = null, // { label, to?, href?, onClick?, variant?: 'solid' | 'outline' }
   secondaryCta = null,
+  bottomScrollCue = null,
+  align = "center",
+  compactHeadline = false,
+  italicSecondLine = false,
   minHeight = "min-h-[100svh]",
   headerTone = "light",
   videoPlaybackRate = 1,
@@ -229,10 +233,14 @@ export function FullBleedPhotoHero({
     );
   };
 
+  const isBottomLeft = align === "bottom-left";
+
   return (
     <section
       ref={heroRef}
-      className={`relative flex ${minHeight} w-full items-center overflow-hidden bg-[#4A3B34] pt-[var(--header-h,85px)]`}
+      className={`relative flex ${minHeight} w-full ${
+        isBottomLeft ? "items-end" : "items-center"
+      } overflow-hidden bg-[#4A3B34] pt-[var(--header-h,85px)]`}
       data-cursor-theme="dark"
       data-testid={testid}
       data-media-slot={slotId || undefined}
@@ -304,7 +312,9 @@ export function FullBleedPhotoHero({
       {slotId && <VisualSlotBadge slotId={slotId} empty={!hasMedia} position="bottom-right" />}
 
       <motion.div
-        className="container-x relative z-10 py-16 text-left md:py-24"
+        className={`container-x relative z-10 text-left ${
+          isBottomLeft ? "pb-24 pt-12 md:pb-16 md:pt-16" : "py-16 md:py-24"
+        }`}
         style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}
       >
         <div className="max-w-[660px] text-[#F7F2EA]" style={{ textShadow: "0 2px 16px rgba(24,18,14,0.42)" }}>
@@ -336,14 +346,34 @@ export function FullBleedPhotoHero({
           )}
 
           <h1
-            className={`mt-5 font-display font-light text-[#F7F2EA] ${
-              isThai
-                ? "text-[clamp(36px,4.4vw,56px)] leading-[1.32] tracking-normal"
-                : "text-[clamp(42px,4.8vw,64px)] uppercase leading-[1.06] tracking-[0.03em]"
+            className={`${compactHeadline ? "mt-3.5" : "mt-5"} font-display font-light text-[#F7F2EA] ${
+              compactHeadline
+                ? isThai
+                  ? "text-[clamp(22px,2.4vw,32px)] leading-[1.36] tracking-normal"
+                  : "text-[clamp(20px,2.2vw,30px)] uppercase leading-[1.24] tracking-[0.08em]"
+                : isThai
+                  ? "text-[clamp(36px,4.4vw,56px)] leading-[1.32] tracking-normal"
+                  : "text-[clamp(42px,4.8vw,64px)] uppercase leading-[1.06] tracking-[0.03em]"
             }`}
-            style={{ textShadow: "0 2px 16px rgba(0,0,0,0.3)" }}
+            style={{ textShadow: "0 2px 16px rgba(0,0,0,0.34)" }}
           >
-            <Lines lines={lines} delay={0.14} />
+            {italicSecondLine ? (
+              lines.map((line, i) => (
+                <motion.span
+                  key={line}
+                  initial={reduce ? false : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={
+                    reduce ? { duration: 0 } : { duration: 0.95, ease: EDITORIAL_EASE, delay: 0.14 + i * 0.1 }
+                  }
+                  className={`block ${i === 1 ? "italic font-normal" : ""}`}
+                >
+                  {line}
+                </motion.span>
+              ))
+            ) : (
+              <Lines lines={lines} delay={0.14} />
+            )}
           </h1>
 
           {lead && (
@@ -375,6 +405,43 @@ export function FullBleedPhotoHero({
           )}
         </div>
       </motion.div>
+
+      {/* Borderless Bottom-Center Animated Scroll Cue (e.g. OUR ROLE + animated downward arrow) */}
+      {bottomScrollCue && (
+        <motion.a
+          href={bottomScrollCue.href}
+          data-testid={bottomScrollCue.testid}
+          initial={reduce ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={reduce ? { duration: 0 } : { duration: 1.0, ease: EDITORIAL_EASE, delay: 0.4 }}
+          className="group absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 text-[#F7F2EA]/90 transition-colors hover:text-[#F7F2EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F7F2EA] focus-visible:outline-offset-4 md:bottom-8"
+          style={{ textShadow: "0 1px 12px rgba(0,0,0,0.45)" }}
+        >
+          <span
+            className={`font-editorial-sans ${
+              isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.26em]"
+            }`}
+          >
+            {bottomScrollCue.label}
+          </span>
+          <motion.svg
+            width="16"
+            height="24"
+            viewBox="0 0 16 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            animate={reduce ? undefined : { y: [0, 6, 0], opacity: [0.6, 1, 0.6] }}
+            transition={reduce ? undefined : { duration: 2.0, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <line x1="8" y1="2" x2="8" y2="20" />
+            <polyline points="3,15 8,21 13,15" />
+          </motion.svg>
+        </motion.a>
+      )}
     </section>
   );
 }
