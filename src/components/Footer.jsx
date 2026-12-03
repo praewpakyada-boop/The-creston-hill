@@ -104,7 +104,6 @@ export default function Footer() {
             }}
           />
           <Reveal y={14} duration={0.5} className="relative z-10 mx-auto flex max-w-4xl flex-col items-center">
-            <p className={`mb-4 font-editorial-sans text-[12px] text-[#4A3B34] ${isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"}`}>{banner.tag}</p>
             <h2
               className={`font-display font-light text-[#4A3B34] ${
                 isThai
