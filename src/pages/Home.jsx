@@ -594,11 +594,11 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-      {/* THE WIDER VALLEY — FULL-BLEED BORDERLESS CINEMA SECTION (ZERO FRAME, SILKY SEAMLESS LOOP) */}
+      {/* THE WIDER VALLEY — FULL-BLEED 100SVH BORDERLESS CINEMA SECTION */}
       <section
         ref={legacyRef}
         id="legacy"
-        className="relative flex min-h-[92svh] w-full snap-start flex-col justify-between overflow-hidden bg-[#2E2520] text-[#F7F2EA]"
+        className="relative flex min-h-[100svh] w-full snap-start flex-col justify-between overflow-hidden bg-[#2E2520] text-[#F7F2EA]"
         data-cursor-theme="dark"
         data-testid="home-legacy"
       >
