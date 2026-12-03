@@ -431,7 +431,7 @@ export default function LandPlots() {
             {/* Double-Framed Sculpted Architectural Ledger Panel */}
             <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
               <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 text-left shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
-                <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA]/85 px-6 py-8 sm:px-10 sm:py-10">
+                <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA] px-6 py-8 sm:px-10 sm:py-10">
                   <dl className="divide-y divide-[#D8D0C5]">
                     {l.facts.items.map((f, i) => (
                       <Reveal

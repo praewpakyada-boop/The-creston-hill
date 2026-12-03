@@ -41,7 +41,7 @@ export default function ChapterRail({ chapters = [], side = "right" }) {
       data-testid="home-chapter-rail"
       data-rail-side={side}
       className={`pointer-events-none fixed top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3.5 xl:flex ${
-        isLeft ? "left-6 items-start" : "right-6 items-end"
+        isLeft ? "left-3 items-start" : "right-3 items-end"
       }`}
     >
       {chapters.map((chapter, idx) => {
@@ -51,19 +51,17 @@ export default function ChapterRail({ chapters = [], side = "right" }) {
             aria-hidden="true"
             className={`block h-px transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               isActive
-                ? "w-7 bg-[#4A3B34]"
-                : "w-3 bg-[#81736A]/65 group-hover:w-5 group-hover:bg-[#4A3B34]"
+                ? "w-5 bg-[#4A3B34]"
+                : "w-2.5 bg-[#81736A]/65 group-hover:w-5 group-hover:bg-[#4A3B34]"
             }`}
           />
         );
         const pill = (
           <span
-            className={`pointer-events-none rounded-sm bg-[#F7F2EA]/92 px-2 py-0.5 font-editorial-sans text-[10px] uppercase tracking-[0.2em] text-[#4A3B34] backdrop-blur-xs transition-all duration-300 ${
-              isActive
-                ? "translate-x-0 opacity-90"
-                : isLeft
-                  ? "-translate-x-1.5 opacity-0 group-hover:translate-x-0 group-hover:opacity-95"
-                  : "translate-x-1.5 opacity-0 group-hover:translate-x-0 group-hover:opacity-95"
+            className={`pointer-events-none rounded-sm border border-[#D8D0C5]/80 bg-[#F7F2EA]/96 px-2.5 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.2em] text-[#4A3B34] shadow-[0_8px_24px_-12px_rgba(74,59,52,0.28)] backdrop-blur-xs transition-all duration-300 ${
+              isLeft
+                ? "-translate-x-1.5 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+                : "translate-x-1.5 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
             }`}
           >
             {String(idx + 1).padStart(2, "0")} · {chapter.label}
