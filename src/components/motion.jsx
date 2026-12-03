@@ -120,7 +120,7 @@ export function Lines({ lines, delay = 0.12, inView = false, className = "" }) {
       className={`block overflow-hidden pt-[0.18em] -mt-[0.18em] pb-[0.1em] ${className}`}
     >
       <motion.span
-        className="block will-change-transform"
+        className="block"
         initial={reduce ? false : { y: "104%", opacity: 0.01 }}
         {...(inView
           ? {

@@ -190,9 +190,12 @@
   }
   .font-display {
     font-family: "Cormorant Garamond", "Noto Sans Thai", serif;
+    font-optical-sizing: auto;
+    text-rendering: geometricPrecision;
   }
   .font-editorial-sans {
     font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+    font-optical-sizing: auto;
   }
   html[data-lang="th"] .font-editorial-sans {
     font-family: "Noto Sans Thai", system-ui, sans-serif;
@@ -202,6 +205,8 @@
   h2,
   h3 {
     text-wrap: balance;
+    text-rendering: geometricPrecision;
+    font-optical-sizing: auto;
   }
   p,
   li,
@@ -225,6 +230,10 @@
   }
   img {
     @apply select-none;
+    image-rendering: -webkit-optimize-contrast;
+  }
+  svg {
+    shape-rendering: geometricPrecision;
   }
   :focus-visible {
     outline: 1px solid #4A3B34;

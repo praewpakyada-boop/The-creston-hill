@@ -6,6 +6,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import HomeHero from "@/components/HomeHero";
+import ChapterRail from "@/components/ChapterRail";
 import MonographCarousel from "@/components/MonographCarousel";
 import Img from "@/components/Img";
 import ParallaxFrame from "@/components/ParallaxFrame";
@@ -87,15 +88,34 @@ export default function Home({ preview = false }) {
 
   usePageMeta(h.metaTitle, h.metaDesc, { noindex: preview });
 
+  const homeChapters = isThai
+    ? [
+        { id: "hero-top", label: "หน้าแรก" },
+        { id: "statement", label: "แนวคิด" },
+        { id: "vision", label: "ที่ดิน" },
+        { id: "materiality", label: "วัสดุ" },
+        { id: "architectural-references", label: "สถาปัตยกรรม" },
+        { id: "legacy", label: "หุบเขาเขาใหญ่" },
+      ]
+    : [
+        { id: "hero-top", label: "Estate" },
+        { id: "statement", label: "Statement" },
+        { id: "vision", label: "The Land" },
+        { id: "materiality", label: "Materiality" },
+        { id: "architectural-references", label: "Architecture" },
+        { id: "legacy", label: "The Valley" },
+      ];
+
   return (
-    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="home-page">
+    <div id="hero-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="home-page">
+      <ChapterRail chapters={homeChapters} />
       <HomeHero />
 
       {/* Horizontal Descriptor Strip */}
       <DescriptorStrip />
 
       {/* Section 2 — Editorial Quote Statement directly below Hero */}
-      <section className="flex min-h-[75svh] snap-start items-center justify-center border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2]" data-testid="home-quote-section">
+      <section id="statement" className="flex min-h-[75svh] snap-start items-center justify-center border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2]" data-testid="home-quote-section">
         <Reveal
           className="w-full px-6 py-24 text-center md:py-32"
           data-testid="home-photograph-quote"
@@ -306,6 +326,7 @@ export default function Home({ preview = false }) {
       {/* 02 / MATERIALITY · CRAFTSMANSHIP (STAGGERED 3:4 PORTRAIT EDITORIAL TRIO WITH DEPTH PARALLAX) */}
       <section
         ref={materialRef}
+        id="materiality"
         className="border-t border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2] py-24 md:py-36"
         data-testid="home-materiality"
       >
@@ -425,14 +446,20 @@ export default function Home({ preview = false }) {
                   >
                     <figure>
                       {cardImgSrc ? (
-                        <ImageReveal delay={i * 0.1} className="relative aspect-[4/5] bg-[#D8D0C5]">
+                        <ImageReveal delay={i * 0.1} className="relative aspect-[4/5] border border-[#D8D0C5]/70 bg-[#D8D0C5] transition-colors duration-500 group-hover:border-[#C4AD8A]">
                           <Img
                             src={cardImgSrc}
                             alt={cardMedia.alt || `${info.type} — ${t.residence.completedCaption}`}
                             sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw"
                             style={buildCropStyle(cardMedia)}
-                            className="h-full w-full object-cover transition-transform duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
+                            className="h-full w-full object-cover transition-transform duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
                           />
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute left-3.5 top-3.5 border border-[#F7F2EA]/35 bg-[#4A3B34]/65 px-2.5 py-1 font-editorial-sans text-[10px] tracking-[0.2em] text-[#F7F2EA] backdrop-blur-[2px]"
+                          >
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
                           <VisualSlotBadge slotId={`${res.slug}.card.media`} position="top-right" />
                         </ImageReveal>
                       ) : visualEditMode ? (

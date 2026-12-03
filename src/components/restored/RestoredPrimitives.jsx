@@ -304,7 +304,7 @@ export function FullBleedPhotoHero({
       {slotId && <VisualSlotBadge slotId={slotId} empty={!hasMedia} position="bottom-right" />}
 
       <motion.div
-        className="container-x relative z-10 py-16 text-left will-change-transform md:py-24"
+        className="container-x relative z-10 py-16 text-left md:py-24"
         style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}
       >
         <div className="max-w-[660px] text-[#F7F2EA]" style={{ textShadow: "0 2px 16px rgba(24,18,14,0.42)" }}>
