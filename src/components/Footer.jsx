@@ -4,6 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import { PrimaryLogo } from "@/components/Logo";
+import MagneticButton from "@/components/MagneticButton";
 import { Reveal } from "@/components/motion";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import { EDITORIAL_EASE, EDITORIAL_VIEWPORT } from "@/lib/editorialMotion";
@@ -118,15 +119,27 @@ export default function Footer() {
               <span className="block">{banner.line1}</span>
               {banner.line2 && <span className="block">{banner.line2}</span>}
             </p>
-            <Link
-              to={to("/enquiry?interest=viewing")}
-              className={`mt-8 inline-flex min-h-[46px] items-center justify-center border border-[#4A3B34] bg-[#4A3B34] px-8 py-3 font-editorial-sans text-[11.5px] font-medium text-[#F7F2EA] transition-colors duration-200 hover:border-[#5D4B43] hover:bg-[#5D4B43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4 ${
-                isThai ? "text-[14px] tracking-normal" : "uppercase tracking-[0.18em]"
-              }`}
-              data-testid="footer-banner-cta"
-            >
-              <span>{banner.cta}</span>
-            </Link>
+            <MagneticButton className="mt-8">
+              <Link
+                to={to("/enquiry?interest=viewing")}
+                className={`group inline-flex min-h-[46px] items-center justify-center overflow-hidden border border-[#4A3B34] bg-[#4A3B34] px-8 py-3 font-editorial-sans text-[11.5px] font-medium text-[#F7F2EA] transition-colors duration-300 hover:border-[#5D4B43] hover:bg-[#5D4B43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4 ${
+                  isThai ? "text-[14px] tracking-normal" : "uppercase tracking-[0.18em]"
+                }`}
+                data-testid="footer-banner-cta"
+              >
+                <span className="relative block overflow-hidden leading-[1.3]">
+                  <span className="block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
+                    {banner.cta}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-full block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full"
+                  >
+                    {banner.cta}
+                  </span>
+                </span>
+              </Link>
+            </MagneticButton>
           </Reveal>
         </section>
       )}

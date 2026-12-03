@@ -1,6 +1,6 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Compass, Layers, Trees } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
@@ -58,6 +58,7 @@ export default function Home({ preview = false }) {
   const reduce = useReducedMotion();
   const isThai = lang === "th";
   const h = t.home;
+  const [hoveredIndexItem, setHoveredIndexItem] = useState(null);
 
   // Differential vertical scroll-parallax for 02 · Materiality trio + 04 · Legacy lake plate
   const materialRef = useRef(null);
@@ -217,8 +218,8 @@ export default function Home({ preview = false }) {
             </div>
           </Reveal>
 
-          {/* Right Vertical-Hairline Estate Directory — Numbered Editorial Index with Champagne Hover Sweep */}
-          <Reveal delay={0.08} className="lg:col-span-4 lg:col-start-9 lg:border-l lg:border-[#D8D0C5] lg:pl-10">
+          {/* Right Vertical-Hairline Estate Directory — Awwwards Interactive Hover-Preview Index */}
+          <Reveal delay={0.08} className="relative lg:col-span-4 lg:col-start-9 lg:border-l lg:border-[#D8D0C5] lg:pl-10">
             <p
               className={`font-editorial-sans font-medium text-[#625D58] ${
                 isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.26em]"
@@ -226,19 +227,26 @@ export default function Home({ preview = false }) {
             >
               {isThai ? "เดอะ เครสตัน ฮิลล์ · สารบัญโครงการ" : "THE CRESTON HILL · INDEX"}
             </p>
-            <ul className="mt-6 divide-y divide-[#D8D0C5] border-y border-[#D8D0C5]">
+            <ul
+              className="mt-6 divide-y divide-[#D8D0C5] border-y border-[#D8D0C5]"
+              onMouseLeave={() => setHoveredIndexItem(null)}
+            >
               {[
-                { label: isThai ? "แนวคิดและปรัชญา" : "PHILOSOPHY", path: "/legacy" },
-                { label: isThai ? "ผังแม่บทโครงการ" : "MASTERPLAN", path: "/masterplan" },
-                { label: isThai ? "ที่ดินในหุบเขา" : "LAND COLLECTION", path: "/collections/land" },
-                { label: isThai ? "แบบอ้างอิง Creston I–IV" : "CRESTON I–IV", path: "/collections" },
-                { label: isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE", path: "/collections/architectural-language" },
-                { label: isThai ? "ทำเลและการเดินทาง" : "LOCATION", path: "/location" },
-                { label: isThai ? "สอบถามข้อมูล" : "ENQUIRE", path: "/enquiry?interest=viewing" },
+                { label: isThai ? "แนวคิดและปรัชญา" : "PHILOSOPHY", path: "/legacy", img: "/assets/estate-lakeside.webp" },
+                { label: isThai ? "ผังแม่บทโครงการ" : "MASTERPLAN", path: "/masterplan", img: "/assets/project-aerial.webp" },
+                { label: isThai ? "ที่ดินในหุบเขา" : "LAND COLLECTION", path: "/collections/land", img: "/assets/estate-valley-sunset.jpg" },
+                { label: isThai ? "แบบอ้างอิง Creston I–IV" : "CRESTON I–IV", path: "/collections", img: "/assets/creston-i-exterior.jpg" },
+                { label: isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE", path: "/collections/architectural-language", img: "/assets/creston-iv-pergola.webp" },
+                { label: isThai ? "ทำเลและการเดินทาง" : "LOCATION", path: "/location", img: "/assets/estate-lake.webp" },
+                { label: isThai ? "สอบถามข้อมูล" : "ENQUIRE", path: "/enquiry?interest=viewing", img: "/assets/enquiry-gate-hero.jpg" },
               ].map((item, idx) => (
-                <li key={item.path}>
+                <li
+                  key={item.path}
+                  onMouseEnter={() => setHoveredIndexItem({ ...item, num: String(idx + 1).padStart(2, "0") })}
+                >
                   <Link
                     to={to(item.path)}
+                    onFocus={() => setHoveredIndexItem({ ...item, num: String(idx + 1).padStart(2, "0") })}
                     className={`group relative flex items-center justify-between gap-4 py-3.5 font-editorial-sans font-medium text-[#4A3B34] transition-colors duration-200 hover:text-[#5D4B43] ${
                       isThai ? "text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
                     }`}
@@ -247,24 +255,53 @@ export default function Home({ preview = false }) {
                       <span className="font-display text-[13px] font-light tracking-[0.1em] text-[#A49386] transition-colors duration-200 group-hover:text-[#4A3B34]">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <span className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
+                      <span className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
                         {item.label}
                       </span>
                     </span>
                     <span
                       aria-hidden="true"
-                      className="text-[#81736A] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 group-hover:text-[#4A3B34]"
+                      className="text-[#81736A] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5 group-hover:text-[#4A3B34]"
                     >
                       →
                     </span>
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-[#C4AD8A] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                      className="pointer-events-none absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-[#C4AD8A] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
                     />
                   </Link>
                 </li>
               ))}
             </ul>
+
+            {/* Awwwards Floating Preview Plate — appears calmly to the left of the Index on hover */}
+            <AnimatePresence>
+              {hoveredIndexItem && !reduce && (
+                <motion.div
+                  key={hoveredIndexItem.path}
+                  aria-hidden="true"
+                  initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                  transition={{ duration: 0.36, ease: EDITORIAL_EASE }}
+                  className="pointer-events-none absolute -left-[248px] top-10 z-20 hidden w-[224px] border border-[#D8D0C5] bg-[#F7F2EA] p-1.5 shadow-[0_24px_48px_-18px_rgba(74,59,52,0.22)] lg:block"
+                >
+                  <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#EFE7DC]">
+                    <img
+                      src={hoveredIndexItem.img}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
+                    <span className="absolute left-2 top-2 border border-[#F7F2EA]/35 bg-[#4A3B34]/70 px-1.5 py-0.5 font-editorial-sans text-[9px] tracking-[0.18em] text-[#F7F2EA]">
+                      {hoveredIndexItem.num}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 truncate px-1 font-editorial-sans text-[9.5px] uppercase tracking-[0.16em] text-[#625D58]">
+                    {hoveredIndexItem.label}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </Reveal>
         </div>
       </section>
