@@ -107,39 +107,36 @@ export default function Footer() {
           <Reveal
             y={14}
             duration={0.55}
-            className="relative z-10 mx-auto flex w-full max-w-[660px] flex-col items-center px-6 py-8 text-center"
+            className="relative z-10 mx-auto flex w-full max-w-[820px] flex-col items-center px-6 py-8 text-center"
           >
-            <div className="flex items-center justify-center gap-3.5">
-              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+            <div className="flex items-center justify-center gap-4">
+              <span aria-hidden="true" className="block h-px w-9 bg-[#C4AD8A]" />
               <p
-                className={`font-editorial-sans text-[#C4AD8A] drop-shadow-[0_1px_8px_rgba(16,11,8,0.5)] ${
-                  isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.26em]"
+                className={`font-editorial-sans text-[#DFCFAF] drop-shadow-[0_1px_10px_rgba(16,11,8,0.55)] ${
+                  isThai ? "text-[15px] tracking-normal md:text-[16.5px]" : "text-[12px] uppercase tracking-[0.28em] md:text-[13px]"
                 }`}
               >
                 {isThai ? "การนัดหมายส่วนตัว" : "PRIVATE APPOINTMENT"}
               </p>
-              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+              <span aria-hidden="true" className="block h-px w-9 bg-[#C4AD8A]" />
             </div>
 
-            <p className="mt-6 max-w-[44ch] text-balance font-editorial-sans text-[15.5px] font-normal leading-[1.82] text-[#F7F2EA] drop-shadow-[0_1px_10px_rgba(16,11,8,0.55)]">
-              {banner.line1}
-            </p>
             {banner.line2 && (
               <p
-                className={`mt-5 border-t border-[#C4AD8A]/35 pt-4 font-editorial-sans text-[#C4AD8A] drop-shadow-[0_1px_8px_rgba(16,11,8,0.5)] ${
+                className={`mt-6 max-w-[34ch] text-balance font-display font-light text-[#F7F2EA] drop-shadow-[0_2px_16px_rgba(16,11,8,0.65)] ${
                   isThai
-                    ? "text-[13px] tracking-normal"
-                    : "text-[10.5px] uppercase tracking-[0.2em]"
+                    ? "text-[23px] leading-[1.45] sm:text-[27px] md:text-[32px]"
+                    : "text-[24px] leading-[1.32] sm:text-[30px] md:text-[36px]"
                 }`}
               >
                 {banner.line2}
               </p>
             )}
-            <MagneticButton className="mt-8">
+            <MagneticButton className="mt-9">
               <Link
                 to={to("/enquiry?interest=viewing")}
-                className={`group inline-flex min-h-[48px] items-center justify-center overflow-hidden border border-[#C4AD8A] bg-transparent px-9 py-3 font-editorial-sans text-[11.5px] font-medium text-[#F7F2EA] transition-colors duration-400 hover:bg-[#C4AD8A] hover:text-[#2A201A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C4AD8A] focus-visible:outline-offset-4 ${
-                  isThai ? "text-[14px] tracking-normal" : "uppercase tracking-[0.2em]"
+                className={`group inline-flex min-h-[54px] items-center justify-center overflow-hidden border border-[#C4AD8A] bg-transparent px-11 py-3.5 font-editorial-sans font-medium text-[#F7F2EA] transition-colors duration-400 hover:bg-[#C4AD8A] hover:text-[#2A201A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C4AD8A] focus-visible:outline-offset-4 ${
+                  isThai ? "text-[16px] tracking-normal md:text-[17px]" : "text-[13px] uppercase tracking-[0.22em] md:text-[13.5px]"
                 }`}
                 data-testid="footer-banner-cta"
               >
