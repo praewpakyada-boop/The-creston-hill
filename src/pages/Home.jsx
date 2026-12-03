@@ -8,7 +8,6 @@ import usePageMeta from "@/hooks/usePageMeta";
 import HomeHero from "@/components/HomeHero";
 import ChapterRail from "@/components/ChapterRail";
 import CrestonChapterAccordion from "@/components/CrestonChapterAccordion";
-import MonographCarousel from "@/components/MonographCarousel";
 import Img from "@/components/Img";
 import ParallaxFrame from "@/components/ParallaxFrame";
 import { ImageReveal, Reveal } from "@/components/motion";
@@ -19,31 +18,34 @@ import logoMarkMask from "@/assets/brand/logo-mark-espresso.svg";
 
 const MATERIAL_TRIO = [
   {
-    src: "/assets/creston-iv-pergola.webp",
-    enTitle: "Timber",
-    thTitle: "งานไม้และโครงสร้าง",
-    enCopy: "Natural warmth across structure, eaves and soffits.",
-    thCopy: "โทนไม้ธรรมชาติที่ให้ความอบอุ่นและกลมกลืนกับภูมิทัศน์",
-    enAlt: "Real photograph of timber pergola beams, columns and masonry veranda at Creston IV, The Creston Hill Khao Yai",
-    thAlt: "ภาพถ่ายจริงโครงสร้างคานไม้ เสา และเฉลียงของบ้าน Creston IV ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่",
-  },
-  {
-    src: "/assets/creston-iv-turret.webp",
-    enTitle: "Stone & Masonry",
-    thTitle: "พื้นผิวหินและอิฐ",
-    enCopy: "Textured stone and masonry walls that ground the house in Khao Yai.",
-    thCopy: "แนวหินและอิฐธรรมชาติที่สร้างมิติและความมั่นคงให้ตัวบ้าน",
-    enAlt: "Real photograph of masonry turret, timber gables and shutters at Creston IV against Khao Yai hills",
-    thAlt: "ภาพถ่ายจริงผนังอิฐ-หินธรรมชาติ หน้าจั่วไม้ และบานเกล็ดของบ้าน Creston IV ท่ามกลางทิวเขาใหญ่",
-  },
-  {
     src: "/assets/creston-iii-staircase-gallery.jpg",
-    enTitle: "Woodwork",
-    thTitle: "รายละเอียดงานไม้",
+    grade: "interior",
+    enTitle: "Timber",
+    thTitle: "งานไม้และงานเข้าไม้",
     enCopy: "Measured joinery and tactile surfaces crafted to endure.",
-    thCopy: "งานเข้าไม้และผิวสัมผัสที่ประณีต รองรับการใช้งานจริง",
+    thCopy: "งานเข้าไม้และผิวสัมผัสที่ประณีต ออกแบบเพื่อความงามที่ยืนยาว",
     enAlt: "Real photograph of curved walnut timber staircase, wood-panelled turret and arched window at Creston III, Khao Yai",
     thAlt: "ภาพถ่ายจริงผนังไม้วอลนัท บันไดไม้โค้ง และหน้าต่างทรงโค้งเปิดรับวิวเขาใหญ่ภายในบ้าน Creston III",
+  },
+  {
+    src: "/assets/creston-iv-arrival.jpg",
+    grade: "exterior",
+    enTitle: "Stone &\nMasonry",
+    thTitle: "หินธรรมชาติ\nและงานก่อ",
+    enCopy: "Textured stone and masonry walls that ground the house in Khao Yai.",
+    thCopy: "แนวหินและผนังก่อธรรมชาติที่เชื่อมโยงตัวบ้านให้หยั่งรากในเขาใหญ่",
+    enAlt: "Real photograph of arched stone doorway and masonry facade at Creston IV, The Creston Hill Khao Yai",
+    thAlt: "ภาพถ่ายจริงซุ้มประตูหินโค้งและผนังก่อธรรมชาติของบ้าน Creston IV ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่",
+  },
+  {
+    src: "/assets/creston-iv-pergola.webp",
+    grade: "exterior",
+    enTitle: "Brickwork",
+    thTitle: "งานอิฐและชายคาไม้",
+    enCopy: "Natural warmth across structure, eaves and soffits.",
+    thCopy: "ความอบอุ่นของงานอิฐ โครงสร้างไม้ และแนวชายคาที่กลมกลืนกับแสงธรรมชาติ",
+    enAlt: "Real photograph of brick columns, timber pergola beams and veranda soffits at Creston IV, The Creston Hill Khao Yai",
+    thAlt: "ภาพถ่ายจริงเสาอิฐธรรมชาติ โครงสร้างคานไม้ และเฉลียงบ้าน Creston IV ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่",
   },
 ];
 
@@ -458,88 +460,118 @@ export default function Home({ preview = false }) {
         </Reveal>
       </section>
 
-      {/* 02 / MATERIALITY · CRAFTSMANSHIP (STAGGERED 3:4 PORTRAIT EDITORIAL TRIO WITH DEPTH PARALLAX) */}
+      {/* 02 / MATERIALITY · CRAFTSMANSHIP (ARCHITECTURAL DRAFTING STAGGERED TRIO) */}
       <section
         ref={materialRef}
         id="materiality"
-        className="border-t border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2] py-24 md:py-36"
+        className="border-t border-[#D8D0C5] bg-[#F7F2EA] py-24 md:py-36"
         data-testid="home-materiality"
       >
         <div className="container-x">
-          <div className="grid items-end gap-8 lg:grid-cols-12">
-            <Reveal className="text-left lg:col-span-7">
-              <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
-                {isThai ? "02 · วัสดุและงานช่าง" : "02 · MATERIALITY"}
-              </p>
-              <h2
-                className={`mt-5 font-display font-light text-[#4A3B34] ${
-                  isThai
-                    ? "text-[clamp(32px,3.8vw,50px)] leading-[1.35] tracking-normal"
-                    : "text-[clamp(38px,4.6vw,64px)] leading-[1.06] tracking-[-0.01em]"
+          {/* Centered Editorial Monograph Heading */}
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <h2
+              className={`font-display font-light text-[#4A3B34] ${
+                isThai
+                  ? "text-[clamp(34px,4.2vw,56px)] leading-[1.28] tracking-normal"
+                  : "text-[clamp(42px,5.2vw,72px)] leading-[1.02] tracking-[-0.015em]"
+              }`}
+            >
+              {isThai ? (
+                <>
+                  <span className="block">วัสดุ รูปทรง</span>
+                  <span className="block">และรายละเอียด</span>
+                </>
+              ) : (
+                <>
+                  <span className="block">Material, Form</span>
+                  <span className="block">and Detail</span>
+                </>
+              )}
+            </h2>
+            <div className="mt-6 flex justify-center">
+              <Link
+                to={to("/legacy#architectural-language")}
+                className={`inline-flex items-center gap-2 font-editorial-sans text-[#4A3B34]/85 transition-colors hover:text-[#4A3B34] ${
+                  isThai ? "text-[13px] tracking-normal" : "text-[11px] uppercase tracking-[0.22em]"
                 }`}
               >
-                {isThai ? (
-                  "วัสดุและรายละเอียดของบ้าน"
-                ) : (
-                  <>
-                    Material, Form <em className="italic">and Detail.</em>
-                  </>
-                )}
-              </h2>
-            </Reveal>
-            <Reveal delay={0.08} className="text-left lg:col-span-5 lg:flex lg:justify-end">
-              <Link to={to("/legacy#architectural-language")} className="link-line">
-                <span>{isThai ? "ชมภาษาสถาปัตยกรรม →" : "ARCHITECTURAL LANGUAGE →"}</span>
+                <span>{isThai ? "ภาษาสถาปัตยกรรม →" : "ARCHITECTURAL LANGUAGE →"}</span>
               </Link>
-            </Reveal>
-          </div>
+            </div>
+          </Reveal>
 
-          <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">
-            {MATERIAL_TRIO.map((item, idx) => (
-              <motion.div
-                key={item.enTitle}
-                style={reduce ? undefined : { y: matColMotion[idx] }}
-                className={`will-change-transform ${idx === 1 ? "md:mt-10" : idx === 2 ? "md:mt-20" : ""}`}
-              >
-                <Reveal delay={idx * 0.1}>
-                  <figure className="group text-left">
-                    <div className="relative overflow-hidden transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5">
-                      <ImageReveal delay={idx * 0.1} className="aspect-[3/4] bg-[#D8D0C5]">
-                        <Img
-                          src={item.src}
-                          alt={isThai ? item.thAlt : item.enAlt}
-                          sizes="(min-width: 768px) 30vw, 100vw"
-                          className="h-full w-full object-cover transition-transform duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
-                        />
-                      </ImageReveal>
-                    </div>
-                    <figcaption className="mt-5">
-                      <div className="flex items-center gap-3">
-                        <span className="font-display text-[13px] tracking-[0.14em] text-[#A49386]">
+          {/* Staggered 3-Column Interlocking Architectural Drafting Grid */}
+          <div className="mx-auto mt-16 grid max-w-[1160px] grid-cols-1 items-start gap-12 md:mt-20 md:grid-cols-3 md:gap-0">
+            {MATERIAL_TRIO.map((item, idx) => {
+              const stepOffset =
+                idx === 0
+                  ? "md:mt-0"
+                  : idx === 1
+                    ? "md:mt-48 lg:mt-56"
+                    : "md:mt-16 lg:mt-20";
+              const draftingBorders =
+                idx === 1
+                  ? "border-t border-x border-[#C4AD8A]/75"
+                  : "border-t border-l border-[#C4AD8A]/75";
+
+              return (
+                <motion.div
+                  key={item.enTitle}
+                  style={reduce ? undefined : { y: matColMotion[idx] }}
+                  className={`will-change-transform ${stepOffset}`}
+                >
+                  <Reveal delay={idx * 0.12}>
+                    <figure className={`group text-left ${draftingBorders}`}>
+                      {/* Top Architectural Index & Material Title */}
+                      <div className="px-4 pb-4 pt-3 md:px-5 md:pb-5 md:pt-4">
+                        <span className="block font-display text-[48px] font-light leading-[0.95] tracking-[-0.02em] text-[#4A3B34] md:text-[58px]">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
-                        <span
-                          aria-hidden="true"
-                          className="block h-px w-6 bg-[#C4AD8A] transition-all duration-300 group-hover:w-12"
-                        />
+                        <h3
+                          className={`mt-2 whitespace-pre-line font-display font-light text-[#4A3B34] ${
+                            isThai
+                              ? "text-[26px] leading-[1.25] tracking-normal md:text-[30px]"
+                              : "text-[30px] leading-[1.05] tracking-[-0.01em] md:text-[36px]"
+                          }`}
+                        >
+                          {isThai ? item.thTitle : item.enTitle}
+                        </h3>
                       </div>
-                      <h3 className="mt-2 font-display text-[28px] font-light text-[#4A3B34]">
-                        {isThai ? item.thTitle : item.enTitle}
-                      </h3>
-                      <p className="mt-2 font-editorial-sans text-[14px] leading-[1.7] text-[#625D58]">
-                        {isThai ? item.thCopy : item.enCopy}
-                      </p>
-                    </figcaption>
-                  </figure>
-                </Reveal>
-              </motion.div>
-            ))}
+
+                      {/* Crisp Hairline Framed Portrait Photograph */}
+                      <div className="border-y border-[#C4AD8A]/75 bg-[#F7F2EA] p-2.5 md:p-3">
+                        <div className="overflow-hidden bg-[#EFE7DC]">
+                          <ImageReveal delay={idx * 0.1} className="aspect-[3/4] w-full">
+                            <Img
+                              src={item.src}
+                              alt={isThai ? item.thAlt : item.enAlt}
+                              data-photo-grade={item.grade}
+                              sizes="(min-width: 768px) 31vw, 100vw"
+                              className="h-full w-full object-cover transition-transform duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                            />
+                          </ImageReveal>
+                        </div>
+                      </div>
+
+                      {/* Italic Editorial Caption */}
+                      <figcaption className="px-4 pb-8 pt-4 md:px-5 md:pb-12">
+                        <p
+                          className={`font-editorial-sans text-[13.5px] leading-[1.68] text-[#4A3B34]/85 md:text-[14px] ${
+                            isThai ? "not-italic" : "italic"
+                          }`}
+                        >
+                          {isThai ? item.thCopy : item.enCopy}
+                        </p>
+                      </figcaption>
+                    </figure>
+                  </Reveal>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
-
-      {/* CURATED MONOGRAPH FOLIO */}
-      <MonographCarousel />
 
       {/* 03 / ARCHITECTURE — FOUR PERSPECTIVES ON HOME (CRESTON I–IV) */}
       <section id="architectural-references" className="py-24 md:py-36" data-testid="home-architectural-references">
