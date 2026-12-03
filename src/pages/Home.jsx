@@ -90,17 +90,17 @@ export default function Home({ preview = false }) {
         { id: "hero-top", label: "หน้าแรก" },
         { id: "statement", label: "แนวคิด" },
         { id: "vision", label: "ที่ดิน" },
+        { id: "legacy", label: "หุบเขาเขาใหญ่" },
         { id: "materiality", label: "วัสดุ" },
         { id: "architectural-references", label: "สถาปัตยกรรม" },
-        { id: "legacy", label: "American Contemporary" },
       ]
     : [
         { id: "hero-top", label: "Estate" },
         { id: "statement", label: "Statement" },
         { id: "vision", label: "The Land" },
+        { id: "legacy", label: "The Wider Valley" },
         { id: "materiality", label: "Materiality" },
         { id: "architectural-references", label: "Architecture" },
-        { id: "legacy", label: "American Contemporary" },
       ];
 
   return (
@@ -436,7 +436,89 @@ export default function Home({ preview = false }) {
         </Reveal>
       </section>
 
-      {/* 02 / MATERIALITY · CRAFTSMANSHIP (ARCHITECTURAL DRAFTING STAGGERED TRIO) */}
+      {/* 02 / THE WIDER VALLEY — FULL-BLEED 100SVH ON DESKTOP, UNCROPPED 16:9 CINEMA STAGE ON MOBILE */}
+      <section
+        ref={legacyRef}
+        id="legacy"
+        className="relative flex w-full snap-start flex-col justify-between overflow-hidden bg-[#2E2520] text-[#F7F2EA] md:min-h-[100svh]"
+        data-cursor-theme="dark"
+        data-testid="home-legacy"
+      >
+        {/* Top Eyebrow */}
+        <div className="container-x relative z-10 flex w-full justify-center pt-10 pb-6 text-center md:pt-20 md:pb-0">
+          <Reveal className="max-w-3xl">
+            <div className="flex items-center justify-center gap-3.5">
+              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
+              <p className={`eyebrow !text-[#F7F2EA] drop-shadow-[0_1px_8px_rgba(24,18,14,0.45)] ${isThai ? "!tracking-normal" : ""}`}>
+                {`02 · ${h.legacy.eyebrow}`}
+              </p>
+              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
+            </div>
+          </Reveal>
+        </div>
+
+        {/* 16:9 Uncropped Cinema Stage on Mobile -> Full-Bleed Edge-to-Edge 4K UHD Background on Desktop */}
+        <div
+          className="relative aspect-[16/9] w-full overflow-hidden md:absolute md:inset-0 md:aspect-auto md:h-full"
+          data-testid="home-legacy-mountain-mask"
+        >
+          {reduce ? (
+            <img
+              src="/assets/valley-waterfall-poster.jpg?v=5"
+              alt={
+                isThai
+                  ? "แสงแดดยามเช้าและหุบเขาเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
+                  : "Golden morning light over the valley lake and ridges at The Creston Hill, Khao Yai"
+              }
+              className="h-full w-full object-cover object-center !filter-none"
+            />
+          ) : (
+            <video
+              src="/media/valley-waterfall-loop.mp4?v=5"
+              poster="/assets/valley-waterfall-poster.jpg?v=5"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label={
+                isThai
+                  ? "แสงแดดยามเช้าและหุบเขาเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
+                  : "Golden morning light over the valley lake and ridges at The Creston Hill, Khao Yai"
+              }
+              className="h-full w-full object-cover object-center !filter-none"
+            />
+          )}
+        </div>
+
+        {/* Subtle Top & Bottom Atmospheric Scrims on Desktop (Center stays crystal-clear) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden md:block"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(42,32,26,0.34) 0%, rgba(42,32,26,0.04) 28%, rgba(42,32,26,0.04) 68%, rgba(42,32,26,0.58) 100%)",
+          }}
+        />
+
+        {/* Bottom Caption & CTA (Leaves center video completely unobstructed) */}
+        <div className="container-x relative z-10 flex w-full justify-center pt-6 pb-12 text-center md:pt-0 md:pb-20">
+          <Reveal delay={0.12} className="flex max-w-xl flex-col items-center">
+            <p className="font-editorial-sans text-[15.5px] leading-[1.8] text-[#F7F2EA] drop-shadow-[0_1px_10px_rgba(24,18,14,0.55)]">
+              {h.legacy.text}
+            </p>
+            <Link
+              to={to("/legacy")}
+              className="link-line mt-6 !text-[#F7F2EA] drop-shadow-[0_1px_8px_rgba(24,18,14,0.45)] after:!bg-[#C4AD8A]"
+              data-testid="home-legacy-link"
+            >
+              <span>{h.legacy.cta}</span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 03 / MATERIALITY · CRAFTSMANSHIP (ARCHITECTURAL DRAFTING STAGGERED TRIO) */}
       <section
         ref={materialRef}
         id="materiality"
@@ -449,7 +531,7 @@ export default function Home({ preview = false }) {
             <div className="mb-5 flex items-center justify-center gap-3.5">
               <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
               <p className={`eyebrow !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
-                {isThai ? "02 · วัสดุและรายละเอียด" : "02 · MATERIALITY"}
+                {isThai ? "03 · วัสดุและรายละเอียด" : "03 · MATERIALITY"}
               </p>
               <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
             </div>
@@ -556,7 +638,7 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-      {/* 03 / ARCHITECTURE — FOUR PERSPECTIVES ON HOME (CRESTON I–IV) */}
+      {/* 04 / ARCHITECTURE — FOUR PERSPECTIVES ON HOME (CRESTON I–IV) */}
       <section
         id="architectural-references"
         className="bg-gradient-to-b from-[#F7F2EA] via-[#F4EDE3] to-[#F7F2EA] pt-14 pb-20 md:pt-20 md:pb-24"
@@ -567,7 +649,7 @@ export default function Home({ preview = false }) {
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
               <p className={`eyebrow !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
-                {isThai ? "03 · แนวทางสถาปัตยกรรม" : "03 · ARCHITECTURE"}
+                {isThai ? "04 · แนวทางสถาปัตยกรรม" : "04 · ARCHITECTURE"}
               </p>
             </div>
             <h2
@@ -592,88 +674,6 @@ export default function Home({ preview = false }) {
         {/* Full-Bleed Edge-to-Edge Interactive 4-Residence Chapter Accordion */}
         <div className="mt-14 w-full">
           <CrestonChapterAccordion />
-        </div>
-      </section>
-
-      {/* THE WIDER VALLEY — FULL-BLEED 100SVH ON DESKTOP, UNCROPPED 16:9 CINEMA STAGE ON MOBILE */}
-      <section
-        ref={legacyRef}
-        id="legacy"
-        className="relative flex w-full snap-start flex-col justify-between overflow-hidden bg-[#2E2520] text-[#F7F2EA] md:min-h-[100svh]"
-        data-cursor-theme="dark"
-        data-testid="home-legacy"
-      >
-        {/* Top Eyebrow */}
-        <div className="container-x relative z-10 flex w-full justify-center pt-10 pb-6 text-center md:pt-20 md:pb-0">
-          <Reveal className="max-w-3xl">
-            <div className="flex items-center justify-center gap-3.5">
-              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
-              <p className={`eyebrow !text-[#F7F2EA] drop-shadow-[0_1px_8px_rgba(24,18,14,0.45)] ${isThai ? "!tracking-normal" : ""}`}>
-                {isThai ? `04 · ${h.legacy.eyebrow}` : `04 · ${h.legacy.eyebrow}`}
-              </p>
-              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
-            </div>
-          </Reveal>
-        </div>
-
-        {/* 16:9 Uncropped Cinema Stage on Mobile -> Full-Bleed Edge-to-Edge 4K UHD Background on Desktop */}
-        <div
-          className="relative aspect-[16/9] w-full overflow-hidden md:absolute md:inset-0 md:aspect-auto md:h-full"
-          data-testid="home-legacy-mountain-mask"
-        >
-          {reduce ? (
-            <img
-              src="/assets/valley-waterfall-poster.jpg?v=5"
-              alt={
-                isThai
-                  ? "แสงแดดยามเช้าและหุบเขาเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
-                  : "Golden morning light over the valley lake and ridges at The Creston Hill, Khao Yai"
-              }
-              className="h-full w-full object-cover object-center !filter-none"
-            />
-          ) : (
-            <video
-              src="/media/valley-waterfall-loop.mp4?v=5"
-              poster="/assets/valley-waterfall-poster.jpg?v=5"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              aria-label={
-                isThai
-                  ? "แสงแดดยามเช้าและหุบเขาเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
-                  : "Golden morning light over the valley lake and ridges at The Creston Hill, Khao Yai"
-              }
-              className="h-full w-full object-cover object-center !filter-none"
-            />
-          )}
-        </div>
-
-        {/* Subtle Top & Bottom Atmospheric Scrims on Desktop (Center stays crystal-clear) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden md:block"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(42,32,26,0.34) 0%, rgba(42,32,26,0.04) 28%, rgba(42,32,26,0.04) 68%, rgba(42,32,26,0.58) 100%)",
-          }}
-        />
-
-        {/* Bottom Caption & CTA (Leaves center video completely unobstructed) */}
-        <div className="container-x relative z-10 flex w-full justify-center pt-6 pb-12 text-center md:pt-0 md:pb-20">
-          <Reveal delay={0.12} className="flex max-w-xl flex-col items-center">
-            <p className="font-editorial-sans text-[15.5px] leading-[1.8] text-[#F7F2EA] drop-shadow-[0_1px_10px_rgba(24,18,14,0.55)]">
-              {h.legacy.text}
-            </p>
-            <Link
-              to={to("/legacy")}
-              className="link-line mt-6 !text-[#F7F2EA] drop-shadow-[0_1px_8px_rgba(24,18,14,0.45)] after:!bg-[#C4AD8A]"
-              data-testid="home-legacy-link"
-            >
-              <span>{h.legacy.cta}</span>
-            </Link>
-          </Reveal>
         </div>
       </section>
     </div>

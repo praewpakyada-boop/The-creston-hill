@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import Lightbox from "@/components/Lightbox";
+import LightboxGallery from "@/components/LightboxGallery";
 import { ImageReveal, Reveal } from "@/components/motion";
 import ParallaxFrame from "@/components/ParallaxFrame";
 import {
@@ -423,14 +423,12 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
                 })}
               </div>
 
-              {openPlateIdx !== null && (
-                <Lightbox
-                  items={lightboxItems}
-                  index={openPlateIdx}
-                  onClose={() => setOpenPlateIdx(null)}
-                  onNav={setOpenPlateIdx}
-                />
-              )}
+              <LightboxGallery
+                images={lightboxItems}
+                activeIndex={openPlateIdx}
+                onChangeIndex={setOpenPlateIdx}
+                onClose={() => setOpenPlateIdx(null)}
+              />
             </>
           );
         })()}
