@@ -14,7 +14,7 @@ import {
   resolveJournalAuthor,
 } from "@/data/journal";
 
-const JOURNAL_INDEX_HERO = "/assets/creston-i-exterior.jpg";
+const JOURNAL_INDEX_HERO = "/assets/journal-hero-master.jpg";
 
 export default function Journal() {
   const { lang, t, to } = useLanguage();
@@ -55,7 +55,7 @@ export default function Journal() {
         slotId="journal.hero"
         image={JOURNAL_INDEX_HERO}
         alt={j.hero.alt}
-        objectPosition="50% 42%"
+        objectPosition="50% 50%"
         eyebrow={j.hero.eyebrow}
         lines={j.hero.lines}
         lead={j.hero.sub}

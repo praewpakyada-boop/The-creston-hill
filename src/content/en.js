@@ -1698,11 +1698,11 @@ const en = {
     "hero": {
       "eyebrow": "THE CRESTON HILL JOURNAL",
       "lines": [
-        "Notes from",
-        "the Valley."
+        "Stories from",
+        "the Valley"
       ],
-      "sub": "Land, architecture and the slower rhythm of life in Khao Yai.",
-      "cta": "EXPLORE FEATURED STORIES →",
+      "sub": "Thoughts, inspirations and seasonal moments from The Creston Hill — a life in closer harmony with nature.",
+      "cta": "EXPLORE THE JOURNAL →",
       "alt": "Timber window table overlooking the golden-hour hills of Khao Yai"
     },
     "categories": {

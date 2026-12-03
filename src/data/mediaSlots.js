@@ -416,9 +416,9 @@ export const MEDIA_SLOTS = [
     aspectRatio: "16:9",
     essential: true,
     defaultKind: "image",
-    defaultSrc: "/assets/creston-i-exterior.jpg",
-    defaultFocal: { x: 50, y: 42 },
-    defaultAlt: { en: "The Creston Hill architectural residence in Khao Yai", th: "บ้านอ้างอิงสถาปัตยกรรม เดอะ เครสตัน ฮิลล์" },
+    defaultSrc: "/assets/journal-hero-master.jpg",
+    defaultFocal: { x: 50, y: 50 },
+    defaultAlt: { en: "Timber window table overlooking the golden-hour hills of Khao Yai", th: "โต๊ะไม้ริมหน้าต่างมองออกสู่แนวเขาใหญ่ยามเย็น" },
   },
   {
     id: "journal.art-1.hero",
