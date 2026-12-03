@@ -135,7 +135,7 @@ export default function Footer() {
             <MagneticButton className="mt-9">
               <Link
                 to={to("/enquiry?interest=viewing")}
-                className={`group inline-flex min-h-[54px] items-center justify-center overflow-hidden border border-[#C4AD8A] bg-transparent px-11 py-3.5 font-editorial-sans font-medium text-[#F7F2EA] transition-colors duration-400 hover:bg-[#C4AD8A] hover:text-[#2A201A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C4AD8A] focus-visible:outline-offset-4 ${
+                className={`group inline-flex min-h-[54px] items-center justify-center overflow-hidden border border-[#F7F2EA]/85 bg-[#2A201A]/35 px-11 py-3.5 font-editorial-sans font-medium text-[#F7F2EA] backdrop-blur-[2px] transition-colors duration-400 hover:border-[#F7F2EA] hover:bg-[#F7F2EA] hover:text-[#2A201A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F7F2EA] focus-visible:outline-offset-4 ${
                   isThai ? "text-[16px] tracking-normal md:text-[17px]" : "text-[13px] uppercase tracking-[0.22em] md:text-[13.5px]"
                 }`}
                 data-testid="footer-banner-cta"
