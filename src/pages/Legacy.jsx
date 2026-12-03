@@ -35,13 +35,13 @@ export default function Legacy() {
         { id: "pillar-1", label: "I · ที่ดิน" },
         { id: "pillar-2", label: "II · ข้อกำหนด" },
         { id: "pillar-3", label: "III · AMERICAN CONTEMPORARY" },
-        { id: "architectural-language", label: "IV · ภาษาสถาปัตยกรรม" },
+        { id: "architectural-language", label: "ภาษาสถาปัตยกรรม" },
       ]
     : [
         { id: "pillar-1", label: "I · LAND" },
         { id: "pillar-2", label: "II · GUIDELINES" },
         { id: "pillar-3", label: "III · AMERICAN CONTEMPORARY" },
-        { id: "architectural-language", label: "IV · ARCHITECTURAL LANGUAGE" },
+        { id: "architectural-language", label: "ARCHITECTURAL LANGUAGE" },
       ];
 
   const pillars = isThai

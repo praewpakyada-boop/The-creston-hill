@@ -193,11 +193,11 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
       {/* Architectural Arch Portal with Centered Copy Below when embedded inside Philosophy; Full-Bleed when standalone */}
       {embedded ? (
         <section
-          className="w-full border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] via-[#EFE7DC] to-[#F7F2EA] px-6 py-20 md:py-28"
+          className="w-full border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] via-[#EFE7DC] to-[#F7F2EA] px-4 py-16 sm:px-8 md:py-24"
           data-testid="architectural-language-hero"
         >
-          <div className="container-x mx-auto flex max-w-[1040px] flex-col items-center">
-            {/* Wide Semi-Circular Architectural Arch Portal using the Section's Stone/Timber Detail Photograph */}
+          <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center">
+            {/* Expansive Wide Semi-Circular Architectural Arch Portal */}
             <div
               className="w-full"
               style={{ perspective: "1400px" }}
@@ -205,9 +205,9 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
               onMouseLeave={reset3D}
             >
               <motion.div
-                animate={reduce ? undefined : { rotateX: tilt.rx * 0.65, rotateY: tilt.ry * 0.65 }}
+                animate={reduce ? undefined : { rotateX: tilt.rx * 0.55, rotateY: tilt.ry * 0.55 }}
                 transition={{ type: "spring", stiffness: 120, damping: 18, mass: 0.6 }}
-                className="relative mx-auto aspect-[16/10] w-full max-w-[960px] overflow-hidden rounded-t-[999px] bg-[#2E2520] shadow-[0_38px_90px_-34px_rgba(42,32,26,0.45)] will-change-transform sm:aspect-[16/9]"
+                className="relative mx-auto h-[58svh] w-full overflow-hidden rounded-t-[999px] bg-[#2E2520] shadow-[0_42px_100px_-34px_rgba(42,32,26,0.48)] will-change-transform sm:h-[68svh] lg:h-[78svh]"
                 style={{ transformStyle: "preserve-3d" }}
               >
                 <ParallaxFrame className="h-full w-full" range={6}>
@@ -219,8 +219,8 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
                         ? "รายละเอียดงานหินธรรมชาติ ไม้ชายคา และโคมไฟสีบรอนซ์ ณ เดอะ เครสตัน ฮิลล์"
                         : "Architectural stone masonry, warm timber eaves and bronze lantern at The Creston Hill, Khao Yai"
                     }
-                    fallbackPosition="50% 42%"
-                    sizes="(min-width: 1024px) 960px, 100vw"
+                    fallbackPosition="50% 35%"
+                    sizes="(min-width: 1440px) 1440px, 100vw"
                     className="h-full w-full object-cover [image-rendering:high-quality]"
                   />
                 </ParallaxFrame>
@@ -236,7 +236,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
             </div>
 
             {/* Centered Editorial Statement Directly Beneath the Arch */}
-            <Reveal className="mt-12 flex max-w-[660px] flex-col items-center text-center md:mt-14">
+            <Reveal className="mt-12 flex max-w-[680px] flex-col items-center text-center md:mt-16">
               <div className="flex items-center justify-center gap-3.5">
                 <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
                 <p
@@ -244,7 +244,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
                     isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.24em]"
                   }`}
                 >
-                  {isThai ? "IV · ภาษาสถาปัตยกรรม" : "IV · ARCHITECTURAL LANGUAGE"}
+                  {isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE"}
                 </p>
                 <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
               </div>
