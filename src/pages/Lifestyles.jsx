@@ -192,11 +192,11 @@ export default function Lifestyles() {
       {/* Restored Full-Width Photographic Hero matching EN 10 · Lifestyle & Gallery@1x.png */}
       <FullBleedPhotoHero
         slotId="lifestyles.hero"
-        video="/media/lifestyles-hero.mp4"
-        poster="/assets/estate-lakeside.webp"
-        image="/assets/estate-lakeside.webp"
-        alt={isThai ? "วิถีชีวิตและแกลเลอรี ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Lush Khao Yai valley ridges and lakeside grounds at The Creston Hill"}
-        objectPosition="50% 35%"
+        video="/media/lifestyles-hero.mp4?v=2"
+        poster="/assets/lifestyles-hero-poster.jpg"
+        image="/assets/lifestyles-hero-poster.jpg"
+        alt={isThai ? "โต๊ะอาหาร เตาผิง และบรรยากาศการพักผ่อน ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Private dining room, fireplace and warm floral setting at The Creston Hill, Khao Yai"}
+        objectPosition="50% 50%"
         eyebrow={isThai ? "ไลฟ์สไตล์และแกลเลอรี" : "LIFESTYLE & GALLERY"}
         lines={isThai ? ["วิถีชีวิต", "ที่ร้อยเรียงอย่างลงตัว"] : ["A LIFE", "WELL COMPOSED."]}
         bottomScrollCue={{

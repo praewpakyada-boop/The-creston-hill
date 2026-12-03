@@ -167,14 +167,14 @@ export default function Enquiry() {
                 />
                 <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] shadow-[0_2px_6px_rgba(74,59,52,0.06),0_30px_60px_-28px_rgba(42,32,26,0.45)]">
                   <img
-                    src="/assets/creston-iv-lakeside-master.jpg"
-                    alt={isThai ? "บ้านริมทะเลสาบท่ามกลางทิวเขา ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Lakeside residence beneath the Khao Yai ridges at The Creston Hill"}
+                    src="/assets/creston-iii-staircase.jpg"
+                    alt={isThai ? "โถงบันไดวนไม้วอลนัตและโคมไฟระย้ามองเห็นทิวเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์" : "Curved walnut staircase, bronze chandelier and Khao Yai ridge views at The Creston Hill"}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover"
-                    style={{ objectPosition: "58% 50%" }}
+                    style={{ objectPosition: "50% 45%" }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2A201A]/35 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#2A201A]/25 via-transparent to-transparent" />
                 </div>
               </div>
             </Reveal>
