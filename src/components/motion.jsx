@@ -16,7 +16,7 @@ export const EASE = EDITORIAL_EASE;
 export function Reveal({
   children,
   delay = 0,
-  y = 22,
+  y = 14,
   duration = IMMERSIVE_TOKENS.typeRevealDuration,
   className = "",
   as = "div",
@@ -58,7 +58,7 @@ export function Reveal({
 export function ImageReveal({
   children,
   delay = 0,
-  y = 18,
+  y = 12,
   scale = IMMERSIVE_TOKENS.hoverScale,
   duration = IMMERSIVE_TOKENS.imageRevealDuration,
   priority = false,

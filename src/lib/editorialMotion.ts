@@ -3,23 +3,23 @@
  * Centralised single source of truth aligned with src/styles/tokens.css.
  * GPU-composited transform & opacity only; static fallback under prefers-reduced-motion.
  */
-export const EDITORIAL_EASE: readonly [number, number, number, number] = [0.22, 1, 0.36, 1];
+export const EDITORIAL_EASE: readonly [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export const IMMERSIVE_TOKENS = {
-  curtainDuration: 1.05,        // 1,050 ms (spec: 900–1,200 ms)
-  curtainExitDuration: 0.95,    // 950 ms   (spec: 900–1,200 ms)
-  pageTransitionDuration: 0.5,  // 500 ms   (spec: 400–600 ms)
-  imageRevealDuration: 0.9,     // 900 ms   (spec: 800–1,000 ms)
-  typeRevealDuration: 0.7,      // 700 ms   (spec: 600–800 ms)
-  staggerStep: 0.1,             // 100 ms   (spec: 80–120 ms)
+  curtainDuration: 1.15,        // 1,150 ms — unhurried velvet curtain
+  curtainExitDuration: 1.0,     // 1,000 ms
+  pageTransitionDuration: 0.65, // 650 ms   — graceful cross-dissolve
+  imageRevealDuration: 1.25,    // 1,250 ms — slow architectural unmask
+  typeRevealDuration: 1.05,     // 1,050 ms — weightless editorial glide
+  staggerStep: 0.11,            // 110 ms   — unhurried wave
   hoverScale: 1.035,            // 1.00 -> 1.035 max
   maxParallaxPercent: 4,        // ±4% max displacement
 } as const;
 
 export const EDITORIAL_VIEWPORT = {
   once: true,
-  amount: "some",
-  margin: "0px 0px -48px 0px",
+  amount: 0.08,
+  margin: "0px 0px 40px 0px",
 } as const;
 
 export interface ContentRevealOptions {
@@ -45,23 +45,23 @@ export interface LazyImageFadeOptions {
 }
 
 /**
- * Restrained architectural stagger delay (100 ms step, capped at 360 ms).
+ * Restrained architectural stagger delay (110 ms step, capped at 360 ms).
  */
 export function getStaggerDelay(
   index: number,
   step: number = IMMERSIVE_TOKENS.staggerStep,
-  maxDelay = 0.3,
+  maxDelay = 0.36,
 ): number {
   const safeIndex = Math.max(0, Math.floor(index));
   return Number(Math.min(safeIndex * step, maxDelay).toFixed(3));
 }
 
 /**
- * Typography & editorial content reveal: 22px -> 0 over 700ms with cubic-bezier(0.22, 1, 0.36, 1).
+ * Typography & editorial content reveal: subtle 14px -> 0 glide over 1,050ms with luxury expo-out curve.
  */
 export function getContentRevealProps({
   delay = 0,
-  y = 22,
+  y = 14,
   duration = IMMERSIVE_TOKENS.typeRevealDuration,
   reducedMotion = false,
 }: ContentRevealOptions = {}) {
@@ -87,11 +87,11 @@ export function getContentRevealProps({
 }
 
 /**
- * Architectural image mask reveal: 900ms subtle clip-path unmask + restrained 1.035 -> 1.00 settle.
+ * Architectural image mask reveal: 1,250ms soft veil unmask + gentle 1.035 -> 1.00 settle.
  */
 export function getImageRevealProps({
   delay = 0,
-  y = 18,
+  y = 12,
   scale = IMMERSIVE_TOKENS.hoverScale,
   duration = IMMERSIVE_TOKENS.imageRevealDuration,
   priority = false,
@@ -107,7 +107,7 @@ export function getImageRevealProps({
   }
 
   return {
-    initial: { opacity: 0, y, scale, clipPath: "inset(6% 0% 0% 0%)" },
+    initial: { opacity: 0, y, scale, clipPath: "inset(3% 0% 0% 0%)" },
     whileInView: { opacity: 1, y: 0, scale: 1, clipPath: "inset(0% 0% 0% 0%)" },
     viewport: EDITORIAL_VIEWPORT,
     transition: {

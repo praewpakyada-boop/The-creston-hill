@@ -5,12 +5,12 @@
    ========================================================== */
 
 :root {
-  --ease-immersive: var(--ease-editorial, cubic-bezier(0.22, 1, 0.36, 1));
-  --dur-curtain: var(--duration-curtain, 1050ms);
-  --dur-page-transition: var(--duration-transition, 500ms);
-  --dur-type-reveal: var(--duration-type-reveal, 700ms);
-  --dur-image-reveal: var(--duration-image-reveal, 900ms);
-  --dur-hover: var(--duration-hover, 650ms);
+  --ease-immersive: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-curtain: var(--duration-curtain, 1150ms);
+  --dur-page-transition: 650ms;
+  --dur-type-reveal: 1050ms;
+  --dur-image-reveal: 1250ms;
+  --dur-hover: var(--duration-hover, 750ms);
   --hover-scale-max: var(--hover-scale, 1.035);
 }
 
@@ -41,8 +41,8 @@
 
 @keyframes chTypeEnter {
   from {
-    opacity: 0.65;
-    transform: translate3d(0, 16px, 0);
+    opacity: 0.08;
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
@@ -52,8 +52,8 @@
 
 @keyframes chImageEnter {
   from {
-    opacity: 0.65;
-    transform: translate3d(0, 12px, 0);
+    opacity: 0.12;
+    transform: translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;

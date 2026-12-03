@@ -8,6 +8,7 @@ import { CookieConsentProvider } from "@/context/CookieConsentContext";
 import { MediaProvider } from "@/context/MediaContext";
 import { HeaderToneProvider } from "@/components/HeaderTone";
 import { useImmersiveMotion } from "@/hooks/useImmersiveMotion";
+import { useLuxuryScroll } from "@/hooks/useLuxuryScroll";
 import { VisualEditFloatingBar } from "@/components/media/EditableMedia";
 import { PageTransition, ScrollProgressBar } from "@/components/motion";
 import Header from "@/components/Header";
@@ -78,6 +79,7 @@ function LocaleSite({ lang }) {
   const location = useLocation();
   const mainRef = useRef(null);
   useImmersiveMotion(mainRef, location.pathname);
+  useLuxuryScroll(mainRef, location.pathname);
 
   return (
     <LanguageProvider lang={lang}>
