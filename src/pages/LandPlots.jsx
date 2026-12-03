@@ -321,16 +321,6 @@ export default function LandPlots() {
                     {ed.body}
                   </p>
                 </Reveal>
-
-                <Reveal delay={0.26}>
-                  <a
-                    href="#land-details"
-                    className={`v4-cta-primary mt-8 ${isThai ? "tracking-normal" : "uppercase tracking-[0.15em]"}`}
-                    data-testid="land-explore-cta"
-                  >
-                    <span>{ed.cta}</span>
-                  </a>
-                </Reveal>
               </div>
 
               {/* Bottom 4-Tile Photographic Strip */}
