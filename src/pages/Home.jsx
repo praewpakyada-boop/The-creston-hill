@@ -465,17 +465,17 @@ export default function Home({ preview = false }) {
       <section
         ref={legacyRef}
         id="legacy"
-        className="relative flex min-h-[88svh] snap-start flex-col items-center justify-center overflow-hidden border-y border-[#F7F2EA]/12 bg-[#4A3B34] px-6 py-24 text-center text-[#F7F2EA] md:py-36"
-        data-cursor-theme="dark"
+        className="relative flex min-h-[88svh] snap-start flex-col items-center justify-center overflow-hidden border-y border-[#4A3B34]/15 bg-[#A49386] px-6 py-24 text-center text-[#4A3B34] md:py-36"
+        data-cursor-theme="light"
         data-testid="home-legacy"
       >
         <div className="container-x flex w-full flex-col items-center">
           <Reveal className="max-w-3xl">
-            <p className={`eyebrow !text-[#C4AD8A] ${isThai ? "!tracking-normal" : ""}`}>
+            <p className={`eyebrow !text-[#4A3B34]/80 ${isThai ? "!tracking-normal" : ""}`}>
               {h.legacy.eyebrow}
             </p>
             <h2
-              className={`mt-5 font-display font-light text-[#F7F2EA] ${
+              className={`mt-5 font-display font-light text-[#4A3B34] ${
                 isThai
                   ? "text-[clamp(32px,3.8vw,50px)] leading-[1.35] tracking-normal"
                   : "text-[clamp(38px,4.8vw,64px)] leading-[1.08] tracking-[-0.01em]"
@@ -543,12 +543,12 @@ export default function Home({ preview = false }) {
           </Reveal>
 
           <Reveal delay={0.18} className="mt-12 flex max-w-xl flex-col items-center md:mt-14">
-            <p className="font-editorial-sans text-[15px] leading-[1.8] text-[#F7F2EA]/78">
+            <p className="font-editorial-sans text-[15px] leading-[1.8] text-[#4A3B34]/90">
               {h.legacy.text}
             </p>
             <Link
               to={to("/legacy")}
-              className="link-line mt-8 !text-[#F7F2EA]"
+              className="link-line mt-8 !text-[#4A3B34]"
               data-testid="home-legacy-link"
             >
               <span>{h.legacy.cta}</span>
