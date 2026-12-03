@@ -513,18 +513,18 @@ export default function Home({ preview = false }) {
               >
                 {reduce ? (
                   <img
-                    src="/assets/valley-starry-night.jpg?v=2"
+                    src="/assets/valley-starry-night.jpg?v=3"
                     alt={
                       isThai
                         ? "ท้องฟ้ายามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
                         : "Starry twilight sky and valley lake at The Creston Hill, Khao Yai"
                     }
-                    className="h-full w-full object-cover object-[50%_64%]"
+                    className="h-full w-full object-cover object-[50%_38%]"
                   />
                 ) : (
                   <video
-                    src="/media/valley-starry-night.mp4?v=2"
-                    poster="/assets/valley-starry-night.jpg?v=2"
+                    src="/media/valley-starry-night.mp4?v=3"
+                    poster="/assets/valley-starry-night.jpg?v=3"
                     autoPlay
                     muted
                     loop
@@ -535,7 +535,7 @@ export default function Home({ preview = false }) {
                         ? "ท้องฟ้ายามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
                         : "Starry twilight sky and valley lake at The Creston Hill, Khao Yai"
                     }
-                    className="h-full w-full object-cover object-[50%_64%]"
+                    className="h-full w-full object-cover object-[50%_38%]"
                   />
                 )}
               </motion.div>
