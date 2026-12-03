@@ -338,35 +338,7 @@ export default function Legacy() {
         ))}
       </div>
 
-      {/* Moved Misty Forest Ridgeline Cinema Interlude — Positioned Between Pillar III and Our Role */}
-      <section
-        className="relative w-full overflow-hidden border-y border-[#D8D0C5] bg-[#2E2520]"
-        data-cursor-theme="dark"
-        data-testid="legacy-valley-interlude"
-      >
-        <div className="relative aspect-[16/9] w-full md:max-h-[82svh]">
-          <video
-            src="/media/philosophy-hero.mp4?v=4"
-            poster="/media/philosophy-hero-poster.jpg?v=4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            ref={(el) => {
-              if (el) el.playbackRate = 0.45;
-            }}
-            aria-label={
-              isThai
-                ? "ทิวทัศน์หุบเขาและสายหมอกยามเช้าแห่งเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
-                : "Misty morning light drifting over the Khao Yai forest ridges at The Creston Hill"
-            }
-            className="h-full w-full object-cover object-center !filter-none"
-          />
-        </div>
-      </section>
-
-      {/* Sculpted Project vs. Landowner Responsibility Charter — Positioned Directly Between Interlude and Architectural Language */}
+      {/* Sculpted Project vs. Landowner Responsibility Charter — Positioned Directly After Pillar III */}
       <section
         id="our-role"
         className="relative flex min-h-[85svh] scroll-mt-24 snap-start flex-col justify-center overflow-hidden border-t border-[#D8D0C5] bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28"
@@ -484,6 +456,34 @@ export default function Legacy() {
               </div>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* Moved Misty Forest Ridgeline Cinema Interlude — Positioned Between Our Role and Architectural Language */}
+      <section
+        className="relative w-full overflow-hidden border-y border-[#D8D0C5] bg-[#2E2520]"
+        data-cursor-theme="dark"
+        data-testid="legacy-valley-interlude"
+      >
+        <div className="relative aspect-[16/9] w-full md:max-h-[82svh]">
+          <video
+            src="/media/philosophy-hero.mp4?v=4"
+            poster="/media/philosophy-hero-poster.jpg?v=4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            ref={(el) => {
+              if (el) el.playbackRate = 0.45;
+            }}
+            aria-label={
+              isThai
+                ? "ทิวทัศน์หุบเขาและสายหมอกยามเช้าแห่งเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
+                : "Misty morning light drifting over the Khao Yai forest ridges at The Creston Hill"
+            }
+            className="h-full w-full object-cover object-center !filter-none"
+          />
         </div>
       </section>
 
