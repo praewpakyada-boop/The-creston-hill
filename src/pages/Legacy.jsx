@@ -209,9 +209,9 @@ export default function Legacy() {
       {/* Restored Full-Width Photographic Hero matching TH 02 · ปรัชญา@1x.png */}
       <FullBleedPhotoHero
         slotId="philosophy.hero"
-        video="/media/philosophy-hero.mp4?v=2"
-        poster="/media/philosophy-hero-poster.jpg"
-        image="/media/philosophy-hero-poster.jpg"
+        video="/media/philosophy-hero.mp4?v=3"
+        poster="/media/philosophy-hero-poster.jpg?v=3"
+        image="/media/philosophy-hero-poster.jpg?v=3"
         alt={
           isThai
             ? "ทิวทัศน์มุมสูงหุบเขาและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
