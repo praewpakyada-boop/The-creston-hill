@@ -17,8 +17,8 @@ export default function Enquiry() {
   usePageMeta(c.metaTitle, c.metaDesc, { image: "/assets/enquiry-gate-hero.jpg" });
 
   const foyerAlt = isThai
-    ? "บรรยากาศหุบเขาและสถาปัตยกรรม ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
-    : "Khao Yai valley estate and architecture at The Creston Hill";
+    ? "โถงทางเข้าทรงโดมพร้อมโคมไฟระย้าและบันไดวน ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+    : "Domed rotunda foyer with wrought-iron chandelier and gallery balcony at The Creston Hill";
 
   const details = [
     ...(t.common.phone?.confirmed === true && t.common.phone?.value
@@ -45,11 +45,11 @@ export default function Enquiry() {
       {/* Unified Philosophy Cinema Hero — Bottom-Left Copy + Animated Scroll Cue */}
       <FullBleedPhotoHero
         slotId="enquiry.hero.foyer"
-        video="/media/enquiry-hero.mp4?v=1"
-        poster="/assets/enquiry-gate-hero.jpg"
-        image="/assets/enquiry-gate-hero.jpg"
+        video="/media/enquiry-hero-foyer.mp4?v=1"
+        poster="/assets/enquiry-foyer-poster.jpg"
+        image="/assets/enquiry-foyer-poster.jpg"
         alt={foyerAlt}
-        objectPosition="50% 45%"
+        objectPosition="50% 50%"
         eyebrow={c.hero.eyebrow}
         lines={isThai ? ["ติดต่อและนัดหมาย", "การเข้าชมส่วนตัว"] : ["CONTACT", "THE CRESTON HILL"]}
         headlineTestId="contact-hero"
