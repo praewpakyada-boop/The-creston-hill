@@ -501,15 +501,12 @@ export default function Home({ preview = false }) {
           }}
         />
 
-        {/* Bottom Caption & CTA (Leaves center video completely unobstructed) */}
+        {/* Bottom CTA (Leaves center video completely unobstructed) */}
         <div className="container-x relative z-10 flex w-full justify-center pt-6 pb-12 text-center md:pt-0 md:pb-20">
           <Reveal delay={0.12} className="flex max-w-xl flex-col items-center">
-            <p className="font-editorial-sans text-[15.5px] leading-[1.8] text-[#F7F2EA] drop-shadow-[0_1px_10px_rgba(24,18,14,0.55)]">
-              {h.legacy.text}
-            </p>
             <Link
               to={to("/legacy")}
-              className="link-line mt-6 !text-[#F7F2EA] drop-shadow-[0_1px_8px_rgba(24,18,14,0.45)] after:!bg-[#C4AD8A]"
+              className="link-line !text-[#F7F2EA] drop-shadow-[0_1px_8px_rgba(24,18,14,0.45)] after:!bg-[#C4AD8A]"
               data-testid="home-legacy-link"
             >
               <span>{h.legacy.cta}</span>
