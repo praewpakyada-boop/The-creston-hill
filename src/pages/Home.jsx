@@ -74,8 +74,8 @@ export default function Home({ preview = false }) {
     target: legacyRef,
     offset: ["start end", "end start"],
   });
-  const legacyScale = useTransform(legacyProgress, [0, 1], [1.14, 1.04]);
-  const legacyY = useTransform(legacyProgress, [0, 1], ["-6%", "6%"]);
+  const legacyScale = useTransform(legacyProgress, [0, 1], [1.03, 1]);
+  const legacyY = useTransform(legacyProgress, [0, 1], ["-1%", "1%"]);
 
   const estatePhoto = resolveSlot("home.estate.photograph", lang, {
     kind: "video",
@@ -519,7 +519,7 @@ export default function Home({ preview = false }) {
                         ? "ท้องฟ้ายามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
                         : "Starry twilight sky and valley lake at The Creston Hill, Khao Yai"
                     }
-                    className="h-full w-full object-cover object-[50%_46%]"
+                    className="h-full w-full object-cover object-[50%_64%]"
                   />
                 ) : (
                   <video
@@ -535,7 +535,7 @@ export default function Home({ preview = false }) {
                         ? "ท้องฟ้ายามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
                         : "Starry twilight sky and valley lake at The Creston Hill, Khao Yai"
                     }
-                    className="h-full w-full object-cover object-[50%_46%]"
+                    className="h-full w-full object-cover object-[50%_64%]"
                   />
                 )}
               </motion.div>
