@@ -16,7 +16,7 @@ import {
 } from "@/data/journal";
 
 const JOURNAL_INDEX_HERO = "/assets/journal-hero-master.jpg";
-const JOURNAL_INDEX_VIDEO = "/media/journal-hero-timelapse.mp4?v=1";
+const JOURNAL_INDEX_VIDEO = "/media/journal-hero-timelapse.mp4?v=2";
 
 export default function Journal() {
   const { lang, t, to } = useLanguage();
