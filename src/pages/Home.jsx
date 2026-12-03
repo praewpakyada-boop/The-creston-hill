@@ -14,6 +14,7 @@ import { ImageReveal, Reveal } from "@/components/motion";
 import { DescriptorStrip } from "@/components/restored/RestoredPrimitives";
 import { EditableMediaElement, EmptySlotAdminPlaceholder, VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import { EDITORIAL_EASE, EDITORIAL_VIEWPORT } from "@/lib/editorialMotion";
+import logoMarkMask from "@/assets/brand/logo-mark-espresso.svg";
 
 const MATERIAL_TRIO = [
   {
@@ -406,14 +407,41 @@ export default function Home({ preview = false }) {
         </Reveal>
       </section>
 
-      {/* 02 / MATERIALITY · CRAFTSMANSHIP (ARCHITECTURAL DRAFTING STAGGERED TRIO) */}
+      {/* 02 / MATERIALITY · CRAFTSMANSHIP (ARCHITECTURAL DRAFTING STAGGERED TRIO WITH MOUNTAIN CREST BACKDROP) */}
       <section
         ref={materialRef}
         id="materiality"
-        className="border-t border-[#D8D0C5] bg-[#F7F2EA] pt-20 pb-10 md:pt-28 md:pb-14"
+        className="relative overflow-hidden border-t border-[#D8D0C5] bg-gradient-to-b from-[#F7F2EA] via-[#F2EBE0] to-[#F7F2EA] pt-20 pb-10 md:pt-28 md:pb-14"
         data-testid="home-materiality"
       >
-        <div className="container-x">
+        {/* Sculpted Creston Hill Mountain Crest Architectural Watermark — blends seamlessly behind the 3 plates */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-[4%] z-0 flex justify-center select-none md:top-[6%]"
+        >
+          <div className="relative flex w-full max-w-[1380px] items-center justify-center px-4">
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 68% 58% at 50% 48%, rgba(196,173,138,0.14) 0%, rgba(242,235,224,0.05) 52%, rgba(247,242,234,0) 78%)",
+              }}
+            />
+            <img
+              src={logoMarkMask}
+              alt=""
+              className="relative w-[min(1260px,94vw)] object-contain opacity-[0.06] mix-blend-multiply"
+              style={{
+                WebkitMaskImage:
+                  "linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.95) 58%, rgba(0,0,0,0.18) 100%)",
+                maskImage:
+                  "linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.95) 58%, rgba(0,0,0,0.18) 100%)",
+              }}
+            />
+          </div>
+        </div>
+
+        <div className="container-x relative z-10">
           {/* Centered Editorial Monograph Heading */}
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2
