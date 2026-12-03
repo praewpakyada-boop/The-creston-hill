@@ -451,23 +451,30 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
         })()}
       </section>
 
-      {/* Section 2: Four Principles Iconographic Composition */}
+      {/* Section 2: Four Principles Sculpted Elevation Cards */}
       <section className="container-x pb-24 pt-6 md:pb-32" data-testid="arch-lang-principles">
         <EditorialDividerHeader label={isThai ? "สี่หลักการสำคัญ" : "FOUR PRINCIPLES"} />
 
-        <div className="mt-14 grid grid-cols-1 divide-y divide-[#D8D0C5] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {principles.map((p, idx) => (
             <Reveal
               key={p.icon}
-              delay={idx * 0.05}
-              className="flex flex-col items-center px-6 py-8 text-center lg:py-4"
+              delay={idx * 0.06}
+              className="group relative flex flex-col items-center border border-[#D8D0C5] bg-gradient-to-b from-[#FAF6EF] to-[#F3ECE2] px-6 py-9 text-center shadow-[0_18px_48px_-34px_rgba(74,59,52,0.22)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_28px_64px_-34px_rgba(74,59,52,0.28)]"
             >
+              <span className="mb-4 font-display text-[13px] font-light tracking-[0.2em] text-[#A49386] tabular-nums">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
               <PrincipleIcon type={p.icon} />
+              <span
+                aria-hidden="true"
+                className="mt-5 block h-px w-8 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-14"
+              />
               <h2
-                className={`mt-6 whitespace-pre-line font-display font-light text-[#4A3B34] ${
+                className={`mt-5 whitespace-pre-line font-display font-light text-[#4A3B34] ${
                   isThai
-                    ? "text-[24px] leading-[1.35] tracking-normal"
-                    : "text-[26px] italic leading-[1.22]"
+                    ? "text-[23px] leading-[1.35] tracking-normal"
+                    : "text-[25px] italic leading-[1.22]"
                 }`}
               >
                 {p.title}

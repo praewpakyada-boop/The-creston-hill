@@ -62,17 +62,42 @@ export default function Enquiry() {
         testid="enquiry-hero"
       />
 
-      {/* Velaa-Inspired Two-Column Contact & Underline-Only Form */}
-      <section id="contact-enquiry" className="scroll-mt-12 bg-[#F7F2EA] py-20 md:py-28 lg:py-32" data-testid="contact-enquiry" data-motion-exclude="true">
-        <div className="container-x">
-          <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-20">
+      {/* Sculpted Private Advisory Contact & Double-Framed Enquiry Form — Estate Crest Drafting Motif */}
+      <section
+        id="contact-enquiry"
+        className="relative scroll-mt-12 overflow-hidden bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28 lg:py-32"
+        data-testid="contact-enquiry"
+        data-motion-exclude="true"
+      >
+        {/* Enquiry Signature Motif: Private Correspondence Architectural Frame & Seal Curves */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 780"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.42]"
+        >
+          <rect x="64" y="48" width="1312" height="684" stroke="#D8D0C5" strokeWidth="0.75" />
+          <rect x="84" y="68" width="1272" height="644" stroke="#C4AD8A" strokeWidth="0.65" strokeDasharray="4 8" />
+          <circle cx="240" cy="610" r="180" stroke="#D8D0C5" strokeWidth="0.7" />
+          <circle cx="240" cy="610" r="120" stroke="#C4AD8A" strokeWidth="0.65" strokeDasharray="3 6" />
+        </svg>
+
+        <div className="container-x relative">
+          <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-16">
             {/* Left Column: Get in touch + Direct Contact */}
             <Reveal className="text-left lg:col-span-5" data-testid="contact-details-column">
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+                <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
+                  {isThai ? "สำนักงานที่ปรึกษาส่วนตัว" : "PRIVATE ADVISORY"}
+                </p>
+              </div>
               <h2
-                className={`font-display font-light text-[#4A3B34] ${
+                className={`mt-4 font-display font-light text-[#4A3B34] ${
                   isThai
                     ? "text-[clamp(30px,3.2vw,42px)] leading-[1.35] tracking-normal"
-                    : "text-[clamp(38px,4.2vw,58px)] leading-[1.06]"
+                    : "text-[clamp(38px,4.2vw,56px)] leading-[1.06]"
                 }`}
               >
                 {isThai ? "พูดคุยกับทีมโครงการ" : "Get in touch"}
@@ -81,17 +106,18 @@ export default function Enquiry() {
                 {c.form.lead}
               </p>
 
-              <dl className="mt-12 space-y-8 border-t border-[#D8D0C5] pt-10">
+              <dl className="mt-10 divide-y divide-[#D8D0C5] border-y border-[#D8D0C5]">
                 {details.map((d) => (
-                  <div key={d.label} className="text-left" data-testid={d.testid}>
+                  <div key={d.label} className="group py-5 text-left" data-testid={d.testid}>
                     <dt
-                      className={`font-editorial-sans text-[12px] font-medium text-[#625D58] ${
+                      className={`flex items-center gap-2.5 font-editorial-sans text-[12px] font-medium text-[#625D58] ${
                         isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"
                       }`}
                     >
-                      {d.label}
+                      <span aria-hidden="true" className="block h-px w-3 bg-[#C4AD8A] transition-all duration-300 group-hover:w-5" />
+                      <span>{d.label}</span>
                     </dt>
-                    <dd className="mt-2 font-editorial-sans text-[15.5px] leading-relaxed text-[#4A3B34]">
+                    <dd className="mt-2 pl-5.5 font-editorial-sans text-[15.5px] leading-relaxed text-[#4A3B34]">
                       {d.href ? (
                         <a
                           href={d.href}
@@ -110,48 +136,63 @@ export default function Enquiry() {
               </dl>
             </Reveal>
 
-            {/* Right Column: We are here for you + Thin Underline-Only EnquiryForm */}
+            {/* Right Column: Double-Framed Sculpted Private Advisory Form Card */}
             <Reveal delay={0.08} className="text-left lg:col-span-7">
-              <h2
-                className={`font-display font-light text-[#4A3B34] ${
-                  isThai
-                    ? "text-[clamp(30px,3.2vw,42px)] leading-[1.35] tracking-normal"
-                    : "text-[clamp(38px,4.2vw,58px)] leading-[1.06]"
-                }`}
-              >
-                {isThai ? "ฝากข้อความเพื่อให้นัดหมาย" : "We are here for you"}
-              </h2>
-              <div className="mt-10">
-                <EnquiryForm initialInterest={initialInterest} />
+              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2.5 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
+                <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA]/92 p-7 sm:p-10">
+                  <div className="flex items-center gap-2.5">
+                    <span aria-hidden="true" className="block h-px w-5 bg-[#C4AD8A]" />
+                    <p
+                      className={`font-editorial-sans text-[#625D58] ${
+                        isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.22em]"
+                      }`}
+                    >
+                      {isThai ? "แบบฟอร์มนัดหมายเข้าชม" : "APPOINTMENT REQUEST"}
+                    </p>
+                  </div>
+                  <h2
+                    className={`mt-4 font-display font-light text-[#4A3B34] ${
+                      isThai
+                        ? "text-[clamp(28px,3vw,38px)] leading-[1.35] tracking-normal"
+                        : "text-[clamp(34px,3.6vw,48px)] leading-[1.08]"
+                    }`}
+                  >
+                    {isThai ? "ฝากข้อความเพื่อให้นัดหมาย" : "We are here for you"}
+                  </h2>
+                  <div className="mt-8">
+                    <EnquiryForm initialInterest={initialInterest} />
+                  </div>
+                </div>
               </div>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Visit Pillars: I · II · III */}
-      <section className="border-t border-[#D8D0C5] bg-[#EFE7DC]" data-testid="enquiry-pillars">
+      {/* Visit Pillars: I · II · III — Sculpted Hover-Lift Cards */}
+      <section className="border-t border-[#D8D0C5] bg-[#EFE7DC] py-16 md:py-24" data-testid="enquiry-pillars">
         <div className="container-x">
-          <div className="grid grid-cols-1 md:grid-cols-3 md:gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {c.pillars.map((pillar, i) => (
-              <div
+              <Reveal
                 key={pillar.title}
-                className={`flex h-full flex-col py-12 text-left md:py-16 ${
-                  i > 0
-                    ? "border-t border-[#D8D0C5] md:border-l md:border-t-0 md:pl-10"
-                    : ""
-                } ${i < c.pillars.length - 1 ? "md:pr-10" : ""}`}
+                delay={i * 0.06}
+                className="group flex h-full flex-col border border-[#D8D0C5] bg-gradient-to-b from-[#FAF6EF] to-[#F3ECE2] p-7 text-left shadow-[0_18px_48px_-34px_rgba(74,59,52,0.22)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_28px_64px_-34px_rgba(74,59,52,0.28)] sm:p-8"
               >
-                <p className="font-display text-[22px] font-light leading-none text-[#625D58]">
+                <p className="font-display text-[32px] font-light leading-none text-[#C4AD8A] transition-colors duration-400 group-hover:text-[#4A3B34]">
                   {pillar.numeral}
                 </p>
-                <h2 className="mt-4 font-display text-[26px] font-normal leading-[1.2] text-[#4A3B34]">
+                <span
+                  aria-hidden="true"
+                  className="mt-4 block h-px w-8 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-14"
+                />
+                <h2 className="mt-5 font-display text-[25px] font-normal leading-[1.2] text-[#4A3B34]">
                   {pillar.title}
                 </h2>
-                <p className="mt-3 max-w-[36ch] font-editorial-sans text-[15px] leading-[1.7] text-[#625D58]">
+                <p className="mt-3 max-w-[36ch] font-editorial-sans text-[14.5px] leading-[1.72] text-[#625D58]">
                   {pillar.text}
                 </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

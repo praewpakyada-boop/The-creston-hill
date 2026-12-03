@@ -88,7 +88,7 @@ export function ImageReveal({
 
   return (
     <Tag
-      className={`overflow-hidden ${className}`}
+      className={`relative overflow-hidden ${className}`}
       data-motion-reveal="image"
       initial={motionProps.initial}
       whileInView={motionProps.whileInView}
@@ -97,13 +97,22 @@ export function ImageReveal({
       {...rest}
     >
       <motion.div
-        className="h-full w-full will-change-transform"
+        className="relative h-full w-full will-change-transform"
         initial={{ scale }}
         whileInView={{ scale: 1 }}
         viewport={EDITORIAL_VIEWPORT}
         transition={{ duration, ease: EDITORIAL_EASE, delay }}
       >
         {children}
+        {/* Subtle unified Khao Yai golden-hour 3D architectural render light glaze */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(155deg, rgba(255,246,230,0.08) 0%, rgba(255,246,230,0) 44%, rgba(42,32,26,0.11) 100%)",
+          }}
+        />
       </motion.div>
     </Tag>
   );

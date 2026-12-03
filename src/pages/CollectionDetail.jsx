@@ -152,70 +152,76 @@ export default function ResidenceDetail() {
             )}
           </Reveal>
 
-          {/* Right Column: Large Numerical Specifications + Two-Column Fine-Lined Spec Lists */}
+          {/* Right Column: Double-Framed Sculpted Architectural Specification Ledger */}
           <Reveal delay={0.08} className="text-left lg:col-span-7">
-            {/* Large Numerical Specifications Bar */}
-            <dl
-              className="grid grid-cols-1 gap-8 border-y border-[#D8D0C5] py-8 sm:grid-cols-3"
-              data-testid="residence-key-metrics"
-            >
-              <div>
-                <dd className="font-display text-[36px] font-light leading-[1.08] text-[#4A3B34] tabular-nums">
-                  {residence.area}
-                </dd>
-                <dt
-                  className={`mt-2.5 font-editorial-sans text-[#625D58] ${
-                    isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.2em]"
-                  }`}
+            <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
+              <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 sm:p-9">
+                {/* Large Numerical Specifications Bar */}
+                <dl
+                  className="grid grid-cols-1 gap-8 border-b border-[#D8D0C5] pb-8 sm:grid-cols-3"
+                  data-testid="residence-key-metrics"
                 >
-                  {isThai ? "ตร.ม. · พื้นที่ใช้สอยอ้างอิง" : "SQ M · REFERENCE HOME AREA"}
-                </dt>
-              </div>
-              <div>
-                <dd className="font-display text-[36px] font-light leading-[1.08] text-[#4A3B34]">
-                  {storeysLabel}
-                </dd>
-                <dt
-                  className={`mt-2.5 font-editorial-sans text-[#625D58] ${
-                    isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.2em]"
-                  }`}
-                >
-                  {isThai ? "จำนวนชั้น" : "STOREYS"}
-                </dt>
-              </div>
-              <div>
-                <dd className="font-display text-[36px] font-light leading-[1.08] text-[#4A3B34] tabular-nums">
-                  {residence.garage}
-                </dd>
-                <dt
-                  className={`mt-2.5 font-editorial-sans text-[#625D58] ${
-                    isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.2em]"
-                  }`}
-                >
-                  {isThai ? "โรงจอดรถ + ที่จอดรถ" : "GARAGE + PARKING"}
-                </dt>
-              </div>
-            </dl>
+                  <div>
+                    <dd className="font-display text-[38px] font-light leading-[1.06] text-[#4A3B34] tabular-nums">
+                      {residence.area}
+                    </dd>
+                    <dt
+                      className={`mt-2.5 font-editorial-sans text-[#625D58] ${
+                        isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.2em]"
+                      }`}
+                    >
+                      {isThai ? "ตร.ม. · พื้นที่ใช้สอยอ้างอิง" : "SQ M · REFERENCE HOME AREA"}
+                    </dt>
+                  </div>
+                  <div>
+                    <dd className="font-display text-[38px] font-light leading-[1.06] text-[#4A3B34]">
+                      {storeysLabel}
+                    </dd>
+                    <dt
+                      className={`mt-2.5 font-editorial-sans text-[#625D58] ${
+                        isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.2em]"
+                      }`}
+                    >
+                      {isThai ? "จำนวนชั้น" : "STOREYS"}
+                    </dt>
+                  </div>
+                  <div>
+                    <dd className="font-display text-[38px] font-light leading-[1.06] text-[#4A3B34] tabular-nums">
+                      {residence.garage}
+                    </dd>
+                    <dt
+                      className={`mt-2.5 font-editorial-sans text-[#625D58] ${
+                        isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.2em]"
+                      }`}
+                    >
+                      {isThai ? "โรงจอดรถ + ที่จอดรถ" : "GARAGE + PARKING"}
+                    </dt>
+                  </div>
+                </dl>
 
-            {/* Two-Column Fine-Lined Specification List */}
-            {features.length > 0 && (
-              <div className="mt-4 grid grid-cols-1 gap-x-10 sm:grid-cols-2" data-testid="residence-specs-list">
-                <ul className="divide-y divide-[#D8D0C5] border-b border-[#D8D0C5]">
-                  {leftFeatures.map((feat) => (
-                    <li key={feat} className="py-3.5 font-editorial-sans text-[14px] text-[#4A3B34]/90">
-                      {feat}
-                    </li>
-                  ))}
-                </ul>
-                <ul className="divide-y divide-[#D8D0C5] border-b border-[#D8D0C5]">
-                  {rightFeatures.map((feat) => (
-                    <li key={feat} className="py-3.5 font-editorial-sans text-[14px] text-[#4A3B34]/90">
-                      {feat}
-                    </li>
-                  ))}
-                </ul>
+                {/* Two-Column Fine-Lined Specification List */}
+                {features.length > 0 && (
+                  <div className="mt-4 grid grid-cols-1 gap-x-10 sm:grid-cols-2" data-testid="residence-specs-list">
+                    <ul className="divide-y divide-[#D8D0C5]/80">
+                      {leftFeatures.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2.5 py-3.5 font-editorial-sans text-[14px] text-[#4A3B34]/90">
+                          <span aria-hidden="true" className="mt-2.5 block h-px w-2.5 shrink-0 bg-[#C4AD8A]" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <ul className="divide-y divide-[#D8D0C5]/80 border-t border-[#D8D0C5]/80 sm:border-t-0">
+                      {rightFeatures.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2.5 py-3.5 font-editorial-sans text-[14px] text-[#4A3B34]/90">
+                          <span aria-hidden="true" className="mt-2.5 block h-px w-2.5 shrink-0 bg-[#C4AD8A]" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
-            )}
+            </div>
           </Reveal>
         </div>
       </section>

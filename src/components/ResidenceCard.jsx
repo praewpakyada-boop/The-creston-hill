@@ -52,7 +52,7 @@ export default function ResidenceCard({
 
   return (
     <article
-      className="flex flex-col border-t border-[#E2D8CC] pt-5 text-left transition-transform duration-300 ease-estate hover:-translate-y-1"
+      className="group flex flex-col border border-[#D8D0C5] bg-gradient-to-b from-[#FAF6EF] to-[#F3ECE2] p-4 text-left shadow-[0_24px_60px_-38px_rgba(74,59,52,0.22)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_32px_72px_-36px_rgba(74,59,52,0.3)] sm:p-5"
       data-testid={`residence-card-${residence.key}`}
     >
       <Link

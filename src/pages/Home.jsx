@@ -14,7 +14,6 @@ import { ImageReveal, Reveal } from "@/components/motion";
 import { DescriptorStrip } from "@/components/restored/RestoredPrimitives";
 import { EditableMediaElement, EmptySlotAdminPlaceholder, VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import { EDITORIAL_EASE, EDITORIAL_VIEWPORT } from "@/lib/editorialMotion";
-import logoMarkMask from "@/assets/brand/logo-mark-espresso.svg";
 
 const MATERIAL_TRIO = [
   {
@@ -168,143 +167,186 @@ export default function Home({ preview = false }) {
         ) : null}
       </section>
 
-      {/* 01 / THE LAND — STILL / FORM × Velaa Asymmetric Editorial Split */}
-      <section id="vision" className="container-x scroll-mt-24 snap-start py-24 md:py-36" data-testid="home-intro">
-        <div className="grid items-start gap-14 text-left lg:grid-cols-12 lg:gap-20">
-          <Reveal className="lg:col-span-7">
-            <p className={`eyebrow ${isThai ? "!tracking-normal" : ""}`}>
-              {isThai ? "01 · ที่ดินและการออกแบบ" : "01 · THE LAND"}
-            </p>
-            <h2
-              className={`mt-6 font-display font-light text-[#4A3B34] ${
-                isThai
-                  ? "text-[clamp(32px,3.8vw,50px)] leading-[1.35] tracking-normal"
-                  : "text-[clamp(40px,4.8vw,68px)] leading-[1.04] tracking-[-0.012em]"
-              }`}
-            >
-              {isThai ? (
-                <>ที่ดินสำหรับ<br />บ้านที่อยากสร้าง</>
-              ) : (
-                <>
-                  The Land. <em className="italic">Your Home.</em>
-                </>
-              )}
-            </h2>
-            <motion.span
-              aria-hidden="true"
-              initial={reduce ? false : { scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={EDITORIAL_VIEWPORT}
-              transition={reduce ? { duration: 0 } : { duration: 0.95, ease: EDITORIAL_EASE, delay: 0.12 }}
-              className="mt-8 block h-px w-16 origin-left bg-[#C4AD8A]"
-            />
-            <p className="lead mt-8 max-w-xl !leading-[1.88] text-[#625D58]">
-              {isThai
-                ? "ทำความรู้จักพื้นที่ มุมมอง และบรรยากาศรอบโครงการ ก่อนวางแผนสร้างบ้านในเขาใหญ่ ที่ดินแต่ละแปลงวางผังตามแนวเนินเขาภายใต้กรอบสถาปัตยกรรมอเมริกัน คอนเทมโพรารีที่กลมกลืนกัน"
-                : "Explore the setting, elevation and valley views before planning your own home in Khao Yai. Private land plots guided by one cohesive American Contemporary language."}
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-8">
-              <Link
-                to={to("/collections/land")}
-                className="link-line inline-flex items-center gap-2"
-                data-testid="home-vision-legacy-link"
-              >
-                <span>{isThai ? "ดูรายละเอียดที่ดิน →" : "DISCOVER THE LAND →"}</span>
-              </Link>
-              <Link
-                to={to("/masterplan")}
-                className="link-line inline-flex items-center gap-2"
-              >
-                <span>{isThai ? "ดูผังแม่บทโครงการ →" : "VIEW THE MASTERPLAN →"}</span>
-              </Link>
-            </div>
-          </Reveal>
+      {/* 01 / THE LAND — Sculpted Valley Horizon Backdrop & Double-Framed Estate Directory */}
+      <section
+        id="vision"
+        className="relative scroll-mt-24 snap-start overflow-hidden border-b border-[#D8D0C5]/80 bg-gradient-to-b from-[#F7F2EA] via-[#F4EDE3] to-[#F7F2EA] py-24 md:py-36"
+        data-testid="home-intro"
+      >
+        {/* Home Signature Motif: Layered Khao Yai Ridgeline & Horizon Drafting Hairlines */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 620"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.42]"
+        >
+          <path
+            d="M-60 470 Q 220 340, 480 410 T 1020 330 T 1500 390"
+            stroke="#C4AD8A"
+            strokeWidth="0.9"
+          />
+          <path
+            d="M-60 515 Q 260 390, 540 455 T 1060 375 T 1500 435"
+            stroke="#D8D0C5"
+            strokeWidth="0.8"
+          />
+          <path
+            d="M-60 560 Q 300 440, 600 495 T 1100 420 T 1500 480"
+            stroke="#D8D0C5"
+            strokeWidth="0.7"
+            strokeDasharray="4 7"
+          />
+          <line x1="940" y1="40" x2="940" y2="580" stroke="#D8D0C5" strokeWidth="0.6" strokeDasharray="3 8" />
+        </svg>
 
-          {/* Right Vertical-Hairline Estate Directory — Awwwards Interactive Hover-Preview Index */}
-          <Reveal delay={0.08} className="relative lg:col-span-4 lg:col-start-9 lg:border-l lg:border-[#D8D0C5] lg:pl-10">
-            <p
-              className={`font-editorial-sans font-medium text-[#625D58] ${
-                isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.26em]"
-              }`}
-            >
-              {isThai ? "เดอะ เครสตัน ฮิลล์ · สารบัญโครงการ" : "THE CRESTON HILL · INDEX"}
-            </p>
-            <ul
-              className="mt-6 divide-y divide-[#D8D0C5] border-y border-[#D8D0C5]"
-              onMouseLeave={() => setHoveredIndexItem(null)}
-            >
-              {[
-                { label: isThai ? "แนวคิดและปรัชญา" : "PHILOSOPHY", path: "/legacy", img: "/assets/estate-lakeside.webp" },
-                { label: isThai ? "ผังแม่บทโครงการ" : "MASTERPLAN", path: "/masterplan", img: "/assets/project-aerial.webp" },
-                { label: isThai ? "ที่ดินในหุบเขา" : "LAND COLLECTION", path: "/collections/land", img: "/assets/estate-valley-sunset.jpg" },
-                { label: isThai ? "แบบอ้างอิง Creston I–IV" : "CRESTON I–IV", path: "/collections", img: "/assets/creston-i-exterior.jpg" },
-                { label: isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE", path: "/legacy#architectural-language", img: "/assets/creston-iv-pergola.webp" },
-                { label: isThai ? "ทำเลและการเดินทาง" : "LOCATION", path: "/location", img: "/assets/estate-lake.webp" },
-                { label: isThai ? "สอบถามข้อมูล" : "ENQUIRE", path: "/enquiry?interest=viewing", img: "/assets/enquiry-gate-hero.jpg" },
-              ].map((item, idx) => (
-                <li
-                  key={item.path}
-                  onMouseEnter={() => setHoveredIndexItem({ ...item, num: String(idx + 1).padStart(2, "0") })}
+        <div className="container-x relative">
+          <div className="grid items-center gap-14 text-left lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-6">
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+                <p className={`eyebrow ${isThai ? "!tracking-normal" : ""}`}>
+                  {isThai ? "01 · ที่ดินและการออกแบบ" : "01 · THE LAND"}
+                </p>
+              </div>
+              <h2
+                className={`mt-6 font-display font-light text-[#4A3B34] ${
+                  isThai
+                    ? "text-[clamp(32px,3.8vw,50px)] leading-[1.35] tracking-normal"
+                    : "text-[clamp(40px,4.8vw,68px)] leading-[1.04] tracking-[-0.012em]"
+                }`}
+              >
+                {isThai ? (
+                  <>ที่ดินสำหรับ<br />บ้านที่อยากสร้าง</>
+                ) : (
+                  <>
+                    The Land. <em className="italic">Your Home.</em>
+                  </>
+                )}
+              </h2>
+              <motion.span
+                aria-hidden="true"
+                initial={reduce ? false : { scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={EDITORIAL_VIEWPORT}
+                transition={reduce ? { duration: 0 } : { duration: 0.95, ease: EDITORIAL_EASE, delay: 0.12 }}
+                className="mt-8 block h-px w-16 origin-left bg-[#C4AD8A]"
+              />
+              <p className="lead mt-8 max-w-xl !leading-[1.88] text-[#625D58]">
+                {isThai
+                  ? "ทำความรู้จักพื้นที่ มุมมอง และบรรยากาศรอบโครงการ ก่อนวางแผนสร้างบ้านในเขาใหญ่ ที่ดินแต่ละแปลงวางผังตามแนวเนินเขาภายใต้กรอบสถาปัตยกรรมอเมริกัน คอนเทมโพรารีที่กลมกลืนกัน"
+                  : "Explore the setting, elevation and valley views before planning your own home in Khao Yai. Private land plots guided by one cohesive American Contemporary language."}
+              </p>
+              <div className="mt-10 flex flex-wrap items-center gap-8">
+                <Link
+                  to={to("/collections/land")}
+                  className="link-line inline-flex items-center gap-2"
+                  data-testid="home-vision-legacy-link"
                 >
-                  <Link
-                    to={to(item.path)}
-                    onFocus={() => setHoveredIndexItem({ ...item, num: String(idx + 1).padStart(2, "0") })}
-                    className={`group relative flex items-center justify-between gap-4 py-3.5 font-editorial-sans font-medium text-[#4A3B34] transition-colors duration-200 hover:text-[#5D4B43] ${
-                      isThai ? "text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
-                    }`}
-                  >
-                    <span className="inline-flex items-baseline gap-3.5">
-                      <span className="font-display text-[13px] font-light tracking-[0.1em] text-[#A49386] transition-colors duration-200 group-hover:text-[#4A3B34]">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <span className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
-                        {item.label}
-                      </span>
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="text-[#81736A] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5 group-hover:text-[#4A3B34]"
+                  <span>{isThai ? "ดูรายละเอียดที่ดิน →" : "DISCOVER THE LAND →"}</span>
+                </Link>
+                <Link
+                  to={to("/masterplan")}
+                  className="link-line inline-flex items-center gap-2"
+                >
+                  <span>{isThai ? "ดูผังแม่บทโครงการ →" : "VIEW THE MASTERPLAN →"}</span>
+                </Link>
+              </div>
+            </Reveal>
+
+            {/* Right Double-Framed Sculpted Estate Directory — Interactive Hover-Preview Index */}
+            <Reveal delay={0.08} className="relative lg:col-span-5 lg:col-start-8">
+              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
+                <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 backdrop-blur-xs sm:p-9">
+                  <div className="flex items-center gap-2.5">
+                    <span aria-hidden="true" className="block h-px w-5 bg-[#C4AD8A]" />
+                    <p
+                      className={`font-editorial-sans font-medium text-[#625D58] ${
+                        isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.26em]"
+                      }`}
                     >
-                      →
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-[#C4AD8A] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            {/* Awwwards Floating Preview Plate — appears calmly to the left of the Index on hover */}
-            <AnimatePresence>
-              {hoveredIndexItem && !reduce && (
-                <motion.div
-                  key={hoveredIndexItem.path}
-                  aria-hidden="true"
-                  initial={{ opacity: 0, y: 8, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                  transition={{ duration: 0.36, ease: EDITORIAL_EASE }}
-                  className="pointer-events-none absolute -left-[248px] top-10 z-20 hidden w-[224px] border border-[#D8D0C5] bg-[#F7F2EA] p-1.5 shadow-[0_24px_48px_-18px_rgba(74,59,52,0.22)] lg:block"
-                >
-                  <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#EFE7DC]">
-                    <img
-                      src={hoveredIndexItem.img}
-                      alt=""
-                      className="h-full w-full object-cover"
-                    />
-                    <span className="absolute left-2 top-2 border border-[#F7F2EA]/35 bg-[#4A3B34]/70 px-1.5 py-0.5 font-editorial-sans text-[9px] tracking-[0.18em] text-[#F7F2EA]">
-                      {hoveredIndexItem.num}
-                    </span>
+                      {isThai ? "เดอะ เครสตัน ฮิลล์ · สารบัญโครงการ" : "THE CRESTON HILL · INDEX"}
+                    </p>
                   </div>
-                  <p className="mt-1.5 truncate px-1 font-editorial-sans text-[9.5px] uppercase tracking-[0.16em] text-[#625D58]">
-                    {hoveredIndexItem.label}
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </Reveal>
+                  <ul
+                    className="mt-6 divide-y divide-[#D8D0C5] border-y border-[#D8D0C5]"
+                    onMouseLeave={() => setHoveredIndexItem(null)}
+                  >
+                    {[
+                      { label: isThai ? "แนวคิดและปรัชญา" : "PHILOSOPHY", path: "/legacy", img: "/assets/estate-lakeside.webp" },
+                      { label: isThai ? "ผังแม่บทโครงการ" : "MASTERPLAN", path: "/masterplan", img: "/assets/project-aerial.webp" },
+                      { label: isThai ? "ที่ดินในหุบเขา" : "LAND COLLECTION", path: "/collections/land", img: "/assets/estate-valley-sunset.jpg" },
+                      { label: isThai ? "แบบอ้างอิง Creston I–IV" : "CRESTON I–IV", path: "/collections", img: "/assets/creston-i-exterior.jpg" },
+                      { label: isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE", path: "/legacy#architectural-language", img: "/assets/creston-iv-pergola.webp" },
+                      { label: isThai ? "ทำเลและการเดินทาง" : "LOCATION", path: "/location", img: "/assets/estate-lake.webp" },
+                      { label: isThai ? "สอบถามข้อมูล" : "ENQUIRE", path: "/enquiry?interest=viewing", img: "/assets/enquiry-gate-hero.jpg" },
+                    ].map((item, idx) => (
+                      <li
+                        key={item.path}
+                        onMouseEnter={() => setHoveredIndexItem({ ...item, num: String(idx + 1).padStart(2, "0") })}
+                      >
+                        <Link
+                          to={to(item.path)}
+                          onFocus={() => setHoveredIndexItem({ ...item, num: String(idx + 1).padStart(2, "0") })}
+                          className={`group relative flex items-center justify-between gap-4 py-3.5 font-editorial-sans font-medium text-[#4A3B34] transition-colors duration-200 hover:text-[#5D4B43] ${
+                            isThai ? "text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
+                          }`}
+                        >
+                          <span className="inline-flex items-baseline gap-3.5">
+                            <span className="font-display text-[13px] font-light tracking-[0.1em] text-[#A49386] transition-colors duration-200 group-hover:text-[#4A3B34]">
+                              {String(idx + 1).padStart(2, "0")}
+                            </span>
+                            <span className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
+                              {item.label}
+                            </span>
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="text-[#81736A] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5 group-hover:text-[#4A3B34]"
+                          >
+                            →
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-[#C4AD8A] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+                          />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Awwwards Floating Preview Plate — appears calmly to the left of the Index on hover */}
+              <AnimatePresence>
+                {hoveredIndexItem && !reduce && (
+                  <motion.div
+                    key={hoveredIndexItem.path}
+                    aria-hidden="true"
+                    initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                    transition={{ duration: 0.36, ease: EDITORIAL_EASE }}
+                    className="pointer-events-none absolute -left-[248px] top-10 z-20 hidden w-[224px] border border-[#D8D0C5] bg-[#F7F2EA] p-1.5 shadow-[0_24px_48px_-18px_rgba(74,59,52,0.22)] lg:block"
+                  >
+                    <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#EFE7DC]">
+                      <img
+                        src={hoveredIndexItem.img}
+                        alt=""
+                        className="h-full w-full object-cover"
+                      />
+                      <span className="absolute left-2 top-2 border border-[#F7F2EA]/35 bg-[#4A3B34]/70 px-1.5 py-0.5 font-editorial-sans text-[9px] tracking-[0.18em] text-[#F7F2EA]">
+                        {hoveredIndexItem.num}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 truncate px-1 font-editorial-sans text-[9.5px] uppercase tracking-[0.16em] text-[#625D58]">
+                      {hoveredIndexItem.label}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -508,11 +550,11 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-      {/* STARRY NIGHTS — SCULPTURAL MOUNTAIN LOGO MASK WITH LUXURY TWINKLING STARLIGHT FILM */}
+      {/* THE WIDER VALLEY — WIDE 16:9 FRAMED CINEMA WATERFALL PLATE WITH SOFT MIST BLEND */}
       <section
         ref={legacyRef}
         id="legacy"
-        className="relative flex min-h-[88svh] snap-start flex-col items-center justify-center overflow-hidden px-6 py-24 text-center text-[#4A3B34] md:py-32"
+        className="relative flex min-h-[90svh] snap-start flex-col items-center justify-center overflow-hidden px-6 py-24 text-center text-[#4A3B34] md:py-32"
         style={{
           background:
             "linear-gradient(180deg, #F7F2EA 0%, #EFE7DC 10%, #C8B9AC 24%, #A49386 38%, #A49386 64%, #C8B9AC 78%, #EFE7DC 91%, #F7F2EA 100%)",
@@ -522,59 +564,51 @@ export default function Home({ preview = false }) {
       >
         <div className="container-x flex w-full flex-col items-center">
           <Reveal className="max-w-3xl">
-            <p className={`eyebrow !text-[#4A3B34]/80 ${isThai ? "!tracking-normal" : ""}`}>
+            <p className={`eyebrow !text-[#4A3B34]/85 ${isThai ? "!tracking-normal" : ""}`}>
               {h.legacy.eyebrow}
             </p>
           </Reveal>
 
-          {/* Sculptural Creston Hill Mountain & Lake Vector Silhouette filled with Luxury Starry Nights Twinkle Film */}
-          <Reveal delay={0.12} className="mt-10 w-full max-w-[1140px] md:mt-14">
+          {/* Clean Wide 16:9 Architectural Framed Waterfall Cinema Plate (100% Clear & Uncropped) */}
+          <Reveal delay={0.12} className="mt-10 w-full max-w-[1160px] md:mt-12">
             <div
-              className="relative mx-auto aspect-[119/28] w-full overflow-hidden"
-              style={{
-                WebkitMaskImage: `url(${logoMarkMask})`,
-                maskImage: `url(${logoMarkMask})`,
-                WebkitMaskSize: "contain",
-                maskSize: "contain",
-                WebkitMaskRepeat: "no-repeat",
-                maskRepeat: "no-repeat",
-                WebkitMaskPosition: "center",
-                maskPosition: "center",
-              }}
+              className="border border-[#4A3B34]/18 bg-[#F7F2EA]/72 p-2.5 shadow-[0_42px_100px_-36px_rgba(42,32,26,0.42)] backdrop-blur-xs sm:p-3.5"
               data-testid="home-legacy-mountain-mask"
             >
-              <motion.div
-                style={reduce ? undefined : { scale: legacyScale, y: legacyY }}
-                className="h-full w-full will-change-transform"
-              >
-                {reduce ? (
-                  <img
-                    src="/assets/starry-nights-twinkle-poster.jpg"
-                    alt={
-                      isThai
-                        ? "ท้องฟ้าประดับดาวยามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
-                        : "Starry twilight sky and valley lake at The Creston Hill, Khao Yai"
-                    }
-                    className="h-full w-full object-cover object-center"
-                  />
-                ) : (
-                  <video
-                    src="/media/starry-nights-twinkle.mp4"
-                    poster="/assets/starry-nights-twinkle-poster.jpg"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    aria-label={
-                      isThai
-                        ? "ท้องฟ้าประดับดาวยามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
-                        : "Starry twilight sky and valley lake at The Creston Hill, Khao Yai"
-                    }
-                    className="h-full w-full object-cover object-center"
-                  />
-                )}
-              </motion.div>
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#2E2520]">
+                <motion.div
+                  style={reduce ? undefined : { scale: legacyScale, y: legacyY }}
+                  className="h-full w-full will-change-transform"
+                >
+                  {reduce ? (
+                    <img
+                      src="/assets/valley-waterfall-poster.jpg"
+                      alt={
+                        isThai
+                          ? "น้ำตกหินธรรมชาติและลำธารใสท่ามกลางหุบเขา เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+                          : "Cascading natural limestone waterfall and tranquil valley stream at The Creston Hill, Khao Yai"
+                      }
+                      className="h-full w-full object-cover object-center"
+                    />
+                  ) : (
+                    <video
+                      src="/media/valley-waterfall-loop.mp4"
+                      poster="/assets/valley-waterfall-poster.jpg"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      aria-label={
+                        isThai
+                          ? "น้ำตกหินธรรมชาติและลำธารใสท่ามกลางหุบเขา เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+                          : "Cascading natural limestone waterfall and tranquil valley stream at The Creston Hill, Khao Yai"
+                      }
+                      className="h-full w-full object-cover object-center"
+                    />
+                  )}
+                </motion.div>
+              </div>
             </div>
           </Reveal>
 

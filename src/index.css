@@ -232,18 +232,23 @@
     @apply select-none;
     image-rendering: -webkit-optimize-contrast;
   }
-  /* Per-category architectural photography calibration (never one blanket filter) */
+  /* Unified Creston Hill Golden-Hour 3D Architectural Render Mood & Tone */
+  img.estate-img-uhd,
+  img[data-media-slot],
+  video {
+    filter: contrast(1.045) saturate(0.95) sepia(0.065) brightness(1.01);
+  }
   img[data-photo-grade="interior"] {
-    filter: contrast(1.03) saturate(0.95) brightness(1.01);
+    filter: contrast(1.05) saturate(0.93) sepia(0.075) brightness(1.015);
   }
   img[data-photo-grade="exterior"] {
-    filter: contrast(1.035) saturate(1.02);
+    filter: contrast(1.05) saturate(0.97) sepia(0.065) brightness(1.01);
   }
   img[data-photo-grade="aerial"] {
-    filter: contrast(1.05) saturate(1.03);
+    filter: contrast(1.06) saturate(0.98) sepia(0.06) brightness(1.01);
   }
   img[data-photo-grade="master"] {
-    filter: none;
+    filter: contrast(1.035) saturate(0.97) sepia(0.045) brightness(1.005);
   }
   svg {
     shape-rendering: geometricPrecision;

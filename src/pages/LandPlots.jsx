@@ -1,7 +1,5 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useReducedMotion } from "framer-motion";
-import { Pause, Play } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
@@ -19,8 +17,8 @@ import {
 import { IMG, RESIDENCES, ZONES } from "@/data/estate";
 import { PUBLICATION_GATES } from "@/data/publication";
 
-const MASTERPLAN_HERO_VIDEO = "/media/masterplan-hero.mp4?v=2";
-const MASTERPLAN_HERO_POSTER = IMG.lakeside;
+const MASTERPLAN_HERO_VIDEO = "/media/masterplan-hero-lakeside.mp4?v=1";
+const MASTERPLAN_HERO_POSTER = "/assets/masterplan-lakeside-poster.jpg";
 
 const LAND_STRIP_PHOTOS = [
   "/assets/estate-valley-sunset.jpg",
@@ -175,37 +173,15 @@ function TopographicContours() {
 export default function LandPlots() {
   const { lang, t, to } = useLanguage();
   const { resolveSlot, resolveGallery, visualEditMode } = useMedia();
-  const reduce = useReducedMotion();
   const l = t.land;
   const m = t.masterplan;
   const ed = l.editorial;
   const isThai = lang === "th";
   const [lightboxImage, setLightboxImage] = useState(null);
-  const videoRef = useRef(null);
-  const [filmPlaying, setFilmPlaying] = useState(!reduce);
   const stripGallery = resolveGallery("land.strip.gallery", lang);
   const aerialOverview = resolveSlot("land.aerial.overview", lang, { src: IMG.estateAerial, alt: l.alt });
-  const valleyFilm = resolveSlot("land.aerial.film", lang, {
-    kind: "video",
-    src: "/media/land-valley-reel.mp4?v=2",
-    poster: "/media/land-valley-reel-poster.jpg",
-    alt: isThai
-      ? "ภาพเคลื่อนไหวมุมสูงเหนือผืนน้ำ ที่ดินหุบเขาส่วนตัว และแนวสันเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
-      : "Aerial film sweeping over The Creston Hill lakeside valley, open meadowland and Khao Yai ridges",
-  });
 
-  const toggleFilmPlayback = () => {
-    const el = videoRef.current;
-    if (!el) return;
-    if (el.paused) {
-      el.play().then(() => setFilmPlaying(true)).catch(() => {});
-    } else {
-      el.pause();
-      setFilmPlaying(false);
-    }
-  };
-
-  usePageMeta(l.metaTitle, l.metaDesc, { image: IMG.estateAerial });
+  usePageMeta(l.metaTitle, l.metaDesc, { image: MASTERPLAN_HERO_POSTER });
 
   const railChapters = isThai
     ? [
@@ -213,14 +189,12 @@ export default function LandPlots() {
         { id: "land-collection", label: "แปลงที่ดิน" },
         { id: "land-facts", label: "ข้อมูลโครงการ" },
         { id: "building-guidelines", label: "ข้อกำหนดการออกแบบ" },
-        { id: "land-verify", label: "การยืนยันข้อมูล" },
       ]
     : [
         { id: "masterplan-top", label: "Masterplan" },
         { id: "land-collection", label: "Land Collection" },
         { id: "land-facts", label: "Estate Overview" },
         { id: "building-guidelines", label: "Guidelines" },
-        { id: "land-verify", label: "Verification" },
       ];
 
   return (
@@ -402,126 +376,21 @@ export default function LandPlots() {
 
       {/* Aerial Spatial Overview */}
       {(!aerialOverview.empty || visualEditMode) && (
-        <Reveal as="figure" id="land-details" className="container-x pt-16 md:pt-24" data-testid="land-aerial">
-          <div className="relative aspect-[16/9] overflow-hidden bg-limestone md:aspect-[2.2/1]">
-            <EditableMediaElement
-              slotId="land.aerial.overview"
-              fallbackSrc={IMG.estateAerial}
-              fallbackAlt={l.alt}
-              className="h-full w-full object-cover object-center"
-            />
+        <Reveal as="figure" id="land-details" className="container-x border-b border-walnut/12 py-16 md:py-24" data-testid="land-aerial">
+          <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
+            <div className="relative aspect-[16/9] overflow-hidden bg-limestone md:aspect-[2.2/1]">
+              <EditableMediaElement
+                slotId="land.aerial.overview"
+                fallbackSrc={IMG.estateAerial}
+                fallbackAlt={l.alt}
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
           </div>
           {!aerialOverview.empty && (
-            <figcaption className="caption mt-3">{aerialOverview.caption || l.caption}</figcaption>
+            <figcaption className="caption mt-4">{aerialOverview.caption || l.caption}</figcaption>
           )}
         </Reveal>
-      )}
-
-      {/* Aerial Valley Film — 9:16 Portrait Editorial Spread */}
-      {(!valleyFilm.empty || visualEditMode) && (
-        <section
-          className="container-x border-b border-walnut/12 py-16 md:py-24"
-          data-testid="land-film-section"
-        >
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="text-left lg:col-span-5">
-              <p className="eyebrow">
-                {isThai ? "ภาพเคลื่อนไหวมุมสูง" : "AERIAL PERSPECTIVE"}
-              </p>
-              <h2 className="display-md mt-5">
-                {isThai ? "ผืนดินและหุบเขาจากมุมสูง" : "The Valley in Motion."}
-              </h2>
-              <p className="lead mt-6">
-                {isThai
-                  ? "มุมมองต่อเนื่องเหนือผืนน้ำ แปลงที่ดินริมทะเลสาบ บ้านอ้างอิงสถาปัตยกรรม American Contemporary และแนวสันเขาใหญ่ที่โอบล้อมรอบด้าน"
-                  : "A continuous aerial sweep over the estate’s lakeside parcels, open meadowland, existing American Contemporary residences and the wooded ridges of Khao Yai."}
-              </p>
-
-              {!valleyFilm.empty && valleyFilm.kind === "video" && (
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={toggleFilmPlayback}
-                    className={`inline-flex items-center gap-2.5 border border-[#4A3B34]/30 px-4 py-2.5 font-editorial-sans text-[#4A3B34] transition-colors hover:border-[#4A3B34] hover:bg-[#EFE7DC] ${
-                      isThai ? "text-[13px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
-                    }`}
-                    aria-label={
-                      filmPlaying
-                        ? isThai
-                          ? "หยุดวิดีโอชั่วคราว"
-                          : "Pause aerial film"
-                        : isThai
-                          ? "เล่นวิดีโอ"
-                          : "Play aerial film"
-                    }
-                    data-testid="land-film-play-toggle"
-                  >
-                    {filmPlaying ? (
-                      <Pause className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                    ) : (
-                      <Play className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                    )}
-                    <span>
-                      {filmPlaying
-                        ? isThai
-                          ? "หยุดชั่วคราว"
-                          : "Pause"
-                        : isThai
-                          ? "เล่นภาพเคลื่อนไหว"
-                          : "Play Film"}
-                    </span>
-                  </button>
-                </div>
-              )}
-            </Reveal>
-
-            <Reveal delay={0.12} className="flex justify-center lg:col-span-6 lg:col-start-7 lg:justify-end">
-              <figure className="w-full max-w-[560px]">
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1B1816]">
-                  {valleyFilm.empty ? (
-                    <EmptySlotAdminPlaceholder slotId="land.aerial.film" className="h-full w-full" />
-                  ) : valleyFilm.kind === "video" ? (
-                    <video
-                      ref={videoRef}
-                      key={valleyFilm.src}
-                      src={valleyFilm.src}
-                      poster={valleyFilm.poster}
-                      autoPlay={!reduce}
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                      onPlay={() => setFilmPlaying(true)}
-                      onPause={() => setFilmPlaying(false)}
-                      style={buildCropStyle(valleyFilm)}
-                      className="h-full w-full object-cover"
-                      aria-label={valleyFilm.alt}
-                      data-testid="land-film-video"
-                      data-media-slot="land.aerial.film"
-                    />
-                  ) : (
-                    <Img
-                      src={valleyFilm.src}
-                      alt={valleyFilm.alt}
-                      style={buildCropStyle(valleyFilm)}
-                      className="h-full w-full object-cover"
-                      data-media-slot="land.aerial.film"
-                    />
-                  )}
-                  <VisualSlotBadge slotId="land.aerial.film" empty={valleyFilm.empty} />
-                </div>
-                {!valleyFilm.empty && (
-                  <figcaption className="caption mt-3 text-left">
-                    {valleyFilm.caption ||
-                      (isThai
-                        ? "ภาพถ่ายมุมสูงจริงเหนือผืนน้ำและแปลงที่ดิน เดอะ เครสตัน ฮิลล์ เขาใหญ่"
-                        : "Aerial perspective of the lakeside valley and land parcels at The Creston Hill, Khao Yai.")}
-                  </figcaption>
-                )}
-              </figure>
-            </Reveal>
-          </div>
-        </section>
       )}
 
       {PUBLICATION_GATES.cadastralGeometryApproved ? (
@@ -691,32 +560,6 @@ export default function LandPlots() {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section id="land-verify" className="v4-section-space bg-[#EFE7DC]" data-testid="land-verify">
-        <div className="container-editorial grid items-start gap-10 text-left lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
-            <p className={isThai ? "v4-meta-th" : "v4-meta-en"}>{l.verify.eyebrow}</p>
-            <h2 className={`mt-6 text-[#4A3B34] ${isThai ? "v4-display-th" : "v4-display-en"}`}>{l.verify.title}</h2>
-            <p className="v4-body mt-6 text-[#5D4B43]">{l.verify.body}</p>
-          </Reveal>
-          <Reveal delay={0.12} className="lg:col-span-6 lg:col-start-7">
-            <ul className="border-t border-[#D8D0C5]">
-              {l.verify.items.map((item) => (
-                <li key={item} className="border-b border-[#D8D0C5] py-4 text-[15px] leading-relaxed text-[#4A3B34]">
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <Link
-              to={to("/enquiry?interest=info")}
-              className={`v4-cta-primary mt-10 ${isThai ? "tracking-normal" : "uppercase tracking-[0.15em]"}`}
-              data-testid="land-enquire-link"
-            >
-              <span>{t.cta.enquire}</span>
-            </Link>
-          </Reveal>
         </div>
       </section>
 

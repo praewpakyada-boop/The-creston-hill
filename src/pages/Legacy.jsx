@@ -73,8 +73,8 @@ export default function Legacy() {
           lines: ["สถาปัตยกรรม", "American Contemporary"],
           body: "ภายใต้ภาษาสถาปัตยกรรมเดียวกัน บ้านทุกหลังยังคงสะท้อนตัวตนของครอบครัว ด้วยสถาปนิก แบบบ้าน และวิถีชีวิตที่คุณเลือกเอง",
           tags: ["ความหนาแน่นต่ำ", "ความเป็นส่วนตัว", "ความยั่งยืน"],
-          img: "/media/philosophy-pillar-3.mp4",
-          poster: "/assets/creston-iv-veranda.jpg",
+          img: "/media/pillar-3-american-contemporary.mp4",
+          poster: "/assets/pillar-3-poster.jpg",
           imgLeft: false,
         },
       ]
@@ -105,8 +105,8 @@ export default function Legacy() {
           lines: ["American Contemporary,", "Built as Your Own."],
           body: "Within the estate’s shared American Contemporary framework, the home is entirely yours—with the architect, layout and way of living you choose.",
           tags: ["Low Density", "Privacy", "Permanence"],
-          img: "/media/philosophy-pillar-3.mp4",
-          poster: "/assets/creston-iv-veranda.jpg",
+          img: "/media/pillar-3-american-contemporary.mp4",
+          poster: "/assets/pillar-3-poster.jpg",
           imgLeft: false,
         },
       ];
@@ -342,63 +342,123 @@ export default function Legacy() {
       {/* Section IV: Full Architectural Language (Hero, Materials Monograph Grid & Four Principles) */}
       <ArchitecturalLanguageSection embedded />
 
-      {/* Restored Project vs. Landowner Responsibility Comparison */}
+      {/* Sculpted Project vs. Landowner Responsibility Charter — Arch Proportion Motif */}
       <section
         id="our-role"
-        className="container-x flex min-h-[85svh] scroll-mt-24 snap-start flex-col justify-center py-20 md:py-28"
+        className="relative flex min-h-[85svh] scroll-mt-24 snap-start flex-col justify-center overflow-hidden border-t border-[#D8D0C5] bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28"
         data-testid="legacy-our-role"
       >
-        <EditorialDividerHeader label={isThai ? "บทบาทของเรา" : "OUR ROLE"} />
+        {/* Philosophy Signature Motif: Classical Arch & Golden-Ratio Proportion Curves */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 720"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.42]"
+        >
+          <path d="M 380 720 L 380 340 A 340 340 0 0 1 1060 340 L 1060 720" stroke="#C4AD8A" strokeWidth="0.85" />
+          <path d="M 460 720 L 460 340 A 260 260 0 0 1 980 340 L 980 720" stroke="#D8D0C5" strokeWidth="0.75" strokeDasharray="4 7" />
+          <line x1="720" y1="0" x2="720" y2="720" stroke="#D8D0C5" strokeWidth="0.65" />
+          <circle cx="720" cy="340" r="140" stroke="#D8D0C5" strokeWidth="0.65" />
+        </svg>
 
-        <Reveal className="mt-8 text-left">
-          <h2
-            className={`font-display font-light text-[#4A3B34] ${
-              isThai
-                ? "text-[clamp(28px,3.2vw,40px)] leading-[1.35] tracking-normal"
-                : "text-[clamp(32px,3.5vw,44px)] leading-[1.15]"
-            }`}
-          >
-            {isThai
-              ? "เราดูแลโครงการ บ้านเป็นของคุณ"
-              : "We Care for the Valley. The Home Is Yours."}
-          </h2>
-        </Reveal>
+        <div className="container-x relative">
+          <EditorialDividerHeader label={isThai ? "บทบาทของเรา" : "OUR ROLE"} />
 
-        <div className="mt-10 grid grid-cols-1 border-t border-[#D8D0C5] lg:grid-cols-2">
-          {/* Left: The Creston Hill */}
-          <div className="py-10 text-left lg:pr-12">
-            <h3
-              className={`font-display font-light text-[#4A3B34] ${
-                isThai ? "text-[26px] leading-[1.35] tracking-normal" : "text-[28px] leading-[1.2]"
+          <Reveal className="mt-8 text-left">
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+              <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
+                {isThai ? "พันธสัญญาแห่งการดูแล" : "STEWARDSHIP CHARTER"}
+              </p>
+            </div>
+            <h2
+              className={`mt-4 font-display font-light text-[#4A3B34] ${
+                isThai
+                  ? "text-[clamp(28px,3.2vw,40px)] leading-[1.35] tracking-normal"
+                  : "text-[clamp(32px,3.5vw,46px)] leading-[1.14]"
               }`}
             >
-              {isThai ? "เดอะ เครสตัน ฮิลล์" : "The Creston Hill"}
-            </h3>
-            <ul className="mt-6 divide-y divide-[#D8D0C5] border-b border-[#D8D0C5]">
-              {estateResponsibilities.map((item) => (
-                <li key={item} className="py-4 font-editorial-sans text-[14.5px] leading-[1.7] text-[#4A3B34]/90">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+              {isThai
+                ? "เราดูแลโครงการ บ้านเป็นของคุณ"
+                : "We Care for the Valley. The Home Is Yours."}
+            </h2>
+          </Reveal>
 
-          {/* Right: You & Your Team */}
-          <div className="border-t border-[#D8D0C5] py-10 text-left lg:border-l lg:border-t-0 lg:pl-12">
-            <h3
-              className={`font-display font-light text-[#4A3B34] ${
-                isThai ? "text-[26px] leading-[1.35] tracking-normal" : "text-[28px] leading-[1.2]"
-              }`}
-            >
-              {isThai ? "คุณและทีมของคุณ" : "You & Your Team"}
-            </h3>
-            <ul className="mt-6 divide-y divide-[#D8D0C5] border-b border-[#D8D0C5]">
-              {ownerResponsibilities.map((item) => (
-                <li key={item} className="py-4 font-editorial-sans text-[14.5px] leading-[1.7] text-[#4A3B34]/90">
-                  {item}
-                </li>
-              ))}
-            </ul>
+          <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-2 lg:gap-9">
+            {/* Left: The Creston Hill — Double-Framed Sculpted Charter Card */}
+            <Reveal className="group border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#C4AD8A]">
+              <div className="flex h-full flex-col border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 text-left sm:p-9">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="font-display text-[36px] font-light leading-none text-[#C4AD8A] transition-colors duration-400 group-hover:text-[#4A3B34]">
+                    I
+                  </span>
+                  <span
+                    className={`font-editorial-sans text-[#625D58] ${
+                      isThai ? "text-[12px] tracking-normal" : "text-[10px] uppercase tracking-[0.22em]"
+                    }`}
+                  >
+                    {isThai ? "ความรับผิดชอบของโครงการ" : "ESTATE STEWARDSHIP"}
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="mt-4 block h-px w-10 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-16"
+                />
+                <h3
+                  className={`mt-5 font-display font-light text-[#4A3B34] ${
+                    isThai ? "text-[26px] leading-[1.35] tracking-normal" : "text-[30px] leading-[1.2]"
+                  }`}
+                >
+                  {isThai ? "เดอะ เครสตัน ฮิลล์" : "The Creston Hill"}
+                </h3>
+                <ul className="mt-6 divide-y divide-[#D8D0C5]/80 border-y border-[#D8D0C5]/80">
+                  {estateResponsibilities.map((item) => (
+                    <li key={item} className="flex items-start gap-3 py-4 font-editorial-sans text-[14.5px] leading-[1.7] text-[#4A3B34]/90">
+                      <span aria-hidden="true" className="mt-2.5 block h-px w-3 shrink-0 bg-[#C4AD8A]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+
+            {/* Right: You & Your Team — Double-Framed Sculpted Charter Card */}
+            <Reveal delay={0.08} className="group border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#C4AD8A]">
+              <div className="flex h-full flex-col border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 text-left sm:p-9">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="font-display text-[36px] font-light leading-none text-[#C4AD8A] transition-colors duration-400 group-hover:text-[#4A3B34]">
+                    II
+                  </span>
+                  <span
+                    className={`font-editorial-sans text-[#625D58] ${
+                      isThai ? "text-[12px] tracking-normal" : "text-[10px] uppercase tracking-[0.22em]"
+                    }`}
+                  >
+                    {isThai ? "อิสระของเจ้าของบ้าน" : "LANDOWNER FREEDOM"}
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="mt-4 block h-px w-10 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-16"
+                />
+                <h3
+                  className={`mt-5 font-display font-light text-[#4A3B34] ${
+                    isThai ? "text-[26px] leading-[1.35] tracking-normal" : "text-[30px] leading-[1.2]"
+                  }`}
+                >
+                  {isThai ? "คุณและทีมของคุณ" : "You & Your Team"}
+                </h3>
+                <ul className="mt-6 divide-y divide-[#D8D0C5]/80 border-y border-[#D8D0C5]/80">
+                  {ownerResponsibilities.map((item) => (
+                    <li key={item} className="flex items-start gap-3 py-4 font-editorial-sans text-[14.5px] leading-[1.7] text-[#4A3B34]/90">
+                      <span aria-hidden="true" className="mt-2.5 block h-px w-3 shrink-0 bg-[#C4AD8A]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

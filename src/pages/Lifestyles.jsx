@@ -211,63 +211,91 @@ export default function Lifestyles() {
       {/* Restored Horizontal Descriptor Strip */}
       <DescriptorStrip />
 
-      {/* Section 1: Morning / Afternoon / Evening Photographic Triptych */}
-      <section id="lifestyles-moments" className="container-x scroll-mt-12 py-20 md:py-24" data-testid="lifestyles-moments">
-        <EditorialDividerHeader
-          label={isThai ? "วันเวลาที่ดำเนินไปตามแสงของหุบเขา" : "DAYS SET BY THE VALLEY'S LIGHT"}
-        />
+      {/* Section 1: Morning / Afternoon / Evening Sculpted Photographic Triptych — Valley Water-Ripple Motif */}
+      <section
+        id="lifestyles-moments"
+        className="relative scroll-mt-12 overflow-hidden bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28"
+        data-testid="lifestyles-moments"
+      >
+        {/* Lifestyle Signature Motif: Serene Valley Horizon & Lakeside Ripple Curves */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 620"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.42]"
+        >
+          <path d="M -80 180 C 260 120, 520 240, 860 170 C 1120 115, 1300 200, 1520 155" stroke="#C4AD8A" strokeWidth="0.85" />
+          <path d="M -80 220 C 280 165, 540 275, 880 210 C 1140 160, 1320 235, 1520 195" stroke="#D8D0C5" strokeWidth="0.75" />
+          <path d="M -80 480 C 300 440, 620 520, 960 470 C 1200 435, 1360 495, 1520 465" stroke="#C4AD8A" strokeWidth="0.8" strokeDasharray="5 8" />
+        </svg>
 
-        {triptych.length > 0 && (
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
-            {triptych.map((moment, idx) => (
-              <ImageReveal key={moment.slotId} delay={idx * 0.1}>
-                {moment.resolved.empty ? (
-                  <EmptySlotAdminPlaceholder slotId={moment.slotId} className="aspect-[3/4]" />
-                ) : (
-                  <button
-                    ref={(el) => {
-                      triggerRefs.current[idx] = el;
-                    }}
-                    type="button"
-                    onClick={() => openLightbox(idx)}
-                    className="group relative block aspect-[3/4] w-full overflow-hidden bg-[#4A3B34] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
-                    data-testid={`lifestyles-moment-${idx}`}
-                  >
-                    <EditableMediaElement
-                      slotId={moment.slotId}
-                      fallbackSrc={moment.fallbackSrc}
-                      fallbackAlt={moment.title}
-                      sizes="(min-width: 768px) 31vw, 100vw"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
-                      style={{
-                        background:
-                          "linear-gradient(180deg, rgba(42,32,26,0) 0%, rgba(42,32,26,0.72) 100%)",
-                      }}
-                    />
-                    <div className="absolute inset-x-0 bottom-0 p-7 text-[#F7F2EA]">
-                      <h2
-                        className={`font-display font-light text-[#F7F2EA] ${
-                          isThai
-                            ? "text-[26px] leading-[1.3] tracking-normal"
-                            : "text-[26px] uppercase tracking-[0.06em]"
-                        }`}
+        <div className="container-x relative">
+          <EditorialDividerHeader
+            label={isThai ? "วันเวลาที่ดำเนินไปตามแสงของหุบเขา" : "DAYS SET BY THE VALLEY'S LIGHT"}
+          />
+
+          {triptych.length > 0 && (
+            <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3 lg:gap-8">
+              {triptych.map((moment, idx) => (
+                <ImageReveal key={moment.slotId} delay={idx * 0.1}>
+                  {moment.resolved.empty ? (
+                    <EmptySlotAdminPlaceholder slotId={moment.slotId} className="aspect-[3/4]" />
+                  ) : (
+                    <div className="group border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_72px_-40px_rgba(74,59,52,0.28)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_36px_80px_-36px_rgba(74,59,52,0.34)]">
+                      <button
+                        ref={(el) => {
+                          triggerRefs.current[idx] = el;
+                        }}
+                        type="button"
+                        onClick={() => openLightbox(idx)}
+                        className="relative block aspect-[3/4] w-full overflow-hidden bg-[#4A3B34] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
+                        data-testid={`lifestyles-moment-${idx}`}
                       >
-                        {moment.title}
-                      </h2>
-                      <p className="mt-2 max-w-[30ch] font-editorial-sans text-[13.5px] leading-[1.6] text-[#F7F2EA]/88">
-                        {moment.text}
-                      </p>
+                        <EditableMediaElement
+                          slotId={moment.slotId}
+                          fallbackSrc={moment.fallbackSrc}
+                          fallbackAlt={moment.title}
+                          sizes="(min-width: 768px) 31vw, 100vw"
+                          className="h-full w-full object-cover transition-transform duration-700 ease-estate group-hover:scale-[1.035]"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
+                          style={{
+                            background:
+                              "linear-gradient(180deg, rgba(42,32,26,0) 0%, rgba(42,32,26,0.74) 100%)",
+                          }}
+                        />
+                        <div className="absolute inset-x-0 bottom-0 p-7 text-[#F7F2EA]">
+                          <span className="mb-2 block font-display text-[13px] font-light tracking-[0.2em] text-[#C4AD8A]">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <h2
+                            className={`font-display font-light text-[#F7F2EA] ${
+                              isThai
+                                ? "text-[26px] leading-[1.3] tracking-normal"
+                                : "text-[26px] uppercase tracking-[0.06em]"
+                            }`}
+                          >
+                            {moment.title}
+                          </h2>
+                          <span
+                            aria-hidden="true"
+                            className="mt-2.5 block h-px w-8 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-14"
+                          />
+                          <p className="mt-3 max-w-[30ch] font-editorial-sans text-[13.5px] leading-[1.6] text-[#F7F2EA]/88">
+                            {moment.text}
+                          </p>
+                        </div>
+                      </button>
                     </div>
-                  </button>
-                )}
-              </ImageReveal>
-            ))}
-          </div>
-        )}
+                  )}
+                </ImageReveal>
+              ))}
+            </div>
+          )}
+        </div>
       </section>
 
       {/* Section 2: Gallery Category Filters + Asymmetric Photography Grid + Lightbox */}

@@ -59,43 +59,93 @@ export default function Collections() {
 
       <DescriptorStrip />
 
-      {/* Land Collection & Architectural Language Dual Editorial Strip */}
-      <section id="collections-land-summary" className="container-x scroll-mt-12 pt-16 md:pt-20" data-testid="collections-land-summary">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="border border-[#D8D0C5] bg-[#EFE7DC] p-8 text-left md:p-10">
-            <p className="eyebrow">{r.land.eyebrow}</p>
-            <h2 className="display-md mt-4 text-[#4A3B34]">{r.land.title}</h2>
-            <p className="mt-4 font-editorial-sans text-[14.5px] leading-[1.75] text-[#625D58]">
-              {r.land.text}
-            </p>
-            <Link
-              to={to("/collections/land")}
-              className="link-line mt-7 inline-flex items-center gap-2"
-              data-testid="collections-filter-land"
-            >
-              <span>{r.land.cta}</span>
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-            </Link>
-          </div>
+      {/* Land Collection & Architectural Language Dual Editorial Strip — Architectural Blueprint Grid Motif */}
+      <section
+        id="collections-land-summary"
+        className="relative scroll-mt-12 overflow-hidden border-b border-[#D8D0C5]/80 bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-16 md:py-24"
+        data-testid="collections-land-summary"
+      >
+        {/* Collections Signature Motif: Architectural Elevation & Proportion Drafting Lines */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 440"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.4]"
+        >
+          <line x1="0" y1="110" x2="1440" y2="110" stroke="#D8D0C5" strokeWidth="0.7" />
+          <line x1="0" y1="330" x2="1440" y2="330" stroke="#D8D0C5" strokeWidth="0.7" strokeDasharray="4 7" />
+          <line x1="480" y1="0" x2="480" y2="440" stroke="#D8D0C5" strokeWidth="0.7" />
+          <line x1="960" y1="0" x2="960" y2="440" stroke="#D8D0C5" strokeWidth="0.7" />
+          <line x1="160" y1="440" x2="620" y2="0" stroke="#C4AD8A" strokeWidth="0.75" />
+          <line x1="820" y1="440" x2="1280" y2="0" stroke="#C4AD8A" strokeWidth="0.75" strokeDasharray="3 8" />
+        </svg>
 
-          <div className="border border-[#D8D0C5] bg-[#F7F2EA] p-8 text-left md:p-10">
-            <p className="eyebrow">{isThai ? "แนวทางการออกแบบ" : "UNIFIED GRAMMAR"}</p>
-            <h2 className="display-md mt-4 text-[#4A3B34]">
-              {isThai ? "ภาษาสถาปัตยกรรม" : "Architectural Language"}
-            </h2>
-            <p className="mt-4 font-editorial-sans text-[14.5px] leading-[1.75] text-[#625D58]">
-              {isThai
-                ? "สำรวจวัสดุธรรมชาติ สัดส่วน และสี่หลักการสำคัญของสถาปัตยกรรม American Contemporary ณ เดอะ เครสตัน ฮิลล์"
-                : "Explore the natural stone, warm timber, masonry and four guiding principles shaping every residence in the valley."}
-            </p>
-            <Link
-              to={to("/legacy#architectural-language")}
-              className="link-line mt-7 inline-flex items-center gap-2"
-              data-testid="collections-arch-lang-link"
-            >
-              <span>{isThai ? "ชมภาษาสถาปัตยกรรม" : "EXPLORE ARCHITECTURAL LANGUAGE"}</span>
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-            </Link>
+        <div className="container-x relative">
+          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:gap-9">
+            <Reveal className="group border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A]">
+              <div className="flex h-full flex-col border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 text-left md:p-10">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-2.5">
+                    <span aria-hidden="true" className="block h-px w-5 bg-[#C4AD8A]" />
+                    <p className="eyebrow">{r.land.eyebrow}</p>
+                  </div>
+                  <span className="font-display text-[22px] font-light text-[#C4AD8A]">01</span>
+                </div>
+                <h2 className="display-md mt-5 text-[#4A3B34]">{r.land.title}</h2>
+                <span
+                  aria-hidden="true"
+                  className="mt-4 block h-px w-8 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-14"
+                />
+                <p className="mt-4 font-editorial-sans text-[14.5px] leading-[1.78] text-[#625D58]">
+                  {r.land.text}
+                </p>
+                <div className="mt-auto pt-7">
+                  <Link
+                    to={to("/collections/land")}
+                    className="link-line inline-flex items-center gap-2"
+                    data-testid="collections-filter-land"
+                  >
+                    <span>{r.land.cta}</span>
+                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08} className="group border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A]">
+              <div className="flex h-full flex-col border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 text-left md:p-10">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-2.5">
+                    <span aria-hidden="true" className="block h-px w-5 bg-[#C4AD8A]" />
+                    <p className="eyebrow">{isThai ? "แนวทางการออกแบบ" : "UNIFIED GRAMMAR"}</p>
+                  </div>
+                  <span className="font-display text-[22px] font-light text-[#C4AD8A]">02</span>
+                </div>
+                <h2 className="display-md mt-5 text-[#4A3B34]">
+                  {isThai ? "ภาษาสถาปัตยกรรม" : "Architectural Language"}
+                </h2>
+                <span
+                  aria-hidden="true"
+                  className="mt-4 block h-px w-8 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-14"
+                />
+                <p className="mt-4 font-editorial-sans text-[14.5px] leading-[1.78] text-[#625D58]">
+                  {isThai
+                    ? "สำรวจวัสดุธรรมชาติ สัดส่วน และสี่หลักการสำคัญของสถาปัตยกรรม American Contemporary ณ เดอะ เครสตัน ฮิลล์"
+                    : "Explore the natural stone, warm timber, masonry and four guiding principles shaping every residence in the valley."}
+                </p>
+                <div className="mt-auto pt-7">
+                  <Link
+                    to={to("/legacy#architectural-language")}
+                    className="link-line inline-flex items-center gap-2"
+                    data-testid="collections-arch-lang-link"
+                  >
+                    <span>{isThai ? "ชมภาษาสถาปัตยกรรม" : "EXPLORE ARCHITECTURAL LANGUAGE"}</span>
+                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
