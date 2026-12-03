@@ -7,6 +7,7 @@ import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import HomeHero from "@/components/HomeHero";
 import ChapterRail from "@/components/ChapterRail";
+import CrestonChapterAccordion from "@/components/CrestonChapterAccordion";
 import MonographCarousel from "@/components/MonographCarousel";
 import Img from "@/components/Img";
 import ParallaxFrame from "@/components/ParallaxFrame";
@@ -14,7 +15,6 @@ import { ImageReveal, Reveal } from "@/components/motion";
 import { DescriptorStrip } from "@/components/restored/RestoredPrimitives";
 import { EditableMediaElement, EmptySlotAdminPlaceholder, VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import { EDITORIAL_EASE, EDITORIAL_VIEWPORT } from "@/lib/editorialMotion";
-import { RESIDENCES, coverOf } from "@/data/estate";
 import logoMarkMask from "@/assets/brand/logo-mark-espresso.svg";
 
 const MATERIAL_TRIO = [
@@ -566,59 +566,8 @@ export default function Home({ preview = false }) {
             <p className="lead mt-6 text-[#625D58]">{h.architecturalReferences.body}</p>
           </Reveal>
 
-          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {RESIDENCES.map((res, i) => {
-              const info = t.residencesData[res.key];
-              const cover = coverOf(res);
-              const cardMedia = resolveSlot(`${res.slug}.card.media`, lang, { src: cover.src, poster: cover.src });
-              const cardImgSrc = cardMedia.empty ? null : (cardMedia.kind === "video" ? cardMedia.poster || cover.src : cardMedia.src || cover.src);
-              return (
-                <Reveal key={res.key} delay={i * 0.1}>
-                  <Link
-                    to={to(`/collections/${res.slug}`)}
-                    className="group block text-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5"
-                    data-testid={`home-reference-${res.slug}`}
-                  >
-                    <figure>
-                      {cardImgSrc ? (
-                        <ImageReveal delay={i * 0.1} className="relative aspect-[4/5] border border-[#D8D0C5]/70 bg-[#D8D0C5] transition-colors duration-500 group-hover:border-[#C4AD8A]">
-                          <Img
-                            src={cardImgSrc}
-                            alt={cardMedia.alt || `${info.type} — ${t.residence.completedCaption}`}
-                            sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw"
-                            style={buildCropStyle(cardMedia)}
-                            className="h-full w-full object-cover transition-transform duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
-                          />
-                          <span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute left-3.5 top-3.5 border border-[#F7F2EA]/35 bg-[#4A3B34]/65 px-2.5 py-1 font-editorial-sans text-[10px] tracking-[0.2em] text-[#F7F2EA] backdrop-blur-[2px]"
-                          >
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                          <VisualSlotBadge slotId={`${res.slug}.card.media`} position="top-right" />
-                        </ImageReveal>
-                      ) : visualEditMode ? (
-                        <EmptySlotAdminPlaceholder slotId={`${res.slug}.card.media`} className="aspect-[4/5]" />
-                      ) : null}
-                      <figcaption
-                        className={`mt-3.5 text-[#625D58] ${
-                          isThai ? "text-[12px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.18em]"
-                        }`}
-                      >
-                        {t.residence.completedCaption}
-                      </figcaption>
-                    </figure>
-                    <div className="mt-3 flex items-baseline justify-between gap-4 border-b border-[#D8D0C5] pb-3.5">
-                      <h3 className="font-display text-[24px] font-light text-[#4A3B34] transition-colors duration-300 group-hover:text-[#625D58]">
-                        {info.type}
-                      </h3>
-                      <span className="font-display text-sm tracking-[0.14em] text-[#625D58]">{res.area} m²</span>
-                    </div>
-                    <span className="link-line mt-3.5 inline-flex">{info.viewCta}</span>
-                  </Link>
-                </Reveal>
-              );
-            })}
+          <div className="mt-14">
+            <CrestonChapterAccordion />
           </div>
         </div>
       </section>
