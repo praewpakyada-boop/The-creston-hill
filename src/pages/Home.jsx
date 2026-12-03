@@ -550,75 +550,77 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-      {/* THE WIDER VALLEY — WIDE 16:9 FRAMED CINEMA WATERFALL PLATE WITH SOFT MIST BLEND */}
+      {/* THE WIDER VALLEY — FULL-BLEED BORDERLESS CINEMA SECTION (ZERO FRAME, SILKY SEAMLESS LOOP) */}
       <section
         ref={legacyRef}
         id="legacy"
-        className="relative flex min-h-[90svh] snap-start flex-col items-center justify-center overflow-hidden px-6 py-24 text-center text-[#4A3B34] md:py-32"
-        style={{
-          background:
-            "linear-gradient(180deg, #F7F2EA 0%, #EFE7DC 10%, #C8B9AC 24%, #A49386 38%, #A49386 64%, #C8B9AC 78%, #EFE7DC 91%, #F7F2EA 100%)",
-        }}
-        data-cursor-theme="light"
+        className="relative flex min-h-[92svh] w-full snap-start flex-col justify-between overflow-hidden bg-[#2E2520] text-[#F7F2EA]"
+        data-cursor-theme="dark"
         data-testid="home-legacy"
       >
-        <div className="container-x flex w-full flex-col items-center">
+        {/* Full-Bleed Edge-to-Edge Video Background */}
+        <motion.div
+          style={reduce ? undefined : { scale: legacyScale, y: legacyY }}
+          className="absolute inset-0 h-full w-full will-change-transform"
+          data-testid="home-legacy-mountain-mask"
+        >
+          {reduce ? (
+            <img
+              src="/assets/valley-waterfall-poster.jpg?v=3"
+              alt={
+                isThai
+                  ? "แสงแดดยามเช้าและหุบเขาเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
+                  : "Golden morning light over the valley lake and ridges at The Creston Hill, Khao Yai"
+              }
+              className="h-full w-full object-cover object-center"
+            />
+          ) : (
+            <video
+              src="/media/valley-waterfall-loop.mp4?v=3"
+              poster="/assets/valley-waterfall-poster.jpg?v=3"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label={
+                isThai
+                  ? "แสงแดดยามเช้าและหุบเขาเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
+                  : "Golden morning light over the valley lake and ridges at The Creston Hill, Khao Yai"
+              }
+              className="h-full w-full object-cover object-center"
+            />
+          )}
+        </motion.div>
+
+        {/* Subtle Top & Bottom Atmospheric Scrims for Legibility (Center stays crystal-clear) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(42,32,26,0.34) 0%, rgba(42,32,26,0.04) 28%, rgba(42,32,26,0.04) 68%, rgba(42,32,26,0.58) 100%)",
+          }}
+        />
+
+        {/* Top Eyebrow */}
+        <div className="container-x relative z-10 flex w-full justify-center pt-14 text-center md:pt-20">
           <Reveal className="max-w-3xl">
-            <p className={`eyebrow !text-[#4A3B34]/85 ${isThai ? "!tracking-normal" : ""}`}>
+            <p className={`eyebrow !text-[#F7F2EA]/88 ${isThai ? "!tracking-normal" : ""}`}>
               {h.legacy.eyebrow}
             </p>
           </Reveal>
+        </div>
 
-          {/* Clean Wide 16:9 Architectural Framed Waterfall Cinema Plate (100% Clear & Uncropped) */}
-          <Reveal delay={0.12} className="mt-10 w-full max-w-[1160px] md:mt-12">
-            <div
-              className="border border-[#4A3B34]/18 bg-[#F7F2EA]/72 p-2.5 shadow-[0_42px_100px_-36px_rgba(42,32,26,0.42)] backdrop-blur-xs sm:p-3.5"
-              data-testid="home-legacy-mountain-mask"
-            >
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#2E2520]">
-                <motion.div
-                  style={reduce ? undefined : { scale: legacyScale, y: legacyY }}
-                  className="h-full w-full will-change-transform"
-                >
-                  {reduce ? (
-                    <img
-                      src="/assets/valley-waterfall-poster.jpg?v=2"
-                      alt={
-                        isThai
-                          ? "น้ำตกหินธรรมชาติและลำธารใสท่ามกลางหุบเขา เดอะ เครสตัน ฮิลล์ เขาใหญ่"
-                          : "Cascading natural limestone waterfall and tranquil valley stream at The Creston Hill, Khao Yai"
-                      }
-                      className="h-full w-full object-cover object-center"
-                    />
-                  ) : (
-                    <video
-                      src="/media/valley-waterfall-loop.mp4?v=2"
-                      poster="/assets/valley-waterfall-poster.jpg?v=2"
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                      aria-label={
-                        isThai
-                          ? "น้ำตกหินธรรมชาติและลำธารใสท่ามกลางหุบเขา เดอะ เครสตัน ฮิลล์ เขาใหญ่"
-                          : "Cascading natural limestone waterfall and tranquil valley stream at The Creston Hill, Khao Yai"
-                      }
-                      className="h-full w-full object-cover object-center"
-                    />
-                  )}
-                </motion.div>
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.18} className="mt-12 flex max-w-xl flex-col items-center md:mt-14">
-            <p className="font-editorial-sans text-[15px] leading-[1.8] text-[#4A3B34]/90">
+        {/* Bottom Caption & CTA (Leaves center video completely unobstructed) */}
+        <div className="container-x relative z-10 flex w-full justify-center pb-14 text-center md:pb-20">
+          <Reveal delay={0.12} className="flex max-w-xl flex-col items-center">
+            <p className="font-editorial-sans text-[15px] leading-[1.8] text-[#F7F2EA]/92">
               {h.legacy.text}
             </p>
             <Link
               to={to("/legacy")}
-              className="link-line mt-8 !text-[#4A3B34]"
+              className="link-line mt-6 !text-[#F7F2EA] after:!bg-[#C4AD8A]"
               data-testid="home-legacy-link"
             >
               <span>{h.legacy.cta}</span>
