@@ -190,55 +190,54 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
       className={`bg-[#F7F2EA] text-[#4A3B34] ${embedded ? "scroll-mt-24 border-t border-[#D8D0C5]/60" : ""}`}
       data-testid="architectural-language-page"
     >
-      {/* 50/50 Split 3D-Depth Architectural Hero when embedded inside Philosophy; Full-Bleed when standalone */}
+      {/* Architectural Arch Portal with Centered Copy Below when embedded inside Philosophy; Full-Bleed when standalone */}
       {embedded ? (
         <section
-          className="grid min-h-[82svh] grid-cols-1 border-b border-[#D8D0C5] bg-[#F7F2EA] lg:grid-cols-2"
+          className="w-full border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] via-[#EFE7DC] to-[#F7F2EA] px-6 py-20 md:py-28"
           data-testid="architectural-language-hero"
         >
-          {/* Left Half: Razor-Sharp 3D-Depth Architectural Detail Photograph */}
-          <div
-            className="relative min-h-[56svh] overflow-hidden bg-[#2E2520] p-6 sm:p-10 lg:min-h-[82svh] lg:p-12"
-            style={{ perspective: "1400px" }}
-            onMouseMove={handle3DMove}
-            onMouseLeave={reset3D}
-          >
-            <motion.div
-              animate={reduce ? undefined : { rotateX: tilt.rx, rotateY: tilt.ry }}
-              transition={{ type: "spring", stiffness: 120, damping: 18, mass: 0.6 }}
-              className="relative h-full w-full overflow-hidden border border-[#C4AD8A]/45 shadow-[0_38px_90px_-30px_rgba(20,14,10,0.62)] will-change-transform"
-              style={{ transformStyle: "preserve-3d" }}
+          <div className="container-x mx-auto flex max-w-[1040px] flex-col items-center">
+            {/* Wide Semi-Circular Architectural Arch Portal using the Section's Stone/Timber Detail Photograph */}
+            <div
+              className="w-full"
+              style={{ perspective: "1400px" }}
+              onMouseMove={handle3DMove}
+              onMouseLeave={reset3D}
             >
-              <ParallaxFrame className="h-full w-full" range={6}>
-                <EditableMediaElement
-                  slotId="archlang.hero"
-                  fallbackSrc="/assets/arch-language-detail-master.jpg"
-                  fallbackAlt={
-                    isThai
-                      ? "รายละเอียดงานหินธรรมชาติ ไม้ชายคา และโคมไฟสีบรอนซ์ ณ เดอะ เครสตัน ฮิลล์"
-                      : "Architectural stone masonry, warm timber eaves and bronze lantern at The Creston Hill, Khao Yai"
-                  }
-                  fallbackPosition="50% 45%"
-                  sizes="(min-width: 1024px) 48vw, 100vw"
-                  className="h-full w-full object-cover [image-rendering:high-quality]"
+              <motion.div
+                animate={reduce ? undefined : { rotateX: tilt.rx * 0.65, rotateY: tilt.ry * 0.65 }}
+                transition={{ type: "spring", stiffness: 120, damping: 18, mass: 0.6 }}
+                className="relative mx-auto aspect-[16/10] w-full max-w-[960px] overflow-hidden rounded-t-[999px] bg-[#2E2520] shadow-[0_38px_90px_-34px_rgba(42,32,26,0.45)] will-change-transform sm:aspect-[16/9]"
+                style={{ transformStyle: "preserve-3d" }}
+              >
+                <ParallaxFrame className="h-full w-full" range={6}>
+                  <EditableMediaElement
+                    slotId="archlang.hero"
+                    fallbackSrc="/assets/arch-language-detail-master.jpg"
+                    fallbackAlt={
+                      isThai
+                        ? "รายละเอียดงานหินธรรมชาติ ไม้ชายคา และโคมไฟสีบรอนซ์ ณ เดอะ เครสตัน ฮิลล์"
+                        : "Architectural stone masonry, warm timber eaves and bronze lantern at The Creston Hill, Khao Yai"
+                    }
+                    fallbackPosition="50% 42%"
+                    sizes="(min-width: 1024px) 960px, 100vw"
+                    className="h-full w-full object-cover [image-rendering:high-quality]"
+                  />
+                </ParallaxFrame>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(255,248,236,0.05) 0%, rgba(255,248,236,0) 55%, rgba(24,18,14,0.18) 100%)",
+                  }}
                 />
-              </ParallaxFrame>
-              {/* Subtle directional architectural light sheen for dimensional 3D depth */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(135deg, rgba(255,248,236,0.08) 0%, rgba(255,248,236,0) 42%, rgba(24,18,14,0.22) 100%)",
-                }}
-              />
-            </motion.div>
-          </div>
+              </motion.div>
+            </div>
 
-          {/* Right Half: Refined Architectural Statement */}
-          <div className="flex flex-col justify-center px-6 py-16 text-left sm:px-12 lg:px-16 xl:px-24">
-            <Reveal className="max-w-[520px]">
-              <div className="flex items-center gap-3.5">
+            {/* Centered Editorial Statement Directly Beneath the Arch */}
+            <Reveal className="mt-12 flex max-w-[660px] flex-col items-center text-center md:mt-14">
+              <div className="flex items-center justify-center gap-3.5">
                 <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
                 <p
                   className={`font-editorial-sans text-[#625D58] ${
@@ -247,10 +246,11 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
                 >
                   {isThai ? "IV · ภาษาสถาปัตยกรรม" : "IV · ARCHITECTURAL LANGUAGE"}
                 </p>
+                <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
               </div>
 
               <h2
-                className={`mt-6 font-display font-light text-[#4A3B34] ${
+                className={`mt-6 text-balance font-display font-light text-[#4A3B34] ${
                   isThai
                     ? "text-[clamp(30px,3.2vw,44px)] leading-[1.32] tracking-normal"
                     : "text-[clamp(34px,3.8vw,54px)] leading-[1.1] tracking-[-0.012em]"
@@ -271,7 +271,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
                 )}
               </h2>
 
-              <p className="mt-6 max-w-[44ch] font-editorial-sans text-[15px] leading-[1.82] text-[#625D58]">
+              <p className="mt-5 max-w-[48ch] text-balance font-editorial-sans text-[15px] leading-[1.82] text-[#625D58]">
                 {isThai
                   ? "วัสดุอันทรงคุณค่า รูปทรงที่มั่นคง และรายละเอียดอันประณีต ในภาษาที่สถาปนิกของเจ้าของบ้านทุกคนสามารถสื่อสารร่วมกันได้"
                   : "Rich materials, strong forms and thoughtful details, in a language every owner’s architect can speak."}
