@@ -194,7 +194,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
       {/* Architectural Arch Portal with Centered Copy Below when embedded inside Philosophy; Full-Bleed when standalone */}
       {embedded ? (
         <section
-          className="w-full border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] via-[#EFE7DC] to-[#F7F2EA] px-4 py-16 sm:px-8 md:py-24"
+          className="w-full bg-gradient-to-b from-[#EFE7DC] via-[#EFE7DC] to-[#F7F2EA] px-4 pt-16 pb-8 sm:px-8 md:pt-24 md:pb-12"
           data-testid="architectural-language-hero"
         >
           <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center">
@@ -315,7 +315,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
       {!embedded && <DescriptorStrip />}
 
       {/* Section 1: Materials — Soft Asymmetric Awwwards Architectural Monograph Gallery */}
-      <section className="container-x py-24 md:py-32" data-testid="arch-lang-materials">
+      <section className="container-x pt-6 pb-24 md:pt-8 md:pb-32" data-testid="arch-lang-materials">
         <EditorialDividerHeader label={isThai ? "วัสดุสถาปัตยกรรม" : "MATERIALS"} />
 
         <div className="mt-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
