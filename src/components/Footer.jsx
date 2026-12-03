@@ -122,17 +122,7 @@ export default function Footer() {
                 <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
               </div>
 
-              <h2
-                className={`mt-5 font-display font-light text-[#F7F2EA] ${
-                  isThai
-                    ? "text-[30px] leading-[1.35] tracking-normal sm:text-[38px]"
-                    : "text-[34px] leading-[1.12] tracking-[0.01em] sm:text-[44px]"
-                }`}
-                data-testid="footer-appointment-heading"
-              >
-                {banner.heading}
-              </h2>
-              <p className="mt-4 max-w-[44ch] text-balance font-editorial-sans text-[14.5px] font-normal leading-[1.8] text-[#F7F2EA]/85">
+              <p className="mt-6 max-w-[44ch] text-balance font-editorial-sans text-[15px] font-normal leading-[1.82] text-[#F7F2EA]/90">
                 {banner.line1}
               </p>
               {banner.line2 && (

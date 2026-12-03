@@ -73,8 +73,8 @@ export default function Legacy() {
           lines: ["สถาปัตยกรรม", "American Contemporary"],
           body: "ภายใต้ภาษาสถาปัตยกรรมเดียวกัน บ้านทุกหลังยังคงสะท้อนตัวตนของครอบครัว ด้วยสถาปนิก แบบบ้าน และวิถีชีวิตที่คุณเลือกเอง",
           tags: ["ความหนาแน่นต่ำ", "ความเป็นส่วนตัว", "ความยั่งยืน"],
-          img: "/media/pillar-3-american-contemporary.mp4",
-          poster: "/assets/pillar-3-poster.jpg",
+          img: "/media/pillar-3-american-contemporary.mp4?v=2",
+          poster: "/assets/pillar-3-poster.jpg?v=2",
           imgLeft: false,
         },
       ]
@@ -105,8 +105,8 @@ export default function Legacy() {
           lines: ["American Contemporary,", "Built as Your Own."],
           body: "Within the estate’s shared American Contemporary framework, the home is entirely yours—with the architect, layout and way of living you choose.",
           tags: ["Low Density", "Privacy", "Permanence"],
-          img: "/media/pillar-3-american-contemporary.mp4",
-          poster: "/assets/pillar-3-poster.jpg",
+          img: "/media/pillar-3-american-contemporary.mp4?v=2",
+          poster: "/assets/pillar-3-poster.jpg?v=2",
           imgLeft: false,
         },
       ];
@@ -141,16 +141,16 @@ export default function Legacy() {
         { id: "pillar-1", label: "ผืนดิน" },
         { id: "pillar-2", label: "ข้อกำหนด" },
         { id: "pillar-3", label: "American Contemporary" },
-        { id: "architectural-language", label: "ภาษาสถาปัตยกรรม" },
         { id: "our-role", label: "บทบาทของเรา" },
+        { id: "architectural-language", label: "ภาษาสถาปัตยกรรม" },
       ]
     : [
         { id: "legacy-top", label: "Philosophy" },
         { id: "pillar-1", label: "The Land" },
         { id: "pillar-2", label: "Guidelines" },
         { id: "pillar-3", label: "American Contemporary" },
-        { id: "architectural-language", label: "Architecture" },
         { id: "our-role", label: "Our Role" },
+        { id: "architectural-language", label: "Architecture" },
       ];
 
   return (
@@ -339,10 +339,7 @@ export default function Legacy() {
         ))}
       </div>
 
-      {/* Section IV: Full Architectural Language (Hero, Materials Monograph Grid & Four Principles) */}
-      <ArchitecturalLanguageSection embedded />
-
-      {/* Sculpted Project vs. Landowner Responsibility Charter — Arch Proportion Motif */}
+      {/* Sculpted Project vs. Landowner Responsibility Charter — Positioned Directly Between Pillar III and Architectural Language */}
       <section
         id="our-role"
         className="relative flex min-h-[85svh] scroll-mt-24 snap-start flex-col justify-center overflow-hidden border-t border-[#D8D0C5] bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28"
@@ -462,6 +459,9 @@ export default function Legacy() {
           </div>
         </div>
       </section>
+
+      {/* Section IV: Full Architectural Language (Arch Portal, Materials 3x2 Grid & Four Principles) */}
+      <ArchitecturalLanguageSection embedded />
     </div>
   );
 }
