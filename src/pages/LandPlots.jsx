@@ -7,7 +7,6 @@ import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 import Lightbox from "@/components/Lightbox";
-import NextLinks from "@/components/NextLinks";
 import { Reveal } from "@/components/motion";
 import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import {
@@ -638,7 +637,6 @@ export default function LandPlots() {
         </div>
       </section>
 
-      <NextLinks keys={["collections", "location"]} />
       <Lightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
     </div>
   );
