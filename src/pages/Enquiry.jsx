@@ -1,20 +1,14 @@
 import { useSearchParams } from "react-router-dom";
-import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
-import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import { useOverlayHeader } from "@/components/HeaderTone";
 import EnquiryForm, { normalizeInterest } from "@/components/EnquiryForm";
-import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import Img from "@/components/Img";
 import { Reveal } from "@/components/motion";
+import { FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import { CONTACT } from "@/data/estate";
 
 export default function Enquiry() {
-  useOverlayHeader("light");
   const { lang, t } = useLanguage();
-  const { resolveSlot } = useMedia();
-  const reduce = useReducedMotion();
   const isThai = lang === "th";
   const c = t.contact;
   const [params] = useSearchParams();
@@ -25,14 +19,6 @@ export default function Enquiry() {
   const foyerAlt = isThai
     ? "บรรยากาศหุบเขาและสถาปัตยกรรม ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
     : "Khao Yai valley estate and architecture at The Creston Hill";
-  const foyerMedia = resolveSlot("enquiry.hero.foyer", lang, {
-    kind: "video",
-    src: "/media/enquiry-hero.mp4?v=1",
-    poster: "/assets/enquiry-gate-hero.jpg",
-    alt: foyerAlt,
-    objectPosition: "50% 45%",
-  });
-  const hasFoyer = !foyerMedia.empty && Boolean(foyerMedia.src);
 
   const details = [
     ...(t.common.phone?.confirmed === true && t.common.phone?.value
@@ -45,75 +31,28 @@ export default function Enquiry() {
 
   return (
     <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="enquiry-page">
-      {/* Architectural Panoramic Hero — full-bleed behind transparent header */}
-      {hasFoyer && (
-        <div
-          className="relative min-h-[100svh] w-full overflow-hidden bg-[#4A3B34]"
-          data-cursor-theme="dark"
-          data-media-slot="enquiry.hero.foyer"
-        >
-          {foyerMedia.kind === "video" && !reduce ? (
-            <video
-              key={foyerMedia.src}
-              src={foyerMedia.src}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload={foyerMedia.src?.startsWith("blob:") ? "auto" : "metadata"}
-              poster={foyerMedia.poster || "/assets/enquiry-gate-hero.jpg"}
-              aria-label={foyerMedia.alt || foyerAlt}
-              onLoadedMetadata={(e) => {
-                if (typeof foyerMedia.playbackRate === "number") {
-                  e.currentTarget.playbackRate = foyerMedia.playbackRate;
-                }
-              }}
-              onPlay={(e) => {
-                if (typeof foyerMedia.playbackRate === "number") {
-                  e.currentTarget.playbackRate = foyerMedia.playbackRate;
-                }
-              }}
-              style={buildCropStyle(foyerMedia)}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          ) : (
-            <Img
-              src={foyerMedia.kind === "video" ? foyerMedia.poster || "/assets/enquiry-gate-hero.jpg" : foyerMedia.src}
-              alt={foyerMedia.alt || foyerAlt}
-              priority
-              sizes="100vw"
-              style={buildCropStyle(foyerMedia)}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          )}
-          <div
-            className="container-x absolute inset-x-0 bottom-8 z-10 text-left md:bottom-12"
-            style={{ textShadow: "0 2px 16px rgba(24,18,14,0.45)" }}
-          >
-            <p
-              className={`font-editorial-sans text-[11px] font-medium text-[#F7F3E8]/90 ${
-                isThai ? "text-[13px] tracking-normal" : "uppercase tracking-[0.24em]"
-              }`}
-            >
-              {c.hero.eyebrow}
-            </p>
-            <h1
-              className={`mt-3 font-display font-light text-[#F7F3E8] ${
-                isThai
-                  ? "text-[clamp(34px,4.5vw,56px)] leading-[1.3] tracking-normal"
-                  : "text-[clamp(44px,5.8vw,84px)] leading-[0.98] tracking-[-0.015em]"
-              }`}
-              data-testid="contact-hero"
-            >
-              {isThai ? "ติดต่อและนัดหมายเข้าชม" : "Contact"}
-            </h1>
-          </div>
-          <VisualSlotBadge slotId="enquiry.hero.foyer" empty={!hasFoyer} position="bottom-right" />
-        </div>
-      )}
+      {/* Unified Philosophy Cinema Hero — Bottom-Left Copy + Animated Scroll Cue */}
+      <FullBleedPhotoHero
+        slotId="enquiry.hero.foyer"
+        video="/media/enquiry-hero.mp4?v=1"
+        poster="/assets/enquiry-gate-hero.jpg"
+        image="/assets/enquiry-gate-hero.jpg"
+        alt={foyerAlt}
+        objectPosition="50% 45%"
+        eyebrow={c.hero.eyebrow}
+        lines={isThai ? ["ติดต่อและนัดหมาย", "การเข้าชมส่วนตัว"] : ["CONTACT", "THE CRESTON HILL"]}
+        headlineTestId="contact-hero"
+        bottomScrollCue={{
+          label: isThai ? "ติดต่อเรา" : "CONTACT",
+          href: "#contact-enquiry",
+          testid: "enquiry-hero-scroll",
+        }}
+        headerTone="light"
+        testid="enquiry-hero"
+      />
 
       {/* Velaa-Inspired Two-Column Contact & Underline-Only Form */}
-      <section className="bg-[#F7F2EA] py-20 md:py-28 lg:py-32" data-testid="contact-enquiry" data-motion-exclude="true">
+      <section id="contact-enquiry" className="scroll-mt-12 bg-[#F7F2EA] py-20 md:py-28 lg:py-32" data-testid="contact-enquiry" data-motion-exclude="true">
         <div className="container-x">
           <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-20">
             {/* Left Column: Frameless Architectural Timber Plaque + Get in touch + Direct Contact */}

@@ -104,21 +104,36 @@ export default function Footer() {
                 "linear-gradient(180deg, rgba(247,242,234,0.82) 0%, rgba(247,242,234,0.68) 48%, rgba(247,242,234,0.34) 100%)",
             }}
           />
-          <Reveal y={14} duration={0.5} className="relative z-10 mx-auto flex max-w-4xl flex-col items-center">
+          <Reveal
+            y={14}
+            duration={0.5}
+            className="relative z-10 mx-auto flex w-full max-w-[640px] flex-col items-center border border-[#C4AD8A]/45 bg-[#F7F2EA]/78 px-8 py-12 text-center backdrop-blur-[3px] sm:px-14 sm:py-14"
+          >
+            <span aria-hidden="true" className="mb-5 block h-px w-8 bg-[#C4AD8A]" />
             <h2
               className={`font-display font-light text-[#4A3B34] ${
                 isThai
-                  ? "text-[30px] leading-[1.35] tracking-normal sm:text-[38px]"
-                  : "text-[28px] leading-[1.18] tracking-[0.04em] sm:text-[36px] md:text-[40px]"
+                  ? "text-[30px] leading-[1.35] tracking-normal sm:text-[36px]"
+                  : "text-[30px] leading-[1.15] tracking-[0.02em] sm:text-[38px]"
               }`}
               data-testid="footer-appointment-heading"
             >
               {banner.heading}
             </h2>
-            <p className="mt-4 max-w-2xl font-editorial-sans text-[14.5px] font-normal leading-[1.72] text-[#4A3B34]/90">
-              <span className="block">{banner.line1}</span>
-              {banner.line2 && <span className="block">{banner.line2}</span>}
+            <p className="mt-4 max-w-[44ch] text-balance font-editorial-sans text-[14.5px] font-normal leading-[1.78] text-[#4A3B34]/88">
+              {banner.line1}
             </p>
+            {banner.line2 && (
+              <p
+                className={`mt-4 border-t border-[#C4AD8A]/45 pt-4 font-editorial-sans text-[#625D58] ${
+                  isThai
+                    ? "text-[13px] tracking-normal"
+                    : "text-[10.5px] uppercase tracking-[0.2em]"
+                }`}
+              >
+                {banner.line2}
+              </p>
+            )}
             <MagneticButton className="mt-8">
               <Link
                 to={to("/enquiry?interest=viewing")}

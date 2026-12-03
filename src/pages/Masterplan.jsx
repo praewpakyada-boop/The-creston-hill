@@ -50,18 +50,10 @@ export default function Masterplan() {
         objectPosition="50% 50%"
         eyebrow={m.hero.eyebrow}
         lines={m.hero.lines}
-        lead={m.hero.lead}
-        primaryCta={{
-          label: m.hero.exploreCta,
+        bottomScrollCue={{
+          label: isThai ? "สำรวจผังแม่บท" : "EXPLORE MASTERPLAN",
           href: "#aerial-explorer",
-          variant: "outline",
           testid: "masterplan-hero-explore",
-        }}
-        secondaryCta={{
-          label: isThai ? "นัดหมายเข้าชม →" : "PRIVATE VIEWING →",
-          to: "/enquiry?interest=land",
-          variant: "solid",
-          testid: "masterplan-hero-enquire",
         }}
         headerTone="light"
         testid="masterplan-hero"

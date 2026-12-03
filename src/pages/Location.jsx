@@ -45,15 +45,9 @@ export default function Location() {
         objectPosition="50% 42%"
         eyebrow={isThai ? "ทำเลที่ตั้ง" : "LOCATION"}
         lines={isThai ? ["หุบเขาส่วนตัว", "แห่งเขาใหญ่"] : ["IN THE FOOTHILLS", "OF KHAO YAI."]}
-        lead={
-          isThai
-            ? "เชิงเขาใหญ่ ใกล้ผืนป่าอุทยานแห่งชาติเขาใหญ่ และเดินทางสะดวกทั้งจากตัวเมืองปากช่องและกรุงเทพฯ"
-            : "In the foothills of Khao Yai: close to the national park’s forests, and within easy reach of Pak Chong town and Bangkok."
-        }
-        primaryCta={{
-          label: isThai ? "นัดหมายเข้าชมส่วนตัว" : "ARRANGE A PRIVATE VISIT",
-          to: "/enquiry?interest=viewing",
-          variant: "outline",
+        bottomScrollCue={{
+          label: isThai ? "การเดินทาง" : "GETTING HERE",
+          href: "#getting-here",
           testid: "location-hero-directions",
         }}
         headerTone="light"

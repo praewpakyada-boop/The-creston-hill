@@ -3,99 +3,14 @@ import { useLocation } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import Img from "@/components/Img";
 import { ImageReveal, Reveal } from "@/components/motion";
 import ParallaxFrame from "@/components/ParallaxFrame";
 import {
   EditorialDividerHeader,
   FullBleedPhotoHero,
 } from "@/components/restored/RestoredPrimitives";
-import { EditableMediaElement, EmptySlotAdminPlaceholder } from "@/components/media/EditableMedia";
+import { EditableMediaElement } from "@/components/media/EditableMedia";
 import { ArchitecturalLanguageSection } from "@/pages/ArchitecturalLanguage";
-
-// Ten-part Philosophy Editorial Index using 100% verified Creston Hill project photography (zero AI / zero banned CH-01)
-const TEN_CHAPTERS = [
-  {
-    no: "01",
-    img: "/assets/estate-valley-sunset.jpg",
-    thTitle: "ผืนดิน\nที่ยืนยาว",
-    thBody: "หุบเขาอันหาได้ยาก ที่ธรรมชาติค่อย ๆ หล่อหลอมขึ้นตามกาลเวลา และงดงามอย่างยั่งยืน",
-    enTitle: "Enduring\nLand",
-    enBody: "A rare valley shaped slowly by nature and held for lasting permanence.",
-  },
-  {
-    no: "02",
-    img: "/assets/creston-ii-exterior.jpg",
-    thTitle: "สถาปัตยกรรม\nที่หยั่งรากในพื้นที่",
-    thBody: "ภาษาการออกแบบที่เคารพผืนดิน ภูมิอากาศ และบริบทของเขาใหญ่",
-    enTitle: "Grounded\nArchitecture",
-    enBody: "An architectural grammar rooted in the terrain, climate and context of Khao Yai.",
-  },
-  {
-    no: "03",
-    img: "/assets/creston-iv-arrival.jpg",
-    thTitle: "ภาษาการออกแบบ\nเหนือกาลเวลา",
-    thBody: "American Contemporary: สัดส่วนคลาสสิก วัสดุธรรมชาติ และรายละเอียดอันประณีต",
-    enTitle: "Timeless\nLanguage",
-    enBody: "American Contemporary: classic proportions, honest materials and quiet detail.",
-  },
-  {
-    no: "04",
-    img: "/assets/creston-iv-veranda.jpg",
-    thTitle: "ใช้ชีวิต\nร่วมกับธรรมชาติ",
-    thBody: "บ้านที่เปิดรับทิวเขา อากาศบริสุทธิ์ และจังหวะของฤดูกาล",
-    enTitle: "Living with\nNature",
-    enBody: "Homes opening to mountain ridgelines, crisp air and the rhythm of seasons.",
-  },
-  {
-    no: "05",
-    img: "/assets/estate-lake.webp",
-    thTitle: "ความหนาแน่นต่ำ\nโดยการออกแบบ",
-    thBody: "57 แปลงใน 8 โซน แต่ละแปลงเว้นระยะห่างจากเพื่อนบ้านอย่างเหมาะสม",
-    enTitle: "Low Density\nby Design",
-    enBody: "57 plots across 8 zones, arranged with generous breathing space between neighbours.",
-  },
-  {
-    no: "06",
-    img: "/assets/creston-i-dusk.jpg",
-    thTitle: "วัสดุที่งดงาม\nตามกาลเวลา",
-    thBody: "หิน ไม้ และอิฐ ที่เลือกมาเพื่อให้งามขึ้นตามอายุ",
-    enTitle: "Materials That\nAge Well",
-    enBody: "Natural stone, warm timber and masonry selected to weather gracefully.",
-  },
-  {
-    no: "07",
-    img: "/assets/type-a-photo-pool.webp",
-    thTitle: "สถาปนิกของคุณ\nข้อกำหนดของเรา",
-    thBody: "คุณแต่งตั้งสถาปนิกเอง ทุกแบบบ้านผ่านการพิจารณาตามข้อกำหนดการออกแบบของโครงการ",
-    enTitle: "Your Architect,\nOur Guidelines",
-    enBody: "Appoint your own architect; every residence is reviewed within our shared design guidelines.",
-  },
-  {
-    no: "08",
-    img: "/assets/lifestyle-waterfall.jpg",
-    thTitle: "ภูมิทัศน์\nมาก่อน",
-    thBody: "แต่ละแปลงวางตามแนวลาดธรรมชาติของหุบเขา เปิดรับทิวทัศน์และแสงธรรมชาติ",
-    enTitle: "Landscape\nFirst",
-    enBody: "Every parcel follows the valley’s natural contours, welcoming views and daylight.",
-  },
-  {
-    no: "09",
-    img: "/assets/creston-iv-living-dining.jpg",
-    thTitle: "การเยี่ยมชม\nโครงการ",
-    thBody: "ยินดีต้อนรับผู้เยี่ยมชมทุกวัน 09.00–18.00 น. ชมภายใน Creston IV โดยการนัดหมาย",
-    enTitle: "Private\nViewings",
-    enBody: "Visitors are welcome daily; interior viewings of Creston IV are arranged by appointment.",
-  },
-  {
-    no: "10",
-    img: "/assets/legacy-lakeside.jpg",
-    thTitle: "ที่ดิน\nเพื่อส่งต่อ",
-    thBody: "ที่ดินส่วนบุคคลเพื่อสร้างบ้านในวันนี้ และส่งต่อในวันหน้า",
-    enTitle: "Land to\nPass On",
-    enBody: "Private titled valley land to build a family home today and pass on for generations.",
-  },
-];
 
 export default function Legacy() {
   const { lang, t } = useLanguage();
@@ -317,90 +232,89 @@ export default function Legacy() {
           >
             {isThai ? "ปรัชญาแห่งมรดกที่มีชีวิต" : "Philosophy of a Living Legacy"}
           </h2>
+          <div className="mx-auto mt-7 h-16 w-px bg-[#C4AD8A] md:mt-8 md:h-24" aria-hidden="true" />
         </Reveal>
       </section>
 
-      {/* Restored Roman Numeral Sections I, II & III — One Dedicated Full-Viewport Section per Message & Visual */}
+      {/* Roman Numeral Sections I, II & III — Full-Bleed 50/50 Split Alternating Video & Editorial */}
       <div data-testid="legacy-pillars">
         {pillars.map((pillar, idx) => (
           <section
             key={pillar.id}
             id={pillar.id}
-            className={`flex min-h-[calc(100svh-85px)] scroll-mt-[85px] snap-start items-center py-20 md:min-h-[100svh] md:py-28 ${
-              idx < pillars.length - 1 ? "border-b border-[#D8D0C5]/60" : ""
+            className={`grid min-h-[82svh] scroll-mt-[85px] snap-start grid-cols-1 lg:grid-cols-2 ${
+              idx < pillars.length - 1 ? "border-b border-[#D8D0C5]" : ""
             }`}
             data-testid={`legacy-${pillar.id}`}
           >
-            <div className="container-x w-full">
-              <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-                {/* Text Column */}
-                <Reveal
-                  className={`text-left lg:col-span-5 ${
-                    pillar.imgLeft ? "lg:order-2 lg:col-start-8" : "lg:order-1"
+            {/* Text Half */}
+            <div
+              className={`flex flex-col justify-center px-6 py-16 text-left sm:px-12 lg:px-16 xl:px-24 ${
+                pillar.imgLeft ? "lg:order-2" : "lg:order-1"
+              }`}
+            >
+              <Reveal className="max-w-[500px]">
+                <p className="font-display text-[54px] font-light leading-none text-[#625D58]">
+                  {pillar.roman}
+                </p>
+                <h2
+                  className={`mt-5 font-display font-light text-[#4A3B34] ${
+                    isThai
+                      ? "text-[clamp(30px,3.2vw,42px)] leading-[1.35] tracking-normal"
+                      : "text-[clamp(34px,3.6vw,48px)] leading-[1.12]"
                   }`}
                 >
-                  <p className="font-display text-[54px] font-light leading-none text-[#625D58]">
-                    {pillar.roman}
-                  </p>
-                  <h2
-                    className={`mt-5 font-display font-light text-[#4A3B34] ${
-                      isThai
-                        ? "text-[clamp(30px,3.2vw,42px)] leading-[1.35] tracking-normal"
-                        : "text-[clamp(34px,3.6vw,46px)] leading-[1.14]"
-                    }`}
-                  >
-                    {pillar.lines.map((line) => (
-                      <span key={line} className="block">
-                        {line}
-                      </span>
-                    ))}
-                  </h2>
-                  <p className="mt-5 max-w-[44ch] font-editorial-sans text-[15px] leading-[1.82] text-[#625D58]">
-                    {pillar.body}
-                  </p>
-                  <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#D8D0C5] pt-4">
-                    {pillar.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className={`font-editorial-sans text-[#625D58] ${
-                          isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.18em]"
-                        }`}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </Reveal>
-
-                {/* Photography Column */}
-                {(() => {
-                  const slotId = `philosophy.${pillar.id}`;
-                  const pMedia = resolveSlot(slotId, lang, { src: pillar.img, alt: pillar.lines.join(" ") });
-                  if (pMedia.empty && !visualEditMode) return null;
-                  return (
-                    <ImageReveal
-                      delay={0.1}
-                      className={`lg:col-span-6 ${
-                        pillar.imgLeft ? "lg:order-1 lg:col-start-1" : "lg:order-2 lg:col-start-7"
+                  {pillar.lines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </h2>
+                <p className="mt-5 max-w-[44ch] font-editorial-sans text-[15px] leading-[1.82] text-[#625D58]">
+                  {pillar.body}
+                </p>
+                <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#D8D0C5] pt-4">
+                  {pillar.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className={`font-editorial-sans text-[#625D58] ${
+                        isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.18em]"
                       }`}
                     >
-                      <ParallaxFrame className="aspect-[4/3] w-full bg-[#EFE7DC]" range={7}>
-                        <EditableMediaElement
-                          slotId={slotId}
-                          fallbackSrc={pillar.img}
-                          fallbackPoster={pillar.poster}
-                          fallbackAlt={pillar.lines.join(" ")}
-                          sizes="(min-width: 1024px) 48vw, 100vw"
-                          className={`h-full w-full object-cover ${
-                            pillar.id === "pillar-3" ? "brightness-[0.98] contrast-[1.03] saturate-[0.9] sepia-[0.08]" : ""
-                          }`}
-                        />
-                      </ParallaxFrame>
-                    </ImageReveal>
-                  );
-                })()}
-              </div>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </Reveal>
             </div>
+
+            {/* Full-Bleed Edge-to-Edge Video Half (Right for I & III, Left for II) */}
+            {(() => {
+              const slotId = `philosophy.${pillar.id}`;
+              const pMedia = resolveSlot(slotId, lang, { src: pillar.img, alt: pillar.lines.join(" ") });
+              if (pMedia.empty && !visualEditMode) return null;
+              return (
+                <ImageReveal
+                  delay={0.08}
+                  className={`relative min-h-[54svh] w-full overflow-hidden bg-[#2E2520] lg:min-h-[82svh] ${
+                    pillar.imgLeft ? "lg:order-1" : "lg:order-2"
+                  }`}
+                >
+                  <ParallaxFrame className="h-full w-full" range={6}>
+                    <EditableMediaElement
+                      slotId={slotId}
+                      fallbackSrc={pillar.img}
+                      fallbackPoster={pillar.poster}
+                      fallbackAlt={pillar.lines.join(" ")}
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      className={`h-full w-full object-cover ${
+                        pillar.id === "pillar-3" ? "brightness-[0.98] contrast-[1.03] saturate-[0.9] sepia-[0.08]" : ""
+                      }`}
+                    />
+                  </ParallaxFrame>
+                </ImageReveal>
+              );
+            })()}
           </section>
         ))}
       </div>
@@ -467,72 +381,6 @@ export default function Legacy() {
             </ul>
           </div>
         </div>
-      </section>
-
-      {/* Restored Ten-Part Philosophy Editorial Index (2 rows × 5 cards matching TH 02 · ปรัชญา@1x.png) */}
-      <section className="container-x pb-24 pt-10 md:pb-32" data-testid="legacy-ten-chapters">
-        <EditorialDividerHeader label={isThai ? "สิบบท" : "TEN CHAPTERS"} />
-
-        <ol className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-          {TEN_CHAPTERS.map((card) => (
-            <li
-              key={card.no}
-              className="flex flex-col border border-[#D8D0C5] bg-[#F7F2EA] text-left"
-              data-testid={`philosophy-chapter-${card.no}`}
-            >
-              <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span
-                    className={`font-editorial-sans text-[#625D58] ${
-                      isThai ? "text-[11px] tracking-normal" : "text-[9.5px] uppercase tracking-[0.18em]"
-                    }`}
-                  >
-                    {isThai ? "ปรัชญา" : "PHILOSOPHY"}
-                  </span>
-                  <span className="font-display text-[15px] font-light text-[#4A3B34] tabular-nums">
-                    {card.no}
-                  </span>
-                </div>
-
-                <h3
-                  className={`mt-4 whitespace-pre-line font-display font-light text-[#4A3B34] ${
-                    isThai ? "text-[21px] leading-[1.35] tracking-normal" : "text-[22px] leading-[1.2]"
-                  }`}
-                >
-                  {isThai ? card.thTitle : card.enTitle}
-                </h3>
-
-                <p className="mt-3 font-editorial-sans text-[13px] leading-[1.68] text-[#625D58]">
-                  {isThai ? card.thBody : card.enBody}
-                </p>
-              </div>
-
-              {(() => {
-                const chSlot = `philosophy.chapter-${card.no}`;
-                const chMedia = resolveSlot(chSlot, lang, {
-                  src: card.img,
-                  alt: isThai ? card.thTitle.replace("\n", " ") : card.enTitle.replace("\n", " "),
-                });
-                if (chMedia.empty && !visualEditMode) return null;
-                return (
-                  <div className="relative mt-auto aspect-square w-full overflow-hidden bg-[#EFE7DC]">
-                    {chMedia.empty ? (
-                      <EmptySlotAdminPlaceholder slotId={chSlot} className="h-full w-full" />
-                    ) : (
-                      <EditableMediaElement
-                        slotId={chSlot}
-                        fallbackSrc={card.img}
-                        fallbackAlt={isThai ? card.thTitle.replace("\n", " ") : card.enTitle.replace("\n", " ")}
-                        sizes="(min-width: 1024px) 18vw, (min-width: 640px) 45vw, 100vw"
-                        className="h-full w-full object-cover"
-                      />
-                    )}
-                  </div>
-                );
-              })()}
-            </li>
-          ))}
-        </ol>
       </section>
     </div>
   );

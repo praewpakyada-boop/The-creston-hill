@@ -64,19 +64,11 @@ export default function ResidenceDetail() {
         alt={`${data.type} — ${data.subtitle}`}
         objectPosition={heroPosition}
         eyebrow={data.eyebrow}
-        lines={[isThai ? data.type : data.type.toUpperCase()]}
-        lead={data.subtitle}
-        primaryCta={{
-          label: isThai ? "สอบถามข้อมูล →" : "ENQUIRE →",
-          to: `/enquiry?interest=viewing&ref=${residence.slug}`,
-          variant: "solid",
+        lines={[isThai ? data.type : data.type.toUpperCase(), data.subtitle]}
+        bottomScrollCue={{
+          label: isThai ? "รายละเอียด" : "OVERVIEW",
+          href: "#residence-overview",
           testid: "residence-hero-enquire",
-        }}
-        secondaryCta={{
-          label: r.all,
-          to: "/collections",
-          variant: "outline",
-          testid: "residence-hero-back",
         }}
         headerTone={residence.key === "b" ? "dark" : "light"}
         testid="residence-hero"
@@ -86,7 +78,7 @@ export default function ResidenceDetail() {
       <DescriptorStrip />
 
       {/* Section 1: Completed Architectural Reference — Two-Column Editorial Information Layout */}
-      <section className="container-x py-20 md:py-28" data-testid="residence-overview">
+      <section id="residence-overview" className="container-x scroll-mt-12 py-20 md:py-28" data-testid="residence-overview">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Narrative */}
           <Reveal className="text-left lg:col-span-5">

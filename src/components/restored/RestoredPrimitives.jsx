@@ -154,9 +154,10 @@ export function FullBleedPhotoHero({
   primaryCta = null, // { label, to?, href?, onClick?, variant?: 'solid' | 'outline' }
   secondaryCta = null,
   bottomScrollCue = null,
-  align = "center",
-  compactHeadline = false,
-  italicSecondLine = false,
+  align = "bottom-left",
+  compactHeadline = true,
+  italicSecondLine = true,
+  headlineTestId = undefined,
   minHeight = "min-h-[100svh]",
   headerTone = "light",
   videoPlaybackRate = 1,
@@ -346,6 +347,7 @@ export function FullBleedPhotoHero({
           )}
 
           <h1
+            data-testid={headlineTestId}
             className={`${compactHeadline ? "mt-3.5" : "mt-5"} font-display font-light text-[#F7F2EA] ${
               compactHeadline
                 ? isThai

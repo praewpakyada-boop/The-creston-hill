@@ -187,11 +187,11 @@ export default function Lifestyles() {
         objectPosition="50% 35%"
         eyebrow={isThai ? "ไลฟ์สไตล์และแกลเลอรี" : "LIFESTYLE & GALLERY"}
         lines={isThai ? ["วิถีชีวิต", "ที่ร้อยเรียงอย่างลงตัว"] : ["A LIFE", "WELL COMPOSED."]}
-        lead={
-          isThai
-            ? "พื้นที่ว่าง ธรรมชาติอันงดงาม และจังหวะเวลาอันเงียบสงบ ณ เดอะ เครสตัน ฮิลล์"
-            : "Space, natural beauty and the quiet luxury of time."
-        }
+        bottomScrollCue={{
+          label: isThai ? "สำรวจเรื่องราว" : "DISCOVER",
+          href: "#lifestyles-moments",
+          testid: "lifestyles-hero-scroll",
+        }}
         headerTone="light"
         testid="lifestyles-hero"
       />
@@ -200,7 +200,7 @@ export default function Lifestyles() {
       <DescriptorStrip />
 
       {/* Section 1: Morning / Afternoon / Evening Photographic Triptych */}
-      <section className="container-x py-20 md:py-24" data-testid="lifestyles-moments">
+      <section id="lifestyles-moments" className="container-x scroll-mt-12 py-20 md:py-24" data-testid="lifestyles-moments">
         <EditorialDividerHeader
           label={isThai ? "วันเวลาที่ดำเนินไปตามแสงของหุบเขา" : "DAYS SET BY THE VALLEY'S LIGHT"}
         />

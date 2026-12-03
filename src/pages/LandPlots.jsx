@@ -219,18 +219,10 @@ export default function LandPlots() {
         objectPosition="50% 50%"
         eyebrow={m.hero.eyebrow}
         lines={m.hero.lines}
-        lead={m.hero.lead}
-        primaryCta={{
-          label: m.hero.exploreCta,
+        bottomScrollCue={{
+          label: isThai ? "แปลงที่ดิน" : "LAND COLLECTION",
           href: "#land-collection",
-          variant: "outline",
           testid: "masterplan-hero-explore",
-        }}
-        secondaryCta={{
-          label: isThai ? "สอบถามข้อมูล →" : "ENQUIRE →",
-          to: "/enquiry?interest=land",
-          variant: "solid",
-          testid: "masterplan-hero-enquire",
         }}
         headerTone="light"
         testid="masterplan-hero"

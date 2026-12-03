@@ -36,18 +36,10 @@ export default function Collections() {
         objectPosition="50% 50%"
         eyebrow={r.hero.eyebrow}
         lines={r.hero.lines}
-        lead={r.hero.lead}
-        primaryCta={{
-          label: r.filters.land,
-          to: "/collections/land",
-          variant: "solid",
+        bottomScrollCue={{
+          label: isThai ? "คอลเลกชัน" : "COLLECTIONS",
+          href: "#collections-land-summary",
           testid: "collections-hero-land",
-        }}
-        secondaryCta={{
-          label: isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE",
-          to: "/legacy#architectural-language",
-          variant: "outline",
-          testid: "collections-hero-arch-lang",
         }}
         headerTone="light"
         testid="collections-hero"
@@ -56,7 +48,7 @@ export default function Collections() {
       <DescriptorStrip />
 
       {/* Land Collection & Architectural Language Dual Editorial Strip */}
-      <section className="container-x pt-16 md:pt-20" data-testid="collections-land-summary">
+      <section id="collections-land-summary" className="container-x scroll-mt-12 pt-16 md:pt-20" data-testid="collections-land-summary">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="border border-[#D8D0C5] bg-[#EFE7DC] p-8 text-left md:p-10">
             <p className="eyebrow">{r.land.eyebrow}</p>

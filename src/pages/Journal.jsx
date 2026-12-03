@@ -58,11 +58,9 @@ export default function Journal() {
         objectPosition="50% 50%"
         eyebrow={j.hero.eyebrow}
         lines={j.hero.lines}
-        lead={j.hero.sub}
-        primaryCta={{
-          label: j.hero.cta,
+        bottomScrollCue={{
+          label: isThai ? "อ่านบันทึก" : "THE JOURNAL",
           href: "#journal-index",
-          variant: "outline",
           testid: "journal-hero-cta",
         }}
         headerTone="light"
