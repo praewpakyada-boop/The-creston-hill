@@ -2,7 +2,6 @@ import { useSearchParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import EnquiryForm, { normalizeInterest } from "@/components/EnquiryForm";
-import Img from "@/components/Img";
 import { Reveal } from "@/components/motion";
 import { FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import { CONTACT } from "@/data/estate";
@@ -55,23 +54,8 @@ export default function Enquiry() {
       <section id="contact-enquiry" className="scroll-mt-12 bg-[#F7F2EA] py-20 md:py-28 lg:py-32" data-testid="contact-enquiry" data-motion-exclude="true">
         <div className="container-x">
           <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-20">
-            {/* Left Column: Frameless Architectural Timber Plaque + Get in touch + Direct Contact */}
+            {/* Left Column: Get in touch + Direct Contact */}
             <Reveal className="text-left lg:col-span-5" data-testid="contact-details-column">
-              <figure className="mb-10 overflow-hidden">
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[#4A3B34]">
-                  <Img
-                    src="/assets/enquiry-timber-sign.jpg"
-                    alt={
-                      isThai
-                        ? "ป้ายไม้และตราสัญลักษณ์ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
-                        : "The Creston Hill brushed brass and weathered timber estate emblem, Khao Yai"
-                    }
-                    sizes="(min-width: 1024px) 38vw, 100vw"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              </figure>
-
               <h2
                 className={`font-display font-light text-[#4A3B34] ${
                   isThai
