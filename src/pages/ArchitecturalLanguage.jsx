@@ -341,16 +341,8 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
           </Reveal>
         </div>
 
-        {/* Soft Staggered 12-Column Architectural Monograph Spreads (Zero text stamped over photos) */}
+        {/* Clean Borderless 3x2 Architectural Material Grid (Zero frames, pure texture clarity) */}
         {(() => {
-          const spreadLayouts = [
-            { col: "lg:col-span-7", aspect: "aspect-[4/3]", offset: "" },
-            { col: "lg:col-span-4 lg:col-start-9", aspect: "aspect-[4/5]", offset: "lg:mt-20" },
-            { col: "lg:col-span-4 lg:col-start-1", aspect: "aspect-[4/5]", offset: "lg:mt-4" },
-            { col: "lg:col-span-7 lg:col-start-6", aspect: "aspect-[4/3]", offset: "lg:mt-16" },
-            { col: "lg:col-span-7", aspect: "aspect-[16/10]", offset: "lg:mt-6" },
-            { col: "lg:col-span-4 lg:col-start-9", aspect: "aspect-[4/5]", offset: "lg:-mt-10" },
-          ];
           const resolvedPlates = MATERIAL_PLATES.map((plate, idx) => {
             const slotId = `archlang.material-${idx + 1}`;
             const mMedia = resolveSlot(slotId, lang, {
@@ -373,54 +365,47 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
 
           return (
             <>
-              <div className="mt-16 grid grid-cols-1 items-start gap-y-16 md:mt-20 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-24">
+              <div className="mt-14 grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 md:mt-16">
                 {resolvedPlates.map(({ plate, idx, slotId, mMedia, caption }) => {
                   if (mMedia.empty && !visualEditMode) return null;
-                  const layout = spreadLayouts[idx % spreadLayouts.length];
                   return (
-                    <ImageReveal
-                      key={plate.enLabel}
-                      delay={(idx % 2) * 0.12}
-                      className={`${layout.col} ${layout.offset}`}
-                    >
+                    <ImageReveal key={plate.enLabel} delay={(idx % 3) * 0.08}>
                       <figure className="group text-left">
                         <button
                           type="button"
                           onClick={() => !mMedia.empty && setOpenPlateIdx(idx)}
                           aria-label={`${caption} — ${isThai ? "เปิดดูเต็มภาพ" : "View full frame"}`}
-                          className="relative block w-full cursor-zoom-in overflow-hidden border border-[#D8D0C5]/75 bg-[#EFE7DC]/70 p-2.5 text-left transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#C4AD8A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4 sm:p-3"
+                          className="relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-[#4A3B34]/10 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
                         >
-                          <div className={`relative ${layout.aspect} w-full overflow-hidden bg-[#4A3B34]/10`}>
-                            {mMedia.empty ? (
-                              <EmptySlotAdminPlaceholder slotId={slotId} className="h-full w-full" />
-                            ) : (
-                              <>
-                                <EditableMediaElement
-                                  slotId={slotId}
-                                  fallbackSrc={plate.src}
-                                  fallbackAlt={isThai ? plate.thAlt : plate.enAlt}
-                                  fallbackPosition={plate.pos}
-                                  sizes="(min-width: 1024px) 52vw, 100vw"
-                                  className="h-full w-full object-cover transition-transform duration-[950ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
-                                />
-                                <span
-                                  aria-hidden="true"
-                                  className="pointer-events-none absolute bottom-3 right-3 border border-[#F7F2EA]/70 bg-[#4A3B34]/65 px-3 py-1 font-editorial-sans text-[9.5px] uppercase tracking-[0.2em] text-[#F7F2EA] opacity-0 backdrop-blur-xs transition-opacity duration-400 group-hover:opacity-100"
-                                >
-                                  {isThai ? "ขยายเต็มภาพ ↗" : "DETAIL ↗"}
-                                </span>
-                              </>
-                            )}
-                          </div>
+                          {mMedia.empty ? (
+                            <EmptySlotAdminPlaceholder slotId={slotId} className="h-full w-full" />
+                          ) : (
+                            <>
+                              <EditableMediaElement
+                                slotId={slotId}
+                                fallbackSrc={plate.src}
+                                fallbackAlt={isThai ? plate.thAlt : plate.enAlt}
+                                fallbackPosition={plate.pos}
+                                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
+                                className="h-full w-full object-cover transition-transform duration-[950ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+                              />
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute bottom-3 right-3 bg-[#4A3B34]/65 px-3 py-1 font-editorial-sans text-[9.5px] uppercase tracking-[0.2em] text-[#F7F2EA] opacity-0 backdrop-blur-xs transition-opacity duration-400 group-hover:opacity-100"
+                              >
+                                {isThai ? "ขยายเต็มภาพ ↗" : "DETAIL ↗"}
+                              </span>
+                            </>
+                          )}
                         </button>
 
-                        <figcaption className="mt-4 flex items-center gap-3.5 px-1">
+                        <figcaption className="mt-4 flex items-center gap-3">
                           <span className="font-display text-[13px] font-light tracking-[0.16em] text-[#A49386] tabular-nums">
                             {String(idx + 1).padStart(2, "0")}
                           </span>
                           <span
                             aria-hidden="true"
-                            className="block h-px w-6 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-11"
+                            className="block h-px w-5 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-9"
                           />
                           <span
                             className={`font-editorial-sans text-[#4A3B34] ${
