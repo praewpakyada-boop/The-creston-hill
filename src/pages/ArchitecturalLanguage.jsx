@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
@@ -123,7 +122,7 @@ function PrincipleIcon({ type }) {
 }
 
 export function ArchitecturalLanguageSection({ embedded = false }) {
-  const { lang, to } = useLanguage();
+  const { lang } = useLanguage();
   const { resolveSlot, visualEditMode } = useMedia();
   const reduce = useReducedMotion();
   const isThai = lang === "th";
@@ -278,18 +277,6 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
                   ? "วัสดุอันทรงคุณค่า รูปทรงที่มั่นคง และรายละเอียดอันประณีต ในภาษาที่สถาปนิกของเจ้าของบ้านทุกคนสามารถสื่อสารร่วมกันได้"
                   : "Rich materials, strong forms and thoughtful details, in a language every owner’s architect can speak."}
               </p>
-
-              <div className="mt-9">
-                <Link
-                  to={to("/enquiry?interest=land")}
-                  data-testid="arch-lang-request-guidelines"
-                  className={`inline-flex min-h-[46px] items-center justify-center border border-[#4A3B34]/65 px-7 py-3 font-editorial-sans text-[#4A3B34] transition-colors duration-200 hover:bg-[#4A3B34] hover:text-[#F7F2EA] ${
-                    isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.2em]"
-                  }`}
-                >
-                  {isThai ? "ขอรับข้อกำหนดการออกแบบ →" : "REQUEST THE GUIDELINES →"}
-                </Link>
-              </div>
             </Reveal>
           </div>
         </section>

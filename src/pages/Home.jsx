@@ -368,7 +368,7 @@ export default function Home({ preview = false }) {
       <section
         ref={materialRef}
         id="materiality"
-        className="border-t border-[#D8D0C5] bg-[#F7F2EA] py-24 md:py-36"
+        className="border-t border-[#D8D0C5] bg-[#F7F2EA] pt-20 pb-10 md:pt-28 md:pb-14"
         data-testid="home-materiality"
       >
         <div className="container-x">
@@ -478,7 +478,7 @@ export default function Home({ preview = false }) {
       </section>
 
       {/* 03 / ARCHITECTURE — FOUR PERSPECTIVES ON HOME (CRESTON I–IV) */}
-      <section id="architectural-references" className="py-24 md:py-36" data-testid="home-architectural-references">
+      <section id="architectural-references" className="pt-12 pb-16 md:pt-16 md:pb-20" data-testid="home-architectural-references">
         <div className="container-x">
           <Reveal className="max-w-3xl text-left">
             <p className={`eyebrow ${isThai ? "!tracking-normal" : ""}`}>
@@ -508,11 +508,11 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-      {/* AMERICAN CONTEMPORARY — SCULPTURAL MOUNTAIN LOGO MASK WITH SEAMLESS MIST BLEND & CRESTON I–IV REEL */}
+      {/* STARRY NIGHTS — SCULPTURAL MOUNTAIN LOGO MASK WITH LUXURY TWINKLING STARLIGHT FILM */}
       <section
         ref={legacyRef}
         id="legacy"
-        className="relative flex min-h-[96svh] snap-start flex-col items-center justify-center overflow-hidden px-6 py-32 text-center text-[#4A3B34] md:py-44"
+        className="relative flex min-h-[88svh] snap-start flex-col items-center justify-center overflow-hidden px-6 py-24 text-center text-[#4A3B34] md:py-32"
         style={{
           background:
             "linear-gradient(180deg, #F7F2EA 0%, #EFE7DC 10%, #C8B9AC 24%, #A49386 38%, #A49386 64%, #C8B9AC 78%, #EFE7DC 91%, #F7F2EA 100%)",
@@ -525,19 +525,10 @@ export default function Home({ preview = false }) {
             <p className={`eyebrow !text-[#4A3B34]/80 ${isThai ? "!tracking-normal" : ""}`}>
               {h.legacy.eyebrow}
             </p>
-            <h2
-              className={`mt-5 font-display font-light text-[#4A3B34] ${
-                isThai
-                  ? "text-[clamp(32px,3.8vw,50px)] leading-[1.35] tracking-normal"
-                  : "text-[clamp(38px,4.8vw,64px)] leading-[1.08] tracking-[-0.01em]"
-              }`}
-            >
-              American <em className="italic">Contemporary</em>
-            </h2>
           </Reveal>
 
-          {/* Sculptural Creston Hill Mountain & Lake Vector Silhouette filled with Creston I–IV Architectural Reel */}
-          <Reveal delay={0.12} className="mt-12 w-full max-w-[1140px] md:mt-16">
+          {/* Sculptural Creston Hill Mountain & Lake Vector Silhouette filled with Luxury Starry Nights Twinkle Film */}
+          <Reveal delay={0.12} className="mt-10 w-full max-w-[1140px] md:mt-14">
             <div
               className="relative mx-auto aspect-[119/28] w-full overflow-hidden"
               style={{
@@ -558,18 +549,18 @@ export default function Home({ preview = false }) {
               >
                 {reduce ? (
                   <img
-                    src="/assets/american-contemporary-reel-poster.jpg"
+                    src="/assets/starry-nights-twinkle-poster.jpg"
                     alt={
                       isThai
-                        ? "สถาปัตยกรรม American Contemporary บ้านอ้างอิง Creston I–IV ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
-                        : "American Contemporary architecture — Creston I–IV residences at The Creston Hill, Khao Yai"
+                        ? "ท้องฟ้าประดับดาวยามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
+                        : "Starry twilight sky and valley lake at The Creston Hill, Khao Yai"
                     }
                     className="h-full w-full object-cover object-center"
                   />
                 ) : (
                   <video
-                    src="/media/american-contemporary-reel.mp4"
-                    poster="/assets/american-contemporary-reel-poster.jpg"
+                    src="/media/starry-nights-twinkle.mp4"
+                    poster="/assets/starry-nights-twinkle-poster.jpg"
                     autoPlay
                     muted
                     loop
@@ -577,8 +568,8 @@ export default function Home({ preview = false }) {
                     preload="metadata"
                     aria-label={
                       isThai
-                        ? "สถาปัตยกรรม American Contemporary บ้านอ้างอิง Creston I–IV ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
-                        : "American Contemporary architecture — Creston I–IV residences at The Creston Hill, Khao Yai"
+                        ? "ท้องฟ้าประดับดาวยามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
+                        : "Starry twilight sky and valley lake at The Creston Hill, Khao Yai"
                     }
                     className="h-full w-full object-cover object-center"
                   />
