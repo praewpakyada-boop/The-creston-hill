@@ -96,10 +96,7 @@ export default function CrestonChapterAccordion() {
                 <VisualSlotBadge slotId={`${res.slug}.card.media`} position="top-right" />
 
                 {/* Expanded Top Metadata */}
-                <div className="absolute inset-x-0 top-0 flex items-center justify-between px-8 py-6 text-[#F7F2EA]">
-                  <span className="font-editorial-sans text-[11px] uppercase tracking-[0.22em] text-[#F7F2EA]/85">
-                    {chapterNum} / 04 · {t.residence.completedCaption}
-                  </span>
+                <div className="absolute inset-x-0 top-0 flex items-center justify-end px-8 py-6 text-[#F7F2EA]">
                   <span className="font-display text-[17px] font-light tracking-[0.14em] text-[#F7F2EA]">
                     {res.area} m²
                   </span>
