@@ -228,28 +228,73 @@ export default function ResidenceDetail() {
         </div>
 
         {galleryPhotos.length > 0 ? (
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          /* Architectural Photographic Monograph Layout: Alternating Full-Width Master Plates & Asymmetric 7:5 Detail Spreads */
+          <div className="mt-12 grid grid-cols-1 gap-y-12 md:gap-y-16 lg:grid-cols-12 lg:gap-x-10">
             {galleryPhotos.map((photoItem, pIdx) => {
               const cap = photoItem.resolvedCaption || (photoItem.capKey ? r.photoCaps[photoItem.capKey] : null) || data.type;
+              const mod = pIdx % 4;
+              const spanClass =
+                mod === 0
+                  ? "lg:col-span-12"
+                  : mod === 1
+                    ? "lg:col-span-7"
+                    : mod === 2
+                      ? "lg:col-span-5"
+                      : "lg:col-span-10 lg:col-start-2";
+              const aspectClass =
+                mod === 0
+                  ? "aspect-[16/10] md:aspect-[21/10]"
+                  : mod === 1
+                    ? "aspect-[4/3]"
+                    : mod === 2
+                      ? "aspect-[4/3] lg:aspect-[5/4]"
+                      : "aspect-[16/10]";
+              const sizesAttr =
+                mod === 0
+                  ? "(min-width: 1024px) 92vw, 100vw"
+                  : mod === 1
+                    ? "(min-width: 1024px) 56vw, 100vw"
+                    : mod === 2
+                      ? "(min-width: 1024px) 38vw, 100vw"
+                      : "(min-width: 1024px) 78vw, 100vw";
+              const plateNum = String(pIdx + 1).padStart(2, "0");
+
               return (
-                <ImageReveal as="figure" delay={(pIdx % 3) * 0.08} key={photoItem.id || `${photoItem.src}-${pIdx}`} className="group text-left">
+                <ImageReveal
+                  as="figure"
+                  delay={mod === 2 ? 0.1 : 0}
+                  key={photoItem.id || `${photoItem.src}-${pIdx}`}
+                  className={`group text-left ${spanClass}`}
+                >
                   <button
                     type="button"
                     onClick={() => setOpen(pIdx)}
                     aria-label={`${cap} — ${t.common.viewFull}`}
-                    className="block w-full overflow-hidden bg-[#EFE7DC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
+                    className="relative block w-full overflow-hidden border border-[#D8D0C5]/75 bg-[#EFE7DC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
                     data-testid={`residence-photo-${pIdx}`}
                   >
                     <Img
                       src={photoItem.src}
                       alt={photoItem.resolvedAlt || `${data.type} — ${cap}`}
-                      sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+                      sizes={sizesAttr}
+                      data-photo-grade={photoItem.grade || undefined}
                       style={photoItem.objectPosition ? { objectPosition: photoItem.objectPosition } : undefined}
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-estate group-hover:scale-[1.03]"
+                      className={`${aspectClass} w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]`}
                     />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-3.5 right-3.5 border border-[#F7F2EA]/40 bg-[#4A3B34]/65 px-3 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.2em] text-[#F7F2EA] opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100"
+                    >
+                      {isThai ? "ขยายเต็มภาพ ↗" : "FULL FRAME ↗"}
+                    </span>
                   </button>
-                  <figcaption className="mt-2.5 font-editorial-sans text-[12px] text-[#625D58]">
-                    {cap}
+                  <figcaption className="mt-3.5 flex items-baseline justify-between gap-4 border-t border-[#D8D0C5]/70 pt-3">
+                    <span className="font-editorial-sans text-[12.5px] leading-relaxed text-[#5D4B43]">
+                      {cap}
+                    </span>
+                    <span className="shrink-0 font-display text-[12px] tracking-[0.16em] text-[#81736A]">
+                      {isThai ? `ภาพที่ ${plateNum}` : `PLATE ${plateNum}`}
+                    </span>
                   </figcaption>
                 </ImageReveal>
               );

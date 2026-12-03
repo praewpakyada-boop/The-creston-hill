@@ -606,14 +606,14 @@ export const MEDIA_GALLERIES = [
     labelTh: "แกลเลอรีหลักหน้าไลฟ์สไตล์",
     supportsCategories: true,
     defaultItems: [
-      { id: "lg-1", legacySrc: "/assets/estate-lakeside.webp", category: "landscape", span: "md:col-span-8", aspect: "aspect-[16/10] md:aspect-auto md:h-[420px]", caption: { en: "Forested foothills and quiet lakeside meadow at The Creston Hill", th: "แนวสันเขาและภูมิทัศน์ผืนน้ำอันเงียบสงบ ณ เดอะ เครสตัน ฮิลล์" } },
-      { id: "lg-2", legacySrc: "/assets/type-a-photo-pool.webp", category: "architecture", span: "md:col-span-4", aspect: "aspect-[4/3] md:aspect-auto md:h-[420px]", caption: { en: "Sunlit pool terrace framed by natural stone and valley canopy", th: "ระเบียงสระว่ายน้ำรับแสงธรรมชาติท่ามกลางแนวไม้เขาใหญ่" } },
-      { id: "lg-3", legacySrc: "/assets/creston-iv-veranda.jpg", category: "architecture", span: "md:col-span-4", aspect: "aspect-[4/4]", caption: { en: "Sheltered timber veranda opening toward the morning ridge", th: "เฉลียงไม้ใต้ชายคากว้างเปิดรับวิวทิวเขา" } },
-      { id: "lg-4", legacySrc: "/assets/estate-valley-sunset.jpg", category: "landscape", span: "md:col-span-4", aspect: "aspect-[4/4]", caption: { en: "Highland light drifting across the Khao Yai valley hills", th: "แสงยามเย็นเหนือทิวเขาและหุบเขาเขาใหญ่" } },
-      { id: "lg-5", legacySrc: "/assets/lifestyle-waterfall.jpg", category: "landscape", span: "md:col-span-8", aspect: "aspect-[16/10] md:aspect-auto md:h-[420px]", caption: { en: "Natural limestone garden terrace and dappled afternoon shade", th: "ลานหินธรรมชาติและเงาไม้ยามบ่ายภายในโครงการ" } },
-      { id: "lg-6", legacySrc: "/assets/lifestyle-private-dining.webp", category: "lifestyle", span: "md:col-span-4", aspect: "aspect-[4/3] md:aspect-auto md:h-[420px]", caption: { en: "Warm family dining table framed by natural light", th: "โต๊ะอาหารและช่วงเวลาอันอบอุ่นของครอบครัว" } },
-      { id: "lg-7", legacySrc: "/assets/creston-iv-living-dining.jpg", category: "lifestyle", span: "md:col-span-8", aspect: "aspect-[16/10] md:aspect-auto md:h-[420px]", caption: { en: "Living and dining pavilion opening onto the valley garden", th: "โถงนั่งเล่นและรับประทานอาหารที่เชื่อมสู่สวนและหุบเขา" } },
-      { id: "lg-8", legacySrc: "/assets/type-a-photo-pavilion.webp", category: "architecture", span: "md:col-span-4", aspect: "aspect-[4/3] md:aspect-auto md:h-[420px]", caption: { en: "Garden pavilion and lawn at golden hour", th: "ศาลาพักผ่อนในสวนยามแสงเย็น" } },
+      { id: "lg-1", legacySrc: "/assets/creston-i-lakeside-master.jpg", category: "landscape", grade: "master", span: "md:col-span-8", aspect: "aspect-[16/10] md:aspect-auto md:h-[460px]", caption: { en: "Creston I reflected across the quiet valley lagoon and forested Khao Yai foothills", th: "เรือนพักริมทะเลสาบ Creston I ท่ามกลางผืนน้ำสงบและทิวเขาใหญ่" } },
+      { id: "lg-2", legacySrc: "/assets/creston-water-court-real.jpg", category: "architecture", grade: "master", span: "md:col-span-4", aspect: "aspect-[4/5] md:aspect-auto md:h-[460px]", caption: { en: "Hand-laid natural stone water court and mature valley pines framing the arrival pavilion", th: "ลานน้ำพุหินธรรมชาติและแนวสนใหญ่รับทางเข้าเรือนรับรอง" } },
+      { id: "lg-3", legacySrc: "/assets/creston-iv-pool-terrace-master.jpg", category: "architecture", grade: "master", span: "md:col-span-7", aspect: "aspect-[16/10] md:aspect-auto md:h-[430px]", caption: { en: "Sunlit pool terrace and brick-columned pergola opening directly to the mountain ridge", th: "ระเบียงสระว่ายน้ำและเฉลียงเสาอิฐธรรมชาติเปิดรับแสงและทิวเขา" } },
+      { id: "lg-4", legacySrc: "/assets/creston-twilight-boardwalk-real.jpg", category: "landscape", grade: "master", span: "md:col-span-5", aspect: "aspect-[4/5] md:aspect-auto md:h-[430px]", caption: { en: "Timber boardwalk beneath a clear starlit Khao Yai twilight sky", th: "สะพานไม้ริมน้ำใต้ท้องฟ้าประดับดาวยามค่ำคืนแห่งหุบเขาใหญ่" } },
+      { id: "lg-5", legacySrc: "/assets/lifestyle-waterfall.jpg", category: "landscape", grade: "exterior", span: "md:col-span-8", aspect: "aspect-[16/10] md:aspect-auto md:h-[420px]", caption: { en: "Natural limestone garden terrace and dappled afternoon shade", th: "ลานหินธรรมชาติและเงาไม้ยามบ่ายภายในโครงการ" } },
+      { id: "lg-6", legacySrc: "/assets/lifestyle-private-dining.webp", category: "lifestyle", grade: "interior", span: "md:col-span-4", aspect: "aspect-[4/3] md:aspect-auto md:h-[420px]", caption: { en: "Warm family dining table framed by natural light", th: "โต๊ะอาหารและช่วงเวลาอันอบอุ่นของครอบครัว" } },
+      { id: "lg-7", legacySrc: "/assets/creston-iv-living-hall.webp", category: "lifestyle", grade: "interior", span: "md:col-span-7", aspect: "aspect-[16/10] md:aspect-auto md:h-[420px]", caption: { en: "Double-height living hall opening onto the valley garden", th: "โถงนั่งเล่นเพดานสูงที่เปิดเชื่อมสู่สวนและหุบเขา" } },
+      { id: "lg-8", legacySrc: "/assets/type-a-photo-pavilion.webp", category: "architecture", grade: "exterior", span: "md:col-span-5", aspect: "aspect-[4/3] md:aspect-auto md:h-[420px]", caption: { en: "Garden pavilion and lawn at golden hour", th: "ศาลาพักผ่อนในสวนยามแสงเย็น" } },
     ],
   },
   ...RESIDENCES.map((res) => ({
@@ -621,10 +621,11 @@ export const MEDIA_GALLERIES = [
     page: res.slug,
     label: `Creston ${res.roman} — Completed Photography Gallery`,
     labelTh: `Creston ${res.roman} — แกลเลอรีภาพถ่ายสร้างจริง`,
-    defaultItems: (res.photos || []).slice(1).map((p, idx) => ({
+    defaultItems: (res.photos || []).map((p, idx) => ({
       id: `${res.slug}-g-${idx + 1}`,
       legacySrc: p.src,
       capKey: p.cap,
+      grade: p.grade || "exterior",
       desktopFocal: p.objectPosition
         ? (() => {
             const parts = p.objectPosition.split(/\s+/).map((v) => parseFloat(v));

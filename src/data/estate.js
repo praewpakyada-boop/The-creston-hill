@@ -34,7 +34,7 @@ export const ZONES = [
   { key: "g", label: "G", range: "G1-1–G3-5" },
 ];
 
-const photo = (t, name, cap) => ({ src: `/assets/type-${t}-photo-${name}.webp`, cap });
+const photo = (t, name, cap, grade = "exterior") => ({ src: `/assets/type-${t}-photo-${name}.webp`, cap, grade });
 
 export const RESIDENCES = [
   {
@@ -52,23 +52,23 @@ export const RESIDENCES = [
     heroPosition: "50% 50%",
     video: "/media/creston-i-loop.mp4",
     renderings: ["/assets/type-a-interior-1.webp", "/assets/type-a-interior-2.webp", "/assets/type-a-interior-3.webp"],
-    // Gallery sequence follows Place -> House -> Detail (Lakeside -> Dusk Light -> Pavilion -> Identity Shot: Pool Terrace -> Gathering -> Suites & Detail).
+    // Gallery sequence follows Place -> House -> Detail (Master Lakeside -> Front -> Dusk Light -> Pavilion -> Pool Terrace -> Gathering -> Suites & Detail).
     photos: [
-      { src: "/assets/creston-i-exterior.jpg", cap: "front" },
-      photo("a", "lakeside", "lakeside"),
-      { src: "/assets/creston-i-dusk.jpg", cap: "dusk" },
-      photo("a", "pavilion", "pavilion"),
-      photo("a", "pool", "pool"), // Identity Shot: Rear terrace connecting directly to the pool
-      { src: "/assets/creston-i-living.jpg", cap: "living" },
-      { src: "/assets/creston-i-dining.jpg", cap: "dining", objectPosition: "50% 60%" },
-      photo("a", "kitchen", "kitchen"),
-      { src: "/assets/creston-i-lounge.jpg", cap: "lounge" },
-      { src: "/assets/creston-i-master-bedroom.jpg", cap: "masterBedroom" },
-      { src: "/assets/creston-i-master-suite.jpg", cap: "masterSuite" },
-      { src: "/assets/creston-i-bedroom-2.jpg", cap: "guestBedroom" },
-      { src: "/assets/creston-i-study.jpg", cap: "study" },
-      { src: "/assets/creston-i-dressing.jpg", cap: "dressing" },
-      { src: "/assets/creston-i-bathroom.jpg", cap: "bathroom" },
+      { src: "/assets/creston-i-lakeside-master.jpg", cap: "lakeside", grade: "master" },
+      { src: "/assets/creston-i-exterior.jpg", cap: "front", grade: "exterior" },
+      { src: "/assets/creston-i-dusk.jpg", cap: "dusk", grade: "exterior" },
+      photo("a", "pavilion", "pavilion", "exterior"),
+      photo("a", "pool", "pool", "exterior"), // Identity Shot: Rear terrace connecting directly to the pool
+      { src: "/assets/creston-i-living.jpg", cap: "living", grade: "interior" },
+      { src: "/assets/creston-i-dining.jpg", cap: "dining", objectPosition: "50% 60%", grade: "interior" },
+      photo("a", "kitchen", "kitchen", "interior"),
+      { src: "/assets/creston-i-lounge.jpg", cap: "lounge", grade: "interior" },
+      { src: "/assets/creston-i-master-bedroom.jpg", cap: "masterBedroom", grade: "interior" },
+      { src: "/assets/creston-i-master-suite.jpg", cap: "masterSuite", grade: "interior" },
+      { src: "/assets/creston-i-bedroom-2.jpg", cap: "guestBedroom", grade: "interior" },
+      { src: "/assets/creston-i-study.jpg", cap: "study", grade: "interior" },
+      { src: "/assets/creston-i-dressing.jpg", cap: "dressing", grade: "interior" },
+      { src: "/assets/creston-i-bathroom.jpg", cap: "bathroom", grade: "interior" },
     ],
   },
   {
@@ -87,7 +87,7 @@ export const RESIDENCES = [
     video: "/media/creston-ii-loop.mp4",
     renderings: ["/assets/type-b-interior-1.webp", "/assets/type-b-interior-2.webp"],
     photos: [
-      { src: "/assets/creston-ii-exterior.jpg", cap: "front" },
+      { src: "/assets/creston-ii-exterior.jpg", cap: "front", grade: "exterior" },
     ],
   },
   {
@@ -107,18 +107,18 @@ export const RESIDENCES = [
     renderings: ["/assets/type-c-interior-1.webp", "/assets/type-c-interior-2.webp", "/assets/type-c-interior-3.webp"],
     // Gallery sequence follows Place -> House -> Detail (distant valley/dusk -> pool threshold -> gathering -> suites -> staircase/material detail).
     photos: [
-      { src: "/assets/creston-iii-exterior.jpg", cap: "front" },
-      photo("c", "lakeside", "lakeside"),
-      photo("c", "dusk", "dusk"),
-      photo("c", "pool", "pool"),
-      { src: "/assets/creston-iii-living.jpg", cap: "living" },
-      { src: "/assets/creston-iii-dining.jpg", cap: "dining", objectPosition: "50% 68%" },
-      { src: "/assets/creston-iii-master-lakeside.jpg", cap: "lakesideSuite" },
-      { src: "/assets/creston-iii-master-lower.jpg", cap: "lowerMaster" },
-      { src: "/assets/creston-iii-master-upper.jpg", cap: "upperMaster" },
-      { src: "/assets/creston-iii-bedroom.jpg", cap: "guestBedroom" },
-      { src: "/assets/creston-iii-staircase.jpg", cap: "staircase", objectPosition: "50% 45%" },
-      { src: "/assets/creston-iii-bathroom.jpg", cap: "bathroom" },
+      { src: "/assets/creston-iii-exterior.jpg", cap: "front", grade: "exterior" },
+      photo("c", "lakeside", "lakeside", "exterior"),
+      photo("c", "dusk", "dusk", "exterior"),
+      photo("c", "pool", "pool", "exterior"),
+      { src: "/assets/creston-iii-living.jpg", cap: "living", grade: "interior" },
+      { src: "/assets/creston-iii-dining.jpg", cap: "dining", objectPosition: "50% 68%", grade: "interior" },
+      { src: "/assets/creston-iii-master-lakeside.jpg", cap: "lakesideSuite", grade: "interior" },
+      { src: "/assets/creston-iii-master-lower.jpg", cap: "lowerMaster", grade: "interior" },
+      { src: "/assets/creston-iii-master-upper.jpg", cap: "upperMaster", grade: "interior" },
+      { src: "/assets/creston-iii-bedroom.jpg", cap: "guestBedroom", grade: "interior" },
+      { src: "/assets/creston-iii-staircase.jpg", cap: "staircase", objectPosition: "50% 45%", grade: "interior" },
+      { src: "/assets/creston-iii-bathroom.jpg", cap: "bathroom", grade: "interior" },
     ],
   },
   {
@@ -136,23 +136,23 @@ export const RESIDENCES = [
     heroPosition: "50% 0%",
     video: "/media/creston-iv-loop.mp4",
     renderings: ["/assets/type-d-interior-1.webp", "/assets/type-d-interior-2.webp", "/assets/type-d-interior-3.webp"],
-    // Gallery sequence follows Place -> Architecture -> Outdoor Threshold -> Gathering -> Suites (15 curated plates = 5 balanced rows of 3).
+    // Gallery sequence follows Place -> Architecture -> Outdoor Threshold -> Gathering -> Suites (zero duplicates, monograph-curated).
     photos: [
-      { src: "/assets/creston-iv-exterior.jpg", cap: "front" },
-      { src: "/assets/creston-iv-turret.webp", cap: "arrival" },
-      { src: "/assets/creston-iv-garden.webp", cap: "garden" },
-      { src: "/assets/creston-iv-rear-pool.webp", cap: "pool" },
-      { src: "/assets/creston-iv-pergola.webp", cap: "pavilion" },
-      { src: "/assets/creston-iv-pool-tree.webp", cap: "pool" },
-      { src: "/assets/creston-iv-foyer-real.webp", cap: "foyer" },
-      { src: "/assets/creston-iv-staircase.webp", cap: "staircase", objectPosition: "50% 48%" },
-      { src: "/assets/creston-iv-living-hall.webp", cap: "living" },
-      { src: "/assets/creston-iv-living-salon.webp", cap: "lounge" },
-      { src: "/assets/creston-iv-dining.webp", cap: "dining", objectPosition: "50% 56%" },
-      { src: "/assets/creston-iv-kitchen.webp", cap: "kitchen" },
-      { src: "/assets/creston-iv-master-bedroom.jpg", cap: "masterBedroom" },
-      { src: "/assets/creston-iv-bedroom.jpg", cap: "guestBedroom" },
-      { src: "/assets/creston-iv-bathroom.jpg", cap: "bathroom" },
+      { src: "/assets/creston-iv-lakeside-master.jpg", cap: "lakeside", grade: "master" },
+      { src: "/assets/creston-iv-pool-terrace-master.jpg", cap: "pool", grade: "master" },
+      { src: "/assets/creston-iv-turret.webp", cap: "arrival", grade: "exterior" },
+      { src: "/assets/creston-iv-exterior.jpg", cap: "front", grade: "exterior" },
+      { src: "/assets/creston-iv-garden.webp", cap: "garden", grade: "exterior" },
+      { src: "/assets/creston-iv-pergola.webp", cap: "pavilion", grade: "exterior" },
+      { src: "/assets/creston-iv-foyer-real.webp", cap: "foyer", grade: "interior" },
+      { src: "/assets/creston-iv-staircase.webp", cap: "staircase", objectPosition: "50% 48%", grade: "interior" },
+      { src: "/assets/creston-iv-living-hall.webp", cap: "living", grade: "interior" },
+      { src: "/assets/creston-iv-living-salon.webp", cap: "lounge", grade: "interior" },
+      { src: "/assets/creston-iv-dining.webp", cap: "dining", objectPosition: "50% 56%", grade: "interior" },
+      { src: "/assets/creston-iv-kitchen.webp", cap: "kitchen", grade: "interior" },
+      { src: "/assets/creston-iv-master-bedroom.jpg", cap: "masterBedroom", grade: "interior" },
+      { src: "/assets/creston-iv-bedroom.jpg", cap: "guestBedroom", grade: "interior" },
+      { src: "/assets/creston-iv-bathroom.jpg", cap: "bathroom", grade: "interior" },
     ],
   },
 ];

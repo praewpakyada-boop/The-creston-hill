@@ -232,6 +232,19 @@
     @apply select-none;
     image-rendering: -webkit-optimize-contrast;
   }
+  /* Per-category architectural photography calibration (never one blanket filter) */
+  img[data-photo-grade="interior"] {
+    filter: contrast(1.03) saturate(0.95) brightness(1.01);
+  }
+  img[data-photo-grade="exterior"] {
+    filter: contrast(1.035) saturate(1.02);
+  }
+  img[data-photo-grade="aerial"] {
+    filter: contrast(1.05) saturate(1.03);
+  }
+  img[data-photo-grade="master"] {
+    filter: none;
+  }
   svg {
     shape-rendering: geometricPrecision;
   }

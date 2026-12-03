@@ -12,73 +12,81 @@ import {
 } from "@/components/restored/RestoredPrimitives";
 import { EditableMediaElement, EmptySlotAdminPlaceholder, VisualSlotBadge } from "@/components/media/EditableMedia";
 
-// 100% Verified Creston Hill Project Photography (replaces temporary AI images from EN 10 reference)
+// 100% Verified Creston Hill Architectural Monograph Photography (zero duplicates, calibrated per scene)
 const GALLERY_ROWS = [
-  // Row 1: Wide (8 cols) + Square (4 cols)
+  // Row 1: Wide (8 cols) + Tall Detail (4 cols)
   {
-    src: "/assets/estate-lakeside.webp",
+    src: "/assets/creston-i-lakeside-master.jpg",
     span: "md:col-span-8",
+    aspect: "aspect-[16/10] md:aspect-auto md:h-[440px]",
+    category: "landscape",
+    grade: "master",
+    enCap: "Lakeside residence nestled beneath the forested Khao Yai ridge",
+    thCap: "บ้านพักอาศัยริมทะเลสาบท่ามกลางแนวทิวเขาและป่าสนเขาใหญ่",
+  },
+  {
+    src: "/assets/creston-water-court-real.jpg",
+    span: "md:col-span-4",
+    aspect: "aspect-[4/5] md:aspect-auto md:h-[440px]",
+    category: "architecture",
+    grade: "master",
+    enCap: "Arrival water court, dressed stone wall and tall highland pines",
+    thCap: "ลานน้ำพุ ผนังหินธรรมชาติ และทิวสนสูงรับแสงยามเช้า",
+  },
+  // Row 2: Two balanced monograph plates (6 cols + 6 cols)
+  {
+    src: "/assets/creston-iv-pool-terrace-master.jpg",
+    span: "md:col-span-7",
     aspect: "aspect-[16/10] md:aspect-auto md:h-[420px]",
-    category: "landscape",
-    enCap: "Forested foothills and quiet lakeside meadow at The Creston Hill",
-    thCap: "แนวสันเขาและภูมิทัศน์ผืนน้ำอันเงียบสงบ ณ เดอะ เครสตัน ฮิลล์",
-  },
-  {
-    src: "/assets/type-a-photo-pool.webp",
-    span: "md:col-span-4",
-    aspect: "aspect-[4/3] md:aspect-auto md:h-[420px]",
     category: "architecture",
-    enCap: "Sunlit pool terrace framed by natural stone and valley canopy",
-    thCap: "ระเบียงสระว่ายน้ำรับแสงธรรมชาติท่ามกลางแนวไม้เขาใหญ่",
-  },
-  // Row 2: Two balanced plates (4 cols + 4 cols matching EN 10 asymmetric open margin on right)
-  {
-    src: "/assets/creston-iv-veranda.jpg",
-    span: "md:col-span-4",
-    aspect: "aspect-[4/4]",
-    category: "architecture",
-    enCap: "Sheltered timber veranda opening towards the morning ridge",
-    thCap: "เฉลียงไม้ใต้ชายคากว้างเปิดรับวิวทิวเขา",
+    grade: "master",
+    enCap: "Poolside terrace framed by warm brick columns and exposed timber beams",
+    thCap: "ระเบียงสระว่ายน้ำภายใต้โครงสร้างคานไม้และเสาอิฐโทนอบอุ่น",
   },
   {
-    src: "/assets/estate-valley-sunset.jpg",
-    span: "md:col-span-4",
-    aspect: "aspect-[4/4]",
+    src: "/assets/creston-twilight-boardwalk-real.jpg",
+    span: "md:col-span-5",
+    aspect: "aspect-[4/5] md:aspect-auto md:h-[420px]",
     category: "landscape",
-    enCap: "Highland light drifting across the Khao Yai valley hills",
-    thCap: "แสงยามเย็นเหนือทิวเขาและหุบเขาเขาใหญ่",
+    grade: "master",
+    enCap: "Timber lakeside pier beneath Khao Yai’s starry twilight sky",
+    thCap: "สะพานไม้ริมทะเลสาบใต้แสงสนธยาและท้องฟ้าประดับดาวแห่งเขาใหญ่",
   },
-  // Row 3: Wide (8 cols) + Square (4 cols)
+  // Row 3: Wide (8 cols) + Detail (4 cols)
   {
     src: "/assets/lifestyle-waterfall.jpg",
     span: "md:col-span-8",
     aspect: "aspect-[16/10] md:aspect-auto md:h-[420px]",
     category: "landscape",
+    grade: "exterior",
     enCap: "Natural limestone garden terrace and dappled afternoon shade",
-    thCap: "ลานหินธรรมชาติและเงาไม้ยามบ่ายภายในโครงการ",
+    thCap: "ลานหินธรรมชาติและเงาไม้ร่มรื่นยามบ่ายภายในโครงการ",
   },
   {
     src: "/assets/lifestyle-private-dining.webp",
     span: "md:col-span-4",
     aspect: "aspect-[4/3] md:aspect-auto md:h-[420px]",
     category: "lifestyle",
+    grade: "interior",
     enCap: "Warm family dining table framed by natural light",
-    thCap: "โต๊ะอาหารและช่วงเวลาอันอบอุ่นของครอบครัว",
+    thCap: "โต๊ะอาหารและช่วงเวลาเรียบง่ายอันอบอุ่นของครอบครัว",
   },
-  // Row 4: Wide (8 cols) + Square (4 cols)
+  // Row 4: Wide (8 cols) + Detail (4 cols)
   {
     src: "/assets/creston-iv-living-dining.jpg",
     span: "md:col-span-8",
     aspect: "aspect-[16/10] md:aspect-auto md:h-[420px]",
     category: "lifestyle",
+    grade: "interior",
     enCap: "Living and dining pavilion opening onto the valley garden",
-    thCap: "โถงนั่งเล่นและรับประทานอาหารที่เชื่อมสู่สวนและหุบเขา",
+    thCap: "โถงนั่งเล่นและรับประทานอาหารที่เปิดรับสวนและทิวเขา",
   },
   {
     src: "/assets/type-a-photo-pavilion.webp",
     span: "md:col-span-4",
     aspect: "aspect-[4/3] md:aspect-auto md:h-[420px]",
     category: "architecture",
+    grade: "exterior",
     enCap: "Garden pavilion and lawn at golden hour",
     thCap: "ศาลาพักผ่อนในสวนยามแสงเย็น",
   },
@@ -299,12 +307,16 @@ export default function Lifestyles() {
                 })}
               </div>
 
-              {/* Asymmetric Editorial Photography Grid */}
-              <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-12 lg:gap-6">
-                {filteredGallery.map((item) => {
+              {/* Architectural Photographic Monograph Grid */}
+              <div className="mt-10 grid grid-cols-1 gap-y-10 md:grid-cols-12 md:gap-x-7 md:gap-y-12">
+                {filteredGallery.map((item, visibleIdx) => {
                   const lbIdx = triptych.filter((m) => !m.resolved.empty).length + item.origIdx;
+                  const plateNum = String(visibleIdx + 1).padStart(2, "0");
                   return (
-                    <figure key={item.id || `${item.src}-${item.origIdx}`} className={activeCategory === "all" ? item.span : "md:col-span-6"}>
+                    <figure
+                      key={item.id || `${item.src}-${item.origIdx}`}
+                      className={`group text-left ${activeCategory === "all" ? item.span : "md:col-span-6"}`}
+                    >
                       <button
                         ref={(el) => {
                           triggerRefs.current[lbIdx] = el;
@@ -312,17 +324,32 @@ export default function Lifestyles() {
                         type="button"
                         onClick={() => openLightbox(lbIdx)}
                         aria-label={`${item.cap} — ${lb.openImage}`}
-                        className="group relative block w-full overflow-hidden bg-[#EFE7DC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
+                        className="relative block w-full overflow-hidden border border-[#D8D0C5]/75 bg-[#EFE7DC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
                         data-testid={`gallery-plate-${item.origIdx}`}
                       >
                         <Img
                           src={item.src}
                           alt={item.cap}
                           sizes="(min-width: 768px) 60vw, 100vw"
+                          data-photo-grade={item.grade || undefined}
                           style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
-                          className={`${activeCategory === "all" ? item.aspect : "aspect-[16/10]"} w-full object-cover transition-transform duration-500 ease-estate group-hover:scale-[1.02]`}
+                          className={`${activeCategory === "all" ? item.aspect : "aspect-[16/10]"} w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]`}
                         />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute bottom-3.5 right-3.5 border border-[#F7F2EA]/40 bg-[#4A3B34]/65 px-3 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.2em] text-[#F7F2EA] opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100"
+                        >
+                          {isThai ? "ขยายเต็มภาพ ↗" : "FULL FRAME ↗"}
+                        </span>
                       </button>
+                      <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-[#D8D0C5]/70 pt-2.5">
+                        <span className="font-editorial-sans text-[12.5px] leading-relaxed text-[#5D4B43]">
+                          {item.cap}
+                        </span>
+                        <span className="shrink-0 font-display text-[12px] tracking-[0.16em] text-[#81736A]">
+                          {isThai ? `ภาพที่ ${plateNum}` : `PLATE ${plateNum}`}
+                        </span>
+                      </figcaption>
                     </figure>
                   );
                 })}
