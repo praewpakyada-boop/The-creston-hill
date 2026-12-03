@@ -14,6 +14,7 @@ import { DescriptorStrip } from "@/components/restored/RestoredPrimitives";
 import { EditableMediaElement, EmptySlotAdminPlaceholder, VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import { EDITORIAL_EASE, EDITORIAL_VIEWPORT } from "@/lib/editorialMotion";
 import { RESIDENCES, coverOf } from "@/data/estate";
+import logoMarkMask from "@/assets/brand/logo-mark-espresso.svg";
 
 const MATERIAL_TRIO = [
   {
@@ -73,7 +74,8 @@ export default function Home({ preview = false }) {
     target: legacyRef,
     offset: ["start end", "end start"],
   });
-  const legacyScale = useTransform(legacyProgress, [0, 1], [1.06, 1]);
+  const legacyScale = useTransform(legacyProgress, [0, 1], [1.14, 1.04]);
+  const legacyY = useTransform(legacyProgress, [0, 1], ["-6%", "6%"]);
 
   const estatePhoto = resolveSlot("home.estate.photograph", lang, {
     kind: "video",
@@ -459,44 +461,99 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-      {/* 04 / THE PLEASURES OF BEING HOME — ESTATE LAKE + LEGACY */}
+      {/* 04 / THE PLEASURES OF BEING HOME — SCULPTURAL MOUNTAIN LOGO MASK WITH STARRY TWILIGHT VALLEY */}
       <section
         ref={legacyRef}
         id="legacy"
-        className="relative overflow-hidden border-y border-[#D8D0C5] bg-[#F7F2EA] text-[#4A3B34]"
+        className="relative flex min-h-[88svh] snap-start flex-col items-center justify-center overflow-hidden border-y border-[#F7F2EA]/12 bg-[#4A3B34] px-6 py-24 text-center text-[#F7F2EA] md:py-36"
+        data-cursor-theme="dark"
         data-testid="home-legacy"
       >
-        <div className="grid lg:grid-cols-2">
-          <div className="relative min-h-[48svh] overflow-hidden bg-[#EFE7DC] lg:min-h-[72svh]">
-            <motion.div
-              style={reduce ? undefined : { scale: legacyScale }}
-              className="h-full w-full will-change-transform"
+        <div className="container-x flex w-full flex-col items-center">
+          <Reveal className="max-w-3xl">
+            <p className={`eyebrow !text-[#C4AD8A] ${isThai ? "!tracking-normal" : ""}`}>
+              {h.legacy.eyebrow}
+            </p>
+            <h2
+              className={`mt-5 font-display font-light text-[#F7F2EA] ${
+                isThai
+                  ? "text-[clamp(32px,3.8vw,50px)] leading-[1.35] tracking-normal"
+                  : "text-[clamp(38px,4.8vw,64px)] leading-[1.08] tracking-[-0.01em]"
+              }`}
             >
-              <Img
-                src="/assets/estate-lake.webp"
-                alt={isThai ? "ทะเลสาบและทิวเขา ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Estate lake and Khao Yai hills at The Creston Hill"}
-                className="h-full w-full object-cover"
-              />
-            </motion.div>
-          </div>
-          <div className="flex items-center px-6 py-20 text-left sm:px-10 lg:px-14 xl:px-20">
-            <Reveal className="max-w-lg">
-              <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>{h.legacy.eyebrow}</p>
-              <h2
-                className={`mt-6 font-display font-light text-[#4A3B34] ${
-                  isThai
-                    ? "text-[clamp(30px,3.4vw,44px)] leading-[1.35] tracking-normal"
-                    : "text-[clamp(36px,4vw,54px)] leading-[1.08]"
-                }`}
+              {isThai ? (
+                "วันธรรมดาในเขาใหญ่"
+              ) : (
+                <>
+                  Life in the <em className="italic">Valley.</em>
+                </>
+              )}
+            </h2>
+          </Reveal>
+
+          {/* Sculptural Creston Hill Mountain & Lake Vector Silhouette filled with Starry Night Valley */}
+          <Reveal delay={0.12} className="mt-12 w-full max-w-[1140px] md:mt-16">
+            <div
+              className="relative mx-auto aspect-[119/28] w-full overflow-hidden"
+              style={{
+                WebkitMaskImage: `url(${logoMarkMask})`,
+                maskImage: `url(${logoMarkMask})`,
+                WebkitMaskSize: "contain",
+                maskSize: "contain",
+                WebkitMaskRepeat: "no-repeat",
+                maskRepeat: "no-repeat",
+                WebkitMaskPosition: "center",
+                maskPosition: "center",
+              }}
+              data-testid="home-legacy-mountain-mask"
+            >
+              <motion.div
+                style={reduce ? undefined : { scale: legacyScale, y: legacyY }}
+                className="h-full w-full will-change-transform"
               >
-                {isThai ? "วันธรรมดาในเขาใหญ่" : <>Life in the <em className="italic">Valley.</em></>}
-              </h2>
-              <p className="lead mt-6 !text-[#625D58]">{h.legacy.text}</p>
-              <Link to={to("/legacy")} className="link-line mt-10 !text-[#4A3B34]" data-testid="home-legacy-link">
-                <span>{h.legacy.cta}</span>
-              </Link>
-            </Reveal>
-          </div>
+                {reduce ? (
+                  <img
+                    src="/assets/valley-starry-night.jpg"
+                    alt={
+                      isThai
+                        ? "ท้องฟ้ายามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
+                        : "Starry twilight sky and valley lake at The Creston Hill, Khao Yai"
+                    }
+                    className="h-full w-full object-cover object-[50%_46%]"
+                  />
+                ) : (
+                  <video
+                    src="/media/valley-starry-night.mp4"
+                    poster="/assets/valley-starry-night.jpg"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={
+                      isThai
+                        ? "ท้องฟ้ายามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
+                        : "Starry twilight sky and valley lake at The Creston Hill, Khao Yai"
+                    }
+                    className="h-full w-full object-cover object-[50%_46%]"
+                  />
+                )}
+              </motion.div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.18} className="mt-12 flex max-w-xl flex-col items-center md:mt-14">
+            <p className="font-editorial-sans text-[15px] leading-[1.8] text-[#F7F2EA]/78">
+              {h.legacy.text}
+            </p>
+            <Link
+              to={to("/legacy")}
+              className="link-line mt-8 !text-[#F7F2EA]"
+              data-testid="home-legacy-link"
+            >
+              <span>{h.legacy.cta}</span>
+            </Link>
+          </Reveal>
         </div>
       </section>
     </div>
