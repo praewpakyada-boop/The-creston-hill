@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
+import Lightbox from "@/components/Lightbox";
 import { ImageReveal, Reveal } from "@/components/motion";
 import ParallaxFrame from "@/components/ParallaxFrame";
 import {
@@ -127,6 +128,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
   const reduce = useReducedMotion();
   const isThai = lang === "th";
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [openPlateIdx, setOpenPlateIdx] = useState(null);
 
   const handle3DMove = (e) => {
     if (reduce) return;
@@ -325,73 +327,141 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
 
       {!embedded && <DescriptorStrip />}
 
-      {/* Section 1: Materials Editorial Intro + Two-Column, Three-Row Material Grid */}
-      <section className="container-x py-20 md:py-24" data-testid="arch-lang-materials">
+      {/* Section 1: Materials — Soft Asymmetric Awwwards Architectural Monograph Gallery */}
+      <section className="container-x py-24 md:py-32" data-testid="arch-lang-materials">
         <EditorialDividerHeader label={isThai ? "วัสดุสถาปัตยกรรม" : "MATERIALS"} />
 
-        <Reveal className="mt-10 max-w-[560px] text-left">
-          <p
-            className={`text-[#4A3B34] ${
-              isThai
-                ? "font-editorial-sans text-[17px] leading-[1.82]"
-                : "font-display text-[21px] italic leading-[1.58] sm:text-[23px]"
-            }`}
-          >
-            {isThai
-              ? "บ้านแต่ละหลังได้รับการออกแบบภายใต้กรอบภาษาสถาปัตยกรรม American Contemporary เดียวกัน (แนวหลังคาทรงจั่ว หินธรรมชาติ ไม้โทนอบอุ่น และรายละเอียดฮาร์ดแวร์สีบรอนซ์) ขณะที่เจ้าของที่ดินแต่งตั้งสถาปนิกของตนเองเพื่อปรับผังและพื้นที่ภายในให้สอดคล้องกับวิถีชีวิตของครอบครัว"
-              : "Each home is designed within a unified American Contemporary architectural framework (pitched rooflines, natural stone, warm timber, bronze detailing), whilst landowners commission their chosen architects to adapt interior spaces and layouts to suit their family’s lifestyle."}
-          </p>
-        </Reveal>
+        <div className="mt-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+          <Reveal className="text-left lg:col-span-7">
+            <p
+              className={`text-[#4A3B34] ${
+                isThai
+                  ? "font-editorial-sans text-[17px] leading-[1.86]"
+                  : "font-display text-[22px] italic leading-[1.56] sm:text-[26px]"
+              }`}
+            >
+              {isThai
+                ? "บ้านแต่ละหลังได้รับการออกแบบภายใต้กรอบภาษาสถาปัตยกรรม American Contemporary เดียวกัน — หินธรรมชาติ ไม้โทนอบอุ่น งานก่ออิฐ และรายละเอียดสีบรอนซ์ — ขณะที่เจ้าของที่ดินแต่งตั้งสถาปนิกของตนเองเพื่อรังสรรค์พื้นที่ภายในให้สอดคล้องกับวิถีชีวิตของครอบครัว"
+                : "Each home is shaped within one quiet American Contemporary language — natural stone, warm timber, hand-laid masonry, and bronze detailing — whilst landowners commission their own architects to tailor every interior to their family’s rhythm."}
+            </p>
+          </Reveal>
+          <Reveal delay={0.08} className="text-left lg:col-span-4 lg:col-start-9 lg:text-right">
+            <p className="font-editorial-sans text-[12px] leading-[1.7] text-[#625D58]">
+              {isThai
+                ? "คลิกที่ภาพวัสดุแต่ละภาพเพื่อขยายดูรายละเอียดพื้นผิวเต็มเฟรม"
+                : "Select any architectural study below to inspect the full-frame detail."}
+            </p>
+          </Reveal>
+        </div>
 
-        {/* 2-Column × 3-Row Verified Project Material Photography Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
-          {MATERIAL_PLATES.map((plate, idx) => {
+        {/* Soft Staggered 12-Column Architectural Monograph Spreads (Zero text stamped over photos) */}
+        {(() => {
+          const spreadLayouts = [
+            { col: "lg:col-span-7", aspect: "aspect-[4/3]", offset: "" },
+            { col: "lg:col-span-4 lg:col-start-9", aspect: "aspect-[4/5]", offset: "lg:mt-20" },
+            { col: "lg:col-span-4 lg:col-start-1", aspect: "aspect-[4/5]", offset: "lg:mt-4" },
+            { col: "lg:col-span-7 lg:col-start-6", aspect: "aspect-[4/3]", offset: "lg:mt-16" },
+            { col: "lg:col-span-7", aspect: "aspect-[16/10]", offset: "lg:mt-6" },
+            { col: "lg:col-span-4 lg:col-start-9", aspect: "aspect-[4/5]", offset: "lg:-mt-10" },
+          ];
+          const resolvedPlates = MATERIAL_PLATES.map((plate, idx) => {
             const slotId = `archlang.material-${idx + 1}`;
             const mMedia = resolveSlot(slotId, lang, {
               src: plate.src,
               alt: isThai ? plate.thAlt : plate.enAlt,
               objectPosition: plate.pos,
             });
-            if (mMedia.empty && !visualEditMode) return null;
-            return (
-              <ImageReveal key={plate.enLabel} delay={(idx % 2) * 0.1}>
-                <figure className="relative aspect-[16/10] w-full overflow-hidden bg-[#4A3B34]">
-                  {mMedia.empty ? (
-                    <EmptySlotAdminPlaceholder slotId={slotId} className="h-full w-full" />
-                  ) : (
-                    <>
-                      <EditableMediaElement
-                        slotId={slotId}
-                        fallbackSrc={plate.src}
-                        fallbackAlt={isThai ? plate.thAlt : plate.enAlt}
-                        fallbackPosition={plate.pos}
-                        sizes="(min-width: 768px) 48vw, 100vw"
-                        className="h-full w-full object-cover"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
-                        style={{
-                          background:
-                            "linear-gradient(180deg, rgba(42,32,26,0) 0%, rgba(42,32,26,0.68) 100%)",
-                        }}
-                      />
-                      <figcaption
-                        className={`absolute bottom-4 left-5 font-editorial-sans text-[#F7F2EA] ${
-                          isThai
-                            ? "text-[13px] tracking-normal"
-                            : "text-[10.5px] font-medium uppercase tracking-[0.2em]"
-                        }`}
-                      >
-                        {mMedia.caption || (isThai ? plate.thLabel : plate.enLabel)}
-                      </figcaption>
-                    </>
-                  )}
-                </figure>
-              </ImageReveal>
-            );
-          })}
-        </div>
+            return {
+              plate,
+              idx,
+              slotId,
+              mMedia,
+              caption: mMedia.caption || (isThai ? plate.thLabel : plate.enLabel),
+            };
+          });
+          const lightboxItems = resolvedPlates.map((p) => ({
+            src: p.mMedia.src || p.plate.src,
+            cap: p.caption,
+          }));
+
+          return (
+            <>
+              <div className="mt-16 grid grid-cols-1 items-start gap-y-16 md:mt-20 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-24">
+                {resolvedPlates.map(({ plate, idx, slotId, mMedia, caption }) => {
+                  if (mMedia.empty && !visualEditMode) return null;
+                  const layout = spreadLayouts[idx % spreadLayouts.length];
+                  return (
+                    <ImageReveal
+                      key={plate.enLabel}
+                      delay={(idx % 2) * 0.12}
+                      className={`${layout.col} ${layout.offset}`}
+                    >
+                      <figure className="group text-left">
+                        <button
+                          type="button"
+                          onClick={() => !mMedia.empty && setOpenPlateIdx(idx)}
+                          aria-label={`${caption} — ${isThai ? "เปิดดูเต็มภาพ" : "View full frame"}`}
+                          className="relative block w-full cursor-zoom-in overflow-hidden border border-[#D8D0C5]/75 bg-[#EFE7DC]/70 p-2.5 text-left transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#C4AD8A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4 sm:p-3"
+                        >
+                          <div className={`relative ${layout.aspect} w-full overflow-hidden bg-[#4A3B34]/10`}>
+                            {mMedia.empty ? (
+                              <EmptySlotAdminPlaceholder slotId={slotId} className="h-full w-full" />
+                            ) : (
+                              <>
+                                <EditableMediaElement
+                                  slotId={slotId}
+                                  fallbackSrc={plate.src}
+                                  fallbackAlt={isThai ? plate.thAlt : plate.enAlt}
+                                  fallbackPosition={plate.pos}
+                                  sizes="(min-width: 1024px) 52vw, 100vw"
+                                  className="h-full w-full object-cover transition-transform duration-[950ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+                                />
+                                <span
+                                  aria-hidden="true"
+                                  className="pointer-events-none absolute bottom-3 right-3 border border-[#F7F2EA]/70 bg-[#4A3B34]/65 px-3 py-1 font-editorial-sans text-[9.5px] uppercase tracking-[0.2em] text-[#F7F2EA] opacity-0 backdrop-blur-xs transition-opacity duration-400 group-hover:opacity-100"
+                                >
+                                  {isThai ? "ขยายเต็มภาพ ↗" : "DETAIL ↗"}
+                                </span>
+                              </>
+                            )}
+                          </div>
+                        </button>
+
+                        <figcaption className="mt-4 flex items-center gap-3.5 px-1">
+                          <span className="font-display text-[13px] font-light tracking-[0.16em] text-[#A49386] tabular-nums">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="block h-px w-6 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-11"
+                          />
+                          <span
+                            className={`font-editorial-sans text-[#4A3B34] ${
+                              isThai
+                                ? "text-[13.5px] tracking-normal"
+                                : "text-[11px] font-medium uppercase tracking-[0.2em]"
+                            }`}
+                          >
+                            {caption}
+                          </span>
+                        </figcaption>
+                      </figure>
+                    </ImageReveal>
+                  );
+                })}
+              </div>
+
+              {openPlateIdx !== null && (
+                <Lightbox
+                  items={lightboxItems}
+                  index={openPlateIdx}
+                  onClose={() => setOpenPlateIdx(null)}
+                  onNav={setOpenPlateIdx}
+                />
+              )}
+            </>
+          );
+        })()}
 
         <p className="mt-5 text-left font-editorial-sans text-[12px] text-[#625D58]">
           {isThai
