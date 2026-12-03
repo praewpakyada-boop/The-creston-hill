@@ -2,6 +2,7 @@ import { useSearchParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import EnquiryForm, { normalizeInterest } from "@/components/EnquiryForm";
+import ChapterRail from "@/components/ChapterRail";
 import { Reveal } from "@/components/motion";
 import { FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import { CONTACT } from "@/data/estate";
@@ -28,8 +29,19 @@ export default function Enquiry() {
     { label: c.details.visit, value: c.details.address, href: CONTACT.googleMaps, external: true, testid: "contact-address" },
   ];
 
+  const railChapters = isThai
+    ? [
+        { id: "enquiry-top", label: "ติดต่อสอบถาม" },
+        { id: "contact-enquiry", label: "แบบฟอร์มนัดหมาย" },
+      ]
+    : [
+        { id: "enquiry-top", label: "Enquiry" },
+        { id: "contact-enquiry", label: "Get in Touch" },
+      ];
+
   return (
-    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="enquiry-page">
+    <div id="enquiry-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="enquiry-page">
+      <ChapterRail side="left" chapters={railChapters} />
       {/* Unified Philosophy Cinema Hero — Bottom-Left Copy + Animated Scroll Cue */}
       <FullBleedPhotoHero
         slotId="enquiry.hero.foyer"

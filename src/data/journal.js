@@ -48,7 +48,7 @@ export const JOURNAL_ARTICLES = [
     category: "architecture",
     published_date: "2026-11-01",
     author: "The Creston Hill",
-    hero_image: "/assets/creston-i-exterior.jpg",
+    hero_image: "/assets/journal-art-1-hero.jpg",
     image_is_illustrative: false,
     read_time_minutes: 2,
     body_en: [
@@ -78,7 +78,7 @@ export const JOURNAL_ARTICLES = [
     category: "land",
     published_date: "2026-11-01",
     author: "The Creston Hill",
-    hero_image: "/assets/estate-valley-sunset.jpg",
+    hero_image: "/assets/journal-art-2-hero.jpg",
     image_is_illustrative: false,
     read_time_minutes: 2,
     body_en: [
@@ -108,7 +108,7 @@ export const JOURNAL_ARTICLES = [
     category: "living",
     published_date: "2026-11-01",
     author: "The Creston Hill",
-    hero_image: "/assets/estate-lakeside.webp",
+    hero_image: "/assets/journal-art-3-hero.jpg",
     image_is_illustrative: false,
     read_time_minutes: 2,
     body_en: [

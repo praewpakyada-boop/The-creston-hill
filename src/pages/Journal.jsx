@@ -4,6 +4,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
+import ChapterRail from "@/components/ChapterRail";
 import { ImageReveal, Reveal } from "@/components/motion";
 import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
@@ -48,8 +49,19 @@ export default function Journal() {
     return parts.join(" · ");
   };
 
+  const railChapters = isThai
+    ? [
+        { id: "journal-top", label: "บันทึก" },
+        { id: "journal-index", label: "เรื่องราวทั้งหมด" },
+      ]
+    : [
+        { id: "journal-top", label: "Journal" },
+        { id: "journal-index", label: "Stories" },
+      ];
+
   return (
-    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="journal-page">
+    <div id="journal-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="journal-page">
+      <ChapterRail side="right" chapters={railChapters} />
       {/* Restored Full-Width Architectural Journal Hero */}
       <FullBleedPhotoHero
         slotId="journal.hero"

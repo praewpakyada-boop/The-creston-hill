@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import ResidenceCard from "@/components/ResidenceCard";
+import ChapterRail from "@/components/ChapterRail";
 import { Reveal } from "@/components/motion";
 import {
   DescriptorStrip,
@@ -25,8 +26,19 @@ export default function Collections() {
 
   const showArch = filter === "all" || filter === "arch";
 
+  const railChapters = isThai
+    ? [
+        { id: "collections-top", label: "คอลเลกชัน" },
+        { id: "collections-land-summary", label: "ที่ดินและสถาปัตยกรรม" },
+      ]
+    : [
+        { id: "collections-top", label: "Collections" },
+        { id: "collections-land-summary", label: "Land & Architecture" },
+      ];
+
   return (
-    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="collections-page">
+    <div id="collections-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="collections-page">
+      <ChapterRail side="left" chapters={railChapters} />
       <FullBleedPhotoHero
         slotId="collections.hero"
         video={COLLECTIONS_HERO_VIDEO}

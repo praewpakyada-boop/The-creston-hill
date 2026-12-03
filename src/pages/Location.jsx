@@ -1,5 +1,6 @@
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
+import ChapterRail from "@/components/ChapterRail";
 import { Reveal } from "@/components/motion";
 import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import EstateGoogleMap from "@/components/EstateGoogleMap";
@@ -35,8 +36,19 @@ export default function Location() {
 
   const visitPolicy = isThai ? "ยินดีต้อนรับการเยี่ยมชม การพาชมโดยทีมงานกรุณานัดหมายล่วงหน้า" : "Visits welcome. Guided viewings by confirmed appointment.";
 
+  const railChapters = isThai
+    ? [
+        { id: "location-top", label: "ทำเลที่ตั้ง" },
+        { id: "getting-here", label: "การเดินทาง" },
+      ]
+    : [
+        { id: "location-top", label: "Location" },
+        { id: "getting-here", label: "Getting Here" },
+      ];
+
   return (
-    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="location-page">
+    <div id="location-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="location-page">
+      <ChapterRail side="left" chapters={railChapters} />
       {/* Full-Bleed Landscape Hero */}
       <FullBleedPhotoHero
         slotId="location.hero"

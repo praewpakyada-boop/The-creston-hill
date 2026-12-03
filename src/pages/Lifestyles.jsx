@@ -3,6 +3,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
+import ChapterRail from "@/components/ChapterRail";
 import LightboxGallery from "@/components/LightboxGallery";
 import { ImageReveal, Reveal } from "@/components/motion";
 import {
@@ -175,8 +176,19 @@ export default function Lifestyles() {
     }
   };
 
+  const railChapters = isThai
+    ? [
+        { id: "lifestyles-top", label: "ไลฟ์สไตล์" },
+        { id: "lifestyles-moments", label: "แสงแห่งหุบเขา" },
+      ]
+    : [
+        { id: "lifestyles-top", label: "Lifestyle" },
+        { id: "lifestyles-moments", label: "Valley Light" },
+      ];
+
   return (
-    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="lifestyles-page">
+    <div id="lifestyles-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="lifestyles-page">
+      <ChapterRail side="right" chapters={railChapters} />
       {/* Restored Full-Width Photographic Hero matching EN 10 · Lifestyle & Gallery@1x.png */}
       <FullBleedPhotoHero
         slotId="lifestyles.hero"

@@ -2,14 +2,16 @@ import { useEffect, useState } from "react";
 
 /**
  * Awwwards-inspired ultra-minimal 1px architectural chapter rail.
- * Visible on xl+ desktop viewports only; shows active chapter progression
- * and allows calm one-click navigation across Home sections.
+ * Visible on xl+ desktop viewports only; alternates left / right across pages
+ * and allows calm one-click navigation across page sections.
  */
-export default function ChapterRail({ chapters = [] }) {
+export default function ChapterRail({ chapters = [], side = "right" }) {
   const [activeId, setActiveId] = useState(chapters[0]?.id || "");
+  const isLeft = side === "left";
 
   useEffect(() => {
     if (!chapters.length || typeof window === "undefined") return;
+    setActiveId(chapters[0]?.id || "");
     const elements = chapters
       .map((c) => document.getElementById(c.id))
       .filter(Boolean);
@@ -37,10 +39,37 @@ export default function ChapterRail({ chapters = [] }) {
     <nav
       aria-label="Page chapters"
       data-testid="home-chapter-rail"
-      className="pointer-events-none fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3.5 xl:flex"
+      data-rail-side={side}
+      className={`pointer-events-none fixed top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3.5 xl:flex ${
+        isLeft ? "left-6 items-start" : "right-6 items-end"
+      }`}
     >
       {chapters.map((chapter, idx) => {
         const isActive = activeId === chapter.id;
+        const tick = (
+          <span
+            aria-hidden="true"
+            className={`block h-px transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              isActive
+                ? "w-7 bg-[#4A3B34]"
+                : "w-3 bg-[#81736A]/65 group-hover:w-5 group-hover:bg-[#4A3B34]"
+            }`}
+          />
+        );
+        const pill = (
+          <span
+            className={`pointer-events-none rounded-sm bg-[#F7F2EA]/92 px-2 py-0.5 font-editorial-sans text-[10px] uppercase tracking-[0.2em] text-[#4A3B34] backdrop-blur-xs transition-all duration-300 ${
+              isActive
+                ? "translate-x-0 opacity-90"
+                : isLeft
+                  ? "-translate-x-1.5 opacity-0 group-hover:translate-x-0 group-hover:opacity-95"
+                  : "translate-x-1.5 opacity-0 group-hover:translate-x-0 group-hover:opacity-95"
+            }`}
+          >
+            {String(idx + 1).padStart(2, "0")} · {chapter.label}
+          </span>
+        );
+
         return (
           <button
             key={chapter.id}
@@ -53,19 +82,17 @@ export default function ChapterRail({ chapters = [] }) {
             aria-current={isActive ? "true" : undefined}
             className="group pointer-events-auto flex items-center gap-3 py-1 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
           >
-            <span
-              className="pointer-events-none translate-x-1.5 rounded-sm bg-[#F7F2EA]/92 px-2 py-0.5 font-editorial-sans text-[10px] uppercase tracking-[0.2em] text-[#4A3B34] opacity-0 backdrop-blur-xs transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-95"
-            >
-              {String(idx + 1).padStart(2, "0")} · {chapter.label}
-            </span>
-            <span
-              aria-hidden="true"
-              className={`block h-px transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                isActive
-                  ? "w-7 bg-[#4A3B34]"
-                  : "w-3 bg-[#81736A]/65 group-hover:w-5 group-hover:bg-[#4A3B34]"
-              }`}
-            />
+            {isLeft ? (
+              <>
+                {tick}
+                {pill}
+              </>
+            ) : (
+              <>
+                {pill}
+                {tick}
+              </>
+            )}
           </button>
         );
       })}

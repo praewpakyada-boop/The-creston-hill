@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
+import ChapterRail from "@/components/ChapterRail";
 import { ImageReveal, Reveal } from "@/components/motion";
 import ParallaxFrame from "@/components/ParallaxFrame";
 import {
@@ -134,8 +135,27 @@ export default function Legacy() {
         "Design your home to your family’s rhythm within the guidelines",
       ];
 
+  const railChapters = isThai
+    ? [
+        { id: "legacy-top", label: "ปรัชญา" },
+        { id: "pillar-1", label: "ผืนดิน" },
+        { id: "pillar-2", label: "ข้อกำหนด" },
+        { id: "pillar-3", label: "American Contemporary" },
+        { id: "architectural-language", label: "ภาษาสถาปัตยกรรม" },
+        { id: "our-role", label: "บทบาทของเรา" },
+      ]
+    : [
+        { id: "legacy-top", label: "Philosophy" },
+        { id: "pillar-1", label: "The Land" },
+        { id: "pillar-2", label: "Guidelines" },
+        { id: "pillar-3", label: "American Contemporary" },
+        { id: "architectural-language", label: "Architecture" },
+        { id: "our-role", label: "Our Role" },
+      ];
+
   return (
-    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="legacy-page">
+    <div id="legacy-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="legacy-page">
+      <ChapterRail side="left" chapters={railChapters} />
       {/* Restored Full-Width Photographic Hero matching TH 02 · ปรัชญา@1x.png */}
       <FullBleedPhotoHero
         slotId="philosophy.hero"

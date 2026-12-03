@@ -4,6 +4,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
+import ChapterRail from "@/components/ChapterRail";
 import Lightbox from "@/components/Lightbox";
 import { ImageReveal, Reveal } from "@/components/motion";
 import {
@@ -55,8 +56,19 @@ export default function ResidenceDetail() {
 
   const storeysLabel = t.common.storeys?.[residence.storeys] || String(residence.storeys);
 
+  const railChapters = isThai
+    ? [
+        { id: "residence-top", label: data.type },
+        { id: "residence-overview", label: "รายละเอียด" },
+      ]
+    : [
+        { id: "residence-top", label: data.type },
+        { id: "residence-overview", label: "Overview" },
+      ];
+
   return (
-    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid={`residence-detail-${residence.slug}`}>
+    <div id="residence-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid={`residence-detail-${residence.slug}`}>
+      <ChapterRail side="left" chapters={railChapters} />
       {/* Restored Full-Width Exterior Photography Hero matching EN 06 · Creston II@1x.png */}
       <FullBleedPhotoHero
         slotId={`${residence.slug}.hero`}

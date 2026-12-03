@@ -449,12 +449,6 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
             </>
           );
         })()}
-
-        <p className="mt-5 text-left font-editorial-sans text-[12px] text-[#625D58]">
-          {isThai
-            ? "ภาพถ่ายจากแบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง (Creston I–IV) ณ เดอะ เครสตัน ฮิลล์ · รายละเอียดวัสดุยืนยันตามข้อกำหนดการออกแบบของโครงการ"
-            : "Verified photographs of completed architectural references (Creston I–IV) at The Creston Hill · Specific material guidelines are confirmed in the Estate Design Guidelines."}
-        </p>
       </section>
 
       {/* Section 2: Four Principles Iconographic Composition */}
