@@ -49,14 +49,14 @@ export default function Location() {
   return (
     <div id="location-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="location-page">
       <ChapterRail side="left" chapters={railChapters} />
-      {/* Full-Bleed Arrival Fountain Court Cinema Hero */}
+      {/* Full-Bleed Arrival Fountain Court Cinema Hero (focal 80% 50% frames fountain & clubhouse cleanly on mobile) */}
       <FullBleedPhotoHero
         slotId="location.hero"
         video="/media/location-hero-fountain.mp4?v=1"
         poster="/assets/location-fountain-poster.jpg"
         image="/assets/location-fountain-poster.jpg"
         alt={isThai ? "ลานน้ำพุหินธรรมชาติและแนวต้นสน ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Stone arrival fountain court and highland pines at The Creston Hill, Khao Yai"}
-        objectPosition="50% 50%"
+        objectPosition="80% 50%"
         eyebrow={isThai ? "ทำเลที่ตั้ง" : "LOCATION"}
         lines={isThai ? ["หุบเขาส่วนตัว", "แห่งเขาใหญ่"] : ["IN THE FOOTHILLS", "OF KHAO YAI."]}
         bottomScrollCue={{

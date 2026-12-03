@@ -403,7 +403,7 @@ export const MEDIA_SLOTS = [
     defaultKind: "video",
     defaultSrc: "/media/location-hero-fountain.mp4?v=1",
     defaultPoster: "/assets/location-fountain-poster.jpg",
-    defaultFocal: { x: 50, y: 50 },
+    defaultFocal: { x: 80, y: 50 },
     defaultAlt: { en: "Stone arrival fountain court and highland pines at The Creston Hill, Khao Yai", th: "ลานน้ำพุหินธรรมชาติและแนวต้นสน ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" },
   },
 

@@ -594,17 +594,30 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-      {/* THE WIDER VALLEY — FULL-BLEED 100SVH BORDERLESS CINEMA SECTION */}
+      {/* THE WIDER VALLEY — FULL-BLEED 100SVH ON DESKTOP, UNCROPPED 16:9 CINEMA STAGE ON MOBILE */}
       <section
         ref={legacyRef}
         id="legacy"
-        className="relative flex min-h-[100svh] w-full snap-start flex-col justify-between overflow-hidden bg-[#2E2520] text-[#F7F2EA]"
+        className="relative flex w-full snap-start flex-col justify-between overflow-hidden bg-[#2E2520] text-[#F7F2EA] md:min-h-[100svh]"
         data-cursor-theme="dark"
         data-testid="home-legacy"
       >
-        {/* Full-Bleed Edge-to-Edge 4K UHD Video Background (No transform scaling to keep native 4K sharpness) */}
+        {/* Top Eyebrow */}
+        <div className="container-x relative z-10 flex w-full justify-center pt-10 pb-6 text-center md:pt-20 md:pb-0">
+          <Reveal className="max-w-3xl">
+            <div className="flex items-center justify-center gap-3.5">
+              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
+              <p className={`eyebrow !text-[#F7F2EA] drop-shadow-[0_1px_8px_rgba(24,18,14,0.45)] ${isThai ? "!tracking-normal" : ""}`}>
+                {isThai ? `04 · ${h.legacy.eyebrow}` : `04 · ${h.legacy.eyebrow}`}
+              </p>
+              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
+            </div>
+          </Reveal>
+        </div>
+
+        {/* 16:9 Uncropped Cinema Stage on Mobile -> Full-Bleed Edge-to-Edge 4K UHD Background on Desktop */}
         <div
-          className="absolute inset-0 h-full w-full"
+          className="relative aspect-[16/9] w-full overflow-hidden md:absolute md:inset-0 md:aspect-auto md:h-full"
           data-testid="home-legacy-mountain-mask"
         >
           {reduce ? (
@@ -636,31 +649,18 @@ export default function Home({ preview = false }) {
           )}
         </div>
 
-        {/* Subtle Top & Bottom Atmospheric Scrims for Legibility (Center stays crystal-clear) */}
+        {/* Subtle Top & Bottom Atmospheric Scrims on Desktop (Center stays crystal-clear) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 hidden md:block"
           style={{
             background:
               "linear-gradient(180deg, rgba(42,32,26,0.34) 0%, rgba(42,32,26,0.04) 28%, rgba(42,32,26,0.04) 68%, rgba(42,32,26,0.58) 100%)",
           }}
         />
 
-        {/* Top Eyebrow */}
-        <div className="container-x relative z-10 flex w-full justify-center pt-14 text-center md:pt-20">
-          <Reveal className="max-w-3xl">
-            <div className="flex items-center justify-center gap-3.5">
-              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
-              <p className={`eyebrow !text-[#F7F2EA] drop-shadow-[0_1px_8px_rgba(24,18,14,0.45)] ${isThai ? "!tracking-normal" : ""}`}>
-                {isThai ? `04 · ${h.legacy.eyebrow}` : `04 · ${h.legacy.eyebrow}`}
-              </p>
-              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
-            </div>
-          </Reveal>
-        </div>
-
         {/* Bottom Caption & CTA (Leaves center video completely unobstructed) */}
-        <div className="container-x relative z-10 flex w-full justify-center pb-14 text-center md:pb-20">
+        <div className="container-x relative z-10 flex w-full justify-center pt-6 pb-12 text-center md:pt-0 md:pb-20">
           <Reveal delay={0.12} className="flex max-w-xl flex-col items-center">
             <p className="font-editorial-sans text-[15.5px] leading-[1.8] text-[#F7F2EA] drop-shadow-[0_1px_10px_rgba(24,18,14,0.55)]">
               {h.legacy.text}
