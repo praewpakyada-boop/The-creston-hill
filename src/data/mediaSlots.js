@@ -109,9 +109,9 @@ export const MEDIA_SLOTS = [
     essential: true,
     defaultKind: "video",
     defaultSrc: "/media/philosophy-hero.mp4?v=2",
-    defaultPoster: "/assets/creston-iv-veranda.jpg",
+    defaultPoster: "/media/philosophy-hero-poster.jpg",
     defaultFocal: { x: 50, y: 45 },
-    defaultAlt: { en: "Stone and timber veranda opening toward Khao Yai valley", th: "เฉลียงหินและไม้เปิดรับทิวทัศน์หุบเขาเขาใหญ่" },
+    defaultAlt: { en: "Aerial view of the Khao Yai valley ridgeline and estate lake", th: "ทิวทัศน์มุมสูงหุบเขาและทะเลสาบเขาใหญ่" },
   },
   {
     id: "philosophy.pillar-1",

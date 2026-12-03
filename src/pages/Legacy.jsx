@@ -210,12 +210,12 @@ export default function Legacy() {
       <FullBleedPhotoHero
         slotId="philosophy.hero"
         video="/media/philosophy-hero.mp4?v=2"
-        poster="/assets/creston-iv-veranda.jpg"
-        image="/assets/creston-iv-veranda.jpg"
+        poster="/media/philosophy-hero-poster.jpg"
+        image="/media/philosophy-hero-poster.jpg"
         alt={
           isThai
-            ? "เฉลียงหินและไม้เปิดรับทิวทัศน์หุบเขาเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
-            : "Stone and timber veranda opening towards the Khao Yai valley at The Creston Hill"
+            ? "ทิวทัศน์มุมสูงหุบเขาและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
+            : "Aerial view of the Khao Yai valley ridgeline and estate lake at The Creston Hill"
         }
         objectPosition="50% 45%"
         eyebrow={isThai ? "ปรัชญา" : "PHILOSOPHY"}
