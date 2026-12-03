@@ -83,8 +83,22 @@ export default function Enquiry() {
           <circle cx="240" cy="610" r="120" stroke="#C4AD8A" strokeWidth="0.65" strokeDasharray="3 6" />
         </svg>
 
+        {/* Deep espresso backdrop plate (full-bleed right) behind the form — floating, layered depth */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-12 right-0 top-12 hidden w-[42%] overflow-hidden bg-[#3A2E28] lg:block"
+        >
+          <img
+            src="/assets/location-gate-poster.jpg"
+            alt=""
+            className="h-full w-full object-cover opacity-[0.22] mix-blend-luminosity"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#2A201A]/40 via-transparent to-[#2A201A]/70" />
+          <div className="absolute inset-y-6 left-6 right-0 border-y border-l border-[#C4AD8A]/25" />
+        </div>
+
         <div className="container-x relative">
-          <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="relative grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-16">
             {/* Left Column: Get in touch + Direct Contact */}
             <Reveal className="text-left lg:col-span-5" data-testid="contact-details-column">
               <div className="flex items-center gap-3">
@@ -106,9 +120,19 @@ export default function Enquiry() {
                 {c.form.lead}
               </p>
 
-              <dl className="mt-10 divide-y divide-[#D8D0C5] border-y border-[#D8D0C5]">
-                {details.map((d) => (
-                  <div key={d.label} className="group py-5 text-left" data-testid={d.testid}>
+              <dl className="mt-10 border-t border-[#D8D0C5]">
+                {details.map((d, idx) => (
+                  <div
+                    key={d.label}
+                    className="group relative -mx-4 border-b border-[#D8D0C5] px-4 py-5 text-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#FBF8F3] hover:shadow-[0_18px_40px_-28px_rgba(74,59,52,0.35)]"
+                    data-testid={d.testid}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute right-4 top-5 font-display text-[13px] font-light tabular-nums text-[#C4AD8A]"
+                    >
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
                     <dt
                       className={`flex items-center gap-2.5 font-editorial-sans text-[12px] font-medium text-[#625D58] ${
                         isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"
@@ -134,12 +158,38 @@ export default function Enquiry() {
                   </div>
                 ))}
               </dl>
+
+              {/* Arch-topped estate plate — layered frame + offset gold hairline for depth */}
+              <div className="relative mt-12 hidden max-w-[420px] lg:block">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-[999px] border border-[#C4AD8A]/60"
+                />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] shadow-[0_2px_6px_rgba(74,59,52,0.06),0_30px_60px_-28px_rgba(42,32,26,0.45)]">
+                  <img
+                    src="/assets/creston-iv-lakeside-master.jpg"
+                    alt={isThai ? "บ้านริมทะเลสาบท่ามกลางทิวเขา ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Lakeside residence beneath the Khao Yai ridges at The Creston Hill"}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                    style={{ objectPosition: "58% 50%" }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#2A201A]/35 via-transparent to-transparent" />
+                </div>
+              </div>
             </Reveal>
 
-            {/* Right Column: Double-Framed Sculpted Private Advisory Form Card */}
-            <Reveal delay={0.08} className="text-left lg:col-span-7">
-              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2.5 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
-                <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA]/92 p-7 sm:p-10">
+            {/* Right Column: Floating Layered Private Advisory Form Card */}
+            <Reveal delay={0.08} className="relative text-left lg:col-span-7 lg:py-10">
+              <div className="relative">
+                {/* Offset ghost frame behind the card */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 hidden translate-x-4 translate-y-4 border border-[#C4AD8A]/55 lg:block"
+                />
+                <div className="relative border border-[#D8D0C5] bg-[#FBF8F3] p-2.5 shadow-[0_2px_4px_rgba(74,59,52,0.05),0_24px_48px_-20px_rgba(74,59,52,0.25),0_70px_120px_-50px_rgba(28,21,17,0.6)]">
+                  <span aria-hidden="true" className="absolute inset-x-0 top-0 block h-[3px] bg-gradient-to-r from-[#C4AD8A]/0 via-[#C4AD8A] to-[#C4AD8A]/0" />
+                  <div className="border border-[#E6DDD0] bg-gradient-to-b from-[#FDFBF7] to-[#F7F2EA] p-7 sm:p-10">
                   <div className="flex items-center gap-2.5">
                     <span aria-hidden="true" className="block h-px w-5 bg-[#C4AD8A]" />
                     <p
@@ -161,6 +211,7 @@ export default function Enquiry() {
                   </h2>
                   <div className="mt-8">
                     <EnquiryForm initialInterest={initialInterest} />
+                  </div>
                   </div>
                 </div>
               </div>
