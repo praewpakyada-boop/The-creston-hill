@@ -98,7 +98,7 @@ export default function Home({ preview = false }) {
         { id: "vision", label: "ที่ดิน" },
         { id: "materiality", label: "วัสดุ" },
         { id: "architectural-references", label: "สถาปัตยกรรม" },
-        { id: "legacy", label: "หุบเขาเขาใหญ่" },
+        { id: "legacy", label: "American Contemporary" },
       ]
     : [
         { id: "hero-top", label: "Estate" },
@@ -106,7 +106,7 @@ export default function Home({ preview = false }) {
         { id: "vision", label: "The Land" },
         { id: "materiality", label: "Materiality" },
         { id: "architectural-references", label: "Architecture" },
-        { id: "legacy", label: "The Valley" },
+        { id: "legacy", label: "American Contemporary" },
       ];
 
   return (
@@ -508,11 +508,15 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-      {/* THE WIDER VALLEY — SCULPTURAL MOUNTAIN LOGO MASK WITH TWILIGHT VALLEY FILM */}
+      {/* AMERICAN CONTEMPORARY — SCULPTURAL MOUNTAIN LOGO MASK WITH SEAMLESS MIST BLEND & CRESTON I–IV REEL */}
       <section
         ref={legacyRef}
         id="legacy"
-        className="relative flex min-h-[88svh] snap-start flex-col items-center justify-center overflow-hidden border-y border-[#4A3B34]/15 bg-[#A49386] px-6 py-24 text-center text-[#4A3B34] md:py-36"
+        className="relative flex min-h-[96svh] snap-start flex-col items-center justify-center overflow-hidden px-6 py-32 text-center text-[#4A3B34] md:py-44"
+        style={{
+          background:
+            "linear-gradient(180deg, #F7F2EA 0%, #EFE7DC 10%, #C8B9AC 24%, #A49386 38%, #A49386 64%, #C8B9AC 78%, #EFE7DC 91%, #F7F2EA 100%)",
+        }}
         data-cursor-theme="light"
         data-testid="home-legacy"
       >
@@ -528,17 +532,11 @@ export default function Home({ preview = false }) {
                   : "text-[clamp(38px,4.8vw,64px)] leading-[1.08] tracking-[-0.01em]"
               }`}
             >
-              {isThai ? (
-                "วันธรรมดาในเขาใหญ่"
-              ) : (
-                <>
-                  Life in the <em className="italic">Valley.</em>
-                </>
-              )}
+              American <em className="italic">Contemporary</em>
             </h2>
           </Reveal>
 
-          {/* Sculptural Creston Hill Mountain & Lake Vector Silhouette filled with Twilight Valley */}
+          {/* Sculptural Creston Hill Mountain & Lake Vector Silhouette filled with Creston I–IV Architectural Reel */}
           <Reveal delay={0.12} className="mt-12 w-full max-w-[1140px] md:mt-16">
             <div
               className="relative mx-auto aspect-[119/28] w-full overflow-hidden"
@@ -560,18 +558,18 @@ export default function Home({ preview = false }) {
               >
                 {reduce ? (
                   <img
-                    src="/assets/valley-starry-night.jpg?v=3"
+                    src="/assets/american-contemporary-reel-poster.jpg"
                     alt={
                       isThai
-                        ? "ท้องฟ้ายามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
-                        : "Starry twilight sky and valley lake at The Creston Hill, Khao Yai"
+                        ? "สถาปัตยกรรม American Contemporary บ้านอ้างอิง Creston I–IV ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+                        : "American Contemporary architecture — Creston I–IV residences at The Creston Hill, Khao Yai"
                     }
-                    className="h-full w-full object-cover object-[50%_38%]"
+                    className="h-full w-full object-cover object-center"
                   />
                 ) : (
                   <video
-                    src="/media/valley-starry-night.mp4?v=3"
-                    poster="/assets/valley-starry-night.jpg?v=3"
+                    src="/media/american-contemporary-reel.mp4"
+                    poster="/assets/american-contemporary-reel-poster.jpg"
                     autoPlay
                     muted
                     loop
@@ -579,10 +577,10 @@ export default function Home({ preview = false }) {
                     preload="metadata"
                     aria-label={
                       isThai
-                        ? "ท้องฟ้ายามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
-                        : "Starry twilight sky and valley lake at The Creston Hill, Khao Yai"
+                        ? "สถาปัตยกรรม American Contemporary บ้านอ้างอิง Creston I–IV ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+                        : "American Contemporary architecture — Creston I–IV residences at The Creston Hill, Khao Yai"
                     }
-                    className="h-full w-full object-cover object-[50%_38%]"
+                    className="h-full w-full object-cover object-center"
                   />
                 )}
               </motion.div>
