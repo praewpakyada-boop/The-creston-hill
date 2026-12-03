@@ -587,10 +587,11 @@ export default function Home({ preview = false }) {
             </h2>
             <p className="lead mt-6 text-[#564D47]">{h.architecturalReferences.body}</p>
           </Reveal>
+        </div>
 
-          <div className="mt-14">
-            <CrestonChapterAccordion />
-          </div>
+        {/* Full-Bleed Edge-to-Edge Interactive 4-Residence Chapter Accordion */}
+        <div className="mt-14 w-full">
+          <CrestonChapterAccordion />
         </div>
       </section>
 

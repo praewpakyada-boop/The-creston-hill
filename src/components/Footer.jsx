@@ -65,13 +65,13 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#4A3B34] font-editorial-sans text-[#F7F2EA]/88" data-cursor-theme="dark" data-testid="site-footer">
-      {/* Restored Original Photographic Appointment Banner with Soft Pearl Ivory Mist Veil & Bvlgari Parallax Arrival */}
+      {/* Sculpted Luxury Private Viewing Finale — Deep Cinematic Valley Plate + Double-Framed Espresso Glass Invitation */}
       {!hideAppointment && (
         <section
           ref={bannerRef}
           id="private-viewing"
-          className="relative flex min-h-[380px] w-full items-center justify-center overflow-hidden bg-[#EFE7DC] px-6 py-24 text-center md:min-h-[420px]"
-          data-cursor-theme="light"
+          className="relative flex min-h-[460px] w-full items-center justify-center overflow-hidden bg-[#2A201A] px-5 py-24 text-center md:min-h-[520px] md:py-28"
+          data-cursor-theme="dark"
           data-testid="footer-appointment-banner"
         >
           {bannerHasPhoto && (
@@ -95,66 +95,79 @@ export default function Footer() {
             </motion.div>
           )}
           <VisualSlotBadge slotId={banner.slotId} empty={!bannerHasPhoto} position="top-right" />
-          {/* Restored soft Pearl Ivory editorial mist veil matching all 6 owner reference banners */}
+          {/* Rich Espresso-Walnut Cinematic Vignette (Zero washed-out fog, razor-sharp contrast) */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(247,242,234,0.82) 0%, rgba(247,242,234,0.68) 48%, rgba(247,242,234,0.34) 100%)",
+                "linear-gradient(180deg, rgba(28,21,17,0.52) 0%, rgba(28,21,17,0.44) 48%, rgba(28,21,17,0.72) 100%)",
             }}
           />
           <Reveal
             y={14}
-            duration={0.5}
-            className="relative z-10 mx-auto flex w-full max-w-[640px] flex-col items-center border border-[#C4AD8A]/45 bg-[#F7F2EA]/78 px-8 py-12 text-center backdrop-blur-[3px] sm:px-14 sm:py-14"
+            duration={0.55}
+            className="relative z-10 mx-auto w-full max-w-[680px] border border-[#C4AD8A]/45 bg-[#2A201A]/68 p-2 shadow-[0_40px_100px_-32px_rgba(16,11,8,0.72)] backdrop-blur-md"
           >
-            <span aria-hidden="true" className="mb-5 block h-px w-8 bg-[#C4AD8A]" />
-            <h2
-              className={`font-display font-light text-[#4A3B34] ${
-                isThai
-                  ? "text-[30px] leading-[1.35] tracking-normal sm:text-[36px]"
-                  : "text-[30px] leading-[1.15] tracking-[0.02em] sm:text-[38px]"
-              }`}
-              data-testid="footer-appointment-heading"
-            >
-              {banner.heading}
-            </h2>
-            <p className="mt-4 max-w-[44ch] text-balance font-editorial-sans text-[14.5px] font-normal leading-[1.78] text-[#4A3B34]/88">
-              {banner.line1}
-            </p>
-            {banner.line2 && (
-              <p
-                className={`mt-4 border-t border-[#C4AD8A]/45 pt-4 font-editorial-sans text-[#625D58] ${
+            <div className="flex flex-col items-center border border-[#C4AD8A]/25 px-7 py-11 text-center sm:px-14 sm:py-14">
+              <div className="flex items-center justify-center gap-3.5">
+                <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+                <p
+                  className={`font-editorial-sans text-[#C4AD8A] ${
+                    isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.26em]"
+                  }`}
+                >
+                  {isThai ? "การนัดหมายส่วนตัว" : "PRIVATE APPOINTMENT"}
+                </p>
+                <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+              </div>
+
+              <h2
+                className={`mt-5 font-display font-light text-[#F7F2EA] ${
                   isThai
-                    ? "text-[13px] tracking-normal"
-                    : "text-[10.5px] uppercase tracking-[0.2em]"
+                    ? "text-[30px] leading-[1.35] tracking-normal sm:text-[38px]"
+                    : "text-[34px] leading-[1.12] tracking-[0.01em] sm:text-[44px]"
                 }`}
+                data-testid="footer-appointment-heading"
               >
-                {banner.line2}
+                {banner.heading}
+              </h2>
+              <p className="mt-4 max-w-[44ch] text-balance font-editorial-sans text-[14.5px] font-normal leading-[1.8] text-[#F7F2EA]/85">
+                {banner.line1}
               </p>
-            )}
-            <MagneticButton className="mt-8">
-              <Link
-                to={to("/enquiry?interest=viewing")}
-                className={`group inline-flex min-h-[46px] items-center justify-center overflow-hidden border border-[#4A3B34] bg-[#4A3B34] px-8 py-3 font-editorial-sans text-[11.5px] font-medium text-[#F7F2EA] transition-colors duration-300 hover:border-[#5D4B43] hover:bg-[#5D4B43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4 ${
-                  isThai ? "text-[14px] tracking-normal" : "uppercase tracking-[0.18em]"
-                }`}
-                data-testid="footer-banner-cta"
-              >
-                <span className="relative block overflow-hidden leading-[1.3]">
-                  <span className="block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
-                    {banner.cta}
+              {banner.line2 && (
+                <p
+                  className={`mt-5 border-t border-[#C4AD8A]/30 pt-4 font-editorial-sans text-[#C4AD8A]/90 ${
+                    isThai
+                      ? "text-[13px] tracking-normal"
+                      : "text-[10.5px] uppercase tracking-[0.2em]"
+                  }`}
+                >
+                  {banner.line2}
+                </p>
+              )}
+              <MagneticButton className="mt-8">
+                <Link
+                  to={to("/enquiry?interest=viewing")}
+                  className={`group inline-flex min-h-[48px] items-center justify-center overflow-hidden border border-[#C4AD8A] bg-transparent px-9 py-3 font-editorial-sans text-[11.5px] font-medium text-[#F7F2EA] transition-colors duration-400 hover:bg-[#C4AD8A] hover:text-[#2A201A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C4AD8A] focus-visible:outline-offset-4 ${
+                    isThai ? "text-[14px] tracking-normal" : "uppercase tracking-[0.2em]"
+                  }`}
+                  data-testid="footer-banner-cta"
+                >
+                  <span className="relative block overflow-hidden leading-[1.3]">
+                    <span className="block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
+                      {banner.cta}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 top-full block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full"
+                    >
+                      {banner.cta}
+                    </span>
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-full block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full"
-                  >
-                    {banner.cta}
-                  </span>
-                </span>
-              </Link>
-            </MagneticButton>
+                </Link>
+              </MagneticButton>
+            </div>
           </Reveal>
         </section>
       )}

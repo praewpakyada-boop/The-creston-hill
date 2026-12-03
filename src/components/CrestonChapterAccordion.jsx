@@ -24,8 +24,8 @@ export default function CrestonChapterAccordion() {
 
   return (
     <div data-testid="creston-chapter-accordion">
-      {/* Desktop Horizontal Click-to-Open Chapters */}
-      <div className="hidden h-[620px] w-full overflow-hidden border border-[#D8D0C5] bg-[#EFE7DC] lg:flex">
+      {/* Desktop Horizontal Click-to-Open Chapters — Full-Bleed Edge-to-Edge */}
+      <div className="hidden h-[640px] w-full overflow-hidden border-y border-[#D8D0C5] bg-[#EFE7DC] lg:flex">
         {RESIDENCES.map((res, i) => {
           const isOpen = activeIdx === i;
           const info = t.residencesData[res.key];
