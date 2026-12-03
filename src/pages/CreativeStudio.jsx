@@ -75,7 +75,7 @@ const WORKSPACE_TABS = [
     secondaryEn: "Optimize & Tag PDF",
     secondaryTh: "บีบอัดและจัดหมวด PDF",
     icon: FileText,
-    previewImg: "/assets/creston-iv-foyer.jpg",
+    previewImg: "/assets/creston-iv-foyer-real.webp",
     previewLabel: "The Creston Hill — Private Client Dossier (EN + TH · Print-Ready PDF)",
     specs: [
       { k: "Format", v: "PDF/A-2b · Print & Digital Ready" },

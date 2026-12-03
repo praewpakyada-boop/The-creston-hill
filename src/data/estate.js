@@ -132,7 +132,7 @@ export const RESIDENCES = [
     garage: "3 + 2",
     staff: 2,
     exterior: "/assets/creston-iv-exterior.jpg",
-    heroImage: "/assets/creston-iv-foyer.jpg",
+    heroImage: "/assets/creston-iv-foyer-real.webp",
     heroPosition: "50% 0%",
     video: "/media/creston-iv-loop.mp4",
     renderings: ["/assets/type-d-interior-1.webp", "/assets/type-d-interior-2.webp", "/assets/type-d-interior-3.webp"],

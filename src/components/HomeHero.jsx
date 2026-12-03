@@ -195,6 +195,11 @@ export default function HomeHero() {
       data-testid="home-hero"
       data-media-slot="home.hero.media"
     >
+      <h1 className="sr-only">
+        {isThai
+          ? "เดอะ เครสตัน ฮิลล์ เขาใหญ่ — ที่ดินส่วนบุคคลและสถาปัตยกรรม American Contemporary"
+          : "The Creston Hill, Khao Yai — Private Valley Land & American Contemporary Architecture"}
+      </h1>
       {/* Full-Frame Valley Film with Restrained 4% Cinematic Scroll Depth */}
       <motion.div
         className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"

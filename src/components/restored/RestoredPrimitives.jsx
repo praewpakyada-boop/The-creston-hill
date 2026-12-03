@@ -291,6 +291,16 @@ export function FullBleedPhotoHero({
           )}
         </motion.div>
       )}
+      {hasMedia && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1]"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(42,32,27,0.48) 0%, rgba(42,32,27,0.20) 46%, rgba(42,32,27,0.03) 100%), linear-gradient(180deg, rgba(42,32,27,0.30) 0%, rgba(42,32,27,0) 22%)",
+          }}
+        />
+      )}
       {slotId && <VisualSlotBadge slotId={slotId} empty={!hasMedia} position="bottom-right" />}
 
       <motion.div

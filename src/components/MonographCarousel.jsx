@@ -37,7 +37,7 @@ const SLIDE_SPECS = [
   {
     id: "sanctuary",
     num: "03",
-    jpg: "/media/slide-03-sanctuary.jpg",
+    jpg: "/assets/creston-iv-living-dining.jpg",
     width: 1024,
     height: 571,
     objectPosition: "70% 50%",
