@@ -45,7 +45,7 @@ export default function Collections() {
         }}
         secondaryCta={{
           label: isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE",
-          to: "/collections/architectural-language",
+          to: "/legacy#architectural-language",
           variant: "outline",
           testid: "collections-hero-arch-lang",
         }}
@@ -85,7 +85,7 @@ export default function Collections() {
                 : "Explore the natural stone, warm timber, masonry and four guiding principles shaping every residence in the valley."}
             </p>
             <Link
-              to={to("/collections/architectural-language")}
+              to={to("/legacy#architectural-language")}
               className="link-line mt-7 inline-flex items-center gap-2"
               data-testid="collections-arch-lang-link"
             >

@@ -122,7 +122,7 @@ export default function MenuOverlay({ open, onClose }) {
                           <span>{t.land.editorial.landNavLabel}</span>
                         </NavLink>
                         <NavLink
-                          to={to("/collections/architectural-language")}
+                          to={to("/legacy#architectural-language")}
                           onClick={onClose}
                           className={({ isActive }) =>
                             `inline-flex min-h-[38px] items-center gap-2.5 font-editorial-sans text-[12px] font-medium transition-colors duration-300 ${

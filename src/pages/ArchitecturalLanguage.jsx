@@ -117,20 +117,10 @@ function PrincipleIcon({ type }) {
   );
 }
 
-export default function ArchitecturalLanguage() {
+export function ArchitecturalLanguageSection({ embedded = false }) {
   const { lang } = useLanguage();
   const { resolveSlot, visualEditMode } = useMedia();
   const isThai = lang === "th";
-
-  usePageMeta(
-    isThai
-      ? "ภาษาสถาปัตยกรรม — เดอะ เครสตัน ฮิลล์ เขาใหญ่"
-      : "Architectural Language — The Creston Hill, Khao Yai",
-    isThai
-      ? "สถาปัตยกรรม American Contemporary ที่อบอุ่นและหยั่งรากในภูมิประเทศเขาใหญ่ ผ่านหินธรรมชาติ ไม้ และสัดส่วนที่กลมกลืน"
-      : "Warm, grounded American Contemporary architecture — natural stone, warm timber and balanced proportion in Khao Yai.",
-    { image: "/assets/creston-i-exterior.jpg" },
-  );
 
   const principles = isThai
     ? [
@@ -179,8 +169,12 @@ export default function ArchitecturalLanguage() {
       ];
 
   return (
-    <div className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="architectural-language-page">
-      {/* Restored Full-Width Architectural Hero matching EN 09 · Architectural Language@1x.png */}
+    <div
+      id={embedded ? "architectural-language" : undefined}
+      className={`bg-[#F7F2EA] text-[#4A3B34] ${embedded ? "scroll-mt-24 border-t border-[#D8D0C5]/60" : ""}`}
+      data-testid="architectural-language-page"
+    >
+      {/* Full-Width Architectural Language Hero / Chapter Plate */}
       <FullBleedPhotoHero
         slotId="archlang.hero"
         image="/assets/creston-i-exterior.jpg"
@@ -190,7 +184,7 @@ export default function ArchitecturalLanguage() {
             : "Completed American Contemporary stone and timber residence at The Creston Hill, Khao Yai"
         }
         objectPosition="50% 42%"
-        eyebrow={isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE"}
+        eyebrow={isThai ? "IV · ภาษาสถาปัตยกรรม" : "IV · ARCHITECTURAL LANGUAGE"}
         lines={
           isThai
             ? ["อบอุ่น มั่นคง", "American Contemporary"]
@@ -207,12 +201,11 @@ export default function ArchitecturalLanguage() {
           variant: "outline",
           testid: "arch-lang-request-guidelines",
         }}
-        headerTone="light"
+        headerTone={embedded ? undefined : "light"}
         testid="architectural-language-hero"
       />
 
-      {/* Restored Horizontal Descriptor Strip */}
-      <DescriptorStrip />
+      {!embedded && <DescriptorStrip />}
 
       {/* Section 1: Materials Editorial Intro + Two-Column, Three-Row Material Grid */}
       <section className="container-x py-20 md:py-24" data-testid="arch-lang-materials">
@@ -319,4 +312,21 @@ export default function ArchitecturalLanguage() {
       </section>
     </div>
   );
+}
+
+export default function ArchitecturalLanguage() {
+  const { lang } = useLanguage();
+  const isThai = lang === "th";
+
+  usePageMeta(
+    isThai
+      ? "ภาษาสถาปัตยกรรม — เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+      : "Architectural Language — The Creston Hill, Khao Yai",
+    isThai
+      ? "สถาปัตยกรรม American Contemporary ที่อบอุ่นและหยั่งรากในภูมิประเทศเขาใหญ่ ผ่านหินธรรมชาติ ไม้ และสัดส่วนที่กลมกลืน"
+      : "Warm, grounded American Contemporary architecture — natural stone, warm timber and balanced proportion in Khao Yai.",
+    { image: "/assets/creston-i-exterior.jpg" },
+  );
+
+  return <ArchitecturalLanguageSection />;
 }

@@ -236,7 +236,7 @@ export default function Home({ preview = false }) {
                 { label: isThai ? "ผังแม่บทโครงการ" : "MASTERPLAN", path: "/masterplan", img: "/assets/project-aerial.webp" },
                 { label: isThai ? "ที่ดินในหุบเขา" : "LAND COLLECTION", path: "/collections/land", img: "/assets/estate-valley-sunset.jpg" },
                 { label: isThai ? "แบบอ้างอิง Creston I–IV" : "CRESTON I–IV", path: "/collections", img: "/assets/creston-i-exterior.jpg" },
-                { label: isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE", path: "/collections/architectural-language", img: "/assets/creston-iv-pergola.webp" },
+                { label: isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE", path: "/legacy#architectural-language", img: "/assets/creston-iv-pergola.webp" },
                 { label: isThai ? "ทำเลและการเดินทาง" : "LOCATION", path: "/location", img: "/assets/estate-lake.webp" },
                 { label: isThai ? "สอบถามข้อมูล" : "ENQUIRE", path: "/enquiry?interest=viewing", img: "/assets/enquiry-gate-hero.jpg" },
               ].map((item, idx) => (
@@ -488,7 +488,7 @@ export default function Home({ preview = false }) {
               </h2>
             </Reveal>
             <Reveal delay={0.08} className="text-left lg:col-span-5 lg:flex lg:justify-end">
-              <Link to={to("/collections/architectural-language")} className="link-line">
+              <Link to={to("/legacy#architectural-language")} className="link-line">
                 <span>{isThai ? "ชมภาษาสถาปัตยกรรม →" : "ARCHITECTURAL LANGUAGE →"}</span>
               </Link>
             </Reveal>

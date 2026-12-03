@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
@@ -9,6 +11,7 @@ import {
   FullBleedPhotoHero,
 } from "@/components/restored/RestoredPrimitives";
 import { EditableMediaElement, EmptySlotAdminPlaceholder } from "@/components/media/EditableMedia";
+import { ArchitecturalLanguageSection } from "@/pages/ArchitecturalLanguage";
 
 // Ten-part Philosophy Editorial Index using 100% verified Creston Hill project photography (zero AI / zero banned CH-01)
 const TEN_CHAPTERS = [
@@ -97,21 +100,33 @@ const TEN_CHAPTERS = [
 export default function Legacy() {
   const { lang, t } = useLanguage();
   const { resolveSlot, visualEditMode } = useMedia();
+  const { hash } = useLocation();
   const isThai = lang === "th";
   const l = t.legacy;
 
   usePageMeta(l.metaTitle, l.metaDesc, { image: "/assets/creston-iv-veranda.jpg" });
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.replace(/^#/, "");
+    const el = document.getElementById(id);
+    if (el) {
+      requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
+  }, [hash]);
 
   const chapters = isThai
     ? [
         { id: "pillar-1", label: "I · ที่ดิน" },
         { id: "pillar-2", label: "II · ข้อกำหนด" },
         { id: "pillar-3", label: "III · AMERICAN CONTEMPORARY" },
+        { id: "architectural-language", label: "IV · ภาษาสถาปัตยกรรม" },
       ]
     : [
         { id: "pillar-1", label: "I · LAND" },
         { id: "pillar-2", label: "II · GUIDELINES" },
         { id: "pillar-3", label: "III · AMERICAN CONTEMPORARY" },
+        { id: "architectural-language", label: "IV · ARCHITECTURAL LANGUAGE" },
       ];
 
   const pillars = isThai
@@ -392,6 +407,9 @@ export default function Legacy() {
           </section>
         ))}
       </div>
+
+      {/* Section IV: Full Architectural Language (Hero, Materials Monograph Grid & Four Principles) */}
+      <ArchitecturalLanguageSection embedded />
 
       {/* Restored Project vs. Landowner Responsibility Comparison */}
       <section

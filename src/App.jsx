@@ -100,8 +100,8 @@ function LocaleSite({ lang }) {
                 <Route path="masterplan" element={<LandPlots />} />
                 <Route path="collections" element={<Collections />} />
                 <Route path="collections/land" element={<Moved path="/masterplan" />} />
-                <Route path="collections/architectural-language" element={<ArchitecturalLanguage />} />
-                <Route path="architectural-language" element={<Moved path="/collections/architectural-language" />} />
+                <Route path="collections/architectural-language" element={<Moved path="/legacy#architectural-language" />} />
+                <Route path="architectural-language" element={<Moved path="/legacy#architectural-language" />} />
                 <Route path="collections/:key" element={<CollectionDetail />} />
                 <Route path="experiences" element={<Experiences />} />
                 <Route path="lifestyles" element={<Lifestyles />} />
