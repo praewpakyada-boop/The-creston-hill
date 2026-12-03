@@ -582,7 +582,7 @@ export default function Home({ preview = false }) {
                 >
                   {reduce ? (
                     <img
-                      src="/assets/valley-waterfall-poster.jpg"
+                      src="/assets/valley-waterfall-poster.jpg?v=2"
                       alt={
                         isThai
                           ? "น้ำตกหินธรรมชาติและลำธารใสท่ามกลางหุบเขา เดอะ เครสตัน ฮิลล์ เขาใหญ่"
@@ -592,8 +592,8 @@ export default function Home({ preview = false }) {
                     />
                   ) : (
                     <video
-                      src="/media/valley-waterfall-loop.mp4"
-                      poster="/assets/valley-waterfall-poster.jpg"
+                      src="/media/valley-waterfall-loop.mp4?v=2"
+                      poster="/assets/valley-waterfall-poster.jpg?v=2"
                       autoPlay
                       muted
                       loop
