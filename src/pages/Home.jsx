@@ -121,6 +121,28 @@ export default function Home({ preview = false }) {
         </Reveal>
       </section>
 
+      {/* Section 3 — Panoramic Estate Video Plate */}
+      <section className="snap-start bg-[#F7F2EA]" data-testid="home-photograph">
+        {!estatePhoto.empty && estatePhoto.src ? (
+          <ImageReveal as="figure" className="relative">
+            <ParallaxFrame className="aspect-[4/3] bg-[#D8D0C5] sm:aspect-[16/9] lg:aspect-[2.2/1]" range={5}>
+              <EditableMediaElement
+                slotId="home.estate.photograph"
+                fallbackSrc="/media/home-estate-plate.mp4"
+                fallbackPoster="/assets/estate-valley-sunset.jpg"
+                fallbackAlt={h.photograph.alt}
+                fallbackPosition="50% 54%"
+                className="h-full w-full object-cover"
+              />
+            </ParallaxFrame>
+          </ImageReveal>
+        ) : visualEditMode ? (
+          <div className="container-x py-6">
+            <EmptySlotAdminPlaceholder slotId="home.estate.photograph" className="aspect-[2.15/1]" />
+          </div>
+        ) : null}
+      </section>
+
       {/* 01 / THE LAND — STILL / FORM × Velaa Asymmetric Editorial Split */}
       <section id="vision" className="container-x scroll-mt-24 snap-start py-24 md:py-36" data-testid="home-intro">
         <div className="grid items-start gap-14 text-left lg:grid-cols-12 lg:gap-20">
@@ -435,28 +457,6 @@ export default function Home({ preview = false }) {
             })}
           </div>
         </div>
-      </section>
-
-      {/* PANORAMIC ESTATE PLATE */}
-      <section className="bg-[#F7F2EA]" data-testid="home-photograph">
-        {!estatePhoto.empty && estatePhoto.src ? (
-          <ImageReveal as="figure" className="relative">
-            <ParallaxFrame className="aspect-[4/3] bg-[#D8D0C5] sm:aspect-[16/9] lg:aspect-[2.2/1]" range={5}>
-              <EditableMediaElement
-                slotId="home.estate.photograph"
-                fallbackSrc="/media/home-estate-plate.mp4"
-                fallbackPoster="/assets/estate-valley-sunset.jpg"
-                fallbackAlt={h.photograph.alt}
-                fallbackPosition="50% 54%"
-                className="h-full w-full object-cover"
-              />
-            </ParallaxFrame>
-          </ImageReveal>
-        ) : visualEditMode ? (
-          <div className="container-x py-6">
-            <EmptySlotAdminPlaceholder slotId="home.estate.photograph" className="aspect-[2.15/1]" />
-          </div>
-        ) : null}
       </section>
 
       {/* 04 / THE PLEASURES OF BEING HOME — ESTATE LAKE + LEGACY */}
