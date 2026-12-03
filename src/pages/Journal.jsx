@@ -16,6 +16,7 @@ import {
 } from "@/data/journal";
 
 const JOURNAL_INDEX_HERO = "/assets/journal-hero-master.jpg";
+const JOURNAL_INDEX_VIDEO = "/media/journal-hero-timelapse.mp4?v=1";
 
 export default function Journal() {
   const { lang, t, to } = useLanguage();
@@ -62,9 +63,11 @@ export default function Journal() {
   return (
     <div id="journal-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="journal-page">
       <ChapterRail side="right" chapters={railChapters} />
-      {/* Restored Full-Width Architectural Journal Hero */}
+      {/* Restored Full-Width Architectural Journal Hero — Sunset -> Starry Night -> Sunrise Timelapse */}
       <FullBleedPhotoHero
         slotId="journal.hero"
+        video={JOURNAL_INDEX_VIDEO}
+        poster={JOURNAL_INDEX_HERO}
         image={JOURNAL_INDEX_HERO}
         alt={j.hero.alt}
         objectPosition="50% 50%"
