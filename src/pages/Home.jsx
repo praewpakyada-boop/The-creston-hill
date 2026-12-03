@@ -46,8 +46,8 @@ const MATERIAL_TRIO = [
 ];
 
 const EDITORIAL_QUOTE = {
-  en: "“Land shapes how a home meets morning light, valley wind and the years ahead.”",
-  th: "“ลักษณะของที่ดิน ทิศทางแสง และสายลม คือจุดเริ่มต้นของการออกแบบบ้านที่อยู่สบายในระยะยาว”",
+  en: "“Where the quiet horizon of Khao Yai meets architecture shaped to belong for generations.”",
+  th: "“พื้นที่แห่งความสงบกลางหุบเขาเขาใหญ่ ที่สถาปัตยกรรมและธรรมชาติเติบโตเคียงข้างกันข้ามรุ่น”",
 };
 
 export default function Home({ preview = false }) {
@@ -91,6 +91,35 @@ export default function Home({ preview = false }) {
 
       {/* Horizontal Descriptor Strip */}
       <DescriptorStrip />
+
+      {/* Section 2 — Editorial Quote Statement directly below Hero */}
+      <section className="bg-[#F7F2EA]" data-testid="home-quote-section">
+        <Reveal
+          className="border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2] px-6 py-24 text-center md:py-32"
+          data-testid="home-photograph-quote"
+        >
+          <div className="mx-auto flex max-w-4xl flex-col items-center">
+            <motion.span
+              aria-hidden="true"
+              initial={reduce ? false : { scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={EDITORIAL_VIEWPORT}
+              transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE }}
+              className="mb-10 block h-px w-16 bg-[#C4AD8A]"
+            />
+            <blockquote
+              className={`font-display text-[clamp(26px,3.4vw,44px)] font-light text-[#4A3B34] ${
+                isThai ? "not-italic leading-[1.52] tracking-normal" : "italic leading-[1.24]"
+              }`}
+            >
+              {isThai ? EDITORIAL_QUOTE.th : EDITORIAL_QUOTE.en}
+            </blockquote>
+            <p className={`eyebrow mt-8 !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
+              {isThai ? "เดอะ เครสตัน ฮิลล์ · เขาใหญ่" : "THE CRESTON HILL · KHAO YAI"}
+            </p>
+          </div>
+        </Reveal>
+      </section>
 
       {/* 01 / THE LAND — STILL / FORM × Velaa Asymmetric Editorial Split */}
       <section id="vision" className="container-x scroll-mt-24 py-24 md:py-36" data-testid="home-intro">
@@ -408,7 +437,7 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-      {/* PANORAMIC ESTATE PLATE + VELAA STILLNESS QUOTE PAUSE */}
+      {/* PANORAMIC ESTATE PLATE */}
       <section className="bg-[#F7F2EA]" data-testid="home-photograph">
         {!estatePhoto.empty && estatePhoto.src ? (
           <ImageReveal as="figure" className="relative">
@@ -428,33 +457,6 @@ export default function Home({ preview = false }) {
             <EmptySlotAdminPlaceholder slotId="home.estate.photograph" className="aspect-[2.15/1]" />
           </div>
         ) : null}
-
-        {/* Candidate C.2 R07 — Single Substantive Editorial Quote Pause with Animated Hairline Ornaments */}
-        <Reveal
-          className="border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2] px-6 py-24 text-center md:py-32"
-          data-testid="home-photograph-quote"
-        >
-          <div className="mx-auto flex max-w-4xl flex-col items-center">
-            <motion.span
-              aria-hidden="true"
-              initial={reduce ? false : { scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={EDITORIAL_VIEWPORT}
-              transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE }}
-              className="mb-10 block h-px w-16 bg-[#C4AD8A]"
-            />
-            <blockquote
-              className={`font-display text-[clamp(26px,3.4vw,44px)] font-light text-[#4A3B34] ${
-                isThai ? "not-italic leading-[1.52] tracking-normal" : "italic leading-[1.24]"
-              }`}
-            >
-              {isThai ? EDITORIAL_QUOTE.th : EDITORIAL_QUOTE.en}
-            </blockquote>
-            <p className={`eyebrow mt-8 !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
-              {isThai ? "เดอะ เครสตัน ฮิลล์ · เขาใหญ่" : "THE CRESTON HILL · KHAO YAI"}
-            </p>
-          </div>
-        </Reveal>
       </section>
 
       {/* 04 / THE PLEASURES OF BEING HOME — ESTATE LAKE + LEGACY */}

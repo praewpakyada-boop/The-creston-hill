@@ -1,9 +1,9 @@
-// Official artwork per the Logo System: deep espresso (#351712) on light grounds,
+// Official vector artwork per the Logo System: deep espresso (#351712) on light grounds,
 // warm parchment (#F7F3E8) reversed on dark. Artwork is never redrawn or retyped.
-import logoMarkEspresso from "@/assets/brand/logo-mark-espresso.png";
-import logoMarkParchment from "@/assets/brand/logo-mark-parchment.png";
-import logoPrimaryEspresso from "@/assets/brand/logo-primary-espresso.png";
-import logoPrimaryParchment from "@/assets/brand/logo-primary-parchment.png";
+import logoMarkEspresso from "@/assets/brand/logo-mark-espresso.svg";
+import logoMarkParchment from "@/assets/brand/logo-mark-parchment.svg";
+import logoPrimaryEspresso from "@/assets/brand/logo-primary-espresso.svg";
+import logoPrimaryParchment from "@/assets/brand/logo-primary-parchment.svg";
 import logoSignatureEspresso from "@/assets/brand/logo-signature-espresso.png";
 import logoSignatureParchment from "@/assets/brand/logo-signature-parchment.png";
 
@@ -14,8 +14,8 @@ export function LogoMark({ className = "h-9 w-auto", dark = false }) {
       src={dark ? logoMarkParchment : logoMarkEspresso}
       alt=""
       aria-hidden="true"
-      width={480}
-      height={113}
+      width={119}
+      height={28}
       loading="eager"
       decoding="async"
       className={className}
@@ -29,8 +29,8 @@ export function PrimaryLogo({ className = "h-28 w-auto", dark = false }) {
     <img
       src={dark ? logoPrimaryParchment : logoPrimaryEspresso}
       alt="The Creston Hill"
-      width={800}
-      height={545}
+      width={183}
+      height={125}
       loading="eager"
       fetchPriority="high"
       decoding="async"
