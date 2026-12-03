@@ -13,8 +13,8 @@ import {
 } from "@/components/restored/RestoredPrimitives";
 import { RESIDENCES } from "@/data/estate";
 
-const COLLECTIONS_HERO_VIDEO = "/media/collections-hero-starry.mp4?v=2";
-const COLLECTIONS_HERO_POSTER = "/assets/collections-starry-poster.jpg?v=2";
+const COLLECTIONS_HERO_VIDEO = "/media/collections-hero-starry.mp4?v=3";
+const COLLECTIONS_HERO_POSTER = "/assets/collections-starry-poster.jpg?v=3";
 
 export default function Collections() {
   const { lang, t, to } = useLanguage();
