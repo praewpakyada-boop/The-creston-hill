@@ -96,17 +96,17 @@ export default function Home({ preview = false }) {
         { id: "hero-top", label: "หน้าแรก" },
         { id: "statement", label: "แนวคิด" },
         { id: "vision", label: "ที่ดิน" },
-        { id: "legacy", label: "หุบเขาเขาใหญ่" },
         { id: "materiality", label: "วัสดุ" },
         { id: "architectural-references", label: "สถาปัตยกรรม" },
+        { id: "legacy", label: "หุบเขาเขาใหญ่" },
       ]
     : [
         { id: "hero-top", label: "Estate" },
         { id: "statement", label: "Statement" },
         { id: "vision", label: "The Land" },
-        { id: "legacy", label: "The Valley" },
         { id: "materiality", label: "Materiality" },
         { id: "architectural-references", label: "Architecture" },
+        { id: "legacy", label: "The Valley" },
       ];
 
   return (
@@ -308,102 +308,6 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-      {/* THE WIDER VALLEY — SCULPTURAL MOUNTAIN LOGO MASK WITH TWILIGHT VALLEY FILM */}
-      <section
-        ref={legacyRef}
-        id="legacy"
-        className="relative flex min-h-[88svh] snap-start flex-col items-center justify-center overflow-hidden border-y border-[#4A3B34]/15 bg-[#A49386] px-6 py-24 text-center text-[#4A3B34] md:py-36"
-        data-cursor-theme="light"
-        data-testid="home-legacy"
-      >
-        <div className="container-x flex w-full flex-col items-center">
-          <Reveal className="max-w-3xl">
-            <p className={`eyebrow !text-[#4A3B34]/80 ${isThai ? "!tracking-normal" : ""}`}>
-              {h.legacy.eyebrow}
-            </p>
-            <h2
-              className={`mt-5 font-display font-light text-[#4A3B34] ${
-                isThai
-                  ? "text-[clamp(32px,3.8vw,50px)] leading-[1.35] tracking-normal"
-                  : "text-[clamp(38px,4.8vw,64px)] leading-[1.08] tracking-[-0.01em]"
-              }`}
-            >
-              {isThai ? (
-                "วันธรรมดาในเขาใหญ่"
-              ) : (
-                <>
-                  Life in the <em className="italic">Valley.</em>
-                </>
-              )}
-            </h2>
-          </Reveal>
-
-          {/* Sculptural Creston Hill Mountain & Lake Vector Silhouette filled with Twilight Valley */}
-          <Reveal delay={0.12} className="mt-12 w-full max-w-[1140px] md:mt-16">
-            <div
-              className="relative mx-auto aspect-[119/28] w-full overflow-hidden"
-              style={{
-                WebkitMaskImage: `url(${logoMarkMask})`,
-                maskImage: `url(${logoMarkMask})`,
-                WebkitMaskSize: "contain",
-                maskSize: "contain",
-                WebkitMaskRepeat: "no-repeat",
-                maskRepeat: "no-repeat",
-                WebkitMaskPosition: "center",
-                maskPosition: "center",
-              }}
-              data-testid="home-legacy-mountain-mask"
-            >
-              <motion.div
-                style={reduce ? undefined : { scale: legacyScale, y: legacyY }}
-                className="h-full w-full will-change-transform"
-              >
-                {reduce ? (
-                  <img
-                    src="/assets/valley-starry-night.jpg?v=3"
-                    alt={
-                      isThai
-                        ? "ท้องฟ้ายามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
-                        : "Starry twilight sky and valley lake at The Creston Hill, Khao Yai"
-                    }
-                    className="h-full w-full object-cover object-[50%_38%]"
-                  />
-                ) : (
-                  <video
-                    src="/media/valley-starry-night.mp4?v=3"
-                    poster="/assets/valley-starry-night.jpg?v=3"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    aria-label={
-                      isThai
-                        ? "ท้องฟ้ายามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
-                        : "Starry twilight sky and valley lake at The Creston Hill, Khao Yai"
-                    }
-                    className="h-full w-full object-cover object-[50%_38%]"
-                  />
-                )}
-              </motion.div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.18} className="mt-12 flex max-w-xl flex-col items-center md:mt-14">
-            <p className="font-editorial-sans text-[15px] leading-[1.8] text-[#4A3B34]/90">
-              {h.legacy.text}
-            </p>
-            <Link
-              to={to("/legacy")}
-              className="link-line mt-8 !text-[#4A3B34]"
-              data-testid="home-legacy-link"
-            >
-              <span>{h.legacy.cta}</span>
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
       {/* Double-Framed Sculpted Warm Ivory Brand Introduction Panel */}
       <section className="container-x snap-start py-20 md:py-28" data-testid="home-intro-pillars">
         <Reveal
@@ -601,6 +505,102 @@ export default function Home({ preview = false }) {
           <div className="mt-14">
             <CrestonChapterAccordion />
           </div>
+        </div>
+      </section>
+
+      {/* THE WIDER VALLEY — SCULPTURAL MOUNTAIN LOGO MASK WITH TWILIGHT VALLEY FILM */}
+      <section
+        ref={legacyRef}
+        id="legacy"
+        className="relative flex min-h-[88svh] snap-start flex-col items-center justify-center overflow-hidden border-y border-[#4A3B34]/15 bg-[#A49386] px-6 py-24 text-center text-[#4A3B34] md:py-36"
+        data-cursor-theme="light"
+        data-testid="home-legacy"
+      >
+        <div className="container-x flex w-full flex-col items-center">
+          <Reveal className="max-w-3xl">
+            <p className={`eyebrow !text-[#4A3B34]/80 ${isThai ? "!tracking-normal" : ""}`}>
+              {h.legacy.eyebrow}
+            </p>
+            <h2
+              className={`mt-5 font-display font-light text-[#4A3B34] ${
+                isThai
+                  ? "text-[clamp(32px,3.8vw,50px)] leading-[1.35] tracking-normal"
+                  : "text-[clamp(38px,4.8vw,64px)] leading-[1.08] tracking-[-0.01em]"
+              }`}
+            >
+              {isThai ? (
+                "วันธรรมดาในเขาใหญ่"
+              ) : (
+                <>
+                  Life in the <em className="italic">Valley.</em>
+                </>
+              )}
+            </h2>
+          </Reveal>
+
+          {/* Sculptural Creston Hill Mountain & Lake Vector Silhouette filled with Twilight Valley */}
+          <Reveal delay={0.12} className="mt-12 w-full max-w-[1140px] md:mt-16">
+            <div
+              className="relative mx-auto aspect-[119/28] w-full overflow-hidden"
+              style={{
+                WebkitMaskImage: `url(${logoMarkMask})`,
+                maskImage: `url(${logoMarkMask})`,
+                WebkitMaskSize: "contain",
+                maskSize: "contain",
+                WebkitMaskRepeat: "no-repeat",
+                maskRepeat: "no-repeat",
+                WebkitMaskPosition: "center",
+                maskPosition: "center",
+              }}
+              data-testid="home-legacy-mountain-mask"
+            >
+              <motion.div
+                style={reduce ? undefined : { scale: legacyScale, y: legacyY }}
+                className="h-full w-full will-change-transform"
+              >
+                {reduce ? (
+                  <img
+                    src="/assets/valley-starry-night.jpg?v=3"
+                    alt={
+                      isThai
+                        ? "ท้องฟ้ายามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
+                        : "Starry twilight sky and valley lake at The Creston Hill, Khao Yai"
+                    }
+                    className="h-full w-full object-cover object-[50%_38%]"
+                  />
+                ) : (
+                  <video
+                    src="/media/valley-starry-night.mp4?v=3"
+                    poster="/assets/valley-starry-night.jpg?v=3"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={
+                      isThai
+                        ? "ท้องฟ้ายามค่ำคืนและทะเลสาบเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
+                        : "Starry twilight sky and valley lake at The Creston Hill, Khao Yai"
+                    }
+                    className="h-full w-full object-cover object-[50%_38%]"
+                  />
+                )}
+              </motion.div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.18} className="mt-12 flex max-w-xl flex-col items-center md:mt-14">
+            <p className="font-editorial-sans text-[15px] leading-[1.8] text-[#4A3B34]/90">
+              {h.legacy.text}
+            </p>
+            <Link
+              to={to("/legacy")}
+              className="link-line mt-8 !text-[#4A3B34]"
+              data-testid="home-legacy-link"
+            >
+              <span>{h.legacy.cta}</span>
+            </Link>
+          </Reveal>
         </div>
       </section>
     </div>
