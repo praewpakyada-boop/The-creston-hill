@@ -240,30 +240,47 @@ export default function Legacy() {
         testid="legacy-hero"
       />
 
-      {/* Restored Horizontal Chapter Navigation Bar */}
+      {/* Restored Horizontal Chapter Navigation Bar — Continuous Smooth Marquee */}
       <nav
         aria-label={isThai ? "หมวดปรัชญา" : "Philosophy chapters"}
-        className="w-full border-b border-[#D8D0C5] bg-[#F7F2EA]"
+        className="w-full overflow-hidden border-b border-[#D8D0C5] bg-[#F7F2EA]"
         data-testid="legacy-chapter-nav"
       >
-        <div className="container-x flex flex-wrap items-center justify-center gap-x-8 gap-y-2 py-5 text-center">
-          {chapters.map((ch, idx) => (
-            <div key={ch.id} className="inline-flex items-center gap-8">
-              <a
-                href={`#${ch.id}`}
-                className={`font-editorial-sans text-[#625D58] transition-colors hover:text-[#4A3B34] ${
-                  isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.2em]"
-                }`}
+        <div
+          className="relative w-full py-5"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+          }}
+        >
+          <div className="estate-marquee-track flex w-max items-center">
+            {[0, 1, 2, 3].map((copyIdx) => (
+              <div
+                key={`ch-group-${copyIdx}`}
+                aria-hidden={copyIdx > 0 || undefined}
+                className="flex shrink-0 items-center gap-8 pr-8 sm:gap-10 sm:pr-10"
               >
-                {ch.label}
-              </a>
-              {idx < chapters.length - 1 && (
-                <span aria-hidden="true" className="text-[10px] text-[#C4AD8A]">
-                  ·
-                </span>
-              )}
-            </div>
-          ))}
+                {chapters.map((ch) => (
+                  <div key={`${copyIdx}-${ch.id}`} className="inline-flex shrink-0 items-center gap-8 sm:gap-10">
+                    <a
+                      href={`#${ch.id}`}
+                      tabIndex={copyIdx > 0 ? -1 : undefined}
+                      className={`whitespace-nowrap font-editorial-sans text-[#625D58] transition-colors hover:text-[#4A3B34] ${
+                        isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.2em]"
+                      }`}
+                    >
+                      {ch.label}
+                    </a>
+                    <span aria-hidden="true" className="text-[10px] text-[#C4AD8A]">
+                      ·
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </nav>
 
