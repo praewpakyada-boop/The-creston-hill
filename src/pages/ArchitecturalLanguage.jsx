@@ -12,28 +12,28 @@ import { EditableMediaElement, EmptySlotAdminPlaceholder } from "@/components/me
 // 6 Material Plates using Creston Hill architectural detail photography
 const MATERIAL_PLATES = [
   {
-    src: "/assets/tch-material-02-timber-joinery.webp",
+    src: "/assets/creston-iv-pergola.webp",
     pos: "50% 45%",
     enLabel: "TIMBER & JOINERY",
     thLabel: "โครงสร้างไม้และงานเข้าไม้",
-    enAlt: "Exposed American Contemporary timber roof eaves, beams and rafters framed against Khao Yai trees",
-    thAlt: "โครงสร้างชายคาไม้ คาน และจันทันสถาปัตยกรรม American Contemporary ท่ามกลางทิวไม้เขาใหญ่",
+    enAlt: "Real photograph of timber pergola beams, columns and masonry veranda at Creston IV, Khao Yai",
+    thAlt: "ภาพถ่ายจริงโครงสร้างคานไม้ เสา และเฉลียงของบ้าน Creston IV ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่",
   },
   {
-    src: "/assets/tch-material-01-craftsmanship.webp",
+    src: "/assets/creston-iv-turret.webp",
     pos: "50% 50%",
     enLabel: "NATURAL STONE & CRAFTSMANSHIP",
     thLabel: "หินธรรมชาติและรายละเอียดอาคาร",
-    enAlt: "Dressed natural stone facade, warm timber column and shuttered window reflecting valley foliage at The Creston Hill, Khao Yai",
-    thAlt: "ผนังหินธรรมชาติ เสาไม้ บานเฟี้ยมไม้ และหน้าต่างสะท้อนแมกไม้ ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่",
+    enAlt: "Real photograph of masonry turret, timber gables and shutters at Creston IV against Khao Yai hills",
+    thAlt: "ภาพถ่ายจริงผนังอิฐ-หินธรรมชาติ หน้าจั่วไม้ และบานเกล็ดของบ้าน Creston IV ท่ามกลางทิวเขาใหญ่",
   },
   {
-    src: "/assets/tch-material-03-stone-woodwork.webp",
+    src: "/assets/creston-iii-staircase-gallery.jpg",
     pos: "50% 50%",
     enLabel: "STONE & WOODWORK",
     thLabel: "รอยต่อหินและงานไม้ภายใน",
-    enAlt: "Walnut interior panelling meeting rough-hewn natural stone and a timber window framing Khao Yai greenery",
-    thAlt: "ผนังไม้วอลนัทเชื่อมต่อกับแนวหินธรรมชาติและกรอบหน้าต่างไม้ที่เปิดรับทิวทัศน์หุบเขาเขาใหญ่",
+    enAlt: "Real photograph of curved walnut timber staircase, wood-panelled turret and arched window at Creston III, Khao Yai",
+    thAlt: "ภาพถ่ายจริงผนังไม้วอลนัท บันไดไม้โค้ง และหน้าต่างทรงโค้งเปิดรับวิวเขาใหญ่ภายในบ้าน Creston III",
   },
   {
     src: "/assets/arch-material-stone-surrounds.webp",
