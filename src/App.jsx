@@ -3,9 +3,11 @@ import "@/assets/cursor/creston-cursor.css";
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useParams, Navigate } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
-import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
+import { TranslationProvider, stripLocale } from "@/context/TranslationContext";
+import { useTranslation } from "@/hooks/useTranslation";
 import { CookieConsentProvider } from "@/context/CookieConsentContext";
 import { MediaProvider } from "@/context/MediaContext";
+import { FirebaseProvider } from "@/context/FirebaseContext";
 import { HeaderToneProvider } from "@/components/HeaderTone";
 import { useImmersiveMotion } from "@/hooks/useImmersiveMotion";
 import { VisualEditFloatingBar } from "@/components/media/EditableMedia";
@@ -38,6 +40,7 @@ const Location = lazy(() => import("@/pages/Location"));
 const Enquiry = lazy(() => import("@/pages/Enquiry"));
 const CreativeStudio = lazy(() => import("@/pages/CreativeStudio"));
 const AdminMedia = lazy(() => import("@/pages/AdminMedia"));
+const AdminEnquiries = lazy(() => import("@/pages/AdminEnquiries"));
 const SiteEditor = lazy(() => import("@/pages/SiteEditor"));
 const Privacy = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Privacy })));
 const Terms = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Terms })));
@@ -45,6 +48,7 @@ const NotFound = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.No
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
+  const basePath = stripLocale(pathname);
 
   useLayoutEffect(() => {
     if (hash) {
@@ -57,43 +61,44 @@ function ScrollToTop() {
       return undefined;
     }
 
-    // Reset both Lenis internal targetScroll and native window scroll synchronously before paint
+    // Reset scroll only when changing pages (preserving reading position on EN <-> TH switch)
     scrollToTopImmediate();
     const raf = requestAnimationFrame(() => scrollToTopImmediate());
     return () => cancelAnimationFrame(raf);
-  }, [pathname, hash]);
+  }, [basePath, hash]);
 
   return null;
 }
 
 // Sends an earlier address to its new destination, keeping any query (e.g. ?interest=visit).
 function Moved({ path }) {
-  const { to } = useLanguage();
+  const { to } = useTranslation();
   const { key } = useParams();
   const { search, hash } = useLocation();
   return <Navigate to={to(path + (key ? `/${key}` : "")) + search + hash} replace />;
 }
 
 // One language's site. English is mounted at "/", Thai at "/th".
-function LocaleSite({ lang }) {
+function LocaleSite() {
+  const { lang } = useTranslation();
   const location = useLocation();
+  const basePath = stripLocale(location.pathname);
   const mainRef = useRef(null);
-  useImmersiveMotion(mainRef, location.pathname);
+  useImmersiveMotion(mainRef, basePath);
 
   return (
-    <LanguageProvider lang={lang}>
-      <HeaderToneProvider>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-[max(1rem,env(safe-area-inset-top))] focus:z-[90] focus:bg-walnut focus:px-4 focus:py-3 focus:text-porcelain">
-          {lang === "th" ? "ข้ามไปยังเนื้อหา" : "Skip to content"}
-        </a>
-        <ScrollProgressBar />
-        <RouteTransitionLoader />
-        <Header />
-        <main id="main" ref={mainRef} className="min-h-dvh w-full overflow-x-clip">
-          <ErrorBoundary resetKey={location.pathname}>
-            <Suspense fallback={<PageLoader />}>
-              <PageTransition routeKey={location.pathname}>
-                <Routes>
+    <HeaderToneProvider>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-[max(1rem,env(safe-area-inset-top))] focus:z-[90] focus:bg-walnut focus:px-4 focus:py-3 focus:text-porcelain">
+        {lang === "th" ? "ข้ามไปยังเนื้อหา" : "Skip to content"}
+      </a>
+      <ScrollProgressBar />
+      <RouteTransitionLoader />
+      <Header />
+      <main id="main" ref={mainRef} className="min-h-dvh w-full overflow-x-clip">
+        <ErrorBoundary resetKey={basePath}>
+          <Suspense fallback={<PageLoader />}>
+            <PageTransition routeKey={basePath}>
+              <Routes>
                 <Route index element={<Home />} />
                 <Route path="home" element={<Moved path="/" />} />
                 <Route path="immersive" element={<Moved path="/" />} />
@@ -136,7 +141,6 @@ function LocaleSite({ lang }) {
         <VisualEditFloatingBar />
         <SiteEditorBridge />
       </HeaderToneProvider>
-    </LanguageProvider>
   );
 }
 
@@ -151,46 +155,56 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <SitePasswordGate>
-        <CookieConsentProvider>
-          <MediaProvider>
-            <BrowserRouter>
-              <Preloader />
-              <ScrollToTop />
-              <div className="min-h-dvh w-full overflow-x-clip bg-canvas font-body text-walnut">
-                <Routes>
-                  <Route
-                    path="/admin/media"
-                    element={
-                      <LanguageProvider lang="en">
-                        <ErrorBoundary resetKey="/admin/media">
-                          <Suspense fallback={<PageLoader />}>
-                            <AdminMedia />
-                          </Suspense>
-                        </ErrorBoundary>
-                      </LanguageProvider>
-                    }
-                  />
-                  <Route
-                    path="/edit"
-                    element={
-                      <LanguageProvider lang="en">
-                        <ErrorBoundary resetKey="/edit">
-                          <Suspense fallback={<PageLoader />}>
-                            <SiteEditor />
-                          </Suspense>
-                        </ErrorBoundary>
-                      </LanguageProvider>
-                    }
-                  />
-                  <Route path="/admin/edit" element={<Navigate to="/edit" replace />} />
-                  <Route path="/th/*" element={<LocaleSite lang="th" />} />
-                  <Route path="/*" element={<LocaleSite lang="en" />} />
-                </Routes>
-                <Toaster position="top-center" />
-              </div>
-            </BrowserRouter>
-          </MediaProvider>
-        </CookieConsentProvider>
+        <FirebaseProvider>
+          <CookieConsentProvider>
+            <MediaProvider>
+              <BrowserRouter>
+                <TranslationProvider>
+                  <Preloader />
+                  <ScrollToTop />
+                  <div className="min-h-dvh w-full overflow-x-clip bg-canvas font-body text-walnut">
+                    <Routes>
+                      <Route
+                        path="/admin/media"
+                        element={
+                          <ErrorBoundary resetKey="/admin/media">
+                            <Suspense fallback={<PageLoader />}>
+                              <AdminMedia />
+                            </Suspense>
+                          </ErrorBoundary>
+                        }
+                      />
+                      <Route
+                        path="/admin/enquiries"
+                        element={
+                          <ErrorBoundary resetKey="/admin/enquiries">
+                            <Suspense fallback={<PageLoader />}>
+                              <AdminEnquiries />
+                            </Suspense>
+                          </ErrorBoundary>
+                        }
+                      />
+                      <Route
+                        path="/edit"
+                        element={
+                          <ErrorBoundary resetKey="/edit">
+                            <Suspense fallback={<PageLoader />}>
+                              <SiteEditor />
+                            </Suspense>
+                          </ErrorBoundary>
+                        }
+                      />
+                      <Route path="/admin/edit" element={<Navigate to="/edit" replace />} />
+                      <Route path="/th/*" element={<LocaleSite />} />
+                      <Route path="/*" element={<LocaleSite />} />
+                    </Routes>
+                    <Toaster position="top-center" />
+                  </div>
+                </TranslationProvider>
+              </BrowserRouter>
+            </MediaProvider>
+          </CookieConsentProvider>
+        </FirebaseProvider>
       </SitePasswordGate>
     </MotionConfig>
   );

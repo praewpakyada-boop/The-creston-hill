@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import EnquiryForm, { normalizeInterest } from "@/components/EnquiryForm";
+import PrivateClientDossier from "@/components/PrivateClientDossier";
 import ChapterRail from "@/components/ChapterRail";
 import { Reveal } from "@/components/motion";
 import { FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
@@ -12,6 +14,7 @@ export default function Enquiry() {
   const isThai = lang === "th";
   const c = t.contact;
   const [params] = useSearchParams();
+  const [savedReferenceIds, setSavedReferenceIds] = useState([]);
   const asked = params.get("interest") || params.get("intent");
   const initialInterest = normalizeInterest(asked);
   usePageMeta(c.metaTitle, c.metaDesc, { image: "/assets/enquiry-gate-hero.jpg" });
@@ -210,7 +213,7 @@ export default function Enquiry() {
                     {isThai ? "ฝากข้อความเพื่อให้นัดหมาย" : "We are here for you"}
                   </h2>
                   <div className="mt-8">
-                    <EnquiryForm initialInterest={initialInterest} />
+                    <EnquiryForm initialInterest={initialInterest} savedReferences={savedReferenceIds} />
                   </div>
                   </div>
                 </div>
@@ -219,6 +222,9 @@ export default function Enquiry() {
           </div>
         </div>
       </section>
+
+      {/* Private Client Dossier: Firebase Auth + Saved Shortlist + Personal Enquiry History */}
+      <PrivateClientDossier onSavedIdsChange={setSavedReferenceIds} />
 
       {/* Visit Pillars: I · II · III — Sculpted Hover-Lift Cards */}
       <section className="border-t border-[#D8D0C5] bg-[#EFE7DC] py-16 md:py-24" data-testid="enquiry-pillars">

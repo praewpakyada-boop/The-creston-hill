@@ -1,0 +1,359 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Reusable Hardened Global Helpers
+    // -------------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    // Bootstrapped Estate Owner Admin (zero DB reads; email_verified strictly enforced)
+    function isBootstrappedAdmin() {
+      return isVerifiedUser()
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'praewpakyada@gmail.com';
+    }
+
+    // Full Admin check (only used on single-document get/create/update/delete, NEVER inside allow list)
+    function isAdmin() {
+      return isBootstrappedAdmin()
+        || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function parentUserExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // Blueprint-synced field validators (verbatim bounds & patterns from firebase-blueprint.json)
+    function isValidEmail(val) {
+      return val is string
+        && val.size() >= 3
+        && val.size() <= 254
+        && val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidReferenceId(val) {
+      return val is string
+        && val.size() >= 6
+        && val.size() <= 64
+        && val.matches('^TCH-[0-9]{8}-[A-Z0-9]{6,16}$');
+    }
+
+    function isValidPreferredDate(val) {
+      return val is string
+        && val.size() <= 10
+        && val.matches('^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$');
+    }
+
+    // Total Array Guarding (bounded max 5 items + element type/size/pattern check)
+    function isValidPreferredReferences(arr) {
+      return arr is list
+        && arr.size() <= 5
+        && (
+          arr.size() == 0
+          || (arr[0] is string && arr[0].size() >= 1 && arr[0].size() <= 64 && arr[0].matches('^[a-zA-Z0-9_\\-]+$'))
+        );
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprints (called on both create and update)
+    // -------------------------------------------------------------------------
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'preferredLang', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'preferredLang', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 120
+        && isValidEmail(data.email)
+        && data.preferredLang in ['en', 'th']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedCollectionItem(data) {
+      return data.keys().hasAll(['itemId', 'ownerId', 'title', 'category', 'note', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['itemId', 'ownerId', 'title', 'category', 'note', 'createdAt', 'updatedAt'])
+        && data.itemId is string
+        && data.itemId.size() >= 1
+        && data.itemId.size() <= 64
+        && data.itemId.matches('^[a-zA-Z0-9_\\-]+$')
+        && isValidId(data.ownerId)
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 120
+        && data.category in ['residence', 'land']
+        && data.note is string
+        && data.note.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateEnquiry(data) {
+      return data.keys().hasAll([
+          'referenceId',
+          'ownerId',
+          'fullName',
+          'email',
+          'phone',
+          'interest',
+          'preferredDate',
+          'preferredReferences',
+          'message',
+          'privacyAccepted',
+          'marketingConsent',
+          'lang',
+          'status',
+          'advisoryNote',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'referenceId',
+          'ownerId',
+          'fullName',
+          'email',
+          'phone',
+          'interest',
+          'preferredDate',
+          'preferredReferences',
+          'message',
+          'privacyAccepted',
+          'marketingConsent',
+          'lang',
+          'status',
+          'advisoryNote',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidReferenceId(data.referenceId)
+        && isValidId(data.ownerId)
+        && data.fullName is string
+        && data.fullName.size() >= 2
+        && data.fullName.size() <= 160
+        && isValidEmail(data.email)
+        && data.phone is string
+        && data.phone.size() <= 40
+        && data.interest in ['land', 'viewing', 'both']
+        && isValidPreferredDate(data.preferredDate)
+        && isValidPreferredReferences(data.preferredReferences)
+        && data.message is string
+        && data.message.size() >= 1
+        && data.message.size() <= 2000
+        && data.privacyAccepted is bool
+        && data.privacyAccepted == true
+        && data.marketingConsent is bool
+        && data.lang in ['en', 'th']
+        && data.status in ['submitted', 'scheduled', 'completed', 'archived']
+        && data.advisoryNote is string
+        && data.advisoryNote.size() <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRole(data) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'role', 'createdAt'])
+        && isValidId(data.uid)
+        && isValidEmail(data.email)
+        && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection 1: Private User Profiles (PII Isolated)
+    // -------------------------------------------------------------------------
+    match /users/{userId} {
+      allow get: if isVerifiedUser()
+        && isValidId(userId)
+        && (isOwner(userId) || isAdmin());
+
+      allow list: if isBootstrappedAdmin();
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().uid == userId
+        && request.auth.token.email is string
+        && incoming().email.lower() == request.auth.token.email.lower()
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Owner updates display name or language preference
+          (isOwner(userId)
+            && incoming().email == existing().email
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredLang', 'updatedAt']))
+          ||
+          // Action: Admin profile maintenance
+          (isAdmin()
+            && incoming().email == existing().email
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredLang', 'updatedAt']))
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(userId)
+        && (isOwner(userId) || isAdmin());
+
+      // -----------------------------------------------------------------------
+      // Subcollection: Saved Architectural References (Master-Gated by /users/{userId})
+      // -----------------------------------------------------------------------
+      match /savedCollections/{itemId} {
+        allow get: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(itemId)
+          && (isOwner(userId) || isAdmin())
+          && parentUserExists(userId);
+
+        allow list: if isVerifiedUser()
+          && ((request.auth.uid == userId && resource.data.ownerId == request.auth.uid) || isBootstrappedAdmin());
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(itemId)
+          && isValidSavedCollectionItem(incoming())
+          && incoming().ownerId == request.auth.uid
+          && incoming().itemId == itemId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(itemId)
+          && isValidSavedCollectionItem(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().itemId == existing().itemId
+          && incoming().category == existing().category
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            // Action: Owner updates saved item note or title
+            (isOwner(userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'note', 'updatedAt']))
+            ||
+            // Action: Admin updates saved item note or title
+            (isAdmin()
+              && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'note', 'updatedAt']))
+          )
+          && parentUserExists(userId);
+
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(itemId)
+          && (isOwner(userId) || isAdmin())
+          && parentUserExists(userId);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection 2: Private Client Enquiries (PII Isolated + Tiered Updates)
+    // -------------------------------------------------------------------------
+    match /enquiries/{enquiryId} {
+      allow get: if isVerifiedUser()
+        && isValidId(enquiryId)
+        && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && (resource.data.ownerId == request.auth.uid || isBootstrappedAdmin());
+
+      allow create: if isVerifiedUser()
+        && isValidId(enquiryId)
+        && isValidPrivateEnquiry(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().referenceId == enquiryId
+        && incoming().status == 'submitted'
+        && incoming().advisoryNote == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(enquiryId)
+        && isValidPrivateEnquiry(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().referenceId == existing().referenceId
+        && incoming().privacyAccepted == existing().privacyAccepted
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Tier 2 Action: Owner amends their own non-terminal (submitted) enquiry details
+          (existing().ownerId == request.auth.uid
+            && existing().status == 'submitted'
+            && incoming().status == 'submitted'
+            && incoming().advisoryNote == existing().advisoryNote
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'phone',
+              'preferredDate',
+              'preferredReferences',
+              'message',
+              'marketingConsent',
+              'updatedAt'
+            ]))
+          ||
+          // Tier 1 Action: Estate Admin manages status workflow and internal advisory notes
+          (isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'advisoryNote', 'updatedAt']))
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(enquiryId)
+        && isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection 3: Trusted Estate Administrators (RBAC Directory)
+    // -------------------------------------------------------------------------
+    match /admins/{adminId} {
+      allow get: if isVerifiedUser()
+        && isValidId(adminId)
+        && (request.auth.uid == adminId || isBootstrappedAdmin());
+
+      allow list: if isBootstrappedAdmin();
+
+      allow create: if isBootstrappedAdmin()
+        && isValidId(adminId)
+        && isValidAdminRole(incoming())
+        && incoming().uid == adminId
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isBootstrappedAdmin()
+        && isValidId(adminId);
+    }
+  }
+}

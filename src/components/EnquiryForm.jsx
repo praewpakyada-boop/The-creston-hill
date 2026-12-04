@@ -1,8 +1,10 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
-import { ArrowRight, Calendar, CheckCircle2, ChevronDown, Loader2, Lock } from "lucide-react";
+import { ArrowRight, Calendar, CheckCircle2, ChevronDown, Loader2, Lock, LogIn } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useFirebase } from "@/context/FirebaseContext";
+import { createFirestoreEnquiry } from "@/lib/firestoreEnquiries";
 import { isValidEmail, isValidPhone } from "@/utils/validation";
 
 const API = "/api";
@@ -64,8 +66,9 @@ function Field({ id, label, hint, error, isThai = false, children }) {
   );
 }
 
-export default function EnquiryForm({ initialInterest = "land" }) {
+export default function EnquiryForm({ initialInterest = "land", savedReferences = [] }) {
   const { t, lang, to } = useLanguage();
+  const { user, signingIn, signInWithGoogle } = useFirebase();
   const isThai = lang === "th";
   const f = t.contact.form;
   const [form, setForm] = useState(() => blank(initialInterest));
@@ -75,6 +78,15 @@ export default function EnquiryForm({ initialInterest = "land" }) {
   const [serverError, setServerError] = useState("");
   const [receipt, setReceipt] = useState(null);
   const tomorrowIso = useMemo(() => getTomorrowIso(), []);
+
+  useEffect(() => {
+    if (!user) return;
+    setForm((cur) => ({
+      ...cur,
+      name: cur.name || user.displayName || "",
+      email: cur.email || user.email || "",
+    }));
+  }, [user]);
 
   const validateField = (key, data) => {
     const val = data[key];
@@ -160,6 +172,29 @@ export default function EnquiryForm({ initialInterest = "land" }) {
     setServerError("");
 
     try {
+      if (user && user.emailVerified) {
+        const created = await createFirestoreEnquiry(user, {
+          fullName: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          interest: form.interest,
+          preferredDate: form.interest === "land" ? "" : form.preferredDate || "",
+          preferredReferences: savedReferences,
+          message: form.message.trim(),
+          privacyAccepted: form.consent,
+          marketingConsent: form.marketingConsent,
+          lang,
+        });
+        setReceipt({
+          referenceId: created.referenceId,
+          receivedAt: created.receivedAt,
+          name: form.name.trim(),
+          email: form.email.trim(),
+        });
+        setStatus("sent");
+        return;
+      }
+
       const res = await axios.post(`${API}/enquiries`, {
         fullName: form.name.trim(),
         email: form.email.trim(),
@@ -444,6 +479,25 @@ export default function EnquiryForm({ initialInterest = "land" }) {
         <div className="border border-[#8C2F1B]/30 bg-[#8C2F1B]/5 p-5 font-editorial-sans text-sm" role="alert" data-testid="enquiry-error">
           <p className="font-medium text-[#8C2F1B]">{f.failTitle}</p>
           <p className="mt-1 text-walnut-soft">{serverError || f.failText}</p>
+          {!user && (
+            <button
+              type="button"
+              disabled={signingIn}
+              onClick={async () => {
+                const signedInUser = await signInWithGoogle();
+                if (signedInUser) {
+                  setStatus("idle");
+                  setServerError("");
+                }
+              }}
+              className="mt-4 inline-flex min-h-[40px] cursor-pointer items-center gap-2 border border-[#4A3B34] bg-[#4A3B34] px-4 font-editorial-sans text-[11px] uppercase tracking-[0.16em] text-[#F7F2EA] transition-colors hover:bg-[#3B2F2A] disabled:opacity-60"
+            >
+              <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>
+                {isThai ? "เข้าสู่ระบบด้วย Google เพื่อบันทึกคำขอ" : "Sign in with Google to Save Enquiry"}
+              </span>
+            </button>
+          )}
         </div>
       )}
 

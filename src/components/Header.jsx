@@ -572,6 +572,7 @@ export default function Header() {
           <Link
             ref={registerItem("lang")}
             to={alternate}
+            preventScrollReset
             hrefLang={lang === "th" ? "en" : "th"}
             style={{ color: inkFor("lang") }}
             className="creston-header-lang creston-header-focus transition-colors duration-150 hover:opacity-85"

@@ -155,6 +155,7 @@ export default function MenuOverlay({ open, onClose }) {
 
               <Link
                 to={alternate}
+                preventScrollReset
                 hrefLang={lang === "th" ? "en" : "th"}
                 onClick={onClose}
                 aria-label={t.nav.switchLabel}
