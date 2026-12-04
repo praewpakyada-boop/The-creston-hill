@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import {
   EDITORIAL_EASE,
@@ -6,6 +7,7 @@ import {
   getContentRevealProps,
   getImageRevealProps,
 } from "@/lib/editorialMotion";
+import { useStaggerEntrance } from "@/hooks/useStaggerEntrance";
 
 export const EASE = EDITORIAL_EASE;
 
@@ -196,5 +198,38 @@ export function PageTransition({ routeKey, children }) {
     >
       {children}
     </motion.div>
+  );
+}
+
+/**
+ * Declarative WAAPI staggered entrance wrapper following the CSS `--ease-estate` curve.
+ * Tag child text/image blocks with `data-stagger-item` (and optional `data-stagger-kind="text"|"image"`).
+ */
+export function StaggerGroup({
+  children,
+  as: Tag = "div",
+  selector,
+  staggerStepMs,
+  maxDelayMs,
+  durationMs,
+  threshold,
+  rootMargin,
+  className = "",
+  ...rest
+}) {
+  const groupRef = useRef(null);
+  useStaggerEntrance(groupRef, {
+    selector,
+    staggerStepMs,
+    maxDelayMs,
+    durationMs,
+    threshold,
+    rootMargin,
+  });
+
+  return (
+    <Tag ref={groupRef} className={className} data-stagger-group="true" {...rest}>
+      {children}
+    </Tag>
   );
 }
