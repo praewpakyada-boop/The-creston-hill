@@ -8,7 +8,7 @@ import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedi
 import { EDITORIAL_EASE } from "@/lib/editorialMotion";
 
 const HERO_POSTER = "/media/hero-valley.jpg?v=6";
-const HERO_VIDEO_MP4 = "/media/hero-valley.mp4?v=7";
+const HERO_VIDEO_MP4 = "/media/legacy-valley.mp4";
 const LOOP_CROSSFADE_THRESHOLD_SECONDS = 0.6;
 const FADE_IN_MS = 400;
 const FADE_OUT_MS = 600;
@@ -184,7 +184,14 @@ export default function HomeHero() {
   const toggleMute = useCallback(() => {
     const video = videoRef.current;
     if (!video) return;
-    video.muted = !video.muted;
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+    if (!nextMuted) {
+      video.volume = 1;
+      if (video.paused) {
+        video.play().then(() => setPaused(false)).catch(() => {});
+      }
+    }
     setMuted(video.muted);
   }, []);
 
@@ -221,13 +228,22 @@ export default function HomeHero() {
               e.currentTarget.playbackRate = effectivePlaybackRate;
             }}
             onLoadedData={handleVideoReady}
-            onCanPlay={handleVideoReady}
+            onCanPlay={(e) => {
+              handleVideoReady();
+              const el = e.currentTarget;
+              if (!paused && el.paused) {
+                el.muted = muted;
+                el.play().then(() => setPaused(false)).catch(() => {});
+              }
+            }}
             onPlaying={(e) => {
               e.currentTarget.playbackRate = effectivePlaybackRate;
+              setPaused(false);
               handleVideoReady();
             }}
             onPlay={(e) => {
               e.currentTarget.playbackRate = effectivePlaybackRate;
+              setPaused(false);
               handleVideoReady();
             }}
             onTimeUpdate={handleTimeUpdate}

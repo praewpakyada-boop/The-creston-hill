@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
@@ -26,6 +26,16 @@ export default function AmbientVideoFrame({
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(true);
 
+  useEffect(() => {
+    if (reduceMotion) return;
+    const el = videoRef.current;
+    if (!el) return;
+    el.defaultMuted = true;
+    el.muted = muted;
+    el.play().then(() => setPaused(false)).catch(() => setPaused(true));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [src, reduceMotion]);
+
   const togglePlayback = (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -44,7 +54,14 @@ export default function AmbientVideoFrame({
     e.stopPropagation();
     const el = videoRef.current;
     if (!el) return;
-    el.muted = !el.muted;
+    const nextMuted = !el.muted;
+    el.muted = nextMuted;
+    if (!nextMuted) {
+      el.volume = 1;
+      if (el.paused) {
+        el.play().then(() => setPaused(false)).catch(() => {});
+      }
+    }
     setMuted(el.muted);
   };
 
@@ -65,19 +82,27 @@ export default function AmbientVideoFrame({
       ) : (
         <video
           ref={videoRef}
+          src={src}
           autoPlay
           muted={muted}
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           poster={poster}
           aria-label={alt}
+          onPlay={() => setPaused(false)}
+          onPause={() => setPaused(true)}
+          onCanPlay={(e) => {
+            const v = e.currentTarget;
+            if (!paused && v.paused) {
+              v.muted = muted;
+              v.play().then(() => setPaused(false)).catch(() => {});
+            }
+          }}
           style={{ objectPosition }}
           data-testid={testidPrefix}
           className={`h-full w-full object-cover ${scaleClass}`}
-        >
-          <source src={src} type="video/mp4" />
-        </video>
+        />
       )}
 
       {children}

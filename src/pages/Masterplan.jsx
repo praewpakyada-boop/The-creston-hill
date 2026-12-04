@@ -8,8 +8,8 @@ import { ImageReveal, Reveal } from "@/components/motion";
 import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import { IMG } from "@/data/estate";
 
-const MASTERPLAN_HERO_VIDEO = "/media/masterplan-hero.mp4";
-const MASTERPLAN_HERO_POSTER = IMG.lakeside;
+const MASTERPLAN_HERO_VIDEO = "/media/masterplan-hero-lakeside.mp4?v=1";
+const MASTERPLAN_HERO_POSTER = "/assets/masterplan-lakeside-poster.jpg";
 
 export default function Masterplan() {
   const { lang, t, to } = useLanguage();

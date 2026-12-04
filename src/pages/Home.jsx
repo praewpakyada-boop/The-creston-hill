@@ -474,13 +474,20 @@ export default function Home({ preview = false }) {
             />
           ) : (
             <video
-              src="/media/valley-waterfall-loop.mp4?v=5"
+              src="/media/masterplan-waterfall-interlude.mp4"
               poster="/assets/valley-waterfall-poster.jpg?v=5"
               autoPlay
               muted
               loop
               playsInline
               preload="auto"
+              onCanPlay={(e) => {
+                const v = e.currentTarget;
+                if (v.paused) {
+                  v.muted = true;
+                  v.play().catch(() => {});
+                }
+              }}
               aria-label={
                 isThai
                   ? "แสงแดดยามเช้าและหุบเขาเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"

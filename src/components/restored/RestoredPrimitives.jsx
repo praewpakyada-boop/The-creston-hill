@@ -267,11 +267,19 @@ export function FullBleedPhotoHero({
                 muted
                 loop
                 playsInline
-                preload={resolved.src?.startsWith("blob:") ? "auto" : "metadata"}
+                preload="auto"
                 poster={resolved.poster || undefined}
                 aria-label={resolved.alt || alt}
                 onLoadedMetadata={(e) => {
                   e.currentTarget.playbackRate = effectivePlaybackRate;
+                }}
+                onCanPlay={(e) => {
+                  const v = e.currentTarget;
+                  v.playbackRate = effectivePlaybackRate;
+                  if (!reduce && v.paused) {
+                    v.muted = true;
+                    v.play().catch(() => {});
+                  }
                 }}
                 onPlay={(e) => {
                   e.currentTarget.playbackRate = effectivePlaybackRate;

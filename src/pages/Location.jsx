@@ -52,7 +52,7 @@ export default function Location() {
       {/* Full-Bleed Arrival Gate Cinema Hero (moved from Enquiry) */}
       <FullBleedPhotoHero
         slotId="location.hero"
-        video="/media/location-hero-gate.mp4?v=1"
+        video="/media/land-valley-reel.mp4"
         poster="/assets/location-gate-poster.jpg"
         image="/assets/location-gate-poster.jpg"
         alt={isThai ? "ประตูเหล็กดัดโค้งและผนังอิฐ ทางเข้าบ้าน ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Wrought-iron arched gate and brick arrival court at The Creston Hill, Khao Yai"}

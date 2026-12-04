@@ -4,8 +4,8 @@ import { useLanguage } from "@/context/LanguageContext";
 import { lockScroll } from "@/lib/scroll";
 import { getFilmModalPlaybackState } from "@/utils/filmModal";
 
-const FILM_SRC = "/assets/media/legacy-film.mp4";
-const FILM_POSTER = "/assets/media/legacy-poster.jpg";
+const FILM_SRC = "/media/legacy-valley.mp4";
+const FILM_POSTER = "/media/legacy-valley-poster.jpg";
 
 function readReducedMotion() {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
@@ -110,6 +110,12 @@ export default function FilmDialog({ open, onClose }) {
     if (!video) return;
     const nextMuted = !video.muted;
     video.muted = nextMuted;
+    if (!nextMuted) {
+      video.volume = 1;
+      if (video.paused) {
+        video.play().then(() => setPlaying(true)).catch(() => {});
+      }
+    }
     setMuted(nextMuted);
   };
 
