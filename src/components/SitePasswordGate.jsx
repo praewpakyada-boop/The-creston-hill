@@ -163,7 +163,7 @@ export default function SitePasswordGate({ children }) {
 
     return (
       <div
-        className="relative flex min-h-dvh flex-col items-center justify-center bg-espresso px-[max(1.25rem,env(safe-area-inset-left))] pb-[max(3rem,env(safe-area-inset-bottom))] pt-[calc(4.5rem+env(safe-area-inset-top))] text-parchment"
+        className="relative flex min-h-dvh flex-col items-center justify-center bg-[#483f38] px-[max(1.25rem,env(safe-area-inset-left))] pb-[max(3rem,env(safe-area-inset-bottom))] pt-[calc(4.5rem+env(safe-area-inset-top))] text-parchment"
         data-testid="site-password-gate"
       >
         <div className="absolute right-[max(1.5rem,env(safe-area-inset-right))] top-[max(1.5rem,env(safe-area-inset-top))]">

@@ -30,3 +30,28 @@ test('builds imgix auto-format WebP URLs and responsive srcSet', () => {
   const url = buildCdnImageUrl('/assets/estate-lake.webp', 1200, 'imgix', 'https://creston.imgix.net');
   assert.equal(url, 'https://creston.imgix.net/assets/estate-lake.webp?auto=format,compress&q=82&w=1200&fit=max');
 });
+
+test('resolves Vite image pipeline WebP srcset, intrinsic dimensions, and blurred LQIP', () => {
+  const res = resolveOptimizedImage(
+    '/assets/creston-i-exterior.jpg',
+    { w: 1024, h: 576 },
+    { provider: '', base: '' },
+    {
+      w: 1024,
+      h: 576,
+      webpSrc: '/_opt/assets/creston-i-exterior-1024w-a1b2c3d4.webp',
+      webpSrcSet:
+        '/_opt/assets/creston-i-exterior-480w-a1b2c3d4.webp 480w, /_opt/assets/creston-i-exterior-960w-a1b2c3d4.webp 960w, /_opt/assets/creston-i-exterior-1024w-a1b2c3d4.webp 1024w',
+      lqip: 'data:image/webp;base64,UklGRkAAAABXRUJQVlA4WAoAAAAQAAAAGAAADwAAQUxQSAIAAAAB',
+    },
+  );
+  assert.equal(res.src, '/assets/creston-i-exterior.jpg');
+  assert.equal(res.webpSrc, '/_opt/assets/creston-i-exterior-1024w-a1b2c3d4.webp');
+  assert.ok(res.webpSrcSet?.includes('480w'));
+  assert.ok(res.webpSrcSet?.includes('960w'));
+  assert.ok(res.webpSrcSet?.includes('1024w'));
+  assert.ok(res.lqip?.startsWith('data:image/webp;base64,'));
+  assert.equal(res.w, 1024);
+  assert.equal(res.h, 576);
+});
+

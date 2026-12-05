@@ -1,13 +1,15 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 import ChapterRail from "@/components/ChapterRail";
-import { ImageReveal, Reveal } from "@/components/motion";
+import { ImageReveal, Reveal, ScrollFade, SectionReveal } from "@/components/motion";
 import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
+import { KINETIC_SPRING } from "@/lib/editorialMotion";
 import { JOURNAL_SLOT_MAP } from "@/data/mediaSlots";
 import {
   JOURNAL_CATEGORIES,
@@ -16,11 +18,12 @@ import {
 } from "@/data/journal";
 
 const JOURNAL_INDEX_HERO = "/assets/journal-hero-master.jpg";
-const JOURNAL_INDEX_VIDEO = "/media/journal-hero-timelapse.mp4?v=3";
+const JOURNAL_INDEX_VIDEO = "/media/valley-starry-night.mp4";
 
 export default function Journal() {
   const { lang, t, to } = useLanguage();
   const { resolveSlot } = useMedia();
+  const reduce = useReducedMotion();
   const isThai = lang === "th";
   const j = t.journal;
   const [category, setCategory] = useState("all");
@@ -85,7 +88,7 @@ export default function Journal() {
       <DescriptorStrip />
 
       {/* Article Index — Editorial Monograph Folio Motif */}
-      <section
+      <SectionReveal
         id="journal-index"
         className="relative overflow-hidden bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28"
         data-testid="journal-index"
@@ -107,7 +110,7 @@ export default function Journal() {
 
         <div className="container-x relative">
           {/* Category Filter */}
-          <div
+          <ScrollFade
             role="tablist"
             aria-label={j.filterLabel}
             className="flex flex-wrap items-center gap-x-7 gap-y-3 border-b border-[#D8D0C5] pb-4"
@@ -128,16 +131,24 @@ export default function Journal() {
                   } ${active ? "font-medium text-[#4A3B34]" : "font-normal text-[#625D58] hover:text-[#4A3B34]"}`}
                 >
                   <span>{j.categories[cat]}</span>
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 -bottom-[17px] h-px bg-[#4A3B34]"
-                    />
-                  )}
+                  {active &&
+                    (reduce ? (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 -bottom-[17px] h-[1.5px] bg-[#4A3B34]"
+                      />
+                    ) : (
+                      <motion.span
+                        layoutId="journal-filter-underline"
+                        transition={KINETIC_SPRING}
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 -bottom-[17px] h-[1.5px] bg-[#4A3B34]"
+                      />
+                    ))}
                 </button>
               );
             })}
-          </div>
+          </ScrollFade>
 
           {/* Featured Lead Article — Double-Framed Sculpted Monograph Spread */}
           {featured && (
@@ -257,7 +268,7 @@ export default function Journal() {
             </div>
           )}
         </div>
-      </section>
+      </SectionReveal>
     </div>
   );
 }

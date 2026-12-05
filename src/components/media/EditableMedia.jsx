@@ -149,12 +149,22 @@ export function EditableMediaElement({
             loop
             playsInline
             controls={Boolean(reduce)}
-            preload={resolved.src?.startsWith("blob:") ? "auto" : "metadata"}
+            preload="auto"
             poster={resolved.poster || undefined}
             aria-label={resolved.alt || fallbackAlt || ""}
             onLoadedMetadata={(e) => {
               if (typeof resolved.playbackRate === "number") {
                 e.currentTarget.playbackRate = resolved.playbackRate;
+              }
+            }}
+            onCanPlay={(e) => {
+              const v = e.currentTarget;
+              if (typeof resolved.playbackRate === "number") {
+                v.playbackRate = resolved.playbackRate;
+              }
+              if (!reduce && v.paused) {
+                v.muted = true;
+                v.play().catch(() => {});
               }
             }}
             onPlay={(e) => {

@@ -4,7 +4,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import LightboxGallery from "@/components/LightboxGallery";
-import { ImageReveal, Reveal } from "@/components/motion";
+import { ImageReveal, Reveal, SectionReveal } from "@/components/motion";
 import ParallaxFrame from "@/components/ParallaxFrame";
 import {
   DescriptorStrip,
@@ -193,7 +193,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
     >
       {/* Architectural Arch Portal with Centered Copy Below when embedded inside Philosophy; Full-Bleed when standalone */}
       {embedded ? (
-        <section
+        <SectionReveal
           className="w-full bg-gradient-to-b from-[#EFE7DC] via-[#EFE7DC] to-[#F7F2EA] px-4 pt-16 pb-8 sm:px-8 md:pt-24 md:pb-12"
           data-testid="architectural-language-hero"
         >
@@ -279,7 +279,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
               </p>
             </Reveal>
           </div>
-        </section>
+        </SectionReveal>
       ) : (
         <FullBleedPhotoHero
           slotId="archlang.hero"
@@ -315,7 +315,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
       {!embedded && <DescriptorStrip />}
 
       {/* Section 1: Materials — Soft Asymmetric Awwwards Architectural Monograph Gallery */}
-      <section className="container-x pt-6 pb-24 md:pt-8 md:pb-32" data-testid="arch-lang-materials">
+      <SectionReveal className="container-x pt-6 pb-24 md:pt-8 md:pb-32" data-testid="arch-lang-materials">
         <EditorialDividerHeader label={isThai ? "วัสดุสถาปัตยกรรม" : "MATERIALS"} />
 
         <div className="mt-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
@@ -432,10 +432,10 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
             </>
           );
         })()}
-      </section>
+      </SectionReveal>
 
       {/* Section 2: Four Principles Sculpted Elevation Cards */}
-      <section className="container-x pb-24 pt-6 md:pb-32" data-testid="arch-lang-principles">
+      <SectionReveal className="container-x pb-24 pt-6 md:pb-32" data-testid="arch-lang-principles">
         <EditorialDividerHeader label={isThai ? "สี่หลักการสำคัญ" : "FOUR PRINCIPLES"} />
 
         <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -468,7 +468,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
             </Reveal>
           ))}
         </div>
-      </section>
+      </SectionReveal>
     </div>
   );
 }

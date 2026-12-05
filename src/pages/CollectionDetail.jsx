@@ -6,7 +6,7 @@ import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 import ChapterRail from "@/components/ChapterRail";
 import Lightbox from "@/components/Lightbox";
-import { ImageReveal, Reveal } from "@/components/motion";
+import { ImageReveal, Reveal, SectionReveal } from "@/components/motion";
 import {
   DescriptorStrip,
   EditorialDividerHeader,
@@ -90,7 +90,7 @@ export default function ResidenceDetail() {
       <DescriptorStrip />
 
       {/* Section 1: Completed Architectural Reference — Two-Column Editorial Information Layout */}
-      <section id="residence-overview" className="container-x scroll-mt-12 py-20 md:py-28" data-testid="residence-overview">
+      <SectionReveal id="residence-overview" className="container-x scroll-mt-12 py-20 md:py-28" data-testid="residence-overview">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Narrative */}
           <Reveal className="text-left lg:col-span-5">
@@ -136,18 +136,27 @@ export default function ResidenceDetail() {
             </p>
 
             {residence.key !== "d" && <p className="mt-5 text-sm">{isThai ? "เปิดให้ชมภายนอก" : "Exterior viewing only."}</p>}
-            {residence.key === "d" && r.crestonIvPlotNote && (
+            {residence.key === "d" && (r.crestonIvInteriorViewing || r.crestonIvPlotNote) && (
               <div className="mt-7 border-l border-[#C4AD8A] pl-5 text-left" data-testid="creston-iv-viewing-note">
-                <p
-                  className={`font-editorial-sans text-[#625D58] ${
-                    isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
-                  }`}
-                >
-                  {r.crestonIvPlotNote.eyebrow}
-                </p>
-                <p className="mt-1.5 font-editorial-sans text-[14px] text-[#4A3B34]">
-                  {r.crestonIvPlotNote.headline} {r.crestonIvPlotNote.body}
-                </p>
+                {r.crestonIvPlotNote?.eyebrow && (
+                  <p
+                    className={`font-editorial-sans text-[#625D58] ${
+                      isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
+                    }`}
+                  >
+                    {r.crestonIvPlotNote.eyebrow}
+                  </p>
+                )}
+                {r.crestonIvInteriorViewing && (
+                  <p className="mt-1.5 font-editorial-sans text-[14px] font-medium text-[#4A3B34]">
+                    {r.crestonIvInteriorViewing}
+                  </p>
+                )}
+                {r.crestonIvPlotNote && (
+                  <p className="mt-1.5 font-editorial-sans text-[14px] text-[#4A3B34]">
+                    {r.crestonIvPlotNote.headline} {r.crestonIvPlotNote.body}
+                  </p>
+                )}
               </div>
             )}
           </Reveal>
@@ -224,10 +233,10 @@ export default function ResidenceDetail() {
             </div>
           </Reveal>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* Section 2: Completed Photography Section (honest note for Creston II — zero fictional photos) */}
-      <section className="container-x relative pb-16 pt-4 md:pb-20" data-testid="residence-completed-photography">
+      <SectionReveal className="container-x relative pb-16 pt-4 md:pb-20" data-testid="residence-completed-photography">
         <div className="relative flex items-center justify-between gap-4">
           <div className="flex-1">
             <EditorialDividerHeader label={r.photosEyebrow} />
@@ -321,10 +330,12 @@ export default function ResidenceDetail() {
               : `Completed photography of ${data.type} currently comprises the front elevation shown above; additional architectural reference briefs are shared during private consultation.`}
           </p>
         )}
-      </section>
+      </SectionReveal>
 
       {/* Section 3: Previous / Back to Collections / Next Residence Navigation */}
-      <nav
+      <SectionReveal
+        as="nav"
+        y={10}
         aria-label={isThai ? "นำทางระหว่างแบบอ้างอิง" : "Residence navigation"}
         className="container-x pb-16 pt-4 md:pb-20"
         data-testid="residence-prev-next"
@@ -370,7 +381,7 @@ export default function ResidenceDetail() {
             )}
           </div>
         </div>
-      </nav>
+      </SectionReveal>
 
       {open !== null && (
         <Lightbox

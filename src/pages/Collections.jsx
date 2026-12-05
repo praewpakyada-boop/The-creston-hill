@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { m, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
+import { useCollectionsContent } from "@/hooks/useContent";
 import usePageMeta from "@/hooks/usePageMeta";
 import ResidenceCard from "@/components/ResidenceCard";
 import ChapterRail from "@/components/ChapterRail";
-import { Reveal } from "@/components/motion";
+import { Reveal, ScrollStagger, ScrollStaggerItem, SectionReveal } from "@/components/motion";
 import {
   DescriptorStrip,
   EditorialDividerHeader,
@@ -20,11 +22,14 @@ const COLLECTIONS_TWILIGHT_POSTER = "/assets/collections-starry-poster.jpg?v=3";
 
 export default function Collections() {
   const { lang, t, to } = useLanguage();
+  const reduce = useReducedMotion();
   const isThai = lang === "th";
   const r = t.residences;
+  const content = useCollectionsContent();
+  const archCard = content.architecturalLanguageCard;
   const [filter, setFilter] = useState("all");
 
-  usePageMeta(r.metaTitle, r.metaDesc, { image: COLLECTIONS_HERO_POSTER });
+  usePageMeta(r.metaTitle, r.metaDesc, { image: content.metaImage });
 
   const showArch = filter === "all" || filter === "arch";
 
@@ -44,18 +49,18 @@ export default function Collections() {
 
   return (
     <div id="collections-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="collections-page">
-      <ChapterRail side="left" chapters={railChapters} />
+      <ChapterRail side="left" chapters={content.railChapters} />
       <FullBleedPhotoHero
-        slotId="collections.hero"
-        video={COLLECTIONS_HERO_VIDEO}
-        poster={COLLECTIONS_HERO_POSTER}
-        image={COLLECTIONS_HERO_POSTER}
+        slotId={content.heroMedia.slotId}
+        video={content.heroMedia.video}
+        poster={content.heroMedia.poster}
+        image={content.heroMedia.image}
         alt={r.hero.lines.join(" ")}
-        objectPosition="50% 50%"
+        objectPosition={content.heroMedia.objectPosition}
         eyebrow={r.hero.eyebrow}
         lines={r.hero.lines}
         bottomScrollCue={{
-          label: isThai ? "คอลเลกชัน" : "COLLECTIONS",
+          label: content.heroScrollCueLabel,
           href: "#collections-land-summary",
           testid: "collections-hero-land",
         }}
@@ -66,7 +71,7 @@ export default function Collections() {
       <DescriptorStrip />
 
       {/* Land Collection & Architectural Language Dual Editorial Strip — Architectural Blueprint Grid Motif */}
-      <section
+      <SectionReveal
         id="collections-land-summary"
         className="relative scroll-mt-12 overflow-hidden border-b border-[#D8D0C5]/80 bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-16 md:py-24"
         data-testid="collections-land-summary"
@@ -124,29 +129,25 @@ export default function Collections() {
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-2.5">
                     <span aria-hidden="true" className="block h-px w-5 bg-[#C4AD8A]" />
-                    <p className="eyebrow">{isThai ? "แนวทางการออกแบบ" : "UNIFIED GRAMMAR"}</p>
+                    <p className="eyebrow">{archCard.eyebrow}</p>
                   </div>
-                  <span className="font-display text-[22px] font-light text-[#C4AD8A]">02</span>
+                  <span className="font-display text-[22px] font-light text-[#C4AD8A]">{archCard.number}</span>
                 </div>
-                <h2 className="display-md mt-5 text-[#4A3B34]">
-                  {isThai ? "ภาษาสถาปัตยกรรม" : "Architectural Language"}
-                </h2>
+                <h2 className="display-md mt-5 text-[#4A3B34]">{archCard.title}</h2>
                 <span
                   aria-hidden="true"
                   className="mt-4 block h-px w-8 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-14"
                 />
                 <p className="mt-4 font-editorial-sans text-[14.5px] leading-[1.78] text-[#625D58]">
-                  {isThai
-                    ? "สำรวจวัสดุธรรมชาติ สัดส่วน และสี่หลักการสำคัญของสถาปัตยกรรม American Contemporary ณ เดอะ เครสตัน ฮิลล์"
-                    : "Explore the natural stone, warm timber, masonry and four guiding principles shaping every residence in the valley."}
+                  {archCard.description}
                 </p>
                 <div className="mt-auto pt-7">
                   <Link
-                    to={to("/legacy#architectural-language")}
+                    to={to(archCard.path)}
                     className="link-line inline-flex items-center gap-2"
-                    data-testid="collections-arch-lang-link"
+                    data-testid={archCard.testid}
                   >
-                    <span>{isThai ? "ชมภาษาสถาปัตยกรรม" : "EXPLORE ARCHITECTURAL LANGUAGE"}</span>
+                    <span>{archCard.ctaLabel}</span>
                     <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                   </Link>
                 </div>
@@ -154,7 +155,7 @@ export default function Collections() {
             </Reveal>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* SECTION 3: Full-Bleed Twilight Boardwalk & Starry Valley Interlude */}
       <section
@@ -192,23 +193,34 @@ export default function Collections() {
               <p className="lead mt-4">{r.arch.sub}</p>
             </Reveal>
             <div className="flex flex-wrap gap-2" role="group" aria-label={r.filters.all}>
-              {["all", "arch"].map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setFilter(key)}
-                  aria-pressed={filter === key}
-                  className={`min-h-[40px] border px-4 py-2 font-editorial-sans text-[11px] transition-colors ${
-                    isThai ? "text-[13px] tracking-normal" : "uppercase tracking-[0.18em]"
-                  } ${
-                    filter === key
-                      ? "border-[#4A3B34] bg-[#4A3B34] text-[#F7F2EA]"
-                      : "border-[#D8D0C5] text-[#625D58] hover:border-[#4A3B34]"
-                  }`}
-                >
-                  {r.filters[key]}
-                </button>
-              ))}
+              {["all", "arch"].map((key) => {
+                const active = filter === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setFilter(key)}
+                    aria-pressed={active}
+                    className={`relative isolate min-h-[40px] cursor-pointer overflow-hidden border px-4 py-2 font-editorial-sans text-[11px] transition-colors ${
+                      isThai ? "text-[13px] tracking-normal" : "uppercase tracking-[0.18em]"
+                    } ${
+                      active
+                        ? `border-[#4A3B34] text-[#F7F2EA] ${reduce ? "bg-[#4A3B34]" : "bg-transparent"}`
+                        : "border-[#D8D0C5] text-[#625D58] hover:border-[#4A3B34]"
+                    }`}
+                  >
+                    {active && !reduce && (
+                      <m.span
+                        layoutId="collections-filter-bg"
+                        transition={KINETIC_SPRING}
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 -z-10 bg-[#4A3B34]"
+                      />
+                    )}
+                    <span className="relative z-10">{r.filters[key]}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -227,7 +239,7 @@ export default function Collections() {
                 />
               </Reveal>
             ))}
-          </div>
+          </ScrollStagger>
 
           <Reveal y={14} delay={0.08} className="mt-24 border-t border-[#D8D0C5]/75 pt-16 text-center md:mt-28">
             <p
@@ -236,13 +248,15 @@ export default function Collections() {
               }`}
               data-testid="collections-disclaimer"
             >
-              {isThai ? "ภูมิประเทศมาก่อน สถาปัตยกรรมตาม" : "Terrain first. Architecture follows."}
+              {content.closingStatement.headline}
             </p>
             <p className="mx-auto mt-3 max-w-2xl font-editorial-sans text-[14.5px] leading-[1.75] text-[#625D58]">
               {r.imageryNote}
+            <p className="mt-2 font-editorial-sans text-[14.5px] text-[#625D58]">
+              {content.closingStatement.subcopy}
             </p>
           </Reveal>
-        </section>
+        </SectionReveal>
       )}
     </div>
   );

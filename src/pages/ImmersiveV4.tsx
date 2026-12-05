@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, FC, MouseEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
-import { useLanguage } from "@/context/LanguageContext";
+import { useTranslation } from "@/hooks/useTranslation";
 import usePageMeta from "@/hooks/usePageMeta";
 import { PrimaryLogo } from "@/components/Logo";
 import { EgretGuide } from "@/components/immersive/EgretGuide";
@@ -52,11 +52,7 @@ const NaturalPhotoPlate: FC<NaturalPhotoPlateProps> = ({ src, alt, className, st
 );
 
 export default function ImmersiveV4() {
-  const { lang, to } = useLanguage() as unknown as {
-    lang: string;
-    to: (path: string) => string;
-  };
-  const isThai = lang === "th";
+  const { isThai, to } = useTranslation();
   const navigate = useNavigate();
   const reduce = useReducedMotion() ?? false;
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import en from './en.js';
 import th from './th.js';
 import { resolveResidence } from '../data/estate.js';
-import { PRIMARY_NAV } from '../data/nav.js';
+import { FOOTER_NAV, PRIMARY_NAV } from '../data/nav.js';
 
 function collectLeafStrings(value: unknown, out: string[] = []): string[] {
   if (typeof value === 'string') {
@@ -18,12 +18,16 @@ function collectLeafStrings(value: unknown, out: string[] = []): string[] {
 
 test('Locked v5 FINAL Shared UI, Navigation & Footer strings match verbatim', () => {
   assert.deepEqual(
-    PRIMARY_NAV.map((item) => en.nav[item.key as keyof typeof en.nav]),
+    FOOTER_NAV.map((item) => en.nav[item.key as keyof typeof en.nav]),
     ['HOME', 'PHILOSOPHY', 'MASTERPLAN', 'COLLECTIONS', 'LIFESTYLE & GALLERY', 'LOCATION'],
   );
   assert.deepEqual(
-    PRIMARY_NAV.map((item) => th.nav[item.key as keyof typeof th.nav]),
+    FOOTER_NAV.map((item) => th.nav[item.key as keyof typeof th.nav]),
     ['หน้าแรก', 'เรื่องราว', 'ผังแม่บท', 'คอลเลกชัน', 'ไลฟ์สไตล์และแกลเลอรี', 'ทำเลที่ตั้ง'],
+  );
+  assert.deepEqual(
+    PRIMARY_NAV.map((item) => en.nav[item.key as keyof typeof en.nav]),
+    ['HOME', 'PHILOSOPHY', 'MASTERPLAN', 'COLLECTIONS', 'LIFESTYLE & GALLERY', 'LOCATION', 'JOURNAL', 'ENQUIRY'],
   );
   assert.equal(en.nav.enquire, 'ENQUIRE →');
   assert.equal(en.nav.menuCta, 'ENQUIRE →');
@@ -370,12 +374,13 @@ test('Locked v5 FINAL Grep Acceptance & Structural Guards', async () => {
   const homeSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/Home.jsx'), 'utf8');
   const homeTokens = [
     '<HomeHero />',
-    'data-testid="home-intro"',
+    'data-testid="home-quote-section"',
     'data-testid="home-photograph"',
-    '<MonographCarousel />',
-    'data-testid="home-architectural-references"',
+    'data-testid="home-intro"',
+    'data-testid="home-intro-pillars"',
     'data-testid="home-legacy"',
-    'data-testid="home-location"',
+    'data-testid="home-materiality"',
+    'data-testid="home-architectural-references"',
   ];
   const indices = homeTokens.map((tok) => homeSrc.indexOf(tok));
   for (let i = 0; i < indices.length; i += 1) {
