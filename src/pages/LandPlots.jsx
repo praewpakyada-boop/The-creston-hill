@@ -323,42 +323,26 @@ export default function LandPlots() {
                 </Reveal>
               </div>
 
-              {/* Bottom 4-Tile Photographic Strip */}
-              {(!stripGallery.empty || visualEditMode) && (
-                <div className="relative" data-testid="land-photo-strip">
-                  {visualEditMode && (
-                    <VisualSlotBadge slotId="land.strip.gallery" isGallery empty={stripGallery.empty} position="top-right" />
-                  )}
-                  {stripGallery.empty ? (
-                    <EmptySlotAdminPlaceholder slotId="land.strip.gallery" isGallery className="aspect-[16/4]" />
-                  ) : (
-                    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                      {stripGallery.items.map((item, idx) => {
-                        const alt = item.resolvedAlt || ed.stripAlts[idx] || l.alt;
-                        return (
-                          <button
-                            key={item.id || `${item.src}-${idx}`}
-                            type="button"
-                            onClick={() => setLightboxImage({ src: item.src, caption: alt })}
-                            className="group relative aspect-[16/10] w-full overflow-hidden bg-[#D8D0C5] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A3B34]"
-                            aria-label={alt}
-                            data-testid={`land-strip-photo-${idx}`}
-                          >
-                            <Img
-                              src={item.src}
-                              alt={alt}
-                              priority={idx < 2}
-                              sizes="(min-width: 1024px) 22vw, 48vw"
-                              style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
-                              className="h-full w-full object-cover contrast-[0.98] saturate-[0.94]"
-                            />
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
+              {/* Bottom Panoramic Video Film Strip (replaces 4 static tiles) */}
+              <div className="relative overflow-hidden border border-[#D8D0C5] bg-[#2E2520] shadow-[0_24px_60px_-38px_rgba(74,59,52,0.22)]" data-testid="land-photo-strip">
+                <div className="relative aspect-[1918/552] w-full">
+                  <video
+                    src="/media/land-panoramic-logos.mov?v=1"
+                    poster="/media/land-panoramic-logos.png"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    aria-label={
+                      isThai
+                        ? "ภาพมุมกว้างโครงการ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+                        : "Panoramic aerial valley film of The Creston Hill, Khao Yai"
+                    }
+                    className="h-full w-full object-cover object-center !filter-none"
+                  />
                 </div>
-              )}
+              </div>
             </div>
           </div>
         </div>

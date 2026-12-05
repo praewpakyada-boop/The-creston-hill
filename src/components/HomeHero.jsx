@@ -7,7 +7,7 @@ import { useOverlayHeader } from "@/components/HeaderTone";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import { EDITORIAL_EASE } from "@/lib/editorialMotion";
 
-const HERO_POSTER = "/media/hero-valley.jpg?v=6";
+const HERO_POSTER = "/media/hero-valley.jpg?v=7";
 const HERO_VIDEO_MP4 = "/media/hero-valley.mp4?v=7";
 const LOOP_CROSSFADE_THRESHOLD_SECONDS = 0.6;
 const FADE_IN_MS = 400;

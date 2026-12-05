@@ -13,8 +13,10 @@ import {
 } from "@/components/restored/RestoredPrimitives";
 import { RESIDENCES } from "@/data/estate";
 
-const COLLECTIONS_HERO_VIDEO = "/media/collections-hero-starry.mp4?v=3";
-const COLLECTIONS_HERO_POSTER = "/assets/collections-starry-poster.jpg?v=3";
+const COLLECTIONS_HERO_VIDEO = "/media/collections-hero-aerial.mp4?v=1";
+const COLLECTIONS_HERO_POSTER = "/assets/collections-aerial-poster.jpg?v=1";
+const COLLECTIONS_TWILIGHT_VIDEO = "/media/collections-hero-starry.mp4?v=3";
+const COLLECTIONS_TWILIGHT_POSTER = "/assets/collections-starry-poster.jpg?v=3";
 
 export default function Collections() {
   const { lang, t, to } = useLanguage();
@@ -30,10 +32,14 @@ export default function Collections() {
     ? [
         { id: "collections-top", label: "คอลเลกชัน" },
         { id: "collections-land-summary", label: "ที่ดินและสถาปัตยกรรม" },
+        { id: "collections-twilight", label: "บรรยากาศยามค่ำ" },
+        { id: "collections-arch", label: "เครสตัน I–IV" },
       ]
     : [
         { id: "collections-top", label: "Collections" },
         { id: "collections-land-summary", label: "Land & Architecture" },
+        { id: "collections-twilight", label: "Twilight Pavilion" },
+        { id: "collections-arch", label: "Creston I–IV" },
       ];
 
   return (
@@ -150,11 +156,37 @@ export default function Collections() {
         </div>
       </section>
 
+      {/* SECTION 3: Full-Bleed Twilight Boardwalk & Starry Valley Interlude */}
+      <section
+        id="collections-twilight"
+        className="relative scroll-mt-12 overflow-hidden border-y border-[#D8D0C5] bg-[#2E2520]"
+        data-cursor-theme="dark"
+        data-testid="collections-twilight-interlude"
+      >
+        <div className="relative aspect-[16/9] w-full md:max-h-[82svh]">
+          <video
+            src={COLLECTIONS_TWILIGHT_VIDEO}
+            poster={COLLECTIONS_TWILIGHT_POSTER}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label={
+              isThai
+                ? "ทางเดินไม้ริมทะเลสาบและศาลาชมวิวใต้แสงดาวยามค่ำคืน ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+                : "Lakeside boardwalk and timber pavilion under the Khao Yai twilight sky at The Creston Hill"
+            }
+            className="h-full w-full object-cover object-center !filter-none"
+          />
+        </div>
+      </section>
+
       {/* ARCHITECTURAL REFERENCES: Creston I–IV */}
       {showArch && (
-        <section className="collection-wrapper container-x py-20 md:py-28" data-testid="collections-arch">
+        <section id="collections-arch" className="container-x scroll-mt-12 py-24 md:py-32" data-testid="collections-arch">
           <EditorialDividerHeader label={r.arch.eyebrow} />
-          <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
+          <div className="mt-12 flex flex-wrap items-end justify-between gap-8">
             <Reveal className="max-w-2xl text-left">
               <h2 className="display-lg text-[#4A3B34]">{r.arch.heading}</h2>
               <p className="lead mt-4">{r.arch.sub}</p>
@@ -180,15 +212,24 @@ export default function Collections() {
             </div>
           </div>
 
-          <div className="collection-showcase mt-12">
+          <div className="mt-16 space-y-20 md:mt-20 md:space-y-28">
             {RESIDENCES.map((res, i) => (
-              <Reveal key={res.key} delay={(i % 2) * 0.08} className="w-full">
-                <ResidenceCard residence={res} aspect="aspect-[4/3]" sizes="(min-width: 768px) 46vw, 100vw" />
+              <Reveal
+                key={res.key}
+                delay={0.05}
+                className={i > 0 ? "border-t border-[#D8D0C5]/75 pt-20 md:pt-28" : ""}
+              >
+                <ResidenceCard
+                  residence={res}
+                  index={i}
+                  aspect="aspect-[16/10]"
+                  sizes="(min-width: 1024px) 56vw, 100vw"
+                />
               </Reveal>
             ))}
           </div>
 
-          <Reveal y={14} delay={0.08} className="mt-16 text-center">
+          <Reveal y={14} delay={0.08} className="mt-24 border-t border-[#D8D0C5]/75 pt-16 text-center md:mt-28">
             <p
               className={`font-display text-[24px] font-light text-[#4A3B34] sm:text-[28px] ${
                 isThai ? "not-italic" : "italic"
@@ -197,10 +238,8 @@ export default function Collections() {
             >
               {isThai ? "ภูมิประเทศมาก่อน สถาปัตยกรรมตาม" : "Terrain first. Architecture follows."}
             </p>
-            <p className="mt-2 font-editorial-sans text-[14.5px] text-[#625D58]">
-              {isThai
-                ? "บ้านทุกหลังออกแบบภายใต้ธีมและแนวทางสถาปัตยกรรมเดียวกันของโครงการ"
-                : "Every residence is designed within the estate’s unified architectural theme."}
+            <p className="mx-auto mt-3 max-w-2xl font-editorial-sans text-[14.5px] leading-[1.75] text-[#625D58]">
+              {r.imageryNote}
             </p>
           </Reveal>
         </section>
