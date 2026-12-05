@@ -182,6 +182,15 @@ export default function EstateGoogleMap({
           aria-hidden="true"
         />
 
+        {/* Subtle atmospheric perimeter vignette for immersive cartographic depth */}
+        <div
+          className="pointer-events-none absolute inset-0 z-10"
+          style={{
+            boxShadow: "inset 0 0 64px 12px rgba(247, 242, 234, 0.55)",
+          }}
+          aria-hidden="true"
+        />
+
         {/* Layer 2: Soft, low-contrast Esri World Hillshade relief (global zoom 10–14, zero watermarks, zero clouds) */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.52] mix-blend-multiply"
