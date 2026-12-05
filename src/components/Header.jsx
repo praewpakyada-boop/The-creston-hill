@@ -344,6 +344,18 @@ export default function Header() {
       }
     }
 
+    // Keep the centered brand emblem unified with the surrounding navigation tone
+    // on transparent hero overlays so it never flips into an isolated dark island
+    // over sunlit stone/sky highlights while adjacent nav items stay light.
+    if (next.brand && overlay) {
+      const navKeys = [...LEFT_NAV.map((i) => i.key), ...RIGHT_NAV.map((i) => i.key)];
+      const lightNavCount = navKeys.filter((k) => next[k]?.tone === "light").length;
+      if (lightNavCount >= Math.ceil(navKeys.length * 0.6) && next.brand.tone !== "light") {
+        next.brand = { ...next.brand, tone: "light" };
+        changed = true;
+      }
+    }
+
     if (changed) {
       setDecisions(next);
     }

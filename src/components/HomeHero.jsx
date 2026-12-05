@@ -9,14 +9,11 @@ import MagneticButton from "@/components/MagneticButton";
 import { RollingText } from "@/components/motion";
 import { EDITORIAL_EASE } from "@/lib/editorialMotion";
 
-const HERO_INTRO_VIDEO = "/media/home-hero-intro-6s.mp4";
-const HERO_LOOP_VIDEO = "/media/home-hero-loop-4k.mp4";
-const HERO_INTRO_POSTER = "/media/home-hero-intro-poster.jpg";
-const HERO_VALLEY_POSTER = "/media/home-hero-valley-poster.jpg";
-
-const INTRO_HANDOFF_LEAD_SECONDS = 0.45;
-const CROSSFADE_MS = 500;
-const POSTER_FADE_MS = 450;
+const HERO_POSTER = "/media/hero-valley.jpg?v=7";
+const HERO_VIDEO_MP4 = "/media/hero-valley.mp4?v=7";
+const LOOP_CROSSFADE_THRESHOLD_SECONDS = 0.6;
+const FADE_IN_MS = 400;
+const FADE_OUT_MS = 600;
 
 function detectShouldUseVideo() {
   if (typeof window === "undefined") return false;
