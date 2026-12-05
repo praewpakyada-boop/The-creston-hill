@@ -1,33 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { PrimaryLogo } from "@/components/Logo";
+import { stripLocale } from "@/context/TranslationContext";
+import { resolveRouteLabel } from "@/data/contentStore";
 import { KINETIC_EASE } from "@/lib/editorialMotion";
-
-function resolveRouteLabel(pathname, isThai) {
-  const clean = pathname.replace(/^\/th(?=\/|$)/, "") || "/";
-  if (clean === "/" || clean === "/home") return isThai ? "หน้าแรก" : "THE ESTATE";
-  if (clean.startsWith("/legacy")) return isThai ? "ปรัชญาโครงการ" : "THE LEGACY";
-  if (clean.startsWith("/masterplan") || clean.startsWith("/collections/land"))
-    return isThai ? "ผังแม่บทและแปลงที่ดิน" : "MASTERPLAN";
-  if (clean.startsWith("/collections/creston-i")) return "CRESTON I";
-  if (clean.startsWith("/collections/creston-ii")) return "CRESTON II";
-  if (clean.startsWith("/collections/creston-iii")) return "CRESTON III";
-  if (clean.startsWith("/collections/creston-iv")) return "CRESTON IV";
-  if (clean.startsWith("/collections")) return isThai ? "คอลเลกชัน" : "COLLECTIONS";
-  if (clean.startsWith("/lifestyles")) return isThai ? "ไลฟ์สไตล์และแกลเลอรี" : "LIFESTYLE & GALLERY";
-  if (clean.startsWith("/location")) return isThai ? "ทำเลที่ตั้ง" : "LOCATION";
-  if (clean.startsWith("/journal")) return isThai ? "บันทึกจากหุบเขา" : "THE JOURNAL";
-  if (clean.startsWith("/enquiry") || clean.startsWith("/enquire"))
-    return isThai ? "ติดต่อสอบถาม" : "PRIVATE ENQUIRY";
-  return isThai ? "เดอะ เครสตัน ฮิลล์" : "THE CRESTON HILL";
-}
 
 export default function RouteTransitionLoader() {
   const { pathname } = useLocation();
   const reduce = useReducedMotion();
+  const basePath = stripLocale(pathname);
   const isFirstRender = useRef(true);
-  const prevPathRef = useRef(pathname);
+  const prevBasePathRef = useRef(basePath);
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
   const [label, setLabel] = useState("");
@@ -36,18 +20,22 @@ export default function RouteTransitionLoader() {
     // Skip very first page mount (initial load is handled by Preloader)
     if (isFirstRender.current) {
       isFirstRender.current = false;
-      prevPathRef.current = pathname;
+      prevBasePathRef.current = basePath;
       return undefined;
     }
 
-    if (prevPathRef.current === pathname) return undefined;
-    prevPathRef.current = pathname;
+    // Do not flash transition curtain on EN <-> TH language toggles for the same page
+    if (prevBasePathRef.current === basePath) return undefined;
+    prevBasePathRef.current = basePath;
 
-    // Keep admin / editor tools snappy
-    if (pathname.startsWith("/edit") || pathname.startsWith("/admin")) return undefined;
+    // Respect prefers-reduced-motion & keep admin / editor tools snappy
+    if (reduce || pathname.startsWith("/edit") || pathname.startsWith("/admin")) {
+      setVisible(false);
+      return undefined;
+    }
 
-    const isThai = pathname.startsWith("/th");
-    setLabel(resolveRouteLabel(pathname, isThai));
+    const locale = pathname.startsWith("/th") ? "th" : "en";
+    setLabel(resolveRouteLabel(pathname, locale));
     setProgress(24);
     setVisible(true);
 
@@ -56,55 +44,40 @@ export default function RouteTransitionLoader() {
       setProgress((prev) => (prev >= 96 ? 96 : prev + 24));
     }, 45);
 
-    // Brisk, youthful Awwwards curtain wipe hold
-    const holdMs = reduce ? 120 : 280;
+    // Brisk curtain wipe synchronized with AnimatePresence route transition
     const doneTimer = window.setTimeout(() => {
       if (cancelled) return;
       window.clearInterval(tick);
       setProgress(100);
       window.setTimeout(() => {
         if (!cancelled) setVisible(false);
-      }, reduce ? 40 : 95);
-    }, holdMs);
+      }, 95);
+    }, 240);
 
     return () => {
       cancelled = true;
       window.clearInterval(tick);
       window.clearTimeout(doneTimer);
     };
-  }, [pathname, reduce]);
+  }, [basePath, pathname, reduce]);
+
+  if (reduce) return null;
 
   const isThai = pathname.startsWith("/th");
 
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div
+        <m.div
           key="route-loading-curtain"
           role="status"
           aria-live="polite"
           aria-label={isThai ? "กำลังเปิดหน้าเว็บไซต์" : "Loading page"}
           data-testid="route-transition-loader"
-          initial={
-            reduce
-              ? { opacity: 0 }
-              : { clipPath: "inset(100% 0% 0% 0%)", opacity: 1 }
-          }
-          animate={
-            reduce
-              ? { opacity: 1 }
-              : { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }
-          }
-          exit={
-            reduce
-              ? { opacity: 0 }
-              : { clipPath: "inset(0% 0% 100% 0%)", opacity: 1 }
-          }
-          transition={
-            reduce
-              ? { duration: 0.14 }
-              : { duration: 0.42, ease: KINETIC_EASE }
-          }
+          initial={{ clipPath: "inset(100% 0% 0% 0%)", opacity: 1 }}
+          animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+          exit={{ clipPath: "inset(0% 0% 100% 0%)", opacity: 1 }}
+          transition={{ duration: 0.4, ease: KINETIC_EASE }}
           className="fixed inset-0 z-[95] flex flex-col items-center justify-center overflow-hidden bg-[#3A2E28] px-6 text-[#F7F2EA] will-change-[clip-path]"
         >
           {/* Crisp Champagne Top Edge Accent */}
@@ -125,10 +98,10 @@ export default function RouteTransitionLoader() {
           </svg>
 
           <div className="relative z-10 flex flex-col items-center">
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 12, scale: 0.96 }}
+            <m.div
+              initial={{ opacity: 0, y: 12, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -14, scale: 0.98 }}
+              exit={{ opacity: 0, y: -14, scale: 0.98 }}
               transition={{ duration: 0.34, ease: KINETIC_EASE }}
               className="flex flex-col items-center"
             >
@@ -136,10 +109,10 @@ export default function RouteTransitionLoader() {
 
               {/* Masked kinetic chapter label */}
               <div className="mt-6 overflow-hidden py-1">
-                <motion.p
-                  initial={reduce ? false : { y: "105%" }}
+                <m.p
+                  initial={{ y: "105%" }}
                   animate={{ y: "0%" }}
-                  exit={reduce ? { opacity: 0 } : { y: "-105%" }}
+                  exit={{ y: "-105%" }}
                   transition={{ duration: 0.36, ease: KINETIC_EASE, delay: 0.04 }}
                   className={`font-display font-light text-[#F7F2EA] ${
                     isThai
@@ -148,7 +121,7 @@ export default function RouteTransitionLoader() {
                   }`}
                 >
                   {label}
-                </motion.p>
+                </m.p>
               </div>
 
               <div className="mt-6 flex items-center gap-3.5">
@@ -163,9 +136,9 @@ export default function RouteTransitionLoader() {
                   {String(progress).padStart(2, "0")}
                 </span>
               </div>
-            </motion.div>
+            </m.div>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

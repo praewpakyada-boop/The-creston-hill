@@ -1,8 +1,8 @@
 import "@/App.css";
 import "@/assets/cursor/creston-cursor.css";
-import { Suspense, lazy, useEffect, useLayoutEffect, useRef } from "react";
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useParams, Navigate } from "react-router-dom";
-import { LazyMotion, MotionConfig, domMax } from "framer-motion";
+import { AnimatePresence, LazyMotion, MotionConfig, domMax, useReducedMotion } from "framer-motion";
 import { TranslationProvider, stripLocale } from "@/context/TranslationContext";
 import { useTranslation } from "@/hooks/useTranslation";
 import { CookieConsentProvider } from "@/context/CookieConsentContext";
@@ -29,7 +29,6 @@ import Home from "@/pages/Home";
 
 const Estate = lazy(() => import("@/pages/Estate"));
 const Collections = lazy(() => import("@/pages/Collections"));
-const ArchitecturalLanguage = lazy(() => import("@/pages/ArchitecturalLanguage"));
 const CollectionDetail = lazy(() => import("@/pages/CollectionDetail"));
 const LandPlots = lazy(() => import("@/pages/LandPlots"));
 const Legacy = lazy(() => import("@/pages/Legacy"));
@@ -47,11 +46,37 @@ const Privacy = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Pri
 const Terms = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Terms })));
 const NotFound = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.NotFound })));
 
+function performRouteScroll(hash) {
+  if (hash) {
+    if (!scrollToHashTarget(hash)) {
+      requestAnimationFrame(() => {
+        if (!scrollToHashTarget(hash)) scrollToTopImmediate();
+      });
+    }
+    return;
+  }
+  scrollToTopImmediate();
+  requestAnimationFrame(() => scrollToTopImmediate());
+}
+
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
+  const reduce = useReducedMotion();
   const basePath = stripLocale(pathname);
+  const prevBasePathRef = useRef(basePath);
 
   useLayoutEffect(() => {
+    const routeChanged = prevBasePathRef.current !== basePath;
+    prevBasePathRef.current = basePath;
+
+    // For animated route changes within LocaleSite, AnimatePresence.onExitComplete resets scroll
+    // after the exiting page fades out cleanly (avoiding an abrupt jump before exit).
+    const isAdminRoute =
+      pathname.startsWith("/admin") || pathname.startsWith("/edit");
+    if (routeChanged && !reduce && !isAdminRoute) {
+      return undefined;
+    }
+
     if (hash) {
       if (!scrollToHashTarget(hash)) {
         const raf = requestAnimationFrame(() => {
@@ -62,11 +87,12 @@ function ScrollToTop() {
       return undefined;
     }
 
-    // Reset scroll only when changing pages (preserving reading position on EN <-> TH switch)
+    if (!routeChanged) return undefined;
+
     scrollToTopImmediate();
     const raf = requestAnimationFrame(() => scrollToTopImmediate());
     return () => cancelAnimationFrame(raf);
-  }, [basePath, hash]);
+  }, [basePath, hash, pathname, reduce]);
 
   return null;
 }
@@ -85,7 +111,14 @@ function LocaleSite() {
   const location = useLocation();
   const basePath = stripLocale(location.pathname);
   const mainRef = useRef(null);
+  const hashRef = useRef(location.hash);
+  hashRef.current = location.hash;
+
   useImmersiveMotion(mainRef, basePath);
+
+  const handleExitComplete = useCallback(() => {
+    performRouteScroll(hashRef.current);
+  }, []);
 
   return (
     <HeaderToneProvider>
@@ -98,50 +131,52 @@ function LocaleSite() {
       <main id="main" ref={mainRef} className="min-h-dvh w-full overflow-x-clip">
         <ErrorBoundary resetKey={basePath}>
           <Suspense fallback={<PageLoader />}>
-            <PageTransition routeKey={basePath}>
-              <Routes>
-                <Route index element={<Home />} />
-                <Route path="home" element={<Moved path="/" />} />
-                <Route path="immersive" element={<Moved path="/" />} />
-                <Route path="estate" element={<Estate />} />
-                <Route path="legacy" element={<Legacy />} />
-                <Route path="masterplan" element={<LandPlots />} />
-                <Route path="collections" element={<Collections />} />
-                <Route path="collections/land" element={<Moved path="/masterplan" />} />
-                <Route path="collections/architectural-language" element={<Moved path="/legacy#architectural-language" />} />
-                <Route path="architectural-language" element={<Moved path="/legacy#architectural-language" />} />
-                <Route path="collections/:key" element={<CollectionDetail />} />
-                <Route path="experiences" element={<Experiences />} />
-                <Route path="lifestyles" element={<Lifestyles />} />
-                <Route path="location" element={<Location />} />
-                {isJournalLive() && (
-                  <>
-                    <Route path="journal" element={<Journal />} />
-                    <Route path="journal/:slug" element={<JournalArticle />} />
-                  </>
-                )}
-                <Route path="enquiry" element={<Enquiry />} />
-                <Route path="enquire" element={<Enquiry />} />
-                <Route path="studio" element={<CreativeStudio />} />
-                <Route path="developments" element={<Moved path="/collections" />} />
-                <Route path="partnered-developments" element={<Moved path="/collections" />} />
-                {Object.entries(MOVED).map(([from, path]) => (
-                  <Route key={from} path={from} element={<Moved path={path} />} />
-                ))}
-                <Route path="residences/:key" element={<Moved path="/collections" />} />
-                <Route path="privacy" element={<Privacy />} />
-                <Route path="terms" element={<Terms />} />
-                <Route path="design/*" element={<Moved path="/" />} />
-                <Route path="*" element={<NotFound />} />
+            <AnimatePresence mode="wait" initial={false} onExitComplete={handleExitComplete}>
+              <PageTransition key={basePath} routeKey={basePath}>
+                <Routes location={location}>
+                  <Route index element={<Home />} />
+                  <Route path="home" element={<Moved path="/" />} />
+                  <Route path="immersive" element={<Moved path="/" />} />
+                  <Route path="estate" element={<Estate />} />
+                  <Route path="legacy" element={<Legacy />} />
+                  <Route path="masterplan" element={<LandPlots />} />
+                  <Route path="collections" element={<Collections />} />
+                  <Route path="collections/land" element={<Moved path="/masterplan" />} />
+                  <Route path="collections/architectural-language" element={<Moved path="/legacy#architectural-language" />} />
+                  <Route path="architectural-language" element={<Moved path="/legacy#architectural-language" />} />
+                  <Route path="collections/:key" element={<CollectionDetail />} />
+                  <Route path="experiences" element={<Experiences />} />
+                  <Route path="lifestyles" element={<Lifestyles />} />
+                  <Route path="location" element={<Location />} />
+                  {isJournalLive() && (
+                    <>
+                      <Route path="journal" element={<Journal />} />
+                      <Route path="journal/:slug" element={<JournalArticle />} />
+                    </>
+                  )}
+                  <Route path="enquiry" element={<Enquiry />} />
+                  <Route path="enquire" element={<Enquiry />} />
+                  <Route path="studio" element={<CreativeStudio />} />
+                  <Route path="developments" element={<Moved path="/collections" />} />
+                  <Route path="partnered-developments" element={<Moved path="/collections" />} />
+                  {Object.entries(MOVED).map(([from, path]) => (
+                    <Route key={from} path={from} element={<Moved path={path} />} />
+                  ))}
+                  <Route path="residences/:key" element={<Moved path="/collections" />} />
+                  <Route path="privacy" element={<Privacy />} />
+                  <Route path="terms" element={<Terms />} />
+                  <Route path="design/*" element={<Moved path="/" />} />
+                  <Route path="*" element={<NotFound />} />
                 </Routes>
               </PageTransition>
-            </Suspense>
-          </ErrorBoundary>
-        </main>
-        <Footer />
-        <VisualEditFloatingBar />
-        <SiteEditorBridge />
-      </HeaderToneProvider>
+            </AnimatePresence>
+          </Suspense>
+        </ErrorBoundary>
+      </main>
+      <Footer />
+      <VisualEditFloatingBar />
+      <SiteEditorBridge />
+    </HeaderToneProvider>
   );
 }
 

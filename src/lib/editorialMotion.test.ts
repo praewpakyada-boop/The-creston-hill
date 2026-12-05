@@ -12,6 +12,7 @@ import {
   getImageRevealProps,
   getKineticWordProps,
   getLazyImageFadeConfig,
+  getRouteTransitionProps,
   getScrollFadeProps,
   getScrollStaggerContainerVariants,
   getScrollStaggerItemVariants,
@@ -168,4 +169,23 @@ test("getKineticWordProps delivers crisp staggered word reveals and honors reduc
   assert.equal(reduced.initial, false);
   assert.equal(reduced.transition.duration, 0);
 });
+
+test("getRouteTransitionProps coordinates fade-in and subtle slide exit with reduced-motion bypass", () => {
+  const normal = getRouteTransitionProps();
+  assert.deepEqual(normal.initial, { opacity: 0, y: 16 });
+  assert.equal(normal.animate.opacity, 1);
+  assert.equal(normal.animate.y, 0);
+  assert.equal(normal.animate.transition.duration, 0.44);
+  assert.deepEqual(normal.animate.transition.ease, EDITORIAL_EASE);
+  assert.equal(normal.exit.opacity, 0);
+  assert.equal(normal.exit.y, -12);
+  assert.equal(normal.exit.transition.duration, 0.26);
+  assert.deepEqual(normal.exit.transition.ease, KINETIC_EASE);
+
+  const reduced = getRouteTransitionProps({ reducedMotion: true });
+  assert.equal(reduced.initial, false);
+  assert.equal(reduced.animate.transition.duration, 0);
+  assert.equal(reduced.exit.transition.duration, 0);
+});
+
 

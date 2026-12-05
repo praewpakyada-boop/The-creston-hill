@@ -9,6 +9,7 @@ import {
   getHairlineRevealProps,
   getImageRevealProps,
   getKineticWordProps,
+  getRouteTransitionProps,
   getScrollFadeProps,
   getScrollStaggerContainerVariants,
   getScrollStaggerItemVariants,
@@ -542,19 +543,29 @@ export function ScrollProgressBar() {
 }
 
 /**
- * Crisp Awwwards-grade route entrance synchronized with the vertical curtain wipe.
+ * Quiet-luxury Framer Motion route transition supporting smooth enter & exit fade + subtle slide.
+ * Designed to sit directly inside <AnimatePresence mode="wait">; renders statically under reduced motion.
  */
 export function PageTransition({ routeKey, children }) {
   const reduce = useReducedMotion();
   if (reduce) {
-    return <>{children}</>;
+    return (
+      <div key={routeKey} data-route-transition="static">
+        {children}
+      </div>
+    );
   }
+
+  const transitionProps = getRouteTransitionProps({ reducedMotion: false });
+
   return (
     <m.div
       key={routeKey}
-      initial={{ opacity: 0, y: 18, scale: 0.992 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.54, ease: KINETIC_EASE }}
+      data-route-transition="animated"
+      initial={transitionProps.initial}
+      animate={transitionProps.animate}
+      exit={transitionProps.exit}
+      className="will-change-[opacity,transform]"
     >
       {children}
     </m.div>

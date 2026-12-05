@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
@@ -241,7 +241,7 @@ export default function HomeHero() {
       </h1>
 
       {/* Full-Frame Native 4K UHD Cinema Stage with Restrained Scroll Depth */}
-      <motion.div
+      <m.div
         className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
         style={reduce ? undefined : { y: mediaY, scale: mediaScale }}
       >
@@ -367,12 +367,12 @@ export default function HomeHero() {
             className="pointer-events-none absolute inset-0 h-full w-full object-cover !filter-none"
           />
         )}
-      </motion.div>
+      </m.div>
 
       <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
 
       {/* Centered Scroll-to-Explore Cue + Bottom-Right Video Controls */}
-      <motion.div
+      <m.div
         initial={reduce ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE, delay: 0.2 }}
@@ -397,7 +397,7 @@ export default function HomeHero() {
                 >
                   <RollingText>{isThai ? "สัมผัสประสบการณ์" : "SCROLL TO EXPLORE"}</RollingText>
                 </span>
-                <motion.span
+                <m.span
                   aria-hidden="true"
                   animate={reduce ? undefined : { y: [0, 6, 0], opacity: [0.55, 1, 0.55] }}
                   transition={
@@ -409,7 +409,7 @@ export default function HomeHero() {
                 >
                   <span className="block h-3.5 w-px bg-[#F7F2EA]/70 transition-colors duration-300 group-hover:bg-[#F7F2EA]" />
                   <ArrowDown className="-mt-1 h-3.5 w-3.5" strokeWidth={1.35} />
-                </motion.span>
+                </m.span>
               </a>
             </MagneticButton>
           </div>
@@ -447,7 +447,7 @@ export default function HomeHero() {
             )}
           </div>
         </div>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
+import { useCollectionsContent } from "@/hooks/useContent";
 import usePageMeta from "@/hooks/usePageMeta";
 import ResidenceCard from "@/components/ResidenceCard";
 import ChapterRail from "@/components/ChapterRail";
@@ -13,46 +14,35 @@ import {
   FullBleedPhotoHero,
 } from "@/components/restored/RestoredPrimitives";
 import { KINETIC_SPRING } from "@/lib/editorialMotion";
-import { RESIDENCES } from "@/data/estate";
-
-const COLLECTIONS_HERO_VIDEO = "/media/collections-hero.mp4";
-const COLLECTIONS_HERO_POSTER = "/media/collections-hero.jpg";
+import { RESIDENCES } from "@/data/contentStore";
 
 export default function Collections() {
   const { lang, t, to } = useLanguage();
   const reduce = useReducedMotion();
   const isThai = lang === "th";
   const r = t.residences;
+  const content = useCollectionsContent();
+  const archCard = content.architecturalLanguageCard;
   const [filter, setFilter] = useState("all");
 
-  usePageMeta(r.metaTitle, r.metaDesc, { image: COLLECTIONS_HERO_POSTER });
+  usePageMeta(r.metaTitle, r.metaDesc, { image: content.metaImage });
 
   const showArch = filter === "all" || filter === "arch";
 
-  const railChapters = isThai
-    ? [
-        { id: "collections-top", label: "คอลเลกชัน" },
-        { id: "collections-land-summary", label: "ที่ดินและสถาปัตยกรรม" },
-      ]
-    : [
-        { id: "collections-top", label: "Collections" },
-        { id: "collections-land-summary", label: "Land & Architecture" },
-      ];
-
   return (
     <div id="collections-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="collections-page">
-      <ChapterRail side="left" chapters={railChapters} />
+      <ChapterRail side="left" chapters={content.railChapters} />
       <FullBleedPhotoHero
-        slotId="collections.hero"
-        video={COLLECTIONS_HERO_VIDEO}
-        poster={COLLECTIONS_HERO_POSTER}
-        image={COLLECTIONS_HERO_POSTER}
+        slotId={content.heroMedia.slotId}
+        video={content.heroMedia.video}
+        poster={content.heroMedia.poster}
+        image={content.heroMedia.image}
         alt={r.hero.lines.join(" ")}
-        objectPosition="50% 50%"
+        objectPosition={content.heroMedia.objectPosition}
         eyebrow={r.hero.eyebrow}
         lines={r.hero.lines}
         bottomScrollCue={{
-          label: isThai ? "คอลเลกชัน" : "COLLECTIONS",
+          label: content.heroScrollCueLabel,
           href: "#collections-land-summary",
           testid: "collections-hero-land",
         }}
@@ -121,29 +111,25 @@ export default function Collections() {
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-2.5">
                     <span aria-hidden="true" className="block h-px w-5 bg-[#C4AD8A]" />
-                    <p className="eyebrow">{isThai ? "แนวทางการออกแบบ" : "UNIFIED GRAMMAR"}</p>
+                    <p className="eyebrow">{archCard.eyebrow}</p>
                   </div>
-                  <span className="font-display text-[22px] font-light text-[#C4AD8A]">02</span>
+                  <span className="font-display text-[22px] font-light text-[#C4AD8A]">{archCard.number}</span>
                 </div>
-                <h2 className="display-md mt-5 text-[#4A3B34]">
-                  {isThai ? "ภาษาสถาปัตยกรรม" : "Architectural Language"}
-                </h2>
+                <h2 className="display-md mt-5 text-[#4A3B34]">{archCard.title}</h2>
                 <span
                   aria-hidden="true"
                   className="mt-4 block h-px w-8 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-14"
                 />
                 <p className="mt-4 font-editorial-sans text-[14.5px] leading-[1.78] text-[#625D58]">
-                  {isThai
-                    ? "สำรวจวัสดุธรรมชาติ สัดส่วน และสี่หลักการสำคัญของสถาปัตยกรรม American Contemporary ณ เดอะ เครสตัน ฮิลล์"
-                    : "Explore the natural stone, warm timber, masonry and four guiding principles shaping every residence in the valley."}
+                  {archCard.description}
                 </p>
                 <div className="mt-auto pt-7">
                   <Link
-                    to={to("/legacy#architectural-language")}
+                    to={to(archCard.path)}
                     className="link-line inline-flex items-center gap-2"
-                    data-testid="collections-arch-lang-link"
+                    data-testid={archCard.testid}
                   >
-                    <span>{isThai ? "ชมภาษาสถาปัตยกรรม" : "EXPLORE ARCHITECTURAL LANGUAGE"}</span>
+                    <span>{archCard.ctaLabel}</span>
                     <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                   </Link>
                 </div>
@@ -180,7 +166,7 @@ export default function Collections() {
                     }`}
                   >
                     {active && !reduce && (
-                      <motion.span
+                      <m.span
                         layoutId="collections-filter-bg"
                         transition={KINETIC_SPRING}
                         aria-hidden="true"
@@ -209,12 +195,10 @@ export default function Collections() {
               }`}
               data-testid="collections-disclaimer"
             >
-              {isThai ? "ภูมิประเทศมาก่อน สถาปัตยกรรมตาม" : "Terrain first. Architecture follows."}
+              {content.closingStatement.headline}
             </p>
             <p className="mt-2 font-editorial-sans text-[14.5px] text-[#625D58]">
-              {isThai
-                ? "บ้านทุกหลังออกแบบภายใต้ธีมและแนวทางสถาปัตยกรรมเดียวกันของโครงการ"
-                : "Every residence is designed within the estate’s unified architectural theme."}
+              {content.closingStatement.subcopy}
             </p>
           </Reveal>
         </SectionReveal>

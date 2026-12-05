@@ -136,18 +136,27 @@ export default function ResidenceDetail() {
             </p>
 
             {residence.key !== "d" && <p className="mt-5 text-sm">{isThai ? "เปิดให้ชมภายนอก" : "Exterior viewing only."}</p>}
-            {residence.key === "d" && r.crestonIvPlotNote && (
+            {residence.key === "d" && (r.crestonIvInteriorViewing || r.crestonIvPlotNote) && (
               <div className="mt-7 border-l border-[#C4AD8A] pl-5 text-left" data-testid="creston-iv-viewing-note">
-                <p
-                  className={`font-editorial-sans text-[#625D58] ${
-                    isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
-                  }`}
-                >
-                  {r.crestonIvPlotNote.eyebrow}
-                </p>
-                <p className="mt-1.5 font-editorial-sans text-[14px] text-[#4A3B34]">
-                  {r.crestonIvPlotNote.headline} {r.crestonIvPlotNote.body}
-                </p>
+                {r.crestonIvPlotNote?.eyebrow && (
+                  <p
+                    className={`font-editorial-sans text-[#625D58] ${
+                      isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
+                    }`}
+                  >
+                    {r.crestonIvPlotNote.eyebrow}
+                  </p>
+                )}
+                {r.crestonIvInteriorViewing && (
+                  <p className="mt-1.5 font-editorial-sans text-[14px] font-medium text-[#4A3B34]">
+                    {r.crestonIvInteriorViewing}
+                  </p>
+                )}
+                {r.crestonIvPlotNote && (
+                  <p className="mt-1.5 font-editorial-sans text-[14px] text-[#4A3B34]">
+                    {r.crestonIvPlotNote.headline} {r.crestonIvPlotNote.body}
+                  </p>
+                )}
               </div>
             )}
           </Reveal>

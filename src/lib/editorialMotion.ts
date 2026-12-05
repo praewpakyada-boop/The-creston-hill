@@ -431,3 +431,53 @@ export function getKineticWordProps({
   };
 }
 
+export interface RouteTransitionOptions {
+  y?: number;
+  exitY?: number;
+  duration?: number;
+  exitDuration?: number;
+  reducedMotion?: boolean;
+}
+
+/**
+ * Quiet-luxury Framer Motion page route transition (smooth fade-in + subtle vertical slide).
+ * Coordinates cleanly with AnimatePresence mode="wait" and renders immediately without motion
+ * when prefers-reduced-motion is enabled.
+ */
+export function getRouteTransitionProps({
+  y = 16,
+  exitY = -12,
+  duration = 0.44,
+  exitDuration = 0.26,
+  reducedMotion = false,
+}: RouteTransitionOptions = {}) {
+  if (reducedMotion) {
+    return {
+      initial: false as const,
+      animate: { opacity: 1, y: 0, transition: { duration: 0 } },
+      exit: { opacity: 1, y: 0, transition: { duration: 0 } },
+    };
+  }
+
+  return {
+    initial: { opacity: 0, y },
+    animate: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration,
+        ease: EDITORIAL_EASE,
+      },
+    },
+    exit: {
+      opacity: 0,
+      y: exitY,
+      transition: {
+        duration: exitDuration,
+        ease: KINETIC_EASE,
+      },
+    },
+  };
+}
+
+
