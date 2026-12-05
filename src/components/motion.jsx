@@ -1,18 +1,26 @@
-import { useRef } from "react";
+import { forwardRef, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import {
   EDITORIAL_EASE,
   EDITORIAL_VIEWPORT,
   IMMERSIVE_TOKENS,
+  KINETIC_EASE,
   getContentRevealProps,
+  getHairlineRevealProps,
   getImageRevealProps,
+  getKineticWordProps,
+  getScrollFadeProps,
+  getScrollStaggerContainerVariants,
+  getScrollStaggerItemVariants,
+  getSectionRevealProps,
+  getTextRevealProps,
 } from "@/lib/editorialMotion";
 import { useStaggerEntrance } from "@/hooks/useStaggerEntrance";
 
 export const EASE = EDITORIAL_EASE;
 
 /**
- * Editorial typography & content reveal (R07: 700ms, 22px -> 0, cubic-bezier(0.22, 1, 0.36, 1)).
+ * Editorial typography & content reveal (R07: 1,050ms, 14px -> 0, expo-out ease).
  * Renders statically when prefers-reduced-motion is enabled.
  */
 export function Reveal({
@@ -53,9 +61,258 @@ export function Reveal({
 }
 
 /**
+ * Smooth, quiet-luxury scroll-triggered fade-in for full content sections.
+ * Uses amount: "some" viewport detection so tall editorial bands never stall on mobile,
+ * and renders as a plain static element when prefers-reduced-motion is enabled.
+ */
+export const SectionReveal = forwardRef(function SectionReveal(
+  {
+    children,
+    delay = 0,
+    y = 14,
+    duration = 0.92,
+    className = "",
+    as = "section",
+    ...rest
+  },
+  ref,
+) {
+  const reduce = useReducedMotion();
+  if (reduce) {
+    const Static = as;
+    return (
+      <Static ref={ref} className={className} data-motion-reveal="static" {...rest}>
+        {children}
+      </Static>
+    );
+  }
+
+  const Tag = motion[as] || motion.section;
+  const motionProps = getSectionRevealProps({ delay, y, duration, reducedMotion: false });
+
+  return (
+    <Tag
+      ref={ref}
+      className={className}
+      data-motion-reveal="section"
+      initial={motionProps.initial}
+      whileInView={motionProps.whileInView}
+      viewport={motionProps.viewport}
+      transition={motionProps.transition}
+      {...rest}
+    >
+      {children}
+    </Tag>
+  );
+});
+
+/**
+ * Quiet-luxury Framer Motion scroll-triggered reveal for editorial text blocks
+ * (headings, paragraphs, quotes, and reading columns).
+ * Uses a restrained 14px vertical settle and soft opacity fade; strictly static under reduced motion.
+ */
+export function TextReveal({
+  children,
+  delay = 0,
+  y = 14,
+  duration = 0.88,
+  className = "",
+  as = "div",
+  ...rest
+}) {
+  const reduce = useReducedMotion();
+  if (reduce) {
+    const Static = as;
+    return (
+      <Static className={className} data-motion-reveal="static" {...rest}>
+        {children}
+      </Static>
+    );
+  }
+
+  const Tag = motion[as] || motion.div;
+  const motionProps = getTextRevealProps({ delay, y, duration, reducedMotion: false });
+
+  return (
+    <Tag
+      className={className}
+      data-motion-reveal="text"
+      initial={motionProps.initial}
+      whileInView={motionProps.whileInView}
+      viewport={motionProps.viewport}
+      transition={motionProps.transition}
+      {...rest}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+/**
+ * Architectural hairline rule drawing softly left-to-right on scroll arrival.
+ * Renders as a static rule when prefers-reduced-motion is enabled.
+ */
+export function HairlineReveal({
+  delay = 0,
+  duration = 0.95,
+  className = "h-px w-full bg-[#D8D0C5]",
+  ...rest
+}) {
+  const reduce = useReducedMotion();
+  if (reduce) {
+    return <div aria-hidden="true" className={className} data-motion-reveal="static" {...rest} />;
+  }
+
+  const motionProps = getHairlineRevealProps({ delay, duration, reducedMotion: false });
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      className={`origin-left ${className}`}
+      data-motion-reveal="hairline"
+      initial={motionProps.initial}
+      whileInView={motionProps.whileInView}
+      viewport={motionProps.viewport}
+      transition={motionProps.transition}
+      {...rest}
+    />
+  );
+}
+
+/**
+ * Lightweight subtle Framer Motion scroll-fade wrapper for editorial copy, headings, and captions.
+ * Strictly static at full opacity when prefers-reduced-motion is enabled.
+ */
+export function ScrollFade({
+  children,
+  delay = 0,
+  y = 12,
+  duration = 0.85,
+  className = "",
+  as = "div",
+  ...rest
+}) {
+  const reduce = useReducedMotion();
+  if (reduce) {
+    const Static = as;
+    return (
+      <Static className={className} data-motion-reveal="static" {...rest}>
+        {children}
+      </Static>
+    );
+  }
+
+  const Tag = motion[as] || motion.div;
+  const motionProps = getScrollFadeProps({ delay, y, duration, reducedMotion: false });
+
+  return (
+    <Tag
+      className={className}
+      data-motion-reveal="content"
+      initial={motionProps.initial}
+      whileInView={motionProps.whileInView}
+      viewport={motionProps.viewport}
+      transition={motionProps.transition}
+      {...rest}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+/**
+ * Framer Motion scroll-triggered staggered group container.
+ * Coordinates gentle entrance choreography across child ScrollStaggerItem blocks,
+ * and short-circuits cleanly to a static element under prefers-reduced-motion.
+ */
+export function ScrollStagger({
+  children,
+  stagger = IMMERSIVE_TOKENS.staggerStep,
+  delayChildren = 0.04,
+  className = "",
+  as = "div",
+  ...rest
+}) {
+  const reduce = useReducedMotion();
+  if (reduce) {
+    const Static = as;
+    return (
+      <Static className={className} data-motion-reveal="static" {...rest}>
+        {children}
+      </Static>
+    );
+  }
+
+  const Tag = motion[as] || motion.div;
+  const variants = getScrollStaggerContainerVariants({
+    stagger,
+    delayChildren,
+    reducedMotion: false,
+  });
+
+  return (
+    <Tag
+      className={className}
+      data-motion-reveal="stagger"
+      variants={variants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={EDITORIAL_VIEWPORT}
+      {...rest}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+/**
+ * Child item inside a ScrollStagger container for text blocks or architectural photographs.
+ */
+export function ScrollStaggerItem({
+  children,
+  kind = "text",
+  y,
+  scale,
+  duration,
+  className = "",
+  as = "div",
+  ...rest
+}) {
+  const reduce = useReducedMotion();
+  if (reduce) {
+    const Static = as;
+    return (
+      <Static className={className} data-motion-reveal="static" {...rest}>
+        {children}
+      </Static>
+    );
+  }
+
+  const Tag = motion[as] || motion.div;
+  const variants = getScrollStaggerItemVariants({
+    kind,
+    y,
+    scale,
+    duration,
+    reducedMotion: false,
+  });
+
+  return (
+    <Tag
+      className={className}
+      data-motion-reveal={kind === "image" ? "image" : "content"}
+      variants={variants}
+      {...rest}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+/**
  * Architectural photography curtain reveal (Bvlgari Residences–inspired):
- * Unmasks the frame smoothly from bottom-to-top via clip-path while the interior
- * photograph slowly settles from subtle overscale into stillness.
+ * Synchronizes the soft veil unmask and gentle overscale settle under a single
+ * Framer Motion whileInView trigger, and renders statically under prefers-reduced-motion.
  */
 export function ImageReveal({
   children,
@@ -64,6 +321,7 @@ export function ImageReveal({
   scale = IMMERSIVE_TOKENS.hoverScale,
   duration = IMMERSIVE_TOKENS.imageRevealDuration,
   priority = false,
+  glaze = false,
   className = "",
   as = "div",
   ...rest
@@ -79,6 +337,7 @@ export function ImageReveal({
   }
 
   const Tag = motion[as] || motion.div;
+  const isFigure = as === "figure";
   const motionProps = getImageRevealProps({
     delay,
     y,
@@ -88,34 +347,51 @@ export function ImageReveal({
     reducedMotion: false,
   });
 
+  const frameVariants = {
+    hidden: isFigure ? { opacity: 0, y } : motionProps.initial,
+    visible: {
+      opacity: 1,
+      y: 0,
+      ...(isFigure ? {} : { scale: 1, clipPath: "inset(0% 0% 0% 0%)" }),
+      transition: motionProps.transition,
+    },
+  };
+
+  const innerVariants = {
+    hidden: { scale: isFigure ? 1 : scale },
+    visible: {
+      scale: 1,
+      transition: { duration, ease: EDITORIAL_EASE, delay },
+    },
+  };
+
   return (
     <Tag
-      className={`relative overflow-hidden ${className}`}
+      className={`relative ${isFigure ? "" : "overflow-hidden"} ${className}`.trim()}
       data-motion-reveal="image"
-      initial={motionProps.initial}
-      whileInView={motionProps.whileInView}
+      variants={frameVariants}
+      initial="hidden"
+      whileInView="visible"
       viewport={motionProps.viewport}
-      transition={motionProps.transition}
       {...rest}
     >
-      <motion.div
-        className="relative h-full w-full will-change-transform"
-        initial={{ scale }}
-        whileInView={{ scale: 1 }}
-        viewport={EDITORIAL_VIEWPORT}
-        transition={{ duration, ease: EDITORIAL_EASE, delay }}
-      >
-        {children}
-        {/* Subtle unified Khao Yai golden-hour 3D architectural render light glaze */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(155deg, rgba(255,246,230,0.08) 0%, rgba(255,246,230,0) 44%, rgba(42,32,26,0.11) 100%)",
-          }}
-        />
-      </motion.div>
+      {isFigure ? (
+        children
+      ) : (
+        <motion.div className="relative h-full w-full" variants={innerVariants}>
+          {children}
+          {glaze && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(155deg, rgba(255,246,230,0.08) 0%, rgba(255,246,230,0) 44%, rgba(42,32,26,0.11) 100%)",
+              }}
+            />
+          )}
+        </motion.div>
+      )}
     </Tag>
   );
 }
@@ -158,14 +434,98 @@ export function Lines({ lines, delay = 0.12, inView = false, className = "" }) {
 }
 
 /**
- * Whisper-thin Champagne Stone scroll-progress hairline pinned along the very top edge.
+ * Awwwards SOTD vertical rolling hover label.
+ * Place inside any parent with className="group" (or className="group/cta" with scope="cta"):
+ * on hover, the label slides smoothly out upward while an identical crisp copy glides into view.
+ */
+export function RollingText({ children, className = "", scope = "group" }) {
+  const reduce = useReducedMotion();
+  if (reduce) {
+    return <span className={`inline-block ${className}`}>{children}</span>;
+  }
+
+  const hoverTransform =
+    scope === "cta" ? "group-hover/cta:-translate-y-full" : "group-hover:-translate-y-full";
+
+  return (
+    <span className={`relative inline-block overflow-hidden align-baseline leading-[1.2] ${className}`}>
+      <span className={`block transition-transform duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${hoverTransform}`}>
+        {children}
+      </span>
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-full block transition-transform duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${hoverTransform}`}
+      >
+        {children}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Awwwards-inspired masked kinetic word-by-word rise for editorial display quotes and statements.
+ * Respects Thai typography (gliding cleanly as a single masked line when Thai script is detected)
+ * and renders immediately and statically under prefers-reduced-motion.
+ */
+export function MaskedWordReveal({ text, delay = 0, step = 0.036, className = "" }) {
+  const reduce = useReducedMotion();
+  if (reduce || !text) {
+    return <span className={className}>{text}</span>;
+  }
+
+  const hasThai = /[\u0E00-\u0E7F]/.test(text);
+  if (hasThai) {
+    const props = getKineticWordProps({ index: 0, delay, duration: 0.72, reducedMotion: false });
+    return (
+      <span className={`inline-block overflow-hidden align-bottom pt-[0.14em] -mt-[0.14em] pb-[0.12em] ${className}`}>
+        <motion.span
+          className="inline-block origin-bottom-left"
+          initial={props.initial}
+          whileInView={props.whileInView}
+          viewport={props.viewport}
+          transition={props.transition}
+        >
+          {text}
+        </motion.span>
+      </span>
+    );
+  }
+
+  const words = text.split(/\s+/).filter(Boolean);
+  return (
+    <span className={className}>
+      {words.map((word, idx) => {
+        const props = getKineticWordProps({ index: idx, delay, step, reducedMotion: false });
+        return (
+          <span
+            key={`${word}-${idx}`}
+            className="inline-block overflow-hidden align-bottom pt-[0.14em] -mt-[0.14em] pb-[0.1em] mr-[0.26em] last:mr-0"
+          >
+            <motion.span
+              className="inline-block origin-bottom-left will-change-transform"
+              initial={props.initial}
+              whileInView={props.whileInView}
+              viewport={props.viewport}
+              transition={props.transition}
+            >
+              {word}
+            </motion.span>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+/**
+ * Whisper-thin luminous Champagne Stone scroll-progress hairline pinned along the very top edge.
  */
 export function ScrollProgressBar() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 28,
+    stiffness: 180,
+    damping: 30,
     restDelta: 0.001,
   });
 
@@ -175,14 +535,14 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       data-testid="scroll-progress-bar"
-      className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[1.5px] origin-left bg-[#C4AD8A]/85"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-gradient-to-r from-[#C4AD8A] via-[#DFCCA9] to-[#C4AD8A]"
       style={{ scaleX }}
     />
   );
 }
 
 /**
- * Lightweight route transition (R07: 480ms, transform + opacity only).
+ * Crisp Awwwards-grade route entrance synchronized with the vertical curtain wipe.
  */
 export function PageTransition({ routeKey, children }) {
   const reduce = useReducedMotion();
@@ -192,9 +552,9 @@ export function PageTransition({ routeKey, children }) {
   return (
     <motion.div
       key={routeKey}
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: IMMERSIVE_TOKENS.pageTransitionDuration, ease: EDITORIAL_EASE }}
+      initial={{ opacity: 0, y: 18, scale: 0.992 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.54, ease: KINETIC_EASE }}
     >
       {children}
     </motion.div>

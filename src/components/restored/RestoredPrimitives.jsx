@@ -1,12 +1,12 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import Img from "@/components/Img";
-import { Lines } from "@/components/motion";
+import { Lines, RollingText } from "@/components/motion";
 import { EDITORIAL_EASE, EDITORIAL_VIEWPORT } from "@/lib/editorialMotion";
 
 /**
@@ -17,6 +17,10 @@ export function DescriptorStrip({ items = null, className = "" }) {
   const { lang } = useLanguage();
   const reduce = useReducedMotion();
   const isThai = lang === "th";
+  const { scrollY } = useScroll();
+  const scrollVelocity = useVelocity(scrollY);
+  const rawShift = useTransform(scrollVelocity, [-2400, 2400], [22, -22]);
+  const velocityShift = useSpring(rawShift, { stiffness: 180, damping: 28, mass: 0.4 });
   const labels =
     items ||
     (isThai
@@ -84,16 +88,18 @@ export function DescriptorStrip({ items = null, className = "" }) {
               "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
           }}
         >
-          <div className="estate-marquee-track hover:[animation-play-state:paused]">
-            <div className="flex shrink-0 items-center">
-              {renderGroup("a1", false)}
-              {renderGroup("a2", true)}
+          <motion.div style={{ x: velocityShift }} className="will-change-transform">
+            <div className="estate-marquee-track hover:[animation-play-state:paused]">
+              <div className="flex shrink-0 items-center">
+                {renderGroup("a1", false)}
+                {renderGroup("a2", true)}
+              </div>
+              <div className="flex shrink-0 items-center" aria-hidden="true">
+                {renderGroup("b1", true)}
+                {renderGroup("b2", true)}
+              </div>
             </div>
-            <div className="flex shrink-0 items-center" aria-hidden="true">
-              {renderGroup("b1", true)}
-              {renderGroup("b2", true)}
-            </div>
-          </div>
+          </motion.div>
         </div>
       )}
     </div>
@@ -427,13 +433,13 @@ export function FullBleedPhotoHero({
           className="group absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 text-[#F7F2EA]/90 transition-colors hover:text-[#F7F2EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F7F2EA] focus-visible:outline-offset-4 md:bottom-8"
           style={{ textShadow: "0 1px 12px rgba(0,0,0,0.45)" }}
         >
-          <span
+          <RollingText
             className={`font-editorial-sans ${
               isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.26em]"
             }`}
           >
             {bottomScrollCue.label}
-          </span>
+          </RollingText>
           <motion.svg
             width="16"
             height="24"

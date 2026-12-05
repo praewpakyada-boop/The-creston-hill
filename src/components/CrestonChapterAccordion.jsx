@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import Img from "@/components/Img";
+import { RollingText } from "@/components/motion";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
-import { EDITORIAL_EASE } from "@/lib/editorialMotion";
+import { EDITORIAL_EASE, KINETIC_EASE } from "@/lib/editorialMotion";
 import { RESIDENCES, coverOf } from "@/data/estate";
 
 const ROMAN_NUMERALS = ["I", "II", "III", "IV"];
@@ -122,12 +123,12 @@ export default function CrestonChapterAccordion() {
                   <Link
                     to={to(`/collections/${res.slug}`)}
                     onClick={(e) => e.stopPropagation()}
-                    className={`shrink-0 border border-[#F7F2EA]/65 bg-[#4A3B34]/45 px-6 py-3 font-editorial-sans text-[11px] font-medium text-[#F7F2EA] backdrop-blur-xs transition-colors duration-300 hover:border-[#F7F2EA] hover:bg-[#F7F2EA] hover:text-[#4A3B34] ${
+                    className={`group/cta shrink-0 border border-[#F7F2EA]/65 bg-[#4A3B34]/45 px-6 py-3 font-editorial-sans text-[11px] font-medium text-[#F7F2EA] backdrop-blur-xs transition-colors duration-300 hover:border-[#F7F2EA] hover:bg-[#F7F2EA] hover:text-[#4A3B34] ${
                       isThai ? "text-[13px] tracking-normal" : "uppercase tracking-[0.2em]"
                     }`}
                     data-testid={`home-reference-${res.slug}`}
                   >
-                    {info.viewCta}
+                    <RollingText scope="cta">{info.viewCta}</RollingText>
                   </Link>
                 </motion.div>
               </div>
@@ -206,32 +207,43 @@ export default function CrestonChapterAccordion() {
                   {res.area} m²
                 </span>
               </button>
-              {isOpen && (
-                <div className="px-5 pb-6">
-                  {cardImgSrc && (
-                    <div className="aspect-[4/3] w-full overflow-hidden bg-[#D8D0C5]">
-                      <Img
-                        src={cardImgSrc}
-                        alt={cardMedia.alt || `${info.type} — ${t.residence.completedCaption}`}
-                        sizes="100vw"
-                        style={buildCropStyle(cardMedia)}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  )}
-                  {(info.tagline || info.summary) && (
-                    <p className="mt-4 font-editorial-sans text-[14px] leading-[1.72] text-[#625D58]">
-                      {info.tagline || info.summary}
-                    </p>
-                  )}
-                  <Link
-                    to={to(`/collections/${res.slug}`)}
-                    className="link-line mt-4 inline-flex"
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    key={`mobile-panel-${res.key}`}
+                    initial={reduce ? false : { height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                    transition={{ duration: reduce ? 0 : 0.42, ease: KINETIC_EASE }}
+                    className="overflow-hidden"
                   >
-                    {info.viewCta}
-                  </Link>
-                </div>
-              )}
+                    <div className="px-5 pb-6">
+                      {cardImgSrc && (
+                        <div className="aspect-[4/3] w-full overflow-hidden bg-[#D8D0C5]">
+                          <Img
+                            src={cardImgSrc}
+                            alt={cardMedia.alt || `${info.type} — ${t.residence.completedCaption}`}
+                            sizes="100vw"
+                            style={buildCropStyle(cardMedia)}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      )}
+                      {(info.tagline || info.summary) && (
+                        <p className="mt-4 font-editorial-sans text-[14px] leading-[1.72] text-[#625D58]">
+                          {info.tagline || info.summary}
+                        </p>
+                      )}
+                      <Link
+                        to={to(`/collections/${res.slug}`)}
+                        className="link-line mt-4 inline-flex"
+                      >
+                        {info.viewCta}
+                      </Link>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           );
         })}

@@ -5,13 +5,18 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
+import MagneticButton from "@/components/MagneticButton";
+import { RollingText } from "@/components/motion";
 import { EDITORIAL_EASE } from "@/lib/editorialMotion";
 
-const HERO_POSTER = "/media/hero-valley.jpg?v=6";
-const HERO_VIDEO_MP4 = "/media/legacy-valley.mp4";
-const LOOP_CROSSFADE_THRESHOLD_SECONDS = 0.6;
-const FADE_IN_MS = 400;
-const FADE_OUT_MS = 600;
+const HERO_INTRO_VIDEO = "/media/home-hero-intro-6s.mp4";
+const HERO_LOOP_VIDEO = "/media/home-hero-loop-4k.mp4";
+const HERO_INTRO_POSTER = "/media/home-hero-intro-poster.jpg";
+const HERO_VALLEY_POSTER = "/media/home-hero-valley-poster.jpg";
+
+const INTRO_HANDOFF_LEAD_SECONDS = 0.45;
+const CROSSFADE_MS = 500;
+const POSTER_FADE_MS = 450;
 
 function detectShouldUseVideo() {
   if (typeof window === "undefined") return false;
@@ -33,20 +38,29 @@ export default function HomeHero() {
 
   const heroMedia = resolveSlot("home.hero.media", lang, {
     kind: "video",
-    src: HERO_VIDEO_MP4,
-    poster: HERO_POSTER,
-    objectPosition: "50% 42%",
+    src: HERO_LOOP_VIDEO,
+    poster: HERO_VALLEY_POSTER,
+    objectPosition: "50% 50%",
   });
   const hasHeroMedia = !heroMedia.empty && Boolean(heroMedia.src);
   const heroIsVideo = hasHeroMedia && heroMedia.kind === "video";
-  const heroPosterSrc = heroIsVideo ? (heroMedia.poster || HERO_POSTER) : heroMedia.src;
-  const heroMediaStyle = buildCropStyle(heroMedia);
+  const isDefaultTwoStageSequence = heroIsVideo && heroMedia.src === HERO_LOOP_VIDEO;
+  const heroPosterSrc = heroIsVideo
+    ? isDefaultTwoStageSequence
+      ? HERO_VALLEY_POSTER
+      : heroMedia.poster || HERO_VALLEY_POSTER
+    : heroMedia.src;
+  const heroMediaStyle = buildCropStyle({
+    ...heroMedia,
+    objectPosition: heroMedia.objectPosition || "50% 50%",
+  });
   const effectivePlaybackRate = typeof heroMedia.playbackRate === "number" ? heroMedia.playbackRate : 1;
 
   const heroRef = useRef(null);
-  const videoRef = useRef(null);
-  const loopingRef = useRef(false);
-  const loopTimerRef = useRef(null);
+  const introVideoRef = useRef(null);
+  const loopVideoRef = useRef(null);
+  const handoffTriggeredRef = useRef(false);
+  const handoffCleanupTimerRef = useRef(null);
   const reduce = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
@@ -54,7 +68,7 @@ export default function HomeHero() {
     offset: ["start start", "end start"],
   });
   const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "4%"]);
-  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
+  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.03]);
   const barY = useTransform(scrollYProgress, [0, 0.7], [0, -18]);
   const barOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0.15]);
 
@@ -62,12 +76,21 @@ export default function HomeHero() {
   const [videoFailed, setVideoFailed] = useState(false);
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(true);
+  const [stage, setStage] = useState(() => (isDefaultTwoStageSequence ? "intro" : "loop"));
+  const [introActive, setIntroActive] = useState(() => isDefaultTwoStageSequence);
   const [posterOpaque, setPosterOpaque] = useState(true);
-  const [posterDurationMs, setPosterDurationMs] = useState(FADE_OUT_MS);
 
   useEffect(() => {
     setVideoFailed(false);
-  }, [heroMedia.src]);
+    handoffTriggeredRef.current = false;
+    if (handoffCleanupTimerRef.current) {
+      window.clearTimeout(handoffCleanupTimerRef.current);
+      handoffCleanupTimerRef.current = null;
+    }
+    setStage(isDefaultTwoStageSequence ? "intro" : "loop");
+    setIntroActive(isDefaultTwoStageSequence);
+    setPosterOpaque(true);
+  }, [heroMedia.src, isDefaultTwoStageSequence]);
 
   useEffect(() => {
     const update = () => {
@@ -82,73 +105,74 @@ export default function HomeHero() {
     return () => {
       window.removeEventListener("resize", update);
       if (mq && mq.removeEventListener) mq.removeEventListener("change", update);
-      if (loopTimerRef.current) window.clearTimeout(loopTimerRef.current);
+      if (handoffCleanupTimerRef.current) window.clearTimeout(handoffCleanupTimerRef.current);
     };
   }, []);
 
-  const triggerSeamlessRestart = useCallback(() => {
-    const video = videoRef.current;
-    if (!video || loopingRef.current) return;
-    loopingRef.current = true;
-    setPosterDurationMs(FADE_IN_MS);
-    setPosterOpaque(true);
-    if (loopTimerRef.current) window.clearTimeout(loopTimerRef.current);
-    loopTimerRef.current = window.setTimeout(() => {
-      const el = videoRef.current;
-      if (!el) {
-        loopingRef.current = false;
-        return;
-      }
+  const transitionToLoop = useCallback(() => {
+    if (handoffTriggeredRef.current) return;
+    handoffTriggeredRef.current = true;
+    const loopEl = loopVideoRef.current;
+    if (loopEl) {
       try {
-        el.currentTime = 0;
+        if (loopEl.currentTime > 0.25) loopEl.currentTime = 0;
       } catch {
-        // Ignore seek errors while resetting metadata.
+        // Ignore seek errors before metadata is ready.
       }
-      el.playbackRate = effectivePlaybackRate;
-      const playResult = el.play();
-      const finishFadeOut = () => {
-        setPosterDurationMs(FADE_OUT_MS);
-        setPosterOpaque(false);
-        loopingRef.current = false;
-      };
-      if (playResult && typeof playResult.then === "function") {
-        playResult.then(finishFadeOut).catch(() => { loopingRef.current = false; setPaused(true); setPosterOpaque(true); });
-      } else {
-        finishFadeOut();
+      loopEl.defaultMuted = true;
+      loopEl.muted = muted;
+      loopEl.playbackRate = effectivePlaybackRate;
+      const playPromise = loopEl.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            setPaused(false);
+            setPosterOpaque(false);
+          })
+          .catch(() => {
+            setPaused(true);
+          });
       }
-    }, FADE_IN_MS);
-  }, [effectivePlaybackRate]);
+    }
+    setStage("loop");
+    if (handoffCleanupTimerRef.current) window.clearTimeout(handoffCleanupTimerRef.current);
+    handoffCleanupTimerRef.current = window.setTimeout(() => {
+      const introEl = introVideoRef.current;
+      if (introEl && !introEl.paused) {
+        introEl.pause();
+      }
+      setIntroActive(false);
+    }, CROSSFADE_MS + 100);
+  }, [effectivePlaybackRate, muted]);
 
-  const handleTimeUpdate = useCallback(() => {
-    const video = videoRef.current;
-    if (!video || paused || loopingRef.current) return;
+  const handleIntroTimeUpdate = useCallback(() => {
+    const introEl = introVideoRef.current;
+    if (!introEl || paused || handoffTriggeredRef.current) return;
     if (
-      Number.isFinite(video.duration) &&
-      video.duration > 1 &&
-      video.currentTime > video.duration - LOOP_CROSSFADE_THRESHOLD_SECONDS
+      Number.isFinite(introEl.duration) &&
+      introEl.duration > 1 &&
+      introEl.currentTime >= introEl.duration - INTRO_HANDOFF_LEAD_SECONDS
     ) {
-      triggerSeamlessRestart();
+      transitionToLoop();
     }
-  }, [paused, triggerSeamlessRestart]);
+  }, [paused, transitionToLoop]);
 
-  const handleVideoReady = useCallback(() => {
-    if (!loopingRef.current) {
-      setPosterDurationMs(FADE_OUT_MS);
-      setPosterOpaque(false);
-    }
+  const handleActiveVideoReady = useCallback(() => {
+    setPosterOpaque(false);
   }, []);
 
+  // Kick off initial video playback (6s intro first for default sequence, or custom video directly)
   useEffect(() => {
     if (!allowVideo || !heroIsVideo || videoFailed) return;
-    const el = videoRef.current;
-    if (!el) return;
-    el.defaultMuted = true;
-    el.muted = muted;
-    el.playbackRate = effectivePlaybackRate;
-    if (el.readyState >= 2) {
-      handleVideoReady();
+    const activeEl = isDefaultTwoStageSequence && stage === "intro" ? introVideoRef.current : loopVideoRef.current;
+    if (!activeEl) return;
+    activeEl.defaultMuted = true;
+    activeEl.muted = muted;
+    activeEl.playbackRate = effectivePlaybackRate;
+    if (activeEl.readyState >= 2) {
+      setPosterOpaque(false);
     }
-    const playPromise = el.play();
+    const playPromise = activeEl.play();
     if (playPromise && typeof playPromise.then === "function") {
       playPromise
         .then(() => {
@@ -160,78 +184,142 @@ export default function HomeHero() {
         });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allowVideo, heroIsVideo, videoFailed, heroMedia.src, effectivePlaybackRate, handleVideoReady]);
+  }, [allowVideo, heroIsVideo, videoFailed, heroMedia.src, isDefaultTwoStageSequence, effectivePlaybackRate]);
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.playbackRate = effectivePlaybackRate;
-    }
+    if (introVideoRef.current) introVideoRef.current.playbackRate = effectivePlaybackRate;
+    if (loopVideoRef.current) loopVideoRef.current.playbackRate = effectivePlaybackRate;
   }, [effectivePlaybackRate]);
 
+  const getActiveVideo = useCallback(() => {
+    if (isDefaultTwoStageSequence && stage === "intro" && introVideoRef.current) {
+      return introVideoRef.current;
+    }
+    return loopVideoRef.current;
+  }, [isDefaultTwoStageSequence, stage]);
+
   const togglePlayback = useCallback(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play().then(() => setPaused(false)).catch(() => {});
+    const activeEl = getActiveVideo();
+    if (!activeEl) return;
+    if (activeEl.paused) {
+      activeEl.play().then(() => setPaused(false)).catch(() => {});
     } else {
-      if (loopTimerRef.current) window.clearTimeout(loopTimerRef.current);
-      loopingRef.current = false;
-      video.pause();
+      activeEl.pause();
       setPaused(true);
     }
-  }, []);
+  }, [getActiveVideo]);
 
   const toggleMute = useCallback(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const nextMuted = !video.muted;
-    video.muted = nextMuted;
-    if (!nextMuted) {
-      video.volume = 1;
-      if (video.paused) {
-        video.play().then(() => setPaused(false)).catch(() => {});
-      }
+    const nextMuted = !muted;
+    [introVideoRef.current, loopVideoRef.current].forEach((el) => {
+      if (!el) return;
+      el.muted = nextMuted;
+      if (!nextMuted) el.volume = 1;
+    });
+    const activeEl = getActiveVideo();
+    if (!nextMuted && activeEl && activeEl.paused) {
+      activeEl.play().then(() => setPaused(false)).catch(() => {});
     }
-    setMuted(video.muted);
-  }, []);
+    setMuted(nextMuted);
+  }, [getActiveVideo, muted]);
+
+  const activePoster =
+    allowVideo && isDefaultTwoStageSequence && stage === "intro" ? HERO_INTRO_POSTER : heroPosterSrc;
 
   return (
     <section
       ref={heroRef}
-      className="relative h-[100svh] w-full overflow-hidden bg-[#4A3B34] lg:h-screen"
+      className="relative h-[100svh] w-full overflow-hidden bg-[#2E2520] lg:h-screen"
       data-testid="home-hero"
       data-media-slot="home.hero.media"
+      data-hero-stage={stage}
     >
       <h1 className="sr-only">
         {isThai
           ? "เดอะ เครสตัน ฮิลล์ เขาใหญ่ — ที่ดินส่วนบุคคลและสถาปัตยกรรม American Contemporary"
           : "The Creston Hill, Khao Yai — Private Valley Land & American Contemporary Architecture"}
       </h1>
-      {/* Full-Frame Valley Film with Restrained 4% Cinematic Scroll Depth */}
+
+      {/* Full-Frame Native 4K UHD Cinema Stage with Restrained Scroll Depth */}
       <motion.div
         className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
         style={reduce ? undefined : { y: mediaY, scale: mediaScale }}
       >
+        {/* Stage 2 (Pre-buffered Underneath): Continuous 4K UHD Valley Film Loop */}
         {allowVideo && heroIsVideo && !videoFailed && (
           <video
-            key={heroMedia.src}
-            ref={videoRef}
+            key={`loop-${heroMedia.src}`}
+            ref={loopVideoRef}
             src={heroMedia.src}
+            autoPlay={!isDefaultTwoStageSequence}
+            loop
+            muted={muted}
+            playsInline
+            preload="auto"
+            poster={HERO_VALLEY_POSTER}
+            width={3840}
+            height={2160}
+            onLoadedMetadata={(e) => {
+              e.currentTarget.playbackRate = effectivePlaybackRate;
+            }}
+            onLoadedData={() => {
+              if (stage === "loop") handleActiveVideoReady();
+            }}
+            onCanPlay={(e) => {
+              if (stage === "loop") {
+                handleActiveVideoReady();
+                const el = e.currentTarget;
+                if (!paused && el.paused) {
+                  el.muted = muted;
+                  el.play().then(() => setPaused(false)).catch(() => {});
+                }
+              }
+            }}
+            onPlaying={(e) => {
+              e.currentTarget.playbackRate = effectivePlaybackRate;
+              if (stage === "loop") {
+                setPaused(false);
+                handleActiveVideoReady();
+              }
+            }}
+            onError={() => {
+              setVideoFailed(true);
+              setPosterOpaque(true);
+            }}
+            aria-hidden="true"
+            data-testid="hero-ambient-video"
+            style={{
+              ...heroMediaStyle,
+              opacity: stage === "loop" ? 1 : 0,
+              transitionProperty: "opacity",
+              transitionDuration: `${CROSSFADE_MS}ms`,
+              transitionTimingFunction: "ease-in-out",
+            }}
+            className="absolute inset-0 h-full w-full object-cover !filter-none"
+          />
+        )}
+
+        {/* Stage 1 (Top Layer): 6-Second Opening Signature Intro Film */}
+        {allowVideo && isDefaultTwoStageSequence && introActive && !videoFailed && (
+          <video
+            key="intro-6s"
+            ref={introVideoRef}
+            src={HERO_INTRO_VIDEO}
             autoPlay
             muted={muted}
             playsInline
             preload="auto"
-            poster={heroPosterSrc}
-            width={1280}
-            height={720}
+            poster={HERO_INTRO_POSTER}
+            width={1920}
+            height={1080}
             onLoadedMetadata={(e) => {
               e.currentTarget.playbackRate = effectivePlaybackRate;
             }}
-            onLoadedData={handleVideoReady}
+            onLoadedData={handleActiveVideoReady}
             onCanPlay={(e) => {
-              handleVideoReady();
+              handleActiveVideoReady();
               const el = e.currentTarget;
-              if (!paused && el.paused) {
+              if (!paused && stage === "intro" && el.paused) {
                 el.muted = muted;
                 el.play().then(() => setPaused(false)).catch(() => {});
               }
@@ -239,32 +327,31 @@ export default function HomeHero() {
             onPlaying={(e) => {
               e.currentTarget.playbackRate = effectivePlaybackRate;
               setPaused(false);
-              handleVideoReady();
+              handleActiveVideoReady();
             }}
-            onPlay={(e) => {
-              e.currentTarget.playbackRate = effectivePlaybackRate;
-              setPaused(false);
-              handleVideoReady();
-            }}
-            onTimeUpdate={handleTimeUpdate}
-            onEnded={triggerSeamlessRestart}
-            onError={() => {
-              setVideoFailed(true);
-              setPosterOpaque(true);
-            }}
+            onTimeUpdate={handleIntroTimeUpdate}
+            onEnded={transitionToLoop}
+            onError={transitionToLoop}
             aria-hidden="true"
-            data-testid="hero-ambient-video"
-            style={heroMediaStyle}
-            className="absolute inset-0 h-full w-full object-cover"
+            data-testid="hero-intro-video"
+            style={{
+              ...heroMediaStyle,
+              opacity: stage === "intro" ? 1 : 0,
+              transitionProperty: "opacity",
+              transitionDuration: `${CROSSFADE_MS}ms`,
+              transitionTimingFunction: "ease-in-out",
+            }}
+            className="absolute inset-0 h-full w-full object-cover !filter-none"
           />
         )}
 
-        {hasHeroMedia && heroPosterSrc && (
+        {/* Crisp Photographic Poster Fallback (Initial Load / Reduced Motion / Save-Data) */}
+        {hasHeroMedia && activePoster && (
           <img
-            src={heroPosterSrc}
+            src={activePoster}
             alt={heroMedia.alt || "The Creston Hill Khao Yai valley"}
-            width={1280}
-            height={720}
+            width={3840}
+            height={2160}
             fetchPriority="high"
             decoding="async"
             draggable={false}
@@ -274,10 +361,10 @@ export default function HomeHero() {
               ...heroMediaStyle,
               opacity: allowVideo && heroIsVideo && !videoFailed ? (posterOpaque ? 1 : 0) : 1,
               transitionProperty: "opacity",
-              transitionDuration: `${posterDurationMs}ms`,
+              transitionDuration: `${POSTER_FADE_MS}ms`,
               transitionTimingFunction: "ease-in-out",
             }}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover !filter-none"
           />
         )}
       </motion.div>
@@ -296,33 +383,35 @@ export default function HomeHero() {
           <div aria-hidden="true" className="hidden sm:block" />
 
           <div className="flex justify-center">
-            <a
-              href="#vision"
-              data-testid="home-hero-primary"
-              aria-label={isThai ? "สัมผัสประสบการณ์" : "Scroll to explore"}
-              className="group inline-flex min-h-11 flex-col items-center gap-2 px-4 py-1 text-[#F7F2EA] drop-shadow-[0_1px_10px_rgba(74,59,52,0.45)] transition-opacity duration-300 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7F2EA]"
-            >
-              <span
-                className={`font-editorial-sans font-medium text-[#F7F2EA] ${
-                  isThai ? "font-thai text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.26em]"
-                }`}
+            <MagneticButton maxOffset={6} strength={0.18}>
+              <a
+                href="#vision"
+                data-testid="home-hero-primary"
+                aria-label={isThai ? "สัมผัสประสบการณ์" : "Scroll to explore"}
+                className="group inline-flex min-h-11 flex-col items-center gap-2 px-4 py-1 text-[#F7F2EA] drop-shadow-[0_1px_10px_rgba(74,59,52,0.45)] transition-opacity duration-300 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7F2EA]"
               >
-                {isThai ? "สัมผัสประสบการณ์" : "SCROLL TO EXPLORE"}
-              </span>
-              <motion.span
-                aria-hidden="true"
-                animate={reduce ? undefined : { y: [0, 6, 0], opacity: [0.55, 1, 0.55] }}
-                transition={
-                  reduce
-                    ? undefined
-                    : { duration: 2.1, repeat: Infinity, ease: "easeInOut" }
-                }
-                className="inline-flex flex-col items-center text-[#F7F2EA]"
-              >
-                <span className="block h-3.5 w-px bg-[#F7F2EA]/70 transition-colors duration-300 group-hover:bg-[#F7F2EA]" />
-                <ArrowDown className="-mt-1 h-3.5 w-3.5" strokeWidth={1.35} />
-              </motion.span>
-            </a>
+                <span
+                  className={`font-editorial-sans font-medium text-[#F7F2EA] ${
+                    isThai ? "font-thai text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.26em]"
+                  }`}
+                >
+                  <RollingText>{isThai ? "สัมผัสประสบการณ์" : "SCROLL TO EXPLORE"}</RollingText>
+                </span>
+                <motion.span
+                  aria-hidden="true"
+                  animate={reduce ? undefined : { y: [0, 6, 0], opacity: [0.55, 1, 0.55] }}
+                  transition={
+                    reduce
+                      ? undefined
+                      : { duration: 2.1, repeat: Infinity, ease: "easeInOut" }
+                  }
+                  className="inline-flex flex-col items-center text-[#F7F2EA]"
+                >
+                  <span className="block h-3.5 w-px bg-[#F7F2EA]/70 transition-colors duration-300 group-hover:bg-[#F7F2EA]" />
+                  <ArrowDown className="-mt-1 h-3.5 w-3.5" strokeWidth={1.35} />
+                </motion.span>
+              </a>
+            </MagneticButton>
           </div>
 
           <div className="flex items-center justify-center sm:justify-end">

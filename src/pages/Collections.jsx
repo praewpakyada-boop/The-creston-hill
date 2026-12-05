@@ -1,16 +1,18 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import ResidenceCard from "@/components/ResidenceCard";
 import ChapterRail from "@/components/ChapterRail";
-import { Reveal } from "@/components/motion";
+import { Reveal, ScrollStagger, ScrollStaggerItem, SectionReveal } from "@/components/motion";
 import {
   DescriptorStrip,
   EditorialDividerHeader,
   FullBleedPhotoHero,
 } from "@/components/restored/RestoredPrimitives";
+import { KINETIC_SPRING } from "@/lib/editorialMotion";
 import { RESIDENCES } from "@/data/estate";
 
 const COLLECTIONS_HERO_VIDEO = "/media/collections-hero.mp4";
@@ -18,6 +20,7 @@ const COLLECTIONS_HERO_POSTER = "/media/collections-hero.jpg";
 
 export default function Collections() {
   const { lang, t, to } = useLanguage();
+  const reduce = useReducedMotion();
   const isThai = lang === "th";
   const r = t.residences;
   const [filter, setFilter] = useState("all");
@@ -60,7 +63,7 @@ export default function Collections() {
       <DescriptorStrip />
 
       {/* Land Collection & Architectural Language Dual Editorial Strip — Architectural Blueprint Grid Motif */}
-      <section
+      <SectionReveal
         id="collections-land-summary"
         className="relative scroll-mt-12 overflow-hidden border-b border-[#D8D0C5]/80 bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-16 md:py-24"
         data-testid="collections-land-summary"
@@ -148,11 +151,11 @@ export default function Collections() {
             </Reveal>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* ARCHITECTURAL REFERENCES: Creston I–IV */}
       {showArch && (
-        <section className="collection-wrapper container-x py-20 md:py-28" data-testid="collections-arch">
+        <SectionReveal className="collection-wrapper container-x py-20 md:py-28" data-testid="collections-arch">
           <EditorialDividerHeader label={r.arch.eyebrow} />
           <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
             <Reveal className="max-w-2xl text-left">
@@ -160,33 +163,44 @@ export default function Collections() {
               <p className="lead mt-4">{r.arch.sub}</p>
             </Reveal>
             <div className="flex flex-wrap gap-2" role="group" aria-label={r.filters.all}>
-              {["all", "arch"].map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setFilter(key)}
-                  aria-pressed={filter === key}
-                  className={`min-h-[40px] border px-4 py-2 font-editorial-sans text-[11px] transition-colors ${
-                    isThai ? "text-[13px] tracking-normal" : "uppercase tracking-[0.18em]"
-                  } ${
-                    filter === key
-                      ? "border-[#4A3B34] bg-[#4A3B34] text-[#F7F2EA]"
-                      : "border-[#D8D0C5] text-[#625D58] hover:border-[#4A3B34]"
-                  }`}
-                >
-                  {r.filters[key]}
-                </button>
-              ))}
+              {["all", "arch"].map((key) => {
+                const active = filter === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setFilter(key)}
+                    aria-pressed={active}
+                    className={`relative isolate min-h-[40px] cursor-pointer overflow-hidden border px-4 py-2 font-editorial-sans text-[11px] transition-colors ${
+                      isThai ? "text-[13px] tracking-normal" : "uppercase tracking-[0.18em]"
+                    } ${
+                      active
+                        ? `border-[#4A3B34] text-[#F7F2EA] ${reduce ? "bg-[#4A3B34]" : "bg-transparent"}`
+                        : "border-[#D8D0C5] text-[#625D58] hover:border-[#4A3B34]"
+                    }`}
+                  >
+                    {active && !reduce && (
+                      <motion.span
+                        layoutId="collections-filter-bg"
+                        transition={KINETIC_SPRING}
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 -z-10 bg-[#4A3B34]"
+                      />
+                    )}
+                    <span className="relative z-10">{r.filters[key]}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <div className="collection-showcase mt-12">
-            {RESIDENCES.map((res, i) => (
-              <Reveal key={res.key} delay={(i % 2) * 0.08} className="w-full">
+          <ScrollStagger stagger={0.09} className="collection-showcase mt-12">
+            {RESIDENCES.map((res) => (
+              <ScrollStaggerItem key={res.key} y={14} className="w-full">
                 <ResidenceCard residence={res} aspect="aspect-[4/3]" sizes="(min-width: 768px) 46vw, 100vw" />
-              </Reveal>
+              </ScrollStaggerItem>
             ))}
-          </div>
+          </ScrollStagger>
 
           <Reveal y={14} delay={0.08} className="mt-16 text-center">
             <p
@@ -203,7 +217,7 @@ export default function Collections() {
                 : "Every residence is designed within the estate’s unified architectural theme."}
             </p>
           </Reveal>
-        </section>
+        </SectionReveal>
       )}
     </div>
   );

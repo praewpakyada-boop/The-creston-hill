@@ -5,7 +5,7 @@ import usePageMeta from "@/hooks/usePageMeta";
 import EnquiryForm, { normalizeInterest } from "@/components/EnquiryForm";
 import PrivateClientDossier from "@/components/PrivateClientDossier";
 import ChapterRail from "@/components/ChapterRail";
-import { Reveal } from "@/components/motion";
+import { ImageReveal, Reveal, SectionReveal } from "@/components/motion";
 import { FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import { CONTACT } from "@/data/estate";
 
@@ -66,7 +66,7 @@ export default function Enquiry() {
       />
 
       {/* Sculpted Private Advisory Contact & Double-Framed Enquiry Form — Estate Crest Drafting Motif */}
-      <section
+      <SectionReveal
         id="contact-enquiry"
         className="relative scroll-mt-12 overflow-hidden bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28 lg:py-32"
         data-testid="contact-enquiry"
@@ -168,7 +168,10 @@ export default function Enquiry() {
                   aria-hidden="true"
                   className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-[999px] border border-[#C4AD8A]/60"
                 />
-                <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] shadow-[0_2px_6px_rgba(74,59,52,0.06),0_30px_60px_-28px_rgba(42,32,26,0.45)]">
+                <ImageReveal
+                  delay={0.08}
+                  className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] shadow-[0_2px_6px_rgba(74,59,52,0.06),0_30px_60px_-28px_rgba(42,32,26,0.45)]"
+                >
                   <img
                     src="/assets/creston-iii-staircase.jpg"
                     alt={isThai ? "โถงบันไดวนไม้วอลนัตและโคมไฟระย้ามองเห็นทิวเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์" : "Curved walnut staircase, bronze chandelier and Khao Yai ridge views at The Creston Hill"}
@@ -178,7 +181,7 @@ export default function Enquiry() {
                     style={{ objectPosition: "50% 45%" }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#2A201A]/25 via-transparent to-transparent" />
-                </div>
+                </ImageReveal>
               </div>
             </Reveal>
 
@@ -221,13 +224,13 @@ export default function Enquiry() {
             </Reveal>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* Private Client Dossier: Firebase Auth + Saved Shortlist + Personal Enquiry History */}
       <PrivateClientDossier onSavedIdsChange={setSavedReferenceIds} />
 
       {/* Visit Pillars: I · II · III — Sculpted Hover-Lift Cards */}
-      <section className="border-t border-[#D8D0C5] bg-[#EFE7DC] py-16 md:py-24" data-testid="enquiry-pillars">
+      <SectionReveal className="border-t border-[#D8D0C5] bg-[#EFE7DC] py-16 md:py-24" data-testid="enquiry-pillars">
         <div className="container-x">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {c.pillars.map((pillar, i) => (
@@ -253,7 +256,7 @@ export default function Enquiry() {
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
     </div>
   );
 }

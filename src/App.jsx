@@ -12,6 +12,7 @@ import { HeaderToneProvider } from "@/components/HeaderTone";
 import { useImmersiveMotion } from "@/hooks/useImmersiveMotion";
 import { VisualEditFloatingBar } from "@/components/media/EditableMedia";
 import { PageTransition, ScrollProgressBar } from "@/components/motion";
+import { EDITORIAL_EASE, IMMERSIVE_TOKENS } from "@/lib/editorialMotion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -153,7 +154,10 @@ function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig
+      reducedMotion="user"
+      transition={{ ease: EDITORIAL_EASE, duration: IMMERSIVE_TOKENS.typeRevealDuration }}
+    >
       <SitePasswordGate>
         <FirebaseProvider>
           <CookieConsentProvider>

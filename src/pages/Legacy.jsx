@@ -4,12 +4,10 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import ChapterRail from "@/components/ChapterRail";
-import { ImageReveal, Reveal } from "@/components/motion";
+import { ImageReveal, Reveal, SectionReveal } from "@/components/motion";
 import ParallaxFrame from "@/components/ParallaxFrame";
-import {
-  EditorialDividerHeader,
-  FullBleedPhotoHero,
-} from "@/components/restored/RestoredPrimitives";
+import { EditorialDividerHeader } from "@/components/restored/RestoredPrimitives";
+import LegacyEditorialHero from "@/components/LegacyEditorialHero";
 import { EditableMediaElement } from "@/components/media/EditableMedia";
 import { ArchitecturalLanguageSection } from "@/pages/ArchitecturalLanguage";
 
@@ -137,7 +135,7 @@ export default function Legacy() {
 
   const railChapters = isThai
     ? [
-        { id: "legacy-top", label: "ปรัชญา" },
+        { id: "legacy-top", label: "เรื่องราว" },
         { id: "pillar-1", label: "ผืนดิน" },
         { id: "pillar-2", label: "ข้อกำหนด" },
         { id: "pillar-3", label: "American Contemporary" },
@@ -145,7 +143,7 @@ export default function Legacy() {
         { id: "architectural-language", label: "ภาษาสถาปัตยกรรม" },
       ]
     : [
-        { id: "legacy-top", label: "Philosophy" },
+        { id: "legacy-top", label: "The Legacy" },
         { id: "pillar-1", label: "The Land" },
         { id: "pillar-2", label: "Guidelines" },
         { id: "pillar-3", label: "American Contemporary" },
@@ -156,35 +154,8 @@ export default function Legacy() {
   return (
     <div id="legacy-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="legacy-page">
       <ChapterRail side="left" chapters={railChapters} />
-      {/* Full-Width Lakeside Pavilion Hero */}
-      <FullBleedPhotoHero
-        slotId="philosophy.hero"
-        video="/media/philosophy-hero-pavilion.mp4?v=1"
-        poster="/assets/philosophy-hero-pavilion.jpg"
-        image="/assets/philosophy-hero-pavilion.jpg"
-        alt={
-          isThai
-            ? "ศาลาริมทะเลสาบ สนามหญ้าสีเขียว และทิวเขาใหญ่ยามเช้า ณ เดอะ เครสตัน ฮิลล์"
-            : "Lakeside stone-and-timber pavilion, sunlit lawn and misty Khao Yai hills at The Creston Hill"
-        }
-        objectPosition="50% 50%"
-        eyebrow={isThai ? "ปรัชญา" : "PHILOSOPHY"}
-        lines={
-          isThai
-            ? ["ความงดงามอันเป็นนิรันดร์", "ที่รังสรรค์จากความบริสุทธิ์แห่งธรรมชาติ"]
-            : ["THE ETERNAL BEAUTY INSPIRED", "BY NATURE'S PURITY"]
-        }
-        align="bottom-left"
-        compactHeadline
-        italicSecondLine
-        bottomScrollCue={{
-          label: isThai ? "บทบาทของเรา" : "OUR ROLE",
-          href: "#our-role",
-          testid: "legacy-hero-role-cta",
-        }}
-        headerTone="light"
-        testid="legacy-hero"
-      />
+      {/* Full-Viewport Cinematic Editorial Hero — THE LEGACY */}
+      <LegacyEditorialHero />
 
       {/* Restored Horizontal Chapter Navigation Bar — Continuous Smooth Marquee */}
       <nav
@@ -231,7 +202,7 @@ export default function Legacy() {
       </nav>
 
       {/* Centered Monograph Opening Statement before Pillar I (The Land Leads) */}
-      <section
+      <SectionReveal
         className="w-full bg-[#F7F2EA] pt-16 pb-4 md:pt-24 md:pb-6"
         data-testid="legacy-intro-title"
       >
@@ -253,12 +224,12 @@ export default function Legacy() {
           </h2>
           <div className="mx-auto mt-7 h-16 w-px bg-[#C4AD8A] md:mt-8 md:h-24" aria-hidden="true" />
         </Reveal>
-      </section>
+      </SectionReveal>
 
       {/* Roman Numeral Sections I, II & III — Full-Bleed 50/50 Split Alternating Video & Editorial */}
       <div data-testid="legacy-pillars">
         {pillars.map((pillar, idx) => (
-          <section
+          <SectionReveal
             key={pillar.id}
             id={pillar.id}
             className={`grid min-h-[82svh] scroll-mt-[85px] snap-start grid-cols-1 lg:grid-cols-2 ${
@@ -334,12 +305,12 @@ export default function Legacy() {
                 </ImageReveal>
               );
             })()}
-          </section>
+          </SectionReveal>
         ))}
       </div>
 
       {/* Sculpted Project vs. Landowner Responsibility Charter — Positioned Directly After Pillar III */}
-      <section
+      <SectionReveal
         id="our-role"
         className="relative flex min-h-[85svh] scroll-mt-24 snap-start flex-col justify-center overflow-hidden border-t border-[#D8D0C5] bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28"
         data-testid="legacy-our-role"
@@ -457,15 +428,16 @@ export default function Legacy() {
             </Reveal>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* Moved Misty Forest Ridgeline Cinema Interlude — Positioned Between Our Role and Architectural Language */}
-      <section
+      <SectionReveal
+        y={0}
         className="relative w-full overflow-hidden border-y border-[#D8D0C5] bg-[#2E2520]"
         data-cursor-theme="dark"
         data-testid="legacy-valley-interlude"
       >
-        <div className="relative aspect-[16/9] w-full md:max-h-[82svh]">
+        <ImageReveal y={10} scale={1.015} className="relative aspect-[16/9] w-full md:max-h-[82svh]">
           <video
             src="/media/philosophy-hero.mp4?v=4"
             poster="/media/philosophy-hero-poster.jpg?v=4"
@@ -484,8 +456,8 @@ export default function Legacy() {
             }
             className="h-full w-full object-cover object-center !filter-none"
           />
-        </div>
-      </section>
+        </ImageReveal>
+      </SectionReveal>
 
       {/* Section IV: Full Architectural Language (Arch Portal, Materials 3x2 Grid & Four Principles) */}
       <ArchitecturalLanguageSection embedded />

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import PageHero from "@/components/PageHero";
-import { Reveal } from "@/components/motion";
+import { Reveal, ScrollFade, SectionReveal } from "@/components/motion";
 import { IMG } from "@/data/estate";
 
 /**
@@ -28,7 +28,7 @@ export default function Estate() {
         lead={lang === "th" ? "หนึ่งจุดหมาย คอลเลกชันที่แตกต่างอย่างลงตัว" : "One destination. Distinct collections."}
         testid="estate-hero"
       />
-      <section className="container-x grid items-start gap-10 border-b border-walnut/12 py-24 text-left md:py-36 lg:grid-cols-12 lg:gap-16">
+      <SectionReveal className="container-x grid items-start gap-10 border-b border-walnut/12 py-24 text-left md:py-36 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-5">
           <p className="eyebrow">{intro.eyebrow}</p>
           <h2 className="display-lg mt-6">{intro.title}</h2>
@@ -36,12 +36,17 @@ export default function Estate() {
         <Reveal delay={0.12} className="space-y-6 lg:col-span-6 lg:col-start-7">
           {intro.paragraphs.map((paragraph) => <p key={paragraph} className="lead">{paragraph}</p>)}
         </Reveal>
-      </section>
-      <nav className="container-x flex flex-col gap-6 border-b border-walnut/12 py-16 sm:flex-row sm:items-center sm:justify-between" aria-label="Explore the estate">
+      </SectionReveal>
+      <ScrollFade
+        as="nav"
+        y={10}
+        className="container-x flex flex-col gap-6 border-b border-walnut/12 py-16 sm:flex-row sm:items-center sm:justify-between"
+        aria-label="Explore the estate"
+      >
         <Link to={to("/legacy")} className="link-line">{t.nav.legacy}</Link>
         <Link to={to("/masterplan")} className="link-line">{t.nav.masterplan}</Link>
         <Link to={to("/collections")} className="link-line">{t.nav.collections}</Link>
-      </nav>
+      </ScrollFade>
     </div>
   );
 }

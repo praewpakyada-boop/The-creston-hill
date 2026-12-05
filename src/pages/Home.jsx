@@ -10,7 +10,7 @@ import ChapterRail from "@/components/ChapterRail";
 import CrestonChapterAccordion from "@/components/CrestonChapterAccordion";
 import Img from "@/components/Img";
 import ParallaxFrame from "@/components/ParallaxFrame";
-import { ImageReveal, Reveal } from "@/components/motion";
+import { ImageReveal, MaskedWordReveal, Reveal, ScrollFade, SectionReveal } from "@/components/motion";
 import { DescriptorStrip } from "@/components/restored/RestoredPrimitives";
 import { EditableMediaElement, EmptySlotAdminPlaceholder, VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import { EDITORIAL_EASE, EDITORIAL_VIEWPORT } from "@/lib/editorialMotion";
@@ -112,8 +112,9 @@ export default function Home({ preview = false }) {
       <DescriptorStrip />
 
       {/* Section 2 — Editorial Quote Statement directly below Hero with Blended Mountain Crest Backdrop */}
-      <section
+      <SectionReveal
         id="statement"
+        y={12}
         className="relative flex min-h-[75svh] snap-start items-center justify-center overflow-hidden border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2]"
         data-testid="home-quote-section"
       >
@@ -162,7 +163,7 @@ export default function Home({ preview = false }) {
                 isThai ? "not-italic leading-[1.52] tracking-normal" : "italic leading-[1.24]"
               }`}
             >
-              {isThai ? EDITORIAL_QUOTE.th : EDITORIAL_QUOTE.en}
+              <MaskedWordReveal text={isThai ? EDITORIAL_QUOTE.th : EDITORIAL_QUOTE.en} delay={0.08} />
             </blockquote>
             <p className={`eyebrow mt-8 !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
               {isThai ? "เดอะ เครสตัน ฮิลล์ · เขาใหญ่" : "THE CRESTON HILL · KHAO YAI"}
@@ -173,10 +174,10 @@ export default function Home({ preview = false }) {
             />
           </div>
         </Reveal>
-      </section>
+      </SectionReveal>
 
       {/* Section 3 — Panoramic Estate Video Plate */}
-      <section className="snap-start bg-[#F7F2EA]" data-testid="home-photograph">
+      <SectionReveal y={0} className="snap-start bg-[#F7F2EA]" data-testid="home-photograph">
         {!estatePhoto.empty && estatePhoto.src ? (
           <ImageReveal as="figure" className="relative">
             <ParallaxFrame className="aspect-[4/3] bg-[#D8D0C5] sm:aspect-[16/9] lg:aspect-[2.2/1]" range={5}>
@@ -195,10 +196,10 @@ export default function Home({ preview = false }) {
             <EmptySlotAdminPlaceholder slotId="home.estate.photograph" className="aspect-[2.15/1]" />
           </div>
         ) : null}
-      </section>
+      </SectionReveal>
 
       {/* 01 / THE LAND — Sculpted Valley Horizon Backdrop & Double-Framed Estate Directory */}
-      <section
+      <SectionReveal
         id="vision"
         className="relative scroll-mt-24 snap-start overflow-hidden border-b border-[#D8D0C5]/80 bg-gradient-to-b from-[#F7F2EA] via-[#F4EDE3] to-[#F7F2EA] py-24 md:py-36"
         data-testid="home-intro"
@@ -378,10 +379,10 @@ export default function Home({ preview = false }) {
             </Reveal>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* Double-Framed Sculpted Warm Ivory Brand Introduction Panel */}
-      <section className="container-x snap-start py-20 md:py-28" data-testid="home-intro-pillars">
+      <SectionReveal className="container-x snap-start py-20 md:py-28" data-testid="home-intro-pillars">
         <Reveal
           delay={0.1}
           className="relative border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 text-left shadow-[0_32px_80px_-42px_rgba(74,59,52,0.22)]"
@@ -434,12 +435,13 @@ export default function Home({ preview = false }) {
             </ol>
           </div>
         </Reveal>
-      </section>
+      </SectionReveal>
 
       {/* 02 / THE WIDER VALLEY — FULL-BLEED 100SVH ON DESKTOP, UNCROPPED 16:9 CINEMA STAGE ON MOBILE */}
-      <section
+      <SectionReveal
         ref={legacyRef}
         id="legacy"
+        y={0}
         className="relative flex w-full snap-start flex-col justify-between overflow-hidden bg-[#2E2520] text-[#F7F2EA] md:min-h-[100svh]"
         data-cursor-theme="dark"
         data-testid="home-legacy"
@@ -520,7 +522,7 @@ export default function Home({ preview = false }) {
             </Link>
           </Reveal>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* 03 / MATERIALITY · CRAFTSMANSHIP (ARCHITECTURAL DRAFTING STAGGERED TRIO) */}
       <section
@@ -643,7 +645,7 @@ export default function Home({ preview = false }) {
       </section>
 
       {/* 04 / ARCHITECTURE — FOUR PERSPECTIVES ON HOME (CRESTON I–IV) */}
-      <section
+      <SectionReveal
         id="architectural-references"
         className="bg-gradient-to-b from-[#F7F2EA] via-[#F4EDE3] to-[#F7F2EA] pt-14 pb-20 md:pt-20 md:pb-24"
         data-testid="home-architectural-references"
@@ -676,10 +678,10 @@ export default function Home({ preview = false }) {
         </div>
 
         {/* Full-Bleed Edge-to-Edge Interactive 4-Residence Chapter Accordion */}
-        <div className="mt-14 w-full">
+        <ScrollFade delay={0.08} className="mt-14 w-full">
           <CrestonChapterAccordion />
-        </div>
-      </section>
+        </ScrollFade>
+      </SectionReveal>
     </div>
   );
 }

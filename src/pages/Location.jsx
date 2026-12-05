@@ -1,7 +1,7 @@
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import ChapterRail from "@/components/ChapterRail";
-import { Reveal } from "@/components/motion";
+import { Reveal, ScrollStagger, ScrollStaggerItem, SectionReveal } from "@/components/motion";
 import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import EstateGoogleMap from "@/components/EstateGoogleMap";
 import { CONTACT, IMG } from "@/data/estate";
@@ -72,7 +72,7 @@ export default function Location() {
       <DescriptorStrip />
 
       {/* Sculpted Travelling to The Creston Hill — Compass & Cartographic Coordinate Motif */}
-      <section
+      <SectionReveal
         id="getting-here"
         className="relative overflow-hidden bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-24 md:py-32 lg:py-36"
         data-testid="location-getting-here"
@@ -158,9 +158,14 @@ export default function Location() {
               {/* Sculpted Double-Framed Distance & Address Ledger Card */}
               <div className="mt-8 border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_28px_72px_-40px_rgba(74,59,52,0.24)]">
                 <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-6 sm:p-8">
-                  <dl className="divide-y divide-[#D8D0C5]/80" data-testid="location-distances-table">
+                  <ScrollStagger as="dl" stagger={0.07} className="divide-y divide-[#D8D0C5]/80" data-testid="location-distances-table">
                     {distances.map((row) => (
-                      <div key={row.place} className="group flex items-baseline justify-between gap-4 py-3 first:pt-0">
+                      <ScrollStaggerItem
+                        key={row.place}
+                        y={10}
+                        duration={0.72}
+                        className="group flex items-baseline justify-between gap-4 py-3 first:pt-0"
+                      >
                         <dt className="flex items-center gap-2.5 font-editorial-sans text-[14.5px] font-normal text-[#4A3B34]">
                           <span aria-hidden="true" className="block h-px w-3 bg-[#C4AD8A] transition-all duration-300 group-hover:w-5" />
                           <span>{row.place}</span>
@@ -168,9 +173,9 @@ export default function Location() {
                         <dd className="shrink-0 font-display text-[19px] font-normal text-[#4A3B34] tabular-nums">
                           {row.value}
                         </dd>
-                      </div>
+                      </ScrollStaggerItem>
                     ))}
-                  </dl>
+                  </ScrollStagger>
 
                   <dl className="mt-5 divide-y divide-[#D8D0C5]/80 border-t border-[#D8D0C5]">
                     <div className="grid grid-cols-1 gap-1.5 py-3.5 sm:grid-cols-12 sm:items-baseline">
@@ -215,7 +220,7 @@ export default function Location() {
             </Reveal>
           </div>
         </div>
-      </section>
+      </SectionReveal>
     </div>
   );
 }

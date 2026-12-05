@@ -159,7 +159,7 @@ function ImagePageHero({ eyebrow, lines, lead, image, video, caption, children, 
           className="eyebrow !text-white/90"
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, ease: EASE, delay: 0.15 }}
+          transition={reduce ? { duration: 0 } : { duration: 1.2, ease: EASE, delay: 0.15 }}
         >
           {eyebrow}
         </motion.p>
@@ -171,7 +171,7 @@ function ImagePageHero({ eyebrow, lines, lead, image, video, caption, children, 
             className="lead mt-7 max-w-2xl !text-white/92"
             initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: EASE, delay: 0.75 }}
+            transition={reduce ? { duration: 0 } : { duration: 1.2, ease: EASE, delay: 0.75 }}
           >
             {lead}
           </motion.p>
@@ -180,7 +180,7 @@ function ImagePageHero({ eyebrow, lines, lead, image, video, caption, children, 
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: EASE, delay: 0.95 }}
+            transition={reduce ? { duration: 0 } : { duration: 1.2, ease: EASE, delay: 0.95 }}
           >
             {children}
           </motion.div>

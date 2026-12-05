@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import PageHero from "@/components/PageHero";
@@ -21,6 +21,7 @@ const walkOf = (r) =>
 
 export default function Experiences() {
   const { t, to } = useLanguage();
+  const reduce = useReducedMotion();
   const x = t.experience;
   const [ref, setRef] = useState("a");
   const [step, setStep] = useState(0);
@@ -149,10 +150,10 @@ export default function Experiences() {
                 <motion.div
                   key={current.src}
                   className="absolute inset-0"
-                  initial={{ opacity: 0 }}
+                  initial={reduce ? false : { opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.9, ease: EASE }}
+                  exit={reduce ? undefined : { opacity: 0 }}
+                  transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EASE }}
                 >
                   <Img src={current.src} alt={`${name} — ${caption}`} sizes="(min-width: 1024px) 64vw, 100vw" reveal={false} className="h-full w-full object-cover" />
                 </motion.div>

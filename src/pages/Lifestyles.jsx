@@ -1,11 +1,13 @@
 import { useMemo, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 import ChapterRail from "@/components/ChapterRail";
 import LightboxGallery from "@/components/LightboxGallery";
-import { ImageReveal, Reveal } from "@/components/motion";
+import { ImageReveal, ScrollFade, SectionReveal } from "@/components/motion";
+import { KINETIC_SPRING, getStaggerDelay } from "@/lib/editorialMotion";
 import {
   DescriptorStrip,
   EditorialDividerHeader,
@@ -103,6 +105,7 @@ const FILTER_TABS = [
 export default function Lifestyles() {
   const { lang, t } = useLanguage();
   const { resolveSlot, resolveGallery, visualEditMode } = useMedia();
+  const reduce = useReducedMotion();
   const isThai = lang === "th";
   const a = t.amenities;
   const lb = t.lightbox;
@@ -212,7 +215,7 @@ export default function Lifestyles() {
       <DescriptorStrip />
 
       {/* Section 1: Morning / Afternoon / Evening Sculpted Photographic Triptych — Valley Water-Ripple Motif */}
-      <section
+      <SectionReveal
         id="lifestyles-moments"
         className="relative scroll-mt-12 overflow-hidden bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28"
         data-testid="lifestyles-moments"
@@ -296,11 +299,11 @@ export default function Lifestyles() {
             </div>
           )}
         </div>
-      </section>
+      </SectionReveal>
 
       {/* Section 2: Gallery Category Filters + Asymmetric Photography Grid + Lightbox */}
       {(!resolvedGallery.empty || visualEditMode) && (
-        <section id="gallery" className="container-x relative pb-24 pt-6 md:pb-32" data-testid="lifestyles-gallery">
+        <SectionReveal id="gallery" className="container-x relative pb-24 pt-6 md:pb-32" data-testid="lifestyles-gallery">
           <div className="relative flex items-center justify-between gap-4">
             <div className="flex-1">
               <EditorialDividerHeader label={isThai ? "แกลเลอรี" : "GALLERY"} />
@@ -317,7 +320,7 @@ export default function Lifestyles() {
           ) : (
             <>
               {/* Category Filters */}
-              <div
+              <ScrollFade
                 role="tablist"
                 aria-label={isThai ? "หมวดหมู่แกลเลอรี" : "Gallery categories"}
                 className="mt-8 flex flex-wrap items-center gap-2.5"
@@ -332,77 +335,93 @@ export default function Lifestyles() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveCategory(tab.id)}
-                      className={`min-h-[40px] border px-5 py-2 font-editorial-sans transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-2 ${
+                      className={`relative isolate min-h-[40px] cursor-pointer overflow-hidden border px-5 py-2 font-editorial-sans transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-2 ${
                         isThai ? "text-[13.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
                       } ${
                         active
-                          ? "border-[#4A3B34] bg-[#4A3B34] text-[#F7F2EA]"
+                          ? `border-[#4A3B34] text-[#F7F2EA] ${reduce ? "bg-[#4A3B34]" : "bg-transparent"}`
                           : "border-[#D8D0C5] bg-transparent text-[#625D58] hover:border-[#4A3B34] hover:text-[#4A3B34]"
                       }`}
                       data-testid={`gallery-filter-${tab.id}`}
                     >
-                      {isThai ? tab.th : tab.en}
+                      {active && !reduce && (
+                        <motion.span
+                          layoutId="lifestyles-filter-bg"
+                          transition={KINETIC_SPRING}
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 -z-10 bg-[#4A3B34]"
+                        />
+                      )}
+                      <span className="relative z-10">{isThai ? tab.th : tab.en}</span>
                     </button>
                   );
                 })}
-              </div>
+              </ScrollFade>
 
               {/* Architectural Photographic Monograph Grid */}
               <div className="mt-10 grid grid-cols-1 gap-y-10 md:grid-cols-12 md:gap-x-7 md:gap-y-12">
                 {filteredGallery.map((item, visibleIdx) => {
                   const lbIdx = triptych.filter((m) => !m.resolved.empty).length + item.origIdx;
                   const plateNum = String(visibleIdx + 1).padStart(2, "0");
+                  const itemDelay = getStaggerDelay(visibleIdx % 3, 0.08);
                   return (
                     <figure
                       key={item.id || `${item.src}-${item.origIdx}`}
                       className={`group text-left ${activeCategory === "all" ? item.span : "md:col-span-6"}`}
                     >
-                      <button
-                        ref={(el) => {
-                          triggerRefs.current[lbIdx] = el;
-                        }}
-                        type="button"
-                        onClick={() => openLightbox(lbIdx)}
-                        aria-label={`${item.cap} — ${lb.openImage}`}
-                        className="relative block w-full overflow-hidden border border-[#D8D0C5]/75 bg-[#EFE7DC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
-                        data-testid={`gallery-plate-${item.origIdx}`}
-                      >
-                        <Img
-                          src={item.src}
-                          alt={item.cap}
-                          sizes="(min-width: 768px) 60vw, 100vw"
-                          data-photo-grade={item.grade || undefined}
-                          style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
-                          className={`${activeCategory === "all" ? item.aspect : "aspect-[16/10]"} w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]`}
-                        />
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute bottom-3.5 right-3.5 border border-[#F7F2EA]/40 bg-[#4A3B34]/65 px-3 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.2em] text-[#F7F2EA] opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100"
+                      <ImageReveal delay={itemDelay} y={12} scale={1.025}>
+                        <button
+                          ref={(el) => {
+                            triggerRefs.current[lbIdx] = el;
+                          }}
+                          type="button"
+                          onClick={() => openLightbox(lbIdx)}
+                          aria-label={`${item.cap} — ${lb.openImage}`}
+                          className="relative block w-full overflow-hidden border border-[#D8D0C5]/75 bg-[#EFE7DC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
+                          data-testid={`gallery-plate-${item.origIdx}`}
                         >
-                          {isThai ? "ขยายเต็มภาพ ↗" : "FULL FRAME ↗"}
-                        </span>
-                      </button>
-                      <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-[#D8D0C5]/70 pt-2.5">
+                          <Img
+                            src={item.src}
+                            alt={item.cap}
+                            sizes="(min-width: 768px) 60vw, 100vw"
+                            data-photo-grade={item.grade || undefined}
+                            style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
+                            className={`${activeCategory === "all" ? item.aspect : "aspect-[16/10]"} w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]`}
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute bottom-3.5 right-3.5 border border-[#F7F2EA]/40 bg-[#4A3B34]/65 px-3 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.2em] text-[#F7F2EA] opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100"
+                          >
+                            {isThai ? "ขยายเต็มภาพ ↗" : "FULL FRAME ↗"}
+                          </span>
+                        </button>
+                      </ImageReveal>
+                      <ScrollFade
+                        as="figcaption"
+                        delay={itemDelay + 0.06}
+                        y={8}
+                        className="mt-3 flex items-baseline justify-between gap-4 border-t border-[#D8D0C5]/70 pt-2.5"
+                      >
                         <span className="font-editorial-sans text-[12.5px] leading-relaxed text-[#5D4B43]">
                           {item.cap}
                         </span>
                         <span className="shrink-0 font-display text-[12px] tracking-[0.16em] text-[#81736A]">
                           {isThai ? `ภาพที่ ${plateNum}` : `PLATE ${plateNum}`}
                         </span>
-                      </figcaption>
+                      </ScrollFade>
                     </figure>
                   );
                 })}
               </div>
 
-              <p className="mt-6 text-left font-editorial-sans text-[12px] text-[#625D58]">
+              <ScrollFade as="p" delay={0.06} className="mt-6 text-left font-editorial-sans text-[12px] text-[#625D58]">
                 {isThai
                   ? "ภาพถ่ายโครงการจริง ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
                   : "Verified project photography at The Creston Hill, Khao Yai."}
-              </p>
+              </ScrollFade>
             </>
           )}
-        </section>
+        </SectionReveal>
       )}
 
       <LightboxGallery

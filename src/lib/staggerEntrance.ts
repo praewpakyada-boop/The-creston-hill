@@ -221,8 +221,8 @@ function isEligibleElement(
   if (observedSet.has(element)) return false;
   if (element.dataset.motionEntered === "true") return false;
   if (element.closest("[data-motion-exclude]")) return false;
-  // Avoid double-animating nodes already managed by Framer Motion Reveal / ImageReveal
-  if (element.closest('[data-motion-reveal="content"], [data-motion-reveal="image"]')) return false;
+  // Avoid double-animating nodes already managed by Framer Motion Reveal / ImageReveal / ScrollStagger / TextReveal
+  if (element.closest("[data-motion-reveal]")) return false;
   if (!allowInteractive && (element.matches(INTERACTIVE_SELECTOR) || element.closest("button, a[href], form"))) {
     return false;
   }
