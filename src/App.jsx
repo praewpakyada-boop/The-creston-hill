@@ -2,7 +2,7 @@ import "@/App.css";
 import "@/assets/cursor/creston-cursor.css";
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useParams, Navigate } from "react-router-dom";
-import { MotionConfig } from "framer-motion";
+import { LazyMotion, MotionConfig, domMax } from "framer-motion";
 import { TranslationProvider, stripLocale } from "@/context/TranslationContext";
 import { useTranslation } from "@/hooks/useTranslation";
 import { CookieConsentProvider } from "@/context/CookieConsentContext";
@@ -154,10 +154,11 @@ function App() {
   }, []);
 
   return (
-    <MotionConfig
-      reducedMotion="user"
-      transition={{ ease: EDITORIAL_EASE, duration: IMMERSIVE_TOKENS.typeRevealDuration }}
-    >
+    <LazyMotion features={domMax}>
+      <MotionConfig
+        reducedMotion="user"
+        transition={{ ease: EDITORIAL_EASE, duration: IMMERSIVE_TOKENS.typeRevealDuration }}
+      >
       <SitePasswordGate>
         <FirebaseProvider>
           <CookieConsentProvider>
@@ -210,7 +211,8 @@ function App() {
           </CookieConsentProvider>
         </FirebaseProvider>
       </SitePasswordGate>
-    </MotionConfig>
+      </MotionConfig>
+    </LazyMotion>
   );
 }
 

@@ -398,9 +398,12 @@ async function startServer() {
     const distDir = path.resolve(__dirname, 'dist');
     const publicDir = path.resolve(__dirname, 'public');
 
-    // Only Vite content-hashed JS/CSS chunks are immutable; unhashed media & HTML must revalidate immediately.
+    // Content-hashed JS/CSS chunks and fingerprinted /_opt/*.webp variants are immutable; unhashed media & HTML revalidate.
     const setAssetCacheHeaders = (res: express.Response, filePath: string) => {
-      if (/-[A-Za-z0-9_-]{8}\.(js|css)$/.test(filePath)) {
+      if (
+        /-[A-Za-z0-9_-]{8}\.(js|css)$/.test(filePath) ||
+        /-[0-9]+w-[a-f0-9]{8}\.webp$/.test(filePath)
+      ) {
         res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
       } else {
         res.setHeader('Cache-Control', 'no-cache, must-revalidate');

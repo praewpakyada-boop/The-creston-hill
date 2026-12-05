@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import Img from "@/components/Img";
 import { ImageReveal, Reveal } from "@/components/motion";
@@ -15,6 +15,7 @@ import {
 
 export default function EditorialAtelier() {
   const { t, to } = useLanguage();
+  const reduce = useReducedMotion();
   const atelier = t.atelier;
   const [activeId, setActiveId] = useState(ATELIER_CHAPTERS[0].id);
 
@@ -32,10 +33,10 @@ export default function EditorialAtelier() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeSpec.id}
-            initial={{ opacity: 0.2, scale: 1.04 }}
+            initial={reduce ? false : { opacity: 0.2, scale: 1.04 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0.2 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            exit={reduce ? { opacity: 1 } : { opacity: 0.2 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0"
           >
             <Img
@@ -88,13 +89,16 @@ export default function EditorialAtelier() {
                       {chapter.num}
                     </span>
                     <span>{atelier.chapters[chapter.id].tab}</span>
-                    {isSelected && (
-                      <motion.span
-                        layoutId="atelier-tab-indicator"
-                        className="absolute inset-x-0 bottom-0 h-px bg-creston-ivory"
-                        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                      />
-                    )}
+                    {isSelected &&
+                      (reduce ? (
+                        <span className="absolute inset-x-0 bottom-0 h-px bg-creston-ivory" />
+                      ) : (
+                        <motion.span
+                          layoutId="atelier-tab-indicator"
+                          className="absolute inset-x-0 bottom-0 h-px bg-creston-ivory"
+                          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                        />
+                      ))}
                   </button>
                 );
               })}
@@ -106,10 +110,10 @@ export default function EditorialAtelier() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeSpec.id}
-                initial={{ opacity: 0, y: 18 }}
+                initial={reduce ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                exit={reduce ? { opacity: 1 } : { opacity: 0, y: -12 }}
+                transition={reduce ? { duration: 0 } : { duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 className="max-w-4xl text-left"
               >
                 <p className="eyebrow !text-creston-ivory">

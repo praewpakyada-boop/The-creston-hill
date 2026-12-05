@@ -1,5 +1,5 @@
 import { forwardRef, useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { m, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import {
   EDITORIAL_EASE,
   EDITORIAL_VIEWPORT,
@@ -42,7 +42,7 @@ export function Reveal({
     );
   }
 
-  const Tag = motion[as] || motion.div;
+  const Tag = m[as] || m.div;
   const motionProps = getContentRevealProps({ delay, y, duration, reducedMotion: false });
 
   return (
@@ -87,7 +87,7 @@ export const SectionReveal = forwardRef(function SectionReveal(
     );
   }
 
-  const Tag = motion[as] || motion.section;
+  const Tag = m[as] || m.section;
   const motionProps = getSectionRevealProps({ delay, y, duration, reducedMotion: false });
 
   return (
@@ -130,7 +130,7 @@ export function TextReveal({
     );
   }
 
-  const Tag = motion[as] || motion.div;
+  const Tag = m[as] || m.div;
   const motionProps = getTextRevealProps({ delay, y, duration, reducedMotion: false });
 
   return (
@@ -166,7 +166,7 @@ export function HairlineReveal({
   const motionProps = getHairlineRevealProps({ delay, duration, reducedMotion: false });
 
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       className={`origin-left ${className}`}
       data-motion-reveal="hairline"
@@ -202,7 +202,7 @@ export function ScrollFade({
     );
   }
 
-  const Tag = motion[as] || motion.div;
+  const Tag = m[as] || m.div;
   const motionProps = getScrollFadeProps({ delay, y, duration, reducedMotion: false });
 
   return (
@@ -243,7 +243,7 @@ export function ScrollStagger({
     );
   }
 
-  const Tag = motion[as] || motion.div;
+  const Tag = m[as] || m.div;
   const variants = getScrollStaggerContainerVariants({
     stagger,
     delayChildren,
@@ -288,7 +288,7 @@ export function ScrollStaggerItem({
     );
   }
 
-  const Tag = motion[as] || motion.div;
+  const Tag = m[as] || m.div;
   const variants = getScrollStaggerItemVariants({
     kind,
     y,
@@ -336,7 +336,7 @@ export function ImageReveal({
     );
   }
 
-  const Tag = motion[as] || motion.div;
+  const Tag = m[as] || m.div;
   const isFigure = as === "figure";
   const motionProps = getImageRevealProps({
     delay,
@@ -378,7 +378,7 @@ export function ImageReveal({
       {isFigure ? (
         children
       ) : (
-        <motion.div className="relative h-full w-full" variants={innerVariants}>
+        <m.div className="relative h-full w-full" variants={innerVariants}>
           {children}
           {glaze && (
             <span
@@ -390,7 +390,7 @@ export function ImageReveal({
               }}
             />
           )}
-        </motion.div>
+        </m.div>
       )}
     </Tag>
   );
@@ -406,7 +406,7 @@ export function Lines({ lines, delay = 0.12, inView = false, className = "" }) {
       key={`${line}-${i}`}
       className={`block overflow-hidden pt-[0.18em] -mt-[0.18em] pb-[0.1em] ${className}`}
     >
-      <motion.span
+      <m.span
         className="block"
         initial={reduce ? false : { y: "104%", opacity: 0.01 }}
         {...(inView
@@ -428,7 +428,7 @@ export function Lines({ lines, delay = 0.12, inView = false, className = "" }) {
         }
       >
         {line}
-      </motion.span>
+      </m.span>
     </span>
   ));
 }
@@ -478,7 +478,7 @@ export function MaskedWordReveal({ text, delay = 0, step = 0.036, className = ""
     const props = getKineticWordProps({ index: 0, delay, duration: 0.72, reducedMotion: false });
     return (
       <span className={`inline-block overflow-hidden align-bottom pt-[0.14em] -mt-[0.14em] pb-[0.12em] ${className}`}>
-        <motion.span
+        <m.span
           className="inline-block origin-bottom-left"
           initial={props.initial}
           whileInView={props.whileInView}
@@ -486,7 +486,7 @@ export function MaskedWordReveal({ text, delay = 0, step = 0.036, className = ""
           transition={props.transition}
         >
           {text}
-        </motion.span>
+        </m.span>
       </span>
     );
   }
@@ -501,7 +501,7 @@ export function MaskedWordReveal({ text, delay = 0, step = 0.036, className = ""
             key={`${word}-${idx}`}
             className="inline-block overflow-hidden align-bottom pt-[0.14em] -mt-[0.14em] pb-[0.1em] mr-[0.26em] last:mr-0"
           >
-            <motion.span
+            <m.span
               className="inline-block origin-bottom-left will-change-transform"
               initial={props.initial}
               whileInView={props.whileInView}
@@ -509,7 +509,7 @@ export function MaskedWordReveal({ text, delay = 0, step = 0.036, className = ""
               transition={props.transition}
             >
               {word}
-            </motion.span>
+            </m.span>
           </span>
         );
       })}
@@ -532,7 +532,7 @@ export function ScrollProgressBar() {
   if (reduce) return null;
 
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       data-testid="scroll-progress-bar"
       className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-gradient-to-r from-[#C4AD8A] via-[#DFCCA9] to-[#C4AD8A]"
@@ -550,15 +550,27 @@ export function PageTransition({ routeKey, children }) {
     return <>{children}</>;
   }
   return (
-    <motion.div
+    <m.div
       key={routeKey}
       initial={{ opacity: 0, y: 18, scale: 0.992 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.54, ease: KINETIC_EASE }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
+}
+
+/**
+ * Unified lightweight Framer Motion scroll-triggered reveal facade.
+ * Dispatches to quiet-luxury GPU-composited primitives while strictly honoring prefers-reduced-motion.
+ */
+export function ScrollReveal({ variant = "editorial", ...props }) {
+  if (variant === "section") return <SectionReveal {...props} />;
+  if (variant === "text") return <TextReveal {...props} />;
+  if (variant === "image") return <ImageReveal {...props} />;
+  if (variant === "fade") return <ScrollFade {...props} />;
+  return <Reveal {...props} />;
 }
 
 /**

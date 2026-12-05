@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import {fileURLToPath} from 'node:url';
 import {defineConfig, loadEnv} from 'vite';
+import {crestonImagePipeline} from './plugins/viteImagePipeline';
 
 const ROOT_DIR = import.meta.dirname ?? path.dirname(fileURLToPath(import.meta.url));
 
@@ -21,6 +22,7 @@ export default defineConfig(({mode}) => {
       'import.meta.env.VITE_GOOGLE_MAPS_API_KEY': JSON.stringify(mapsApiKey),
     },
     plugins: [
+      crestonImagePipeline(),
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
