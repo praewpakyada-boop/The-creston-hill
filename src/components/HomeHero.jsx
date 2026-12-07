@@ -20,6 +20,7 @@ const HERO_VIDEO_MP4 = "/media/hero-valley.mp4?v=7";
 const HERO_LOOP_VIDEO = HERO_VIDEO_MP4;
 const INTRO_HANDOFF_LEAD_SECONDS = 0.6;
 const CROSSFADE_MS = 600;
+const POSTER_FADE_MS = 500;
 
 function detectShouldUseVideo() {
   if (typeof window === "undefined") return false;
