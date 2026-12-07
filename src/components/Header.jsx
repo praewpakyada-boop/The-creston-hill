@@ -316,7 +316,11 @@ export default function Header() {
   );
 
   const isStableLightHero =
-    overlay === "light" && (pathname === "/legacy" || pathname === "/th/legacy");
+    overlay === "light" &&
+    (pathname === "/philosophy" ||
+      pathname === "/th/philosophy" ||
+      pathname === "/legacy" ||
+      pathname === "/th/legacy");
 
   const evaluateAdaptiveTones = useCallback(() => {
     if (typeof window === "undefined" || typeof document === "undefined") return;

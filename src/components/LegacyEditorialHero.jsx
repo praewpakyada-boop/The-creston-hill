@@ -92,13 +92,13 @@ export default function LegacyEditorialHero() {
     }
   }, [wantsVideo, mediaSrc]);
 
-  const eyebrow = isThai ? "เรื่องราว" : "THE LEGACY";
+  const eyebrow = isThai ? "ปรัชญา" : "PHILOSOPHY";
   const headlineLines = isThai
-    ? ["ดินแดนที่ธรรมชาติ", "และกาลเวลาร่วมรังสรรค์"]
-    : ["A Place Shaped", "by Nature and Time."];
+    ? ["เริ่มจากผืนดิน", "แล้วจึงเป็นบ้าน"]
+    : ["Land First.", "Then the Home."];
   const supportingCopy = isThai
-    ? "เรื่องราวของเดอะ เครสตัน ฮิลล์ คือความผูกพันระหว่างภูมิทัศน์ มรดกแห่งกาลเวลา และวิสัยทัศน์อันยั่งยืน — อาณาจักรที่ดินส่วนตัว ณ เขาใหญ่ เพื่อคุณค่าแห่งการใช้ชีวิตที่ยืนยาว"
-    : "The story of The Creston Hill is one of landscape, heritage and enduring vision — a private estate in Khao Yai for a life of lasting value.";
+    ? "เดอะ เครสตัน ฮิลล์ เริ่มต้นจากหุบเขา ทั้งสันเขา แสงธรรมชาติ และความสงบ แล้วจึงชวนให้บ้านทุกหลังออกแบบอย่างกลมกลืนไปกับผืนดิน"
+    : "The Creston Hill begins with the valley (its ridges, its light, its stillness) and asks every home to belong to it.";
 
   const headlineReveal = prefersReducedMotion
     ? { initial: false, animate: { opacity: 1, y: 0 }, transition: { duration: 0 } }
