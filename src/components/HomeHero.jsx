@@ -1,6 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { ArrowDown, ArrowRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
@@ -36,7 +37,7 @@ function detectShouldUseVideo() {
 
 export default function HomeHero() {
   useOverlayHeader("light");
-  const { lang } = useLanguage();
+  const { lang, to } = useLanguage();
   const { resolveSlot } = useMedia();
   const isThai = lang === "th";
 
@@ -414,14 +415,90 @@ export default function HomeHero() {
 
       <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
 
-      {/* Centered Scroll-to-Explore Cue + Bottom-Right Video Controls */}
+      {/* Subtle Dark Walnut Bottom Scrim for Editorial Title & CTA Legibility */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[56%]"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(74, 59, 52, 0) 0%, rgba(74, 59, 52, 0.42) 48%, rgba(74, 59, 52, 0.78) 100%)",
+        }}
+      />
+
+      {/* Monumental Editorial Title Lockup + Dual CTAs + Scroll Cue + Video Controls */}
       <m.div
         initial={reduce ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE, delay: 0.2 }}
         style={reduce ? undefined : { y: barY, opacity: barOpacity }}
-        className="absolute inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[1440px] px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-8 lg:px-10 xl:px-12"
+        className="absolute inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[1440px] px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] sm:px-8 lg:px-10 xl:px-12"
       >
+        <div className="mb-8 max-w-2xl text-left sm:mb-10">
+          <div className="flex flex-wrap items-center gap-3">
+            <span aria-hidden="true" className="block h-px w-8 bg-[#C4AD8A]" />
+            <p
+              className={`font-editorial-sans font-medium text-[#F7F2EA]/90 ${
+                isThai ? "font-thai text-[13px] tracking-normal" : "text-[11px] uppercase tracking-[0.22em]"
+              }`}
+            >
+              {isThai ? "เดอะ เครสตัน ฮิลล์ · เขาใหญ่" : "THE CRESTON HILL · KHAO YAI"}
+            </p>
+            <span aria-hidden="true" className="hidden h-3 w-px bg-[#C4AD8A]/60 sm:block" />
+            <span className="hidden font-editorial-sans text-[10.5px] tracking-[0.2em] text-[#EFE7DC]/80 tabular-nums sm:inline">
+              14°32&apos;N · 101°24&apos;E
+            </span>
+          </div>
+
+          <div className="mt-4 overflow-hidden">
+            <m.p
+              initial={reduce ? false : { y: "105%" }}
+              animate={{ y: "0%" }}
+              transition={reduce ? { duration: 0 } : { duration: 1.0, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+              className={`font-display font-light text-[#F7F2EA] ${
+                isThai
+                  ? "font-thai text-[clamp(32px,4.4vw,54px)] leading-[1.32] tracking-normal"
+                  : "text-[clamp(40px,5.6vw,74px)] leading-[1.03] tracking-[-0.02em]"
+              }`}
+              data-testid="home-hero-headline"
+            >
+              {isThai ? "สถานที่บางแห่ง ต้องอาศัยเวลา" : "Some Places Take Time."}
+            </m.p>
+          </div>
+
+          <p
+            className={`mt-4 max-w-[46ch] font-editorial-sans text-[#EFE7DC]/92 ${
+              isThai ? "font-thai text-[15.5px] leading-[1.78]" : "text-[15.5px] leading-[1.68]"
+            }`}
+          >
+            {isThai
+              ? "ภูมิประเทศ กาลเวลา และความสงบเรียบง่าย หล่อหลอมหุบเขาแห่งนี้"
+              : "Terrain, time, and quiet restraint shape this valley."}
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#vision"
+              className={`inline-flex min-h-[46px] items-center gap-2.5 border border-[#F7F2EA]/80 bg-[#F7F2EA] px-6 font-editorial-sans font-medium text-[#4A3B34] transition-colors duration-200 hover:border-[#EFE7DC] hover:bg-[#EFE7DC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7F2EA] ${
+                isThai ? "font-thai text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.2em]"
+              }`}
+              data-testid="home-hero-explore-cta"
+            >
+              <span>{isThai ? "สำรวจหุบเขา" : "EXPLORE"}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <Link
+              to={to("/enquiry?interest=viewing")}
+              className={`inline-flex min-h-[46px] items-center gap-2.5 border border-[#C4AD8A]/75 bg-[#4A3B34]/90 px-6 font-editorial-sans font-medium text-[#F7F2EA] transition-colors duration-200 hover:bg-[#5D4B43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7F2EA] ${
+                isThai ? "font-thai text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.2em]"
+              }`}
+              data-testid="home-hero-viewing-cta"
+            >
+              <span>{isThai ? "นัดหมายเข้าชมส่วนตัว" : "PRIVATE VIEWING"}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-[1fr_auto_1fr]">
           <div aria-hidden="true" className="hidden sm:block" />
 

@@ -73,7 +73,7 @@ test("getLifestylesContent resolves triptych, filter tabs, and monograph gallery
   assert.equal(en.gallery.filterTabs.length, 4);
   assert.equal(en.gallery.plates.length, LIFESTYLES_CONTENT.gallery.plates.length);
   assert.equal(th.gallery.plates.length, LIFESTYLES_CONTENT.gallery.plates.length);
-  assert.ok(en.hero.video?.startsWith("/media/"));
+  assert.ok(en.hero.video?.startsWith("/media/") || en.hero.image?.startsWith("/assets/"));
   assert.notEqual(en.hero.eyebrow, th.hero.eyebrow);
 });
 

@@ -141,7 +141,7 @@ function LocaleSite() {
       return () => window.cancelAnimationFrame(raf);
     }
 
-    const timer = window.setTimeout(revealAll, 2500);
+    const timer = window.setTimeout(revealAll, 2000);
     return () => window.clearTimeout(timer);
   }, [basePath]);
 
@@ -225,7 +225,7 @@ function App() {
     }
 
     const lenis = new Lenis({
-      lerp: 0.075,
+      lerp: 0.068,
       duration: 1.35,
       smoothWheel: true,
     });

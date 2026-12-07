@@ -78,7 +78,7 @@ export default function RouteTransitionLoader() {
           initial={{ clipPath: "inset(100% 0% 0% 0%)", opacity: 1 }}
           animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
           exit={{ clipPath: "inset(0% 0% 100% 0%)", opacity: 1 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="fixed inset-0 z-[95] flex flex-col items-center justify-center overflow-hidden bg-[#EFE7DC] px-6 text-[#4A3B34] will-change-[clip-path]"
         >
           {/* Crisp Champagne Top Edge Accent */}

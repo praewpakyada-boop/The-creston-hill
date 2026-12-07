@@ -83,7 +83,7 @@ export default function ResidenceDetail() {
           href: "#residence-overview",
           testid: "residence-hero-enquire",
         }}
-        headerTone={residence.key === "b" ? "dark" : "light"}
+        headerTone="light"
         testid="residence-hero"
       />
 

@@ -315,12 +315,8 @@ export default function Header() {
     [overlay],
   );
 
-  const isStableLightHero =
-    overlay === "light" &&
-    (pathname === "/philosophy" ||
-      pathname === "/th/philosophy" ||
-      pathname === "/legacy" ||
-      pathname === "/th/legacy");
+  // Enforce canonical Dark Walnut top scrim & crisp Pearl Ivory ink across all light-overlay full-bleed heroes
+  const isStableLightHero = overlay === "light";
 
   const evaluateAdaptiveTones = useCallback(() => {
     if (typeof window === "undefined" || typeof document === "undefined") return;
@@ -414,15 +410,17 @@ export default function Header() {
 
   const isLightHeader = toneOf("brand") === "light";
 
-  // Transparent header with a subtle translucent ivory divider beneath navigation
+  // Canonical CI v0.96 hero top scrim over full-bleed heroes; clean Pearl Ivory over light content routes
   const headerStyle = {
-    backgroundColor: "transparent",
-    backgroundImage: "none",
+    backgroundColor: isStableLightHero ? "transparent" : "transparent",
+    backgroundImage: isStableLightHero
+      ? "linear-gradient(180deg, rgba(74, 59, 52, 0.86) 0%, rgba(74, 59, 52, 0.80) 78%, rgba(74, 59, 52, 0) 100%)"
+      : "none",
     backdropFilter: "none",
     WebkitBackdropFilter: "none",
     boxShadow: "none",
     borderBottom: isLightHeader
-      ? "1px solid rgba(245, 241, 233, 0.24)"
+      ? "1px solid rgba(247, 242, 234, 0.22)"
       : "1px solid rgba(74, 59, 52, 0.14)",
     color: inkFor("brand"),
   };
