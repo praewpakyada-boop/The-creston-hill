@@ -132,7 +132,7 @@ export default function FilmDialog({ open, onClose }) {
       className="estate-dialog estate-dialog-film text-porcelain"
       data-testid="film-dialog"
     >
-      <div className="flex max-h-[92dvh] w-full flex-col overflow-hidden border border-champagne/20 bg-[#160f0c] shadow-[0_32px_90px_-20px_rgba(0,0,0,0.78)]">
+      <div className="flex max-h-[92dvh] w-full flex-col overflow-hidden border border-champagne/20 bg-[#160f0c]">
         {/* Top editorial modal header */}
         <div className="flex items-center justify-between gap-4 border-b border-porcelain/10 px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="min-w-0">

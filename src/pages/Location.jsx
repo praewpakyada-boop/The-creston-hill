@@ -63,7 +63,7 @@ export default function Location() {
             {/* Left: Double-Framed Sculpted Cartography Plate */}
             <Reveal className="lg:col-span-6">
               <div
-                className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2.5 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.28)]"
+                className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2.5"
                 data-motion-exclude="true"
               >
                 <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA] p-1">
@@ -115,7 +115,7 @@ export default function Location() {
               </div>
 
               {/* Sculpted Double-Framed Distance & Address Ledger Card */}
-              <div className="mt-8 border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_28px_72px_-40px_rgba(74,59,52,0.24)]">
+              <div className="mt-8 border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2">
                 <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-6 sm:p-8">
                   <ScrollStagger as="dl" stagger={0.07} className="divide-y divide-[#D8D0C5]/80" data-testid="location-distances-table">
                     {gh.distances.map((row) => (

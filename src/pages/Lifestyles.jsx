@@ -132,7 +132,7 @@ export default function Lifestyles() {
                   {moment.resolved.empty ? (
                     <EmptySlotAdminPlaceholder slotId={moment.slotId} className="aspect-[3/4]" />
                   ) : (
-                    <div className="group border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_72px_-40px_rgba(74,59,52,0.28)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_36px_80px_-36px_rgba(74,59,52,0.34)]">
+                    <div className="group border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A]">
                       <button
                         ref={(el) => {
                           triggerRefs.current[idx] = el;

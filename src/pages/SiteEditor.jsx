@@ -1452,11 +1452,11 @@ export default function SiteEditor() {
                 <span className="font-editorial-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C4AD8A]">
                   Creston Studio
                 </span>
-                <span className="hidden rounded bg-[#2A262B] px-1.5 py-0.5 font-mono text-[9px] text-[#A49386] xl:inline">
+                <span className="hidden bg-[#2A262B] px-1.5 py-0.5 font-mono text-[9px] text-[#A49386] xl:inline">
                   Owner workspace
                 </span>
                 <span
-                  className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-medium ${
+                  className={`inline-flex items-center gap-1 px-1.5 py-0.5 text-[9px] font-medium ${
                     cloudLoading
                       ? "bg-[#3B332E] text-[#F7F2EA]/80"
                       : cloudEnabled
@@ -1469,7 +1469,7 @@ export default function SiteEditor() {
                 </span>
                 {cloudEnabled && adminAuthed && (
                   <span
-                    className={`hidden items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-medium sm:inline-flex ${
+                    className={`hidden items-center gap-1 px-1.5 py-0.5 text-[9px] font-medium sm:inline-flex ${
                       autoSaveState === "saving"
                         ? "bg-[#5D4B43] text-[#F7F2EA]"
                         : autoSaveState === "error"
@@ -1693,7 +1693,7 @@ export default function SiteEditor() {
               setMode("ai");
               setShowLeftDrawer(true);
             }}
-            className="inline-flex h-7 items-center gap-1 rounded bg-[#2563EB] px-2.5 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-white hover:bg-[#1D4ED8]"
+            className="inline-flex h-7 items-center gap-1 bg-[#2563EB] px-2.5 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-white hover:bg-[#1D4ED8]"
             title="Open Base44 AI Studio Copilot"
           >
             <Sparkles className="h-3 w-3" />
@@ -1860,7 +1860,7 @@ export default function SiteEditor() {
                       setShowLeftDrawer(true);
                     }
                   }}
-                  className={`relative flex w-14 flex-col items-center justify-center gap-1 rounded py-2 text-center transition-colors ${
+                  className={`relative flex w-14 flex-col items-center justify-center gap-1 py-2 text-center transition-colors ${
                     active
                       ? "bg-[#2C272D] text-[#C4AD8A]"
                       : "text-[#A49386] hover:bg-[#242126] hover:text-[#F7F2EA]"
@@ -1870,7 +1870,7 @@ export default function SiteEditor() {
                   <Icon className="h-4 w-4" />
                   <span className="font-editorial-sans text-[9px] uppercase tracking-[0.05em]">{item.label}</span>
                   {item.count > 0 && (
-                    <span className="absolute right-1.5 top-1 rounded-full bg-[#C4AD8A] px-1 text-[8.5px] font-bold text-[#161518]">
+                    <span className="absolute right-1.5 top-1 bg-[#C4AD8A] px-1 text-[8.5px] font-bold text-[#161518]">
                       {item.count}
                     </span>
                   )}
@@ -2928,7 +2928,7 @@ export default function SiteEditor() {
 
           <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto p-3">
             {canvasStage === "render3d" ? (
-              <div className="relative h-full w-full overflow-hidden border border-[#2D2A30] bg-[#141214] shadow-2xl">
+              <div className="relative h-full w-full overflow-hidden border border-[#2D2A30] bg-[#141214]">
                 {!conceptEnabled ? (
                   visualMode === "earth3d" ? (
                     <Suspense
@@ -3046,7 +3046,7 @@ export default function SiteEditor() {
                       }
                     : undefined
                 }
-                className={`relative h-full overflow-hidden border border-[#2D2A30] bg-white shadow-2xl transition-all duration-300 ${
+                className={`relative h-full overflow-hidden border border-[#2D2A30] bg-white transition-all duration-300 ${
                   viewport === "mobile"
                     ? "w-[390px] max-w-full"
                     : viewport === "tablet"

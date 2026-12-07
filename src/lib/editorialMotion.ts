@@ -18,8 +18,8 @@ export const IMMERSIVE_TOKENS = {
 
 export const EDITORIAL_VIEWPORT = {
   once: true,
-  amount: 0.08,
-  margin: "0px 0px 40px 0px",
+  amount: 0,
+  margin: "0px 0px 100px 0px",
 } as const;
 
 export interface ContentRevealOptions {

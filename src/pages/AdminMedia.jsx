@@ -414,7 +414,7 @@ export default function AdminMedia() {
   if (!authState.authenticated) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7F2EA] px-6 py-16 text-[#4A3B34]" data-testid="admin-media-login">
-        <div className="w-full max-w-[440px] border border-[#D8D0C5] bg-[#EFE7DC] p-10 text-left shadow-[0_24px_48px_-20px_rgba(74,59,52,0.12)]">
+        <div className="w-full max-w-[440px] border border-[#D8D0C5] bg-[#EFE7DC] p-10 text-left">
           <div className="flex flex-col items-center text-center">
             <PrimaryLogo dark={false} className="h-[52px] w-auto" />
             <p className="mt-5 font-editorial-sans text-[10.5px] uppercase tracking-[0.24em] text-[#625D58]">
@@ -1017,7 +1017,7 @@ export default function AdminMedia() {
                                 left: `${(focalTarget === "desktop" ? slotForm.desktopFocal : slotForm.mobileFocal).x}%`,
                                 top: `${(focalTarget === "desktop" ? slotForm.desktopFocal : slotForm.mobileFocal).y}%`,
                               }}
-                              className="pointer-events-none absolute h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#F7F2EA] bg-[#4A3B34]/60 shadow"
+                              className="pointer-events-none absolute h-6 w-6 -translate-x-1/2 -translate-y-1/2 border-2 border-[#F7F2EA] bg-[#4A3B34]/60"
                             />
                           </>
                         ) : (

@@ -288,8 +288,8 @@ export default function EstateGoogleMap({
               />
             </div>
             <div className="relative -mt-1 flex items-center justify-center">
-              <span className="absolute h-6 w-6 rounded-full bg-[#3B2A22]/18" aria-hidden="true" />
-              <span className="relative h-2.5 w-2.5 rounded-full bg-[#3B2A22] ring-2 ring-[#F5F0E3]" />
+              <span className="absolute h-6 w-6 bg-[#3B2A22]/18" aria-hidden="true" />
+              <span className="relative h-2.5 w-2.5 bg-[#3B2A22] ring-2 ring-[#F5F0E3]" />
             </div>
           </div>
         </div>
@@ -310,7 +310,7 @@ export default function EstateGoogleMap({
           href={CONTACT.googleMaps}
           target="_blank"
           rel="noopener noreferrer"
-          className={`absolute bottom-4 left-4 z-20 inline-flex items-center gap-2 border border-[#3B2A22]/20 bg-[#F5F0E3]/92 px-4 py-2.5 font-editorial-sans text-[10.5px] font-medium text-[#3B2A22] shadow-sm backdrop-blur-md transition-colors duration-200 hover:bg-[#3B2A22] hover:text-[#F5F0E3] sm:bottom-5 sm:left-5 ${
+          className={`absolute bottom-4 left-4 z-20 inline-flex items-center gap-2 border border-[#3B2A22]/20 bg-[#F5F0E3]/92 px-4 py-2.5 font-editorial-sans text-[10.5px] font-medium text-[#3B2A22] backdrop-blur-md transition-colors duration-200 hover:bg-[#3B2A22] hover:text-[#F5F0E3] sm:bottom-5 sm:left-5 ${
             isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"
           }`}
           data-testid="estate-map-open-google"
@@ -320,7 +320,7 @@ export default function EstateGoogleMap({
         </a>
 
         {/* Minimal Zoom & Re-Center Controls (Bottom-Right) */}
-        <div className="absolute bottom-4 right-4 z-20 flex flex-col border border-[#3B2A22]/20 bg-[#F5F0E3]/92 text-[#3B2A22] shadow-sm backdrop-blur-md sm:bottom-5 sm:right-5">
+        <div className="absolute bottom-4 right-4 z-20 flex flex-col border border-[#3B2A22]/20 bg-[#F5F0E3]/92 text-[#3B2A22] backdrop-blur-md sm:bottom-5 sm:right-5">
           <button
             type="button"
             onClick={() => setZoom((z) => Math.min(MAX_ZOOM, z + 1))}

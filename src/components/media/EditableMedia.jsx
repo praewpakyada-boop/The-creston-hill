@@ -53,7 +53,7 @@ export function VisualSlotBadge({ slotId, isGallery = false, empty = false, posi
       onClick={(e) => e.stopPropagation()}
       data-testid={`visual-edit-${slotId}`}
       title={meta?.label || slotId}
-      className={`absolute ${posCls} z-30 inline-flex items-center gap-2 border border-[#C4AD8A]/70 bg-[#4A3B34]/92 px-3.5 py-2 font-editorial-sans text-[11px] font-medium uppercase tracking-[0.14em] text-[#F7F2EA] shadow-md backdrop-blur-sm transition-colors hover:bg-[#5D4B43]`}
+      className={`absolute ${posCls} z-30 inline-flex items-center gap-2 border border-[#C4AD8A]/70 bg-[#4A3B34]/92 px-3.5 py-2 font-editorial-sans text-[11px] font-medium uppercase tracking-[0.14em] text-[#F7F2EA] backdrop-blur-sm transition-colors hover:bg-[#5D4B43]`}
     >
       {empty ? <ImagePlus className="h-3.5 w-3.5" aria-hidden="true" /> : <Pencil className="h-3.5 w-3.5" aria-hidden="true" />}
       <span>{label}</span>
@@ -229,7 +229,7 @@ export function VisualEditFloatingBar() {
   return (
     <div
       data-testid="visual-edit-floating-bar"
-      className="fixed bottom-5 right-5 z-[80] flex flex-wrap items-center gap-2.5 border border-[#C4AD8A]/50 bg-[#4A3B34] px-4 py-2.5 font-editorial-sans text-[11px] uppercase tracking-[0.14em] text-[#F7F2EA] shadow-xl"
+      className="fixed bottom-5 right-5 z-[80] flex flex-wrap items-center gap-2.5 border border-[#C4AD8A]/50 bg-[#4A3B34] px-4 py-2.5 font-editorial-sans text-[11px] uppercase tracking-[0.14em] text-[#F7F2EA]"
     >
       <span className="inline-flex items-center gap-1.5 text-[#C4AD8A]">
         <Eye className="h-3.5 w-3.5" aria-hidden="true" />

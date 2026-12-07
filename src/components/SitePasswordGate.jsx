@@ -178,7 +178,7 @@ export default function SitePasswordGate({ children }) {
           </button>
         </div>
 
-        <div className="w-full max-w-md border border-[#D8D0C5] bg-[#F7F2EA] px-7 py-10 text-[#4A3B34] shadow-[0_32px_90px_-30px_rgba(74,59,52,0.45)] sm:px-10 sm:py-12">
+        <div className="w-full max-w-md border border-[#D8D0C5] bg-[#F7F2EA] px-7 py-10 text-[#4A3B34] sm:px-10 sm:py-12">
           <div className="flex flex-col items-center text-center">
             <PrimaryLogo className="h-16 w-auto" />
             <p className="eyebrow mt-7 !text-mushroom">{c.eyebrow}</p>

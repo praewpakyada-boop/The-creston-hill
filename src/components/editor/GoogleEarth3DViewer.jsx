@@ -251,7 +251,7 @@ export default function GoogleEarth3DViewer() {
       <div ref={hostRef} className="h-full w-full" />
 
       {/* Top-Left Real Estate GPS Badge */}
-      <div className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-2 rounded bg-[#161518]/85 px-3 py-1.5 text-[#F7F2EA] backdrop-blur">
+      <div className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-2 bg-[#161518]/85 px-3 py-1.5 text-[#F7F2EA] backdrop-blur">
         <Compass className="h-3.5 w-3.5 text-[#C4AD8A]" />
         <div>
           <p className="font-editorial-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C4AD8A]">
@@ -268,7 +268,7 @@ export default function GoogleEarth3DViewer() {
         <button
           type="button"
           onClick={toggleModeLabels}
-          className={`rounded border px-2.5 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.08em] backdrop-blur ${
+          className={` border px-2.5 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.08em] backdrop-blur ${
             showLabels
               ? "border-[#C4AD8A] bg-[#C4AD8A] font-semibold text-[#161518]"
               : "border-white/20 bg-[#161518]/85 text-[#F7F2EA] hover:border-[#C4AD8A]"
@@ -281,7 +281,7 @@ export default function GoogleEarth3DViewer() {
           <button
             type="button"
             onClick={toggleOrbit}
-            className={`inline-flex items-center gap-1 rounded border px-2.5 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.08em] backdrop-blur ${
+            className={`inline-flex items-center gap-1 border px-2.5 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.08em] backdrop-blur ${
               orbiting
                 ? "border-red-400 bg-red-950/90 text-red-100"
                 : "border-[#C4AD8A]/70 bg-[#161518]/85 text-[#C4AD8A] hover:bg-[#C4AD8A] hover:text-[#161518]"
@@ -296,7 +296,7 @@ export default function GoogleEarth3DViewer() {
           href="https://earth.google.com/web/@14.50635,101.38336,380a,1200d,35y,342h,58t,0r"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded border border-white/20 bg-[#161518]/85 px-2.5 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.08em] text-[#F7F2EA] backdrop-blur hover:border-[#C4AD8A]"
+          className="inline-flex items-center gap-1 border border-white/20 bg-[#161518]/85 px-2.5 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.08em] text-[#F7F2EA] backdrop-blur hover:border-[#C4AD8A]"
         >
           <span>Earth</span>
           <ExternalLink className="h-3 w-3" />
@@ -328,13 +328,13 @@ export default function GoogleEarth3DViewer() {
       {/* Bottom Cinematic Camera Flights */}
       {(status === "3d" || status === "2d") && (
         <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center px-3">
-          <div className="flex flex-wrap items-center justify-center gap-1 rounded border border-white/15 bg-[#161518]/85 p-1 backdrop-blur">
+          <div className="flex flex-wrap items-center justify-center gap-1 border border-white/15 bg-[#161518]/85 p-1 backdrop-blur">
             {EARTH_PRESETS.map((preset) => (
               <button
                 key={preset.id}
                 type="button"
                 onClick={() => flyToPreset(preset)}
-                className={`rounded px-2.5 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.08em] transition-colors ${
+                className={` px-2.5 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.08em] transition-colors ${
                   activePreset === preset.id
                     ? "bg-[#C4AD8A] font-semibold text-[#161518]"
                     : "text-[#E5DDD2] hover:bg-white/10"

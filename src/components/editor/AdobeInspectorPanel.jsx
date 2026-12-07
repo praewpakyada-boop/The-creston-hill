@@ -172,7 +172,7 @@ export default function AdobeInspectorPanel({
           )}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#C4AD8A] shadow"
+            className="pointer-events-none absolute h-5 w-5 -translate-x-1/2 -translate-y-1/2 border-2 border-[#C4AD8A]"
             style={{ left: `${activePreview.focal.x}%`, top: `${activePreview.focal.y}%` }}
           />
         </div>

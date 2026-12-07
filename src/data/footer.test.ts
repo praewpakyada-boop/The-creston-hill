@@ -12,7 +12,7 @@ test('footer navigation has exact six labels in exact order mapped to existing r
 
   assert.deepEqual(
     FOOTER_NAV.map((item) => item.path),
-    ['/', '/legacy', '/masterplan', '/collections', '/lifestyles', '/location'],
+    ['/', '/philosophy', '/masterplan', '/collections', '/lifestyles', '/location'],
   );
 
   assert.deepEqual(

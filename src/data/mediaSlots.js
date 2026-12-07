@@ -467,7 +467,7 @@ export const MEDIA_SLOTS = [
   {
     id: "journal.art-2.inset",
     page: "journal",
-    label: "Article 2 Inset Plate — Valley & Lagoon Outlook",
+    label: "Article 2 Inset Plate — Valley & Lake Outlook",
     labelTh: "บทความที่ 2 ภาพประกอบ — แนวสันเขาและผืนน้ำ",
     acceptedKinds: ["image"],
     aspectRatio: "16:10",
@@ -475,7 +475,7 @@ export const MEDIA_SLOTS = [
     defaultKind: "image",
     defaultSrc: "/assets/estate-lakeside.webp",
     defaultFocal: { x: 50, y: 50 },
-    defaultAlt: { en: "Valley ridges and lagoon outlook", th: "แนวสันเขาและทิวทัศน์ผืนน้ำ" },
+    defaultAlt: { en: "Valley ridges and lake outlook", th: "แนวสันเขาและทิวทัศน์ผืนน้ำ" },
   },
   {
     id: "journal.art-3.hero",
@@ -601,7 +601,7 @@ export const MEDIA_GALLERIES = [
       { id: "ls-1", legacySrc: "/assets/estate-valley-sunset.jpg", alt: { en: "Valley sunset ridge", th: "แนวสันเขายามเย็น" } },
       { id: "ls-2", legacySrc: "/assets/legacy-lakeside.jpg", alt: { en: "Lakeside greenery", th: "ผืนน้ำและพื้นที่สีเขียว" } },
       { id: "ls-3", legacySrc: "/assets/lifestyle-waterfall.jpg", alt: { en: "Natural stone garden cascade", th: "น้ำตกและสวนหินธรรมชาติ" } },
-      { id: "ls-4", legacySrc: "/assets/estate-lake.webp", alt: { en: "Estate central lagoon", th: "ทะเลสาบกลางโครงการ" } },
+      { id: "ls-4", legacySrc: "/assets/estate-lake.webp", alt: { en: "Estate central lake", th: "ทะเลสาบกลางโครงการ" } },
     ],
   },
   {
@@ -611,7 +611,7 @@ export const MEDIA_GALLERIES = [
     labelTh: "แกลเลอรีหลักหน้าไลฟ์สไตล์",
     supportsCategories: true,
     defaultItems: [
-      { id: "lg-1", legacySrc: "/assets/creston-i-lakeside-master.jpg", category: "landscape", grade: "master", span: "md:col-span-8", aspect: "aspect-[16/10] md:aspect-auto md:h-[460px]", caption: { en: "Creston I reflected across the quiet valley lagoon and forested Khao Yai foothills", th: "เรือนพักริมทะเลสาบ Creston I ท่ามกลางผืนน้ำสงบและทิวเขาใหญ่" } },
+      { id: "lg-1", legacySrc: "/assets/creston-i-lakeside-master.jpg", category: "landscape", grade: "master", span: "md:col-span-8", aspect: "aspect-[16/10] md:aspect-auto md:h-[460px]", caption: { en: "Creston I reflected across the quiet valley lake and forested Khao Yai foothills", th: "เรือนพักริมทะเลสาบ Creston I ท่ามกลางผืนน้ำสงบและทิวเขาใหญ่" } },
       { id: "lg-2", legacySrc: "/assets/creston-water-court-real.jpg", category: "architecture", grade: "master", span: "md:col-span-4", aspect: "aspect-[4/5] md:aspect-auto md:h-[460px]", caption: { en: "Hand-laid natural stone water court and mature valley pines framing the arrival pavilion", th: "ลานน้ำพุหินธรรมชาติและแนวสนใหญ่รับทางเข้าเรือนรับรอง" } },
       { id: "lg-3", legacySrc: "/assets/creston-iv-pool-terrace-master.jpg", category: "architecture", grade: "master", span: "md:col-span-7", aspect: "aspect-[16/10] md:aspect-auto md:h-[430px]", caption: { en: "Sunlit pool terrace and brick-columned pergola opening directly to the mountain ridge", th: "ระเบียงสระว่ายน้ำและเฉลียงเสาอิฐธรรมชาติเปิดรับแสงและทิวเขา" } },
       { id: "lg-4", legacySrc: "/assets/creston-twilight-boardwalk-real.jpg", category: "landscape", grade: "master", span: "md:col-span-5", aspect: "aspect-[4/5] md:aspect-auto md:h-[430px]", caption: { en: "Timber boardwalk beneath a clear starlit Khao Yai twilight sky", th: "สะพานไม้ริมน้ำใต้ท้องฟ้าประดับดาวยามค่ำคืนแห่งหุบเขาใหญ่" } },

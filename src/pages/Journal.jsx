@@ -153,7 +153,7 @@ export default function Journal() {
           {/* Featured Lead Article — Double-Framed Sculpted Monograph Spread */}
           {featured && (
             <Reveal className="mt-12 md:mt-16" data-testid="journal-featured">
-              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2.5 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#C4AD8A]">
+              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2.5 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#C4AD8A]">
                 <Link
                   to={to(`/journal/${featured.slug}`)}
                   className="group grid items-center gap-8 border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-5 text-left sm:p-8 lg:grid-cols-12 lg:gap-12"
@@ -216,7 +216,7 @@ export default function Journal() {
                 <Reveal key={article.slug} delay={(idx % 2) * 0.06} className="text-left">
                   <Link
                     to={to(`/journal/${article.slug}`)}
-                    className="group flex h-full flex-col border border-[#D8D0C5] bg-gradient-to-b from-[#FAF6EF] to-[#F3ECE2] p-5 shadow-[0_22px_56px_-36px_rgba(74,59,52,0.22)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_30px_70px_-34px_rgba(74,59,52,0.28)] sm:p-6"
+                    className="group flex h-full flex-col border border-[#D8D0C5] bg-gradient-to-b from-[#FAF6EF] to-[#F3ECE2] p-5 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] sm:p-6"
                     data-testid={`journal-card-${article.slug}`}
                   >
                     {(() => {

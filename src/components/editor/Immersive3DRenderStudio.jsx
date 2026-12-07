@@ -1241,7 +1241,7 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
       />
 
       {/* Top-Left HUD Badge */}
-      <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 rounded bg-[#161518]/80 px-3 py-1.5 text-[#F7F2EA] backdrop-blur">
+      <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 bg-[#161518]/80 px-3 py-1.5 text-[#F7F2EA] backdrop-blur">
         <Compass className="h-3.5 w-3.5 text-[#C4AD8A]" />
         <div>
           <p className="font-editorial-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C4AD8A]">
@@ -1258,7 +1258,7 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
       {/* Stage 2 Floating PlayCanvas-style Interactive Zone Card (visible on masterplan-terrain) */}
       {config.scene === "masterplan-terrain" && (
         <div
-          className="absolute right-3 top-3 z-10 w-[248px] rounded border border-[#C4AD8A]/45 bg-[#161518]/90 p-3 text-[#F7F2EA] shadow-2xl backdrop-blur"
+          className="absolute right-3 top-3 z-10 w-[248px] border border-[#C4AD8A]/45 bg-[#161518]/90 p-3 text-[#F7F2EA] backdrop-blur"
           data-testid="render3d-zone-hud"
         >
           <div className="flex items-center justify-between text-[9.5px] uppercase tracking-[0.14em] text-[#C4AD8A]">
@@ -1277,7 +1277,7 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
               <span>Illustrative elevation</span>
               <span className="text-[#F7F2EA]">{activeZoneMeta.contourTier}</span>
             </div>
-            <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+            <div className="mt-1 h-1.5 w-full overflow-hidden bg-white/10">
               <div
                 className="h-full bg-[#C4AD8A] transition-all duration-300"
                 style={{ width: `${activeZoneMeta.elevationPct}%` }}
@@ -1301,7 +1301,7 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
 
       {/* Top-Right Recording / Busy Pill */}
       {(recordingProgress > 0 || busyLabel) && (
-        <div className="pointer-events-none absolute right-3 top-3 z-20 flex items-center gap-2 rounded border border-[#C4AD8A]/60 bg-[#161518]/95 px-3 py-1.5 font-mono text-[11px] text-[#F7F2EA] backdrop-blur">
+        <div className="pointer-events-none absolute right-3 top-3 z-20 flex items-center gap-2 border border-[#C4AD8A]/60 bg-[#161518]/95 px-3 py-1.5 font-mono text-[11px] text-[#F7F2EA] backdrop-blur">
           <Video className="h-3.5 w-3.5 animate-pulse text-red-400" />
           <span>{recordingProgress > 0 ? `Recording Flythrough ${recordingProgress}%` : busyLabel}</span>
         </div>
@@ -1309,13 +1309,13 @@ const Immersive3DRenderStudio = forwardRef(function Immersive3DRenderStudio(
 
       {/* Bottom Camera Preset Bar */}
       <div className="absolute inset-x-0 bottom-3 flex justify-center px-3">
-        <div className="flex flex-wrap items-center justify-center gap-1 rounded border border-white/15 bg-[#161518]/85 p-1 backdrop-blur">
+        <div className="flex flex-wrap items-center justify-center gap-1 border border-white/15 bg-[#161518]/85 p-1 backdrop-blur">
           {CAMERA_PRESETS.map((cam) => (
             <button
               key={cam.id}
               type="button"
               onClick={() => onConfigChange((prev) => ({ ...prev, cameraPreset: cam.id }))}
-              className={`rounded px-2.5 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.08em] transition-colors ${
+              className={` px-2.5 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.08em] transition-colors ${
                 config.cameraPreset === cam.id
                   ? "bg-[#C4AD8A] font-semibold text-[#161518]"
                   : "text-[#E5DDD2] hover:bg-white/10"

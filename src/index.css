@@ -321,7 +321,7 @@
 }
 
 @utility btn {
-  @apply inline-flex min-h-[48px] items-center justify-center gap-3 border px-7 text-[11px] font-medium uppercase tracking-[0.24em] transition-[transform,background-color,border-color,color,box-shadow] duration-[400ms] ease-estate hover:-translate-y-[1.5px] active:translate-y-0;
+  @apply inline-flex min-h-[48px] items-center justify-center gap-3 border px-7 text-[11px] font-medium uppercase tracking-[0.24em] transition-[transform,background-color,border-color,color] duration-[400ms] ease-estate hover:-translate-y-[1.5px] active:translate-y-0;
 }
 
 @utility btn-solid {
@@ -879,7 +879,6 @@
     font-size: 11px;
     font-weight: 400;
     letter-spacing: 0.08em;
-    box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
     backdrop-filter: blur(8px);
     opacity: 0;
     visibility: hidden;

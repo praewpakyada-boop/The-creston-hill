@@ -236,7 +236,7 @@ export default function Home({ preview = false }) {
 
             {/* Right Double-Framed Sculpted Estate Directory — Interactive Hover-Preview Index */}
             <Reveal delay={0.08} className="relative lg:col-span-5 lg:col-start-8">
-              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
+              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2">
                 <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 backdrop-blur-xs sm:p-9">
                   <div className="flex items-center gap-2.5">
                     <span aria-hidden="true" className="block h-px w-5 bg-[#C4AD8A]" />
@@ -303,7 +303,7 @@ export default function Home({ preview = false }) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.98 }}
                     transition={{ duration: 0.36, ease: EDITORIAL_EASE }}
-                    className="pointer-events-none absolute -left-[248px] top-10 z-20 hidden w-[224px] border border-[#D8D0C5] bg-[#F7F2EA] p-1.5 shadow-[0_24px_48px_-18px_rgba(74,59,52,0.22)] lg:block"
+                    className="pointer-events-none absolute -left-[248px] top-10 z-20 hidden w-[224px] border border-[#D8D0C5] bg-[#F7F2EA] p-1.5 lg:block"
                   >
                     <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#EFE7DC]">
                       <img
@@ -330,7 +330,7 @@ export default function Home({ preview = false }) {
       <SectionReveal className="container-x snap-start py-20 md:py-28" data-testid="home-intro-pillars">
         <Reveal
           delay={0.1}
-          className="relative border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 text-left shadow-[0_32px_80px_-42px_rgba(74,59,52,0.22)]"
+          className="relative border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 text-left"
         >
           <div className="border border-[#D8D0C5]/75 bg-[#EFE7DC]/85 px-6 py-11 sm:px-11 sm:py-15">
             <div className="grid items-start gap-8 border-b border-[#D8D0C5] pb-10 lg:grid-cols-12 lg:gap-12">
@@ -360,7 +360,7 @@ export default function Home({ preview = false }) {
                       <span className="font-display text-[30px] font-light leading-none text-[#81736A] transition-colors duration-300 group-hover:text-[#4A3B34]">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8D0C5] bg-[#F7F2EA]/70 text-[#81736A] transition-all duration-300 group-hover:border-[#C4AD8A] group-hover:bg-[#F7F2EA] group-hover:text-[#4A3B34]">
+                      <span className="inline-flex h-9 w-9 items-center justify-center border border-[#D8D0C5] bg-[#F7F2EA]/70 text-[#81736A] transition-all duration-300 group-hover:border-[#C4AD8A] group-hover:bg-[#F7F2EA] group-hover:text-[#4A3B34]">
                         <PillarIcon className="h-4 w-4" strokeWidth={1.35} aria-hidden="true" />
                       </span>
                     </div>
@@ -392,7 +392,7 @@ export default function Home({ preview = false }) {
           <Reveal className="max-w-3xl">
             <div className="flex items-center justify-center gap-3.5">
               <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
-              <p className={`eyebrow !text-[#F7F2EA] drop-shadow-[0_1px_8px_rgba(24,18,14,0.45)] ${isThai ? "!tracking-normal" : ""}`}>
+              <p className={`eyebrow !text-[#F7F2EA] ${isThai ? "!tracking-normal" : ""}`}>
                 {`02 · ${h.legacy.eyebrow}`}
               </p>
               <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
@@ -448,7 +448,7 @@ export default function Home({ preview = false }) {
           <Reveal delay={0.12} className="flex max-w-xl flex-col items-center">
             <Link
               to={to("/legacy")}
-              className="link-line !text-[#F7F2EA] drop-shadow-[0_1px_8px_rgba(24,18,14,0.45)] after:!bg-[#C4AD8A]"
+              className="link-line !text-[#F7F2EA] after:!bg-[#C4AD8A]"
               data-testid="home-legacy-link"
             >
               <span>{h.legacy.cta}</span>

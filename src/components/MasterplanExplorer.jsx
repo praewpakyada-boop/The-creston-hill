@@ -185,12 +185,12 @@ export default function MasterplanExplorer({ compact = false, onOpenFull }) {
                         top: `${pin.y}%`,
                         transform: `translate(-50%, -50%) scale(${1 / scale})`,
                       }}
-                      className="group pointer-events-auto absolute flex h-10 w-10 items-center justify-center rounded-full focus-visible:outline-none"
+                      className="group pointer-events-auto absolute flex h-10 w-10 items-center justify-center focus-visible:outline-none"
                       data-testid={`masterplan-hotspot-${pin.id}`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`pointer-events-none absolute h-6 w-6 rounded-full border transition-all duration-300 ease-estate ${
+                        className={`pointer-events-none absolute h-6 w-6 border transition-all duration-300 ease-estate ${
                           isActive
                             ? "scale-100 border-espresso/75 bg-porcelain/55 opacity-100"
                             : "scale-75 border-walnut/35 bg-porcelain/25 opacity-70 group-hover:scale-100 group-hover:border-bronze group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:border-bronze group-focus-visible:opacity-100"
@@ -198,7 +198,7 @@ export default function MasterplanExplorer({ compact = false, onOpenFull }) {
                       />
                       <span
                         aria-hidden="true"
-                        className={`pointer-events-none relative h-2.5 w-2.5 rounded-full border border-porcelain shadow-[0_1px_4px_rgba(36,22,17,0.45)] transition-all duration-300 ease-estate ${
+                        className={`pointer-events-none relative h-2.5 w-2.5 border border-porcelain transition-all duration-300 ease-estate ${
                           isActive
                             ? "scale-125 bg-bronze"
                             : "bg-espresso group-hover:scale-110 group-hover:bg-bronze group-focus-visible:scale-110 group-focus-visible:bg-bronze"
@@ -207,7 +207,7 @@ export default function MasterplanExplorer({ compact = false, onOpenFull }) {
                       {isActive && (
                         <span
                           aria-hidden="true"
-                          className={`pointer-events-none absolute left-1/2 hidden whitespace-nowrap border border-champagne/30 bg-[#241611]/92 px-2.5 py-1 font-editorial-sans text-[10px] font-medium uppercase tracking-[0.18em] text-porcelain shadow-md backdrop-blur-sm md:block ${
+                          className={`pointer-events-none absolute left-1/2 hidden whitespace-nowrap border border-champagne/30 bg-[#241611]/92 px-2.5 py-1 font-editorial-sans text-[10px] font-medium uppercase tracking-[0.18em] text-porcelain backdrop-blur-sm md:block ${
                             labelPlacement.vertical === "above"
                               ? "-top-1 -translate-x-1/2 -translate-y-full"
                               : "-bottom-1 -translate-x-1/2 translate-y-full"
@@ -233,7 +233,7 @@ export default function MasterplanExplorer({ compact = false, onOpenFull }) {
               onMouseEnter={() => setHoveredId(activeHotspot.id)}
               onMouseLeave={() => setHoveredId(null)}
               onClick={(ev) => ev.stopPropagation()}
-              className="absolute left-3.5 top-3.5 z-20 hidden w-[min(15.75rem,30%)] min-w-[13.5rem] border border-champagne/25 bg-[#241611]/95 p-4 text-left text-porcelain shadow-[0_22px_48px_-14px_rgba(18,12,9,0.58)] backdrop-blur-md transition-[opacity,transform] duration-200 ease-estate md:block"
+              className="absolute left-3.5 top-3.5 z-20 hidden w-[min(15.75rem,30%)] min-w-[13.5rem] border border-champagne/25 bg-[#241611]/95 p-4 text-left text-porcelain backdrop-blur-md transition-[opacity,transform] duration-200 ease-estate md:block"
               data-testid="masterplan-hotspot-popover"
               data-hotspot-id={activeHotspot.id}
             >

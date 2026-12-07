@@ -324,7 +324,7 @@ export default function LandPlots() {
               </div>
 
               {/* Bottom Panoramic Video Film Strip (replaces 4 static tiles) */}
-              <div className="relative overflow-hidden border border-[#D8D0C5] bg-[#2E2520] shadow-[0_24px_60px_-38px_rgba(74,59,52,0.22)]" data-testid="land-photo-strip">
+              <div className="relative overflow-hidden border border-[#D8D0C5] bg-[#2E2520]" data-testid="land-photo-strip">
                 <div className="relative aspect-[1918/552] w-full">
                   <video
                     src="/media/land-panoramic-logos.mov?v=1"
@@ -392,7 +392,7 @@ export default function LandPlots() {
       {/* Aerial Spatial Overview */}
       {(!aerialOverview.empty || visualEditMode) && (
         <figure id="land-details" className="container-x border-b border-walnut/12 py-16 md:py-24" data-testid="land-aerial">
-          <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
+          <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2">
             <ImageReveal className="relative aspect-[16/9] overflow-hidden bg-limestone md:aspect-[2.2/1]">
               <EditableMediaElement
                 slotId="land.aerial.overview"
@@ -447,7 +447,7 @@ export default function LandPlots() {
 
             {/* Double-Framed Sculpted Architectural Ledger Panel */}
             <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
-              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 text-left shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
+              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 text-left">
                 <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA] px-6 py-8 sm:px-10 sm:py-10">
                   <dl className="divide-y divide-[#D8D0C5]">
                     {l.facts.items.map((f, i) => (
@@ -512,7 +512,7 @@ export default function LandPlots() {
               <Reveal
                 key={metric.label}
                 delay={idx * 0.08}
-                className="group relative flex flex-col justify-between border border-[#D8D0C5] bg-gradient-to-b from-[#FAF7F2] to-[#EFE7DC]/65 p-7 text-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_28px_64px_-34px_rgba(74,59,52,0.28)]"
+                className="group relative flex flex-col justify-between border border-[#D8D0C5] bg-gradient-to-b from-[#FAF7F2] to-[#EFE7DC]/65 p-7 text-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -558,7 +558,7 @@ export default function LandPlots() {
               aria-label={
                 isThai
                   ? "ม่านน้ำตกหินธรรมชาติ สนามหญ้าสีเขียว และบ้านพักอาศัยท่ามกลางแสงแดดยามเช้า ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
-                  : "Cascading stone weir waterfall, sunlit lawn and limestone residence at The Creston Hill, Khao Yai"
+                  : "Cascading stone weir waterfall, sunlit lawn and limestone home at The Creston Hill, Khao Yai"
               }
               className="h-full w-full object-cover object-center !filter-none"
             />

@@ -208,7 +208,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
               <motion.div
                 animate={reduce ? undefined : { rotateX: tilt.rx * 0.55, rotateY: tilt.ry * 0.55 }}
                 transition={{ type: "spring", stiffness: 120, damping: 18, mass: 0.6 }}
-                className="relative mx-auto h-[58svh] w-full overflow-hidden rounded-t-[999px] bg-[#2E2520] shadow-[0_42px_100px_-34px_rgba(42,32,26,0.48)] will-change-transform sm:h-[68svh] lg:h-[78svh]"
+                className="relative mx-auto h-[58svh] w-full overflow-hidden bg-[#2E2520] will-change-transform sm:h-[68svh] lg:h-[78svh]"
                 style={{ transformStyle: "preserve-3d" }}
               >
                 <ParallaxFrame className="h-full w-full" range={6}>
@@ -443,7 +443,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
             <Reveal
               key={p.icon}
               delay={idx * 0.06}
-              className="group relative flex flex-col items-center border border-[#D8D0C5] bg-gradient-to-b from-[#FAF6EF] to-[#F3ECE2] px-6 py-9 text-center shadow-[0_18px_48px_-34px_rgba(74,59,52,0.22)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_28px_64px_-34px_rgba(74,59,52,0.28)]"
+              className="group relative flex flex-col items-center border border-[#D8D0C5] bg-gradient-to-b from-[#FAF6EF] to-[#F3ECE2] px-6 py-9 text-center transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A]"
             >
               <span className="mb-4 font-display text-[13px] font-light tracking-[0.2em] text-[#A49386] tabular-nums">
                 {String(idx + 1).padStart(2, "0")}

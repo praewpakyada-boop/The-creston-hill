@@ -475,7 +475,7 @@ export default function Header() {
           )}
         </NavLink>
         <div className="pointer-events-none invisible absolute left-0 top-full z-40 translate-y-2 pt-3 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within/collections:pointer-events-auto group-focus-within/collections:visible group-focus-within/collections:translate-y-0 group-focus-within/collections:opacity-100 group-hover/collections:pointer-events-auto group-hover/collections:visible group-hover/collections:translate-y-0 group-hover/collections:opacity-100">
-          <ul className="min-w-[196px] border border-[#D8D0C5] bg-[#F7F2EA]/95 py-2 text-left text-[#4A3B34] shadow-[0_20px_44px_-18px_rgba(74,59,52,0.26)] backdrop-blur-md">
+          <ul className="min-w-[196px] border border-[#D8D0C5] bg-[#F7F2EA]/95 py-2 text-left text-[#4A3B34] backdrop-blur-md">
             {[
               { path: "/collections/creston-i", label: "Creston I" },
               { path: "/collections/creston-ii", label: "Creston II" },

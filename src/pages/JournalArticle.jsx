@@ -29,7 +29,7 @@ const ARTICLE_PLATES = {
     heroCaptionEn: "The Creston Hill valley in late afternoon light",
     heroCaptionTh: "หุบเขาเดอะ เครสตัน ฮิลล์ ในแสงยามบ่าย",
     insetImage: "/assets/estate-lakeside.webp",
-    insetCaptionEn: "Valley ridges and neighbouring lagoon outlook",
+    insetCaptionEn: "Valley ridges and neighbouring lake outlook",
     insetCaptionTh: "แนวสันเขาและทิวทัศน์ผืนน้ำโดยรอบหุบเขา",
   },
   "days-set-by-the-valleys-light": {

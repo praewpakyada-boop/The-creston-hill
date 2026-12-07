@@ -394,8 +394,8 @@ test('Locked v5 FINAL Grep Acceptance & Structural Guards', async () => {
   const footerSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Footer.jsx'), 'utf8');
   assert.equal(/<Mail\b/.test(footerSrc), false, 'Footer email link must not render the Mail SVG icon');
 
-  const estateSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/data/estate.js'), 'utf8');
-  assert.match(estateSrc, /email:\s*"enquiries@crestonhill\.com"/);
+  const estateSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/data/estate.ts'), 'utf8');
+  assert.match(estateSrc, /email:\s*['"]enquiries@crestonhill\.com['"]/);
   assert.equal(/estate-aerial\.webp/.test(estateSrc), false);
 
   const cssSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf8');

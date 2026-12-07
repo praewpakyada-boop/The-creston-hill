@@ -385,7 +385,7 @@ export default function HomeHero() {
                 href="#vision"
                 data-testid="home-hero-primary"
                 aria-label={isThai ? "สัมผัสประสบการณ์" : "Scroll to explore"}
-                className="group inline-flex min-h-11 flex-col items-center gap-2 px-4 py-1 text-[#F7F2EA] drop-shadow-[0_1px_10px_rgba(74,59,52,0.45)] transition-opacity duration-300 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7F2EA]"
+                className="group inline-flex min-h-11 flex-col items-center gap-2 px-4 py-1 text-[#F7F2EA] transition-opacity duration-300 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7F2EA]"
               >
                 <span
                   className={`font-editorial-sans font-medium text-[#F7F2EA] ${

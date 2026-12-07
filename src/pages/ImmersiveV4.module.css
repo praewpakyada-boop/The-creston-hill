@@ -120,14 +120,15 @@
 .soundDot {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 0;
   background-color: var(--ci-limestone);
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  transition: background-color 0.3s ease;
 }
 
 .soundDotOn {
   background-color: var(--ci-warm-walnut);
-  box-shadow: 0 0 0 4px rgba(196, 173, 138, 0.34);
+  outline: 1px solid var(--ci-champagne);
+  outline-offset: 2px;
 }
 
 /* Background Topographic Plane (0.42x) */
@@ -327,7 +328,6 @@
   backdrop-filter: blur(12px);
   border-left: 2px solid var(--ci-champagne);
   padding: 32px 36px;
-  box-shadow: 0 24px 56px rgba(74, 59, 52, 0.14);
 }
 
 .act02AtmoBadge {
@@ -359,7 +359,6 @@
   backdrop-filter: blur(14px);
   border: 1px solid rgba(196, 173, 138, 0.55);
   padding: 26px 30px;
-  box-shadow: 0 24px 60px rgba(74, 59, 52, 0.18);
   will-change: opacity, transform;
 }
 

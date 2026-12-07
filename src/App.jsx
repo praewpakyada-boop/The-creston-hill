@@ -116,6 +116,23 @@ function LocaleSite() {
 
   useImmersiveMotion(mainRef, basePath);
 
+  // CI v0.96 failsafe: ensure every section and footer becomes visible within 2500ms.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      document.querySelectorAll("main section, main article, main figure, footer").forEach((el) => {
+        if (el instanceof HTMLElement) {
+          const computed = window.getComputedStyle(el);
+          if (parseFloat(computed.opacity) < 0.99 || computed.visibility === "hidden") {
+            el.style.opacity = "1";
+            el.style.visibility = "visible";
+            el.style.transform = "none";
+          }
+        }
+      });
+    }, 2500);
+    return () => window.clearTimeout(timer);
+  }, [basePath]);
+
   const handleExitComplete = useCallback(() => {
     performRouteScroll(hashRef.current);
   }, []);
@@ -138,12 +155,13 @@ function LocaleSite() {
                   <Route path="home" element={<Moved path="/" />} />
                   <Route path="immersive" element={<Moved path="/" />} />
                   <Route path="estate" element={<Estate />} />
-                  <Route path="legacy" element={<Legacy />} />
+                  <Route path="philosophy" element={<Legacy />} />
+                  <Route path="legacy" element={<Moved path="/philosophy" />} />
                   <Route path="masterplan" element={<LandPlots />} />
                   <Route path="collections" element={<Collections />} />
                   <Route path="collections/land" element={<Moved path="/masterplan" />} />
-                  <Route path="collections/architectural-language" element={<Moved path="/legacy#architectural-language" />} />
-                  <Route path="architectural-language" element={<Moved path="/legacy#architectural-language" />} />
+                  <Route path="collections/architectural-language" element={<Moved path="/philosophy#architectural-language" />} />
+                  <Route path="architectural-language" element={<Moved path="/philosophy#architectural-language" />} />
                   <Route path="collections/:key" element={<CollectionDetail />} />
                   <Route path="experiences" element={<Experiences />} />
                   <Route path="lifestyles" element={<Lifestyles />} />

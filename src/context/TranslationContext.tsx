@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { approvedText } from "@/content/approved-content";
 import {
   CONTENT,
   DEFAULT_LOCALE,
@@ -184,8 +185,8 @@ export function TranslationProvider({ lang: forcedLang, children }: TranslationP
 
   const mergedCopy = useMemo<TranslationDictionary>(() => {
     const effective = isDraftPreviewMode()
-      ? { ...(cloudText?.[activeLang] || {}), ...(textOverrides?.[activeLang] || {}) }
-      : cloudText?.[activeLang] || {};
+      ? { ...(cloudText?.[activeLang] || {}), ...approvedText[activeLang], ...(textOverrides?.[activeLang] || {}) }
+      : { ...(cloudText?.[activeLang] || {}), ...approvedText[activeLang] };
     return applyTextOverrides(CONTENT[activeLang], effective) as TranslationDictionary;
   }, [activeLang, cloudText, textOverrides]);
 

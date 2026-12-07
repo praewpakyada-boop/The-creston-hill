@@ -84,7 +84,7 @@ const en = {
       caption: "KHAO YAI · THE ESTATE",
       film: "Watch the film",
       filmTitle: "The Creston Hill — Estate Film",
-      filmCaption: "Aerial arrival across the Mu Si valley and estate lagoon.",
+      filmCaption: "Aerial arrival across the Mu Si valley and estate lake.",
       filmPlay: "Play film",
       filmPause: "Pause film",
       filmMute: "Mute sound",
@@ -133,7 +133,7 @@ const en = {
         {
           title: "THE MASTERPLAN",
           sub: "SHAPED BY NATURAL ELEVATION, FACING STILL WATER",
-          body: "Planned with low-density discipline. Wooded lanes follow the ridge contours, with the valley lagoon as the outlook, giving every plot room to breathe.",
+          body: "Planned with low-density discipline. Wooded lanes follow the ridge contours, with the valley lake as the outlook, giving every plot room to breathe.",
           footnote:
             "Presented as an estate-wide spatial illustration. Exact plot boundaries are confirmed directly through official title documents.",
           cta: "VIEW THE MASTERPLAN →",
@@ -183,12 +183,12 @@ const en = {
           tab: "Private Sanctuary",
           eyebrow: "QUIET SECLUSION IN A KHAO YAI VALLEY",
           lines: ["Unhurried", "valley living."],
-          body: "A secluded valley setting where unhurried living comes naturally, with the lagoon, groves and ridges of Khao Yai as your daily horizon.",
+          body: "A secluded valley setting where unhurried living comes naturally, with the lake, groves and ridges of Khao Yai as your daily horizon.",
           cta: "EXPLORE LIFESTYLE & GALLERY",
-          alt: "Still valley lagoon and sunlit terrace surrounded by Khao Yai hills",
+          alt: "Still valley lake and sunlit terrace surrounded by Khao Yai hills",
           stats: [
             { label: "ELEVATION", value: "Khao Yai Foothills", confirmed: false },
-            { label: "LANDSCAPE", value: "Lagoon Views & Groves", confirmed: true },
+            { label: "LANDSCAPE", value: "Lake Views & Groves", confirmed: true },
             { label: "SETTING", value: "Mu Si, Pak Chong, Khao Yai", confirmed: true },
           ],
         },
@@ -236,7 +236,7 @@ const en = {
       title: "Nature Sets the Rhythm. Architecture Answers.",
       text: "Curated for those who prize space, stillness and understated grace. Framed by ancient ridges and open horizons, this valley invites your family to shape a life of enduring meaning.",
       cta: "EXPLORE OUR PHILOSOPHY →",
-      caption: "The valley lagoon and the quiet valley around it",
+      caption: "The valley lake and the quiet valley around it",
     },
     land: {
       eyebrow: "LAND COLLECTION",
@@ -247,7 +247,7 @@ const en = {
     masterplan: {
       eyebrow: "THE MASTERPLAN",
       title: "One Valley. Thoughtfully Governed.",
-      text: "Planned with low-density discipline. Wooded lanes follow the ridge contours, with the valley lagoon as the outlook, giving every plot room to breathe.",
+      text: "Planned with low-density discipline. Wooded lanes follow the ridge contours, with the valley lake as the outlook, giving every plot room to breathe.",
       cta: "VIEW THE MASTERPLAN →",
     },
     collections: {
@@ -369,7 +369,7 @@ const en = {
       text: "Creston I to IV show what the guidelines make possible: four interpretations, one valley.",
     },
     gallery: [
-      { cap: "Valley lagoon and lakeside perspective" },
+      { cap: "Valley lake and lakeside perspective" },
       { cap: "Dusk light across the estate waters" },
       { cap: "Creston IV · COMPLETED ARCHITECTURAL REFERENCE · THE CRESTON HILL" },
       { cap: "Sheltered pool terrace and garden pavilion" },
@@ -399,7 +399,7 @@ const en = {
   masterplan: {
     metaTitle: "Masterplan — The Creston Hill, Khao Yai",
     metaDesc:
-      "The Creston Hill masterplan: 57 private land plots, most around one rai, in eight low-density zones in a lagoon-side valley setting.",
+      "The Creston Hill masterplan: 57 private land plots, most around one rai, in eight low-density zones in a lakeside valley setting.",
     hero: {
       eyebrow: "MASTERPLAN · PAK CHONG, KHAO YAI",
       lines: ["One Valley.", "Thoughtfully Governed."],
@@ -441,7 +441,7 @@ const en = {
       alt: "Illustrative valley perspective of The Creston Hill in Mu Si, Pak Chong, Khao Yai",
       caption:
         "Illustrative valley perspective of The Creston Hill, Mu Si, Pak Chong, Khao Yai.",
-      note: "Internal roads and open green corridors link all eight planning zones, with the valley lagoon as the estate's central view.",
+      note: "Internal roads and open green corridors link all eight planning zones, with the valley lake as the estate's central view.",
       places: {
         overview: {
           name: "Valley Overview",
@@ -459,7 +459,7 @@ const en = {
     explorer: {
       eyebrow: "TOTAL PRIVATE ESTATE: 57 LAND PLOTS",
       heading: "Eight zones in the valley.",
-      lead: "Eight low-density zones (A, B, C, D, E-1, E-2, F and G) set along the valley contours, with the lagoon and wooded ridges as their outlook.",
+      lead: "Eight low-density zones (A, B, C, D, E-1, E-2, F and G) set along the valley contours, with the lake and wooded ridges as their outlook.",
       title: "Explore by Zone",
       hint: "Select a zone to highlight its setting on the masterplan. Use the controls to zoom and pan.",
       all: "All Zones",
@@ -480,7 +480,7 @@ const en = {
           tag: "Zone A · A1–A8",
           title: "Zone A · Lakeside Enclave",
           description:
-            "Lakeside plots oriented towards the central lagoon and wooded ridges, including plot A1 where Creston IV stands as a completed architectural reference.",
+            "Lakeside plots oriented towards the central lake and wooded ridges, including plot A1 where Creston IV stands as a completed architectural reference.",
           cta: "View Creston I",
         },
         b: {
@@ -541,7 +541,7 @@ const en = {
         },
         lagoon: {
           tag: "Landscape · Water",
-          title: "Valley Lagoon",
+          title: "Valley Lake",
           description:
             "Still valley water reflecting morning mist and forested ridges at the heart of The Creston Hill.",
           cta: "Explore Philosophy",
@@ -635,8 +635,8 @@ const en = {
     },
     photoCaps: {
       front: "Front elevation",
-      lakeside: "Lagoon-side elevation",
-      dusk: "Lagoon-side elevation at dusk",
+      lakeside: "Lakeside elevation",
+      dusk: "Lakeside elevation at dusk",
       pool: "Pool terrace",
       pavilion: "Pool and garden pavilion",
       living: "Living room",
@@ -779,7 +779,7 @@ const en = {
         "Sunset mist drifting across the Khao Yai valley hills",
         "Lakeside sanctuary and forested ridgelines at The Creston Hill",
         "Estate cascading waterfall and sunlit valley trees",
-        "Tranquil estate lagoon framed by wooded slopes",
+        "Tranquil estate lake framed by wooded slopes",
       ],
     },
     alt: "Illustrative aerial overview of the private land parcels at The Creston Hill, Khao Yai",
@@ -907,7 +907,7 @@ const en = {
         {
           no: "01",
           title: "Morning",
-          text: "Light arrives slowly across the valley, through the mist and over the lagoon.",
+          text: "Light arrives slowly across the valley, through the mist and over the lake.",
         },
         {
           no: "02",
@@ -949,7 +949,7 @@ const en = {
     sec2: {
       eyebrow: "VALLEY RHYTHM",
       heading: "Moments Shaped by Nature.",
-      body: "Where expansive lawns, quiet lanes and mountain air invite reflection and easy gathering, with the lagoon as the backdrop.",
+      body: "Where expansive lawns, quiet lanes and mountain air invite reflection and easy gathering, with the lake as the backdrop.",
     },
     residence: {
       eyebrow: "A SENSE OF PLACE",
@@ -983,7 +983,7 @@ const en = {
       items: [
         {
           title: "Still valley waters",
-          text: "The valley lagoon, the estate's central view, reflecting morning mist and wooded ridges.",
+          text: "The valley lake, the estate's central view, reflecting morning mist and wooded ridges.",
         },
         {
           title: "Expansive lawns",
@@ -1010,7 +1010,7 @@ const en = {
         },
         {
           title: "A World Heritage forest",
-          text: "Part of the Dong Phayayen–Khao Yai Forest Complex, inscribed by UNESCO in 2005.",
+          text: "Part of the Dong Phayayen–Khao Yai Forest Complex, a protected highland forest reserve.",
         },
         {
           title: "The Khao Yai countryside",
@@ -1020,7 +1020,7 @@ const en = {
     },
     gallery: [
       { cap: "Limestone garden waterfall and sunlit estate terrace" },
-      { cap: "Evening reflection across the valley lagoon and Khao Yai ridge" },
+      { cap: "Evening reflection across the valley lake and Khao Yai ridge" },
       { cap: "Morning mist drifting above the lakeside valley" },
       { cap: "Morning stillness along the pool terrace" },
       { cap: "Unhurried private dining" },
@@ -1165,7 +1165,7 @@ const en = {
       submit: "ENQUIRE →",
       sending: "SENDING",
       confidentiality:
-        "Your details are used only to respond to your enquiry and are never sold or passed to third parties.",
+        "Your details are used only to respond to your enquiry and are never shared with third parties.",
       verticalLabel: "KHAO YAI · PRIVATE ESTATE",
       illustrativeBadge: "ILLUSTRATIVE IMAGE",
       referenceLabel: "Enquiry reference",
@@ -1347,7 +1347,7 @@ const en = {
     },
     pano: {
       eyebrow: "PANORAMIC VIEW",
-      title: "Across the Valley Lagoon.",
+      title: "Across the Valley Lake.",
       hint: "Drag, or use the arrow keys, to look around",
       badge: "Panoramic photograph",
       left: "Look left",
@@ -1417,10 +1417,10 @@ const en = {
         declaration: "ARCHITECTURAL FREEDOM WITHIN A GUIDED VALLEY ESTATE",
         body: "Experience the quiet stillness of a secluded valley estate: architectural freedom guided by thoughtful standards that keep every home in harmony with the landscape.",
         cta: "EXPLORE LIFESTYLE & GALLERY →",
-        alt: "Saltwater pool terrace overlooking the valley lagoon and Khao Yai hills",
+        alt: "Saltwater pool terrace overlooking the valley lake and Khao Yai hills",
         specs: [
           { label: "Setting", value: "Mu Si, Pak Chong, Khao Yai" },
-          { label: "Landscape", value: "Lagoon Views & Groves" },
+          { label: "Landscape", value: "Lake Views & Groves" },
           { label: "Architecture", value: "Your Chosen Architect" },
         ],
       },
@@ -1435,13 +1435,13 @@ const en = {
           title: "LAND COLLECTION",
           declaration: "ARCHITECTURAL FREEDOM, BEGINNING WITH THE LAND",
           body: "Begin with the land itself. Fifty-seven generous valley plots across Zones A to G, offering private orientation, enduring privacy, and the freedom to commission a home shaped entirely around your family.",
-          alt: "Lagoon-side landscape view across The Creston Hill valley",
+          alt: "Lakeside landscape view across The Creston Hill valley",
         },
         masterplan: {
           title: "THE MASTERPLAN",
           declaration: "EIGHT ZONES SHAPED BY NATURAL ELEVATION, FACING STILL WATER",
-          body: "Planned with deliberate low-density discipline: winding wooded lanes follow the ridge contours, with the valley lagoon as the outlook, so every parcel has room to breathe.",
-          alt: "Aerial overview of the valley zones and central lagoon",
+          body: "Planned with deliberate low-density discipline: winding wooded lanes follow the ridge contours, with the valley lake as the outlook, so every parcel has room to breathe.",
+          alt: "Aerial overview of the valley zones and central lake",
         },
         lifestyle: {
           title: "SANCTUARY LIVING",
