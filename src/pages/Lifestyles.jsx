@@ -26,6 +26,7 @@ export default function Lifestyles() {
   const content = useLifestylesContent();
 
   const [activeCategory, setActiveCategory] = useState("all");
+  const [hoveredMomentIdx, setHoveredMomentIdx] = useState(null);
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const triggerRefs = useRef([]);
 
@@ -106,7 +107,15 @@ export default function Lifestyles() {
       {/* Section 1: Morning / Afternoon / Evening Sculpted Photographic Triptych — Valley Water-Ripple Motif */}
       <SectionReveal
         id="lifestyles-moments"
-        className="relative scroll-mt-12 overflow-hidden bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28"
+        className={`relative scroll-mt-12 overflow-hidden py-20 transition-colors duration-700 md:py-28 ${
+          hoveredMomentIdx === 0
+            ? "bg-[#F7F2EA]"
+            : hoveredMomentIdx === 1
+              ? "bg-[#F4EEE4]"
+              : hoveredMomentIdx === 2
+                ? "bg-[#EFE7DC]"
+                : "bg-[#F7F2EA]"
+        }`}
         data-testid="lifestyles-moments"
       >
         {/* Lifestyle Signature Motif: Serene Valley Horizon & Lakeside Ripple Curves */}
@@ -132,7 +141,11 @@ export default function Lifestyles() {
                   {moment.resolved.empty ? (
                     <EmptySlotAdminPlaceholder slotId={moment.slotId} className="aspect-[3/4]" />
                   ) : (
-                    <div className="group border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A]">
+                    <div
+                      onMouseEnter={() => setHoveredMomentIdx(idx)}
+                      onMouseLeave={() => setHoveredMomentIdx(null)}
+                      className="group border border-[#D8D0C5] bg-[#EFE7DC] p-2 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A]"
+                    >
                       <button
                         ref={(el) => {
                           triggerRefs.current[idx] = el;
@@ -252,7 +265,9 @@ export default function Lifestyles() {
                   const plateNum = String(visibleIdx + 1).padStart(2, "0");
                   const itemDelay = getStaggerDelay(visibleIdx % 3, 0.08);
                   return (
-                    <figure
+                    <m.figure
+                      layout={!reduce}
+                      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                       key={item.id || `${item.src}-${item.origIdx}`}
                       className={`group text-left ${activeCategory === "all" ? item.span : "md:col-span-6"}`}
                     >
@@ -296,7 +311,7 @@ export default function Lifestyles() {
                           {`${content.gallery.platePrefix} ${plateNum}`}
                         </span>
                       </ScrollFade>
-                    </figure>
+                    </m.figure>
                   );
                 })}
               </div>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -8,12 +8,18 @@ import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedi
 import MagneticButton from "@/components/MagneticButton";
 import { RollingText } from "@/components/motion";
 import { EDITORIAL_EASE } from "@/lib/editorialMotion";
+import { highlandAudio } from "@/lib/highlandAudio";
 
-const HERO_POSTER = "/media/hero-valley.jpg?v=7";
+const ValleyAtmosphereCanvas = lazy(() => import("@/components/ValleyAtmosphereCanvas"));
+
+const HERO_POSTER = "/media/home-hero-valley-poster.jpg";
+const HERO_VALLEY_POSTER = HERO_POSTER;
+const HERO_INTRO_POSTER = "/media/home-hero-intro-poster.jpg";
+const HERO_INTRO_VIDEO = "/media/home-hero-intro-6s.mp4";
 const HERO_VIDEO_MP4 = "/media/hero-valley.mp4?v=7";
-const LOOP_CROSSFADE_THRESHOLD_SECONDS = 0.6;
-const FADE_IN_MS = 400;
-const FADE_OUT_MS = 600;
+const HERO_LOOP_VIDEO = HERO_VIDEO_MP4;
+const INTRO_HANDOFF_LEAD_SECONDS = 0.6;
+const CROSSFADE_MS = 600;
 
 function detectShouldUseVideo() {
   if (typeof window === "undefined") return false;
@@ -199,12 +205,16 @@ export default function HomeHero() {
     const activeEl = getActiveVideo();
     if (!activeEl) return;
     if (activeEl.paused) {
-      activeEl.play().then(() => setPaused(false)).catch(() => {});
+      activeEl.play().then(() => {
+        setPaused(false);
+        if (!muted) highlandAudio.setActive(true);
+      }).catch(() => {});
     } else {
       activeEl.pause();
       setPaused(true);
+      highlandAudio.setActive(false);
     }
-  }, [getActiveVideo]);
+  }, [getActiveVideo, muted]);
 
   const toggleMute = useCallback(() => {
     const nextMuted = !muted;
@@ -217,8 +227,35 @@ export default function HomeHero() {
     if (!nextMuted && activeEl && activeEl.paused) {
       activeEl.play().then(() => setPaused(false)).catch(() => {});
     }
+    highlandAudio.setActive(!nextMuted);
     setMuted(nextMuted);
   }, [getActiveVideo, muted]);
+
+  useEffect(() => () => highlandAudio.setActive(false), []);
+
+  // Pause hero video & ambient audio when scrolled completely offscreen to maintain 60fps
+  useEffect(() => {
+    const heroEl = heroRef.current;
+    if (!heroEl || typeof window === "undefined" || !("IntersectionObserver" in window)) return undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting ?? true;
+        const activeEl = getActiveVideo();
+        if (!visible) {
+          if (activeEl && !activeEl.paused) activeEl.pause();
+          highlandAudio.setActive(false);
+        } else if (!paused) {
+          if (activeEl && activeEl.paused && allowVideo && heroIsVideo && !videoFailed) {
+            activeEl.play().catch(() => {});
+          }
+          if (!muted) highlandAudio.setActive(true);
+        }
+      },
+      { threshold: 0.02 },
+    );
+    io.observe(heroEl);
+    return () => io.disconnect();
+  }, [getActiveVideo, paused, muted, allowVideo, heroIsVideo, videoFailed]);
 
   const activePoster =
     allowVideo && isDefaultTwoStageSequence && stage === "intro" ? HERO_INTRO_POSTER : heroPosterSrc;
@@ -237,11 +274,19 @@ export default function HomeHero() {
           : "The Creston Hill, Khao Yai — Private Valley Land & American Contemporary Architecture"}
       </h1>
 
-      {/* Full-Frame Native 4K UHD Cinema Stage with Restrained Scroll Depth */}
+      {/* Full-Frame Native 4K UHD Cinema Stage with 1.04 -> 1.0 Settle & Restrained Scroll Depth */}
       <m.div
         className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
+        initial={reduce ? false : { scale: 1.04 }}
+        animate={reduce ? undefined : { scale: 1 }}
+        transition={{ duration: 1.6, ease: EDITORIAL_EASE }}
         style={reduce ? undefined : { y: mediaY, scale: mediaScale }}
       >
+        {!reduce && (
+          <Suspense fallback={null}>
+            <ValleyAtmosphereCanvas paused={paused} />
+          </Suspense>
+        )}
         {/* Stage 2 (Pre-buffered Underneath): Continuous 4K UHD Valley Film Loop */}
         {allowVideo && heroIsVideo && !videoFailed && (
           <video

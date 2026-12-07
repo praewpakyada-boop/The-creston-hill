@@ -325,15 +325,15 @@
 }
 
 @utility btn-solid {
-  @apply btn border-walnut bg-walnut text-porcelain hover:border-bronze hover:bg-bronze hover:text-porcelain hover:shadow-[0_12px_28px_-14px_rgba(47,36,29,0.28)];
+  @apply btn border-[#4A3B34] bg-[#4A3B34] text-[#F7F2EA] hover:border-[#5D4B43] hover:bg-[#5D4B43] hover:text-[#F7F2EA];
 }
 
 @utility btn-line {
-  @apply btn border-walnut/30 text-walnut hover:border-walnut hover:bg-walnut hover:text-porcelain hover:shadow-[0_10px_24px_-12px_rgba(47,36,29,0.2)];
+  @apply btn border-[#4A3B34]/30 text-[#4A3B34] hover:border-[#4A3B34] hover:bg-[#4A3B34] hover:text-[#F7F2EA];
 }
 
 @utility btn-light {
-  @apply btn border-porcelain/55 text-porcelain hover:border-ivory hover:bg-ivory hover:text-walnut hover:shadow-[0_12px_28px_-12px_rgba(18,12,9,0.35)];
+  @apply btn border-[#F7F2EA]/55 text-[#F7F2EA] hover:border-[#EFE7DC] hover:bg-[#EFE7DC] hover:text-[#4A3B34];
 }
 
 @utility link-line {

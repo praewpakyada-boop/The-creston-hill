@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import { VisualSlotBadge, EmptySlotAdminPlaceholder, buildCropStyle } from "@/components/media/EditableMedia";
@@ -65,12 +65,13 @@ export default function ResidenceCard({
         data-cursor-label="VIEW"
       >
         <figure>
-          {resolved.empty || !resolved.src ? (
-            visualEditMode ? (
-              <EmptySlotAdminPlaceholder slotId={slotId} className={aspect} />
-            ) : null
-          ) : (
-            <ImageReveal y={16} scale={1.02} className={`relative overflow-hidden bg-[#EFE7DC] ${aspect}`}>
+          <m.div layoutId={reduce ? undefined : `creston-plate-${residence.slug}`}>
+            {resolved.empty || !resolved.src ? (
+              visualEditMode ? (
+                <EmptySlotAdminPlaceholder slotId={slotId} className={aspect} />
+              ) : null
+            ) : (
+              <ImageReveal y={16} scale={1.02} className={`relative overflow-hidden bg-[#EFE7DC] ${aspect}`}>
               {resolved.kind === "video" && !reduce ? (
                 <video
                   key={resolved.src}
@@ -102,6 +103,7 @@ export default function ResidenceCard({
               <VisualSlotBadge slotId={slotId} position="top-right" />
             </ImageReveal>
           )}
+          </m.div>
         </figure>
       </Link>
 

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useLocationContent } from "@/hooks/useContent";
 import usePageMeta from "@/hooks/usePageMeta";
@@ -13,6 +14,8 @@ export default function Location() {
   const l = t.location;
   const content = useLocationContent();
   const gh = content.gettingHere;
+  const [activeDistanceId, setActiveDistanceId] = useState(null);
+  const activeDistance = gh.distances.find((d) => d.id === activeDistanceId) || null;
 
   usePageMeta(l.metaTitle, l.metaDesc, { image: IMG.lake });
 
@@ -63,11 +66,25 @@ export default function Location() {
             {/* Left: Double-Framed Sculpted Cartography Plate */}
             <Reveal className="lg:col-span-6">
               <div
-                className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2.5"
+                className="relative border border-[#D8D0C5] bg-[#EFE7DC] p-2.5"
                 data-motion-exclude="true"
               >
-                <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA] p-1">
+                <div className="relative border border-[#D8D0C5]/80 bg-[#F7F2EA] p-1">
                   <EstateGoogleMap className="mt-0" heightClass="h-[440px] sm:h-[520px] lg:h-[580px]" />
+                  {activeDistance && (
+                    <div
+                      aria-live="polite"
+                      data-testid="location-active-route-indicator"
+                      className="pointer-events-none absolute left-4 top-4 z-20 border border-[#C4AD8A] bg-[#F7F2EA]/95 px-4 py-2.5 text-left text-[#4A3B34]"
+                    >
+                      <p className="font-editorial-sans text-[10px] uppercase tracking-[0.2em] text-[#625D58]">
+                        {isThai ? "เส้นทางอ้างอิง" : "ROUTE VECTOR"}
+                      </p>
+                      <p className="mt-0.5 font-display text-[17px] font-normal text-[#4A3B34]">
+                        {activeDistance.place} · <span className="tabular-nums">{activeDistance.value}</span>
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
               <p className="mt-4 text-left font-editorial-sans text-[12px] leading-relaxed text-[#625D58]">
@@ -123,7 +140,14 @@ export default function Location() {
                         key={row.id}
                         y={10}
                         duration={0.72}
-                        className="group flex items-baseline justify-between gap-4 py-3 first:pt-0"
+                        onMouseEnter={() => setActiveDistanceId(row.id)}
+                        onMouseLeave={() => setActiveDistanceId(null)}
+                        onFocus={() => setActiveDistanceId(row.id)}
+                        onBlur={() => setActiveDistanceId(null)}
+                        tabIndex={0}
+                        className={`group flex cursor-default items-baseline justify-between gap-4 px-2 py-3 transition-colors duration-200 first:pt-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] ${
+                          activeDistanceId === row.id ? "bg-[#EFE7DC]" : ""
+                        }`}
                       >
                         <dt className="flex items-center gap-2.5 font-editorial-sans text-[14.5px] font-normal text-[#4A3B34]">
                           <span aria-hidden="true" className="block h-px w-3 bg-[#C4AD8A] transition-all duration-300 group-hover:w-5" />

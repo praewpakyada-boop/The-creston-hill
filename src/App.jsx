@@ -2,6 +2,7 @@ import "@/App.css";
 import "@/assets/cursor/creston-cursor.css";
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useParams, Navigate } from "react-router-dom";
+import Lenis from "lenis";
 import { AnimatePresence, LazyMotion, MotionConfig, domMax, useReducedMotion } from "framer-motion";
 import { TranslationProvider, stripLocale } from "@/context/TranslationContext";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -19,10 +20,11 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import PageLoader from "@/components/PageLoader";
 import Preloader from "@/components/Preloader";
 import RouteTransitionLoader from "@/components/RouteTransitionLoader";
+import CrestonCursor from "@/components/CrestonCursor";
 import SiteEditorBridge from "@/components/SiteEditorBridge";
 import SitePasswordGate from "@/components/SitePasswordGate";
 import { Toaster } from "@/components/ui/sonner";
-import { scrollToHashTarget, scrollToTopImmediate } from "@/lib/scroll";
+import { scrollToHashTarget, scrollToTopImmediate, setLenis } from "@/lib/scroll";
 import { MOVED } from "@/data/nav";
 import { isJournalLive } from "@/data/journal";
 import Home from "@/pages/Home";
@@ -116,20 +118,30 @@ function LocaleSite() {
 
   useImmersiveMotion(mainRef, basePath);
 
-  // CI v0.96 failsafe: ensure every section and footer becomes visible within 2500ms.
+  // CI v0.96 failsafe: ensure every section and footer becomes visible immediately under ?capture=1 and within 2500ms normally.
   useEffect(() => {
-    const timer = window.setTimeout(() => {
+    const captureMode = new URLSearchParams(window.location.search).get("capture") === "1";
+    const revealAll = () => {
       document.querySelectorAll("main section, main article, main figure, footer").forEach((el) => {
         if (el instanceof HTMLElement) {
           const computed = window.getComputedStyle(el);
-          if (parseFloat(computed.opacity) < 0.99 || computed.visibility === "hidden") {
+          if (captureMode || parseFloat(computed.opacity) < 0.99 || computed.visibility === "hidden") {
             el.style.opacity = "1";
             el.style.visibility = "visible";
             el.style.transform = "none";
           }
         }
       });
-    }, 2500);
+    };
+
+    if (captureMode) {
+      document.documentElement.dataset.capture = "1";
+      revealAll();
+      const raf = window.requestAnimationFrame(revealAll);
+      return () => window.cancelAnimationFrame(raf);
+    }
+
+    const timer = window.setTimeout(revealAll, 2500);
     return () => window.clearTimeout(timer);
   }, [basePath]);
 
@@ -203,7 +215,34 @@ function App() {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
-    // Candidate C Motion Standard: Native scroll only (no scroll hijacking).
+
+    const captureMode = new URLSearchParams(window.location.search).get("capture") === "1";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    if (captureMode || reduced || coarse) {
+      setLenis(null);
+      return undefined;
+    }
+
+    const lenis = new Lenis({
+      lerp: 0.075,
+      duration: 1.35,
+      smoothWheel: true,
+    });
+    setLenis(lenis);
+
+    let rafId = 0;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = window.requestAnimationFrame(raf);
+    };
+    rafId = window.requestAnimationFrame(raf);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      setLenis(null);
+      lenis.destroy();
+    };
   }, []);
 
   return (
@@ -218,6 +257,7 @@ function App() {
             <MediaProvider>
               <BrowserRouter>
                 <TranslationProvider>
+                  <CrestonCursor />
                   <Preloader />
                   <ScrollToTop />
                   <div className="min-h-dvh w-full overflow-x-clip bg-canvas font-body text-walnut">

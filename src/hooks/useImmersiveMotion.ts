@@ -28,6 +28,7 @@ function initialCurtainPhase(isHome: boolean): CurtainPhase {
     !isHome ||
     window.location.hash ||
     new URLSearchParams(window.location.search).get("autostart") === "1" ||
+    new URLSearchParams(window.location.search).get("capture") === "1" ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
   ) {
     return "closed";

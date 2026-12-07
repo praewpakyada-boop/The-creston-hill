@@ -258,6 +258,56 @@ export async function createFirestoreEnquiry(
   }
 }
 
+export async function amendMyEnquiry(
+  user: User,
+  referenceId: string,
+  patch: {
+    phone?: string;
+    preferredDate?: string;
+    preferredReferences?: string[];
+    message?: string;
+    marketingConsent?: boolean;
+  },
+): Promise<void> {
+  if (!user || !user.emailVerified) {
+    throw new Error('A verified Google account is required to amend an enquiry.');
+  }
+  const path = `enquiries/${referenceId}`;
+  const payload: Record<string, unknown> = {
+    updatedAt: serverTimestamp(),
+  };
+
+  if (typeof patch.phone === 'string') {
+    payload.phone = truncateBounded(patch.phone, BLUEPRINT_LIMITS.phoneMaxLength);
+  }
+  if (typeof patch.preferredDate === 'string') {
+    const raw = truncateBounded(patch.preferredDate, BLUEPRINT_LIMITS.preferredDateMaxLength);
+    payload.preferredDate = raw === '' || BLUEPRINT_PATTERNS.preferredDate.test(raw) ? raw : '';
+  }
+  if (Array.isArray(patch.preferredReferences)) {
+    payload.preferredReferences = patch.preferredReferences
+      .map((r) => truncateBounded(String(r), BLUEPRINT_LIMITS.itemIdMaxLength))
+      .filter((r) => BLUEPRINT_PATTERNS.id.test(r))
+      .slice(0, BLUEPRINT_LIMITS.preferredReferencesMaxCount);
+  }
+  if (typeof patch.message === 'string') {
+    const trimmed = truncateBounded(patch.message, BLUEPRINT_LIMITS.messageMaxLength);
+    if (trimmed.length < BLUEPRINT_LIMITS.messageMinLength) {
+      throw new Error('Enquiry message is required.');
+    }
+    payload.message = trimmed;
+  }
+  if (typeof patch.marketingConsent === 'boolean') {
+    payload.marketingConsent = patch.marketingConsent;
+  }
+
+  try {
+    await updateDoc(doc(db, 'enquiries', referenceId), payload);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
 export async function updateEnquiryAdminStatus(
   enquiryId: string,
   status: EnquiryStatus,

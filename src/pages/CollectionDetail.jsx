@@ -14,6 +14,7 @@ import {
 } from "@/components/restored/RestoredPrimitives";
 import { EmptySlotAdminPlaceholder, VisualSlotBadge } from "@/components/media/EditableMedia";
 import { RESIDENCES, coverOf, resolveResidence } from "@/data/estate";
+import SaveToDossierButton from "@/components/SaveToDossierButton";
 
 export default function ResidenceDetail() {
   const { key } = useParams();
@@ -134,6 +135,15 @@ export default function ResidenceDetail() {
             <p className="mt-6 max-w-[44ch] font-editorial-sans text-[13px] leading-[1.7] text-[#625D58]">
               {r.specNote}
             </p>
+
+            <div className="mt-6">
+              <SaveToDossierButton
+                itemId={residence.slug}
+                titleEn={`${data.type} — Architectural Reference`}
+                titleTh={`${data.type} — บ้านตัวอย่างอ้างอิง`}
+                category="residence"
+              />
+            </div>
 
             {residence.key !== "d" && <p className="mt-5 text-sm">{isThai ? "เปิดให้ชมภายนอก" : "Exterior viewing only."}</p>}
             {residence.key === "d" && (r.crestonIvInteriorViewing || r.crestonIvPlotNote) && (

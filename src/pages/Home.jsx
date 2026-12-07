@@ -7,6 +7,7 @@ import { useMedia } from "@/context/MediaContext";
 import { useHomeContent } from "@/hooks/useContent";
 import usePageMeta from "@/hooks/usePageMeta";
 import HomeHero from "@/components/HomeHero";
+import TopographicContourCanvas from "@/components/TopographicContourCanvas";
 import ChapterRail from "@/components/ChapterRail";
 import CrestonChapterAccordion from "@/components/CrestonChapterAccordion";
 import Img from "@/components/Img";
@@ -150,6 +151,9 @@ export default function Home({ preview = false }) {
         className="relative scroll-mt-24 snap-start overflow-hidden border-b border-[#D8D0C5]/80 bg-gradient-to-b from-[#F7F2EA] via-[#F4EDE3] to-[#F7F2EA] py-24 md:py-36"
         data-testid="home-intro"
       >
+        {/* Interactive Bas-Relief Topographic Contour Canvas (0.75–1pt Limestone & Champagne Stone) */}
+        <TopographicContourCanvas className="opacity-70" />
+
         {/* Home Signature Motif: Layered Khao Yai Ridgeline & Horizon Drafting Hairlines */}
         <svg
           aria-hidden="true"

@@ -15,6 +15,7 @@ import {
   buildCropStyle,
 } from "@/components/media/EditableMedia";
 import { IMG, RESIDENCES, ZONES } from "@/data/estate";
+import SaveToDossierButton from "@/components/SaveToDossierButton";
 import { PUBLICATION_GATES } from "@/data/publication";
 
 const MASTERPLAN_HERO_VIDEO = "/media/masterplan-hero-lakeside.mp4?v=4";
@@ -320,6 +321,14 @@ export default function LandPlots() {
                   <p className="mt-5 font-editorial-sans text-[15.5px] font-normal leading-[1.8] text-[#625D58]">
                     {ed.body}
                   </p>
+                  <div className="mt-6">
+                    <SaveToDossierButton
+                      itemId="land-collection"
+                      titleEn="LAND Collection — Bespoke Estate Plots"
+                      titleTh="แปลงที่ดิน — ขนาดประมาณ 1 ไร่"
+                      category="land"
+                    />
+                  </div>
                 </Reveal>
               </div>
 
