@@ -519,7 +519,7 @@ export default function Header() {
           <>
             <RollingText>
               {item.key === "legacy" && !isThai
-                ? "THE LEGACY"
+                ? t.nav.legacy || "PHILOSOPHY"
                 : item.key === "lifestyles" && !isThai
                   ? "LIFESTYLE & GALLERY"
                   : item.key === "enquiry"

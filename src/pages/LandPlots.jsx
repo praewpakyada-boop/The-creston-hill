@@ -332,26 +332,6 @@ export default function LandPlots() {
                 </Reveal>
               </div>
 
-              {/* Bottom Panoramic Video Film Strip (replaces 4 static tiles) */}
-              <div className="relative overflow-hidden border border-[#D8D0C5] bg-[#2E2520]" data-testid="land-photo-strip">
-                <div className="relative aspect-[1918/552] w-full">
-                  <video
-                    src="/media/land-panoramic-logos.mov?v=1"
-                    poster="/media/land-panoramic-logos.png"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="auto"
-                    aria-label={
-                      isThai
-                        ? "ภาพมุมกว้างโครงการ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
-                        : "Panoramic aerial valley film of The Creston Hill, Khao Yai"
-                    }
-                    className="h-full w-full object-cover object-center !filter-none"
-                  />
-                </div>
-              </div>
               {/* Bottom 4-Tile Photographic Strip */}
               {(!stripGallery.empty || visualEditMode) && (
                 <div className="relative" data-testid="land-photo-strip">

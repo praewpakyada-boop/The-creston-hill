@@ -736,6 +736,7 @@ export const COLLECTIONS_CONTENT: CollectionsPageContent = {
 
 export const ROUTE_LABEL_RULES: readonly RouteLabelRule[] = [
   { match: (p) => p === "/" || p === "/home", label: { en: "THE ESTATE", th: "หน้าแรก" } },
+  { match: (p) => p.startsWith("/philosophy"), label: { en: "PHILOSOPHY", th: "ปรัชญา" } },
   { match: (p) => p.startsWith("/legacy"), label: { en: "THE LEGACY", th: "ปรัชญาโครงการ" } },
   {
     match: (p) => p.startsWith("/masterplan") || p.startsWith("/collections/land"),

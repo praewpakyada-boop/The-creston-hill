@@ -39,7 +39,7 @@ export const MEDIA_SLOTS = [
     aspectRatio: "16:9",
     essential: true,
     defaultKind: "video",
-    defaultSrc: "/media/home-hero-loop-4k.mp4",
+    defaultSrc: "/media/hero-valley.mp4?v=7",
     defaultPoster: "/media/home-hero-valley-poster.jpg",
     defaultFocal: { x: 50, y: 50 },
     defaultAlt: { en: "Aerial view of The Creston Hill valley in Khao Yai", th: "ภาพมุมสูงของหุบเขาเดอะ เครสตัน ฮิลล์ เขาใหญ่" },
