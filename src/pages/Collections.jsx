@@ -8,6 +8,7 @@ import usePageMeta from "@/hooks/usePageMeta";
 import ResidenceCard from "@/components/ResidenceCard";
 import ChapterRail from "@/components/ChapterRail";
 import { Reveal, ScrollStagger, ScrollStaggerItem, SectionReveal } from "@/components/motion";
+import { KINETIC_SPRING } from "@/lib/editorialMotion";
 import {
   DescriptorStrip,
   EditorialDividerHeader,
