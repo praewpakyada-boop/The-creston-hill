@@ -239,7 +239,7 @@ export default function Collections() {
                 />
               </Reveal>
             ))}
-          </ScrollStagger>
+          </div>
 
           <Reveal y={14} delay={0.08} className="mt-24 border-t border-[#D8D0C5]/75 pt-16 text-center md:mt-28">
             <p
@@ -252,11 +252,12 @@ export default function Collections() {
             </p>
             <p className="mx-auto mt-3 max-w-2xl font-editorial-sans text-[14.5px] leading-[1.75] text-[#625D58]">
               {r.imageryNote}
+            </p>
             <p className="mt-2 font-editorial-sans text-[14.5px] text-[#625D58]">
               {content.closingStatement.subcopy}
             </p>
           </Reveal>
-        </SectionReveal>
+        </section>
       )}
     </div>
   );

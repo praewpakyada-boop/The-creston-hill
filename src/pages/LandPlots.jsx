@@ -341,6 +341,8 @@ export default function LandPlots() {
                     }
                     className="h-full w-full object-cover object-center !filter-none"
                   />
+                </div>
+              </div>
               {/* Bottom 4-Tile Photographic Strip */}
               {(!stripGallery.empty || visualEditMode) && (
                 <div className="relative" data-testid="land-photo-strip">
@@ -381,7 +383,7 @@ export default function LandPlots() {
                     </ScrollStagger>
                   )}
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>

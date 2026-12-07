@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import {fileURLToPath} from 'node:url';
 import {defineConfig, loadEnv} from 'vite';
-import {crestonImagePipeline} from './plugins/viteImagePipeline';
+import {crestonImagePipeline} from './plugins/viteImagePipeline.ts';
 
 const ROOT_DIR = import.meta.dirname ?? path.dirname(fileURLToPath(import.meta.url));
 
@@ -47,6 +47,22 @@ export default defineConfig(({mode}) => {
     resolve: {
       alias: {
         '@': path.resolve(ROOT_DIR, 'src'),
+      },
+    },
+    build: {
+      chunkSizeWarningLimit: 700,
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {name: 'vendor-react', test: /node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//},
+              {name: 'vendor-firebase', test: /node_modules\/(firebase|@firebase)\//},
+              {name: 'vendor-three', test: /node_modules\/three\//},
+              {name: 'vendor-motion', test: /node_modules\/(framer-motion|motion|gsap|lenis)\//},
+              {name: 'vendor-icons', test: /node_modules\/lucide-react\//},
+            ],
+          },
+        },
       },
     },
     server: {
