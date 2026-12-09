@@ -259,7 +259,7 @@ export default function SiteEditor() {
   const [canvasZoom, setCanvasZoom] = useState(100); // 100 | 75
   const [showGridOverlay, setShowGridOverlay] = useState(false);
   const [showLeftDrawer, setShowLeftDrawer] = useState(true);
-  const [showInspector, setShowInspector] = useState(true);
+  const [showInspector, setShowInspector] = useState(false);
   const [clickToEdit, setClickToEdit] = useState(true);
   const [sheetUrl, setSheetUrl] = useState("");
   const [syncingSheet, setSyncingSheet] = useState(false);

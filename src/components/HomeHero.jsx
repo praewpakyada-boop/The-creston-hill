@@ -266,7 +266,7 @@ export default function HomeHero() {
         )}
       </motion.div>
 
-      <a href={to("/enquiry")} className="absolute bottom-24 left-6 z-30 border border-[#F7F2EA] bg-[#4A3B34] px-6 py-3 text-[#F7F2EA]" data-testid="home-enquire-cta">{t.nav.enquire}</a>
+      <a href={to("/enquiry")} className="absolute bottom-56 left-6 z-30 sm:bottom-28 border border-[#F7F2EA] bg-[#4A3B34] px-6 py-3 text-[#F7F2EA]" data-testid="home-enquire-cta">{t.nav.enquire}</a>
       <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
 
       {/* Centered Scroll-to-Explore Cue + Bottom-Right Video Controls */}

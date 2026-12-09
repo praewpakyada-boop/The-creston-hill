@@ -89,23 +89,14 @@ export default function Home({ preview = false }) {
 
   usePageMeta(h.metaTitle, h.metaDesc, { noindex: preview });
 
-  const homeChapters = isThai
-    ? [
-        { id: "hero-top", label: "หน้าแรก" },
-        { id: "statement", label: "แนวคิด" },
-        { id: "vision", label: "ที่ดิน" },
-        { id: "legacy", label: "หุบเขาเขาใหญ่" },
-        { id: "materiality", label: "วัสดุ" },
-        { id: "architectural-references", label: "สถาปัตยกรรม" },
-      ]
-    : [
-        { id: "hero-top", label: "Estate" },
-        { id: "statement", label: "Statement" },
-        { id: "vision", label: "The Land" },
-        { id: "legacy", label: "The Wider Valley" },
-        { id: "materiality", label: "Materiality" },
-        { id: "architectural-references", label: "Architecture" },
-      ];
+  const homeChapters = [
+    { id: "hero-top", label: isThai ? "หน้าแรก" : "Home" },
+    { id: "vision", label: isThai ? "วิสัยทัศน์" : "The Vision" },
+    { id: "home-folio", label: isThai ? "คอลเลกชันคัดสรร" : "The Curated Folio" },
+    { id: "architectural-references", label: isThai ? "แบบอ้างอิงทางสถาปัตยกรรม" : "Architectural References" },
+    { id: "legacy", label: isThai ? "เรื่องราว" : "The Legacy" },
+    { id: "home-location", label: isThai ? "ทำเลที่ตั้ง" : "Location" },
+  ];
 
   return (
     <div ref={editorialRoot} id="hero-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="home-page">
@@ -318,7 +309,7 @@ export default function Home({ preview = false }) {
         ) : null}
       </section>
 
-<section data-testid="home-folio" id="home-folio"><MonographCarousel /></section>
+<section data-testid="home-folio" id="home-folio"><p className="container-x py-6 eyebrow">{isThai ? "02 / 06 · คอลเลกชันคัดสรร" : "02 / 06 · THE CURATED FOLIO"}</p><MonographCarousel /></section>
 
 <section
         id="architectural-references"
@@ -330,7 +321,7 @@ export default function Home({ preview = false }) {
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
               <p className={`eyebrow !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
-                {isThai ? "04 · แนวทางสถาปัตยกรรม" : "04 · ARCHITECTURE"}
+                {isThai ? "03 / 06 · แบบอ้างอิงทางสถาปัตยกรรม" : "03 / 06 · ARCHITECTURAL REFERENCES"}
               </p>
             </div>
             <h2
@@ -371,7 +362,7 @@ export default function Home({ preview = false }) {
             <div className="flex items-center justify-center gap-3.5">
               <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
               <p className={`eyebrow !text-[#F7F2EA] drop-shadow-[0_1px_8px_rgba(24,18,14,0.45)] ${isThai ? "!tracking-normal" : ""}`}>
-                {`02 · ${h.legacy.eyebrow}`}
+                {isThai ? "04 / 06 · เรื่องราว" : "04 / 06 · THE LEGACY"}
               </p>
               <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
             </div>
@@ -436,7 +427,7 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-<section className="container-x py-20 md:py-28" data-testid="home-location" id="home-location"><div data-editorial-line className="mb-8 h-px bg-[#D8D0C5]" /><p className="eyebrow">{h.location.eyebrow}</p><h2>{h.location.title}</h2><dl className="mt-8 grid gap-8 md:grid-cols-3">{h.location.facts.filter(f => f.confirmed).map(f => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl><Link className="btn-outline mt-8" to={to('/location')}>{h.location.cta}</Link></section>
+<section className="container-x py-20 md:py-28" data-testid="home-location" id="home-location"><div data-editorial-line className="mb-8 h-px bg-[#D8D0C5]" /><p className="eyebrow">{isThai ? "05 / 06 · ทำเลที่ตั้ง" : "05 / 06 · LOCATION"}</p><h2>{h.location.title}</h2><dl className="mt-8 grid gap-8 md:grid-cols-3">{h.location.facts.filter(f => f.confirmed).map(f => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl><Link className="btn-outline mt-8" to={to('/location')}>{h.location.cta}</Link></section>
 </div>
   );
 }
