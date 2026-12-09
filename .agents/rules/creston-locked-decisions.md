@@ -75,6 +75,3 @@ These decisions are locked. Do not reword, soften or reintroduce banned strings.
 ## The Journal publish gate
 - Never add to the desktop top nav (6 items max).
 - Routes (/journal, /journal/:slug) and Footer / Lifestyles / Mobile Menu links remain hidden until >= 3 articles have status "published". Never show an empty journal or "coming soon".
-
-## Owner typography amendment — 9 December 2026
-The two-size limit is revoked. Use responsive editorial clamp() tokens. Thai uses IBM Plex Sans Thai exclusively. This does not unlock other editorial decisions. Production HOLD and owner copy/media approval remain mandatory.

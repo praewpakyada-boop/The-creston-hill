@@ -44,24 +44,3 @@
     outline-offset: 4px;
   }
 }
-
-/* Latest owner amendment: fluid hierarchy, not a two-size override. */
-html { scroll-behavior: auto; }
-body { font-size: var(--type-body); line-height: 1.7; }
-main :is(h1, .display-xl, .ch-display) { font-size: var(--type-hero); overflow-wrap: anywhere; }
-main :is(h2, .display-lg) { font-size: var(--type-section); line-height: 1.16; text-wrap: balance; }
-main :is(h3, .display-md) { font-size: var(--type-subhead); line-height: 1.35; }
-main :is(p, li, dd) { overflow-wrap: break-word; }
-main :is(figcaption, .eyebrow) { font-size: var(--type-caption); }
-.creston-header-lang { white-space: nowrap; flex-wrap: nowrap; }
-html[data-lang="th"] body, html[data-lang="th"] :is(h1,h2,h3,h4,p,span,a,button,label,input,textarea,select,li,dt,dd,figcaption) {
- font-family: "IBM Plex Sans Thai", sans-serif !important;
- letter-spacing: 0 !important;
- font-style: normal;
- line-height: 1.65;
- word-break: normal;
- overflow-wrap: break-word;
-}
-@media(prefers-reduced-motion: reduce) {
- *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}

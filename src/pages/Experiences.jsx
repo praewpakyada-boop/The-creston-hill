@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import PageHero from "@/components/PageHero";
+import PanoramaViewer from "@/components/PanoramaViewer";
 import Img from "@/components/Img";
 import { Reveal, EASE } from "@/components/motion";
 import { IMG, RESIDENCES } from "@/data/estate";
@@ -111,7 +112,7 @@ export default function Experiences() {
           <Reveal className="lg:col-span-4">
             <p className="eyebrow">{x.walk.eyebrow}</p>
             <h2 className="display-lg mt-6">
-              {t.residence.galleryTitle} {name}
+              {x.walk.title} {name}
             </h2>
             <p className="lead mt-6">{residence.photos.length ? x.walk.text : x.walk.textRenderings}</p>
             <ol className="mt-10 hidden border-t border-walnut/12 lg:block">
@@ -137,7 +138,7 @@ export default function Experiences() {
               tabIndex={0}
               role="group"
               aria-roledescription="slideshow"
-              aria-label={`${t.residence.galleryTitle} ${name}`}
+              aria-label={`${x.walk.title} ${name}`}
               onKeyDown={(e) => {
                 if (e.key === "ArrowLeft") go(-1);
                 if (e.key === "ArrowRight") go(1);
@@ -180,7 +181,18 @@ export default function Experiences() {
         </div>
       </section>
 
-      {/* No simulated 360 panorama: verified capture and publication rights are not available. */}
+      <section className="container-x pt-24 md:pt-36" data-testid="experience-panorama">
+        <Reveal className="mb-10 max-w-2xl">
+          <p className="eyebrow">{x.pano.eyebrow}</p>
+          <h2 className="display-md mt-5">{x.pano.title}</h2>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <PanoramaViewer src={IMG.lakeside} alt={t.home.legacy.caption} badge={x.pano.badge} hint={x.pano.hint} leftLabel={x.pano.left} rightLabel={x.pano.right} />
+          <p className="mt-6 max-w-2xl border-t border-walnut/12 pt-5 text-sm leading-relaxed text-walnut-soft" data-testid="experience-honesty">
+            {x.pano.honesty}
+          </p>
+        </Reveal>
+      </section>
 
       <section className="container-x py-28 text-center md:py-40">
         <Reveal className="mx-auto max-w-2xl">

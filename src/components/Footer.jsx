@@ -35,7 +35,7 @@ function resolveBannerConfig(pathname, isThai) {
     heading: isThai ? "นัดหมายเข้าชมเป็นการส่วนตัว" : "A Private Viewing",
     line1: isThai ? "การเข้าชมแต่ละครั้งจัดเป็นการเฉพาะ ทีมงานจะพาคุณชมแปลงที่ดินและบ้านตัวอย่างด้วยตนเอง" : "Each viewing is arranged individually. Our team will accompany you across the land and the show houses.",
     line2: isThai ? "ยินดีต้อนรับการเยี่ยมชม การพาชมโดยทีมงานกรุณานัดหมายล่วงหน้า" : "Visits welcome. Guided viewings by confirmed appointment.",
-    cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE →",
+    cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRY →",
   };
 }
 
