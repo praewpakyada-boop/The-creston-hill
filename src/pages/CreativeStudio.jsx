@@ -546,7 +546,7 @@ export default function CreativeStudio() {
                     key={item}
                     className="flex items-start gap-2.5 font-editorial-sans text-[13px] leading-[1.55] text-[#4A3B34]/90"
                   >
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#C4AD8A]" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C4AD8A]" />
                     <span>{item}</span>
                   </li>
                 ))}

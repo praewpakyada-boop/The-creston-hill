@@ -1,11 +1,9 @@
-import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import EnquiryForm, { normalizeInterest } from "@/components/EnquiryForm";
-import PrivateClientDossier from "@/components/PrivateClientDossier";
 import ChapterRail from "@/components/ChapterRail";
-import { ImageReveal, Reveal, SectionReveal } from "@/components/motion";
+import { Reveal } from "@/components/motion";
 import { FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import { CONTACT } from "@/data/estate";
 
@@ -14,7 +12,6 @@ export default function Enquiry() {
   const isThai = lang === "th";
   const c = t.contact;
   const [params] = useSearchParams();
-  const [savedReferenceIds, setSavedReferenceIds] = useState([]);
   const asked = params.get("interest") || params.get("intent");
   const initialInterest = normalizeInterest(asked);
   usePageMeta(c.metaTitle, c.metaDesc, { image: "/assets/enquiry-gate-hero.jpg" });
@@ -66,7 +63,7 @@ export default function Enquiry() {
       />
 
       {/* Sculpted Private Advisory Contact & Double-Framed Enquiry Form — Estate Crest Drafting Motif */}
-      <SectionReveal
+      <section
         id="contact-enquiry"
         className="relative scroll-mt-12 overflow-hidden bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28 lg:py-32"
         data-testid="contact-enquiry"
@@ -127,7 +124,7 @@ export default function Enquiry() {
                 {details.map((d, idx) => (
                   <div
                     key={d.label}
-                    className="group relative -mx-4 border-b border-[#D8D0C5] px-4 py-5 text-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#FBF8F3]"
+                    className="group relative -mx-4 border-b border-[#D8D0C5] px-4 py-5 text-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#FBF8F3] hover:shadow-[0_18px_40px_-28px_rgba(74,59,52,0.35)]"
                     data-testid={d.testid}
                   >
                     <span
@@ -166,12 +163,9 @@ export default function Enquiry() {
               <div className="relative mt-12 hidden max-w-[420px] lg:block">
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 translate-x-3 translate-y-3 border border-[#C4AD8A]/60"
+                  className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-[999px] border border-[#C4AD8A]/60"
                 />
-                <ImageReveal
-                  delay={0.08}
-                  className="relative aspect-[4/5] overflow-hidden"
-                >
+                <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] shadow-[0_2px_6px_rgba(74,59,52,0.06),0_30px_60px_-28px_rgba(42,32,26,0.45)]">
                   <img
                     src="/assets/creston-iii-staircase.jpg"
                     alt={isThai ? "โถงบันไดวนไม้วอลนัตและโคมไฟระย้ามองเห็นทิวเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์" : "Curved walnut staircase, bronze chandelier and Khao Yai ridge views at The Creston Hill"}
@@ -181,7 +175,7 @@ export default function Enquiry() {
                     style={{ objectPosition: "50% 45%" }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#2A201A]/25 via-transparent to-transparent" />
-                </ImageReveal>
+                </div>
               </div>
             </Reveal>
 
@@ -193,7 +187,7 @@ export default function Enquiry() {
                   aria-hidden="true"
                   className="absolute inset-0 hidden translate-x-4 translate-y-4 border border-[#C4AD8A]/55 lg:block"
                 />
-                <div className="relative border border-[#D8D0C5] bg-[#FBF8F3] p-2.5">
+                <div className="relative border border-[#D8D0C5] bg-[#FBF8F3] p-2.5 shadow-[0_2px_4px_rgba(74,59,52,0.05),0_24px_48px_-20px_rgba(74,59,52,0.25),0_70px_120px_-50px_rgba(28,21,17,0.6)]">
                   <span aria-hidden="true" className="absolute inset-x-0 top-0 block h-[3px] bg-gradient-to-r from-[#C4AD8A]/0 via-[#C4AD8A] to-[#C4AD8A]/0" />
                   <div className="border border-[#E6DDD0] bg-gradient-to-b from-[#FDFBF7] to-[#F7F2EA] p-7 sm:p-10">
                   <div className="flex items-center gap-2.5">
@@ -216,7 +210,7 @@ export default function Enquiry() {
                     {isThai ? "ฝากข้อความเพื่อให้นัดหมาย" : "We are here for you"}
                   </h2>
                   <div className="mt-8">
-                    <EnquiryForm initialInterest={initialInterest} savedReferences={savedReferenceIds} />
+                    <EnquiryForm initialInterest={initialInterest} />
                   </div>
                   </div>
                 </div>
@@ -224,20 +218,17 @@ export default function Enquiry() {
             </Reveal>
           </div>
         </div>
-      </SectionReveal>
-
-      {/* Private Client Dossier: Firebase Auth + Saved Shortlist + Personal Enquiry History */}
-      <PrivateClientDossier onSavedIdsChange={setSavedReferenceIds} />
+      </section>
 
       {/* Visit Pillars: I · II · III — Sculpted Hover-Lift Cards */}
-      <SectionReveal className="border-t border-[#D8D0C5] bg-[#EFE7DC] py-16 md:py-24" data-testid="enquiry-pillars">
+      <section className="border-t border-[#D8D0C5] bg-[#EFE7DC] py-16 md:py-24" data-testid="enquiry-pillars">
         <div className="container-x">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {c.pillars.map((pillar, i) => (
               <Reveal
                 key={pillar.title}
                 delay={i * 0.06}
-                className="group flex h-full flex-col border border-[#D8D0C5] bg-gradient-to-b from-[#FAF6EF] to-[#F3ECE2] p-7 text-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] sm:p-8"
+                className="group flex h-full flex-col border border-[#D8D0C5] bg-gradient-to-b from-[#FAF6EF] to-[#F3ECE2] p-7 text-left shadow-[0_18px_48px_-34px_rgba(74,59,52,0.22)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_28px_64px_-34px_rgba(74,59,52,0.28)] sm:p-8"
               >
                 <p className="font-display text-[32px] font-light leading-none text-[#C4AD8A] transition-colors duration-400 group-hover:text-[#4A3B34]">
                   {pillar.numeral}
@@ -256,7 +247,7 @@ export default function Enquiry() {
             ))}
           </div>
         </div>
-      </SectionReveal>
+      </section>
     </div>
   );
 }

@@ -318,7 +318,7 @@ const RealAsset3DViewer = forwardRef(function RealAsset3DViewer(
     <div className="relative h-full w-full overflow-hidden bg-[#161311]" data-testid={`real-viewer-${mode}`}>
       <div ref={containerRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
 
-      <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 bg-[#161518]/85 px-3 py-1.5 text-[#F7F2EA] backdrop-blur">
+      <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 rounded bg-[#161518]/85 px-3 py-1.5 text-[#F7F2EA] backdrop-blur">
         <Compass className="h-3.5 w-3.5 text-[#C4AD8A]" />
         <div>
           <p className="font-editorial-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C4AD8A]">

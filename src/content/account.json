@@ -49,7 +49,7 @@
       "termsSections": [
         {
           "title": "Archive information",
-          "text": "Masterplans, architectural reference briefs and imagery are presented as reference material from the developer's documentation. They do not establish current inventory, ownership, condition, parcel status, valuation or an offer to sell."
+          "text": "Masterplans, architectural reference briefs and imagery are presented as reference material from the developer's documentation. They do not establish current inventory, ownership, condition, parcel status, price or an offer to sell."
         },
         {
           "title": "Illustrations and photographs",
@@ -111,7 +111,7 @@
         },
         {
           "title": "ผู้รับข้อมูล",
-          "text": "ทีมงานและผู้ให้บริการที่เกี่ยวข้องกับการโฮสต์เว็บไซต์ การส่งอีเมล และการประมวลผลข้อสอบถาม ไม่มีการขายหรือให้เช่าข้อมูลของคุณ"
+          "text": "ทีมงานและผู้ให้บริการที่จำเป็นต่อการโฮสต์เว็บไซต์ การส่งอีเมล และการประมวลผลข้อสอบถาม ไม่มีการขายหรือให้เช่าข้อมูลของคุณ"
         },
         {
           "title": "ระยะเวลาการเก็บรักษา",

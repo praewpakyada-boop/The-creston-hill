@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import PageHero from "@/components/PageHero";
-import { Reveal, SectionReveal } from "@/components/motion";
+import { Reveal } from "@/components/motion";
 
 function LegalPage({ kind }) {
   const { t } = useLanguage();
@@ -13,7 +13,7 @@ function LegalPage({ kind }) {
   return (
     <div data-testid={`${kind}-page`}>
       <PageHero eyebrow={L[`${kind}Overline`]} lines={[L[`${kind}Title`]]} lead={L[`${kind}Lead`]} testid={`${kind}-hero`} />
-      <SectionReveal className="container-x pb-24 md:pb-36">
+      <section className="container-x pb-24 md:pb-36">
         <div className="max-w-4xl border-t border-walnut/12 text-left">
           {sections.map((sec, i) => (
             <Reveal key={sec.title} delay={i * 0.04} className="grid items-baseline gap-3 border-b border-walnut/12 py-8 md:grid-cols-3 md:gap-10" data-testid={`${kind}-section-${i}`}>
@@ -22,7 +22,7 @@ function LegalPage({ kind }) {
             </Reveal>
           ))}
         </div>
-      </SectionReveal>
+      </section>
     </div>
   );
 }

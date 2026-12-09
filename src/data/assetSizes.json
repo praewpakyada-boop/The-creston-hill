@@ -1,55 +1,135 @@
 {
-  "/assets/american-contemporary-reel-poster.jpg": {
-    "w": 1280,
-    "h": 720
+  "/assets/creston-i-exterior.jpg": {
+    "w": 1024,
+    "h": 576
   },
-  "/assets/arch-language-detail-master.jpg": {
-    "w": 1599,
-    "h": 2400
+  "/assets/creston-ii-exterior.jpg": {
+    "w": 1024,
+    "h": 576
   },
-  "/assets/arch-mat-masonry-plaster.webp": {
-    "w": 750,
+  "/assets/creston-iii-exterior.jpg": {
+    "w": 1024,
+    "h": 576
+  },
+  "/assets/creston-iii-living.jpg": {
+    "w": 1024,
+    "h": 768
+  },
+  "/assets/creston-iii-dining.jpg": {
+    "w": 682,
     "h": 1024
   },
-  "/assets/arch-mat-stone-craft.webp": {
+  "/assets/creston-iii-staircase.jpg": {
     "w": 768,
     "h": 1024
   },
-  "/assets/arch-mat-stone-surrounds.webp": {
-    "w": 750,
-    "h": 1024
-  },
-  "/assets/arch-mat-stone-woodwork.webp": {
+  "/assets/creston-iii-staircase-gallery.jpg": {
     "w": 768,
     "h": 1024
   },
-  "/assets/arch-mat-timber-gable.jpg": {
-    "w": 750,
+  "/assets/creston-iii-master-lower.jpg": {
+    "w": 1024,
+    "h": 576
+  },
+  "/assets/creston-iii-master-upper.jpg": {
+    "w": 1024,
+    "h": 768
+  },
+  "/assets/creston-iii-master-lakeside.jpg": {
+    "w": 1024,
+    "h": 768
+  },
+  "/assets/creston-iii-bathroom.jpg": {
+    "w": 1024,
+    "h": 768
+  },
+  "/assets/creston-iii-bedroom.jpg": {
+    "w": 1024,
+    "h": 576
+  },
+  "/assets/creston-iv-exterior.jpg": {
+    "w": 1024,
+    "h": 763
+  },
+  "/assets/creston-iv-arrival.jpg": {
+    "w": 1024,
+    "h": 910
+  },
+  "/assets/creston-iv-foyer.jpg": {
+    "w": 1024,
+    "h": 768
+  },
+  "/assets/creston-iv-living.jpg": {
+    "w": 1024,
+    "h": 768
+  },
+  "/assets/creston-iv-living-dining.jpg": {
+    "w": 1024,
+    "h": 768
+  },
+  "/assets/creston-iv-master-bedroom.jpg": {
+    "w": 1024,
+    "h": 768
+  },
+  "/assets/creston-iv-master-suite.jpg": {
+    "w": 1024,
+    "h": 768
+  },
+  "/assets/creston-iv-bathroom.jpg": {
+    "w": 1024,
+    "h": 576
+  },
+  "/assets/creston-iv-bedroom.jpg": {
+    "w": 1024,
+    "h": 768
+  },
+  "/assets/legacy-lakeside.jpg": {
+    "w": 1024,
+    "h": 571
+  },
+  "/assets/estate-valley-sunset.jpg": {
+    "w": 1024,
+    "h": 576
+  },
+  "/assets/lifestyle-waterfall.jpg": {
+    "w": 1024,
+    "h": 576
+  },
+  "/assets/creston-i-living.jpg": {
+    "w": 1024,
+    "h": 768
+  },
+  "/assets/creston-i-dining.jpg": {
+    "w": 768,
     "h": 1024
   },
-  "/assets/arch-mat-timber-joinery.jpg": {
-    "w": 816,
-    "h": 941
+  "/assets/creston-i-lounge.jpg": {
+    "w": 1024,
+    "h": 682
   },
-  "/assets/arch-material-natural-stone.webp": {
-    "w": 750,
-    "h": 1024
+  "/assets/creston-i-master-bedroom.jpg": {
+    "w": 1024,
+    "h": 682
   },
-  "/assets/arch-material-stone-surrounds.webp": {
-    "w": 750,
-    "h": 1024
+  "/assets/creston-i-master-suite.jpg": {
+    "w": 1024,
+    "h": 682
   },
-  "/assets/arch-material-timber-gables.webp": {
-    "w": 750,
-    "h": 1024
+  "/assets/creston-i-bathroom.jpg": {
+    "w": 1024,
+    "h": 682
   },
-  "/assets/arch-material-timber-joinery.webp": {
-    "w": 816,
-    "h": 941
+  "/assets/creston-i-dressing.jpg": {
+    "w": 1024,
+    "h": 768
   },
-  "/assets/arch-material-warm-masonry.webp": {
-    "w": 750,
-    "h": 1024
+  "/assets/creston-i-bedroom-2.jpg": {
+    "w": 1024,
+    "h": 768
+  },
+  "/assets/creston-i-study.jpg": {
+    "w": 1024,
+    "h": 768
   },
   "/assets/atelier/slide-01-terrain.webp": {
     "w": 2560,
@@ -87,337 +167,24 @@
     "w": 1688,
     "h": 120
   },
-  "/assets/collections-starry-poster.jpg": {
-    "w": 1920,
-    "h": 1080
-  },
-  "/assets/creston-i-bathroom.jpg": {
-    "w": 1024,
-    "h": 682
-  },
-  "/assets/creston-i-bedroom-2.jpg": {
-    "w": 1024,
-    "h": 768
-  },
-  "/assets/creston-i-dining.jpg": {
-    "w": 768,
-    "h": 1024
-  },
-  "/assets/creston-i-dressing.jpg": {
-    "w": 1024,
-    "h": 768
-  },
-  "/assets/creston-i-dusk.jpg": {
-    "w": 1024,
-    "h": 576
-  },
-  "/assets/creston-i-exterior.jpg": {
-    "w": 1024,
-    "h": 576
-  },
-  "/assets/creston-i-lakeside-master.jpg": {
-    "w": 1024,
-    "h": 576
-  },
-  "/assets/creston-i-living.jpg": {
-    "w": 1024,
-    "h": 768
-  },
-  "/assets/creston-i-lounge.jpg": {
-    "w": 1024,
-    "h": 682
-  },
-  "/assets/creston-i-master-bedroom.jpg": {
-    "w": 1024,
-    "h": 682
-  },
-  "/assets/creston-i-master-suite.jpg": {
-    "w": 1024,
-    "h": 682
-  },
-  "/assets/creston-i-study.jpg": {
-    "w": 1024,
-    "h": 768
-  },
-  "/assets/creston-ii-exterior.jpg": {
-    "w": 1024,
-    "h": 576
-  },
-  "/assets/creston-iii-bathroom.jpg": {
-    "w": 1024,
-    "h": 768
-  },
-  "/assets/creston-iii-bedroom.jpg": {
-    "w": 1024,
-    "h": 576
-  },
-  "/assets/creston-iii-dining.jpg": {
-    "w": 682,
-    "h": 1024
-  },
-  "/assets/creston-iii-exterior.jpg": {
-    "w": 1024,
-    "h": 576
-  },
-  "/assets/creston-iii-living.jpg": {
-    "w": 1024,
-    "h": 768
-  },
-  "/assets/creston-iii-master-lakeside.jpg": {
-    "w": 1024,
-    "h": 768
-  },
-  "/assets/creston-iii-master-lower.jpg": {
-    "w": 1024,
-    "h": 576
-  },
-  "/assets/creston-iii-master-upper.jpg": {
-    "w": 1024,
-    "h": 768
-  },
-  "/assets/creston-iii-staircase-gallery.jpg": {
-    "w": 768,
-    "h": 1024
-  },
-  "/assets/creston-iii-staircase.jpg": {
-    "w": 768,
-    "h": 1024
-  },
-  "/assets/creston-iv-arrival.jpg": {
-    "w": 1024,
-    "h": 910
-  },
-  "/assets/creston-iv-bathroom.jpg": {
-    "w": 1024,
-    "h": 576
-  },
-  "/assets/creston-iv-bedroom.jpg": {
-    "w": 1024,
-    "h": 768
-  },
-  "/assets/creston-iv-dining.webp": {
-    "w": 682,
-    "h": 1024
-  },
-  "/assets/creston-iv-exterior.jpg": {
-    "w": 1024,
-    "h": 763
-  },
-  "/assets/creston-iv-foyer-real.webp": {
-    "w": 1024,
-    "h": 682
-  },
-  "/assets/creston-iv-foyer.jpg": {
-    "w": 1024,
-    "h": 768
-  },
-  "/assets/creston-iv-garden.webp": {
-    "w": 1024,
-    "h": 682
-  },
-  "/assets/creston-iv-kitchen.webp": {
-    "w": 1024,
-    "h": 682
-  },
-  "/assets/creston-iv-lakeside-master.jpg": {
-    "w": 1024,
-    "h": 576
-  },
-  "/assets/creston-iv-living-dining.jpg": {
-    "w": 1024,
-    "h": 768
-  },
-  "/assets/creston-iv-living-hall.webp": {
-    "w": 1024,
-    "h": 682
-  },
-  "/assets/creston-iv-living-salon.webp": {
-    "w": 1024,
-    "h": 682
-  },
-  "/assets/creston-iv-living.jpg": {
-    "w": 1024,
-    "h": 768
-  },
-  "/assets/creston-iv-master-bedroom.jpg": {
-    "w": 1024,
-    "h": 768
-  },
-  "/assets/creston-iv-master-suite.jpg": {
-    "w": 1024,
-    "h": 768
-  },
-  "/assets/creston-iv-pergola.webp": {
-    "w": 1024,
-    "h": 682
-  },
-  "/assets/creston-iv-pool-terrace-master.jpg": {
-    "w": 1024,
-    "h": 682
-  },
-  "/assets/creston-iv-pool-tree.webp": {
-    "w": 1024,
-    "h": 682
-  },
-  "/assets/creston-iv-rear-pool.webp": {
-    "w": 1024,
-    "h": 682
-  },
-  "/assets/creston-iv-staircase.webp": {
-    "w": 682,
-    "h": 1024
-  },
-  "/assets/creston-iv-turret.webp": {
-    "w": 1024,
-    "h": 682
-  },
-  "/assets/creston-iv-veranda.jpg": {
-    "w": 1024,
-    "h": 682
-  },
-  "/assets/creston-twilight-boardwalk-real.jpg": {
-    "w": 740,
-    "h": 1024
-  },
-  "/assets/creston-water-court-real.jpg": {
-    "w": 863,
-    "h": 1024
-  },
-  "/assets/enquiry-foyer-poster.jpg": {
-    "w": 2880,
-    "h": 2160
-  },
-  "/assets/enquiry-gate-hero.jpg": {
-    "w": 768,
-    "h": 1024
-  },
-  "/assets/enquiry-timber-sign.jpg": {
-    "w": 1024,
-    "h": 686
-  },
-  "/assets/estate-aerial-760.webp": {
-    "w": 760,
-    "h": 428
-  },
-  "/assets/estate-aerial.webp": {
-    "w": 1672,
-    "h": 941,
-    "s": "/assets/estate-aerial-760.webp"
-  },
-  "/assets/estate-lake-760.webp": {
-    "w": 760,
-    "h": 330
-  },
   "/assets/estate-lake.webp": {
     "w": 1590,
     "h": 691,
     "s": "/assets/estate-lake-760.webp"
-  },
-  "/assets/estate-lakeside-760.webp": {
-    "w": 760,
-    "h": 303
   },
   "/assets/estate-lakeside.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/estate-lakeside-760.webp"
   },
-  "/assets/estate-valley-sunset.jpg": {
-    "w": 1024,
-    "h": 576
-  },
-  "/assets/footer-private-viewing.jpg": {
-    "w": 1024,
-    "h": 438
-  },
-  "/assets/gatehouse-arrival.webp": {
-    "w": 1024,
-    "h": 576
-  },
-  "/assets/hero-estate-760.webp": {
-    "w": 760,
-    "h": 330
-  },
   "/assets/hero-estate.webp": {
     "w": 1590,
     "h": 691,
     "s": "/assets/hero-estate-760.webp"
   },
-  "/assets/home-mat-01-timber.jpg": {
-    "w": 800,
-    "h": 1022
-  },
-  "/assets/home-mat-02-stone.jpg": {
-    "w": 758,
-    "h": 1024
-  },
-  "/assets/home-mat-03-joinery.jpg": {
-    "w": 681,
-    "h": 1024
-  },
-  "/assets/journal-art-1-hero.jpg": {
-    "w": 1024,
-    "h": 682
-  },
-  "/assets/journal-art-1-inset.jpg": {
-    "w": 682,
-    "h": 1024
-  },
-  "/assets/journal-art-2-hero.jpg": {
-    "w": 1024,
-    "h": 576
-  },
-  "/assets/journal-art-3-hero.jpg": {
-    "w": 1024,
-    "h": 576
-  },
-  "/assets/journal-hero-master.jpg": {
-    "w": 1376,
-    "h": 768
-  },
-  "/assets/legacy-lakeside-pano.jpg": {
-    "w": 1024,
-    "h": 362
-  },
-  "/assets/legacy-lakeside.jpg": {
-    "w": 1024,
-    "h": 571
-  },
   "/assets/lifestyle-private-dining.webp": {
     "w": 870,
     "h": 660
-  },
-  "/assets/lifestyle-waterfall.jpg": {
-    "w": 1024,
-    "h": 576
-  },
-  "/assets/lifestyles-hero-poster.jpg": {
-    "w": 1920,
-    "h": 1080
-  },
-  "/assets/location-fountain-poster.jpg": {
-    "w": 1920,
-    "h": 1080
-  },
-  "/assets/location-gate-poster.jpg": {
-    "w": 768,
-    "h": 1024
-  },
-  "/assets/location-valley-drive-hero.jpg": {
-    "w": 1376,
-    "h": 768
-  },
-  "/assets/masterplan-760.webp": {
-    "w": 760,
-    "h": 541
-  },
-  "/assets/masterplan-lakeside-poster.jpg": {
-    "w": 1920,
-    "h": 1080
-  },
-  "/assets/masterplan-waterfall-interlude.jpg": {
-    "w": 3840,
-    "h": 2160
   },
   "/assets/masterplan.webp": {
     "w": 1160,
@@ -460,405 +227,214 @@
     "w": 1280,
     "h": 720
   },
-  "/assets/philosophy-hero-pavilion.jpg": {
-    "w": 1920,
-    "h": 1080
-  },
-  "/assets/pillar-3-poster.jpg": {
-    "w": 1440,
-    "h": 1620
-  },
-  "/assets/project-aerial-760.webp": {
-    "w": 760,
-    "h": 492
-  },
   "/assets/project-aerial.webp": {
     "w": 1068,
     "h": 691,
     "s": "/assets/project-aerial-760.webp"
-  },
-  "/assets/starry-nights-twinkle-poster.jpg": {
-    "w": 1920,
-    "h": 1080
-  },
-  "/assets/tch-material-01-craftsmanship.webp": {
-    "w": 900,
-    "h": 1200
-  },
-  "/assets/tch-material-02-timber-joinery.webp": {
-    "w": 900,
-    "h": 1200
-  },
-  "/assets/tch-material-03-stone-woodwork.webp": {
-    "w": 900,
-    "h": 1200
-  },
-  "/assets/type-a-exterior-760.webp": {
-    "w": 760,
-    "h": 492
   },
   "/assets/type-a-exterior.webp": {
     "w": 1068,
     "h": 691,
     "s": "/assets/type-a-exterior-760.webp"
   },
-  "/assets/type-a-interior-1-760.webp": {
-    "w": 760,
-    "h": 330
-  },
   "/assets/type-a-interior-1.webp": {
     "w": 1590,
     "h": 691,
     "s": "/assets/type-a-interior-1-760.webp"
-  },
-  "/assets/type-a-interior-2-760.webp": {
-    "w": 760,
-    "h": 330
   },
   "/assets/type-a-interior-2.webp": {
     "w": 1590,
     "h": 691,
     "s": "/assets/type-a-interior-2-760.webp"
   },
-  "/assets/type-a-interior-3-760.webp": {
-    "w": 760,
-    "h": 330
-  },
   "/assets/type-a-interior-3.webp": {
     "w": 1590,
     "h": 691,
     "s": "/assets/type-a-interior-3-760.webp"
-  },
-  "/assets/type-a-photo-bathroom-760.webp": {
-    "w": 760,
-    "h": 303
   },
   "/assets/type-a-photo-bathroom.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/type-a-photo-bathroom-760.webp"
   },
-  "/assets/type-a-photo-bedroom-1-760.webp": {
-    "w": 760,
-    "h": 303
-  },
   "/assets/type-a-photo-bedroom-1.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/type-a-photo-bedroom-1-760.webp"
-  },
-  "/assets/type-a-photo-bedroom-2-760.webp": {
-    "w": 760,
-    "h": 303
   },
   "/assets/type-a-photo-bedroom-2.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/type-a-photo-bedroom-2-760.webp"
   },
-  "/assets/type-a-photo-exterior-760.webp": {
-    "w": 760,
-    "h": 421
-  },
   "/assets/type-a-photo-exterior.webp": {
     "w": 1072,
     "h": 594,
     "s": "/assets/type-a-photo-exterior-760.webp"
-  },
-  "/assets/type-a-photo-kitchen-760.webp": {
-    "w": 760,
-    "h": 303
   },
   "/assets/type-a-photo-kitchen.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/type-a-photo-kitchen-760.webp"
   },
-  "/assets/type-a-photo-lakeside-760.webp": {
-    "w": 760,
-    "h": 303
-  },
   "/assets/type-a-photo-lakeside.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/type-a-photo-lakeside-760.webp"
-  },
-  "/assets/type-a-photo-living-760.webp": {
-    "w": 760,
-    "h": 303
   },
   "/assets/type-a-photo-living.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/type-a-photo-living-760.webp"
   },
-  "/assets/type-a-photo-pavilion-760.webp": {
-    "w": 760,
-    "h": 303
-  },
   "/assets/type-a-photo-pavilion.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/type-a-photo-pavilion-760.webp"
-  },
-  "/assets/type-a-photo-pool-760.webp": {
-    "w": 760,
-    "h": 303
   },
   "/assets/type-a-photo-pool.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/type-a-photo-pool-760.webp"
   },
-  "/assets/type-b-exterior-760.webp": {
-    "w": 760,
-    "h": 492
-  },
   "/assets/type-b-exterior.webp": {
     "w": 1068,
     "h": 691,
     "s": "/assets/type-b-exterior-760.webp"
-  },
-  "/assets/type-b-interior-1-760.webp": {
-    "w": 760,
-    "h": 330
   },
   "/assets/type-b-interior-1.webp": {
     "w": 1590,
     "h": 691,
     "s": "/assets/type-b-interior-1-760.webp"
   },
-  "/assets/type-b-interior-2-760.webp": {
-    "w": 760,
-    "h": 330
-  },
   "/assets/type-b-interior-2.webp": {
     "w": 1590,
     "h": 691,
     "s": "/assets/type-b-interior-2-760.webp"
-  },
-  "/assets/type-c-exterior-760.webp": {
-    "w": 760,
-    "h": 492
   },
   "/assets/type-c-exterior.webp": {
     "w": 1068,
     "h": 691,
     "s": "/assets/type-c-exterior-760.webp"
   },
-  "/assets/type-c-interior-1-760.webp": {
-    "w": 760,
-    "h": 330
-  },
   "/assets/type-c-interior-1.webp": {
     "w": 1590,
     "h": 691,
     "s": "/assets/type-c-interior-1-760.webp"
-  },
-  "/assets/type-c-interior-2-760.webp": {
-    "w": 760,
-    "h": 330
   },
   "/assets/type-c-interior-2.webp": {
     "w": 1590,
     "h": 691,
     "s": "/assets/type-c-interior-2-760.webp"
   },
-  "/assets/type-c-interior-3-760.webp": {
-    "w": 760,
-    "h": 330
-  },
   "/assets/type-c-interior-3.webp": {
     "w": 1590,
     "h": 691,
     "s": "/assets/type-c-interior-3-760.webp"
-  },
-  "/assets/type-c-photo-bathroom-760.webp": {
-    "w": 760,
-    "h": 303
   },
   "/assets/type-c-photo-bathroom.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/type-c-photo-bathroom-760.webp"
   },
-  "/assets/type-c-photo-bedroom-1-760.webp": {
-    "w": 760,
-    "h": 303
-  },
   "/assets/type-c-photo-bedroom-1.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/type-c-photo-bedroom-1-760.webp"
-  },
-  "/assets/type-c-photo-bedroom-2-760.webp": {
-    "w": 760,
-    "h": 303
   },
   "/assets/type-c-photo-bedroom-2.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/type-c-photo-bedroom-2-760.webp"
   },
-  "/assets/type-c-photo-bedroom-3-760.webp": {
-    "w": 760,
-    "h": 303
-  },
   "/assets/type-c-photo-bedroom-3.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/type-c-photo-bedroom-3-760.webp"
-  },
-  "/assets/type-c-photo-dusk-760.webp": {
-    "w": 760,
-    "h": 303
   },
   "/assets/type-c-photo-dusk.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/type-c-photo-dusk-760.webp"
   },
-  "/assets/type-c-photo-exterior-760.webp": {
-    "w": 760,
-    "h": 421
-  },
   "/assets/type-c-photo-exterior.webp": {
     "w": 1072,
     "h": 594,
     "s": "/assets/type-c-photo-exterior-760.webp"
-  },
-  "/assets/type-c-photo-lakeside-760.webp": {
-    "w": 760,
-    "h": 303
   },
   "/assets/type-c-photo-lakeside.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/type-c-photo-lakeside-760.webp"
   },
-  "/assets/type-c-photo-living-dining-760.webp": {
-    "w": 760,
-    "h": 303
-  },
   "/assets/type-c-photo-living-dining.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/type-c-photo-living-dining-760.webp"
-  },
-  "/assets/type-c-photo-pool-760.webp": {
-    "w": 760,
-    "h": 303
   },
   "/assets/type-c-photo-pool.webp": {
     "w": 1492,
     "h": 594,
     "s": "/assets/type-c-photo-pool-760.webp"
   },
-  "/assets/type-d-exterior-760.webp": {
-    "w": 760,
-    "h": 492
-  },
   "/assets/type-d-exterior.webp": {
     "w": 1068,
     "h": 691,
     "s": "/assets/type-d-exterior-760.webp"
-  },
-  "/assets/type-d-interior-1-760.webp": {
-    "w": 760,
-    "h": 330
   },
   "/assets/type-d-interior-1.webp": {
     "w": 1590,
     "h": 691,
     "s": "/assets/type-d-interior-1-760.webp"
   },
-  "/assets/type-d-interior-2-760.webp": {
-    "w": 760,
-    "h": 330
-  },
   "/assets/type-d-interior-2.webp": {
     "w": 1590,
     "h": 691,
     "s": "/assets/type-d-interior-2-760.webp"
-  },
-  "/assets/type-d-interior-3-760.webp": {
-    "w": 760,
-    "h": 330
   },
   "/assets/type-d-interior-3.webp": {
     "w": 1590,
     "h": 691,
     "s": "/assets/type-d-interior-3-760.webp"
   },
-  "/assets/type-d-photo-arrival-760.webp": {
-    "w": 760,
-    "h": 506
-  },
   "/assets/type-d-photo-arrival.webp": {
     "w": 1280,
     "h": 853,
     "s": "/assets/type-d-photo-arrival-760.webp"
-  },
-  "/assets/type-d-photo-bedroom-760.webp": {
-    "w": 760,
-    "h": 507
   },
   "/assets/type-d-photo-bedroom.webp": {
     "w": 1600,
     "h": 1067,
     "s": "/assets/type-d-photo-bedroom-760.webp"
   },
-  "/assets/type-d-photo-dining-760.webp": {
-    "w": 760,
-    "h": 570
-  },
   "/assets/type-d-photo-dining.webp": {
     "w": 1280,
     "h": 960,
     "s": "/assets/type-d-photo-dining-760.webp"
-  },
-  "/assets/type-d-photo-exterior-760.webp": {
-    "w": 760,
-    "h": 507
   },
   "/assets/type-d-photo-exterior.webp": {
     "w": 1280,
     "h": 854,
     "s": "/assets/type-d-photo-exterior-760.webp"
   },
-  "/assets/type-d-photo-family-760.webp": {
-    "w": 760,
-    "h": 558
-  },
   "/assets/type-d-photo-family.webp": {
     "w": 1600,
     "h": 1175,
     "s": "/assets/type-d-photo-family-760.webp"
-  },
-  "/assets/type-d-photo-living-760.webp": {
-    "w": 760,
-    "h": 568
   },
   "/assets/type-d-photo-living.webp": {
     "w": 1600,
     "h": 1196,
     "s": "/assets/type-d-photo-living-760.webp"
   },
-  "/assets/type-d-photo-rear-760.webp": {
-    "w": 760,
-    "h": 507
-  },
   "/assets/type-d-photo-rear.webp": {
     "w": 1280,
     "h": 854,
     "s": "/assets/type-d-photo-rear-760.webp"
   },
-  "/assets/valley-starry-night.jpg": {
-    "w": 1920,
-    "h": 1078
-  },
-  "/assets/valley-waterfall-poster.jpg": {
-    "w": 3832,
-    "h": 2160
+  "/assets/estate-aerial.webp": {
+    "w": 1672,
+    "h": 941,
+    "s": "/assets/estate-aerial-760.webp"
   }
 }

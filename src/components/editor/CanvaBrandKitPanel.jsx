@@ -128,7 +128,7 @@ export default function CanvaBrandKitPanel({
                   style={{ backgroundColor: swatch.hex }}
                 >
                   {isCopied ? (
-                    <Check className="h-3 w-3 text-white" />
+                    <Check className="h-3 w-3 text-white drop-shadow" />
                   ) : (
                     <Copy className="h-2.5 w-2.5 text-white/0 transition-opacity group-hover:text-white/90" />
                   )}
