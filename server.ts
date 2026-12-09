@@ -31,6 +31,7 @@ import mediaUploadTokenHandler from './api/_media/handlers/upload-token';
 import mediaUploadCompleteHandler from './api/_media/handlers/upload-complete';
 import mediaAssetHandler from './api/_media/handlers/asset';
 import { requireAdminSession } from './api/_media/lib/auth';
+import { evaluateSiteGateRequest } from './api/site-gate/_gate';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -52,6 +53,30 @@ function isAuthorizedAdminRequest(req: express.Request): boolean {
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
+
+  app.use((req, res, next) => {
+    const decision = evaluateSiteGateRequest({
+      pathname: req.path,
+      method: req.method,
+      cookieHeader: typeof req.headers.cookie === 'string' ? req.headers.cookie : undefined,
+      acceptHeader: typeof req.headers.accept === 'string' ? req.headers.accept : '',
+      hasVercelSignature: Boolean(req.headers['x-vercel-signature']),
+      env: process.env,
+    });
+    if (decision.allowed) {
+      if (decision.gated) {
+        res.setHeader('Cache-Control', 'private, no-store');
+      }
+      next();
+      return;
+    }
+    res.set(decision.headers);
+    if (req.method.toUpperCase() === 'HEAD') {
+      res.status(decision.status).end();
+      return;
+    }
+    res.status(decision.status).send(decision.body);
+  });
 
   const startedAt = new Date().toISOString();
 
