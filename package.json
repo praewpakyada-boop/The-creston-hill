@@ -12,6 +12,7 @@
     "lint": "tsc --noEmit",
     "check:publication": "node scripts/check-publication-gates.cjs",
     "check:i18n": "node scripts/check-i18n.mjs",
+    "test:editor": "node --import tsx --experimental-test-module-mocks --test tests/editor.test.ts",
     "test:enquiries": "tsx --test tests/enquiries.test.ts"
   },
   "dependencies": {
