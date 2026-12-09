@@ -35,7 +35,7 @@ function resolveBannerConfig(pathname, isThai) {
     heading: isThai ? "นัดหมายเข้าชมเป็นการส่วนตัว" : "A Private Viewing",
     line1: isThai ? "การเข้าชมแต่ละครั้งจัดเป็นการเฉพาะ ทีมงานจะพาคุณชมแปลงที่ดินและบ้านตัวอย่างด้วยตนเอง" : "Each viewing is arranged individually. Our team will accompany you across the land and the show houses.",
     line2: isThai ? "ยินดีต้อนรับการเยี่ยมชม การพาชมโดยทีมงานกรุณานัดหมายล่วงหน้า" : "Visits welcome. Guided viewings by confirmed appointment.",
-    cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRY →",
+    cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRE →",
   };
 }
 
@@ -112,7 +112,7 @@ export default function Footer() {
             <div className="flex items-center justify-center gap-4">
               <span aria-hidden="true" className="block h-px w-9 bg-[#C4AD8A]" />
               <p
-                className={`font-editorial-sans text-[#DFCFAF] ${
+                className={`font-editorial-sans text-[#DFCFAF] drop-shadow-[0_1px_10px_rgba(16,11,8,0.55)] ${
                   isThai ? "text-[15px] tracking-normal md:text-[16.5px]" : "text-[12px] uppercase tracking-[0.28em] md:text-[13px]"
                 }`}
               >
@@ -123,7 +123,7 @@ export default function Footer() {
 
             {banner.line2 && (
               <p
-                className={`mt-6 max-w-[34ch] text-balance font-display font-light text-[#F7F2EA] ${
+                className={`mt-6 max-w-[34ch] text-balance font-display font-light text-[#F7F2EA] drop-shadow-[0_2px_16px_rgba(16,11,8,0.65)] ${
                   isThai
                     ? "text-[23px] leading-[1.45] sm:text-[27px] md:text-[32px]"
                     : "text-[24px] leading-[1.32] sm:text-[30px] md:text-[36px]"

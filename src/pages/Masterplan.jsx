@@ -4,12 +4,12 @@ import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import AerialExplorer, { DESTINATIONS } from "@/components/AerialExplorer";
 import { EditableMediaElement, EmptySlotAdminPlaceholder } from "@/components/media/EditableMedia";
-import { ImageReveal, Reveal, SectionReveal } from "@/components/motion";
+import { ImageReveal, Reveal } from "@/components/motion";
 import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import { IMG } from "@/data/estate";
 
-const MASTERPLAN_HERO_VIDEO = "/media/masterplan-hero-lakeside.mp4?v=1";
-const MASTERPLAN_HERO_POSTER = "/assets/masterplan-lakeside-poster.jpg";
+const MASTERPLAN_HERO_VIDEO = "/media/masterplan-hero.mp4";
+const MASTERPLAN_HERO_POSTER = IMG.lakeside;
 
 export default function Masterplan() {
   const { lang, t, to } = useLanguage();
@@ -63,7 +63,7 @@ export default function Masterplan() {
 
       {/* Masterplan Principles Band */}
       {visibleHighlights.length > 0 && (
-        <SectionReveal className="border-y border-[#4A3B34]/15 bg-[#EFE7DC]/75 py-20 md:py-24" data-testid="masterplan-highlights">
+        <section className="border-y border-[#4A3B34]/15 bg-[#EFE7DC]/75 py-20 md:py-24" data-testid="masterplan-highlights">
           <div className="container-editorial">
             <Reveal className="max-w-2xl text-left">
               <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>{m.highlightsEyebrow}</p>
@@ -86,11 +86,11 @@ export default function Masterplan() {
               ))}
             </ol>
           </div>
-        </SectionReveal>
+        </section>
       )}
 
       {/* The Valley Estate Aerial Explorer */}
-      <SectionReveal id="aerial-explorer" className="container-editorial py-20 md:py-28" data-testid="masterplan-destination">
+      <section id="aerial-explorer" className="container-editorial py-20 md:py-28" data-testid="masterplan-destination">
         <Reveal className="mb-10 max-w-2xl text-left">
           <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>{m.aerial.eyebrow}</p>
           <h2 className="display-md mt-4 text-[#4A3B34]">{m.aerial.title}</h2>
@@ -101,10 +101,10 @@ export default function Masterplan() {
             {m.aerial.note}
           </p>
         </Reveal>
-      </SectionReveal>
+      </section>
 
       {/* Split Private Consultation Feature */}
-      <SectionReveal className="border-t border-[#4A3B34]/15 bg-[#F7F2EA]" data-testid="masterplan-archive">
+      <section className="border-t border-[#4A3B34]/15 bg-[#F7F2EA]" data-testid="masterplan-archive">
         <div className="grid items-stretch lg:grid-cols-2">
           {!consultMedia.empty && consultMedia.src ? (
             <ImageReveal className="relative min-h-[360px] overflow-hidden bg-[#4A3B34] lg:min-h-[520px]">
@@ -140,7 +140,7 @@ export default function Masterplan() {
             </Reveal>
           </div>
         </div>
-      </SectionReveal>
+      </section>
     </div>
   );
 }

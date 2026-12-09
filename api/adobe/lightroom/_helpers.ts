@@ -20,9 +20,14 @@ export function parseCookies(cookieHeader: string | undefined): Record<string, s
 export function getLightroomConfig() {
   const clientId = (process.env.ADOBE_LR_CLIENT_ID || "").trim();
   const clientSecret = (process.env.ADOBE_LR_CLIENT_SECRET || "").trim();
-  const redirectUri = (
-    process.env.ADOBE_LR_REDIRECT_URI || "https://latest-version-bice.vercel.app/studio"
-  ).trim();
+  const host = (
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+    process.env.VERCEL_URL ||
+    "the-creston-hill.vercel.app"
+  )
+    .trim()
+    .replace(/^https?:\/\//i, "");
+  const redirectUri = (process.env.ADOBE_LR_REDIRECT_URI || `https://${host}/studio`).trim();
   const scope = (
     process.env.ADOBE_LR_SCOPES || "openid,lr_partner_apis,lr_partner_rendition_apis"
   ).trim();

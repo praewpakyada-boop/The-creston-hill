@@ -49,7 +49,7 @@ function lerp(a: number, b: number, t: number) {
  * 1. Authentic high-resolution Khao Yai gatehouse photograph with smooth 3D approach zoom & pointer parallax
  * 2. Transparent Three.js WebGL stage calibrated to the exact ground perspective & morning sunlight
  * 3. Invisible THREE.ShadowMaterial ground plane aligned to the real asphalt forecourt so the
- *    3D White Egret (TCH_EGRET_01_4INF.glb) casts a real soft onto the authentic roadway
+ *    3D White Egret (TCH_EGRET_01_4INF.glb) casts a real soft shadow onto the authentic roadway
  *    as it executes Flight -> Glide -> dedicated Landing (3.000s) -> Idle right in front of the guardhouse!
  */
 export const GatehouseLandingScene: FC<GatehouseLandingSceneProps> = ({
@@ -203,7 +203,7 @@ export const GatehouseLandingScene: FC<GatehouseLandingSceneProps> = ({
         rimLight.position.set(-10, 6, -8);
         scene.add(rimLight);
 
-        // --- Invisible Shadow-Catching Forecourt Plane (Projects real 3D onto authentic asphalt photo!) ---
+        // --- Invisible Shadow-Catching Forecourt Plane (Projects real 3D shadow onto authentic asphalt photo!) ---
         const shadowPlane = new THREE.Mesh(
           track(new THREE.PlaneGeometry(36, 36)),
           track(new THREE.ShadowMaterial({ opacity: 0.34 })),
@@ -301,7 +301,7 @@ export const GatehouseLandingScene: FC<GatehouseLandingSceneProps> = ({
               const normScale = 1.38 / maxDim;
 
               const pivot = new THREE.Group();
-              // Seat feet cleanly on y = 0 so touchdown meets the real plane
+              // Seat feet cleanly on y = 0 so touchdown meets the real shadow plane
               model.position.set(-center.x, -box.min.y, -center.z);
               pivot.add(model);
               pivot.scale.setScalar(normScale);

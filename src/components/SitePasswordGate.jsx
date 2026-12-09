@@ -46,7 +46,7 @@ const COPY = {
 };
 
 export default function SitePasswordGate({ children }) {
-  const [status, setStatus] = useState({ checked: false, enabled: false, unlocked: true });
+  const [status, setStatus] = useState({ checked: false, enabled: false, unlocked: false, failed: false });
   const [lang, setLang] = useState(() =>
     typeof window !== "undefined" && window.location.pathname.startsWith("/th") ? "th" : "en",
   );
@@ -69,7 +69,7 @@ export default function SitePasswordGate({ children }) {
         cache: "no-store",
       });
       if (!res.ok) {
-        setStatus({ checked: true, enabled: false, unlocked: true });
+        setStatus({ checked: true, enabled: true, unlocked: false, failed: true });
         return;
       }
       const data = await res.json();
@@ -77,9 +77,10 @@ export default function SitePasswordGate({ children }) {
         checked: true,
         enabled: Boolean(data?.enabled),
         unlocked: Boolean(data?.unlocked),
+        failed: false,
       });
     } catch {
-      setStatus({ checked: true, enabled: false, unlocked: true });
+      setStatus({ checked: true, enabled: true, unlocked: false, failed: true });
     }
   }, []);
 
@@ -156,6 +157,30 @@ export default function SitePasswordGate({ children }) {
     );
   }
 
+  if (status.failed) {
+    return (
+      <div
+        className="relative flex min-h-dvh flex-col items-center justify-center bg-espresso px-6 text-parchment"
+        data-testid="site-gate-unavailable"
+      >
+        <div className="w-full max-w-md border border-[#D8D0C5] bg-[#F7F2EA] px-7 py-10 text-center text-[#4A3B34]">
+          <PrimaryLogo className="mx-auto h-16 w-auto" />
+          <p className="mt-6 text-[14.5px] leading-relaxed text-walnut-soft">{c.networkError}</p>
+          <button
+            type="button"
+            onClick={() => {
+              setStatus({ checked: false, enabled: false, unlocked: false, failed: false });
+              fetchStatus();
+            }}
+            className="btn-solid mt-6 w-full justify-center"
+          >
+            {lang === "th" ? "ลองใหม่อีกครั้ง" : "Retry"}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (status.enabled && !status.unlocked) {
     const showClientEmptyError = interacted && !password.trim() && !error;
     const activeError = error || (showClientEmptyError ? c.emptyError : "");
@@ -163,7 +188,7 @@ export default function SitePasswordGate({ children }) {
 
     return (
       <div
-        className="relative flex min-h-dvh flex-col items-center justify-center bg-[#483f38] px-[max(1.25rem,env(safe-area-inset-left))] pb-[max(3rem,env(safe-area-inset-bottom))] pt-[calc(4.5rem+env(safe-area-inset-top))] text-parchment"
+        className="relative flex min-h-dvh flex-col items-center justify-center bg-espresso px-[max(1.25rem,env(safe-area-inset-left))] pb-[max(3rem,env(safe-area-inset-bottom))] pt-[calc(4.5rem+env(safe-area-inset-top))] text-parchment"
         data-testid="site-password-gate"
       >
         <div className="absolute right-[max(1.5rem,env(safe-area-inset-right))] top-[max(1.5rem,env(safe-area-inset-top))]">
@@ -178,7 +203,7 @@ export default function SitePasswordGate({ children }) {
           </button>
         </div>
 
-        <div className="w-full max-w-md border border-[#D8D0C5] bg-[#F7F2EA] px-7 py-10 text-[#4A3B34] sm:px-10 sm:py-12">
+        <div className="w-full max-w-md border border-[#D8D0C5] bg-[#F7F2EA] px-7 py-10 text-[#4A3B34] shadow-[0_32px_90px_-30px_rgba(74,59,52,0.45)] sm:px-10 sm:py-12">
           <div className="flex flex-col items-center text-center">
             <PrimaryLogo className="h-16 w-auto" />
             <p className="eyebrow mt-7 !text-mushroom">{c.eyebrow}</p>

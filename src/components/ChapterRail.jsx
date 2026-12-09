@@ -58,7 +58,7 @@ export default function ChapterRail({ chapters = [], side = "right" }) {
         );
         const pill = (
           <span
-            className={`pointer-events-none border border-[#D8D0C5]/80 bg-[#F7F2EA]/96 px-2.5 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.2em] text-[#4A3B34] backdrop-blur-xs transition-all duration-300 ${
+            className={`pointer-events-none rounded-sm border border-[#D8D0C5]/80 bg-[#F7F2EA]/96 px-2.5 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.2em] text-[#4A3B34] shadow-[0_8px_24px_-12px_rgba(74,59,52,0.28)] backdrop-blur-xs transition-all duration-300 ${
               isLeft
                 ? "-translate-x-1.5 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
                 : "translate-x-1.5 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"

@@ -3,6 +3,7 @@ import express from 'express';
 import os from 'node:os';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import enquiryHandler from './api/enquiries';
 import {
   buildSiteGateCookieHeader,
@@ -21,23 +22,40 @@ import {
   type SearchLang,
 } from './src/lib/estateSearch';
 
+import crypto from 'node:crypto';
+import editorHandler from './api/editor';
 import mediaAuthHandler from './api/_media/handlers/auth';
 import mediaStateHandler from './api/_media/handlers/state';
 import mediaUploadHandler from './api/_media/handlers/upload';
 import mediaUploadTokenHandler from './api/_media/handlers/upload-token';
 import mediaUploadCompleteHandler from './api/_media/handlers/upload-complete';
 import mediaAssetHandler from './api/_media/handlers/asset';
+import { requireAdminSession } from './api/_media/lib/auth';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT || 3000);
 const IS_PROD = process.env.NODE_ENV === 'production';
+
+function isAuthorizedAdminRequest(req: express.Request): boolean {
+  if (requireAdminSession(req)) return true;
+  const expectedPin = (process.env.SITE_EDITOR_PIN || '').trim();
+  const providedPin = req.headers['x-editor-pin'];
+  if (expectedPin.length < 24 || typeof providedPin !== 'string' || providedPin.length > 512) {
+    return false;
+  }
+  const hash = (value: string) => crypto.createHash('sha256').update(value).digest();
+  return crypto.timingSafeEqual(hash(expectedPin), hash(providedPin));
+}
+
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
 
   const startedAt = new Date().toISOString();
+
+  app.all('/api/editor', (req, res) => editorHandler(req, res));
 
   app.use('/api/media', express.json({ limit: '6mb' }));
   app.all('/api/media/auth', (req, res) => mediaAuthHandler(req, res));
@@ -183,7 +201,6 @@ async function startServer() {
     }
 
     try {
-      const { GoogleGenAI, ThinkingLevel } = await import('@google/genai');
       const ai = new GoogleGenAI({
         apiKey,
         httpOptions: {
@@ -194,7 +211,7 @@ async function startServer() {
       });
 
       const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
+        model: 'gemini-2.5-flash',
         contents: buildEstateContextPrompt(query, estateMatches, lang),
         config: {
           tools: [{ googleSearch: {} }],
@@ -231,7 +248,7 @@ async function startServer() {
       if (isQuota) {
         friendlyError =
           lang === 'th'
-            ? 'โควต้าการใช้งาน Google Search บนคีย์ API ปัจจุบันเต็มชั่วคราว ท่านสามารถเลือกคีย์ API แบบมีโควต้าสูงขึ้นใน Settings > Secrets โดยผลลัพธ์จากเอกสารโครงการด้านซ้ายยังคงใช้งานได้ตามปกติ'
+            ? 'โควต้าการใช้งาน Google Search บนคีย์ API ปัจจุบันเต็มชั่วคราว คุณสามารถเลือกคีย์ API แบบมีโควต้าสูงขึ้นใน Settings > Secrets โดยผลลัพธ์จากเอกสารโครงการด้านซ้ายยังคงใช้งานได้ตามปกติ'
             : 'Google Search quota has been reached on the current API tier. You can select a billing-enabled API key in Settings > Secrets to increase quota; direct estate documentation results remain available alongside.';
       } else if (isAuth) {
         friendlyError =
@@ -329,6 +346,10 @@ async function startServer() {
   });
 
   app.post('/api/adobe/photoshop/job', async (req, res) => {
+    if (!isAuthorizedAdminRequest(req)) {
+      res.status(401).json({ detail: 'Administrator authentication required.' });
+      return;
+    }
     try {
       const endpoint = typeof req.body?.endpoint === 'string' ? req.body.endpoint.trim() : '';
       const payload = req.body?.payload;
@@ -358,6 +379,10 @@ async function startServer() {
   });
 
   app.get('/api/adobe/photoshop/job-status', async (req, res) => {
+    if (!isAuthorizedAdminRequest(req)) {
+      res.status(401).json({ detail: 'Administrator authentication required.' });
+      return;
+    }
     try {
       const statusUrl = typeof req.query.url === 'string' ? req.query.url.trim() : '';
       if (!statusUrl || !/^https:\/\/(image\.adobe\.io|firefly-api\.adobe\.io)\//.test(statusUrl)) {
@@ -394,19 +419,13 @@ async function startServer() {
     });
   });
 
-  let viteServer: { middlewares: express.RequestHandler; close: () => Promise<void> } | null = null;
-  let viteInitPromise: Promise<{ middlewares: express.RequestHandler; close: () => Promise<void> }> | null = null;
-
   if (IS_PROD) {
     const distDir = path.resolve(__dirname, 'dist');
     const publicDir = path.resolve(__dirname, 'public');
 
-    // Content-hashed JS/CSS chunks and fingerprinted /_opt/*.webp variants are immutable; unhashed media & HTML revalidate.
+    // Only Vite content-hashed JS/CSS chunks are immutable; unhashed media & HTML must revalidate immediately.
     const setAssetCacheHeaders = (res: express.Response, filePath: string) => {
-      if (
-        /-[A-Za-z0-9_-]{8}\.(js|css)$/.test(filePath) ||
-        /-[0-9]+w-[a-f0-9]{8}\.webp$/.test(filePath)
-      ) {
+      if (/-[A-Za-z0-9_-]{8}\.(js|css)$/.test(filePath)) {
         res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
       } else {
         res.setHeader('Cache-Control', 'no-cache, must-revalidate');
@@ -436,59 +455,20 @@ async function startServer() {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   } else {
-    // Warm Vite in the background so port 3000 binds immediately without blocking on watchers.
-    viteInitPromise = import('vite')
-      .then(({ createServer: createViteServer }) =>
-        createViteServer({
-          plugins: [
-            {
-              name: 'disable-vite-client-hmr-ws',
-              enforce: 'post',
-              transform(code, id) {
-                if (
-                  id.endsWith('/vite/dist/client/client.mjs') ||
-                  id.endsWith('\\vite\\dist\\client\\client.mjs') ||
-                  id === '/@vite/client'
-                ) {
-                  return code.replace(
-                    'transport.connect(createHMRHandler(handleMessage));',
-                    '/* HMR WebSocket connection disabled (server.hmr = false) */',
-                  );
-                }
-              },
-            },
-          ],
-          server: {
-            middlewareMode: true,
-            allowedHosts: true,
-            hmr: false,
-            ws: false,
-            watch: null,
-          },
-          appType: 'spa',
-        }),
-      )
-      .then((server) => {
-        viteServer = server;
-        return server;
-      });
-
-    viteInitPromise.catch((err) => {
-      console.error('Failed to initialise Vite dev middleware:', err);
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: {
+        middlewareMode: true,
+        allowedHosts: true,
+        hmr: false,
+        watch: process.env.DISABLE_HMR === 'true' ? null : undefined,
+      },
+      appType: 'spa',
     });
-
-    app.use((req, res, next) => {
-      if (viteServer) {
-        viteServer.middlewares(req, res, next);
-        return;
-      }
-      viteInitPromise!
-        .then((server) => server.middlewares(req, res, next))
-        .catch(next);
-    });
+    app.use(vite.middlewares);
   }
 
-  const httpServer = app.listen(PORT, '0.0.0.0', () => {
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`THE CRESTON HILL server listening on http://localhost:${PORT}`);
     const nets = os.networkInterfaces();
     for (const addrs of Object.values(nets)) {
@@ -503,33 +483,6 @@ async function startServer() {
       console.log(`  iPhone Bonjour:   http://${host}.local:${PORT}`);
     }
   });
-
-  let shuttingDown = false;
-  const shutdown = (signal: NodeJS.Signals) => {
-    if (shuttingDown) return;
-    shuttingDown = true;
-    console.log(`Received ${signal}; shutting down THE CRESTON HILL server...`);
-
-    const forceExitTimer = setTimeout(() => {
-      process.exit(1);
-    }, 5000);
-    forceExitTimer.unref();
-
-    const closeVite = () =>
-      (viteServer ? viteServer.close() : Promise.resolve()).catch((err) => {
-        console.error('Error closing Vite server:', err);
-      });
-
-    httpServer.close(() => {
-      void closeVite().finally(() => {
-        clearTimeout(forceExitTimer);
-        process.exit(0);
-      });
-    });
-  };
-
-  process.once('SIGINT', shutdown);
-  process.once('SIGTERM', shutdown);
 }
 
 startServer().catch((err) => {

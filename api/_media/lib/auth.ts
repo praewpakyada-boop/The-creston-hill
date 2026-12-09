@@ -41,20 +41,13 @@ export function getAuthConfig() {
   const email = (process.env.MEDIA_ADMIN_EMAIL || "owner@crestonhill.com").trim().toLowerCase();
   const name = (process.env.MEDIA_ADMIN_NAME || "The Creston Hill Owner").trim();
   const secret = (process.env.MEDIA_SESSION_SECRET || "").trim();
-  // Local dev convenience fallback ONLY when not deployed on Vercel
   const isVercel = Boolean(process.env.VERCEL);
-  const effectivePassword = password || (!isVercel ? "creston-local-dev" : "");
-  const effectiveSecret =
-    secret ||
-    (effectivePassword
-      ? crypto.createHash("sha256").update(`ch-media-session::${effectivePassword}`).digest("hex")
-      : "");
   return {
-    configured: Boolean(effectivePassword && effectiveSecret),
+    configured: Boolean(password && secret),
     email,
     name,
-    password: effectivePassword,
-    secret: effectiveSecret,
+    password,
+    secret,
     isVercel,
   };
 }
@@ -84,6 +77,7 @@ function signPayload(b64Payload: string, secret: string): string {
 
 export function createSessionToken(user: MediaAdminUser): string {
   const cfg = getAuthConfig();
+  if (!cfg.configured) throw new Error("Server authentication is not configured.");
   const now = Math.floor(Date.now() / 1000);
   const payload: SessionPayload = {
     sub: user.email,

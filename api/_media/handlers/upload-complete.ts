@@ -26,7 +26,7 @@ export default async function handler(req: any, res: any) {
   }
   const storage = getStorageMode();
   if (storage.mode !== "vercel-blob") {
-    return res.status(503).json({ error: "Vercel Blob storage not configured." });
+    return res.status(503).json({ error: "Private Vercel Blob storage is required. Configure BLOB_READ_WRITE_TOKEN for a private store and BLOB_STORE_ACCESS=private." });
   }
 
   try {

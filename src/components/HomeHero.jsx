@@ -9,6 +9,7 @@ import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedi
 import { EDITORIAL_EASE } from "@/lib/editorialMotion";
 
 const HERO_POSTER = "/assets/project-aerial.webp";
+const HERO_POSTER = "/media/hero-valley.jpg?v=6";
 const HERO_VIDEO_MP4 = "/media/hero-valley.mp4?v=7";
 const LOOP_CROSSFADE_THRESHOLD_SECONDS = 0.6;
 const FADE_IN_MS = 400;
@@ -30,12 +31,15 @@ export default function HomeHero() {
   useOverlayHeader("light");
   const { lang, t } = useLanguage();
   const copy = t.home.edition.hero;
+  const { lang, t, to } = useLanguage();
   const { resolveSlot } = useMedia();
   const isThai = lang === "th";
 
   const heroMedia = resolveSlot("home.hero.media", lang, {
     kind: "image",
     src: HERO_POSTER,
+    kind: "video",
+    src: HERO_VIDEO_MP4,
     poster: HERO_POSTER,
     objectPosition: "50% 42%",
   });
@@ -197,6 +201,11 @@ export default function HomeHero() {
       data-testid="home-hero"
       data-media-slot="home.hero.media"
     >
+      <h1 className="sr-only">
+        {isThai
+          ? "เดอะ เครสตัน ฮิลล์ เขาใหญ่ — ที่ดินส่วนบุคคลและสถาปัตยกรรม American Contemporary"
+          : "The Creston Hill, Khao Yai — Private Valley Land & American Contemporary Architecture"}
+      </h1>
       {/* Full-Frame Valley Film with Restrained 4% Cinematic Scroll Depth */}
       <motion.div
         className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
@@ -211,6 +220,7 @@ export default function HomeHero() {
             muted={muted}
             playsInline
             preload="metadata"
+            preload="auto"
             poster={heroPosterSrc}
             width={1280}
             height={720}
@@ -244,6 +254,7 @@ export default function HomeHero() {
           <Img
             priority
             sizes="100vw"
+          <img
             src={heroPosterSrc}
             alt={heroMedia.alt || "The Creston Hill Khao Yai valley"}
             width={1280}
@@ -275,6 +286,9 @@ export default function HomeHero() {
 
       <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
 
+      <a href={to("/enquiry")} className="absolute bottom-56 left-6 z-30 sm:bottom-28 border border-[#F7F2EA] bg-[#4A3B34] px-6 py-3 text-[#F7F2EA]" data-testid="home-enquire-cta">{t.nav.enquire}</a>
+      <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
+
       {/* Centered Scroll-to-Explore Cue + Bottom-Right Video Controls */}
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 14 }}
@@ -289,6 +303,7 @@ export default function HomeHero() {
           <div className="flex justify-center">
             <a
               href="#prologue"
+              href="#vision"
               data-testid="home-hero-primary"
               aria-label={isThai ? "สัมผัสประสบการณ์" : "Scroll to explore"}
               className="group inline-flex min-h-11 flex-col items-center gap-2 px-4 py-1 text-[#F7F2EA] drop-shadow-[0_1px_10px_rgba(74,59,52,0.45)] transition-opacity duration-300 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7F2EA]"
@@ -299,6 +314,7 @@ export default function HomeHero() {
                 }`}
               >
                 {copy.explore}
+                {isThai ? "สัมผัสประสบการณ์" : "SCROLL TO EXPLORE"}
               </span>
               <motion.span
                 aria-hidden="true"

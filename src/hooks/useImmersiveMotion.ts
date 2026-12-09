@@ -4,13 +4,6 @@ import {
   useState,
   type RefObject,
 } from "react";
-import {
-  animateStaggerBatch,
-  collectViewportTargets,
-  inferTargetKind,
-  resolveEaseEstate,
-  type StaggerTarget,
-} from "@/lib/staggerEntrance";
 
 const INTRO_KEY = "ch_intro_seen";
 const PARALLAX_LIMIT = 0.04;
@@ -28,7 +21,6 @@ function initialCurtainPhase(isHome: boolean): CurtainPhase {
     !isHome ||
     window.location.hash ||
     new URLSearchParams(window.location.search).get("autostart") === "1" ||
-    new URLSearchParams(window.location.search).get("capture") === "1" ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
   ) {
     return "closed";
@@ -124,37 +116,28 @@ export function useImmersiveMotion(
       const excluded = (element: HTMLElement) =>
         Boolean(element.closest("[data-motion-exclude]"));
 
-      const easing = resolveEaseEstate();
-      const targetMeta = new WeakMap<HTMLElement, StaggerTarget>();
-      const activeAnimations: Animation[] = [];
+      const interactiveSelector = [
+        "a[href]",
+        "button",
+        "input",
+        "select",
+        "textarea",
+        "[tabindex]",
+        "[contenteditable]",
+      ].join(",");
 
       let observer: IntersectionObserver | undefined;
       if ("IntersectionObserver" in window) {
         observer = new IntersectionObserver(
           (entries) => {
-            const entering: StaggerTarget[] = [];
             for (const entry of entries) {
               if (!entry.isIntersecting) continue;
               const element = entry.target as HTMLElement;
+              element.dataset.motionEntered = "true";
               observer?.unobserve(element);
-              if (element.dataset.motionEntered === "true") continue;
-              entering.push(
-                targetMeta.get(element) ?? {
-                  element,
-                  kind: inferTargetKind(element),
-                },
-              );
-            }
-
-            if (entering.length > 0) {
-              const batch = animateStaggerBatch(entering, {
-                easing,
-                reducedMotion: false,
-              });
-              activeAnimations.push(...batch);
             }
           },
-          { threshold: 0.08, rootMargin: "0px 0px -2% 0px" },
+          { threshold: 0, rootMargin: "0px 0px 8% 0px" },
         );
       }
 
@@ -200,16 +183,26 @@ export function useImmersiveMotion(
 
       const registerNodes = () => {
         if (observer) {
-          const discovered = collectViewportTargets(container, observedSet);
+          const reveals = Array.from(
+            container.querySelectorAll<HTMLElement>(
+              '[data-reveal="type"], [data-reveal="image"]',
+            ),
+          ).filter(
+            (element) =>
+              !observedSet.has(element) &&
+              !element.dataset.motionEntered &&
+              !excluded(element) &&
+              !element.matches(interactiveSelector) &&
+              !element.querySelector(interactiveSelector),
+          );
 
-          for (const target of discovered) {
-            observedSet.add(target.element);
-            targetMeta.set(target.element, target);
-            // Above-the-fold hero content stays immediately visible without entrance delay.
-            if (target.element.getBoundingClientRect().top < window.innerHeight * 0.92) {
+          for (const element of reveals) {
+            observedSet.add(element);
+            // Above-the-fold content remains static and immediately visible.
+            if (element.getBoundingClientRect().top < window.innerHeight) {
               continue;
             }
-            observer.observe(target.element);
+            observer.observe(element);
           }
         }
 
@@ -254,13 +247,6 @@ export function useImmersiveMotion(
         window.removeEventListener("resize", schedule);
 
         if (raf !== null) window.cancelAnimationFrame(raf);
-        for (const anim of activeAnimations) {
-          try {
-            anim.cancel();
-          } catch {
-            // Ignore completed animations
-          }
-        }
         for (const { layer } of targets) {
           layer.style.removeProperty("--parallax-offset");
         }

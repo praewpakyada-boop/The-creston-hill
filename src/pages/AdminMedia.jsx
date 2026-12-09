@@ -414,7 +414,7 @@ export default function AdminMedia() {
   if (!authState.authenticated) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7F2EA] px-6 py-16 text-[#4A3B34]" data-testid="admin-media-login">
-        <div className="w-full max-w-[440px] border border-[#D8D0C5] bg-[#EFE7DC] p-10 text-left">
+        <div className="w-full max-w-[440px] border border-[#D8D0C5] bg-[#EFE7DC] p-10 text-left shadow-[0_24px_48px_-20px_rgba(74,59,52,0.12)]">
           <div className="flex flex-col items-center text-center">
             <PrimaryLogo dark={false} className="h-[52px] w-auto" />
             <p className="mt-5 font-editorial-sans text-[10.5px] uppercase tracking-[0.24em] text-[#625D58]">
@@ -599,7 +599,8 @@ export default function AdminMedia() {
 
             <button
               type="button"
-              disabled={busyAction}
+              disabled={busyAction || adminData?.productionHold !== false}
+              title={adminData?.productionHold !== false ? "Production HOLD: live publishing is locked until approved." : undefined}
               onClick={() =>
                 postStateAction(
                   { action: "publish", note: publishNote || `Published updates (${selectedPageObj.labelEn})` },
@@ -614,7 +615,13 @@ export default function AdminMedia() {
               data-testid="admin-publish-button"
             >
               <Check className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{hasDraftChanges ? "Publish Draft Changes" : "Publish"}</span>
+              <span>
+                {adminData?.productionHold !== false
+                  ? "Publish (HOLD)"
+                  : hasDraftChanges
+                    ? "Publish Draft Changes"
+                    : "Publish"}
+              </span>
             </button>
 
             <button
@@ -1017,7 +1024,7 @@ export default function AdminMedia() {
                                 left: `${(focalTarget === "desktop" ? slotForm.desktopFocal : slotForm.mobileFocal).x}%`,
                                 top: `${(focalTarget === "desktop" ? slotForm.desktopFocal : slotForm.mobileFocal).y}%`,
                               }}
-                              className="pointer-events-none absolute h-6 w-6 -translate-x-1/2 -translate-y-1/2 border-2 border-[#F7F2EA] bg-[#4A3B34]/60"
+                              className="pointer-events-none absolute h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#F7F2EA] bg-[#4A3B34]/60 shadow"
                             />
                           </>
                         ) : (
@@ -1481,9 +1488,15 @@ export default function AdminMedia() {
                           </a>
                           <button
                             type="button"
-                            disabled={usedCount > 0 || busyAction}
+                            disabled={usedCount > 0 || busyAction || adminData?.productionHold !== false}
                             onClick={() => postStateAction({ action: "delete_asset", assetId: asset.id }, `Deleted ${asset.filename}.`)}
-                            title={usedCount > 0 ? "Remove from active slots before deleting" : "Delete permanently"}
+                            title={
+                              adminData?.productionHold !== false
+                                ? "Production HOLD: asset deletion is locked."
+                                : usedCount > 0
+                                  ? "Remove from active slots before deleting"
+                                  : "Delete permanently"
+                            }
                             className="inline-flex items-center gap-1 font-editorial-sans text-[10.5px] uppercase tracking-[0.14em] text-[#625D58] hover:text-[#B42318] disabled:opacity-35"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -1532,17 +1545,18 @@ export default function AdminMedia() {
                       </button>
                       <button
                         type="button"
-                        disabled={busyAction}
+                        disabled={busyAction || adminData?.productionHold !== false}
+                        title={adminData?.productionHold !== false ? "Production HOLD: live rollback is locked." : undefined}
                         onClick={() =>
                           postStateAction(
                             { action: "rollback", revisionId: rev.revisionId, publishImmediately: true },
                             `Rolled back live website to ${rev.revisionId}.`,
                           )
                         }
-                        className="border border-[#4A3B34] bg-[#4A3B34] px-3.5 py-2 font-editorial-sans text-[10.5px] uppercase tracking-[0.14em] text-[#F7F2EA] hover:bg-[#5D4B43]"
+                        className="border border-[#4A3B34] bg-[#4A3B34] px-3.5 py-2 font-editorial-sans text-[10.5px] uppercase tracking-[0.14em] text-[#F7F2EA] hover:bg-[#5D4B43] disabled:opacity-45"
                         data-testid={`rollback-publish-${rev.revisionId}`}
                       >
-                        Restore & Publish
+                        {adminData?.productionHold !== false ? "Restore Locked (HOLD)" : "Restore & Publish"}
                       </button>
                     </div>
                   </div>

@@ -7,13 +7,14 @@ import { EXPERIENCE_3D, isActiveExperience } from './experiences.js';
 import { IMG, RESIDENCES } from './estate.js';
 import SIZES from './assetSizes.json' with { type: 'json' };
 
-test('core publication gates are unlocked for the latest release while unverified 3D stays gated', () => {
+test('core publication gates keep production release, unverified enquiry backend, and unverified 3D gated', () => {
   assert.equal(PUBLICATION_GATES.canonicalLogoSvgApproved, true);
   assert.equal(PUBLICATION_GATES.cadastralGeometryApproved, true);
   assert.equal(PUBLICATION_GATES.developerLegalNameApproved, true);
   assert.equal(PUBLICATION_GATES.officialContactApproved, true);
-  assert.equal(PUBLICATION_GATES.enquiryBackendVerified, true);
+  assert.equal(PUBLICATION_GATES.enquiryBackendVerified, false);
   assert.equal(PUBLICATION_GATES.immersiveMediaVerified, false);
+  assert.equal(PUBLICATION_GATES.productionReleasePending, true);
 });
 
 test('no unverified 3D experience is active while gate is closed', () => {

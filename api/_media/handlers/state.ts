@@ -13,6 +13,9 @@ import {
   type SlotAssignment,
 } from "../lib/store.js";
 
+// Owner release approval is a separate code change; keep live publish locked until approved.
+const PRODUCTION_HOLD = true;
+
 export default async function handler(req: any, res: any) {
   const storage = getStorageMode();
 
@@ -42,6 +45,7 @@ export default async function handler(req: any, res: any) {
       const usage = buildUsageMap(state);
       return res.status(200).json({
         user,
+        productionHold: PRODUCTION_HOLD,
         storageMode: storage.mode,
         storageAccess: storage.access,
         published: state.published,
@@ -73,11 +77,19 @@ export default async function handler(req: any, res: any) {
       return res.status(401).json({ error: "Owner authentication required." });
     }
     if (storage.mode === "unconfigured") {
-      return res.status(503).json({ error: "Persistent storage (BLOB_READ_WRITE_TOKEN) is not configured." });
+      return res.status(503).json({ error: "Private Vercel Blob storage is required. Configure BLOB_READ_WRITE_TOKEN for a private store and BLOB_STORE_ACCESS=private." });
     }
 
     const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
     const action = String(body.action || "");
+    if (
+      PRODUCTION_HOLD &&
+      (action === "publish" ||
+        action === "delete_asset" ||
+        (action === "rollback" && Boolean(body.publishImmediately)))
+    ) {
+      return res.status(423).json({ error: "Production HOLD: live changes are locked." });
+    }
     const state = await readStoreState();
     const now = new Date().toISOString();
 

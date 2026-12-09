@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import { m, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import { VisualSlotBadge, EmptySlotAdminPlaceholder, buildCropStyle } from "@/components/media/EditableMedia";
@@ -8,13 +7,12 @@ import Img from "@/components/Img";
 import { ImageReveal } from "@/components/motion";
 import { coverOf } from "@/data/estate";
 
-// Billion-baht architectural monograph plate: borderless widescreen media paired
-// with alternating asymmetric editorial typography and a clean hairline spec row.
+// Completed architectural reference card matching the clean editorial .rcard layout
+// with real completed photography, 4-column spec strip, non-sales disclaimer, and detail link.
 export default function ResidenceCard({
   residence,
-  index = 0,
-  aspect = "aspect-[16/10]",
-  sizes = "(min-width: 1024px) 56vw, 100vw",
+  aspect = "aspect-[3/2]",
+  sizes = "(min-width: 1024px) 46vw, 100vw",
 }) {
   const { lang, t, to } = useLanguage();
   const { resolveSlot, visualEditMode } = useMedia();
@@ -32,7 +30,6 @@ export default function ResidenceCard({
   const mediaStyle = buildCropStyle(resolved);
   const bedrooms = residence.masters + 2;
   const bathrooms = `${residence.masters + 2} + 1`;
-  const mediaRight = index % 2 === 1;
 
   const specs = [
     {
@@ -55,23 +52,22 @@ export default function ResidenceCard({
 
   return (
     <article
-      className="group grid grid-cols-1 items-center gap-8 text-left lg:grid-cols-12 lg:gap-14"
+      className="group flex flex-col border border-[#D8D0C5] bg-gradient-to-b from-[#FAF6EF] to-[#F3ECE2] p-4 text-left shadow-[0_24px_60px_-38px_rgba(74,59,52,0.22)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_32px_72px_-36px_rgba(74,59,52,0.3)] sm:p-5"
       data-testid={`residence-card-${residence.key}`}
     >
       <Link
         to={to(`/collections/${residence.slug}`)}
-        className={`block lg:col-span-7 ${mediaRight ? "lg:order-2" : "lg:order-1"}`}
+        className="group block"
         data-cursor="explore"
         data-cursor-label="VIEW"
       >
         <figure>
-          <m.div layoutId={reduce ? undefined : `creston-plate-${residence.slug}`}>
-            {resolved.empty || !resolved.src ? (
-              visualEditMode ? (
-                <EmptySlotAdminPlaceholder slotId={slotId} className={aspect} />
-              ) : null
-            ) : (
-              <ImageReveal y={16} scale={1.02} className={`relative overflow-hidden bg-[#EFE7DC] ${aspect}`}>
+          {resolved.empty || !resolved.src ? (
+            visualEditMode ? (
+              <EmptySlotAdminPlaceholder slotId={slotId} className={aspect} />
+            ) : null
+          ) : (
+            <ImageReveal y={14} scale={1.02} className={`relative overflow-hidden bg-[#EFE7DC] ${aspect}`}>
               {resolved.kind === "video" && !reduce ? (
                 <video
                   key={resolved.src}
@@ -103,69 +99,67 @@ export default function ResidenceCard({
               <VisualSlotBadge slotId={slotId} position="top-right" />
             </ImageReveal>
           )}
-          </m.div>
         </figure>
-      </Link>
 
-      <div className={`flex flex-col lg:col-span-5 ${mediaRight ? "lg:order-1 lg:pr-4" : "lg:order-2 lg:pl-4"}`}>
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
-            <p
-              className={`font-editorial-sans text-[12px] font-normal text-[#7B6D60] ${
-                isThai ? "tracking-[0.03em]" : "uppercase tracking-[0.2em]"
-              }`}
-            >
-              {data.eyebrow}
-            </p>
-          </div>
-          <span className="font-display text-[22px] font-light tracking-[0.14em] text-[#A89274]">
+        <p
+          className={`mt-5 font-editorial-sans text-[13px] font-normal text-[#6E6258] ${
+            isThai ? "tracking-[0.02em]" : "uppercase tracking-[0.16em]"
+          }`}
+        >
+          {data.eyebrow}
+        </p>
+
+        <div className="mt-2 flex items-baseline justify-between gap-4">
+          <h3 className="font-display text-[clamp(30px,3.2vw,42px)] font-light leading-[1.2] text-[#3E342C] transition-colors duration-300 group-hover:text-[#5D4B43]">
+            {data.type}
+          </h3>
+          <span className="font-display text-lg font-light tracking-[0.12em] text-[#625D58]">
             {residence.roman}
           </span>
         </div>
 
-        <Link to={to(`/collections/${residence.slug}`)} className="mt-4 inline-block">
-          <h3 className="font-display text-[clamp(34px,3.6vw,50px)] font-light leading-[1.12] tracking-[-0.01em] text-[#3E342C] transition-colors duration-300 group-hover:text-[#6B5647]">
-            {data.type}
-          </h3>
-        </Link>
-
-        <p className="mt-4 max-w-[40ch] font-editorial-sans text-[15.5px] leading-[1.82] text-[#5E5248]">
+        <p className="mt-3 max-w-[38ch] font-editorial-sans text-[15.5px] leading-[1.75] text-[#5E5248]">
           {data.desc}
         </p>
+      </Link>
 
-        {/* Minimalist Hairline Architectural Reference Specs */}
-        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-[#D8D0C5] pt-6 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-          {specs.map((spec) => (
-            <div key={spec.label}>
-              <dt
-                className={`font-editorial-sans text-[11px] text-[#847568] ${
-                  isThai ? "tracking-[0.02em]" : "uppercase tracking-[0.12em]"
-                }`}
-              >
-                {spec.label}
-              </dt>
-              <dd className="mt-1.5 font-display text-[20px] font-light tabular-nums leading-none text-[#3E342C]">
-                {spec.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#D8D0C5]/60 pt-6">
-          <Link
-            to={to(`/collections/${residence.slug}`)}
-            className="link-line inline-flex items-center gap-2.5"
+      {/* 4-Column Confirmed Reference Specs */}
+      <dl className="mt-5 grid grid-cols-2 border-y border-[#E2D8CC] sm:grid-cols-4">
+        {specs.map((spec, idx) => (
+          <div
+            key={spec.label}
+            className={`py-3 ${idx % 2 === 1 ? "border-l border-[#E2D8CC] pl-3" : "pr-3"} ${
+              idx >= 2 ? "border-t border-[#E2D8CC] sm:border-l sm:border-t-0 sm:pl-3" : ""
+            } ${idx < 3 ? "sm:pr-3" : ""}`}
           >
-            <span>{data.viewCta}</span>
-            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-          </Link>
-          {residence.key === "d" && (
-            <span className="font-editorial-sans text-[12.5px] tracking-[0.02em] text-[#7B6D60]">
-              {t.residence.crestonIvInteriorViewing}
-            </span>
-          )}
-        </div>
+            <dt className="font-editorial-sans text-[12.5px] text-[#6E6258]">{spec.label}</dt>
+            <dd className="mt-0.5 font-editorial-sans text-[15px] font-medium tabular-nums text-[#3E342C]">
+              {spec.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      {/* Gold-Bordered Non-Sales Reference Disclaimer */}
+      <p className="mt-4 border-l border-[#C4AD8A] pl-3.5 font-editorial-sans text-[13.5px] leading-[1.7] text-[#6E6258]">
+        {t.residences.imageryNote}
+      </p>
+
+      {/* Footer Row: Creston IV Appointment Notice + Live Detail Link */}
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-1">
+        {residence.key === "d" ? (
+          <span className="font-editorial-sans text-[13.5px] font-medium text-[#3E342C]">
+            {t.residence.crestonIvInteriorViewing}
+          </span>
+        ) : (
+          <span />
+        )}
+        <Link
+          to={to(`/collections/${residence.slug}`)}
+          className="link-line inline-flex items-center gap-2"
+        >
+          <span>{data.viewCta}</span>
+        </Link>
       </div>
     </article>
   );

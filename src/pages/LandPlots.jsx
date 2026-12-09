@@ -6,7 +6,7 @@ import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 import Lightbox from "@/components/Lightbox";
 import ChapterRail from "@/components/ChapterRail";
-import { ImageReveal, Reveal, ScrollStagger, ScrollStaggerItem, SectionReveal } from "@/components/motion";
+import { Reveal } from "@/components/motion";
 import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import {
   EditableMediaElement,
@@ -15,7 +15,6 @@ import {
   buildCropStyle,
 } from "@/components/media/EditableMedia";
 import { IMG, RESIDENCES, ZONES } from "@/data/estate";
-import SaveToDossierButton from "@/components/SaveToDossierButton";
 import { PUBLICATION_GATES } from "@/data/publication";
 
 const MASTERPLAN_HERO_VIDEO = "/media/masterplan-hero-lakeside.mp4?v=4";
@@ -223,7 +222,7 @@ export default function LandPlots() {
       <DescriptorStrip />
 
       {/* Topographic Editorial Spread (shifted below Video Hero) */}
-      <SectionReveal
+      <section
         id="land-collection"
         className="relative scroll-mt-12 overflow-hidden border-b border-[#D8D0C5] py-16 md:py-24"
         data-testid="land-hero"
@@ -321,14 +320,6 @@ export default function LandPlots() {
                   <p className="mt-5 font-editorial-sans text-[15.5px] font-normal leading-[1.8] text-[#625D58]">
                     {ed.body}
                   </p>
-                  <div className="mt-6">
-                    <SaveToDossierButton
-                      itemId="land-collection"
-                      titleEn="LAND Collection — Bespoke Estate Plots"
-                      titleTh="แปลงที่ดิน — ขนาดประมาณ 1 ไร่"
-                      category="land"
-                    />
-                  </div>
                 </Reveal>
               </div>
 
@@ -341,66 +332,59 @@ export default function LandPlots() {
                   {stripGallery.empty ? (
                     <EmptySlotAdminPlaceholder slotId="land.strip.gallery" isGallery className="aspect-[16/4]" />
                   ) : (
-                    <ScrollStagger stagger={0.09} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                       {stripGallery.items.map((item, idx) => {
                         const alt = item.resolvedAlt || ed.stripAlts[idx] || l.alt;
                         return (
-                          <ScrollStaggerItem
+                          <button
                             key={item.id || `${item.src}-${idx}`}
-                            kind="image"
-                            className="w-full"
+                            type="button"
+                            onClick={() => setLightboxImage({ src: item.src, caption: alt })}
+                            className="group relative aspect-[16/10] w-full overflow-hidden bg-[#D8D0C5] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A3B34]"
+                            aria-label={alt}
+                            data-testid={`land-strip-photo-${idx}`}
                           >
-                            <button
-                              type="button"
-                              onClick={() => setLightboxImage({ src: item.src, caption: alt })}
-                              className="group relative aspect-[16/10] w-full overflow-hidden bg-[#D8D0C5] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A3B34]"
-                              aria-label={alt}
-                              data-testid={`land-strip-photo-${idx}`}
-                            >
-                              <Img
-                                src={item.src}
-                                alt={alt}
-                                priority={idx < 2}
-                                sizes="(min-width: 1024px) 22vw, 48vw"
-                                style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
-                                className="h-full w-full object-cover contrast-[0.98] saturate-[0.94] transition-transform duration-700 ease-estate group-hover:scale-[1.03]"
-                              />
-                            </button>
-                          </ScrollStaggerItem>
+                            <Img
+                              src={item.src}
+                              alt={alt}
+                              priority={idx < 2}
+                              sizes="(min-width: 1024px) 22vw, 48vw"
+                              style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
+                              className="h-full w-full object-cover contrast-[0.98] saturate-[0.94]"
+                            />
+                          </button>
                         );
                       })}
-                    </ScrollStagger>
+                    </div>
                   )}
                 </div>
               )}
             </div>
           </div>
         </div>
-      </SectionReveal>
+      </section>
 
       {/* Aerial Spatial Overview */}
       {(!aerialOverview.empty || visualEditMode) && (
-        <figure id="land-details" className="container-x border-b border-walnut/12 py-16 md:py-24" data-testid="land-aerial">
-          <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2">
-            <ImageReveal className="relative aspect-[16/9] overflow-hidden bg-limestone md:aspect-[2.2/1]">
+        <Reveal as="figure" id="land-details" className="container-x border-b border-walnut/12 py-16 md:py-24" data-testid="land-aerial">
+          <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
+            <div className="relative aspect-[16/9] overflow-hidden bg-limestone md:aspect-[2.2/1]">
               <EditableMediaElement
                 slotId="land.aerial.overview"
                 fallbackSrc={IMG.estateAerial}
                 fallbackAlt={l.alt}
                 className="h-full w-full object-cover object-center"
               />
-            </ImageReveal>
+            </div>
           </div>
           {!aerialOverview.empty && (
-            <Reveal as="figcaption" delay={0.08} className="caption mt-4">
-              {aerialOverview.caption || l.caption}
-            </Reveal>
+            <figcaption className="caption mt-4">{aerialOverview.caption || l.caption}</figcaption>
           )}
-        </figure>
+        </Reveal>
       )}
 
       {PUBLICATION_GATES.cadastralGeometryApproved ? (
-        <SectionReveal
+        <section
           id="land-facts"
           className="relative overflow-hidden border-t border-[#D8D0C5] bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28"
           data-testid="land-facts"
@@ -436,7 +420,7 @@ export default function LandPlots() {
 
             {/* Double-Framed Sculpted Architectural Ledger Panel */}
             <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
-              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 text-left">
+              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 text-left shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
                 <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA] px-6 py-8 sm:px-10 sm:py-10">
                   <dl className="divide-y divide-[#D8D0C5]">
                     {l.facts.items.map((f, i) => (
@@ -471,16 +455,16 @@ export default function LandPlots() {
               </div>
             </Reveal>
           </div>
-        </SectionReveal>
+        </section>
       ) : (
-        <SectionReveal id="land-facts" className="container-x py-16 text-left md:py-24" data-testid="land-verification-pending">
+        <section id="land-facts" className="container-x py-16 text-left md:py-24" data-testid="land-verification-pending">
           <h2 className="display-md">{l.facts.title}</h2>
           <p className="lead mt-6 max-w-2xl">{l.facts.countNote}</p>
-        </SectionReveal>
+        </section>
       )}
 
       {/* LAND & BUILDING GUIDELINES — Sculpted Dimensional Architectural Cards & Review Steps */}
-      <SectionReveal
+      <section
         id="building-guidelines"
         className="border-t border-[#D8D0C5] bg-[#F7F2EA] py-20 md:py-28"
         data-testid="land-guidelines"
@@ -501,7 +485,7 @@ export default function LandPlots() {
               <Reveal
                 key={metric.label}
                 delay={idx * 0.08}
-                className="group relative flex flex-col justify-between border border-[#D8D0C5] bg-gradient-to-b from-[#FAF7F2] to-[#EFE7DC]/65 p-7 text-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A]"
+                className="group relative flex flex-col justify-between border border-[#D8D0C5] bg-gradient-to-b from-[#FAF7F2] to-[#EFE7DC]/65 p-7 text-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_28px_64px_-34px_rgba(74,59,52,0.28)]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -547,7 +531,7 @@ export default function LandPlots() {
               aria-label={
                 isThai
                   ? "ม่านน้ำตกหินธรรมชาติ สนามหญ้าสีเขียว และบ้านพักอาศัยท่ามกลางแสงแดดยามเช้า ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
-                  : "Cascading stone weir waterfall, sunlit lawn and limestone home at The Creston Hill, Khao Yai"
+                  : "Cascading stone weir waterfall, sunlit lawn and limestone residence at The Creston Hill, Khao Yai"
               }
               className="h-full w-full object-cover object-center !filter-none"
             />
@@ -594,7 +578,7 @@ export default function LandPlots() {
             </div>
           </div>
         </div>
-      </SectionReveal>
+      </section>
 
       <Lightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
     </div>

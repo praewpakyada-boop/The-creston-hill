@@ -19,15 +19,11 @@ import { validateEnquiryPayload } from '../utils/validation.ts';
 
 test('Journal publish gate stays closed when fewer than 3 articles are published (A1 & A5)', () => {
   assert.equal(JOURNAL_MIN_PUBLISHED, 3);
-
-  // Zero published articles must keep the gate closed
-  const zeroPublished = JOURNAL_ARTICLES.map((a) => ({
-    ...a,
-    status: 'draft' as const,
-  }));
-  assert.equal(getPublishedArticles(zeroPublished).length, 0);
-  assert.equal(isJournalLive(zeroPublished), false);
-  assert.equal(getJournalArticleBySlug(zeroPublished[0].slug, zeroPublished), undefined);
+  // Test draft behavior independently of the editorial team publishing real articles.
+  const drafts = JOURNAL_ARTICLES.map((article) => ({ ...article, status: 'draft' as const }));
+  assert.equal(getPublishedArticles(drafts).length, 0);
+  assert.equal(isJournalLive(drafts), false);
+  assert.equal(getJournalArticleBySlug(drafts[0].slug, drafts), undefined);
 
   // Even 1 or 2 published articles must keep the gate closed
   const twoPublished = JOURNAL_ARTICLES.map((a, idx) => ({
@@ -37,17 +33,6 @@ test('Journal publish gate stays closed when fewer than 3 articles are published
   assert.equal(getPublishedArticles(twoPublished).length, 2);
   assert.equal(isJournalLive(twoPublished), false);
   assert.equal(getJournalArticleBySlug(twoPublished[0].slug, twoPublished), undefined);
-
-  // Live catalog currently has 3 published bilingual articles and valid local assets
-  assert.equal(getPublishedArticles().length, 3);
-  assert.equal(isJournalLive(), true);
-  for (const article of getPublishedArticles()) {
-    assert.ok(getJournalArticleBySlug(article.slug));
-    assert.ok(
-      fs.existsSync(path.resolve(process.cwd(), 'public', article.hero_image.replace(/^\//, ''))),
-      `Journal article hero asset missing: ${article.hero_image}`,
-    );
-  }
 
   // Clean journal hero asset exists on disk
   assert.ok(

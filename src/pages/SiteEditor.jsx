@@ -42,6 +42,9 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { CONTENT } from "@/content";
+import lockedTextKeys from "@/data/lockedTextKeys.json";
+const LOCKED_TEXT_KEYS = new Set(lockedTextKeys);
+import WorkbookImportPanel from "@/components/editor/WorkbookImportPanel";
 import { PrimaryLogo } from "@/components/Logo";
 import AdobeInspectorPanel from "@/components/editor/AdobeInspectorPanel";
 import Base44CommandPanel from "@/components/editor/Base44CommandPanel";
@@ -249,7 +252,8 @@ function buildPreviewUrl(route, lang, previewState, clickToEdit = true) {
 }
 
 export default function SiteEditor() {
-  const [mode, setMode] = useState("media"); // "media" | "text" | "brand" | "ai" | "sheets" | "galleries" | "revisions"
+  const [showAdvanced, setShowAdvanced] = useState(false);
+  const [mode, setMode] = useState("text"); // "media" | "text" | "brand" | "ai" | "sheets" | "galleries" | "revisions"
   const [pageId, setPageId] = useState("home");
   const [previewLang, setPreviewLang] = useState("en");
   const [previewState, setPreviewState] = useState("draft"); // "draft" | "published"
@@ -257,7 +261,7 @@ export default function SiteEditor() {
   const [canvasZoom, setCanvasZoom] = useState(100); // 100 | 75
   const [showGridOverlay, setShowGridOverlay] = useState(false);
   const [showLeftDrawer, setShowLeftDrawer] = useState(true);
-  const [showInspector, setShowInspector] = useState(true);
+  const [showInspector, setShowInspector] = useState(false);
   const [clickToEdit, setClickToEdit] = useState(true);
   const [sheetUrl, setSheetUrl] = useState("");
   const [syncingSheet, setSyncingSheet] = useState(false);
@@ -1452,11 +1456,11 @@ export default function SiteEditor() {
                 <span className="font-editorial-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C4AD8A]">
                   Creston Studio
                 </span>
-                <span className="hidden bg-[#2A262B] px-1.5 py-0.5 font-mono text-[9px] text-[#A49386] xl:inline">
+                <span className="hidden rounded bg-[#2A262B] px-1.5 py-0.5 font-mono text-[9px] text-[#A49386] xl:inline">
                   Owner workspace
                 </span>
                 <span
-                  className={`inline-flex items-center gap-1 px-1.5 py-0.5 text-[9px] font-medium ${
+                  className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-medium ${
                     cloudLoading
                       ? "bg-[#3B332E] text-[#F7F2EA]/80"
                       : cloudEnabled
@@ -1465,11 +1469,11 @@ export default function SiteEditor() {
                   }`}
                 >
                   {cloudEnabled ? <Cloud className="h-2.5 w-2.5" /> : <CloudOff className="h-2.5 w-2.5" />}
-                  {cloudLoading ? "Connecting..." : cloudEnabled ? "Cloud Live" : "Local Mode"}
+                  {cloudLoading ? "Connecting..." : cloudEnabled ? "Cloud configured" : "Local Mode"}
                 </span>
                 {cloudEnabled && adminAuthed && (
                   <span
-                    className={`hidden items-center gap-1 px-1.5 py-0.5 text-[9px] font-medium sm:inline-flex ${
+                    className={`hidden items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-medium sm:inline-flex ${
                       autoSaveState === "saving"
                         ? "bg-[#5D4B43] text-[#F7F2EA]"
                         : autoSaveState === "error"
@@ -1693,7 +1697,7 @@ export default function SiteEditor() {
               setMode("ai");
               setShowLeftDrawer(true);
             }}
-            className="inline-flex h-7 items-center gap-1 bg-[#2563EB] px-2.5 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-white hover:bg-[#1D4ED8]"
+            className="inline-flex h-7 items-center gap-1 rounded bg-[#2563EB] px-2.5 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-white hover:bg-[#1D4ED8]"
             title="Open Base44 AI Studio Copilot"
           >
             <Sparkles className="h-3 w-3" />
@@ -1822,17 +1826,19 @@ export default function SiteEditor() {
         </div>
       )}
 
+      <WorkbookImportPanel current={textOverrides} onApply={(changes) => { const next = structuredClone(textOverrides); for (const c of changes) { next[c.lang] = { ...next[c.lang], [c.key]: c.value }; } writeTextOverrides(next); setTextOverrides(next); }} />
       {/* Main 4-in-1 Studio Workspace: Far-Left Dock + Left Drawer + Center Canvas + Right Adobe Inspector */}
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
         <div className="flex min-h-0 flex-1 overflow-hidden lg:contents">
+          <button type="button" aria-expanded={showAdvanced} onClick={() => setShowAdvanced(v => !v)}>Advanced</button>
           {/* FAR-LEFT WIX / CANVA ICON DOCK */}
           <nav
             aria-label="Studio Dock"
             className="flex w-[66px] shrink-0 flex-col items-center gap-1 border-r border-[#2D2A30] bg-[#161518] py-2.5 text-[#A49386]"
           >
             {[
-              { id: "media", label: "Layers", icon: ImageIcon, count: totalMediaEdits },
-              { id: "text", label: "Copy", icon: Type, count: totalTextEdits },
+              { id: "media", label: "Replace Media", icon: ImageIcon, count: totalMediaEdits },
+              { id: "text", label: "Edit Text", icon: Type, count: totalTextEdits },
               { id: "render3d", label: "Visuals", icon: Box, count: 0 },
               { id: "portal", label: "Portal", icon: Globe, count: 0 },
               { id: "brand", label: "Brand", icon: Palette, count: 0 },
@@ -1840,7 +1846,7 @@ export default function SiteEditor() {
               { id: "sheets", label: "Sheets", icon: Table2, count: 0 },
               { id: "galleries", label: "Gallery", icon: Layers, count: totalGalleryEdits },
               { id: "revisions", label: "Cloud", icon: History, count: cloudRevisions.length },
-            ].map((item) => {
+            ].filter(item => showAdvanced || ["media", "text"].includes(item.id)).map((item) => {
               const Icon = item.icon;
               const active = mode === item.id && showLeftDrawer;
               return (
@@ -1860,7 +1866,7 @@ export default function SiteEditor() {
                       setShowLeftDrawer(true);
                     }
                   }}
-                  className={`relative flex w-14 flex-col items-center justify-center gap-1 py-2 text-center transition-colors ${
+                  className={`relative flex w-14 flex-col items-center justify-center gap-1 rounded py-2 text-center transition-colors ${
                     active
                       ? "bg-[#2C272D] text-[#C4AD8A]"
                       : "text-[#A49386] hover:bg-[#242126] hover:text-[#F7F2EA]"
@@ -1870,7 +1876,7 @@ export default function SiteEditor() {
                   <Icon className="h-4 w-4" />
                   <span className="font-editorial-sans text-[9px] uppercase tracking-[0.05em]">{item.label}</span>
                   {item.count > 0 && (
-                    <span className="absolute right-1.5 top-1 bg-[#C4AD8A] px-1 text-[8.5px] font-bold text-[#161518]">
+                    <span className="absolute right-1.5 top-1 rounded-full bg-[#C4AD8A] px-1 text-[8.5px] font-bold text-[#161518]">
                       {item.count}
                     </span>
                   )}
@@ -1975,6 +1981,9 @@ export default function SiteEditor() {
                           {isLong ? (
                             <textarea
                               rows={3}
+                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
+                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
+                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentEn}
                               onChange={(e) =>
                                 setTextOverride("en", row.path, e.target.value, row.defaultEn)
@@ -1984,6 +1993,9 @@ export default function SiteEditor() {
                           ) : (
                             <input
                               type="text"
+                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
+                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
+                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentEn}
                               onChange={(e) =>
                                 setTextOverride("en", row.path, e.target.value, row.defaultEn)
@@ -1999,6 +2011,9 @@ export default function SiteEditor() {
                           {isLong ? (
                             <textarea
                               rows={3}
+                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
+                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
+                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentTh}
                               onChange={(e) =>
                                 setTextOverride("th", row.path, e.target.value, row.defaultTh)
@@ -2008,6 +2023,9 @@ export default function SiteEditor() {
                           ) : (
                             <input
                               type="text"
+                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
+                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
+                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentTh}
                               onChange={(e) =>
                                 setTextOverride("th", row.path, e.target.value, row.defaultTh)
@@ -2452,6 +2470,9 @@ export default function SiteEditor() {
                           <td className="p-1.5">
                             <textarea
                               rows={2}
+                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
+                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
+                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentEn}
                               onChange={(e) =>
                                 setTextOverride("en", row.path, e.target.value, row.defaultEn)
@@ -2462,6 +2483,9 @@ export default function SiteEditor() {
                           <td className="p-1.5">
                             <textarea
                               rows={2}
+                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
+                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
+                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentTh}
                               onChange={(e) =>
                                 setTextOverride("th", row.path, e.target.value, row.defaultTh)
@@ -2928,7 +2952,7 @@ export default function SiteEditor() {
 
           <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto p-3">
             {canvasStage === "render3d" ? (
-              <div className="relative h-full w-full overflow-hidden border border-[#2D2A30] bg-[#141214]">
+              <div className="relative h-full w-full overflow-hidden border border-[#2D2A30] bg-[#141214] shadow-2xl">
                 {!conceptEnabled ? (
                   visualMode === "earth3d" ? (
                     <Suspense
@@ -3046,7 +3070,7 @@ export default function SiteEditor() {
                       }
                     : undefined
                 }
-                className={`relative h-full overflow-hidden border border-[#2D2A30] bg-white transition-all duration-300 ${
+                className={`relative h-full overflow-hidden border border-[#2D2A30] bg-white shadow-2xl transition-all duration-300 ${
                   viewport === "mobile"
                     ? "w-[390px] max-w-full"
                     : viewport === "tablet"

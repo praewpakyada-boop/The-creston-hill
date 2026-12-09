@@ -13,7 +13,7 @@ export default async function handler(req: any, res: any) {
   const storage = getStorageMode();
   if (storage.mode !== "vercel-blob") {
     return res.status(503).json({
-      error: "Direct large-file Blob uploads require Vercel Blob (BLOB_READ_WRITE_TOKEN).",
+      error: "Private Vercel Blob storage is required. Configure BLOB_READ_WRITE_TOKEN for a private store and BLOB_STORE_ACCESS=private.",
     });
   }
 
