@@ -128,17 +128,22 @@ const LOCAL_ROOT = path.resolve(process.cwd(), ".data/media-cms");
 const MAX_REVISIONS = 25;
 const MAX_AUDIT = 120;
 
-export function getStorageMode(): { mode: "vercel-blob" | "local-fs" | "unconfigured"; access: "private" | "public" } {
+export function getStorageMode(): { mode: "vercel-blob" | "local-fs" | "unconfigured"; access: "private" } {
   const hasToken = Boolean((process.env.BLOB_READ_WRITE_TOKEN || "").trim());
   const isVercel = Boolean(process.env.VERCEL);
-  const access = (process.env.BLOB_STORE_ACCESS || "private").toLowerCase() === "public" ? "public" : "private";
+  // State, drafts, revisions, library media, and original archives share this store.
+  // Never allow public Blob access or silently fall back on invalid configuration.
+  const access = (process.env.BLOB_STORE_ACCESS || "private").trim().toLowerCase();
+  if (access !== "private") {
+    return { mode: "unconfigured", access: "private" };
+  }
   if (hasToken) {
-    return { mode: "vercel-blob", access };
+    return { mode: "vercel-blob", access: "private" };
   }
   if (!isVercel) {
     return { mode: "local-fs", access: "private" };
   }
-  return { mode: "unconfigured", access };
+  return { mode: "unconfigured", access: "private" };
 }
 
 export function createEmptyState(): MediaStoreState {
@@ -198,7 +203,7 @@ export async function writeStoreState(state: MediaStoreState): Promise<void> {
   const storage = getStorageMode();
   const statePath = getStatePathname();
   if (storage.mode === "unconfigured") {
-    throw new Error("Persistent storage is not configured. Connect a Vercel Blob store (BLOB_READ_WRITE_TOKEN).");
+    throw new Error("Private Vercel Blob storage is required. Configure BLOB_READ_WRITE_TOKEN for a private store and BLOB_STORE_ACCESS=private.");
   }
   // Keep revision and audit arrays bounded
   if (state.revisions.length > MAX_REVISIONS) {
@@ -231,7 +236,7 @@ export async function putBinaryObject(
 ): Promise<{ pathname: string; url: string }> {
   const storage = getStorageMode();
   if (storage.mode === "unconfigured") {
-    throw new Error("Persistent storage is not configured (BLOB_READ_WRITE_TOKEN missing).");
+    throw new Error("Private Vercel Blob storage is required. Configure BLOB_READ_WRITE_TOKEN for a private store and BLOB_STORE_ACCESS=private.");
   }
   if (storage.mode === "local-fs") {
     const fp = localFilePath(pathname);
