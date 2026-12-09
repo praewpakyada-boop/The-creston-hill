@@ -2,7 +2,7 @@
 
 ## Automated checks
 - TypeScript: pass.
-- Tests: 65 passed, 0 failed (including approved-import conflict/lock validation and six encrypted enquiry tests).
+- Tests: 67 passed, 0 failed (including approved-import conflict/lock validation and six encrypted enquiry tests).
 - Build: pass; existing large-chunk warnings remain.
 - EN/TH parity: pass.
 - Publication script: pass.
@@ -21,14 +21,17 @@
 - Client and server locked-key filtering; isolated preview CMS namespace; draft-save state must match authenticated retrieval before reporting cloud save.
 
 ## Not yet verified / not implemented completely
-- Browser preview route and viewport results will be recorded after publication.
+- Browser snapshot smoke checks on candidate 659585f covered English/Thai navigation, collections I–IV, masterplan, philosophy, Journal, sample article, location, enquiry fields, and legal pages. Mobile menu open/Escape and the viewing-date field were exercised on e033ab8; that candidate revealed a mobile CTA overlap, fixed in 659585f. This is not full all-viewport accessibility or functional certification.
 - Workbook inventory is automated and includes administrative/shared literals; not a certified exhaustive rendered audit. Some EN/TH literals are unpaired; their route mapping and human review remain incomplete.
 - Literal-source workbook rows intentionally cannot apply automatically: reviewed stable runtime mapping is still needed. Central content keys support draft import.
 - Cloud save/upload/publish authenticated end-to-end verification requires an owner-authenticated preview and isolated test data/stores. No credentials are requested in chat. No successful cloud persistence claim is made.
 - Enquiry production configuration, anti-abuse, privacy approval and durable retrieval remain owner release gates. No live enquiry submitted.
 - Missing photo archive and Corporate Identity Manual; no invented asset-ID mappings, photo rights or publication permissions.
-- Existing public page gradients, hardcoded captions, typography utility overrides and dynamic strings require full rendered reconciliation; not claimed comprehensively renovated.
+- A pre-existing static photograph panorama simulation was removed from Experiences; plain photo gallery remains. Existing public page gradients, hardcoded captions, typography utility overrides and dynamic strings require full rendered reconciliation; not claimed comprehensively renovated.
 - Reduced motion is enforced by CSS/hooks and tested in token helpers, not yet emulated in the deployed browser.
 
 ## Production
 No merge, promotion, production environment change or authentication/protection change is authorized by this PR. Main remains the live approved snapshot until a separate explicit production release decision.
+
+## Screenshot evidence
+Candidate 659585f: mobile Thai homepage at 390×844 (overlap resolved), tablet Thai Location at 768×600, compact desktop Privacy at 1280×400. Larger screenshots returned invalid_screenshot; capture succeeded after reducing viewport height. This does not prove layout correctness below the fold or at every route/viewport. Final-head results are recorded in the downloadable report/PR.
