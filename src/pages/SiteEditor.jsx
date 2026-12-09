@@ -42,9 +42,6 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { CONTENT } from "@/content";
-import lockedTextKeys from "@/data/lockedTextKeys.json";
-const LOCKED_TEXT_KEYS = new Set(lockedTextKeys);
-import WorkbookImportPanel from "@/components/editor/WorkbookImportPanel";
 import { PrimaryLogo } from "@/components/Logo";
 import AdobeInspectorPanel from "@/components/editor/AdobeInspectorPanel";
 import Base44CommandPanel from "@/components/editor/Base44CommandPanel";
@@ -252,8 +249,7 @@ function buildPreviewUrl(route, lang, previewState, clickToEdit = true) {
 }
 
 export default function SiteEditor() {
-  const [showAdvanced, setShowAdvanced] = useState(false);
-  const [mode, setMode] = useState("text"); // "media" | "text" | "brand" | "ai" | "sheets" | "galleries" | "revisions"
+  const [mode, setMode] = useState("media"); // "media" | "text" | "brand" | "ai" | "sheets" | "galleries" | "revisions"
   const [pageId, setPageId] = useState("home");
   const [previewLang, setPreviewLang] = useState("en");
   const [previewState, setPreviewState] = useState("draft"); // "draft" | "published"
@@ -261,7 +257,7 @@ export default function SiteEditor() {
   const [canvasZoom, setCanvasZoom] = useState(100); // 100 | 75
   const [showGridOverlay, setShowGridOverlay] = useState(false);
   const [showLeftDrawer, setShowLeftDrawer] = useState(true);
-  const [showInspector, setShowInspector] = useState(false);
+  const [showInspector, setShowInspector] = useState(true);
   const [clickToEdit, setClickToEdit] = useState(true);
   const [sheetUrl, setSheetUrl] = useState("");
   const [syncingSheet, setSyncingSheet] = useState(false);
@@ -1469,7 +1465,7 @@ export default function SiteEditor() {
                   }`}
                 >
                   {cloudEnabled ? <Cloud className="h-2.5 w-2.5" /> : <CloudOff className="h-2.5 w-2.5" />}
-                  {cloudLoading ? "Connecting..." : cloudEnabled ? "Cloud configured" : "Local Mode"}
+                  {cloudLoading ? "Connecting..." : cloudEnabled ? "Cloud Live" : "Local Mode"}
                 </span>
                 {cloudEnabled && adminAuthed && (
                   <span
@@ -1826,19 +1822,17 @@ export default function SiteEditor() {
         </div>
       )}
 
-      <WorkbookImportPanel current={textOverrides} onApply={(changes) => { const next = structuredClone(textOverrides); for (const c of changes) { next[c.lang] = { ...next[c.lang], [c.key]: c.value }; } writeTextOverrides(next); setTextOverrides(next); }} />
       {/* Main 4-in-1 Studio Workspace: Far-Left Dock + Left Drawer + Center Canvas + Right Adobe Inspector */}
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
         <div className="flex min-h-0 flex-1 overflow-hidden lg:contents">
-          <button type="button" aria-expanded={showAdvanced} onClick={() => setShowAdvanced(v => !v)}>Advanced</button>
           {/* FAR-LEFT WIX / CANVA ICON DOCK */}
           <nav
             aria-label="Studio Dock"
             className="flex w-[66px] shrink-0 flex-col items-center gap-1 border-r border-[#2D2A30] bg-[#161518] py-2.5 text-[#A49386]"
           >
             {[
-              { id: "media", label: "Replace Media", icon: ImageIcon, count: totalMediaEdits },
-              { id: "text", label: "Edit Text", icon: Type, count: totalTextEdits },
+              { id: "media", label: "Layers", icon: ImageIcon, count: totalMediaEdits },
+              { id: "text", label: "Copy", icon: Type, count: totalTextEdits },
               { id: "render3d", label: "Visuals", icon: Box, count: 0 },
               { id: "portal", label: "Portal", icon: Globe, count: 0 },
               { id: "brand", label: "Brand", icon: Palette, count: 0 },
@@ -1846,7 +1840,7 @@ export default function SiteEditor() {
               { id: "sheets", label: "Sheets", icon: Table2, count: 0 },
               { id: "galleries", label: "Gallery", icon: Layers, count: totalGalleryEdits },
               { id: "revisions", label: "Cloud", icon: History, count: cloudRevisions.length },
-            ].filter(item => showAdvanced || ["media", "text"].includes(item.id)).map((item) => {
+            ].map((item) => {
               const Icon = item.icon;
               const active = mode === item.id && showLeftDrawer;
               return (
@@ -1981,9 +1975,6 @@ export default function SiteEditor() {
                           {isLong ? (
                             <textarea
                               rows={3}
-                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
-                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
-                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentEn}
                               onChange={(e) =>
                                 setTextOverride("en", row.path, e.target.value, row.defaultEn)
@@ -1993,9 +1984,6 @@ export default function SiteEditor() {
                           ) : (
                             <input
                               type="text"
-                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
-                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
-                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentEn}
                               onChange={(e) =>
                                 setTextOverride("en", row.path, e.target.value, row.defaultEn)
@@ -2011,9 +1999,6 @@ export default function SiteEditor() {
                           {isLong ? (
                             <textarea
                               rows={3}
-                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
-                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
-                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentTh}
                               onChange={(e) =>
                                 setTextOverride("th", row.path, e.target.value, row.defaultTh)
@@ -2023,9 +2008,6 @@ export default function SiteEditor() {
                           ) : (
                             <input
                               type="text"
-                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
-                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
-                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentTh}
                               onChange={(e) =>
                                 setTextOverride("th", row.path, e.target.value, row.defaultTh)
@@ -2470,9 +2452,6 @@ export default function SiteEditor() {
                           <td className="p-1.5">
                             <textarea
                               rows={2}
-                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
-                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
-                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentEn}
                               onChange={(e) =>
                                 setTextOverride("en", row.path, e.target.value, row.defaultEn)
@@ -2483,9 +2462,6 @@ export default function SiteEditor() {
                           <td className="p-1.5">
                             <textarea
                               rows={2}
-                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
-                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
-                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentTh}
                               onChange={(e) =>
                                 setTextOverride("th", row.path, e.target.value, row.defaultTh)
