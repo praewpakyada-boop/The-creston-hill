@@ -29,6 +29,20 @@ export const MEDIA_PAGES = [
 ];
 
 export const MEDIA_SLOTS = [
+  ...[
+    ["chapter-1", "/assets/project-aerial.webp", "Valley landscape at The Creston Hill", "ภูมิทัศน์หุบเขา ณ เดอะ เครสตัน ฮิลล์"],
+    ["chapter-2", "/assets/estate-lake.webp", "The estate lake and surrounding landscape", "ทะเลสาบและภูมิทัศน์โดยรอบ"],
+    ["chapter-3", "/assets/arch-language-detail-master.jpg", "Architectural detail at The Creston Hill", "รายละเอียดสถาปัตยกรรม ณ เดอะ เครสตัน ฮิลล์"],
+    ["chapter-4", "/assets/home-mat-01-timber.jpg", "A material detail in an existing residence", "รายละเอียดวัสดุภายในบ้านอ้างอิง"],
+    ["creston-i", "/assets/creston-i-exterior.jpg", "Creston I architectural reference", "บ้านอ้างอิง Creston I"],
+    ["creston-ii", "/assets/creston-ii-exterior.jpg", "Creston II architectural reference", "บ้านอ้างอิง Creston II"],
+    ["creston-iii", "/assets/creston-iii-exterior.jpg", "Creston III architectural reference", "บ้านอ้างอิง Creston III"],
+    ["creston-iv", "/assets/creston-iv-exterior.jpg", "Creston IV architectural reference", "บ้านอ้างอิง Creston IV"],
+  ].map(([key, src, en, th]) => ({
+    id: `home.edition.${key}`, page: "home", label: `Monograph — ${key}`, labelTh: `บทบันทึก — ${key}`,
+    acceptedKinds: ["image", "video"], aspectRatio: "4:3", essential: false,
+    defaultKind: "image", defaultSrc: src, defaultFocal: { x: 50, y: 50 }, defaultAlt: { en, th },
+  })),
   // ── HOMEPAGE ────────────────────────────────────────────────────────────────
   {
     id: "home.hero.media",
@@ -38,6 +52,9 @@ export const MEDIA_SLOTS = [
     acceptedKinds: ["video", "image"],
     aspectRatio: "16:9",
     essential: true,
+    defaultKind: "image",
+    defaultSrc: "/assets/project-aerial.webp",
+    defaultPoster: "/media/home-hero-valley-poster.jpg",
     defaultKind: "video",
     defaultSrc: "/media/hero-valley.mp4?v=7",
     defaultPoster: "/media/hero-valley.jpg?v=6",

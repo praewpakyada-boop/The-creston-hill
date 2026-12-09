@@ -40,6 +40,10 @@ async function main() {
     }
   }
 
+  const { containsExcludedArchitecture } = await import(pathToFileURL(path.join(root, 'src/data/architecturalAssetPolicy.js')).href);
+  const slots = fs.readFileSync(path.join(root, 'src/data/mediaSlots.js'), 'utf8');
+  if (containsExcludedArchitecture(slots)) problems.push('Excluded architectural ID in active media registry');
+
   if (problems.length > 0) {
     console.error('FAIL: publication checks failed:\n' + problems.map((p) => `  - ${p}`).join('\n'));
     process.exit(1);

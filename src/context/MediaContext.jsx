@@ -1,3 +1,4 @@
+import { containsExcludedArchitecture } from "@/data/architecturalAssetPolicy";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { GALLERIES_BY_ID, SLOTS_BY_ID } from "@/data/mediaSlots";
 import {
@@ -174,7 +175,7 @@ export function MediaProvider({ children }) {
       // Site Editor live overrides (local draft layered over cloud published)
       const draftAllowed = isDraftPreviewMode();
       const localOv = (draftAllowed ? localMediaOverrides?.[slotId] : null) || cloudMediaOverrides?.[slotId];
-      if (localOv) {
+      if (localOv && !containsExcludedArchitecture(localOv)) {
         const resolvedLocalSrc = localOv.blobKey ? localBlobUrls?.[slotId] : localOv.src;
         if (resolvedLocalSrc) {
           const localAlt =
@@ -206,6 +207,7 @@ export function MediaProvider({ children }) {
       }
 
       const assignment = payload.slots?.[slotId];
+      if (containsExcludedArchitecture(assignment)) return { slotId, empty: true, src: null };
 
       // Explicit Owner Empty State (§02)
       if (assignment?.empty === true) {
@@ -238,7 +240,7 @@ export function MediaProvider({ children }) {
       const fallbackPoster = fallbackOverrides.poster ?? def.defaultPoster ?? null;
       const fallbackPos = fallbackOverrides.objectPosition || focalToObjectPosition(def.defaultFocal);
 
-      if (asset) {
+      if (asset && !containsExcludedArchitecture(asset) && !containsExcludedArchitecture(posterAsset)) {
         const chosenSrc =
           asset.kind === "video"
             ? asset.displayUrl

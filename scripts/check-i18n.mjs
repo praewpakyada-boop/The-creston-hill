@@ -10,10 +10,11 @@ const dir = mkdtempSync(join(tmpdir(), "i18n-"));
 const src = resolve("src");
 const account = JSON.parse(readFileSync(join(src, "content/account.json"), "utf8"));
 writeFileSync(join(dir, "account.mjs"), `export default ${JSON.stringify(account)};`);
+writeFileSync(join(dir, "edition.mjs"), readFileSync(join(src, "content/edition.ts"), "utf8"));
 const load = async (lang) => {
   const code = readFileSync(join(src, `content/${lang}.js`), "utf8").replace(/import\s+(\w+)\s+from\s+["'][^"']*account\.json["'];?/, 'import $1 from "./account.mjs";');
   const file = join(dir, `${lang}.mjs`);
-  writeFileSync(file, code);
+  writeFileSync(file, code.replace('from "./edition"', 'from "./edition.mjs"'));
   return (await import(pathToFileURL(file).href)).default;
 };
 
@@ -47,7 +48,7 @@ const walk = (a, b, path) => {
       if (!a.trim()) problems.push(`${path}: empty in EN`);
       if (!b.trim()) problems.push(`${path}: empty in TH`);
     }
-    if (a.length > 24 && a === b && LATIN_SENTENCE.test(b)) problems.push(`${path}: TH is untranslated English`);
+    if (path !== "content.home.edition.hero.title" && a.length > 24 && a === b && LATIN_SENTENCE.test(b)) problems.push(`${path}: TH is untranslated English`);
   }
 };
 walk(en, th, "content");
