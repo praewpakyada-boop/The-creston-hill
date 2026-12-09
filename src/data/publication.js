@@ -8,7 +8,7 @@ export const PUBLICATION_GATES = Object.freeze({
   canonicalLogoSvgApproved: true,
   cadastralGeometryApproved: true,
   romanCollectionMappingApproved: true,
-  immersiveMediaVerified: true,
+  immersiveMediaVerified: false,
   visitorEntranceApproved: true,
   developerLegalNameApproved: true,
   officialContactApproved: true,

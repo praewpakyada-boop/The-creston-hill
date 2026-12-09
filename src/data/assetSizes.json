@@ -5,51 +5,51 @@
   },
   "/assets/creston-ii-exterior.jpg": {
     "w": 1024,
-    "h": 576
+    "h": 575
   },
   "/assets/creston-iii-exterior.jpg": {
     "w": 1024,
     "h": 576
   },
   "/assets/creston-iii-living.jpg": {
-    "w": 1024,
-    "h": 768
+    "w": 1448,
+    "h": 1086
   },
   "/assets/creston-iii-dining.jpg": {
-    "w": 682,
-    "h": 1024
+    "w": 1024,
+    "h": 1536
   },
   "/assets/creston-iii-staircase.jpg": {
-    "w": 768,
-    "h": 1024
+    "w": 1086,
+    "h": 1448
   },
   "/assets/creston-iii-staircase-gallery.jpg": {
     "w": 768,
     "h": 1024
   },
   "/assets/creston-iii-master-lower.jpg": {
-    "w": 1024,
-    "h": 576
+    "w": 1536,
+    "h": 1024
   },
   "/assets/creston-iii-master-upper.jpg": {
-    "w": 1024,
-    "h": 768
+    "w": 1448,
+    "h": 1086
   },
   "/assets/creston-iii-master-lakeside.jpg": {
-    "w": 1024,
-    "h": 768
+    "w": 1600,
+    "h": 637
   },
   "/assets/creston-iii-bathroom.jpg": {
-    "w": 1024,
-    "h": 768
+    "w": 1600,
+    "h": 637
   },
   "/assets/creston-iii-bedroom.jpg": {
-    "w": 1024,
-    "h": 576
+    "w": 1600,
+    "h": 637
   },
   "/assets/creston-iv-exterior.jpg": {
     "w": 1024,
-    "h": 763
+    "h": 682
   },
   "/assets/creston-iv-arrival.jpg": {
     "w": 1024,
@@ -96,16 +96,16 @@
     "h": 576
   },
   "/assets/creston-i-living.jpg": {
-    "w": 1024,
-    "h": 768
+    "w": 1442,
+    "h": 1091
   },
   "/assets/creston-i-dining.jpg": {
-    "w": 768,
-    "h": 1024
+    "w": 1086,
+    "h": 1448
   },
   "/assets/creston-i-lounge.jpg": {
-    "w": 1024,
-    "h": 682
+    "w": 1536,
+    "h": 1024
   },
   "/assets/creston-i-master-bedroom.jpg": {
     "w": 1024,
@@ -120,16 +120,16 @@
     "h": 682
   },
   "/assets/creston-i-dressing.jpg": {
-    "w": 1024,
-    "h": 768
+    "w": 1448,
+    "h": 1086
   },
   "/assets/creston-i-bedroom-2.jpg": {
-    "w": 1024,
-    "h": 768
+    "w": 1448,
+    "h": 1086
   },
   "/assets/creston-i-study.jpg": {
-    "w": 1024,
-    "h": 768
+    "w": 1448,
+    "h": 1086
   },
   "/assets/atelier/slide-01-terrain.webp": {
     "w": 2560,
@@ -273,8 +273,8 @@
     "s": "/assets/type-a-photo-exterior-760.webp"
   },
   "/assets/type-a-photo-kitchen.webp": {
-    "w": 1492,
-    "h": 594,
+    "w": 1600,
+    "h": 637,
     "s": "/assets/type-a-photo-kitchen-760.webp"
   },
   "/assets/type-a-photo-lakeside.webp": {
@@ -436,5 +436,57 @@
     "w": 1672,
     "h": 941,
     "s": "/assets/estate-aerial-760.webp"
+  },
+  "/assets/creston-i-lakeside-master.jpg": {
+    "w": 1024,
+    "h": 576
+  },
+  "/assets/creston-i-dusk.jpg": {
+    "w": 1024,
+    "h": 576
+  },
+  "/assets/creston-iv-foyer-real.webp": {
+    "w": 1024,
+    "h": 682
+  },
+  "/assets/creston-iv-lakeside-master.jpg": {
+    "w": 1024,
+    "h": 576
+  },
+  "/assets/creston-iv-pool-terrace-master.jpg": {
+    "w": 1024,
+    "h": 682
+  },
+  "/assets/creston-iv-turret.webp": {
+    "w": 1024,
+    "h": 682
+  },
+  "/assets/creston-iv-garden.webp": {
+    "w": 1024,
+    "h": 682
+  },
+  "/assets/creston-iv-pergola.webp": {
+    "w": 1024,
+    "h": 682
+  },
+  "/assets/creston-iv-staircase.webp": {
+    "w": 682,
+    "h": 1024
+  },
+  "/assets/creston-iv-living-hall.webp": {
+    "w": 1024,
+    "h": 682
+  },
+  "/assets/creston-iv-living-salon.webp": {
+    "w": 1024,
+    "h": 682
+  },
+  "/assets/creston-iv-dining.webp": {
+    "w": 682,
+    "h": 1024
+  },
+  "/assets/creston-iv-kitchen.webp": {
+    "w": 1024,
+    "h": 682
   }
 }

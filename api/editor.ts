@@ -1,4 +1,7 @@
 import crypto from "node:crypto";
+import lockedTextKeys from "../src/data/lockedTextKeys.json" with { type: "json" };
+const LOCKED_TEXT_KEYS = new Set(lockedTextKeys);
+const filterText = (values: any): Record<string, string> => Object.fromEntries(Object.entries(values || {}).filter(([key, value]) => typeof value === "string" && !LOCKED_TEXT_KEYS.has(key) && !key.split(".").some(p => ["__proto__", "prototype", "constructor"].includes(p)))) as Record<string, string>;
 import { get, list, put } from "@vercel/blob";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 
@@ -6,7 +9,7 @@ const STATE_PATHNAME = "site-editor/state.json";
 const MAX_REVISIONS = 25;
 // Owner release approval is a separate code change; never bypass from CMS.
 const PRODUCTION_HOLD = true;
-const PRIVATE_STATE_PATH = "site-editor/private-state-v3.json";
+const PRIVATE_STATE_PATH = process.env.VERCEL_ENV === "preview" ? "site-editor/renovation-preview/private-state-v3.json" : "site-editor/private-state-v3.json";
 
 interface TextOverrides {
   en: Record<string, string>;
@@ -86,8 +89,8 @@ function sanitizeSnapshot(raw: any): EditorSnapshot {
   const galleries = raw?.galleries && typeof raw.galleries === "object" ? raw.galleries : {};
   return {
     text: {
-      en: text.en && typeof text.en === "object" ? text.en : {},
-      th: text.th && typeof text.th === "object" ? text.th : {},
+      en: filterText(text.en),
+      th: filterText(text.th),
     },
     media,
     galleries,
@@ -146,7 +149,7 @@ async function readCloudState(): Promise<SiteEditorCloudState> {
   }
   // Read-only migration fallback: preserve the existing published revision and drafts.
   // Never write another public state file. Remove the legacy blob after verified migration.
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return createInitialState();
+  if (process.env.VERCEL_ENV === "preview" || !process.env.BLOB_READ_WRITE_TOKEN) return createInitialState();
   const { blobs } = await list({ prefix: STATE_PATHNAME, limit: 5 });
   const exact = blobs.find((b) => b.pathname === STATE_PATHNAME);
   if (!exact) return createInitialState();

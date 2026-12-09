@@ -36,8 +36,8 @@
 
   /* 03 — Typography */
   --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Inter", "Noto Sans Thai", sans-serif;
-  --font-thai: "Noto Sans Thai", sans-serif;
+  --font-sans: "Inter", "IBM Plex Sans Thai", sans-serif;
+  --font-thai: "IBM Plex Sans Thai", sans-serif;
 
   --weight-light: 300;
   --weight-regular: 400;
@@ -52,7 +52,13 @@
   --type-subheading-th: clamp(1.2rem, 1.8vw, 1.55rem);
 
   --type-body: clamp(1rem, 1.1vw, 1.125rem);
-  --type-caption: 0.8125rem;
+  --type-caption: clamp(0.75rem, 0.2vw + 0.72rem, 0.875rem);
+  --type-hero: clamp(2.5rem, 5.5vw + 0.5rem, 6rem);
+  --type-page: clamp(2rem, 4vw + 0.5rem, 4.5rem);
+  --type-section: clamp(1.75rem, 2.5vw + 0.5rem, 3rem);
+  --type-subhead: clamp(1.25rem, 1vw + 1rem, 1.75rem);
+  --type-control: clamp(0.875rem, 0.2vw + 0.825rem, 1rem);
+  --type-legal: clamp(0.8125rem, 0.1vw + 0.8rem, 0.875rem);
   --type-input: 1rem;
 
   /* 04 — Layout */
@@ -94,7 +100,7 @@
   --ratio-film: 16 / 9;
 
   /* 06 — Motion (Candidate C.2 · R07 Immersive System) */
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 
   --duration-hover: 650ms;
   --duration-focus: 180ms;
