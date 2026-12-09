@@ -77,7 +77,7 @@ export default async function handler(req: any, res: any) {
       return res.status(401).json({ error: "Owner authentication required." });
     }
     if (storage.mode === "unconfigured") {
-      return res.status(503).json({ error: "Persistent storage (BLOB_READ_WRITE_TOKEN) is not configured." });
+      return res.status(503).json({ error: "Private Vercel Blob storage is required. Configure BLOB_READ_WRITE_TOKEN for a private store and BLOB_STORE_ACCESS=private." });
     }
 
     const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};

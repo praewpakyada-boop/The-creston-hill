@@ -18,3 +18,8 @@ Official bilingual (EN / TH) web application for **The Creston Hill** (`crestonh
 
 - **Locked Editorial, Terminology & Design Rules (v5):** See [LOCKED-DECISIONS.md](./LOCKED-DECISIONS.md) (also enforced in [.agents/rules/creston-locked-decisions.md](./.agents/rules/creston-locked-decisions.md)).
 - **Pending Owner Sign-Off Items (Hidden Until Confirmed):** See [OPEN-ITEMS.md](./OPEN-ITEMS.md). Every unconfirmed stat or policy line uses `confirmed: false` in code so no placeholder ever leaks onto the live website.
+
+## Media CMS storage security
+
+The media CMS requires a private Blob store; public storage is not supported.
+See [private storage configuration and existing-public-data remediation](./docs/media-storage-security.md).
