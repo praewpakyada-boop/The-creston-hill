@@ -9,7 +9,6 @@ import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedi
 import { EDITORIAL_EASE } from "@/lib/editorialMotion";
 
 const HERO_POSTER = "/assets/project-aerial.webp";
-const HERO_POSTER = "/media/hero-valley.jpg?v=6";
 const HERO_VIDEO_MP4 = "/media/hero-valley.mp4?v=7";
 const LOOP_CROSSFADE_THRESHOLD_SECONDS = 0.6;
 const FADE_IN_MS = 400;
@@ -29,15 +28,13 @@ function detectShouldUseVideo() {
 
 export default function HomeHero() {
   useOverlayHeader("light");
-  const { lang } = useLanguage();
+  const { lang, t, to } = useLanguage();
   const { resolveSlot } = useMedia();
   const isThai = lang === "th";
 
   const heroMedia = resolveSlot("home.hero.media", lang, {
     kind: "image",
     src: HERO_POSTER,
-    kind: "video",
-    src: HERO_VIDEO_MP4,
     poster: HERO_POSTER,
     objectPosition: "50% 42%",
   });
@@ -218,7 +215,6 @@ export default function HomeHero() {
             muted={muted}
             playsInline
             preload="metadata"
-            preload="auto"
             poster={heroPosterSrc}
             width={1280}
             height={720}
@@ -252,7 +248,6 @@ export default function HomeHero() {
           <Img
             priority
             sizes="100vw"
-          <img
             src={heroPosterSrc}
             alt={heroMedia.alt || "The Creston Hill Khao Yai valley"}
             width={1280}
@@ -274,7 +269,10 @@ export default function HomeHero() {
         )}
       </motion.div>
 
+      <div className="monograph-hero-shade" aria-hidden="true" />
       <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
+
+      <a href={to("/enquiry")} className="absolute bottom-56 left-6 z-30 sm:bottom-28 border border-[#F7F2EA] bg-[#4A3B34] px-6 py-3 text-[#F7F2EA]" data-testid="home-enquire-cta">{t.nav.enquire}</a>
 
       {/* Centered Scroll-to-Explore Cue + Bottom-Right Video Controls */}
       <motion.div
@@ -289,7 +287,6 @@ export default function HomeHero() {
 
           <div className="flex justify-center">
             <a
-              href="#prologue"
               href="#vision"
               data-testid="home-hero-primary"
               aria-label={isThai ? "สัมผัสประสบการณ์" : "Scroll to explore"}
@@ -300,7 +297,6 @@ export default function HomeHero() {
                   isThai ? "font-thai text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.26em]"
                 }`}
               >
-                {copy.explore}
                 {isThai ? "สัมผัสประสบการณ์" : "SCROLL TO EXPLORE"}
               </span>
               <motion.span
