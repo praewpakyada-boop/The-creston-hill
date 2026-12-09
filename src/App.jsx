@@ -83,53 +83,6 @@ function LocaleSite({ lang }) {
   useImmersiveMotion(mainRef, location.pathname);
 
   return (
-    <HeaderToneProvider>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-[max(1rem,env(safe-area-inset-top))] focus:z-[90] focus:bg-walnut focus:px-4 focus:py-3 focus:text-porcelain">
-        {lang === "th" ? "ข้ามไปยังเนื้อหา" : "Skip to content"}
-      </a>
-      <ScrollProgressBar />
-      
-      <Header />
-      <main id="main" ref={mainRef} className="min-h-dvh w-full overflow-x-clip">
-        <ErrorBoundary resetKey={basePath}>
-          <Suspense fallback={<PageLoader />}>
-            <AnimatePresence mode="wait" initial={false} onExitComplete={handleExitComplete}>
-              <PageTransition key={basePath} routeKey={basePath}>
-                <Routes location={location}>
-                  <Route index element={<Home />} />
-                  <Route path="home" element={<Moved path="/" />} />
-                  <Route path="immersive" element={<Moved path="/" />} />
-                  <Route path="estate" element={<Estate />} />
-                  <Route path="philosophy" element={<Legacy />} />
-                  <Route path="legacy" element={<Moved path="/philosophy" />} />
-                  <Route path="masterplan" element={<LandPlots />} />
-                  <Route path="collections" element={<Collections />} />
-                  <Route path="collections/land" element={<Moved path="/masterplan" />} />
-                  <Route path="collections/architectural-language" element={<Moved path="/philosophy#architectural-language" />} />
-                  <Route path="architectural-language" element={<Moved path="/philosophy#architectural-language" />} />
-                  <Route path="collections/:key" element={<CollectionDetail />} />
-                  <Route path="experiences" element={<Experiences />} />
-                  <Route path="lifestyles" element={<Lifestyles />} />
-                  <Route path="location" element={<Location />} />
-                  {isJournalLive() && (
-                    <>
-                      <Route path="journal" element={<Journal />} />
-                      <Route path="journal/:slug" element={<JournalArticle />} />
-                    </>
-                  )}
-                  <Route path="enquiry" element={<Enquiry />} />
-                  <Route path="enquire" element={<Enquiry />} />
-                  <Route path="studio" element={<CreativeStudio />} />
-                  <Route path="developments" element={<Moved path="/collections" />} />
-                  <Route path="partnered-developments" element={<Moved path="/collections" />} />
-                  {Object.entries(MOVED).map(([from, path]) => (
-                    <Route key={from} path={from} element={<Moved path={path} />} />
-                  ))}
-                  <Route path="residences/:key" element={<Moved path="/collections" />} />
-                  <Route path="privacy" element={<Privacy />} />
-                  <Route path="terms" element={<Terms />} />
-                  <Route path="design/*" element={<Moved path="/" />} />
-                  <Route path="*" element={<NotFound />} />
     <LanguageProvider lang={lang}>
       <HeaderToneProvider>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-[max(1rem,env(safe-area-inset-top))] focus:z-[90] focus:bg-walnut focus:px-4 focus:py-3 focus:text-porcelain">
@@ -147,12 +100,13 @@ function LocaleSite({ lang }) {
                 <Route path="home" element={<Moved path="/" />} />
                 <Route path="immersive" element={<Moved path="/" />} />
                 <Route path="estate" element={<Estate />} />
-                <Route path="legacy" element={<Legacy />} />
+                <Route path="philosophy" element={<Legacy />} />
+                <Route path="legacy" element={<Moved path="/philosophy" />} />
                 <Route path="masterplan" element={<LandPlots />} />
                 <Route path="collections" element={<Collections />} />
                 <Route path="collections/land" element={<Moved path="/masterplan" />} />
-                <Route path="collections/architectural-language" element={<Moved path="/legacy#architectural-language" />} />
-                <Route path="architectural-language" element={<Moved path="/legacy#architectural-language" />} />
+                <Route path="collections/architectural-language" element={<Moved path="/philosophy#architectural-language" />} />
+                <Route path="architectural-language" element={<Moved path="/philosophy#architectural-language" />} />
                 <Route path="collections/:key" element={<CollectionDetail />} />
                 <Route path="experiences" element={<Experiences />} />
                 <Route path="lifestyles" element={<Lifestyles />} />
@@ -195,93 +149,16 @@ function App() {
       window.history.scrollRestoration = "manual";
     }
 
-    const captureMode = new URLSearchParams(window.location.search).get("capture") === "1";
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    if (captureMode || reduced || coarse || new URLSearchParams(window.location.search).get("smooth") !== "1") {
-      setLenis(null);
-      return undefined;
-    }
-
-    const lenis = new Lenis({
-      lerp: 0.068,
-      duration: 1.35,
-      smoothWheel: true,
-    });
-    setLenis(lenis);
-
-    let rafId = 0;
-    const raf = (time) => {
-      lenis.raf(time);
-      rafId = window.requestAnimationFrame(raf);
-    };
-    rafId = window.requestAnimationFrame(raf);
-
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      setLenis(null);
-      lenis.destroy();
-    };
     // Candidate C Motion Standard: Native scroll only (no scroll hijacking).
   }, []);
 
   return (
     <MotionConfig reducedMotion="user">
       <SitePasswordGate>
-        <FirebaseProvider>
-          <CookieConsentProvider>
-            <MediaProvider>
-              <BrowserRouter>
-                <TranslationProvider>
-                  <CrestonCursor />
-    
-                  <ScrollToTop />
-                  <div className="min-h-dvh w-full overflow-x-clip bg-canvas font-body text-walnut">
-                    <Routes>
-                      <Route
-                        path="/admin/media"
-                        element={
-                          <ErrorBoundary resetKey="/admin/media">
-                            <Suspense fallback={<PageLoader />}>
-                              <AdminMedia />
-                            </Suspense>
-                          </ErrorBoundary>
-                        }
-                      />
-                      <Route
-                        path="/admin/enquiries"
-                        element={
-                          <ErrorBoundary resetKey="/admin/enquiries">
-                            <Suspense fallback={<PageLoader />}>
-                              <AdminEnquiries />
-                            </Suspense>
-                          </ErrorBoundary>
-                        }
-                      />
-                      <Route
-                        path="/edit"
-                        element={
-                          <ErrorBoundary resetKey="/edit">
-                            <Suspense fallback={<PageLoader />}>
-                              <SiteEditor />
-                            </Suspense>
-                          </ErrorBoundary>
-                        }
-                      />
-                      <Route path="/admin/edit" element={<Navigate to="/edit" replace />} />
-                      <Route path="/th/*" element={<LocaleSite />} />
-                      <Route path="/*" element={<LocaleSite />} />
-                    </Routes>
-                    <Toaster position="top-center" />
-                  </div>
-                </TranslationProvider>
-              </BrowserRouter>
-            </MediaProvider>
-          </CookieConsentProvider>
-        </FirebaseProvider>
         <CookieConsentProvider>
           <MediaProvider>
             <BrowserRouter>
+              <CrestonCursor />
               <ScrollToTop />
               <div className="min-h-dvh w-full overflow-x-clip bg-canvas font-body text-walnut">
                 <Routes>
