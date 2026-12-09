@@ -219,7 +219,7 @@ function App() {
     const captureMode = new URLSearchParams(window.location.search).get("capture") === "1";
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
-    if (captureMode || reduced || coarse) {
+    if (captureMode || reduced || coarse || new URLSearchParams(window.location.search).get("smooth") !== "1") {
       setLenis(null);
       return undefined;
     }
