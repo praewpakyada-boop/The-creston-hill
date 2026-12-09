@@ -6,7 +6,11 @@ const STATE_PATHNAME = "site-editor/state.json";
 const MAX_REVISIONS = 25;
 // Owner release approval is a separate code change; never bypass from CMS.
 const PRODUCTION_HOLD = true;
-const PRIVATE_STATE_PATH = "site-editor/private-state-v3.json";
+function privateStatePath(): string {
+  return process.env.VERCEL_ENV === "preview"
+    ? "site-editor/preview/private-state-v3.json"
+    : "site-editor/private-state-v3.json";
+}
 
 interface TextOverrides {
   en: Record<string, string>;
@@ -138,7 +142,7 @@ function normalizeState(parsed: any): SiteEditorCloudState {
 async function readCloudState(): Promise<SiteEditorCloudState> {
   const token = privateToken();
   if (token) {
-    const result = await get(PRIVATE_STATE_PATH, { access: "private", token, useCache: false });
+    const result = await get(privateStatePath(), { access: "private", token, useCache: false });
     if (result) {
       if (result.statusCode !== 200 || !result.stream) throw new Error("Private CMS state unavailable.");
       return normalizeState(JSON.parse(await new Response(result.stream).text()));
@@ -146,7 +150,7 @@ async function readCloudState(): Promise<SiteEditorCloudState> {
   }
   // Read-only migration fallback: preserve the existing published revision and drafts.
   // Never write another public state file. Remove the legacy blob after verified migration.
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return createInitialState();
+  if (process.env.VERCEL_ENV === "preview" || !process.env.BLOB_READ_WRITE_TOKEN) return createInitialState();
   const { blobs } = await list({ prefix: STATE_PATHNAME, limit: 5 });
   const exact = blobs.find((b) => b.pathname === STATE_PATHNAME);
   if (!exact) return createInitialState();
@@ -157,7 +161,7 @@ async function readCloudState(): Promise<SiteEditorCloudState> {
 async function writeCloudState(state: SiteEditorCloudState): Promise<void> {
   if (!isCloudConfigured()) throw new Error("Private CMS storage or editor authentication is not configured.");
   state.updatedAt = new Date().toISOString();
-  await put(PRIVATE_STATE_PATH, JSON.stringify(state), {
+  await put(privateStatePath(), JSON.stringify(state), {
     token: privateToken(),
     access: "private",
     contentType: "application/json",
@@ -211,7 +215,12 @@ export default async function handler(req: any, res: any) {
   if (!cloudEnabled) {
     return res.status(503).json({ error: "Secure CMS configuration required.", cloudEnabled: false, pinRequired });
   }
-  if (!checkPin(req)) {
+  const body = parseBody(req);
+  // Blob callbacks cannot include the owner PIN. handleUpload verifies their
+  // signature; only upload-completed events may reach it without a PIN.
+  const isUploadCallback =
+    req.method === "POST" && action === "upload-token" && body?.type === "blob.upload-completed";
+  if (!isUploadCallback && !checkPin(req)) {
     return res.status(401).json({ error: "Administrator authentication required.", pinRequired });
   }
   if (req.method === "GET" && action === "admin-state") {
@@ -227,7 +236,6 @@ export default async function handler(req: any, res: any) {
   if (PRODUCTION_HOLD && ["publish", "rollback", "delete-asset"].includes(action)) {
     return res.status(423).json({ error: "Production HOLD: live changes are locked." });
   }
-  const body = parseBody(req);
 
   // ── CLIENT BLOB UPLOAD TOKEN (Supports large MP4/WebM videos up to 250MB) ──
   if (action === "upload-token") {
@@ -235,20 +243,25 @@ export default async function handler(req: any, res: any) {
       const jsonResponse = await handleUpload({
         body: body as HandleUploadBody,
         request: req,
-        onBeforeGenerateToken: async () => ({
-          allowedContentTypes: [
-            "image/jpeg",
-            "image/png",
-            "image/webp",
-            "image/avif",
-            "image/gif",
-            "video/mp4",
-            "video/webm",
-            "video/quicktime",
-          ],
-          maximumSizeInBytes: 250 * 1024 * 1024,
-          addRandomSuffix: true,
-        }),
+        onBeforeGenerateToken: async (pathname) => {
+          if (!checkPin(req) || !/^site-editor\/(photos|videos)\//.test(pathname)) {
+            throw new Error("Invalid editor upload.");
+          }
+          return {
+            allowedContentTypes: [
+              "image/jpeg",
+              "image/png",
+              "image/webp",
+              "image/avif",
+              "image/gif",
+              "video/mp4",
+              "video/webm",
+              "video/quicktime",
+            ],
+            maximumSizeInBytes: 250 * 1024 * 1024,
+            addRandomSuffix: true,
+          };
+        },
         onUploadCompleted: async () => {
           // Library registration is performed explicitly by the client via register-asset
         },

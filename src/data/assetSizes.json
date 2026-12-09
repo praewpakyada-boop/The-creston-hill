@@ -223,9 +223,57 @@
     "w": 1160,
     "h": 825
   },
-  "/assets/media/hero-valley.jpg": {
-    "w": 1280,
-    "h": 720
+  "/assets/creston-i-lakeside-master.jpg": {
+    "w": 1024,
+    "h": 576
+  },
+  "/assets/creston-i-dusk.jpg": {
+    "w": 1024,
+    "h": 576
+  },
+  "/assets/creston-iv-foyer-real.webp": {
+    "w": 1024,
+    "h": 682
+  },
+  "/assets/creston-iv-lakeside-master.jpg": {
+    "w": 1024,
+    "h": 576
+  },
+  "/assets/creston-iv-pool-terrace-master.jpg": {
+    "w": 1024,
+    "h": 682
+  },
+  "/assets/creston-iv-turret.webp": {
+    "w": 1024,
+    "h": 682
+  },
+  "/assets/creston-iv-garden.webp": {
+    "w": 1024,
+    "h": 682
+  },
+  "/assets/creston-iv-pergola.webp": {
+    "w": 1024,
+    "h": 682
+  },
+  "/assets/creston-iv-staircase.webp": {
+    "w": 682,
+    "h": 1024
+  },
+  "/assets/creston-iv-living-hall.webp": {
+    "w": 1024,
+    "h": 682
+  },
+  "/assets/creston-iv-living-salon.webp": {
+    "w": 1024,
+    "h": 682
+  },
+  "/assets/creston-iv-dining.webp": {
+    "w": 682,
+    "h": 1024
+  },
+  "/assets/creston-iv-kitchen.webp": {
+    "w": 1024,
+    "h": 682
   },
   "/assets/project-aerial.webp": {
     "w": 1068,

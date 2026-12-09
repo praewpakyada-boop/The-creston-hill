@@ -119,7 +119,11 @@ export interface MediaStoreState {
   audit: AuditEvent[];
 }
 
-const STATE_PATHNAME = "cms/media-store.json";
+function getStatePathname(): string {
+  return process.env.VERCEL_ENV === "preview"
+    ? "cms/preview/media-store.json"
+    : "cms/media-store.json";
+}
 const LOCAL_ROOT = path.resolve(process.cwd(), ".data/media-cms");
 const MAX_REVISIONS = 25;
 const MAX_AUDIT = 120;
@@ -163,11 +167,12 @@ function localFilePath(blobPathname: string): string {
 
 export async function readStoreState(): Promise<MediaStoreState> {
   const storage = getStorageMode();
+  const statePath = getStatePathname();
   if (storage.mode === "unconfigured") {
     return createEmptyState();
   }
   if (storage.mode === "local-fs") {
-    const fp = localFilePath(STATE_PATHNAME);
+    const fp = localFilePath(statePath);
     if (!fs.existsSync(fp)) return createEmptyState();
     try {
       const parsed = JSON.parse(fs.readFileSync(fp, "utf8")) as MediaStoreState;
@@ -177,7 +182,7 @@ export async function readStoreState(): Promise<MediaStoreState> {
     }
   }
   try {
-    const res = await get(STATE_PATHNAME, { access: storage.access, useCache: false });
+    const res = await get(statePath, { access: storage.access, useCache: false });
     if (!res || res.statusCode !== 200 || !res.stream) {
       return createEmptyState();
     }
@@ -191,6 +196,7 @@ export async function readStoreState(): Promise<MediaStoreState> {
 
 export async function writeStoreState(state: MediaStoreState): Promise<void> {
   const storage = getStorageMode();
+  const statePath = getStatePathname();
   if (storage.mode === "unconfigured") {
     throw new Error("Persistent storage is not configured. Connect a Vercel Blob store (BLOB_READ_WRITE_TOKEN).");
   }
@@ -204,13 +210,13 @@ export async function writeStoreState(state: MediaStoreState): Promise<void> {
 
   const payload = JSON.stringify(state, null, 2);
   if (storage.mode === "local-fs") {
-    const fp = localFilePath(STATE_PATHNAME);
+    const fp = localFilePath(statePath);
     fs.mkdirSync(path.dirname(fp), { recursive: true });
     fs.writeFileSync(fp, payload, "utf8");
     return;
   }
 
-  await put(STATE_PATHNAME, payload, {
+  await put(statePath, payload, {
     access: storage.access,
     contentType: "application/json; charset=utf-8",
     addRandomSuffix: false,
