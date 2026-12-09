@@ -155,7 +155,7 @@ function LocaleSite() {
         {lang === "th" ? "ข้ามไปยังเนื้อหา" : "Skip to content"}
       </a>
       <ScrollProgressBar />
-      <RouteTransitionLoader />
+      
       <Header />
       <main id="main" ref={mainRef} className="min-h-dvh w-full overflow-x-clip">
         <ErrorBoundary resetKey={basePath}>
