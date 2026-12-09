@@ -5,6 +5,7 @@ docs/renovation/CONFLICTS.md
 docs/renovation/MODIFIED_FILES.txt
 docs/renovation/VERIFICATION.md
 docs/renovation/content-inventory.json
+docs/renovation/technical-reference-locks.json
 index.html
 package-lock.json
 package.json
@@ -33,6 +34,7 @@ src/lib/editorialSelection.ts
 src/lib/readSelectionWorkbook.js
 src/lib/siteOverrides.js
 src/pages/CollectionDetail.jsx
+src/pages/Experiences.jsx
 src/pages/Home.jsx
 src/pages/SiteEditor.jsx
 src/styles/tokens.css

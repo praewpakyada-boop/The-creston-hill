@@ -28,3 +28,13 @@ test('Creston IV viewing is isolated; enquiry and privacy controls remain canoni
 test('typography amendment preserves Thai face, one-line language switch and production HOLD',()=>{
  const css=read('src/styles/typography.css');assert.match(css,/IBM Plex Sans Thai/);assert.match(css,/letter-spacing: 0 !important/);assert.match(css,/white-space: nowrap/);assert.match(read('src/styles/tokens.css'),/--type-hero: clamp/);assert.match(read('api/editor.ts'),/const PRODUCTION_HOLD = true/);
 });
+
+test('Closing Band preserves verbatim locked wording and primary CTA',()=>{
+ const footer=read('src/components/Footer.jsx');
+ for(const wording of ['06 / 06 · PRIVATE VIEWING','A Private Viewing','Each viewing is arranged individually. Our team will accompany you across the land and the show houses.','Visits welcome. Guided viewings by confirmed appointment.','นัดหมายเข้าชมเป็นการส่วนตัว','การเข้าชมแต่ละครั้งจัดเป็นการเฉพาะ ทีมงานจะพาคุณชมแปลงที่ดินและบ้านตัวอย่างด้วยตนเอง','ยินดีต้อนรับการเยี่ยมชม การพาชมโดยทีมงานกรุณานัดหมายล่วงหน้า'])assert.ok(footer.includes(wording),wording);
+ assert.match(footer,/cta: isThai \? "สอบถามข้อมูล →" : "ENQUIRE →"/);
+});
+test('unverified photos cannot masquerade as a 360 capture and locked fields are read-only',()=>{
+ assert.ok(!read('src/pages/Experiences.jsx').includes('<PanoramaViewer'));
+ assert.match(read('src/pages/SiteEditor.jsx'),/readOnly=\{LOCKED_TEXT_KEYS.has\(row.path\)\}/);
+});

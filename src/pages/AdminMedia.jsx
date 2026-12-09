@@ -599,7 +599,8 @@ export default function AdminMedia() {
 
             <button
               type="button"
-              disabled={busyAction}
+              disabled={busyAction || adminData?.productionHold !== false}
+              title={adminData?.productionHold !== false ? "Production HOLD: live publishing is locked until approved." : undefined}
               onClick={() =>
                 postStateAction(
                   { action: "publish", note: publishNote || `Published updates (${selectedPageObj.labelEn})` },
@@ -614,7 +615,13 @@ export default function AdminMedia() {
               data-testid="admin-publish-button"
             >
               <Check className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{hasDraftChanges ? "Publish Draft Changes" : "Publish"}</span>
+              <span>
+                {adminData?.productionHold !== false
+                  ? "Publish (HOLD)"
+                  : hasDraftChanges
+                    ? "Publish Draft Changes"
+                    : "Publish"}
+              </span>
             </button>
 
             <button
@@ -1481,9 +1488,15 @@ export default function AdminMedia() {
                           </a>
                           <button
                             type="button"
-                            disabled={usedCount > 0 || busyAction}
+                            disabled={usedCount > 0 || busyAction || adminData?.productionHold !== false}
                             onClick={() => postStateAction({ action: "delete_asset", assetId: asset.id }, `Deleted ${asset.filename}.`)}
-                            title={usedCount > 0 ? "Remove from active slots before deleting" : "Delete permanently"}
+                            title={
+                              adminData?.productionHold !== false
+                                ? "Production HOLD: asset deletion is locked."
+                                : usedCount > 0
+                                  ? "Remove from active slots before deleting"
+                                  : "Delete permanently"
+                            }
                             className="inline-flex items-center gap-1 font-editorial-sans text-[10.5px] uppercase tracking-[0.14em] text-[#625D58] hover:text-[#B42318] disabled:opacity-35"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -1532,17 +1545,18 @@ export default function AdminMedia() {
                       </button>
                       <button
                         type="button"
-                        disabled={busyAction}
+                        disabled={busyAction || adminData?.productionHold !== false}
+                        title={adminData?.productionHold !== false ? "Production HOLD: live rollback is locked." : undefined}
                         onClick={() =>
                           postStateAction(
                             { action: "rollback", revisionId: rev.revisionId, publishImmediately: true },
                             `Rolled back live website to ${rev.revisionId}.`,
                           )
                         }
-                        className="border border-[#4A3B34] bg-[#4A3B34] px-3.5 py-2 font-editorial-sans text-[10.5px] uppercase tracking-[0.14em] text-[#F7F2EA] hover:bg-[#5D4B43]"
+                        className="border border-[#4A3B34] bg-[#4A3B34] px-3.5 py-2 font-editorial-sans text-[10.5px] uppercase tracking-[0.14em] text-[#F7F2EA] hover:bg-[#5D4B43] disabled:opacity-45"
                         data-testid={`rollback-publish-${rev.revisionId}`}
                       >
-                        Restore & Publish
+                        {adminData?.productionHold !== false ? "Restore Locked (HOLD)" : "Restore & Publish"}
                       </button>
                     </div>
                   </div>
