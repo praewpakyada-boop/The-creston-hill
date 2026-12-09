@@ -42,6 +42,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { CONTENT } from "@/content";
+import WorkbookImportPanel from "@/components/editor/WorkbookImportPanel";
 import { PrimaryLogo } from "@/components/Logo";
 import AdobeInspectorPanel from "@/components/editor/AdobeInspectorPanel";
 import Base44CommandPanel from "@/components/editor/Base44CommandPanel";
@@ -249,7 +250,8 @@ function buildPreviewUrl(route, lang, previewState, clickToEdit = true) {
 }
 
 export default function SiteEditor() {
-  const [mode, setMode] = useState("media"); // "media" | "text" | "brand" | "ai" | "sheets" | "galleries" | "revisions"
+  const [showAdvanced, setShowAdvanced] = useState(false);
+  const [mode, setMode] = useState("text"); // "media" | "text" | "brand" | "ai" | "sheets" | "galleries" | "revisions"
   const [pageId, setPageId] = useState("home");
   const [previewLang, setPreviewLang] = useState("en");
   const [previewState, setPreviewState] = useState("draft"); // "draft" | "published"
@@ -1465,7 +1467,7 @@ export default function SiteEditor() {
                   }`}
                 >
                   {cloudEnabled ? <Cloud className="h-2.5 w-2.5" /> : <CloudOff className="h-2.5 w-2.5" />}
-                  {cloudLoading ? "Connecting..." : cloudEnabled ? "Cloud Live" : "Local Mode"}
+                  {cloudLoading ? "Connecting..." : cloudEnabled ? "Cloud configured" : "Local Mode"}
                 </span>
                 {cloudEnabled && adminAuthed && (
                   <span
@@ -1822,17 +1824,19 @@ export default function SiteEditor() {
         </div>
       )}
 
+      <WorkbookImportPanel current={textOverrides} onApply={(changes) => { const next = structuredClone(textOverrides); for (const c of changes) { next[c.lang] = { ...next[c.lang], [c.key]: c.value }; } writeTextOverrides(next); setTextOverrides(next); }} />
       {/* Main 4-in-1 Studio Workspace: Far-Left Dock + Left Drawer + Center Canvas + Right Adobe Inspector */}
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
         <div className="flex min-h-0 flex-1 overflow-hidden lg:contents">
+          <button type="button" aria-expanded={showAdvanced} onClick={() => setShowAdvanced(v => !v)}>Advanced</button>
           {/* FAR-LEFT WIX / CANVA ICON DOCK */}
           <nav
             aria-label="Studio Dock"
             className="flex w-[66px] shrink-0 flex-col items-center gap-1 border-r border-[#2D2A30] bg-[#161518] py-2.5 text-[#A49386]"
           >
             {[
-              { id: "media", label: "Layers", icon: ImageIcon, count: totalMediaEdits },
-              { id: "text", label: "Copy", icon: Type, count: totalTextEdits },
+              { id: "media", label: "Replace Media", icon: ImageIcon, count: totalMediaEdits },
+              { id: "text", label: "Edit Text", icon: Type, count: totalTextEdits },
               { id: "render3d", label: "Visuals", icon: Box, count: 0 },
               { id: "portal", label: "Portal", icon: Globe, count: 0 },
               { id: "brand", label: "Brand", icon: Palette, count: 0 },
@@ -1840,7 +1844,7 @@ export default function SiteEditor() {
               { id: "sheets", label: "Sheets", icon: Table2, count: 0 },
               { id: "galleries", label: "Gallery", icon: Layers, count: totalGalleryEdits },
               { id: "revisions", label: "Cloud", icon: History, count: cloudRevisions.length },
-            ].map((item) => {
+            ].filter(item => showAdvanced || ["media", "text"].includes(item.id)).map((item) => {
               const Icon = item.icon;
               const active = mode === item.id && showLeftDrawer;
               return (
