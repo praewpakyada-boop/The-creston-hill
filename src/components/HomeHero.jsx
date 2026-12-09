@@ -29,9 +29,7 @@ function detectShouldUseVideo() {
 
 export default function HomeHero() {
   useOverlayHeader("light");
-  const { lang, t } = useLanguage();
-  const copy = t.home.edition.hero;
-  const { lang, t, to } = useLanguage();
+  const { lang } = useLanguage();
   const { resolveSlot } = useMedia();
   const isThai = lang === "th";
 
@@ -276,17 +274,6 @@ export default function HomeHero() {
         )}
       </motion.div>
 
-      <div className="monograph-hero-shade" aria-hidden="true" />
-      <div className="monograph-hero-copy" data-motion-exclude="true">
-        <p className="monograph-eyebrow" data-editorial-reveal>{copy.eyebrow}</p>
-        <h1 className="monograph-display" data-editorial-reveal>{copy.title}</h1>
-        <p className="monograph-tagline" data-editorial-reveal>{copy.tagline}</p>
-        <p className="monograph-hero-note" data-editorial-reveal>{copy.note}</p>
-      </div>
-
-      <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
-
-      <a href={to("/enquiry")} className="absolute bottom-56 left-6 z-30 sm:bottom-28 border border-[#F7F2EA] bg-[#4A3B34] px-6 py-3 text-[#F7F2EA]" data-testid="home-enquire-cta">{t.nav.enquire}</a>
       <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
 
       {/* Centered Scroll-to-Explore Cue + Bottom-Right Video Controls */}

@@ -146,7 +146,7 @@ export default function ResidenceDetail() {
                   {r.crestonIvPlotNote.eyebrow}
                 </p>
                 <p className="mt-1.5 font-editorial-sans text-[14px] text-[#4A3B34]">
-                  {r.crestonIvPlotNote.headline} {r.crestonIvInteriorViewing}
+                  {r.crestonIvPlotNote.headline} {r.crestonIvPlotNote.body}
                 </p>
               </div>
             )}

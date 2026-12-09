@@ -67,8 +67,6 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import HomeHero from "@/components/HomeHero";
-import useEditorialLines from "@/hooks/useEditorialLines";
-import MonographCarousel from "@/components/MonographCarousel";
 import ChapterRail from "@/components/ChapterRail";
 import CrestonChapterAccordion from "@/components/CrestonChapterAccordion";
 import Img from "@/components/Img";
@@ -118,8 +116,6 @@ const EDITORIAL_QUOTE = {
 };
 
 export default function Home({ preview = false }) {
-  const editorialRoot = useRef(null);
-  useEditorialLines(editorialRoot);
   const { lang, t, to } = useLanguage();
   const { resolveSlot, visualEditMode } = useMedia();
   const reduce = useReducedMotion();
@@ -150,24 +146,120 @@ export default function Home({ preview = false }) {
 
   usePageMeta(h.metaTitle, h.metaDesc, { noindex: preview });
 
-  const homeChapters = [
-    { id: "hero-top", label: isThai ? "หน้าแรก" : "Home" },
-    { id: "vision", label: isThai ? "วิสัยทัศน์" : "The Vision" },
-    { id: "home-folio", label: isThai ? "คอลเลกชันคัดสรร" : "The Curated Folio" },
-    { id: "architectural-references", label: isThai ? "แบบอ้างอิงทางสถาปัตยกรรม" : "Architectural References" },
-    { id: "legacy", label: isThai ? "เรื่องราว" : "The Legacy" },
-    { id: "home-location", label: isThai ? "ทำเลที่ตั้ง" : "Location" },
-  ];
+  const homeChapters = isThai
+    ? [
+        { id: "hero-top", label: "หน้าแรก" },
+        { id: "statement", label: "แนวคิด" },
+        { id: "vision", label: "ที่ดิน" },
+        { id: "legacy", label: "หุบเขาเขาใหญ่" },
+        { id: "materiality", label: "วัสดุ" },
+        { id: "architectural-references", label: "สถาปัตยกรรม" },
+      ]
+    : [
+        { id: "hero-top", label: "Estate" },
+        { id: "statement", label: "Statement" },
+        { id: "vision", label: "The Land" },
+        { id: "legacy", label: "The Wider Valley" },
+        { id: "materiality", label: "Materiality" },
+        { id: "architectural-references", label: "Architecture" },
+      ];
 
   return (
-    <div ref={editorialRoot} id="hero-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="home-page">
-<ChapterRail chapters={homeChapters} />
+    <div id="hero-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="home-page">
+      <ChapterRail chapters={homeChapters} />
+      <HomeHero />
 
-<HomeHero />
+      {/* Horizontal Descriptor Strip */}
+      <DescriptorStrip />
 
-<DescriptorStrip />
+      {/* Section 2 — Editorial Quote Statement directly below Hero with Blended Mountain Crest Backdrop */}
+      <section
+        id="statement"
+        className="relative flex min-h-[75svh] snap-start items-center justify-center overflow-hidden border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2]"
+        data-testid="home-quote-section"
+      >
+        {/* Sculpted Creston Hill Mountain Crest Architectural Watermark — centered behind the quote */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none px-4"
+        >
+          <div className="relative flex w-full max-w-[1320px] items-center justify-center">
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 68% 58% at 50% 50%, rgba(196,173,138,0.16) 0%, rgba(239,231,220,0.05) 54%, rgba(243,236,226,0) 78%)",
+              }}
+            />
+            <img
+              src={logoMarkMask}
+              alt=""
+              className="relative w-[min(1180px,92vw)] object-contain opacity-[0.065] mix-blend-multiply"
+              style={{
+                WebkitMaskImage:
+                  "linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.95) 64%, rgba(0,0,0,0.22) 100%)",
+                maskImage:
+                  "linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.95) 64%, rgba(0,0,0,0.22) 100%)",
+              }}
+            />
+          </div>
+        </div>
 
-<section
+        <Reveal
+          className="relative z-10 w-full px-6 py-24 text-center md:py-32"
+          data-testid="home-photograph-quote"
+        >
+          <div className="mx-auto flex max-w-4xl flex-col items-center">
+            <motion.span
+              aria-hidden="true"
+              initial={reduce ? false : { scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={EDITORIAL_VIEWPORT}
+              transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE }}
+              className="mb-10 block h-px w-16 bg-[#C4AD8A]"
+            />
+            <blockquote
+              className={`text-balance font-display text-[clamp(26px,3.4vw,44px)] font-light text-[#3A2E28] ${
+                isThai ? "not-italic leading-[1.52] tracking-normal" : "italic leading-[1.24]"
+              }`}
+            >
+              {isThai ? EDITORIAL_QUOTE.th : EDITORIAL_QUOTE.en}
+            </blockquote>
+            <p className={`eyebrow mt-8 !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
+              {isThai ? "เดอะ เครสตัน ฮิลล์ · เขาใหญ่" : "THE CRESTON HILL · KHAO YAI"}
+            </p>
+            <span
+              aria-hidden="true"
+              className="mt-10 block h-14 w-px bg-gradient-to-b from-[#C4AD8A] to-transparent"
+            />
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Section 3 — Panoramic Estate Video Plate */}
+      <section className="snap-start bg-[#F7F2EA]" data-testid="home-photograph">
+        {!estatePhoto.empty && estatePhoto.src ? (
+          <ImageReveal as="figure" className="relative">
+            <ParallaxFrame className="aspect-[4/3] bg-[#D8D0C5] sm:aspect-[16/9] lg:aspect-[2.2/1]" range={5}>
+              <EditableMediaElement
+                slotId="home.estate.photograph"
+                fallbackSrc="/media/home-estate-plate.mp4"
+                fallbackPoster="/assets/estate-valley-sunset.jpg"
+                fallbackAlt={h.photograph.alt}
+                fallbackPosition="50% 54%"
+                className="h-full w-full object-cover"
+              />
+            </ParallaxFrame>
+          </ImageReveal>
+        ) : visualEditMode ? (
+          <div className="container-x py-6">
+            <EmptySlotAdminPlaceholder slotId="home.estate.photograph" className="aspect-[2.15/1]" />
+          </div>
+        ) : null}
+      </section>
+
+      {/* 01 / THE LAND — Sculpted Valley Horizon Backdrop & Double-Framed Estate Directory */}
+      <section
         id="vision"
         className="relative scroll-mt-24 snap-start overflow-hidden border-b border-[#D8D0C5]/80 bg-gradient-to-b from-[#F7F2EA] via-[#F4EDE3] to-[#F7F2EA] py-24 md:py-36"
         data-testid="home-intro"
@@ -349,68 +441,64 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-<section className="snap-start bg-[#F7F2EA]" data-testid="home-photograph">
-        {!estatePhoto.empty && estatePhoto.src ? (
-          <ImageReveal as="figure" className="relative">
-            <ParallaxFrame className="aspect-[4/3] bg-[#D8D0C5] sm:aspect-[16/9] lg:aspect-[2.2/1]" range={5}>
-              <EditableMediaElement
-                slotId="home.estate.photograph"
-                fallbackSrc="/media/home-estate-plate.mp4"
-                fallbackPoster="/assets/estate-valley-sunset.jpg"
-                fallbackAlt={h.photograph.alt}
-                fallbackPosition="50% 54%"
-                className="h-full w-full object-cover"
-              />
-            </ParallaxFrame>
-          </ImageReveal>
-        ) : visualEditMode ? (
-          <div className="container-x py-6">
-            <EmptySlotAdminPlaceholder slotId="home.estate.photograph" className="aspect-[2.15/1]" />
-          </div>
-        ) : null}
-      </section>
-
-<section data-testid="home-folio" id="home-folio"><p className="container-x py-6 eyebrow">{isThai ? "02 / 06 · คอลเลกชันคัดสรร" : "02 / 06 · THE CURATED FOLIO"}</p><MonographCarousel /></section>
-
-<section
-        id="architectural-references"
-        className="bg-gradient-to-b from-[#F7F2EA] via-[#F4EDE3] to-[#F7F2EA] pt-14 pb-20 md:pt-20 md:pb-24"
-        data-testid="home-architectural-references"
-      >
-        <div className="container-x">
-          <Reveal className="max-w-3xl text-left">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
-              <p className={`eyebrow !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
-                {isThai ? "03 / 06 · แบบอ้างอิงทางสถาปัตยกรรม" : "03 / 06 · ARCHITECTURAL REFERENCES"}
+      {/* Double-Framed Sculpted Warm Ivory Brand Introduction Panel */}
+      <section className="container-x snap-start py-20 md:py-28" data-testid="home-intro-pillars">
+        <Reveal
+          delay={0.1}
+          className="relative border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 text-left shadow-[0_32px_80px_-42px_rgba(74,59,52,0.22)]"
+        >
+          <div className="border border-[#D8D0C5]/75 bg-[#EFE7DC]/85 px-6 py-11 sm:px-11 sm:py-15">
+            <div className="grid items-start gap-8 border-b border-[#D8D0C5] pb-10 lg:grid-cols-12 lg:gap-12">
+              <blockquote
+                className={`font-display text-[clamp(24px,2.5vw,34px)] font-light text-[#4A3B34] lg:col-span-6 ${
+                  isThai ? "not-italic leading-[1.45] tracking-normal" : "italic leading-[1.25]"
+                }`}
+              >
+                {isThai
+                  ? "บ้านหนึ่งหลังเริ่มต้นขึ้นก่อนลงเสาเข็ม — จากความเข้าใจในผืนดิน แสงธรรมชาติ และวิถีชีวิตที่อยากใช้ในแต่ละวัน"
+                  : "A home begins long before its foundations are laid — with an understanding of the land and the life that will unfold there."}
+              </blockquote>
+              <p className="font-editorial-sans text-[15px] leading-[1.82] text-[#625D58] lg:col-span-5 lg:col-start-8">
+                {isThai
+                  ? "บ้านทุกหลังออกแบบภายใต้ธีมและแนวทางสถาปัตยกรรม American Contemporary เดียวกัน เพื่อรักษาทัศนียภาพและบรรยากาศสงบของทั้งหุบเขาเขาใหญ่"
+                  : "Every residence is shaped within one unified American Contemporary architectural theme, protecting the stillness, horizon, and enduring value of the entire valley."}
               </p>
             </div>
-            <h2
-              className={`mt-6 font-display font-light text-[#3A2E28] ${
-                isThai
-                  ? "text-[clamp(32px,3.8vw,50px)] leading-[1.35] tracking-normal"
-                  : "text-[clamp(38px,4.6vw,64px)] leading-[1.06] tracking-[-0.01em]"
-              }`}
-            >
-              {isThai ? (
-                "บ้านสี่หลัง สี่แนวทางการออกแบบ"
-              ) : (
-                <>
-                  Four Perspectives <em className="italic">on Home.</em>
-                </>
-              )}
-            </h2>
-            <p className="lead mt-6 text-[#564D47]">{h.architecturalReferences.body}</p>
-          </Reveal>
-        </div>
 
-        {/* Full-Bleed Edge-to-Edge Interactive 4-Residence Chapter Accordion */}
-        <div className="mt-14 w-full">
-          <CrestonChapterAccordion />
-        </div>
+            <ol className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-0">
+              {h.intro.pillars.map((pillar, i) => {
+                const PillarIcon = [Compass, Layers, Trees][i] || Compass;
+                return (
+                  <li
+                    key={pillar.title}
+                    className={`group relative transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 ${
+                      i > 0 ? "border-t border-[#D8D0C5] pt-8 md:border-l md:border-t-0 md:pl-8 md:pt-0" : ""
+                    } ${i < h.intro.pillars.length - 1 ? "md:pr-8" : ""}`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-display text-[30px] font-light leading-none text-[#81736A] transition-colors duration-300 group-hover:text-[#4A3B34]">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8D0C5] bg-[#F7F2EA]/70 text-[#81736A] transition-all duration-300 group-hover:border-[#C4AD8A] group-hover:bg-[#F7F2EA] group-hover:text-[#4A3B34]">
+                        <PillarIcon className="h-4 w-4" strokeWidth={1.35} aria-hidden="true" />
+                      </span>
+                    </div>
+                    <h3 className="mt-5 font-display text-[23px] font-light leading-snug text-[#4A3B34]">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-2 font-editorial-sans text-[13.5px] leading-[1.7] text-[#625D58]">
+                      {pillar.subtitle}
+                    </p>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </Reveal>
       </section>
 
-<section
+      {/* 02 / THE WIDER VALLEY — FULL-BLEED 100SVH ON DESKTOP, UNCROPPED 16:9 CINEMA STAGE ON MOBILE */}
+      <section
         ref={legacyRef}
         id="legacy"
         className="relative flex w-full snap-start flex-col justify-between overflow-hidden bg-[#2E2520] text-[#F7F2EA] md:min-h-[100svh]"
@@ -423,7 +511,7 @@ export default function Home({ preview = false }) {
             <div className="flex items-center justify-center gap-3.5">
               <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
               <p className={`eyebrow !text-[#F7F2EA] drop-shadow-[0_1px_8px_rgba(24,18,14,0.45)] ${isThai ? "!tracking-normal" : ""}`}>
-                {isThai ? "04 / 06 · เรื่องราว" : "04 / 06 · THE LEGACY"}
+                {`02 · ${h.legacy.eyebrow}`}
               </p>
               <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
             </div>
@@ -488,7 +576,164 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-<section className="container-x py-20 md:py-28" data-testid="home-location" id="home-location"><div data-editorial-line className="mb-8 h-px bg-[#D8D0C5]" /><p className="eyebrow">{isThai ? "05 / 06 · ทำเลที่ตั้ง" : "05 / 06 · LOCATION"}</p><h2>{h.location.title}</h2><dl className="mt-8 grid gap-8 md:grid-cols-3">{h.location.facts.filter(f => f.confirmed).map(f => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl><Link className="btn-outline mt-8" to={to('/location')}>{h.location.cta}</Link></section>
-</div>
+      {/* 03 / MATERIALITY · CRAFTSMANSHIP (ARCHITECTURAL DRAFTING STAGGERED TRIO) */}
+      <section
+        ref={materialRef}
+        id="materiality"
+        className="border-t border-[#D8D0C5] bg-[#F7F2EA] pt-20 pb-12 md:pt-28 md:pb-16"
+        data-testid="home-materiality"
+      >
+        <div className="container-x">
+          {/* Centered Editorial Monograph Heading */}
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <div className="mb-5 flex items-center justify-center gap-3.5">
+              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+              <p className={`eyebrow !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
+                {isThai ? "03 · วัสดุและรายละเอียด" : "03 · MATERIALITY"}
+              </p>
+              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+            </div>
+            <h2
+              className={`font-display font-light text-[#3A2E28] ${
+                isThai
+                  ? "text-[clamp(34px,4.2vw,56px)] leading-[1.28] tracking-normal"
+                  : "text-[clamp(42px,5.2vw,72px)] leading-[1.02] tracking-[-0.015em]"
+              }`}
+            >
+              {isThai ? (
+                <>
+                  <span className="block">วัสดุ รูปทรง</span>
+                  <span className="block">และรายละเอียด</span>
+                </>
+              ) : (
+                <>
+                  <span className="block">Material, Form</span>
+                  <span className="block">and Detail</span>
+                </>
+              )}
+            </h2>
+            <div className="mt-6 flex justify-center">
+              <Link
+                to={to("/legacy#architectural-language")}
+                className={`link-line inline-flex items-center gap-2 font-editorial-sans text-[#3A2E28] transition-colors hover:text-[#5D4B43] ${
+                  isThai ? "text-[13px] tracking-normal" : "text-[11px] uppercase tracking-[0.22em]"
+                }`}
+              >
+                <span>{isThai ? "ภาษาสถาปัตยกรรม →" : "ARCHITECTURAL LANGUAGE →"}</span>
+              </Link>
+            </div>
+          </Reveal>
+
+          {/* Staggered 3-Column Interlocking Architectural Drafting Grid */}
+          <div className="mx-auto mt-16 grid max-w-[1160px] grid-cols-1 items-start gap-12 md:mt-20 md:grid-cols-3 md:gap-0">
+            {MATERIAL_TRIO.map((item, idx) => {
+              const stepOffset =
+                idx === 0
+                  ? "md:mt-0"
+                  : idx === 1
+                    ? "md:mt-48 lg:mt-56"
+                    : "md:mt-16 lg:mt-20";
+              const draftingBorders =
+                idx === 1
+                  ? "border-t border-x border-[#C4AD8A]/75"
+                  : "border-t border-l border-[#C4AD8A]/75";
+
+              return (
+                <motion.div
+                  key={item.enTitle}
+                  style={reduce ? undefined : { y: matColMotion[idx] }}
+                  className={`will-change-transform ${stepOffset}`}
+                >
+                  <Reveal delay={idx * 0.12}>
+                    <figure className={`group text-left ${draftingBorders}`}>
+                      {/* Top Architectural Index & Material Title */}
+                      <div className="px-4 pb-4 pt-3 md:px-5 md:pb-5 md:pt-4">
+                        <span className="block font-display text-[48px] font-light leading-[0.95] tracking-[-0.02em] text-[#4A3B34] md:text-[58px]">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <h3
+                          className={`mt-2 whitespace-pre-line font-display font-light text-[#4A3B34] ${
+                            isThai
+                              ? "text-[26px] leading-[1.25] tracking-normal md:text-[30px]"
+                              : "text-[30px] leading-[1.05] tracking-[-0.01em] md:text-[36px]"
+                          }`}
+                        >
+                          {isThai ? item.thTitle : item.enTitle}
+                        </h3>
+                      </div>
+
+                      {/* Crisp Hairline Framed Portrait Photograph */}
+                      <div className="border-y border-[#C4AD8A]/75 bg-[#F7F2EA] p-2.5 md:p-3">
+                        <div className="overflow-hidden bg-[#EFE7DC]">
+                          <ImageReveal delay={idx * 0.1} className="aspect-[3/4] w-full">
+                            <Img
+                              src={item.src}
+                              alt={isThai ? item.thAlt : item.enAlt}
+                              data-photo-grade={item.grade}
+                              sizes="(min-width: 768px) 31vw, 100vw"
+                              className="h-full w-full object-cover transition-transform duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                            />
+                          </ImageReveal>
+                        </div>
+                      </div>
+
+                      {/* Italic Editorial Caption */}
+                      <figcaption className="px-4 pb-8 pt-4 md:px-5 md:pb-12">
+                        <p
+                          className={`font-editorial-sans text-[13.5px] leading-[1.68] text-[#4A3B34]/85 md:text-[14px] ${
+                            isThai ? "not-italic" : "italic"
+                          }`}
+                        >
+                          {isThai ? item.thCopy : item.enCopy}
+                        </p>
+                      </figcaption>
+                    </figure>
+                  </Reveal>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 04 / ARCHITECTURE — FOUR PERSPECTIVES ON HOME (CRESTON I–IV) */}
+      <section
+        id="architectural-references"
+        className="bg-gradient-to-b from-[#F7F2EA] via-[#F4EDE3] to-[#F7F2EA] pt-14 pb-20 md:pt-20 md:pb-24"
+        data-testid="home-architectural-references"
+      >
+        <div className="container-x">
+          <Reveal className="max-w-3xl text-left">
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+              <p className={`eyebrow !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
+                {isThai ? "04 · แนวทางสถาปัตยกรรม" : "04 · ARCHITECTURE"}
+              </p>
+            </div>
+            <h2
+              className={`mt-6 font-display font-light text-[#3A2E28] ${
+                isThai
+                  ? "text-[clamp(32px,3.8vw,50px)] leading-[1.35] tracking-normal"
+                  : "text-[clamp(38px,4.6vw,64px)] leading-[1.06] tracking-[-0.01em]"
+              }`}
+            >
+              {isThai ? (
+                "บ้านสี่หลัง สี่แนวทางการออกแบบ"
+              ) : (
+                <>
+                  Four Perspectives <em className="italic">on Home.</em>
+                </>
+              )}
+            </h2>
+            <p className="lead mt-6 text-[#564D47]">{h.architecturalReferences.body}</p>
+          </Reveal>
+        </div>
+
+        {/* Full-Bleed Edge-to-Edge Interactive 4-Residence Chapter Accordion */}
+        <div className="mt-14 w-full">
+          <CrestonChapterAccordion />
+        </div>
+      </section>
+    </div>
   );
 }

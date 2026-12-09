@@ -6,8 +6,8 @@ import { PrimaryLogo } from "@/components/Logo";
 import MenuOverlay from "@/components/MenuOverlay";
 import { PRIMARY_NAV } from "@/data/nav";
 
-const LEFT_NAV = ["home", "legacy", "masterplan"].map(key => PRIMARY_NAV.find(item => item.key === key)).filter(Boolean);
-const RIGHT_NAV = ["collections", "lifestyles", "location"].map(key => PRIMARY_NAV.find(item => item.key === key)).filter(Boolean);
+const LEFT_NAV = ["home", "legacy", "masterplan", "collections"].map(key => PRIMARY_NAV.find(item => item.key === key)).filter(Boolean);
+const RIGHT_NAV = ["lifestyles", "location", "journal", "enquiry"].map(key => PRIMARY_NAV.find(item => item.key === key)).filter(Boolean);
 
 // Canonical Nine Architectural Neutrals foreground tokens
 const INK_LIGHT_HEX = "#F7F2EA"; // Pearl Ivory
@@ -511,7 +511,7 @@ export default function Header() {
         data-header-fg={toneOf("brand")}
       >
         <div className="creston-header-inner">
-          {/* Column 1: Left Primary Nav (3 items) */}
+          {/* Column 1: Left Primary Nav (4 items) */}
           <div className="flex w-full min-w-0 items-end justify-end max-[1099px]:hidden">
             <nav
               aria-label="Primary"

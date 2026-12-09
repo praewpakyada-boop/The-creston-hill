@@ -5,12 +5,15 @@ export const SITE_GATE_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 export interface SiteGateEnv {
   SITE_ACCESS_PASSWORD?: string;
+  SITE_PASSWORD?: string;
   SITE_ACCESS_ENABLED?: string;
   SITE_ACCESS_SECRET?: string;
 }
 
 export function getConfiguredSitePassword(env: SiteGateEnv): string {
-  return typeof env.SITE_ACCESS_PASSWORD === 'string' ? env.SITE_ACCESS_PASSWORD.trim() : '';
+  const primary = typeof env.SITE_ACCESS_PASSWORD === 'string' ? env.SITE_ACCESS_PASSWORD.trim() : '';
+  if (primary) return primary;
+  return typeof env.SITE_PASSWORD === 'string' ? env.SITE_PASSWORD.trim() : '';
 }
 
 export function isSiteGateEnabled(env: SiteGateEnv): boolean {
