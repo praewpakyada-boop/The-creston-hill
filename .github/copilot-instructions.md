@@ -2,6 +2,8 @@
 
 ## Authority and scope
 
+- Before relying on repository-specific guidance, verify that each referenced file exists in the current checkout.
+- If a required governance file is missing or conflicts with the codebase for a governed change, do not infer owner-approved rules; scope and report the mismatch before proceeding.
 - Read and follow `.agents/rules/creston-locked-decisions.md` and `LOCKED-DECISIONS.md` for every public, bilingual, or publication-facing change.
 - Treat owner-approved copy and publication decisions as the source of truth. Do not replace, paraphrase, or invent locked wording, statistics, dates, prices, availability, visit policies, or media claims.
 - Check `OPEN-ITEMS.md` and `src/data/publication.js` before enabling a feature, route, 3D/immersive experience, enquiry workflow, or other publication gate.
@@ -9,7 +11,7 @@
 
 ## Project overview
 
-- React 19 + Vite 8 single-page estate website with an Express/TSX server in `server.ts`.
+- React 19 + Vite single-page estate website with an Express/TSX server in `server.ts`.
 - English routes are rooted at `/`; Thai routes use `/th` prefixes.
 - Source alias: `@/*` maps to `src/*`.
 - Primary content: `src/content/en.js`, `src/content/th.js`, and `src/content/account.json`.
