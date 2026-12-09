@@ -58,14 +58,14 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-display: "Cormorant Garamond", "Noto Sans Thai", serif;
-  --font-body: "Inter", "Noto Sans Thai", system-ui, sans-serif;
-  --font-editorial-sans: "Inter", "Noto Sans Thai", system-ui, sans-serif;
-  --font-thai: "Noto Sans Thai", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "IBM Plex Sans Thai", serif;
+  --font-body: "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-editorial-sans: "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-thai: "IBM Plex Sans Thai", system-ui, sans-serif;
 
   --shadow-soft: 0 24px 48px -12px rgba(74, 59, 52, 0.06);
   --shadow-lift: 0 16px 40px -16px rgba(74, 59, 52, 0.16);
-  --ease-estate: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-estate: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -164,7 +164,7 @@
   }
   body {
     @apply bg-canvas text-walnut;
-    font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+    font-family: "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
     font-feature-settings: "kern" 1, "liga" 1;
     overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
@@ -184,21 +184,21 @@
     }
   }
   html[data-lang="th"] body {
-    font-family: "Noto Sans Thai", system-ui, sans-serif;
+    font-family: "IBM Plex Sans Thai", system-ui, sans-serif;
     line-height: 1.7;
     letter-spacing: 0 !important;
   }
   .font-display {
-    font-family: "Cormorant Garamond", "Noto Sans Thai", serif;
+    font-family: "Cormorant Garamond", "IBM Plex Sans Thai", serif;
     font-optical-sizing: auto;
     text-rendering: geometricPrecision;
   }
   .font-editorial-sans {
-    font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+    font-family: "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
     font-optical-sizing: auto;
   }
   html[data-lang="th"] .font-editorial-sans {
-    font-family: "Noto Sans Thai", system-ui, sans-serif;
+    font-family: "IBM Plex Sans Thai", system-ui, sans-serif;
     letter-spacing: 0 !important;
   }
   h1,
@@ -324,7 +324,7 @@
 }
 
 .estate-scroll-line {
-  animation: scroll-hairline 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: scroll-hairline 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -488,9 +488,9 @@
     padding-bottom: 4px;
     color: rgba(244, 239, 234, 0.72);
     transition:
-      color 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 400ms cubic-bezier(0.22, 1, 0.36, 1);
+      color 400ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .luxury-nav-link::after {
@@ -504,8 +504,8 @@
     transform: scaleX(0);
     transform-origin: left center;
     transition:
-      transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 400ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 400ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .luxury-nav-link:hover,
@@ -533,9 +533,9 @@
   .luxury-header-link {
     position: relative;
     transition:
-      color 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 400ms cubic-bezier(0.22, 1, 0.36, 1);
+      color 400ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .luxury-header-link::after {
@@ -550,8 +550,8 @@
     transform: scaleX(0);
     transform-origin: left center;
     transition:
-      transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 400ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .luxury-header-link:hover,
@@ -576,9 +576,9 @@
     color: rgba(244, 239, 234, 0.76);
     opacity: 0.92;
     transition:
-      color 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+      color 400ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 400ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .luxury-contact-label {
@@ -597,23 +597,23 @@
     background-color: var(--hairline-taupe);
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .luxury-contact-icon {
     color: rgba(184, 175, 166, 0.76);
     transition:
-      color 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+      color 400ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .luxury-contact-arrow {
     opacity: 0.58;
     color: rgba(216, 206, 183, 0.85);
     transition:
-      transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      color 400ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 400ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 400ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .luxury-contact-link:hover,
@@ -648,8 +648,8 @@
     padding-bottom: 2px;
     color: rgba(244, 239, 234, 0.72);
     transition:
-      color 380ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+      color 380ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .luxury-colophon-link::after {
@@ -662,7 +662,7 @@
     background-color: var(--hairline-taupe);
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .luxury-colophon-link:hover,
@@ -677,7 +677,7 @@
   }
 
   .btn-arrow {
-    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .btn:hover .btn-arrow,
@@ -714,9 +714,9 @@
     filter: blur(4px);
     transform: translate3d(0, 6px, 0);
     transition:
-      opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
-      filter 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 380ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 380ms cubic-bezier(0.16, 1, 0.3, 1),
       visibility 0s linear 380ms;
   }
 
@@ -740,9 +740,9 @@
     filter: blur(0px);
     transform: translate3d(0, 0, 0);
     transition:
-      opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      filter 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 400ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 400ms cubic-bezier(0.16, 1, 0.3, 1),
       visibility 0s linear 0s;
   }
 
@@ -811,8 +811,8 @@
     opacity: 0;
     transform: translateY(8px) scale(0.985);
     transition:
-      opacity 350ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 350ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 350ms cubic-bezier(0.16, 1, 0.3, 1),
       overlay 350ms allow-discrete,
       display 350ms allow-discrete;
   }
@@ -838,7 +838,7 @@
     background-color: rgba(74, 59, 52, 0.86);
     backdrop-filter: blur(8px);
     transition:
-      background-color 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 350ms cubic-bezier(0.16, 1, 0.3, 1),
       overlay 350ms allow-discrete,
       display 350ms allow-discrete;
   }
@@ -907,7 +907,7 @@ html[data-lang="th"] .display-xl,
 html[data-lang="th"] .display-lg,
 html[data-lang="th"] .display-md,
 html[data-lang="th"] .display-sm {
-  font-family: "Noto Sans Thai", system-ui, sans-serif !important;
+  font-family: "IBM Plex Sans Thai", system-ui, sans-serif !important;
   letter-spacing: 0 !important;
 }
 
@@ -1184,7 +1184,7 @@ video {
 }
 
 .creston-header-link--en {
-  font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+  font-family: "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
   font-weight: 400;
   font-size: 11px;
   line-height: 1.4;
@@ -1194,7 +1194,7 @@ video {
 }
 
 .creston-header-link--th {
-  font-family: "Noto Sans Thai", sans-serif;
+  font-family: "IBM Plex Sans Thai", sans-serif;
   font-weight: 400;
   font-size: 15px;
   line-height: 1.5;
@@ -1216,7 +1216,7 @@ video {
     align-items: center;
     gap: 6px;
     white-space: nowrap;
-    font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+    font-family: "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
     font-weight: 400;
     font-size: 11px;
     line-height: 1.4;
@@ -1261,7 +1261,7 @@ input[type="date"].estate-date-input::-webkit-calendar-picker-indicator {
 
 /* ==========================================================================
    V4 ARCHITECTURAL EDITORIAL SYSTEM (Preview Branch — max 1512px)
-   Nine Architectural Neutrals · Cormorant Garamond / Inter / Noto Sans Thai
+   Nine Architectural Neutrals · Cormorant Garamond / Inter / IBM Plex Sans Thai
    ========================================================================== */
 .container-editorial {
   width: 100%;
@@ -1274,7 +1274,7 @@ input[type="date"].estate-date-input::-webkit-calendar-picker-indicator {
   padding-block: clamp(80px, 9vw, 160px);
 }
 
-/* Fluid Editorial Display Scales — EN (Cormorant Garamond) & TH (Noto Sans Thai) */
+/* Fluid Editorial Display Scales — EN (Cormorant Garamond) & TH (IBM Plex Sans Thai) */
 .v4-hero-en {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 300;
@@ -1284,7 +1284,7 @@ input[type="date"].estate-date-input::-webkit-calendar-picker-indicator {
 }
 
 .v4-hero-th {
-  font-family: "Noto Sans Thai", sans-serif;
+  font-family: "IBM Plex Sans Thai", sans-serif;
   font-weight: 300;
   font-size: clamp(36px, 4.4vw, 68px);
   line-height: 1.32;
@@ -1300,7 +1300,7 @@ input[type="date"].estate-date-input::-webkit-calendar-picker-indicator {
 }
 
 .v4-display-th {
-  font-family: "Noto Sans Thai", sans-serif;
+  font-family: "IBM Plex Sans Thai", sans-serif;
   font-weight: 300;
   font-size: clamp(30px, 3.2vw, 52px);
   line-height: 1.36;
@@ -1316,7 +1316,7 @@ input[type="date"].estate-date-input::-webkit-calendar-picker-indicator {
 }
 
 .v4-subhead-th {
-  font-family: "Noto Sans Thai", sans-serif;
+  font-family: "IBM Plex Sans Thai", sans-serif;
   font-weight: 400;
   font-size: clamp(22px, 1.9vw, 30px);
   line-height: 1.48;
@@ -1324,7 +1324,7 @@ input[type="date"].estate-date-input::-webkit-calendar-picker-indicator {
 }
 
 .v4-body {
-  font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+  font-family: "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
   font-weight: 400;
   font-size: clamp(16px, 1.1vw, 18px);
   line-height: 1.78;
@@ -1341,7 +1341,7 @@ input[type="date"].estate-date-input::-webkit-calendar-picker-indicator {
 }
 
 .v4-meta-th {
-  font-family: "Noto Sans Thai", sans-serif;
+  font-family: "IBM Plex Sans Thai", sans-serif;
   font-weight: 400;
   font-size: 13.5px;
   line-height: 1.6;
@@ -1359,7 +1359,7 @@ input[type="date"].estate-date-input::-webkit-calendar-picker-indicator {
   border: 1px solid #4A3B34;
   background-color: #4A3B34;
   padding: 0.875rem 2.25rem;
-  font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+  font-family: "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
   font-size: 12px;
   font-weight: 500;
   color: #F7F2EA;
@@ -1383,7 +1383,7 @@ input[type="date"].estate-date-input::-webkit-calendar-picker-indicator {
   gap: 0.5rem;
   border-bottom: 1px solid #4A3B34;
   padding-bottom: 0.25rem;
-  font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+  font-family: "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
   font-size: 12px;
   font-weight: 500;
   color: #4A3B34;
