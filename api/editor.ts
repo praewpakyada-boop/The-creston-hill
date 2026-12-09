@@ -1,4 +1,7 @@
 import crypto from "node:crypto";
+import lockedTextKeys from "../src/data/lockedTextKeys.json" with { type: "json" };
+const LOCKED_TEXT_KEYS = new Set(lockedTextKeys);
+const filterText = (values: any): Record<string, string> => Object.fromEntries(Object.entries(values || {}).filter(([key, value]) => typeof value === "string" && !LOCKED_TEXT_KEYS.has(key) && !key.split(".").some(p => ["__proto__", "prototype", "constructor"].includes(p)))) as Record<string, string>;
 import { get, list, put } from "@vercel/blob";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 
@@ -90,8 +93,8 @@ function sanitizeSnapshot(raw: any): EditorSnapshot {
   const galleries = raw?.galleries && typeof raw.galleries === "object" ? raw.galleries : {};
   return {
     text: {
-      en: text.en && typeof text.en === "object" ? text.en : {},
-      th: text.th && typeof text.th === "object" ? text.th : {},
+      en: filterText(text.en),
+      th: filterText(text.th),
     },
     media,
     galleries,
