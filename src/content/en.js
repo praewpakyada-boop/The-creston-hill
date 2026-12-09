@@ -1,3 +1,4 @@
+import { edition } from "./edition";
 import account from "./account.json";
 
 const en = {
@@ -71,6 +72,7 @@ const en = {
   },
 
   home: {
+    edition: edition.en,
     metaTitle: "The Creston Hill — Private Estate Land in Khao Yai",
     metaDesc:
       "Private estate land in a secluded Khao Yai valley — governed by thoughtful architectural guidelines, open to the home you envision with your own architect.",

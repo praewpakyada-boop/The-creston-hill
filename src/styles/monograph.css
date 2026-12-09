@@ -1,0 +1,13 @@
+/* V4.4.2 — Owner Studio Edition. Native scrolling, no pinned chapters. */
+:root { --folio-gutter: clamp(1.5rem, 6vw, 7rem); --folio-space: clamp(5rem, 13vw, 12rem); }
+.monograph-hero-shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(25,21,18,.48),transparent 35%,rgba(25,21,18,.72)); }
+.monograph-hero-copy { position:absolute; left:var(--folio-gutter); right:var(--folio-gutter); bottom:clamp(8rem,20vh,12rem); z-index:2; color:#F7F2EA; max-width:64rem; }
+.monograph-eyebrow { font:500 .7rem/1.6 var(--font-body); letter-spacing:.2em; text-transform:uppercase; }
+.monograph-display { font:400 clamp(3rem,7.6vw,7.8rem)/.99 var(--font-display); letter-spacing:-.035em; max-width:12ch; text-wrap:balance; margin:1.4rem 0; }
+.monograph-tagline { font:400 clamp(1.05rem,1.8vw,1.5rem)/1.65 var(--font-body); }
+.monograph-hero-note { margin-top:1rem; font-size:.8rem; max-width:47ch; line-height:1.7; }
+[data-lang=th] .monograph-eyebrow { letter-spacing:.025em; font-size:.85rem; }
+[data-lang=th] .monograph-tagline,[data-lang=th] .monograph-hero-note { font-family:var(--font-thai); }
+:focus-visible { outline:2px solid currentColor; outline-offset:5px; }
+@media (max-width:600px) { .monograph-display { font-size:clamp(2.8rem,12vw,4.2rem); } .monograph-hero-copy { bottom:10rem; } .monograph-hero-note { max-width:32ch; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto !important; } [data-editorial-reveal] { transform:none !important; clip-path:none !important; } }
