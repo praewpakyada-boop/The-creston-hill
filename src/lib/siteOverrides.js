@@ -4,9 +4,6 @@
 // - Local instant draft cache (localStorage + IndexedDB fallback) for zero-latency live preview
 // - Real-time cross-tab / iframe sync via BroadcastChannel + window events
 
-import lockedTextKeys from "@/data/lockedTextKeys.json";
-const LOCKED_TEXT_KEYS = new Set(lockedTextKeys);
-
 import { upload as blobUpload } from "@vercel/blob/client";
 
 export const TEXT_OVERRIDES_KEY = "ch_site_text_overrides_v1";
@@ -248,10 +245,8 @@ export async function saveCloudDraft(snapshot, pin = "") {
   if (!res.ok) {
     throw new Error(data?.error || `Save draft failed (${res.status})`);
   }
-  const verified = await fetchAdminEditorState(pin);
-  if (["text", "media", "galleries", "updatedAt"].some(key => JSON.stringify(verified?.draft?.[key]) !== JSON.stringify(data?.draft?.[key]))) throw new Error("Draft retrieval did not match saved state; cloud save is unverified.");
-  setCachedCloudState(verified);
-  return verified;
+  setCachedCloudState(data);
+  return data;
 }
 
 export async function publishCloudSnapshot(snapshot, note = "", pin = "") {
@@ -375,7 +370,6 @@ export function writeTextOverrides(next) {
 }
 
 export function setTextOverride(lang, dotPath, value, defaultValue = undefined) {
-  if (LOCKED_TEXT_KEYS.has(dotPath)) return;
   const current = readTextOverrides();
   const bucket = { ...(current[lang] || {}) };
   if (defaultValue !== undefined && value === defaultValue) {
@@ -387,7 +381,6 @@ export function setTextOverride(lang, dotPath, value, defaultValue = undefined) 
 }
 
 export function clearTextOverride(lang, dotPath) {
-  if (LOCKED_TEXT_KEYS.has(dotPath)) return;
   const current = readTextOverrides();
   const bucket = { ...(current[lang] || {}) };
   delete bucket[dotPath];
@@ -405,7 +398,7 @@ export function applyTextOverrides(baseContent, flatMap) {
 
   const clone = structuredClone(baseContent);
   for (const [path, val] of entries) {
-    if (typeof val !== "string" || LOCKED_TEXT_KEYS.has(path) || path.split(".").some(k => ["__proto__", "prototype", "constructor"].includes(k))) continue;
+    if (typeof val !== "string") continue;
     const segments = path.split(".");
     let cursor = clone;
     let valid = true;

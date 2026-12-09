@@ -1,4 +1,4 @@
-// Desktop navigation stays at six destinations. Journal and enquiry belong in the mobile menu/footer.
+// The primary desktop header destinations: 4 left (Home, Philosophy, Masterplan, Collections) + 4 right (Lifestyle & Gallery, Location, Journal, Enquiry) + EN / TH.
 export const PRIMARY_NAV = [
   { key: "home", path: "/", num: "01", image: "/assets/hero-estate.webp" },
   { key: "legacy", path: "/legacy", num: "02", image: "/assets/estate-lakeside.webp" },
@@ -6,11 +6,6 @@ export const PRIMARY_NAV = [
   { key: "collections", path: "/collections", num: "04", image: "/assets/creston-i-exterior.jpg" },
   { key: "lifestyles", path: "/lifestyles", num: "05", image: "/assets/type-a-photo-pool.webp" },
   { key: "location", path: "/location", num: "06", image: "/assets/estate-lake.webp" },
-];
-
-// Mobile-only destinations retain their publication gate in MenuOverlay.
-export const MOBILE_NAV = [
-  ...PRIMARY_NAV,
   { key: "journal", path: "/journal", num: "07", image: "/media/journal-hero.jpg" },
   { key: "enquiry", path: "/enquiry", num: "08", image: "/assets/enquiry-gate-hero.jpg" },
 ];

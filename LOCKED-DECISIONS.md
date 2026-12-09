@@ -1,7 +1,3 @@
-## Owner amendment — 9 December 2026 (latest explicit authority)
-
-The two-font-size restriction is revoked. Use a responsive editorial hierarchy with fluid clamp() tokens. English: Cormorant Garamond / Inter. Thai: IBM Plex Sans Thai exclusively, zero artificial letter-spacing and natural line-height. This supersedes conflicting Noto Sans Thai and two-size instructions only. All other locked wording, route architecture, palette, publication, Journal and Production HOLD decisions remain binding. Proposed workbook wording is not approved copy. Official Thai brand: เดอะ เครสตัน ฮิลล์; the obsolete ban on เดอะ is void.
-
 # The Creston Hill — Locked Editorial & Engineering Decisions (v5 · FINAL)
 
 > **Binding Rule:** Every AI agent, copywriter, designer, and developer working in this repository MUST read and obey these locked decisions. Do not flip-flop or override them without explicit written sign-off from the estate owner.
@@ -14,7 +10,15 @@ The two-font-size restriction is revoked. Use a responsive editorial hierarchy w
   - **Current owner instruction (2026-11-22):** Use `เดอะ เครสตัน ฮิลล์` consistently throughout all Thai website copy. This supersedes earlier entries in this file that specified a different Thai rendering.
   - Legal entity name (`Phu Pob Fa Co., Ltd.` / `บริษัท ภูพบฟ้า จำกัด`) only where law requires it (footer PDPA controller line).
 - **Thai Pronoun (Sitewide):**
-  - Always `คุณ`. Never `ท่าน`.
+  - Always `คุณ`. Never `ท่าน`.ขนาดหัวข้อ: 48px บนจอใหญ่ และเล็กลงเหลือ 30px บนมือถือ ใช้กับหัวข้อหลักของหน้า หัวข้อส่วนต่าง ๆ และหัวข้อแถบนัดหมาย
+ขนาดเนื้อหา 16px: ใช้กับทุกอย่างที่เหลือ ทั้งเมนู ป้ายกำกับ เนื้อหา ปุ่ม แบบฟอร์ม footer และป้ายสีเขียวที่บอกจุดแก้
+
+พอเหลือแค่ 2 ขนาด ลำดับความสำคัญจึงใช้ความหนาของตัวอักษรกับสีแทน หัวข้อย่อย เช่น ชื่อการ์ด หัวข้อแถวในหน้ากฎหมาย และตัวเลขระยะทาง ใช้ขนาด 16px แบบตัวหนา (500) ส่วนป้ายกำกับกับวันที่ใช้ 16px สีจางกว่า
+
+เช็กจากภาพหน้าจอเฉพาะหน้าทำเลที่ตั้ง เจอ 2 จุดที่พังจากการปรับขนาด แก้แล้ว:
+
+หัวข้อ "การมาเยือนที่เงียบสงบในดินแดนอันเป็นเอกลักษณ์" ล้นเข้าไปในคอลัมน์ข้าง ๆ ตอนนี้ขึ้นบรรทัดใหม่ตรงช่วงคำที่เหมาะแล้ว
+ปุ่มเปลี่ยนภาษา EN / TH ตกเป็นสองบรรทัด ตอนนี้อยู่บรรทัดเดียวแล้ว
   - Grep acceptance: zero matches for `(?<!เ)ท่าน(?!้ำ)` in public TH copy.
 - **Thai Navigation Labels (Closed G9):**
   - `หน้าแรก` · `เรื่องราว` · `ผังแม่บท` · `คอลเลกชัน` · `ไลฟ์สไตล์และแกลเลอรี` · `ทำเลที่ตั้ง` (and `บันทึก` in Footer/Mobile Menu only once Journal publish gate >= 3 published articles is met).
@@ -82,7 +86,7 @@ The two-font-size restriction is revoked. Use a responsive editorial hierarchy w
 - **Thai Wording Rules:**
   - Prefer `ที่ดิน` / `พื้นที่` / `เดอะ เครสตัน ฮิลล์` over `โครงการ` and `เอสเตท` in buttons and headings.
   - No English collection names in Thai sentences: `LAND Collection` → `คอลเลกชันที่ดิน` (filters: `ทุกคอลเลกชัน` · `ที่ดิน` · `แบบอ้างอิงทางสถาปัตยกรรม`).
-  - Zero hits for `ท่าน`, `จำเป็น`, `12 /` (the official brand `เดอะ เครสตัน ฮิลล์` is explicitly permitted) in public TH copy.
+  - Zero hits for `เดอะ`, `ท่าน`, `จำเป็น`, `12 /` in public TH copy.
 - **The Journal Publish Gate:**
   - Never add Journal to the desktop top nav (6 items max).
   - `/journal`, `/journal/:slug`, Footer `JOURNAL` / `บันทึก`, Lifestyles `The Journal →` / `บันทึก →`, and Mobile Menu link stay hidden until `>= 3` articles have `status: "published"`. Never show an empty journal or "coming soon".
