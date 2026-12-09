@@ -4,6 +4,7 @@ import { ArrowDown, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
+import Img from "@/components/Img";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import { EDITORIAL_EASE } from "@/lib/editorialMotion";
 
@@ -240,7 +241,9 @@ export default function HomeHero() {
         )}
 
         {hasHeroMedia && heroPosterSrc && (
-          <img
+          <Img
+            priority
+            sizes="100vw"
             src={heroPosterSrc}
             alt={heroMedia.alt || "The Creston Hill Khao Yai valley"}
             width={1280}

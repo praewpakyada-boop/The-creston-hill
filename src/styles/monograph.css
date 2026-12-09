@@ -13,3 +13,35 @@
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto !important; } [data-editorial-reveal] { transform:none !important; clip-path:none !important; } }
 
 html { scroll-snap-type: none !important; }
+.monograph { background:#F7F2EA; color:#4A3B34; }
+.folio-chapter { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:clamp(1rem,2vw,2rem); padding:var(--folio-space) var(--folio-gutter) 0; scroll-margin-top:7rem; }
+.folio-heading { grid-column:1 / 7; }
+.folio-heading h2 { font:400 clamp(2.6rem,5.8vw,5.8rem)/1.08 "Cormorant Garamond", "Noto Sans Thai", serif; letter-spacing:-.025em; text-wrap:balance; margin-top:1.6rem; max-width:16ch; }
+.folio-prose { grid-column:9 / 13; padding-top:3.1rem; }
+.folio-prose p { font:400 .96rem/1.95 "Inter", "Noto Sans Thai", sans-serif; max-width:43ch; }
+.folio-link { display:inline-flex; align-items:center; gap:.7rem; min-height:44px; margin-top:1.5rem; padding:.35rem 0; font:500 .75rem/1.7 "Inter", "Noto Sans Thai", sans-serif; text-decoration:underline; text-underline-offset:.5rem; text-decoration-thickness:1px; }
+.folio-link:hover { text-decoration-thickness:2px; }
+.folio-plate { grid-column:1 / -1; margin:clamp(3rem,7vw,7rem) calc(-1 * var(--folio-gutter)) 0; }
+.folio-image { aspect-ratio:2/1; overflow:hidden; background:#EFE7DC; }
+.folio-plate-inset { grid-column:3 / 12; margin-inline:0; }
+.folio-plate-inset .folio-image { aspect-ratio:1.5; }
+.folio-plate figcaption { padding:.9rem var(--folio-gutter) 0; font-size:.7rem; line-height:1.7; }
+.folio-plate-inset figcaption { padding-inline:0; }
+.folio-chapter-1 { padding-top:clamp(6rem,15vw,15rem); }
+.folio-chapter-1 .folio-prose { grid-column:8 / 12; }
+.folio-references { grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:5rem 3rem; margin-top:5rem; }
+.folio-references article:nth-child(even) { padding-top:7rem; }
+.folio-reference-image { display:block; aspect-ratio:4/3; overflow:hidden; background:#EFE7DC; }
+.folio-references h3 { font:400 2.3rem/1.3 "Cormorant Garamond",serif; margin-top:1.3rem; }
+.folio-caption, .folio-references p { font-size:.75rem; line-height:1.7; }
+.folio-visit-policy { grid-column:9 / 13; margin:2rem 0 var(--folio-space); font-size:.8rem; line-height:1.8; }
+.light-study { grid-column:2 / 12; display:grid; grid-template-columns:1fr 1.5fr; gap:3rem; align-items:center; margin-top:6rem; }
+.light-study h3 { font:400 2rem/1.2 "Cormorant Garamond", "Noto Sans Thai",serif; margin-bottom:1rem; }
+.light-study p { font-size:.85rem; line-height:1.8; max-width:36ch; }
+.light-study-still { position:relative; display:flex; align-items:center; justify-content:center; gap:1rem; height:280px; overflow:hidden; background:linear-gradient(125deg,#F7F2EA,#D8D0C5); }
+.light-study-still > span { display:block; width:16%; height:55%; background:linear-gradient(100deg,#EFE7DC,#C4AD8A); transform:skewY(-12deg); box-shadow:20px 14px 32px #81736a26; }
+.light-study-still > span:nth-child(2) { transform:translateY(20px) skewY(-12deg); }
+.light-study figcaption { font-size:.68rem; margin-top:.8rem; line-height:1.7; }
+[data-lang=th] .folio-heading h2 { font-family:"Noto Sans Thai",sans-serif; font-size:clamp(2rem,4.1vw,4rem); line-height:1.5; letter-spacing:0; max-width:19ch; }
+@media (max-width:900px) { .folio-heading { grid-column:1 / 12; } .folio-prose,.folio-chapter-1 .folio-prose { grid-column:5 / 13; padding-top:2rem; } .light-study { grid-column:1 / -1; } .folio-visit-policy { grid-column:5 / 13; } }
+@media (max-width:600px) { .folio-chapter { display:block; } .folio-prose p { max-width:none; } .folio-plate-inset { margin-inline:0; } .folio-image { aspect-ratio:4/3; } .folio-references { display:block; margin-top:3rem; } .folio-references article { margin-top:3rem; } .folio-references article:nth-child(even) { padding-top:0; } .light-study { display:block; margin-top:3rem; } .light-study figure { margin-top:2rem; } .folio-visit-policy { margin-top:2rem; } }

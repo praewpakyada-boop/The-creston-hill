@@ -1,3 +1,4 @@
+import { containsExcludedArchitecture } from "../src/data/architecturalAssetPolicy.js";
 import authHandler from "./_media/handlers/auth.js";
 import stateHandler from "./_media/handlers/state.js";
 import uploadHandler from "./_media/handlers/upload.js";
@@ -35,6 +36,9 @@ function resolveEndpoint(req: any): string {
 
 export default async function handler(req: any, res: any) {
   const endpoint = resolveEndpoint(req);
+  if (req.method !== "GET" && endpoint !== "auth" && containsExcludedArchitecture(req.body)) {
+    return res.status(422).json({ error: "This architectural asset is excluded from publication." });
+  }
   switch (endpoint) {
     case "auth":
       return authHandler(req, res);
