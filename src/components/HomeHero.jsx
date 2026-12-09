@@ -4,9 +4,11 @@ import { ArrowDown, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
+import Img from "@/components/Img";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import { EDITORIAL_EASE } from "@/lib/editorialMotion";
 
+const HERO_POSTER = "/assets/project-aerial.webp";
 const HERO_POSTER = "/media/hero-valley.jpg?v=6";
 const HERO_VIDEO_MP4 = "/media/hero-valley.mp4?v=7";
 const LOOP_CROSSFADE_THRESHOLD_SECONDS = 0.6;
@@ -32,6 +34,8 @@ export default function HomeHero() {
   const isThai = lang === "th";
 
   const heroMedia = resolveSlot("home.hero.media", lang, {
+    kind: "image",
+    src: HERO_POSTER,
     kind: "video",
     src: HERO_VIDEO_MP4,
     poster: HERO_POSTER,
@@ -213,6 +217,7 @@ export default function HomeHero() {
             autoPlay
             muted={muted}
             playsInline
+            preload="metadata"
             preload="auto"
             poster={heroPosterSrc}
             width={1280}
@@ -244,6 +249,9 @@ export default function HomeHero() {
         )}
 
         {hasHeroMedia && heroPosterSrc && (
+          <Img
+            priority
+            sizes="100vw"
           <img
             src={heroPosterSrc}
             alt={heroMedia.alt || "The Creston Hill Khao Yai valley"}
@@ -281,6 +289,7 @@ export default function HomeHero() {
 
           <div className="flex justify-center">
             <a
+              href="#prologue"
               href="#vision"
               data-testid="home-hero-primary"
               aria-label={isThai ? "สัมผัสประสบการณ์" : "Scroll to explore"}
@@ -291,6 +300,7 @@ export default function HomeHero() {
                   isThai ? "font-thai text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.26em]"
                 }`}
               >
+                {copy.explore}
                 {isThai ? "สัมผัสประสบการณ์" : "SCROLL TO EXPLORE"}
               </span>
               <motion.span
@@ -322,7 +332,7 @@ export default function HomeHero() {
                   aria-label={paused ? (isThai ? "เล่นวิดีโอ" : "Play background video") : (isThai ? "หยุดวิดีโอ" : "Pause background video")}
                   aria-pressed={paused}
                   data-testid="hero-video-toggle"
-                  className="inline-flex h-8 items-center gap-1.5 px-2.5 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#F7F2EA] transition-colors duration-200 hover:bg-[#F7F2EA]/15"
+                  className="inline-flex min-h-11 items-center gap-1.5 px-2.5 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#F7F2EA] transition-colors duration-200 hover:bg-[#F7F2EA]/15"
                 >
                   {paused ? <Play className="h-3 w-3" aria-hidden="true" /> : <Pause className="h-3 w-3" aria-hidden="true" />}
                   <span className={isThai ? "font-thai normal-case tracking-normal" : ""}>{paused ? (isThai ? "เล่น" : "PLAY") : isThai ? "หยุด" : "PAUSE"}</span>
@@ -333,7 +343,7 @@ export default function HomeHero() {
                   aria-label={muted ? (isThai ? "เสียง — เปิดเสียงวิดีโอพื้นหลัง" : "Sound — unmute background video") : (isThai ? "ปิดเสียง — ปิดเสียงวิดีโอพื้นหลัง" : "Mute — mute background video")}
                   aria-pressed={!muted}
                   data-testid="hero-video-mute"
-                  className="inline-flex h-8 items-center gap-1.5 px-2.5 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#F7F2EA] transition-colors duration-200 hover:bg-[#F7F2EA]/15"
+                  className="inline-flex min-h-11 items-center gap-1.5 px-2.5 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#F7F2EA] transition-colors duration-200 hover:bg-[#F7F2EA]/15"
                 >
                   {muted ? <VolumeX className="h-3 w-3" aria-hidden="true" /> : <Volume2 className="h-3 w-3" aria-hidden="true" />}
                   <span className={isThai ? "font-thai normal-case tracking-normal" : ""}>{muted ? (isThai ? "เสียง" : "SOUND") : isThai ? "ปิดเสียง" : "MUTE"}</span>

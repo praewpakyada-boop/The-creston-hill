@@ -1,3 +1,4 @@
+import { containsExcludedArchitecture } from "../src/data/architecturalAssetPolicy.js";
 import crypto from "node:crypto";
 import { get, list, put } from "@vercel/blob";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
@@ -236,6 +237,8 @@ export default async function handler(req: any, res: any) {
   if (PRODUCTION_HOLD && ["publish", "rollback", "delete-asset"].includes(action)) {
     return res.status(423).json({ error: "Production HOLD: live changes are locked." });
   }
+  const body = parseBody(req);
+  if (containsExcludedArchitecture(body)) return res.status(422).json({ error: "This architectural asset is excluded from publication." });
 
   // ── CLIENT BLOB UPLOAD TOKEN (Supports large MP4/WebM videos up to 250MB) ──
   if (action === "upload-token") {

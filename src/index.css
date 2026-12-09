@@ -1400,3 +1400,5 @@ input[type="date"].estate-date-input::-webkit-calendar-picker-indicator {
   outline: 2px solid #4A3B34;
   outline-offset: 4px;
 }
+
+@import "./styles/monograph.css";
