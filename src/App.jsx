@@ -17,7 +17,6 @@ import PageLoader from "@/components/PageLoader";
 
 
 import CrestonCursor from "@/components/CrestonCursor";
-import RouteTransitionLoader from "@/components/RouteTransitionLoader";
 import SiteEditorBridge from "@/components/SiteEditorBridge";
 import SitePasswordGate from "@/components/SitePasswordGate";
 import { Toaster } from "@/components/ui/sonner";
@@ -89,7 +88,6 @@ function LocaleSite({ lang }) {
           {lang === "th" ? "ข้ามไปยังเนื้อหา" : "Skip to content"}
         </a>
         <ScrollProgressBar />
-        <RouteTransitionLoader />
         <Header />
         <main id="main" ref={mainRef} className="min-h-dvh w-full overflow-x-clip">
           <ErrorBoundary resetKey={location.pathname}>

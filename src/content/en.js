@@ -77,44 +77,8 @@ const en = {
     "sourceNote": "Presented as an estate-wide spatial overview. Specific details are confirmed directly with the estate advisory team."
   },
 
-  home: {
-    edition: edition.en,
-    metaTitle: "The Creston Hill — Private Estate Land in Khao Yai",
-    metaDesc:
-      "Private estate land in a secluded Khao Yai valley — governed by thoughtful architectural guidelines, open to the home you envision with your own architect.",
-    hero: {
-      eyebrow: "PRIVATE ESTATE · KHAO YAI",
-      title: "Where the Landscape Becomes Your Canvas.",
-      lines: ["Where the Landscape", "Becomes Your Canvas."],
-      lead: "Private estate land in a secluded Khao Yai valley — governed by thoughtful architectural guidelines, open to the home you envision with your own architect.",
-      primary: "ENQUIRE →",
-      secondary: "VIEW THE MASTERPLAN →",
-      caption: "KHAO YAI · THE ESTATE",
-      film: "Watch the film",
-      filmTitle: "The Creston Hill — Estate Film",
-      filmCaption: "Aerial arrival across the Mu Si valley and estate lake.",
-      filmPlay: "Play film",
-      filmPause: "Pause film",
-      filmMute: "Mute sound",
-      filmUnmute: "Unmute sound",
-      filmReducedMotionNote: "Reduced motion is enabled — select play to watch the estate film.",
-      scroll: "Scroll",
-    },
-    marquee:
-      "KHAO YAI · PRIVATE ESTATE LAND · NATURE · ARCHITECTURE · LEGACY · A LIFE WELL PLACED",
-    intro: {
-      kicker: "01 / 06 · THE VISION",
-      eyebrow: "THE CRESTON HILL",
-      location: "Khao Yai, Thailand",
-      statement: "A Secluded Enclave in the Foothills of Khao Yai.",
-      body1:
-        "Curated for those who prize space, stillness and understated grace. Framed by ancient ridges and open horizons, this valley invites your family to shape a life of enduring meaning.",
-      body2: "“Where architecture follows the natural rhythm of the terrain.”",
-      pillars: [
-        { title: "Bespoke Freedom", subtitle: "APPOINT YOUR OWN ARCHITECT" },
-        { title: "Governed Harmony", subtitle: "THOUGHTFUL ESTATE GUIDELINES" },
-        { title: "Lasting Privacy", subtitle: "A LOW-DENSITY VALLEY" },
   "home": {
+    edition: edition.en,
     "metaTitle": "The Creston Hill — At Home in Khao Yai",
     "metaDesc": "Land for your own home in Khao Yai, guided by one cohesive American Contemporary architectural language and thoughtful design guidelines.",
     "hero": {
