@@ -1,14 +1,11 @@
 import { useMemo, useRef, useState } from "react";
-import { m, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
-import { useLifestylesContent } from "@/hooks/useContent";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 import ChapterRail from "@/components/ChapterRail";
 import LightboxGallery from "@/components/LightboxGallery";
-import { ImageReveal, ScrollFade, SectionReveal } from "@/components/motion";
-import { KINETIC_SPRING, getStaggerDelay } from "@/lib/editorialMotion";
+import { ImageReveal, Reveal } from "@/components/motion";
 import {
   DescriptorStrip,
   EditorialDividerHeader,
@@ -16,49 +13,145 @@ import {
 } from "@/components/restored/RestoredPrimitives";
 import { EditableMediaElement, EmptySlotAdminPlaceholder, VisualSlotBadge } from "@/components/media/EditableMedia";
 
+// 100% Verified Creston Hill Architectural Monograph Photography (zero duplicates, calibrated per scene)
+const GALLERY_ROWS = [
+  // Row 1: Wide (8 cols) + Tall Detail (4 cols)
+  {
+    src: "/assets/creston-i-lakeside-master.jpg",
+    span: "md:col-span-8",
+    aspect: "aspect-[16/10] md:aspect-auto md:h-[440px]",
+    category: "landscape",
+    grade: "master",
+    enCap: "Lakeside residence nestled beneath the forested Khao Yai ridge",
+    thCap: "บ้านพักอาศัยริมทะเลสาบท่ามกลางแนวทิวเขาและป่าสนเขาใหญ่",
+  },
+  {
+    src: "/assets/creston-water-court-real.jpg",
+    span: "md:col-span-4",
+    aspect: "aspect-[4/5] md:aspect-auto md:h-[440px]",
+    category: "architecture",
+    grade: "master",
+    enCap: "Arrival water court, dressed stone wall and tall highland pines",
+    thCap: "ลานน้ำพุ ผนังหินธรรมชาติ และทิวสนสูงรับแสงยามเช้า",
+  },
+  // Row 2: Two balanced monograph plates (6 cols + 6 cols)
+  {
+    src: "/assets/creston-iv-pool-terrace-master.jpg",
+    span: "md:col-span-7",
+    aspect: "aspect-[16/10] md:aspect-auto md:h-[420px]",
+    category: "architecture",
+    grade: "master",
+    enCap: "Poolside terrace framed by warm brick columns and exposed timber beams",
+    thCap: "ระเบียงสระว่ายน้ำภายใต้โครงสร้างคานไม้และเสาอิฐโทนอบอุ่น",
+  },
+  {
+    src: "/assets/creston-twilight-boardwalk-real.jpg",
+    span: "md:col-span-5",
+    aspect: "aspect-[4/5] md:aspect-auto md:h-[420px]",
+    category: "landscape",
+    grade: "master",
+    enCap: "Timber lakeside pier beneath Khao Yai’s starry twilight sky",
+    thCap: "สะพานไม้ริมทะเลสาบใต้แสงสนธยาและท้องฟ้าประดับดาวแห่งเขาใหญ่",
+  },
+  // Row 3: Wide (8 cols) + Detail (4 cols)
+  {
+    src: "/assets/lifestyle-waterfall.jpg",
+    span: "md:col-span-8",
+    aspect: "aspect-[16/10] md:aspect-auto md:h-[420px]",
+    category: "landscape",
+    grade: "exterior",
+    enCap: "Natural limestone garden terrace and dappled afternoon shade",
+    thCap: "ลานหินธรรมชาติและเงาไม้ร่มรื่นยามบ่ายภายในโครงการ",
+  },
+  {
+    src: "/assets/lifestyle-private-dining.webp",
+    span: "md:col-span-4",
+    aspect: "aspect-[4/3] md:aspect-auto md:h-[420px]",
+    category: "lifestyle",
+    grade: "interior",
+    enCap: "Warm family dining table framed by natural light",
+    thCap: "โต๊ะอาหารและช่วงเวลาเรียบง่ายอันอบอุ่นของครอบครัว",
+  },
+  // Row 4: Wide (8 cols) + Detail (4 cols)
+  {
+    src: "/assets/creston-iv-living-dining.jpg",
+    span: "md:col-span-8",
+    aspect: "aspect-[16/10] md:aspect-auto md:h-[420px]",
+    category: "lifestyle",
+    grade: "interior",
+    enCap: "Living and dining pavilion opening onto the valley garden",
+    thCap: "โถงนั่งเล่นและรับประทานอาหารที่เปิดรับสวนและทิวเขา",
+  },
+  {
+    src: "/assets/type-a-photo-pavilion.webp",
+    span: "md:col-span-4",
+    aspect: "aspect-[4/3] md:aspect-auto md:h-[420px]",
+    category: "architecture",
+    grade: "exterior",
+    enCap: "Garden pavilion and lawn at golden hour",
+    thCap: "ศาลาพักผ่อนในสวนยามแสงเย็น",
+  },
+];
+
+const FILTER_TABS = [
+  { id: "all", en: "ALL", th: "ทั้งหมด" },
+  { id: "landscape", en: "LANDSCAPE", th: "ภูมิทัศน์" },
+  { id: "architecture", en: "ARCHITECTURE", th: "สถาปัตยกรรม" },
+  { id: "lifestyle", en: "LIFESTYLE", th: "วิถีชีวิต" },
+];
+
 export default function Lifestyles() {
   const { lang, t } = useLanguage();
   const { resolveSlot, resolveGallery, visualEditMode } = useMedia();
-  const reduce = useReducedMotion();
   const isThai = lang === "th";
   const a = t.amenities;
   const lb = t.lightbox;
-  const content = useLifestylesContent();
 
   const [activeCategory, setActiveCategory] = useState("all");
-  const [hoveredMomentIdx, setHoveredMomentIdx] = useState(null);
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const triggerRefs = useRef([]);
 
-  usePageMeta(a.metaTitle, a.metaDesc, { image: content.metaImage });
+  usePageMeta(a.metaTitle, a.metaDesc, { image: "/assets/estate-lakeside.webp" });
+
+  // Verified Creston Hill valley triptych (Morning / Afternoon / Evening) — each slot editable
+  const triptychBase = isThai
+    ? [
+        { slotId: "lifestyles.triptych.morning", title: "ยามเช้า", text: "แสงแรกค่อย ๆ เคลื่อนผ่านม่านหมอกและแนวสันเขาทั่วหุบเขา", fallbackSrc: "/assets/estate-valley-sunset.jpg" },
+        { slotId: "lifestyles.triptych.afternoon", title: "ยามบ่าย", text: "พื้นที่กว้างสำหรับเดินเล่น อ่านหนังสือ และมองผืนหญ้าเขียวขจี", fallbackSrc: "/assets/estate-lake.webp" },
+        { slotId: "lifestyles.triptych.evening", title: "ยามเย็น", text: "อากาศเย็นลง แนวสันเขาอ่อนแสง และวันเวลาค่อย ๆ ปิดฉากอย่างสงบ", fallbackSrc: "/assets/legacy-lakeside.jpg" },
+      ]
+    : [
+        { slotId: "lifestyles.triptych.morning", title: "MORNING", text: "Light arrives slowly across the valley, through the mist and over the ridges.", fallbackSrc: "/assets/estate-valley-sunset.jpg" },
+        { slotId: "lifestyles.triptych.afternoon", title: "AFTERNOON", text: "Space to walk, to read and to look out across open green land.", fallbackSrc: "/assets/estate-lake.webp" },
+        { slotId: "lifestyles.triptych.evening", title: "EVENING", text: "The valley cools, the ridges soften and the day closes quietly.", fallbackSrc: "/assets/legacy-lakeside.jpg" },
+      ];
 
   const triptych = useMemo(
     () =>
-      content.triptych
-        .map((moment) => {
-          const resolved = resolveSlot(moment.slotId, lang, { src: moment.fallbackSrc, alt: moment.alt });
-          return { ...moment, resolved, src: resolved.src || moment.fallbackSrc };
+      triptychBase
+        .map((m) => {
+          const resolved = resolveSlot(m.slotId, lang, { src: m.fallbackSrc, alt: m.title });
+          return { ...m, resolved, src: resolved.src || m.fallbackSrc };
         })
-        .filter((moment) => !moment.resolved.empty || visualEditMode),
-    [content.triptych, resolveSlot, lang, visualEditMode],
+        .filter((m) => !m.resolved.empty || visualEditMode),
+    [triptychBase, resolveSlot, lang, visualEditMode],
   );
 
   const resolvedGallery = resolveGallery("lifestyles.gallery", lang);
   const galleryItems = useMemo(
     () =>
       (resolvedGallery.items || []).map((item, idx) => {
-        const defaultPlate = content.gallery.plates[idx % content.gallery.plates.length];
+        const defaultRow = GALLERY_ROWS[idx % GALLERY_ROWS.length];
         return {
           ...item,
           origIdx: idx,
-          category: item.category || defaultPlate?.category || "landscape",
-          span: item.span || defaultPlate?.span || "md:col-span-6",
-          aspect: item.aspect || defaultPlate?.aspect || "aspect-[16/10]",
-          grade: item.grade || defaultPlate?.grade,
-          cap: item.resolvedCaption || item.resolvedAlt || defaultPlate?.caption || "The Creston Hill",
+          category: item.category || defaultRow?.category || "landscape",
+          span: item.span || defaultRow?.span || "md:col-span-6",
+          aspect: item.aspect || defaultRow?.aspect || "aspect-[16/10]",
+          cap: item.resolvedCaption || item.resolvedAlt || (isThai ? defaultRow?.thCap : defaultRow?.enCap) || "The Creston Hill",
         };
       }),
-    [resolvedGallery.items, content.gallery.plates],
+    [resolvedGallery.items, isThai],
   );
 
   const filteredGallery = useMemo(
@@ -68,7 +161,7 @@ export default function Lifestyles() {
 
   const allLightboxImages = useMemo(
     () => [
-      ...triptych.filter((moment) => !moment.resolved.empty).map((moment) => ({ src: moment.src, cap: `${moment.title} — ${moment.text}` })),
+      ...triptych.filter((m) => !m.resolved.empty).map((m) => ({ src: m.src, cap: `${m.title} — ${m.text}` })),
       ...galleryItems.map((g) => ({ src: g.src, cap: g.cap })),
     ],
     [triptych, galleryItems],
@@ -83,20 +176,34 @@ export default function Lifestyles() {
     }
   };
 
+  const railChapters = isThai
+    ? [
+        { id: "lifestyles-top", label: "ไลฟ์สไตล์" },
+        { id: "lifestyles-moments", label: "แสงแห่งหุบเขา" },
+      ]
+    : [
+        { id: "lifestyles-top", label: "Lifestyle" },
+        { id: "lifestyles-moments", label: "Valley Light" },
+      ];
+
   return (
     <div id="lifestyles-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="lifestyles-page">
-      <ChapterRail side="right" chapters={content.railChapters} />
+      <ChapterRail side="right" chapters={railChapters} />
       {/* Restored Full-Width Photographic Hero matching EN 10 · Lifestyle & Gallery@1x.png */}
       <FullBleedPhotoHero
-        slotId={content.hero.slotId}
-        video={content.hero.video}
-        poster={content.hero.poster}
-        image={content.hero.image}
-        alt={content.hero.alt}
-        objectPosition={content.hero.objectPosition}
-        eyebrow={content.hero.eyebrow}
-        lines={content.hero.lines}
-        bottomScrollCue={content.hero.scrollCue}
+        slotId="lifestyles.hero"
+        video="/media/lifestyles-hero.mp4?v=3"
+        poster="/assets/lifestyles-hero-poster.jpg?v=3"
+        image="/assets/lifestyles-hero-poster.jpg?v=3"
+        alt={isThai ? "ห้องรับประทานอาหาร เตาผิง และห้องนอนมาสเตอร์สวีท ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Private dining room, fireplace and master suite interior film at The Creston Hill, Khao Yai"}
+        objectPosition="50% 50%"
+        eyebrow={isThai ? "ไลฟ์สไตล์และแกลเลอรี" : "LIFESTYLE & GALLERY"}
+        lines={isThai ? ["วิถีชีวิต", "ที่ร้อยเรียงอย่างลงตัว"] : ["A LIFE", "WELL COMPOSED."]}
+        bottomScrollCue={{
+          label: isThai ? "สำรวจเรื่องราว" : "DISCOVER",
+          href: "#lifestyles-moments",
+          testid: "lifestyles-hero-scroll",
+        }}
         headerTone="light"
         testid="lifestyles-hero"
       />
@@ -105,17 +212,9 @@ export default function Lifestyles() {
       <DescriptorStrip />
 
       {/* Section 1: Morning / Afternoon / Evening Sculpted Photographic Triptych — Valley Water-Ripple Motif */}
-      <SectionReveal
+      <section
         id="lifestyles-moments"
-        className={`relative scroll-mt-12 overflow-hidden py-20 transition-colors duration-700 md:py-28 ${
-          hoveredMomentIdx === 0
-            ? "bg-[#F7F2EA]"
-            : hoveredMomentIdx === 1
-              ? "bg-[#F4EEE4]"
-              : hoveredMomentIdx === 2
-                ? "bg-[#EFE7DC]"
-                : "bg-[#F7F2EA]"
-        }`}
+        className="relative scroll-mt-12 overflow-hidden bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28"
         data-testid="lifestyles-moments"
       >
         {/* Lifestyle Signature Motif: Serene Valley Horizon & Lakeside Ripple Curves */}
@@ -132,7 +231,9 @@ export default function Lifestyles() {
         </svg>
 
         <div className="container-x relative">
-          <EditorialDividerHeader label={content.momentsDivider} />
+          <EditorialDividerHeader
+            label={isThai ? "วันเวลาที่ดำเนินไปตามแสงของหุบเขา" : "DAYS SET BY THE VALLEY'S LIGHT"}
+          />
 
           {triptych.length > 0 && (
             <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3 lg:gap-8">
@@ -141,11 +242,7 @@ export default function Lifestyles() {
                   {moment.resolved.empty ? (
                     <EmptySlotAdminPlaceholder slotId={moment.slotId} className="aspect-[3/4]" />
                   ) : (
-                    <div
-                      onMouseEnter={() => setHoveredMomentIdx(idx)}
-                      onMouseLeave={() => setHoveredMomentIdx(null)}
-                      className="group border border-[#D8D0C5] bg-[#EFE7DC] p-2 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A]"
-                    >
+                    <div className="group border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_72px_-40px_rgba(74,59,52,0.28)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_36px_80px_-36px_rgba(74,59,52,0.34)]">
                       <button
                         ref={(el) => {
                           triggerRefs.current[idx] = el;
@@ -158,7 +255,7 @@ export default function Lifestyles() {
                         <EditableMediaElement
                           slotId={moment.slotId}
                           fallbackSrc={moment.fallbackSrc}
-                          fallbackAlt={moment.alt}
+                          fallbackAlt={moment.title}
                           sizes="(min-width: 768px) 31vw, 100vw"
                           className="h-full w-full object-cover transition-transform duration-700 ease-estate group-hover:scale-[1.035]"
                         />
@@ -199,14 +296,14 @@ export default function Lifestyles() {
             </div>
           )}
         </div>
-      </SectionReveal>
+      </section>
 
       {/* Section 2: Gallery Category Filters + Asymmetric Photography Grid + Lightbox */}
       {(!resolvedGallery.empty || visualEditMode) && (
-        <SectionReveal id="gallery" className="container-x relative pb-24 pt-6 md:pb-32" data-testid="lifestyles-gallery">
+        <section id="gallery" className="container-x relative pb-24 pt-6 md:pb-32" data-testid="lifestyles-gallery">
           <div className="relative flex items-center justify-between gap-4">
             <div className="flex-1">
-              <EditorialDividerHeader label={content.gallery.dividerLabel} />
+              <EditorialDividerHeader label={isThai ? "แกลเลอรี" : "GALLERY"} />
             </div>
             {visualEditMode && (
               <VisualSlotBadge slotId="lifestyles.gallery" isGallery empty={resolvedGallery.empty} position="top-right" />
@@ -220,13 +317,13 @@ export default function Lifestyles() {
           ) : (
             <>
               {/* Category Filters */}
-              <ScrollFade
+              <div
                 role="tablist"
-                aria-label={content.gallery.filterAriaLabel}
+                aria-label={isThai ? "หมวดหมู่แกลเลอรี" : "Gallery categories"}
                 className="mt-8 flex flex-wrap items-center gap-2.5"
                 data-testid="lifestyles-gallery-filters"
               >
-                {content.gallery.filterTabs.map((tab) => {
+                {FILTER_TABS.map((tab) => {
                   const active = activeCategory === tab.id;
                   return (
                     <button
@@ -235,93 +332,77 @@ export default function Lifestyles() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveCategory(tab.id)}
-                      className={`relative isolate min-h-[40px] cursor-pointer overflow-hidden border px-5 py-2 font-editorial-sans transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-2 ${
+                      className={`min-h-[40px] border px-5 py-2 font-editorial-sans transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-2 ${
                         isThai ? "text-[13.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
                       } ${
                         active
-                          ? `border-[#4A3B34] text-[#F7F2EA] ${reduce ? "bg-[#4A3B34]" : "bg-transparent"}`
+                          ? "border-[#4A3B34] bg-[#4A3B34] text-[#F7F2EA]"
                           : "border-[#D8D0C5] bg-transparent text-[#625D58] hover:border-[#4A3B34] hover:text-[#4A3B34]"
                       }`}
                       data-testid={`gallery-filter-${tab.id}`}
                     >
-                      {active && !reduce && (
-                        <m.span
-                          layoutId="lifestyles-filter-bg"
-                          transition={KINETIC_SPRING}
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 -z-10 bg-[#4A3B34]"
-                        />
-                      )}
-                      <span className="relative z-10">{tab.label}</span>
+                      {isThai ? tab.th : tab.en}
                     </button>
-                  );
-                })}
-              </ScrollFade>
-
-              {/* Architectural Photographic Monograph Grid */}
-              <div className="mt-10 grid grid-cols-1 gap-y-10 md:grid-cols-12 md:gap-x-7 md:gap-y-12">
-                {filteredGallery.map((item, visibleIdx) => {
-                  const lbIdx = triptych.filter((moment) => !moment.resolved.empty).length + item.origIdx;
-                  const plateNum = String(visibleIdx + 1).padStart(2, "0");
-                  const itemDelay = getStaggerDelay(visibleIdx % 3, 0.08);
-                  return (
-                    <m.figure
-                      layout={!reduce}
-                      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                      key={item.id || `${item.src}-${item.origIdx}`}
-                      className={`group text-left ${activeCategory === "all" ? item.span : "md:col-span-6"}`}
-                    >
-                      <ImageReveal delay={itemDelay} y={12} scale={1.025}>
-                        <button
-                          ref={(el) => {
-                            triggerRefs.current[lbIdx] = el;
-                          }}
-                          type="button"
-                          onClick={() => openLightbox(lbIdx)}
-                          aria-label={`${item.cap} — ${lb.openImage}`}
-                          className="relative block w-full overflow-hidden border border-[#D8D0C5]/75 bg-[#EFE7DC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
-                          data-testid={`gallery-plate-${item.origIdx}`}
-                        >
-                          <Img
-                            src={item.src}
-                            alt={item.cap}
-                            sizes="(min-width: 768px) 60vw, 100vw"
-                            data-photo-grade={item.grade || undefined}
-                            style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
-                            className={`${activeCategory === "all" ? item.aspect : "aspect-[16/10]"} w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]`}
-                          />
-                          <span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute bottom-3.5 right-3.5 border border-[#F7F2EA]/40 bg-[#4A3B34]/65 px-3 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.2em] text-[#F7F2EA] opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100"
-                          >
-                            {content.gallery.fullFrameLabel}
-                          </span>
-                        </button>
-                      </ImageReveal>
-                      <ScrollFade
-                        as="figcaption"
-                        delay={itemDelay + 0.06}
-                        y={8}
-                        className="mt-3 flex items-baseline justify-between gap-4 border-t border-[#D8D0C5]/70 pt-2.5"
-                      >
-                        <span className="font-editorial-sans text-[12.5px] leading-relaxed text-[#5D4B43]">
-                          {item.cap}
-                        </span>
-                        <span className="shrink-0 font-display text-[12px] tracking-[0.16em] text-[#81736A]">
-                          {`${content.gallery.platePrefix} ${plateNum}`}
-                        </span>
-                      </ScrollFade>
-                    </m.figure>
                   );
                 })}
               </div>
 
-              <ScrollFade as="p" delay={0.06} className="mt-6 text-left font-editorial-sans text-[12px] text-[#625D58]">
-                {content.gallery.footnote}
-              </ScrollFade>
+              {/* Architectural Photographic Monograph Grid */}
+              <div className="mt-10 grid grid-cols-1 gap-y-10 md:grid-cols-12 md:gap-x-7 md:gap-y-12">
+                {filteredGallery.map((item, visibleIdx) => {
+                  const lbIdx = triptych.filter((m) => !m.resolved.empty).length + item.origIdx;
+                  const plateNum = String(visibleIdx + 1).padStart(2, "0");
+                  return (
+                    <figure
+                      key={item.id || `${item.src}-${item.origIdx}`}
+                      className={`group text-left ${activeCategory === "all" ? item.span : "md:col-span-6"}`}
+                    >
+                      <button
+                        ref={(el) => {
+                          triggerRefs.current[lbIdx] = el;
+                        }}
+                        type="button"
+                        onClick={() => openLightbox(lbIdx)}
+                        aria-label={`${item.cap} — ${lb.openImage}`}
+                        className="relative block w-full overflow-hidden border border-[#D8D0C5]/75 bg-[#EFE7DC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] focus-visible:outline-offset-4"
+                        data-testid={`gallery-plate-${item.origIdx}`}
+                      >
+                        <Img
+                          src={item.src}
+                          alt={item.cap}
+                          sizes="(min-width: 768px) 60vw, 100vw"
+                          data-photo-grade={item.grade || undefined}
+                          style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
+                          className={`${activeCategory === "all" ? item.aspect : "aspect-[16/10]"} w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]`}
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute bottom-3.5 right-3.5 border border-[#F7F2EA]/40 bg-[#4A3B34]/65 px-3 py-1 font-editorial-sans text-[10px] uppercase tracking-[0.2em] text-[#F7F2EA] opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100"
+                        >
+                          {isThai ? "ขยายเต็มภาพ ↗" : "FULL FRAME ↗"}
+                        </span>
+                      </button>
+                      <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-[#D8D0C5]/70 pt-2.5">
+                        <span className="font-editorial-sans text-[12.5px] leading-relaxed text-[#5D4B43]">
+                          {item.cap}
+                        </span>
+                        <span className="shrink-0 font-display text-[12px] tracking-[0.16em] text-[#81736A]">
+                          {isThai ? `ภาพที่ ${plateNum}` : `PLATE ${plateNum}`}
+                        </span>
+                      </figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
+
+              <p className="mt-6 text-left font-editorial-sans text-[12px] text-[#625D58]">
+                {isThai
+                  ? "ภาพถ่ายโครงการจริง ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+                  : "Verified project photography at The Creston Hill, Khao Yai."}
+              </p>
             </>
           )}
-        </SectionReveal>
+        </section>
       )}
 
       <LightboxGallery

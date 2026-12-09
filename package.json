@@ -12,7 +12,6 @@
     "lint": "tsc --noEmit",
     "check:publication": "node scripts/check-publication-gates.cjs",
     "check:i18n": "node scripts/check-i18n.mjs",
-    "test:editor": "node --import tsx --experimental-test-module-mocks --test tests/editor.test.ts",
     "test:enquiries": "tsx --test tests/enquiries.test.ts"
   },
   "dependencies": {
@@ -43,15 +42,12 @@
     "vite": "^8.3.0"
   },
   "devDependencies": {
-    "@firebase/eslint-plugin-security-rules": "^0.0.2",
     "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
     "esbuild": "^0.28.0",
-    "eslint": "^10.16.0",
-    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2"

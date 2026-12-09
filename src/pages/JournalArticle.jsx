@@ -5,7 +5,7 @@ import { useMedia } from "@/context/MediaContext";
 import usePageMeta, { SITE_URL } from "@/hooks/usePageMeta";
 import { useOverlayHeader } from "@/components/HeaderTone";
 import Img from "@/components/Img";
-import { ImageReveal, Reveal, ScrollFade, SectionReveal, TextReveal } from "@/components/motion";
+import { ImageReveal, Reveal } from "@/components/motion";
 import ParallaxFrame from "@/components/ParallaxFrame";
 import { EditableMediaElement, EmptySlotAdminPlaceholder, buildCropStyle } from "@/components/media/EditableMedia";
 import { JOURNAL_SLOT_MAP } from "@/data/mediaSlots";
@@ -29,7 +29,7 @@ const ARTICLE_PLATES = {
     heroCaptionEn: "The Creston Hill valley in late afternoon light",
     heroCaptionTh: "หุบเขาเดอะ เครสตัน ฮิลล์ ในแสงยามบ่าย",
     insetImage: "/assets/estate-lakeside.webp",
-    insetCaptionEn: "Valley ridges and neighbouring lake outlook",
+    insetCaptionEn: "Valley ridges and neighbouring lagoon outlook",
     insetCaptionTh: "แนวสันเขาและทิวทัศน์ผืนน้ำโดยรอบหุบเขา",
   },
   "days-set-by-the-valleys-light": {
@@ -151,9 +151,9 @@ export default function JournalArticle() {
             )}
           </div>
           {!heroMedia.empty && (
-            <ScrollFade as="figcaption" y={8} className="container-x mt-3 text-left font-editorial-sans text-[12px] text-[#625D58]">
+            <figcaption className="container-x mt-3 text-left font-editorial-sans text-[12px] text-[#625D58]">
               {heroMedia.caption || (isThai ? plate.heroCaptionTh : plate.heroCaptionEn)}
-            </ScrollFade>
+            </figcaption>
           )}
         </figure>
       )}
@@ -161,7 +161,7 @@ export default function JournalArticle() {
       {/* Narrow Editorial Reading Column with Drop Cap, Pull Quote & Large Inset Plate */}
       <div className="px-6 py-16 md:py-24" data-testid="journal-article-body">
         {/* Paragraphs 1 & 2 with Editorial Drop Cap / First-line Indent & Justified Alignment */}
-        <TextReveal className="mx-auto max-w-[660px] space-y-7">
+        <div className="mx-auto max-w-[660px] space-y-7">
           {paragraphs.slice(0, 2).map((para, idx) => (
             <p
               key={`p-top-${idx}`}
@@ -176,7 +176,7 @@ export default function JournalArticle() {
               {para}
             </p>
           ))}
-        </TextReveal>
+        </div>
 
         {/* Centered Italic Pull Quote with Architectural Top & Bottom Hairlines */}
         {pullQuote && (
@@ -199,7 +199,7 @@ export default function JournalArticle() {
 
         {/* Paragraph 3 */}
         {paragraphs[2] && (
-          <TextReveal className="mx-auto max-w-[660px]">
+          <div className="mx-auto max-w-[660px]">
             <p
               className={`font-editorial-sans text-[16px] leading-[1.9] text-[#4A3B34]/90 text-justify ${
                 isThai ? "indent-[2.5em]" : "indent-[2em]"
@@ -207,7 +207,7 @@ export default function JournalArticle() {
             >
               {paragraphs[2]}
             </p>
-          </TextReveal>
+          </div>
         )}
 
         {/* Large Inset Architectural Photography Plate */}
@@ -229,16 +229,16 @@ export default function JournalArticle() {
               </ImageReveal>
             )}
             {!insetMedia.empty && (
-              <ScrollFade as="figcaption" y={8} delay={0.08} className="mt-3 text-left font-editorial-sans text-[12px] text-[#625D58]">
+              <figcaption className="mt-3 text-left font-editorial-sans text-[12px] text-[#625D58]">
                 {insetMedia.caption || (isThai ? plate.insetCaptionTh : plate.insetCaptionEn)}
-              </ScrollFade>
+              </figcaption>
             )}
           </figure>
         )}
 
         {/* Remaining Paragraphs */}
         {paragraphs.slice(3).length > 0 && (
-          <TextReveal className="mx-auto max-w-[660px] space-y-7">
+          <div className="mx-auto max-w-[660px] space-y-7">
             {paragraphs.slice(3).map((para, idx) => (
               <p
                 key={`p-bot-${idx}`}
@@ -249,7 +249,7 @@ export default function JournalArticle() {
                 {para}
               </p>
             ))}
-          </TextReveal>
+          </div>
         )}
 
         {/* Article Colophon & Back Link */}
@@ -275,7 +275,7 @@ export default function JournalArticle() {
 
       {/* Continue Reading — Two-Column Editorial Index */}
       {continueReading.length > 0 && (
-        <SectionReveal
+        <section
           aria-label={isThai ? "อ่านบทความอื่นต่อ" : "Continue reading"}
           className="container-x border-t border-[#D8D0C5] py-16 md:py-24"
           data-testid="journal-continue-reading"
@@ -349,7 +349,7 @@ export default function JournalArticle() {
               );
             })}
           </div>
-        </SectionReveal>
+        </section>
       )}
     </article>
   );

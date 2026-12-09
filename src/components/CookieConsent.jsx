@@ -151,7 +151,7 @@ export default function CookieConsent() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 16, transition: { duration: 0.25, ease: EASE } }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="fixed inset-x-0 bottom-0 z-[65] border-t border-parchment/15 bg-espresso/96 text-parchment backdrop-blur-md"
+            className="fixed inset-x-0 bottom-0 z-[65] border-t border-parchment/15 bg-espresso/96 text-parchment shadow-[0_-12px_36px_-14px_rgba(74,59,52,0.35)] backdrop-blur-md"
           >
             <div className="mx-auto max-w-[1360px] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-4 sm:px-8 sm:py-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -270,7 +270,7 @@ export default function CookieConsent() {
         className="estate-dialog w-[min(94vw,42rem)] text-left text-walnut"
         data-testid="cookie-preferences-dialog"
       >
-        <div className="flex max-h-[min(86dvh,760px)] flex-col overflow-hidden border border-walnut/15 bg-parchment">
+        <div className="flex max-h-[min(86dvh,760px)] flex-col overflow-hidden border border-walnut/15 bg-parchment shadow-[0_24px_64px_-20px_rgba(53,23,18,0.45)]">
           {/* Header */}
           <div className="flex shrink-0 items-start justify-between gap-4 border-b border-walnut/12 px-6 py-5 sm:px-8">
             <div>

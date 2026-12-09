@@ -6,7 +6,7 @@ import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 import ChapterRail from "@/components/ChapterRail";
 import Lightbox from "@/components/Lightbox";
-import { ImageReveal, Reveal, SectionReveal } from "@/components/motion";
+import { ImageReveal, Reveal } from "@/components/motion";
 import {
   DescriptorStrip,
   EditorialDividerHeader,
@@ -14,7 +14,6 @@ import {
 } from "@/components/restored/RestoredPrimitives";
 import { EmptySlotAdminPlaceholder, VisualSlotBadge } from "@/components/media/EditableMedia";
 import { RESIDENCES, coverOf, resolveResidence } from "@/data/estate";
-import SaveToDossierButton from "@/components/SaveToDossierButton";
 
 export default function ResidenceDetail() {
   const { key } = useParams();
@@ -83,7 +82,7 @@ export default function ResidenceDetail() {
           href: "#residence-overview",
           testid: "residence-hero-enquire",
         }}
-        headerTone="light"
+        headerTone={residence.key === "b" ? "dark" : "light"}
         testid="residence-hero"
       />
 
@@ -91,7 +90,7 @@ export default function ResidenceDetail() {
       <DescriptorStrip />
 
       {/* Section 1: Completed Architectural Reference — Two-Column Editorial Information Layout */}
-      <SectionReveal id="residence-overview" className="container-x scroll-mt-12 py-20 md:py-28" data-testid="residence-overview">
+      <section id="residence-overview" className="container-x scroll-mt-12 py-20 md:py-28" data-testid="residence-overview">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Narrative */}
           <Reveal className="text-left lg:col-span-5">
@@ -136,44 +135,26 @@ export default function ResidenceDetail() {
               {r.specNote}
             </p>
 
-            <div className="mt-6">
-              <SaveToDossierButton
-                itemId={residence.slug}
-                titleEn={`${data.type} — Architectural Reference`}
-                titleTh={`${data.type} — บ้านตัวอย่างอ้างอิง`}
-                category="residence"
-              />
-            </div>
-
             {residence.key !== "d" && <p className="mt-5 text-sm">{isThai ? "เปิดให้ชมภายนอก" : "Exterior viewing only."}</p>}
-            {residence.key === "d" && (r.crestonIvInteriorViewing || r.crestonIvPlotNote) && (
+            {residence.key === "d" && r.crestonIvPlotNote && (
               <div className="mt-7 border-l border-[#C4AD8A] pl-5 text-left" data-testid="creston-iv-viewing-note">
-                {r.crestonIvPlotNote?.eyebrow && (
-                  <p
-                    className={`font-editorial-sans text-[#625D58] ${
-                      isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
-                    }`}
-                  >
-                    {r.crestonIvPlotNote.eyebrow}
-                  </p>
-                )}
-                {r.crestonIvInteriorViewing && (
-                  <p className="mt-1.5 font-editorial-sans text-[14px] font-medium text-[#4A3B34]">
-                    {r.crestonIvInteriorViewing}
-                  </p>
-                )}
-                {r.crestonIvPlotNote && (
-                  <p className="mt-1.5 font-editorial-sans text-[14px] text-[#4A3B34]">
-                    {r.crestonIvPlotNote.headline} {r.crestonIvPlotNote.body}
-                  </p>
-                )}
+                <p
+                  className={`font-editorial-sans text-[#625D58] ${
+                    isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"
+                  }`}
+                >
+                  {r.crestonIvPlotNote.eyebrow}
+                </p>
+                <p className="mt-1.5 font-editorial-sans text-[14px] text-[#4A3B34]">
+                  {r.crestonIvPlotNote.headline} {r.crestonIvPlotNote.body}
+                </p>
               </div>
             )}
           </Reveal>
 
           {/* Right Column: Double-Framed Sculpted Architectural Specification Ledger */}
           <Reveal delay={0.08} className="text-left lg:col-span-7">
-            <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2">
+            <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
               <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 sm:p-9">
                 {/* Large Numerical Specifications Bar */}
                 <dl
@@ -243,10 +224,10 @@ export default function ResidenceDetail() {
             </div>
           </Reveal>
         </div>
-      </SectionReveal>
+      </section>
 
       {/* Section 2: Completed Photography Section (honest note for Creston II — zero fictional photos) */}
-      <SectionReveal className="container-x relative pb-16 pt-4 md:pb-20" data-testid="residence-completed-photography">
+      <section className="container-x relative pb-16 pt-4 md:pb-20" data-testid="residence-completed-photography">
         <div className="relative flex items-center justify-between gap-4">
           <div className="flex-1">
             <EditorialDividerHeader label={r.photosEyebrow} />
@@ -340,12 +321,10 @@ export default function ResidenceDetail() {
               : `Completed photography of ${data.type} currently comprises the front elevation shown above; additional architectural reference briefs are shared during private consultation.`}
           </p>
         )}
-      </SectionReveal>
+      </section>
 
       {/* Section 3: Previous / Back to Collections / Next Residence Navigation */}
-      <SectionReveal
-        as="nav"
-        y={10}
+      <nav
         aria-label={isThai ? "นำทางระหว่างแบบอ้างอิง" : "Residence navigation"}
         className="container-x pb-16 pt-4 md:pb-20"
         data-testid="residence-prev-next"
@@ -391,7 +370,7 @@ export default function ResidenceDetail() {
             )}
           </div>
         </div>
-      </SectionReveal>
+      </nav>
 
       {open !== null && (
         <Lightbox

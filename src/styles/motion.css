@@ -5,38 +5,37 @@
    ========================================================== */
 
 :root {
-  --ease-immersive: var(--ease-estate, cubic-bezier(0.22, 1, 0.36, 1));
+  --ease-immersive: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-curtain: var(--duration-curtain, 1150ms);
   --dur-page-transition: 650ms;
-  --dur-type-reveal: 760ms;
-  --dur-image-reveal: 940ms;
+  --dur-type-reveal: 1050ms;
+  --dur-image-reveal: 1250ms;
   --dur-hover: var(--duration-hover, 750ms);
   --hover-scale-max: var(--hover-scale, 1.035);
 }
 
 /* Visible by Default — content is never hidden if JS or Observer fails */
 [data-reveal="type"],
-[data-reveal="image"],
-[data-stagger-item] {
+[data-reveal="image"] {
   opacity: 1;
 }
 
-/* CSS fallback applies only when WAAPI did not handle the element */
-[data-reveal="type"][data-motion-entered="true"]:not([data-motion-engine="waapi"]) {
+/* Entry animations apply only after IntersectionObserver marks entry (stagger capped at 300ms) */
+[data-reveal="type"][data-motion-entered="true"] {
   animation:
     chTypeEnter
     var(--dur-type-reveal)
     var(--ease-immersive)
-    min(calc(var(--stagger-index, 0) * var(--duration-stagger, 85ms)), 360ms)
+    min(calc(var(--stagger-index, 0) * var(--duration-stagger, 100ms)), 300ms)
     both;
 }
 
-[data-reveal="image"][data-motion-entered="true"]:not([data-motion-engine="waapi"]) {
+[data-reveal="image"][data-motion-entered="true"] {
   animation:
     chImageEnter
     var(--dur-image-reveal)
     var(--ease-immersive)
-    min(calc(var(--stagger-index, 0) * var(--duration-stagger, 110ms)), 420ms)
+    min(calc(var(--stagger-index, 0) * var(--duration-stagger, 100ms)), 300ms)
     both;
 }
 

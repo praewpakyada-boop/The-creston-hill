@@ -46,15 +46,15 @@ export default function Lightbox({ image, onClose }) {
       aria-label={image?.caption || (isThai ? "ตัวอย่างภาพขนาดเต็ม" : "Image preview")}
       onClose={onClose}
       onClick={handleBackdropClick}
-      className="estate-dialog text-[#4A3B34]"
+      className="estate-dialog text-porcelain"
       data-testid="lightbox"
     >
       {image && (
-        <div ref={contentRef} className="relative flex flex-col items-center border border-[#D8D0C5] bg-[#F7F2EA] p-4 sm:p-6">
+        <div ref={contentRef} className="relative flex flex-col items-center p-2 sm:p-4">
           <form method="dialog" className="mb-3 self-end">
             <button
               type="submit"
-              className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center border border-[#D8D0C5] bg-[#F7F2EA] text-[#4A3B34] transition-colors duration-[350ms] ease-estate hover:border-[#4A3B34] hover:bg-[#4A3B34] hover:text-[#F7F2EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-porcelain/25 bg-espresso/85 text-porcelain transition-colors duration-[350ms] ease-estate hover:border-champagne hover:text-champagne"
               aria-label={isThai ? "ปิด" : "Close"}
               data-testid="lightbox-close-button"
             >
@@ -67,11 +67,11 @@ export default function Lightbox({ image, onClose }) {
               alt={image.caption || ""}
               loading="lazy"
               decoding="async"
-              className="max-h-[76dvh] w-auto max-w-full border border-[#D8D0C5] bg-[#EFE7DC] object-contain"
+              className="max-h-[78dvh] w-auto max-w-full bg-canvas object-contain"
             />
             {image.caption && (
               <figcaption
-                className={`mt-4 text-center text-[12.5px] text-[#625D58] ${
+                className={`mt-4 text-center text-[12.5px] text-porcelain/85 ${
                   isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"
                 }`}
               >

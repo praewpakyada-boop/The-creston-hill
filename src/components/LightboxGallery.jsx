@@ -117,28 +117,28 @@ export default function LightboxGallery({ images, activeIndex, onChangeIndex, on
       aria-labelledby="lightbox-caption"
       aria-modal="true"
       onClose={onClose}
-      className="estate-dialog estate-dialog-fullscreen text-[#4A3B34]"
+      className="estate-dialog estate-dialog-fullscreen text-parchment"
       data-testid="lightbox-dialog"
     >
       {activeImage && (
         <div
-          className="relative flex h-full w-full flex-col justify-between bg-[#F7F2EA]"
+          className="relative flex h-full w-full flex-col justify-between bg-espresso"
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
         >
           {/* Top editorial bar */}
-          <div className="container-x z-10 flex shrink-0 items-center justify-between gap-4 border-b border-[#D8D0C5] pb-4 pt-[max(1rem,env(safe-area-inset-top))] sm:pb-6 sm:pt-[max(1.5rem,env(safe-area-inset-top))]">
+          <div className="container-x z-10 flex shrink-0 items-center justify-between gap-4 border-b border-parchment/12 pb-4 pt-[max(1rem,env(safe-area-inset-top))] sm:pb-6 sm:pt-[max(1.5rem,env(safe-area-inset-top))]">
             <div className="flex min-w-0 items-center gap-4">
               <span
-                className="font-editorial-sans text-[11px] font-medium tabular-nums tracking-[0.24em] text-[#4A3B34]"
+                className="font-editorial-sans text-[11px] font-medium tabular-nums tracking-[0.24em] text-creston-ivory"
                 data-testid="lightbox-counter"
               >
                 {formatSlideCounter(safeIndex, images.length)}
               </span>
-              <span aria-hidden="true" className="hidden h-3.5 w-px bg-[#D8D0C5] sm:block" />
+              <span aria-hidden="true" className="hidden h-3.5 w-px bg-parchment/20 sm:block" />
               <p
-                className={`hidden truncate font-editorial-sans text-[10.5px] font-medium text-[#625D58] sm:block ${
+                className={`hidden truncate font-editorial-sans text-[10.5px] font-medium text-parchment/70 sm:block ${
                   isThai ? "text-[12px] tracking-normal" : "uppercase tracking-[0.28em]"
                 }`}
               >
@@ -151,7 +151,7 @@ export default function LightboxGallery({ images, activeIndex, onChangeIndex, on
               type="button"
               onClick={onClose}
               aria-label={lb.close}
-              className={`inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center gap-2.5 border border-[#D8D0C5] bg-[#F7F2EA] px-3.5 font-medium text-[#4A3B34] transition-colors duration-200 ease-estate hover:border-[#4A3B34] hover:bg-[#4A3B34] hover:text-[#F7F2EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A3B34] sm:px-4 ${
+              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2.5 border border-parchment/30 bg-espresso/75 px-3.5 font-medium text-parchment transition-colors duration-200 ease-estate hover:border-creston-ivory hover:bg-parchment hover:text-espresso sm:px-4 ${
                 isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.22em]"
               }`}
               data-testid="lightbox-close"
@@ -175,14 +175,14 @@ export default function LightboxGallery({ images, activeIndex, onChangeIndex, on
                 type="button"
                 onClick={goPrev}
                 aria-label={lb.previous}
-                className="absolute left-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center border border-[#D8D0C5] bg-[#F7F2EA] text-[#4A3B34] transition-colors duration-200 ease-estate hover:border-[#4A3B34] hover:bg-[#4A3B34] hover:text-[#F7F2EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A3B34] sm:left-6 sm:h-12 sm:w-12"
+                className="absolute left-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-parchment/25 bg-espresso/75 text-parchment backdrop-blur-sm transition-colors duration-200 ease-estate hover:border-creston-ivory hover:bg-parchment hover:text-espresso sm:left-6 sm:h-12 sm:w-12"
                 data-testid="lightbox-prev"
               >
                 <ChevronLeft className="h-5 w-5" strokeWidth={1.4} aria-hidden="true" />
               </button>
             )}
 
-            <figure className="flex max-h-full max-w-full flex-col items-center justify-center border border-[#D8D0C5] bg-[#EFE7DC] p-2">
+            <figure className="flex max-h-full max-w-full flex-col items-center justify-center">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={activeImage.src}
@@ -204,7 +204,7 @@ export default function LightboxGallery({ images, activeIndex, onChangeIndex, on
                 type="button"
                 onClick={goNext}
                 aria-label={lb.next}
-                className="absolute right-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center border border-[#D8D0C5] bg-[#F7F2EA] text-[#4A3B34] transition-colors duration-200 ease-estate hover:border-[#4A3B34] hover:bg-[#4A3B34] hover:text-[#F7F2EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A3B34] sm:right-6 sm:h-12 sm:w-12"
+                className="absolute right-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-parchment/25 bg-espresso/75 text-parchment backdrop-blur-sm transition-colors duration-200 ease-estate hover:border-creston-ivory hover:bg-parchment hover:text-espresso sm:right-6 sm:h-12 sm:w-12"
                 data-testid="lightbox-next"
               >
                 <ChevronRight className="h-5 w-5" strokeWidth={1.4} aria-hidden="true" />
@@ -213,19 +213,19 @@ export default function LightboxGallery({ images, activeIndex, onChangeIndex, on
           </div>
 
           {/* Bottom caption and thumbnail strip */}
-          <div className="container-x z-10 shrink-0 border-t border-[#D8D0C5] bg-[#EFE7DC]/55 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:py-5">
+          <div className="container-x z-10 shrink-0 border-t border-parchment/12 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:py-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div className="min-w-0">
                 <p
                   id="lightbox-caption"
                   aria-live="polite"
-                  className="font-display text-lg font-light leading-snug text-[#4A3B34] sm:text-xl"
+                  className="font-display text-lg font-light leading-snug text-parchment sm:text-xl"
                   data-testid="lightbox-caption"
                 >
                   {activeImage.cap}
                 </p>
                 <p
-                  className={`mt-1 hidden text-[#625D58] md:block ${
+                  className={`mt-1 hidden text-parchment/55 md:block ${
                     isThai ? "text-[12px] tracking-normal" : "text-[11px] uppercase tracking-[0.2em]"
                   }`}
                 >
@@ -248,10 +248,10 @@ export default function LightboxGallery({ images, activeIndex, onChangeIndex, on
                         onClick={() => onChangeIndex(idx)}
                         aria-label={`${lb.counterLabel} ${idx + 1} ${lb.of} ${images.length}: ${item.cap}`}
                         aria-current={active ? "true" : undefined}
-                        className={`relative h-12 w-16 shrink-0 cursor-pointer overflow-hidden border transition-all duration-200 ease-estate focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4A3B34] ${
+                        className={`relative h-12 w-16 shrink-0 overflow-hidden border transition-all duration-200 ease-estate ${
                           active
-                            ? "border-[#4A3B34] opacity-100 ring-1 ring-[#C4AD8A]"
-                            : "border-[#D8D0C5] opacity-60 hover:border-[#81736A] hover:opacity-95"
+                            ? "border-creston-ivory opacity-100 ring-1 ring-creston-ivory/60"
+                            : "border-parchment/20 opacity-50 hover:border-parchment/55 hover:opacity-85"
                         }`}
                         data-testid={`lightbox-thumb-${idx}`}
                       >

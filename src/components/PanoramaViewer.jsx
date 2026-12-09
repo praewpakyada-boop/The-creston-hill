@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
+import { animate, motion, useMotionValue } from "framer-motion";
 import Img from "@/components/Img";
 import { EASE } from "@/components/motion";
 
 // A wide photograph you can pan through by dragging, with buttons and arrow keys.
 export default function PanoramaViewer({ src, alt, badge, hint, leftLabel, rightLabel }) {
-  const reduce = useReducedMotion();
   const frame = useRef(null);
   const img = useRef(null);
   const [limit, setLimit] = useState(0);
@@ -25,12 +24,7 @@ export default function PanoramaViewer({ src, alt, badge, hint, leftLabel, right
 
   const nudge = (dir) => {
     const step = (frame.current?.offsetWidth || 600) * 0.4;
-    const target = Math.max(-limit, Math.min(0, x.get() - dir * step));
-    if (reduce) {
-      x.set(target);
-      return;
-    }
-    animate(x, target, { duration: 0.9, ease: EASE });
+    animate(x, Math.max(-limit, Math.min(0, x.get() - dir * step)), { duration: 0.9, ease: EASE });
   };
 
   return (

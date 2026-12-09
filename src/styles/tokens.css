@@ -32,7 +32,7 @@
   --hairline-interactive: var(--mushroom);
   --hairline-light: rgba(247, 242, 234, 0.24);
 
-  --focus-ring: #4A3B34;
+  --focus-ring: currentColor;
 
   /* 03 — Typography */
   --font-serif: "Cormorant Garamond", Georgia, serif;
@@ -56,7 +56,7 @@
   --type-input: 1rem;
 
   /* 04 — Layout */
-  --container-max: 1440px;
+  --container-max: 1512px;
   --canvas-reference: 1920px;
 
   --gutter: clamp(20px, 5vw, 96px);
@@ -84,7 +84,7 @@
   --radius-image: 0;
   --radius-field: 0;
   --radius-card: 0;
-  --radius-control-round: 0;
+  --radius-control-round: 50%;
 
   --touch-target: 44px;
 

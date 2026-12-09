@@ -23,5 +23,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "exclude": ["dist", "the-creston-hill-latest", "ci-manual-upload", "latest-version", "The-creston-hill"]
+  "exclude": ["dist", "the-creston-hill-latest", "ci-manual-upload"]
 }

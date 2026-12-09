@@ -1,19 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useHeaderTone } from "@/components/HeaderTone";
 import { PrimaryLogo } from "@/components/Logo";
-import { RollingText } from "@/components/motion";
-import { KINETIC_SPRING } from "@/lib/editorialMotion";
 import MenuOverlay from "@/components/MenuOverlay";
 import { PRIMARY_NAV } from "@/data/nav";
 
-const LEFT_NAV = ["home", "legacy", "masterplan"].map(key => PRIMARY_NAV.find(item => item.key === key)).filter(Boolean);
-const RIGHT_NAV = ["collections", "lifestyles", "location"].map(key => PRIMARY_NAV.find(item => item.key === key)).filter(Boolean);
+const LEFT_NAV = ["home", "legacy", "masterplan", "collections"].map(key => PRIMARY_NAV.find(item => item.key === key)).filter(Boolean);
+const RIGHT_NAV = ["lifestyles", "location", "journal", "enquiry"].map(key => PRIMARY_NAV.find(item => item.key === key)).filter(Boolean);
 
-// Canonical warm ivory & dark walnut foreground tokens
-const INK_LIGHT_HEX = "#F5F1E9"; // Warm Ivory
+// Canonical Nine Architectural Neutrals foreground tokens
+const INK_LIGHT_HEX = "#F7F2EA"; // Pearl Ivory
 const INK_DARK_HEX = "#4A3B34"; // Dark Walnut
 
 function channelToLinear(c) {
@@ -224,7 +221,6 @@ export default function Header() {
   const { lang, t, to, alternate } = useLanguage();
   const { overlay } = useHeaderTone();
   const { pathname } = useLocation();
-  const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
 
   const initialTone = overlay === "light" ? "light" : "dark";
@@ -315,14 +311,9 @@ export default function Header() {
     [overlay],
   );
 
-  // Enforce canonical Dark Walnut top scrim & crisp Pearl Ivory ink across all light-overlay full-bleed heroes
-  const isStableLightHero = overlay === "light";
-
   const evaluateAdaptiveTones = useCallback(() => {
     if (typeof window === "undefined" || typeof document === "undefined") return;
-    // Keep navigation completely stable in warm ivory over video heroes with dedicated legibility scrims
-    if (isStableLightHero) return;
-    // Scroll-away header sits at y = 0..85px; skip re-probing when scrolled out of view or tab is hidden.
+    // Scroll-away header sits at y = 0..76px; skip re-probing when scrolled out of view or tab is hidden.
     if (document.hidden || window.scrollY > 120) return;
     const cur = decisionsRef.current;
     let changed = false;
@@ -344,22 +335,10 @@ export default function Header() {
       }
     }
 
-    // Keep the centered brand emblem unified with the surrounding navigation tone
-    // on transparent hero overlays so it never flips into an isolated dark island
-    // over sunlit stone/sky highlights while adjacent nav items stay light.
-    if (next.brand && overlay) {
-      const navKeys = [...LEFT_NAV.map((i) => i.key), ...RIGHT_NAV.map((i) => i.key)];
-      const lightNavCount = navKeys.filter((k) => next[k]?.tone === "light").length;
-      if (lightNavCount >= Math.ceil(navKeys.length * 0.6) && next.brand.tone !== "light") {
-        next.brand = { ...next.brand, tone: "light" };
-        changed = true;
-      }
-    }
-
     if (changed) {
       setDecisions(next);
     }
-  }, [probeElementLuminance, initialTone, isStableLightHero]);
+  }, [probeElementLuminance, initialTone]);
 
   useEffect(() => {
     setOpen(false);
@@ -404,24 +383,18 @@ export default function Header() {
   }, [evaluateAdaptiveTones]);
 
   const isThai = lang === "th";
-  const toneOf = (key) => (isStableLightHero ? "light" : decisions[key]?.tone || initialTone);
+  const toneOf = (key) => decisions[key]?.tone || initialTone;
   const contrastOf = (key) => decisions[key]?.contrast ?? 0;
   const inkFor = (key) => (toneOf(key) === "light" ? INK_LIGHT_HEX : INK_DARK_HEX);
 
-  const isLightHeader = toneOf("brand") === "light";
-
-  // Canonical CI v0.96 hero top scrim over full-bleed heroes; clean Pearl Ivory over light content routes
+  // 100% Transparent Header across ALL states — zero background, zero scrim, zero gradient, zero blur, zero shadow.
   const headerStyle = {
-    backgroundColor: isStableLightHero ? "transparent" : "transparent",
-    backgroundImage: isStableLightHero
-      ? "linear-gradient(180deg, rgba(74, 59, 52, 0.86) 0%, rgba(74, 59, 52, 0.80) 78%, rgba(74, 59, 52, 0) 100%)"
-      : "none",
+    backgroundColor: "transparent",
+    backgroundImage: "none",
     backdropFilter: "none",
     WebkitBackdropFilter: "none",
     boxShadow: "none",
-    borderBottom: isLightHeader
-      ? "1px solid rgba(247, 242, 234, 0.22)"
-      : "1px solid rgba(74, 59, 52, 0.14)",
+    borderBottom: "none",
     color: inkFor("brand"),
   };
 
@@ -429,15 +402,8 @@ export default function Header() {
   const linkLangClass = isThai ? "creston-header-link--th" : "creston-header-link--en";
   const menuLabel = isThai ? "เมนู" : "MENU";
 
-  const activeUnderline = reduce ? (
+  const activeUnderline = (
     <span
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 -bottom-[4px] h-px bg-current"
-    />
-  ) : (
-    <motion.span
-      layoutId="creston-nav-active-bar"
-      transition={KINETIC_SPRING}
       aria-hidden="true"
       className="pointer-events-none absolute inset-x-0 -bottom-[4px] h-px bg-current"
     />
@@ -445,12 +411,12 @@ export default function Header() {
 
   const renderDesktopNavItem = (item) =>
     item.key === "collections" ? (
-      <div key={item.key} className="group/collections relative flex items-end">
+      <div key={item.key} className="group relative flex items-end">
         <NavLink
           ref={registerItem(item.key)}
           to={to(item.path)}
           style={{ color: inkFor(item.key) }}
-          className={`group creston-header-link creston-header-focus inline-flex flex-row items-center gap-1 whitespace-nowrap transition-colors duration-200 ${linkLangClass}`}
+          className={`creston-header-link creston-header-focus inline-flex flex-row items-center gap-1 whitespace-nowrap transition-colors duration-200 ${linkLangClass}`}
           data-testid={`header-${item.key}-link`}
           data-fg-tone={toneOf(item.key)}
           data-fg-contrast={contrastOf(item.key)}
@@ -458,7 +424,7 @@ export default function Header() {
           {({ isActive }) => (
             <>
               <span className="inline-flex items-center gap-1 whitespace-nowrap">
-                <RollingText>{t.nav[item.key]}</RollingText>
+                <span>{t.nav[item.key]}</span>
                 <svg
                   width="8"
                   height="5"
@@ -467,7 +433,7 @@ export default function Header() {
                   stroke="currentColor"
                   strokeWidth="1.25"
                   aria-hidden="true"
-                  className="shrink-0 opacity-75 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/collections:rotate-180"
+                  className="shrink-0 opacity-75 transition-transform duration-200 group-hover:rotate-180"
                 >
                   <path d="M1 1.25L4.5 4.75L8 1.25" />
                 </svg>
@@ -476,27 +442,22 @@ export default function Header() {
             </>
           )}
         </NavLink>
-        <div className="pointer-events-none invisible absolute left-0 top-full z-40 translate-y-2 pt-3 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within/collections:pointer-events-auto group-focus-within/collections:visible group-focus-within/collections:translate-y-0 group-focus-within/collections:opacity-100 group-hover/collections:pointer-events-auto group-hover/collections:visible group-hover/collections:translate-y-0 group-hover/collections:opacity-100">
-          <ul className="min-w-[196px] border border-[#D8D0C5] bg-[#F7F2EA]/95 py-2 text-left text-[#4A3B34] backdrop-blur-md">
+        <div className="pointer-events-none invisible absolute left-0 top-full z-40 pt-3 opacity-0 transition-all duration-200 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
+          <ul className="min-w-[190px] border border-[#D8D0C5] bg-[#F7F2EA] py-2 text-left text-[#4A3B34] shadow-[0_16px_36px_-16px_rgba(74,59,52,0.22)]">
             {[
               { path: "/collections/creston-i", label: "Creston I" },
               { path: "/collections/creston-ii", label: "Creston II" },
               { path: "/collections/creston-iii", label: "Creston III" },
               { path: "/collections/creston-iv", label: "Creston IV" },
-            ].map((sub, idx) => (
+            ].map((sub) => (
               <li key={sub.path}>
                 <Link
                   to={to(sub.path)}
-                  className={`group/sub flex items-center justify-between px-5 py-2.5 font-editorial-sans text-[#4A3B34] transition-colors duration-200 hover:bg-[#EFE7DC] ${
+                  className={`block px-5 py-2.5 font-editorial-sans text-[#4A3B34] transition-colors duration-150 hover:bg-[#EFE7DC] ${
                     isThai ? "text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.16em]"
                   }`}
                 >
-                  <span className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/sub:translate-x-1">
-                    {sub.label}
-                  </span>
-                  <span aria-hidden="true" className="font-display text-[11px] tracking-[0.14em] text-[#A49386] transition-colors group-hover/sub:text-[#4A3B34]">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
+                  {sub.label}
                 </Link>
               </li>
             ))}
@@ -510,24 +471,22 @@ export default function Header() {
         to={to(item.path)}
         end={item.path === "/"}
         style={{ color: inkFor(item.key) }}
-        className={`group creston-header-link creston-header-focus transition-colors duration-200 ${linkLangClass}`}
+        className={`creston-header-link creston-header-focus transition-colors duration-200 ${linkLangClass}`}
         data-testid={`header-${item.key}-link`}
         data-fg-tone={toneOf(item.key)}
         data-fg-contrast={contrastOf(item.key)}
       >
         {({ isActive }) => (
           <>
-            <RollingText>
-              {item.key === "legacy" && !isThai
-                ? t.nav.legacy || "PHILOSOPHY"
-                : item.key === "lifestyles" && !isThai
-                  ? "LIFESTYLE & GALLERY"
-                  : item.key === "enquiry"
-                    ? isThai
-                      ? "สอบถามข้อมูล"
-                      : "ENQUIRY"
-                    : t.nav[item.key]}
-            </RollingText>
+            <span>
+              {item.key === "lifestyles" && !isThai
+                ? "Lifestyle & Gallery"
+                : item.key === "enquiry"
+                  ? isThai
+                    ? "สอบถามข้อมูล"
+                    : "ENQUIRY"
+                  : t.nav[item.key]}
+            </span>
             {item.key === "enquiry" && !isActive && (
               <span
                 aria-hidden="true"
@@ -547,42 +506,22 @@ export default function Header() {
         className="creston-header"
         style={headerStyle}
         data-testid="site-header"
-        data-header-mode={isStableLightHero ? "transparent-stable-ivory" : "transparent-per-element"}
+        data-header-mode="transparent-per-element"
         data-header-behavior="transparent-scroll-away"
         data-header-fg={toneOf("brand")}
       >
         <div className="creston-header-inner">
-          {/* Column 1: Left Primary Nav (3 items) | Mobile Menu Button (Left) */}
-          <div className="flex w-full min-w-0 items-end justify-end max-[1099px]:w-auto max-[1099px]:items-center max-[1099px]:justify-start">
+          {/* Column 1: Left Primary Nav (4 items) */}
+          <div className="flex w-full min-w-0 items-end justify-end max-[1099px]:hidden">
             <nav
               aria-label="Primary"
               className={`creston-header-nav creston-header-nav--left ${navLangClass}`}
             >
               {LEFT_NAV.map(renderDesktopNavItem)}
             </nav>
-
-            <button
-              ref={menuButton}
-              type="button"
-              onClick={() => setOpen(true)}
-              aria-label={menuLabel}
-              aria-expanded={open}
-              aria-controls="site-menu"
-              style={{ color: inkFor("menu") }}
-              className="creston-header-mobile-only creston-header-focus h-[44px] w-[44px] items-center justify-start transition-colors duration-300 hover:opacity-80"
-              data-testid="header-menu-button"
-              data-fg-tone={toneOf("menu")}
-              data-fg-contrast={contrastOf("menu")}
-            >
-              <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-                <line x1="1" y1="2" x2="21" y2="2" />
-                <line x1="1" y1="8" x2="21" y2="8" />
-                <line x1="1" y1="14" x2="21" y2="14" />
-              </svg>
-            </button>
           </div>
 
-          {/* Column 2: Centered Primary Stacked Logo */}
+          {/* Column 2: Centered Primary Stacked Logo — Independent Positive / Reverse Selection */}
           <Link
             ref={registerItem("brand")}
             to={to("/")}
@@ -599,7 +538,7 @@ export default function Header() {
             />
           </Link>
 
-          {/* Column 3: Right Secondary Nav (3 items) + Desktop/Mobile EN / TH */}
+          {/* Column 3: Right Secondary Nav (3 items) | Mobile Hamburger */}
           <div className="flex w-full min-w-0 items-end justify-start max-[1099px]:w-auto max-[1099px]:items-center max-[1099px]:justify-end">
             <nav
               aria-label="Secondary"
@@ -608,25 +547,45 @@ export default function Header() {
               {RIGHT_NAV.map(renderDesktopNavItem)}
             </nav>
 
-            <Link
-              ref={registerItem("lang")}
-              to={alternate}
-              preventScrollReset
-              hrefLang={lang === "th" ? "en" : "th"}
-              style={{ color: inkFor("lang") }}
-              className="creston-header-lang creston-header-focus transition-colors duration-150 hover:opacity-85"
-              data-testid="header-language-link"
-              data-fg-tone={toneOf("lang")}
-              data-fg-contrast={contrastOf("lang")}
+            <button
+              ref={menuButton}
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label={menuLabel}
+              aria-expanded={open}
+              aria-controls="site-menu"
+              style={{ color: inkFor("menu") }}
+              className="creston-header-mobile-only creston-header-focus h-[44px] w-[44px] items-center justify-end transition-colors duration-300 hover:opacity-80"
+              data-testid="header-menu-button"
+              data-fg-tone={toneOf("menu")}
+              data-fg-contrast={contrastOf("menu")}
             >
-              <span className={lang === "en" ? "font-medium opacity-100" : "font-normal opacity-75"}>EN</span>
-              <span aria-hidden="true" className="font-normal opacity-60">/</span>
-              <span className={lang === "th" ? "font-medium opacity-100" : "font-normal opacity-75"}>TH</span>
-              <span className="sr-only">
-                {lang === "th" ? " — Switch to English" : " — เปลี่ยนเป็นภาษาไทย"}
-              </span>
-            </Link>
+              <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
+                <line x1="1" y1="2" x2="21" y2="2" />
+                <line x1="1" y1="8" x2="21" y2="8" />
+                <line x1="1" y1="14" x2="21" y2="14" />
+              </svg>
+            </button>
           </div>
+
+          {/* Far Right: EN / TH — Full Foreground Opacity */}
+          <Link
+            ref={registerItem("lang")}
+            to={alternate}
+            hrefLang={lang === "th" ? "en" : "th"}
+            style={{ color: inkFor("lang") }}
+            className="creston-header-lang creston-header-focus transition-colors duration-150 hover:opacity-85"
+            data-testid="header-language-link"
+            data-fg-tone={toneOf("lang")}
+            data-fg-contrast={contrastOf("lang")}
+          >
+            <span className={lang === "en" ? "font-medium opacity-100" : "font-normal opacity-100"}>EN</span>
+            <span aria-hidden="true" className="font-normal opacity-100">/</span>
+            <span className={lang === "th" ? "font-medium opacity-100" : "font-normal opacity-100"}>TH</span>
+            <span className="sr-only">
+              {lang === "th" ? " — Switch to English" : " — เปลี่ยนเป็นภาษาไทย"}
+            </span>
+          </Link>
         </div>
       </header>
 

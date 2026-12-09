@@ -1,15 +1,13 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
 import ChapterRail from "@/components/ChapterRail";
-import { ImageReveal, Reveal, ScrollFade, SectionReveal } from "@/components/motion";
+import { ImageReveal, Reveal } from "@/components/motion";
 import { DescriptorStrip, FullBleedPhotoHero } from "@/components/restored/RestoredPrimitives";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
-import { KINETIC_SPRING } from "@/lib/editorialMotion";
 import { JOURNAL_SLOT_MAP } from "@/data/mediaSlots";
 import {
   JOURNAL_CATEGORIES,
@@ -18,12 +16,11 @@ import {
 } from "@/data/journal";
 
 const JOURNAL_INDEX_HERO = "/assets/journal-hero-master.jpg";
-const JOURNAL_INDEX_VIDEO = "/media/valley-starry-night.mp4";
+const JOURNAL_INDEX_VIDEO = "/media/journal-hero-timelapse.mp4?v=3";
 
 export default function Journal() {
   const { lang, t, to } = useLanguage();
   const { resolveSlot } = useMedia();
-  const reduce = useReducedMotion();
   const isThai = lang === "th";
   const j = t.journal;
   const [category, setCategory] = useState("all");
@@ -88,7 +85,7 @@ export default function Journal() {
       <DescriptorStrip />
 
       {/* Article Index — Editorial Monograph Folio Motif */}
-      <SectionReveal
+      <section
         id="journal-index"
         className="relative overflow-hidden bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28"
         data-testid="journal-index"
@@ -110,7 +107,7 @@ export default function Journal() {
 
         <div className="container-x relative">
           {/* Category Filter */}
-          <ScrollFade
+          <div
             role="tablist"
             aria-label={j.filterLabel}
             className="flex flex-wrap items-center gap-x-7 gap-y-3 border-b border-[#D8D0C5] pb-4"
@@ -131,29 +128,21 @@ export default function Journal() {
                   } ${active ? "font-medium text-[#4A3B34]" : "font-normal text-[#625D58] hover:text-[#4A3B34]"}`}
                 >
                   <span>{j.categories[cat]}</span>
-                  {active &&
-                    (reduce ? (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 -bottom-[17px] h-[1.5px] bg-[#4A3B34]"
-                      />
-                    ) : (
-                      <motion.span
-                        layoutId="journal-filter-underline"
-                        transition={KINETIC_SPRING}
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 -bottom-[17px] h-[1.5px] bg-[#4A3B34]"
-                      />
-                    ))}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 -bottom-[17px] h-px bg-[#4A3B34]"
+                    />
+                  )}
                 </button>
               );
             })}
-          </ScrollFade>
+          </div>
 
           {/* Featured Lead Article — Double-Framed Sculpted Monograph Spread */}
           {featured && (
             <Reveal className="mt-12 md:mt-16" data-testid="journal-featured">
-              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2.5 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#C4AD8A]">
+              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2.5 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#C4AD8A]">
                 <Link
                   to={to(`/journal/${featured.slug}`)}
                   className="group grid items-center gap-8 border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-5 text-left sm:p-8 lg:grid-cols-12 lg:gap-12"
@@ -216,7 +205,7 @@ export default function Journal() {
                 <Reveal key={article.slug} delay={(idx % 2) * 0.06} className="text-left">
                   <Link
                     to={to(`/journal/${article.slug}`)}
-                    className="group flex h-full flex-col border border-[#D8D0C5] bg-gradient-to-b from-[#FAF6EF] to-[#F3ECE2] p-5 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] sm:p-6"
+                    className="group flex h-full flex-col border border-[#D8D0C5] bg-gradient-to-b from-[#FAF6EF] to-[#F3ECE2] p-5 shadow-[0_22px_56px_-36px_rgba(74,59,52,0.22)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_30px_70px_-34px_rgba(74,59,52,0.28)] sm:p-6"
                     data-testid={`journal-card-${article.slug}`}
                   >
                     {(() => {
@@ -268,7 +257,7 @@ export default function Journal() {
             </div>
           )}
         </div>
-      </SectionReveal>
+      </section>
     </div>
   );
 }

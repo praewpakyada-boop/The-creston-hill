@@ -3,6 +3,7 @@ import express from 'express';
 import os from 'node:os';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import enquiryHandler from './api/enquiries';
 import {
   buildSiteGateCookieHeader,
@@ -183,7 +184,6 @@ async function startServer() {
     }
 
     try {
-      const { GoogleGenAI, ThinkingLevel } = await import('@google/genai');
       const ai = new GoogleGenAI({
         apiKey,
         httpOptions: {
@@ -394,19 +394,13 @@ async function startServer() {
     });
   });
 
-  let viteServer: { middlewares: express.RequestHandler; close: () => Promise<void> } | null = null;
-  let viteInitPromise: Promise<{ middlewares: express.RequestHandler; close: () => Promise<void> }> | null = null;
-
   if (IS_PROD) {
     const distDir = path.resolve(__dirname, 'dist');
     const publicDir = path.resolve(__dirname, 'public');
 
-    // Content-hashed JS/CSS chunks and fingerprinted /_opt/*.webp variants are immutable; unhashed media & HTML revalidate.
+    // Only Vite content-hashed JS/CSS chunks are immutable; unhashed media & HTML must revalidate immediately.
     const setAssetCacheHeaders = (res: express.Response, filePath: string) => {
-      if (
-        /-[A-Za-z0-9_-]{8}\.(js|css)$/.test(filePath) ||
-        /-[0-9]+w-[a-f0-9]{8}\.webp$/.test(filePath)
-      ) {
+      if (/-[A-Za-z0-9_-]{8}\.(js|css)$/.test(filePath)) {
         res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
       } else {
         res.setHeader('Cache-Control', 'no-cache, must-revalidate');
@@ -436,59 +430,20 @@ async function startServer() {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   } else {
-    // Warm Vite in the background so port 3000 binds immediately without blocking on watchers.
-    viteInitPromise = import('vite')
-      .then(({ createServer: createViteServer }) =>
-        createViteServer({
-          plugins: [
-            {
-              name: 'disable-vite-client-hmr-ws',
-              enforce: 'post',
-              transform(code, id) {
-                if (
-                  id.endsWith('/vite/dist/client/client.mjs') ||
-                  id.endsWith('\\vite\\dist\\client\\client.mjs') ||
-                  id === '/@vite/client'
-                ) {
-                  return code.replace(
-                    'transport.connect(createHMRHandler(handleMessage));',
-                    '/* HMR WebSocket connection disabled (server.hmr = false) */',
-                  );
-                }
-              },
-            },
-          ],
-          server: {
-            middlewareMode: true,
-            allowedHosts: true,
-            hmr: false,
-            ws: false,
-            watch: null,
-          },
-          appType: 'spa',
-        }),
-      )
-      .then((server) => {
-        viteServer = server;
-        return server;
-      });
-
-    viteInitPromise.catch((err) => {
-      console.error('Failed to initialise Vite dev middleware:', err);
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: {
+        middlewareMode: true,
+        allowedHosts: true,
+        hmr: false,
+        watch: process.env.DISABLE_HMR === 'true' ? null : undefined,
+      },
+      appType: 'spa',
     });
-
-    app.use((req, res, next) => {
-      if (viteServer) {
-        viteServer.middlewares(req, res, next);
-        return;
-      }
-      viteInitPromise!
-        .then((server) => server.middlewares(req, res, next))
-        .catch(next);
-    });
+    app.use(vite.middlewares);
   }
 
-  const httpServer = app.listen(PORT, '0.0.0.0', () => {
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`THE CRESTON HILL server listening on http://localhost:${PORT}`);
     const nets = os.networkInterfaces();
     for (const addrs of Object.values(nets)) {
@@ -503,33 +458,6 @@ async function startServer() {
       console.log(`  iPhone Bonjour:   http://${host}.local:${PORT}`);
     }
   });
-
-  let shuttingDown = false;
-  const shutdown = (signal: NodeJS.Signals) => {
-    if (shuttingDown) return;
-    shuttingDown = true;
-    console.log(`Received ${signal}; shutting down THE CRESTON HILL server...`);
-
-    const forceExitTimer = setTimeout(() => {
-      process.exit(1);
-    }, 5000);
-    forceExitTimer.unref();
-
-    const closeVite = () =>
-      (viteServer ? viteServer.close() : Promise.resolve()).catch((err) => {
-        console.error('Error closing Vite server:', err);
-      });
-
-    httpServer.close(() => {
-      void closeVite().finally(() => {
-        clearTimeout(forceExitTimer);
-        process.exit(0);
-      });
-    });
-  };
-
-  process.once('SIGINT', shutdown);
-  process.once('SIGTERM', shutdown);
 }
 
 startServer().catch((err) => {

@@ -100,7 +100,7 @@ export const JOURNAL_ARTICLES = [
   {
     slug: "days-set-by-the-valleys-light",
     title_en: "Days Set by the Valley's Light: The Quiet Luxury of Unhurried Time",
-    title_th: "วันเวลาที่ดำเนินไปตามแสงของหุบเขา: ความหรูหราที่แท้จริงของจังหวะชีวิตอันสงบละเมียดละไม",
+    title_th: "วันเวลาที่ดำเนินไปตามแสงของหุบเขา: ความหรูหราที่แท้จริงของจังหวะชีวิตอันเนิบช้า",
     excerpt_en:
       "Step away from the urgency of Bangkok into a highland rhythm measured by morning mist, sunlit terraces and fireside evenings.",
     excerpt_th:
