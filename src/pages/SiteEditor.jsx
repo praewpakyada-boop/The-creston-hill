@@ -42,6 +42,8 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { CONTENT } from "@/content";
+import lockedTextKeys from "@/data/lockedTextKeys.json";
+const LOCKED_TEXT_KEYS = new Set(lockedTextKeys);
 import WorkbookImportPanel from "@/components/editor/WorkbookImportPanel";
 import { PrimaryLogo } from "@/components/Logo";
 import AdobeInspectorPanel from "@/components/editor/AdobeInspectorPanel";
@@ -1979,6 +1981,9 @@ export default function SiteEditor() {
                           {isLong ? (
                             <textarea
                               rows={3}
+                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
+                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
+                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentEn}
                               onChange={(e) =>
                                 setTextOverride("en", row.path, e.target.value, row.defaultEn)
@@ -1988,6 +1993,9 @@ export default function SiteEditor() {
                           ) : (
                             <input
                               type="text"
+                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
+                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
+                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentEn}
                               onChange={(e) =>
                                 setTextOverride("en", row.path, e.target.value, row.defaultEn)
@@ -2003,6 +2011,9 @@ export default function SiteEditor() {
                           {isLong ? (
                             <textarea
                               rows={3}
+                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
+                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
+                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentTh}
                               onChange={(e) =>
                                 setTextOverride("th", row.path, e.target.value, row.defaultTh)
@@ -2012,6 +2023,9 @@ export default function SiteEditor() {
                           ) : (
                             <input
                               type="text"
+                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
+                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
+                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentTh}
                               onChange={(e) =>
                                 setTextOverride("th", row.path, e.target.value, row.defaultTh)
@@ -2456,6 +2470,9 @@ export default function SiteEditor() {
                           <td className="p-1.5">
                             <textarea
                               rows={2}
+                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
+                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
+                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentEn}
                               onChange={(e) =>
                                 setTextOverride("en", row.path, e.target.value, row.defaultEn)
@@ -2466,6 +2483,9 @@ export default function SiteEditor() {
                           <td className="p-1.5">
                             <textarea
                               rows={2}
+                              readOnly={LOCKED_TEXT_KEYS.has(row.path)}
+                              aria-readonly={LOCKED_TEXT_KEYS.has(row.path)}
+                              title={LOCKED_TEXT_KEYS.has(row.path) ? "Locked editorial content" : undefined}
                               value={row.currentTh}
                               onChange={(e) =>
                                 setTextOverride("th", row.path, e.target.value, row.defaultTh)
