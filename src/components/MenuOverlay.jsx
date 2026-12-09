@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { PrimaryLogo } from "@/components/Logo";
 import { EASE } from "@/components/motion";
-import { PRIMARY_NAV } from "@/data/nav";
+import { MOBILE_NAV } from "@/data/nav";
 import { isJournalLive } from "@/data/journal";
 import { lockScroll } from "@/lib/scroll";
 
@@ -81,7 +81,7 @@ export default function MenuOverlay({ open, onClose }) {
           <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-6 py-12 sm:px-9 lg:px-12">
             <nav aria-label={t.nav.index}>
               <ul className="space-y-5">
-                {PRIMARY_NAV.filter((item) => item.key !== "journal" || isJournalLive()).map((item) => (
+                {MOBILE_NAV.filter((item) => item.key !== "journal" || isJournalLive()).map((item) => (
                   <li key={item.key}>
                     <NavLink
                       to={to(item.path)}

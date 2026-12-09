@@ -77,6 +77,7 @@ function signPayload(b64Payload: string, secret: string): string {
 
 export function createSessionToken(user: MediaAdminUser): string {
   const cfg = getAuthConfig();
+  if (!cfg.configured) throw new Error("Server authentication is not configured.");
   const now = Math.floor(Date.now() / 1000);
   const payload: SessionPayload = {
     sub: user.email,

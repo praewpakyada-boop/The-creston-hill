@@ -14,7 +14,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import PageLoader from "@/components/PageLoader";
-import Preloader from "@/components/Preloader";
 import RouteTransitionLoader from "@/components/RouteTransitionLoader";
 import SiteEditorBridge from "@/components/SiteEditorBridge";
 import SitePasswordGate from "@/components/SitePasswordGate";
@@ -154,7 +153,6 @@ function App() {
         <CookieConsentProvider>
           <MediaProvider>
             <BrowserRouter>
-              <Preloader />
               <ScrollToTop />
               <div className="min-h-dvh w-full overflow-x-clip bg-canvas font-body text-walnut">
                 <Routes>
