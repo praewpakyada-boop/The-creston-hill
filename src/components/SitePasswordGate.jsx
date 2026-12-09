@@ -46,7 +46,7 @@ const COPY = {
 };
 
 export default function SitePasswordGate({ children }) {
-  const [status, setStatus] = useState({ checked: false, enabled: false, unlocked: true });
+  const [status, setStatus] = useState({ checked: false, enabled: false, unlocked: false, failed: false });
   const [lang, setLang] = useState(() =>
     typeof window !== "undefined" && window.location.pathname.startsWith("/th") ? "th" : "en",
   );
@@ -69,7 +69,7 @@ export default function SitePasswordGate({ children }) {
         cache: "no-store",
       });
       if (!res.ok) {
-        setStatus({ checked: true, enabled: false, unlocked: true });
+        setStatus({ checked: true, enabled: true, unlocked: false, failed: true });
         return;
       }
       const data = await res.json();
@@ -77,9 +77,10 @@ export default function SitePasswordGate({ children }) {
         checked: true,
         enabled: Boolean(data?.enabled),
         unlocked: Boolean(data?.unlocked),
+        failed: false,
       });
     } catch {
-      setStatus({ checked: true, enabled: false, unlocked: true });
+      setStatus({ checked: true, enabled: true, unlocked: false, failed: true });
     }
   }, []);
 
@@ -152,6 +153,30 @@ export default function SitePasswordGate({ children }) {
         data-testid="site-gate-loading"
       >
         <PrimaryLogo className="h-16 w-auto opacity-75" />
+      </div>
+    );
+  }
+
+  if (status.failed) {
+    return (
+      <div
+        className="relative flex min-h-dvh flex-col items-center justify-center bg-espresso px-6 text-parchment"
+        data-testid="site-gate-unavailable"
+      >
+        <div className="w-full max-w-md border border-[#D8D0C5] bg-[#F7F2EA] px-7 py-10 text-center text-[#4A3B34]">
+          <PrimaryLogo className="mx-auto h-16 w-auto" />
+          <p className="mt-6 text-[14.5px] leading-relaxed text-walnut-soft">{c.networkError}</p>
+          <button
+            type="button"
+            onClick={() => {
+              setStatus({ checked: false, enabled: false, unlocked: false, failed: false });
+              fetchStatus();
+            }}
+            className="btn-solid mt-6 w-full justify-center"
+          >
+            {lang === "th" ? "ลองใหม่อีกครั้ง" : "Retry"}
+          </button>
+        </div>
       </div>
     );
   }

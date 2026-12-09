@@ -7,7 +7,7 @@ import { EXPERIENCE_3D, isActiveExperience } from './experiences.js';
 import { IMG, RESIDENCES } from './estate.js';
 import SIZES from './assetSizes.json' with { type: 'json' };
 
-test('approved identity gates stay open while unverified enquiry and 3D remain gated', () => {
+test('core publication gates keep production release, unverified enquiry backend, and unverified 3D gated', () => {
   assert.equal(PUBLICATION_GATES.canonicalLogoSvgApproved, true);
   assert.equal(PUBLICATION_GATES.cadastralGeometryApproved, true);
   assert.equal(PUBLICATION_GATES.developerLegalNameApproved, true);

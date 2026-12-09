@@ -22,23 +22,40 @@ import {
   type SearchLang,
 } from './src/lib/estateSearch';
 
+import crypto from 'node:crypto';
+import editorHandler from './api/editor';
 import mediaAuthHandler from './api/_media/handlers/auth';
 import mediaStateHandler from './api/_media/handlers/state';
 import mediaUploadHandler from './api/_media/handlers/upload';
 import mediaUploadTokenHandler from './api/_media/handlers/upload-token';
 import mediaUploadCompleteHandler from './api/_media/handlers/upload-complete';
 import mediaAssetHandler from './api/_media/handlers/asset';
+import { requireAdminSession } from './api/_media/lib/auth';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT || 3000);
 const IS_PROD = process.env.NODE_ENV === 'production';
+
+function isAuthorizedAdminRequest(req: express.Request): boolean {
+  if (requireAdminSession(req)) return true;
+  const expectedPin = (process.env.SITE_EDITOR_PIN || '').trim();
+  const providedPin = req.headers['x-editor-pin'];
+  if (expectedPin.length < 24 || typeof providedPin !== 'string' || providedPin.length > 512) {
+    return false;
+  }
+  const hash = (value: string) => crypto.createHash('sha256').update(value).digest();
+  return crypto.timingSafeEqual(hash(expectedPin), hash(providedPin));
+}
+
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
 
   const startedAt = new Date().toISOString();
+
+  app.all('/api/editor', (req, res) => editorHandler(req, res));
 
   app.use('/api/media', express.json({ limit: '6mb' }));
   app.all('/api/media/auth', (req, res) => mediaAuthHandler(req, res));
@@ -194,7 +211,7 @@ async function startServer() {
       });
 
       const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
+        model: 'gemini-2.5-flash',
         contents: buildEstateContextPrompt(query, estateMatches, lang),
         config: {
           tools: [{ googleSearch: {} }],
@@ -231,7 +248,7 @@ async function startServer() {
       if (isQuota) {
         friendlyError =
           lang === 'th'
-            ? 'โควต้าการใช้งาน Google Search บนคีย์ API ปัจจุบันเต็มชั่วคราว ท่านสามารถเลือกคีย์ API แบบมีโควต้าสูงขึ้นใน Settings > Secrets โดยผลลัพธ์จากเอกสารโครงการด้านซ้ายยังคงใช้งานได้ตามปกติ'
+            ? 'โควต้าการใช้งาน Google Search บนคีย์ API ปัจจุบันเต็มชั่วคราว คุณสามารถเลือกคีย์ API แบบมีโควต้าสูงขึ้นใน Settings > Secrets โดยผลลัพธ์จากเอกสารโครงการด้านซ้ายยังคงใช้งานได้ตามปกติ'
             : 'Google Search quota has been reached on the current API tier. You can select a billing-enabled API key in Settings > Secrets to increase quota; direct estate documentation results remain available alongside.';
       } else if (isAuth) {
         friendlyError =
@@ -329,6 +346,10 @@ async function startServer() {
   });
 
   app.post('/api/adobe/photoshop/job', async (req, res) => {
+    if (!isAuthorizedAdminRequest(req)) {
+      res.status(401).json({ detail: 'Administrator authentication required.' });
+      return;
+    }
     try {
       const endpoint = typeof req.body?.endpoint === 'string' ? req.body.endpoint.trim() : '';
       const payload = req.body?.payload;
@@ -358,6 +379,10 @@ async function startServer() {
   });
 
   app.get('/api/adobe/photoshop/job-status', async (req, res) => {
+    if (!isAuthorizedAdminRequest(req)) {
+      res.status(401).json({ detail: 'Administrator authentication required.' });
+      return;
+    }
     try {
       const statusUrl = typeof req.query.url === 'string' ? req.query.url.trim() : '';
       if (!statusUrl || !/^https:\/\/(image\.adobe\.io|firefly-api\.adobe\.io)\//.test(statusUrl)) {
