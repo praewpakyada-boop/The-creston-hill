@@ -4,10 +4,11 @@ import { ArrowDown, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
+import Img from "@/components/Img";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
 import { EDITORIAL_EASE } from "@/lib/editorialMotion";
 
-const HERO_POSTER = "/media/hero-valley.jpg?v=6";
+const HERO_POSTER = "/assets/project-aerial.webp";
 const HERO_VIDEO_MP4 = "/media/hero-valley.mp4?v=7";
 const LOOP_CROSSFADE_THRESHOLD_SECONDS = 0.6;
 const FADE_IN_MS = 400;
@@ -27,13 +28,13 @@ function detectShouldUseVideo() {
 
 export default function HomeHero() {
   useOverlayHeader("light");
-  const { lang } = useLanguage();
+  const { lang, t, to } = useLanguage();
   const { resolveSlot } = useMedia();
   const isThai = lang === "th";
 
   const heroMedia = resolveSlot("home.hero.media", lang, {
-    kind: "video",
-    src: HERO_VIDEO_MP4,
+    kind: "image",
+    src: HERO_POSTER,
     poster: HERO_POSTER,
     objectPosition: "50% 42%",
   });
@@ -213,7 +214,7 @@ export default function HomeHero() {
             autoPlay
             muted={muted}
             playsInline
-            preload="auto"
+            preload="metadata"
             poster={heroPosterSrc}
             width={1280}
             height={720}
@@ -244,7 +245,9 @@ export default function HomeHero() {
         )}
 
         {hasHeroMedia && heroPosterSrc && (
-          <img
+          <Img
+            priority
+            sizes="100vw"
             src={heroPosterSrc}
             alt={heroMedia.alt || "The Creston Hill Khao Yai valley"}
             width={1280}
@@ -266,7 +269,10 @@ export default function HomeHero() {
         )}
       </motion.div>
 
+      <div className="monograph-hero-shade" aria-hidden="true" />
       <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
+
+      <a href={to("/enquiry")} className="absolute bottom-56 left-6 z-30 sm:bottom-28 border border-[#F7F2EA] bg-[#4A3B34] px-6 py-3 text-[#F7F2EA]" data-testid="home-enquire-cta">{t.nav.enquire}</a>
 
       {/* Centered Scroll-to-Explore Cue + Bottom-Right Video Controls */}
       <motion.div
@@ -322,7 +328,7 @@ export default function HomeHero() {
                   aria-label={paused ? (isThai ? "เล่นวิดีโอ" : "Play background video") : (isThai ? "หยุดวิดีโอ" : "Pause background video")}
                   aria-pressed={paused}
                   data-testid="hero-video-toggle"
-                  className="inline-flex h-8 items-center gap-1.5 px-2.5 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#F7F2EA] transition-colors duration-200 hover:bg-[#F7F2EA]/15"
+                  className="inline-flex min-h-11 items-center gap-1.5 px-2.5 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#F7F2EA] transition-colors duration-200 hover:bg-[#F7F2EA]/15"
                 >
                   {paused ? <Play className="h-3 w-3" aria-hidden="true" /> : <Pause className="h-3 w-3" aria-hidden="true" />}
                   <span className={isThai ? "font-thai normal-case tracking-normal" : ""}>{paused ? (isThai ? "เล่น" : "PLAY") : isThai ? "หยุด" : "PAUSE"}</span>
@@ -333,7 +339,7 @@ export default function HomeHero() {
                   aria-label={muted ? (isThai ? "เสียง — เปิดเสียงวิดีโอพื้นหลัง" : "Sound — unmute background video") : (isThai ? "ปิดเสียง — ปิดเสียงวิดีโอพื้นหลัง" : "Mute — mute background video")}
                   aria-pressed={!muted}
                   data-testid="hero-video-mute"
-                  className="inline-flex h-8 items-center gap-1.5 px-2.5 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#F7F2EA] transition-colors duration-200 hover:bg-[#F7F2EA]/15"
+                  className="inline-flex min-h-11 items-center gap-1.5 px-2.5 font-editorial-sans text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#F7F2EA] transition-colors duration-200 hover:bg-[#F7F2EA]/15"
                 >
                   {muted ? <VolumeX className="h-3 w-3" aria-hidden="true" /> : <Volume2 className="h-3 w-3" aria-hidden="true" />}
                   <span className={isThai ? "font-thai normal-case tracking-normal" : ""}>{muted ? (isThai ? "เสียง" : "SOUND") : isThai ? "ปิดเสียง" : "MUTE"}</span>

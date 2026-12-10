@@ -1,3 +1,4 @@
+import { edition } from "./edition";
 import account from "./account.json";
 
 const en = {
@@ -75,7 +76,9 @@ const en = {
     "reload": "Reload",
     "sourceNote": "Presented as an estate-wide spatial overview. Specific details are confirmed directly with the estate advisory team."
   },
+
   "home": {
+    edition: edition.en,
     "metaTitle": "The Creston Hill — At Home in Khao Yai",
     "metaDesc": "Land for your own home in Khao Yai, guided by one cohesive American Contemporary architectural language and thoughtful design guidelines.",
     "hero": {

@@ -1,3 +1,4 @@
+import { containsExcludedArchitecture } from "../data/architecturalAssetPolicy.js";
 // Full-Operation Site Editor overrides & Cloud CMS client:
 // - Cloud persistence via Vercel Blob (/api/editor) for ALL visitors across all devices
 // - Direct browser-to-Blob upload (@vercel/blob/client) supporting high-res photos & videos up to 250MB
@@ -462,6 +463,7 @@ export function readMediaOverrides() {
 }
 
 export function writeMediaOverrides(next) {
+  if (containsExcludedArchitecture(next)) throw new Error("ARCH-004 and ARCH-008 are excluded from publication.");
   if (!hasBrowser()) return;
   window.localStorage.setItem(MEDIA_OVERRIDES_KEY, JSON.stringify(next && typeof next === "object" ? next : {}));
   notifyOverridesChanged("media");
@@ -523,6 +525,7 @@ export function readGalleryOverrides() {
 }
 
 export function writeGalleryOverrides(next) {
+  if (containsExcludedArchitecture(next)) throw new Error("ARCH-004 and ARCH-008 are excluded from publication.");
   if (!hasBrowser()) return;
   window.localStorage.setItem(
     GALLERY_OVERRIDES_KEY,

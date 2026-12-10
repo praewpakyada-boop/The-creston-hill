@@ -14,8 +14,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import PageLoader from "@/components/PageLoader";
-import Preloader from "@/components/Preloader";
-import RouteTransitionLoader from "@/components/RouteTransitionLoader";
+
+
+import CrestonCursor from "@/components/CrestonCursor";
 import SiteEditorBridge from "@/components/SiteEditorBridge";
 import SitePasswordGate from "@/components/SitePasswordGate";
 import { Toaster } from "@/components/ui/sonner";
@@ -87,7 +88,6 @@ function LocaleSite({ lang }) {
           {lang === "th" ? "ข้ามไปยังเนื้อหา" : "Skip to content"}
         </a>
         <ScrollProgressBar />
-        <RouteTransitionLoader />
         <Header />
         <main id="main" ref={mainRef} className="min-h-dvh w-full overflow-x-clip">
           <ErrorBoundary resetKey={location.pathname}>
@@ -98,12 +98,13 @@ function LocaleSite({ lang }) {
                 <Route path="home" element={<Moved path="/" />} />
                 <Route path="immersive" element={<Moved path="/" />} />
                 <Route path="estate" element={<Estate />} />
-                <Route path="legacy" element={<Legacy />} />
+                <Route path="philosophy" element={<Legacy />} />
+                <Route path="legacy" element={<Moved path="/philosophy" />} />
                 <Route path="masterplan" element={<LandPlots />} />
                 <Route path="collections" element={<Collections />} />
                 <Route path="collections/land" element={<Moved path="/masterplan" />} />
-                <Route path="collections/architectural-language" element={<Moved path="/legacy#architectural-language" />} />
-                <Route path="architectural-language" element={<Moved path="/legacy#architectural-language" />} />
+                <Route path="collections/architectural-language" element={<Moved path="/philosophy#architectural-language" />} />
+                <Route path="architectural-language" element={<Moved path="/philosophy#architectural-language" />} />
                 <Route path="collections/:key" element={<CollectionDetail />} />
                 <Route path="experiences" element={<Experiences />} />
                 <Route path="lifestyles" element={<Lifestyles />} />
@@ -145,6 +146,7 @@ function App() {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
+
     // Candidate C Motion Standard: Native scroll only (no scroll hijacking).
   }, []);
 
@@ -154,7 +156,7 @@ function App() {
         <CookieConsentProvider>
           <MediaProvider>
             <BrowserRouter>
-              <Preloader />
+              <CrestonCursor />
               <ScrollToTop />
               <div className="min-h-dvh w-full overflow-x-clip bg-canvas font-body text-walnut">
                 <Routes>
