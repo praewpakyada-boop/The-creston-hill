@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 43 45% 97%;
+        --foreground: 24 24% 15%;
+        --card: 0 0% 100%;
+        --card-foreground: 0 0% 10.2%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 10.2%;
+        --primary: 0 0% 10.2%;
+        --primary-foreground: 60 20% 97.6%;
+        --secondary: 60 12% 93.7%;
+        --secondary-foreground: 0 0% 10.2%;
+        --muted: 60 12% 93.7%;
+        --muted-foreground: 0 0% 36.1%;
+        --accent: 60 12% 93.7%;
+        --accent-foreground: 0 0% 10.2%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 60 8% 88%;
+        --input: 60 8% 88%;
+        --ring: 33 34% 40%;
+        --chart-1: 12 76% 61%;
+        --chart-2: 173 58% 39%;
+        --chart-3: 197 37% 24%;
+        --chart-4: 43 74% 66%;
+        --chart-5: 27 87% 67%;
+        --radius: 0.5rem;
+    }
+}
+
+@layer base {
+    * {
+        border-color: hsl(var(--border));
+    }
+    html {
+        scroll-behavior: auto;
+    }
+    html.lenis, html.lenis body {
+        height: auto;
+    }
+    .lenis.lenis-smooth {
+        scroll-behavior: auto !important;
+    }
+    body {
+        @apply bg-porcelain text-walnut;
+        font-family: 'DM Sans', 'Noto Sans Thai', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+    html[data-lang='th'] body {
+        font-family: 'Noto Sans Thai', 'DM Sans', system-ui, sans-serif;
+        line-height: 1.75;
+    }
+    .font-display {
+        font-family: 'Cormorant Garamond', 'Noto Serif Thai', serif;
+    }
+    html[data-lang='th'] .font-display {
+        font-family: 'Noto Serif Thai', 'Cormorant Garamond', serif;
+        letter-spacing: 0 !important;
+        line-height: 1.3;
+    }
+    ::selection {
+        background: #DCCBAE;
+        color: #2F241D;
+    }
+    img {
+        @apply select-none;
+    }
+    :focus-visible {
+        outline: 1px solid #8A6A43;
+        outline-offset: 3px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+        }
+    }
+}
+
+@keyframes loader {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(300%); }
+}
+
+@layer components {
+    .container-x {
+        @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14 xl:px-20;
+    }
+    .eyebrow {
+        @apply text-[10.5px] font-medium uppercase tracking-[0.32em] text-walnut-muted;
+    }
+    html[data-lang='th'] .eyebrow {
+        @apply text-xs tracking-[0.08em];
+    }
+    .display-xl, .display-lg, .display-md {
+        text-wrap: balance;
+    }
+    .display-xl {
+        @apply font-display font-light leading-[0.98] tracking-[-0.01em] text-[44px] sm:text-6xl lg:text-[88px] xl:text-[104px];
+    }
+    .display-lg {
+        @apply font-display font-light leading-[1.04] tracking-[0.005em] text-4xl sm:text-5xl lg:text-[64px];
+    }
+    .display-md {
+        @apply font-display font-light leading-[1.1] text-3xl sm:text-4xl lg:text-[44px];
+    }
+    .lead {
+        @apply text-[15px] leading-[1.75] text-walnut-soft sm:text-base lg:text-[17px];
+    }
+    .btn {
+        @apply inline-flex min-h-[48px] items-center justify-center gap-3 border px-7 text-[11px] font-medium uppercase tracking-[0.24em] transition-colors duration-500 ease-estate;
+    }
+    html[data-lang='th'] .btn {
+        @apply text-[13px] tracking-[0.04em];
+    }
+    .btn-solid {
+        @apply btn border-walnut bg-walnut text-porcelain hover:border-bronze hover:bg-bronze;
+    }
+    .btn-line {
+        @apply btn border-walnut/25 text-walnut hover:border-walnut hover:bg-walnut hover:text-porcelain;
+    }
+    .btn-light {
+        @apply btn border-porcelain/50 text-porcelain hover:bg-porcelain hover:text-walnut;
+    }
+    .link-line {
+        @apply relative inline-flex items-center gap-3 pb-1.5 text-[11px] font-medium uppercase tracking-[0.24em] text-walnut after:absolute after:bottom-0 after:left-0 after:h-px after:w-full;
+    }
+    html[data-lang='th'] .link-line {
+        @apply text-[13px] tracking-[0.04em];
+    }
+    .rule {
+        @apply h-px w-full bg-walnut/12;
+    }
+    .caption {
+        @apply text-[11px] uppercase tracking-[0.2em] text-walnut-muted;
+    }
+    html[data-lang='th'] .caption {
+        @apply text-xs tracking-[0.04em];
+    }
+    .overline { @apply eyebrow; }
+    .btn-primary { @apply btn-solid; }
+    .btn-outline { @apply btn-line; }
+    .link-underline { @apply link-line; }
+    .hairline { @apply border-t border-walnut/10; }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit;
+        margin-right: inherit;
+        margin-top: inherit;
+        margin-bottom: inherit;
+        padding-left: inherit;
+        padding-right: inherit;
+        padding-top: inherit;
+        padding-bottom: inherit;
+        column-gap: inherit;
+        row-gap: inherit;
+        gap: inherit;
+        border-left-width: inherit;
+        border-right-width: inherit;
+        border-top-width: inherit;
+        border-bottom-width: inherit;
+        border-left-style: inherit;
+        border-right-style: inherit;
+        border-top-style: inherit;
+        border-bottom-style: inherit;
+        border-left-color: inherit;
+        border-right-color: inherit;
+        border-top-color: inherit;
+        border-bottom-color: inherit;
+    }
+}
