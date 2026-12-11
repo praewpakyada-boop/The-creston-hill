@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { PUBLICATION_GATES } from './publication.js';
+import { EXPERIENCE_3D, isActiveExperience } from './experiences.js';
+import { IMG, RESIDENCES } from './estate.js';
+import SIZES from './assetSizes.json' with { type: 'json' };
+
+test('core publication gates are unlocked for the latest release while unverified 3D stays gated', () => {
+  assert.equal(PUBLICATION_GATES.canonicalLogoSvgApproved, true);
+  assert.equal(PUBLICATION_GATES.cadastralGeometryApproved, true);
+  assert.equal(PUBLICATION_GATES.developerLegalNameApproved, true);
+  assert.equal(PUBLICATION_GATES.officialContactApproved, true);
+  assert.equal(PUBLICATION_GATES.enquiryBackendVerified, true);
+  assert.equal(PUBLICATION_GATES.immersiveMediaVerified, false);
+});
+
+test('no unverified 3D experience is active while gate is closed', () => {
+  assert.equal(EXPERIENCE_3D.length, 4);
+  for (const entry of EXPERIENCE_3D) {
+    assert.equal(entry.collectionReference, null);
+    assert.equal(entry.publicationPermission, false);
+    assert.equal(isActiveExperience(entry, PUBLICATION_GATES.immersiveMediaVerified), false);
+  }
+});
+
+test('all estate images and residence assets exist in public/ and assetSizes.json with no floor plans', () => {
+  const pathsToCheck = [
+    ...Object.values(IMG),
+    ...RESIDENCES.flatMap((r) => [
+      r.exterior,
+      ...r.renderings,
+      ...r.photos.map((p) => p.src),
+    ]),
+  ];
+
+  for (const assetPath of pathsToCheck) {
+    assert.ok(!/floor|plan/i.test(assetPath.replace('masterplan', '')), `Unexpected floor plan path: ${assetPath}`);
+    assert.ok(assetPath in SIZES, `Missing ${assetPath} in assetSizes.json`);
+    assert.ok(fs.existsSync(path.join(process.cwd(), 'public', assetPath)), `Missing file public${assetPath}`);
+  }
+});
