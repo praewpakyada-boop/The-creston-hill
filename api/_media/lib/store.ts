@@ -158,7 +158,8 @@ export function createEmptyState(): MediaStoreState {
   return {
     schemaVersion: 1,
     published: { ...baseSnapshot },
-    draft: { ...baseSnapshot, hasUnpublishedChanges: false },
+    // Draft edits must never mutate the published maps, including on first save.
+    draft: { ...baseSnapshot, slots: {}, galleries: {}, hasUnpublishedChanges: false },
     library: [],
     revisions: [],
     audit: [],
@@ -170,32 +171,60 @@ function localFilePath(blobPathname: string): string {
   return path.join(LOCAL_ROOT, safe);
 }
 
+export class MediaStoreReadError extends Error {
+  constructor() {
+    super("Media store is unavailable. Please retry later.");
+    this.name = "MediaStoreReadError";
+  }
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function isSnapshot(value: unknown): boolean {
+  return isRecord(value) && isRecord(value.slots) && isRecord(value.galleries) &&
+    typeof value.updatedAt === "string" && typeof value.updatedBy === "string" &&
+    typeof value.revisionId === "string";
+}
+
+function parseStoreState(text: string): MediaStoreState {
+  const parsed: unknown = JSON.parse(text);
+  if (!isRecord(parsed) || parsed.schemaVersion !== 1 ||
+      !isSnapshot(parsed.published) || !isSnapshot(parsed.draft) ||
+      !isRecord(parsed.draft) || typeof parsed.draft.hasUnpublishedChanges !== "boolean" ||
+      !Array.isArray(parsed.library) || !Array.isArray(parsed.revisions) || !Array.isArray(parsed.audit)) {
+    throw new MediaStoreReadError();
+  }
+  return parsed as unknown as MediaStoreState;
+}
+
 export async function readStoreState(): Promise<MediaStoreState> {
   const storage = getStorageMode();
   const statePath = getStatePathname();
   if (storage.mode === "unconfigured") {
     return createEmptyState();
   }
-  if (storage.mode === "local-fs") {
-    const fp = localFilePath(statePath);
-    if (!fs.existsSync(fp)) return createEmptyState();
-    try {
-      const parsed = JSON.parse(fs.readFileSync(fp, "utf8")) as MediaStoreState;
-      return parsed && parsed.published && parsed.draft ? parsed : createEmptyState();
-    } catch {
-      return createEmptyState();
-    }
-  }
   try {
-    const res = await get(statePath, { access: storage.access, useCache: false });
-    if (!res || res.statusCode !== 200 || !res.stream) {
-      return createEmptyState();
+    if (storage.mode === "local-fs") {
+      let text: string;
+      try {
+        text = fs.readFileSync(localFilePath(statePath), "utf8");
+      } catch (err) {
+        // Only a genuinely absent store may initialize new state.
+        if ((err as NodeJS.ErrnoException).code === "ENOENT") return createEmptyState();
+        throw err;
+      }
+      return parseStoreState(text);
     }
-    const text = await new Response(res.stream).text();
-    const parsed = JSON.parse(text) as MediaStoreState;
-    return parsed && parsed.published && parsed.draft ? parsed : createEmptyState();
+    const res = await get(statePath, { access: storage.access, useCache: false });
+    // Blob get returns null only for a 404; auth/network failures throw.
+    if (res === null) return createEmptyState();
+    if (res.statusCode !== 200 || !res.stream) throw new MediaStoreReadError();
+    return parseStoreState(await new Response(res.stream).text());
   } catch {
-    return createEmptyState();
+    // Never let a failed or corrupt read be overwritten with fresh defaults.
+    throw new MediaStoreReadError();
   }
 }
 

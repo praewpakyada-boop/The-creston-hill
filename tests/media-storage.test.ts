@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
+import fs from "node:fs";
 import test, { after, afterEach, beforeEach } from "node:test";
 import { MockAgent, getGlobalDispatcher, setGlobalDispatcher } from "undici";
 import {
@@ -11,9 +12,12 @@ import uploadTokenHandler from "../api/_media/handlers/upload-token.ts";
 import uploadHandler from "../api/_media/handlers/upload.ts";
 import uploadCompleteHandler from "../api/_media/handlers/upload-complete.ts";
 import stateHandler from "../api/_media/handlers/state.ts";
+import mediaHandler from "../api/media.ts";
 
 const keys = ["BLOB_READ_WRITE_TOKEN", "BLOB_STORE_ACCESS", "VERCEL", "VERCEL_ENV", "MEDIA_ADMIN_PASSWORD", "MEDIA_SESSION_SECRET", "VERCEL_BLOB_RETRIES", "VERCEL_BLOB_API_URL"];
 const originalEnv = Object.fromEntries(keys.map((key) => [key, process.env[key]]));
+// Initialize Node 26 fetch globals before installing the SDK mock dispatcher.
+new Response();
 const originalDispatcher = getGlobalDispatcher();
 const agent = new MockAgent();
 agent.disableNetConnect();
@@ -36,7 +40,7 @@ afterEach(() => {
   }
 });
 
-async function invoke(handler: (req: any, res: any) => Promise<any>, body: unknown) {
+async function invoke(handler: (req: any, res: any) => Promise<any>, body: unknown, options: { method?: string; query?: Record<string, string>; authenticated?: boolean } = {}) {
   const user = { email: "synthetic@example.invalid", role: "owner" as const, name: "Synthetic Owner" };
   let status = 0;
   let payload: any;
@@ -46,8 +50,8 @@ async function invoke(handler: (req: any, res: any) => Promise<any>, body: unkno
     json(value: unknown) { payload = value; return this; },
   };
   await handler({
-    method: "POST", url: "/api/media/upload-token", query: {}, body,
-    headers: { cookie: `${MEDIA_SESSION_COOKIE}=${createSessionToken(user)}` },
+    method: options.method || "POST", url: "/api/media/upload-token", query: options.query || {}, body,
+    headers: options.authenticated === false ? {} : { cookie: `${MEDIA_SESSION_COOKIE}=${createSessionToken(user)}` },
   }, res);
   return { status, payload };
 }
@@ -122,5 +126,152 @@ test("state and original reads use authenticated private URLs through the actual
   const object = await readBinaryObject("originals/synthetic.jpg");
   assert.ok(object?.stream);
   assert.equal(await new Response(object.stream).text(), "synthetic");
+  agent.assertNoPendingInterceptors();
+});
+
+const privateOrigin = "https://syntheticstore.private.blob.vercel-storage.com";
+const stateReadPath = "/cms/media-store.json?cache=0";
+const draftEdits = [
+  { action: "update_slot", slotId: "home.hero", alt: { en: "PRIVATE draft", th: "PRIVATE draft" } },
+  { action: "update_gallery", galleryId: "home.gallery", items: [{ id: "private", caption: { en: "PRIVATE draft", th: "PRIVATE draft" } }] },
+];
+
+function interceptStateWrite(onWrite: (state: ReturnType<typeof createEmptyState>) => void) {
+  agent.get("https://blob.vercel-storage.com").intercept({ method: "PUT", path: "/?pathname=cms%2Fmedia-store.json" })
+    .reply((options) => {
+      onWrite(JSON.parse(String(options.body)));
+      return { statusCode: 200, data: {
+        pathname: "cms/media-store.json", url: `${privateOrigin}/cms/media-store.json`,
+        downloadUrl: `${privateOrigin}/cms/media-store.json?download=1`,
+        contentType: "application/json", contentDisposition: "attachment", etag: "synthetic",
+      } };
+    });
+}
+
+test("initial snapshots do not share slot or gallery maps", () => {
+  const state = createEmptyState();
+  assert.notEqual(state.draft.slots, state.published.slots);
+  assert.notEqual(state.draft.galleries, state.published.galleries);
+});
+
+test("draft saves after a missing Blob store never change the persisted published payload", async () => {
+  for (const edit of draftEdits) {
+    agent.get(privateOrigin).intercept({ method: "GET", path: stateReadPath }).reply(404, "Not found");
+    let saved: ReturnType<typeof createEmptyState> | undefined;
+    interceptStateWrite((state) => { saved = state; });
+    const result = await invoke(mediaHandler, edit, { query: { endpoint: "state" } });
+    assert.equal(result.status, 200);
+    assert.ok(saved);
+    assert.equal(saved.draft.hasUnpublishedChanges, true);
+    assert.match(JSON.stringify(saved.draft), /PRIVATE draft/);
+    assert.deepEqual(saved.published.slots, {});
+    assert.deepEqual(saved.published.galleries, {});
+    agent.get(privateOrigin).intercept({ method: "GET", path: stateReadPath }).reply(200, JSON.stringify(saved));
+    const published = await invoke(mediaHandler, undefined, {
+      method: "GET", query: { endpoint: "state", mode: "published" }, authenticated: false,
+    });
+    assert.equal(published.status, 200);
+    assert.doesNotMatch(JSON.stringify(published.payload), /PRIVATE draft/);
+  }
+  agent.assertNoPendingInterceptors();
+});
+
+test("failed Blob reads abort authenticated saves without any write", async (t) => {
+  const dispatch = t.mock.method(agent, "dispatch");
+  for (const failure of [
+    { status: 401, body: "Unauthorized" },
+    { status: 403, body: "Forbidden" },
+    { status: 500, body: "Unavailable" },
+    { status: 304, body: "" },
+    { status: 200, body: "not json" },
+    { status: 200, body: "null" },
+    { status: 200, body: "{}" },
+    { status: 200, body: '{"published":{},"draft":{}}' },
+    { status: 200, body: JSON.stringify({ ...createEmptyState(), library: null }) },
+    { status: 200, body: JSON.stringify({ ...createEmptyState(), schemaVersion: 99 }) },
+    { status: 200, body: "", network: true },
+  ]) {
+    for (const edit of draftEdits) {
+      const interceptor = agent.get(privateOrigin).intercept({ method: "GET", path: stateReadPath });
+      if (failure.network) interceptor.replyWithError(new Error("synthetic network failure"));
+      else interceptor.reply(failure.status, failure.body);
+      const start = dispatch.mock.callCount();
+      const result = await invoke(mediaHandler, edit, { query: { endpoint: "state" } });
+      assert.equal(result.status, 503);
+      assert.deepEqual(result.payload, { error: "Media store is unavailable. Please retry later." });
+      assert.ok(dispatch.mock.calls.slice(start).every((call) => call.arguments[0].method === "GET"));
+    }
+  }
+  agent.assertNoPendingInterceptors();
+});
+
+test("local initialization is isolated and local read failures never reset stored state", async (t) => {
+  delete process.env.VERCEL;
+  delete process.env.BLOB_READ_WRITE_TOKEN;
+  const readFile = fs.readFileSync.bind(fs);
+  let content: string | Error = Object.assign(new Error("missing"), { code: "ENOENT" });
+  t.mock.method(fs, "readFileSync", (...args: any[]) => {
+    if (String(args[0]).endsWith("cms/media-store.json")) {
+      if (content instanceof Error) throw content;
+      return content;
+    }
+    return (readFile as any)(...args);
+  });
+  // Avoid touching real local state: all writes must target this in-memory fixture.
+  t.mock.method(fs, "mkdirSync", () => undefined);
+  const write = t.mock.method(fs, "writeFileSync", (_path: fs.PathOrFileDescriptor, data: string | NodeJS.ArrayBufferView) => { content = String(data); });
+  for (const edit of draftEdits) {
+    content = Object.assign(new Error("missing"), { code: "ENOENT" });
+    const result = await invoke(mediaHandler, edit, { query: { endpoint: "state" } });
+    assert.equal(result.status, 200);
+    const saved = await readStoreState();
+    assert.match(JSON.stringify(saved.draft), /PRIVATE draft/);
+    assert.deepEqual(saved.published.slots, {});
+    assert.deepEqual(saved.published.galleries, {});
+  }
+  for (const failure of ["not json", "{}", Object.assign(new Error("denied"), { code: "EACCES" }), Object.assign(new Error("I/O error"), { code: "EIO" })]) {
+    content = failure;
+    const start = write.mock.callCount();
+    const result = await invoke(mediaHandler, draftEdits[0], { query: { endpoint: "state" } });
+    assert.equal(result.status, 503);
+    assert.equal(write.mock.callCount(), start);
+    assert.equal(content, failure);
+  }
+});
+
+test("published reads fail closed and publication HOLD still blocks live actions", async (t) => {
+  const dispatch = t.mock.method(agent, "dispatch");
+  agent.get(privateOrigin).intercept({ method: "GET", path: stateReadPath }).reply(500, "private provider details");
+  const result = await invoke(mediaHandler, undefined, {
+    method: "GET", query: { endpoint: "state", mode: "published" }, authenticated: false,
+  });
+  assert.equal(result.status, 503);
+  assert.deepEqual(result.payload, { error: "Media store is unavailable. Please retry later." });
+  const start = dispatch.mock.callCount();
+  for (const body of [{ action: "publish" }, { action: "rollback", publishImmediately: true }, { action: "delete_asset" }]) {
+    const held = await invoke(mediaHandler, body, { query: { endpoint: "state" } });
+    assert.equal(held.status, 423);
+  }
+  assert.equal(dispatch.mock.callCount(), start);
+  agent.assertNoPendingInterceptors();
+});
+
+test("a successful retry preserves existing published state and saves only the draft", async () => {
+  const state = createEmptyState();
+  state.published.slots["home.hero"] = {
+    slotId: "home.hero", alt: { en: "Approved", th: "Approved" },
+    updatedAt: state.published.updatedAt, updatedBy: "owner",
+  };
+  agent.get(privateOrigin).intercept({ method: "GET", path: stateReadPath }).replyWithError(new Error("network failure"));
+  const failed = await invoke(mediaHandler, draftEdits[0], { query: { endpoint: "state" } });
+  assert.equal(failed.status, 503);
+  agent.get(privateOrigin).intercept({ method: "GET", path: stateReadPath }).reply(200, JSON.stringify(state));
+  let saved: ReturnType<typeof createEmptyState> | undefined;
+  interceptStateWrite((value) => { saved = value; });
+  const retried = await invoke(mediaHandler, draftEdits[0], { query: { endpoint: "state" } });
+  assert.equal(retried.status, 200);
+  assert.ok(saved);
+  assert.deepEqual(saved.published, state.published);
+  assert.match(JSON.stringify(saved.draft), /PRIVATE draft/);
   agent.assertNoPendingInterceptors();
 });
