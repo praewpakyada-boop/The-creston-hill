@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>The Creston Hill Studio</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #2b2623;
+      color: #f7f2ea;
+      font-size: 12px;
+    }
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #c4ad8a;
+      margin: 0 0 4px 0;
+    }
+    h1 {
+      font-size: 16px;
+      font-weight: 500;
+      margin: 0 0 12px 0;
+      color: #f7f2ea;
+    }
+    .section {
+      border-top: 1px solid rgba(247, 242, 234, 0.14);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+    .label {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #d8d0c5;
+      margin-bottom: 8px;
+    }
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .swatch {
+      flex: 1 1 45%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      background: #3a332f;
+      border: 1px solid rgba(247, 242, 234, 0.12);
+      border-radius: 3px;
+      color: #f7f2ea;
+      cursor: pointer;
+      font-size: 11px;
+    }
+    .swatch:hover {
+      border-color: #c4ad8a;
+    }
+    .chip {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+    .btn {
+      width: 100%;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      background: #81736a;
+      color: #f7f2ea;
+      border: none;
+      border-radius: 3px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      text-align: left;
+    }
+    .btn:hover {
+      background: #6e6058;
+    }
+    .btn.secondary {
+      background: #3a332f;
+      border: 1px solid rgba(247, 242, 234, 0.18);
+    }
+    .status {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #c4ad8a;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <p class="eyebrow">The Creston Hill · Khao Yai</p>
+  <h1>Brand &amp; Editorial Studio</h1>
+
+  <div class="section">
+    <div class="label">Brand Color Swatches (Set Foreground)</div>
+    <div class="swatches">
+      <button class="swatch" data-hex="#F7F2EA"><span class="chip" style="background:#F7F2EA"></span>Pearl Ivory</button>
+      <button class="swatch" data-hex="#EFE7DC"><span class="chip" style="background:#EFE7DC"></span>Limestone</button>
+      <button class="swatch" data-hex="#4A3B34"><span class="chip" style="background:#4A3B34"></span>Espresso</button>
+      <button class="swatch" data-hex="#81736A"><span class="chip" style="background:#81736A"></span>Warm Taupe</button>
+      <button class="swatch" data-hex="#96763B"><span class="chip" style="background:#96763B"></span>Muted Brass</button>
+      <button class="swatch" data-hex="#5C6B57"><span class="chip" style="background:#5C6B57"></span>Khao Yai Sage</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="label">New Editorial Canvas Presets</div>
+    <button class="btn" data-doc="2880,1800,Hero-2x">Hero Widescreen @2x (2880 × 1800)</button>
+    <button class="btn" data-doc="1600,1066,Reference-3x2">Architectural Reference 3:2 (1600 × 1066)</button>
+    <button class="btn secondary" data-doc="1920,1080,Viewing-Card-16x9">Private Viewing Card 16:9 (1920 × 1080)</button>
+    <button class="btn secondary" data-doc="1360,800,Showcase-1360x800">Editorial Showcase (1360 × 800)</button>
+  </div>
+
+  <div class="status" id="status">Ready · UXP v5</div>
+  <script src="main.js"></script>
+</body>
+</html>

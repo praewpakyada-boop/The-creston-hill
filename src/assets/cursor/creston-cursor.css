@@ -1,0 +1,30 @@
+/* THE CRESTON HILL — Original brand mark as a native cursor.
+   Opt in: <html data-brand-cursor="on">. Mark dark/photo sections
+   with data-cursor-theme="dark"; use "light" to reset nested areas.
+   Hotspot is the summit of the central mountain (24, 0). */
+@media (hover: hover) and (pointer: fine) {
+  html[data-brand-cursor="on"] {
+    --ch-cursor-light: url("./cursor-espresso.png") 24 0;
+    --ch-cursor-dark: url("./cursor-parchment.png") 24 0;
+    --ch-cursor: var(--ch-cursor-light);
+    cursor: var(--ch-cursor), auto;
+  }
+  html[data-brand-cursor="on"] [data-cursor-theme="dark"] {
+    --ch-cursor: var(--ch-cursor-dark);
+    cursor: var(--ch-cursor), auto;
+  }
+  html[data-brand-cursor="on"] [data-cursor-theme="light"] {
+    --ch-cursor: var(--ch-cursor-light);
+    cursor: var(--ch-cursor), auto;
+  }
+  /* Clear visual distinction between resting brand cursor and clickable interactive controls */
+  html[data-brand-cursor="on"] :where(a[href], button:not(:disabled), [role="button"], summary, label[for]) {
+    cursor: pointer;
+  }
+  html[data-brand-cursor="on"] :where(input, textarea, select, [contenteditable]:not([contenteditable="false"])) { cursor: auto; }
+  html[data-brand-cursor="on"] :where(textarea, input:not([type]), input[type="text"], input[type="email"], input[type="search"], input[type="password"], input[type="tel"], input[type="url"], [contenteditable]:not([contenteditable="false"]), [data-cursor-native="text"]) { cursor: text; }
+  html[data-brand-cursor="on"] :where([data-cursor-native="grab"]) { cursor: grab; }
+  html[data-brand-cursor="on"] :where([data-cursor-native="grabbing"]) { cursor: grabbing; }
+  html[data-brand-cursor="on"] :where(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
+  html[data-brand-cursor="on"] :where([data-cursor-native="default"]) { cursor: default; }
+}
