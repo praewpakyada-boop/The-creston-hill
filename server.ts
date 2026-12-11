@@ -6,13 +6,11 @@ import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import enquiryHandler from './api/enquiries';
 import {
-  buildSiteGateCookieHeader,
-  createSiteGateToken,
-  getConfiguredSitePassword,
-  isSiteGateEnabled,
-  verifySiteGateCookie,
-  verifySitePassword,
-} from './src/utils/siteGate';
+  isSiteGateUnlocked,
+  siteGateLockHandler,
+  siteGateStatusHandler,
+  siteGateUnlockHandler,
+} from './api/_site-gate/handlers';
 import {
   buildEstateContextPrompt,
   extractGroundingSources,
@@ -22,12 +20,7 @@ import {
   type SearchLang,
 } from './src/lib/estateSearch';
 
-import mediaAuthHandler from './api/_media/handlers/auth';
-import mediaStateHandler from './api/_media/handlers/state';
-import mediaUploadHandler from './api/_media/handlers/upload';
-import mediaUploadTokenHandler from './api/_media/handlers/upload-token';
-import mediaUploadCompleteHandler from './api/_media/handlers/upload-complete';
-import mediaAssetHandler from './api/_media/handlers/asset';
+import mediaApiHandler from './api/media';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -36,17 +29,26 @@ const PORT = Number(process.env.PORT || 3000);
 const IS_PROD = process.env.NODE_ENV === 'production';
 async function startServer() {
   const app = express();
+  // Media uploads need the larger limit; mount it before the general 1 MB parser,
+  // otherwise the general parser consumes the body first and rejects >1 MB uploads.
+  app.use('/api/media', express.json({ limit: '6mb' }));
   app.use(express.json({ limit: '1mb' }));
 
   const startedAt = new Date().toISOString();
 
-  app.use('/api/media', express.json({ limit: '6mb' }));
-  app.all('/api/media/auth', (req, res) => mediaAuthHandler(req, res));
-  app.all('/api/media/state', (req, res) => mediaStateHandler(req, res));
-  app.all('/api/media/upload', (req, res) => mediaUploadHandler(req, res));
-  app.all('/api/media/upload-token', (req, res) => mediaUploadTokenHandler(req, res));
-  app.all('/api/media/upload-complete', (req, res) => mediaUploadCompleteHandler(req, res));
-  app.all('/api/media/asset', (req, res) => mediaAssetHandler(req, res));
+  // Route through the same dispatcher as the Vercel function so store-read failures
+  // return a non-cacheable 503 instead of an unhandled rejection.
+  app.all('/api/media/:endpoint', async (req, res) => {
+    try {
+      await mediaApiHandler(req, res);
+    } catch (err) {
+      console.error('[api/media] unhandled error:', err instanceof Error ? err.message : err);
+      if (!res.headersSent) {
+        res.set('Cache-Control', 'no-store');
+        res.status(500).json({ error: 'Media service error.' });
+      }
+    }
+  });
 
   app.get('/api/health', (_req, res) => {
     res.set('Cache-Control', 'no-store');
@@ -58,56 +60,10 @@ async function startServer() {
     });
   });
 
-  app.get('/api/site-gate/status', (req, res) => {
-    res.set('Cache-Control', 'no-store');
-    const enabled = isSiteGateEnabled(process.env);
-    if (!enabled) {
-      res.json({ enabled: false, unlocked: true });
-      return;
-    }
-    const configured = getConfiguredSitePassword(process.env);
-    const unlocked = verifySiteGateCookie(
-      req.headers.cookie,
-      configured,
-      process.env.SITE_ACCESS_SECRET,
-    );
-    res.json({ enabled: true, unlocked });
-  });
-
-  app.post('/api/site-gate/unlock', (req, res) => {
-    res.set('Cache-Control', 'no-store');
-    const lang = req.body?.lang === 'th' ? 'th' : 'en';
-    const enabled = isSiteGateEnabled(process.env);
-    if (!enabled) {
-      res.status(200).json({ ok: true, enabled: false });
-      return;
-    }
-
-    const candidate = typeof req.body?.password === 'string' ? req.body.password : '';
-    const configured = getConfiguredSitePassword(process.env);
-    if (!verifySitePassword(candidate, configured)) {
-      res.status(401).json({
-        ok: false,
-        message:
-          lang === 'th'
-            ? 'ข้อผิดพลาด: รหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบและลองใหม่อีกครั้ง'
-            : 'Error: Incorrect password. Please check your password and try again.',
-      });
-      return;
-    }
-
-    const token = createSiteGateToken(configured, process.env.SITE_ACCESS_SECRET);
-    const isHttps = req.secure || req.get('x-forwarded-proto') === 'https';
-    res.setHeader('Set-Cookie', buildSiteGateCookieHeader(token, { secure: isHttps }));
-    res.status(200).json({ ok: true, enabled: true });
-  });
-
-  app.post('/api/site-gate/lock', (req, res) => {
-    res.set('Cache-Control', 'no-store');
-    const isHttps = req.secure || req.get('x-forwarded-proto') === 'https';
-    res.setHeader('Set-Cookie', buildSiteGateCookieHeader('', { secure: isHttps, maxAge: 0 }));
-    res.status(200).json({ ok: true });
-  });
+  // Same handlers as the Vercel functions in api/site-gate/* (single source of truth).
+  app.all('/api/site-gate/status', (req, res) => siteGateStatusHandler(req, res));
+  app.all('/api/site-gate/unlock', (req, res) => siteGateUnlockHandler(req, res));
+  app.all('/api/site-gate/lock', (req, res) => siteGateLockHandler(req, res));
 
   app.get('/api/maps-config', (_req, res) => {
     res.set('Cache-Control', 'no-store');
@@ -131,17 +87,9 @@ async function startServer() {
   ]);
 
   app.post('/api/search', async (req, res) => {
-    if (isSiteGateEnabled(process.env)) {
-      const configured = getConfiguredSitePassword(process.env);
-      const unlocked = verifySiteGateCookie(
-        req.headers.cookie,
-        configured,
-        process.env.SITE_ACCESS_SECRET,
-      );
-      if (!unlocked) {
-        res.status(401).json({ ok: false, message: 'Pre-publish access password required.' });
-        return;
-      }
+    if (!isSiteGateUnlocked(req)) {
+      res.status(401).json({ ok: false, message: 'Pre-publish access password required.' });
+      return;
     }
 
     const rawQuery = typeof req.body?.query === 'string' ? req.body.query : '';
