@@ -21,6 +21,8 @@ import {
 } from './src/lib/estateSearch';
 
 import mediaApiHandler from './api/media';
+import { requireAdminSession } from './api/_media/lib/auth';
+import { createConcurrencyGuard, createRateLimiter } from './api/_lib/rateLimit';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -86,6 +88,13 @@ async function startServer() {
     'enquiry',
   ]);
 
+  const searchRateLimiter = createRateLimiter({
+    windowMs: 60_000,
+    perClient: Number(process.env.SEARCH_RATE_LIMIT_PER_MINUTE || 6),
+    global: Number(process.env.SEARCH_GLOBAL_LIMIT_PER_MINUTE || 60),
+  });
+  const searchConcurrency = createConcurrencyGuard(4);
+
   app.post('/api/search', async (req, res) => {
     if (!isSiteGateUnlocked(req)) {
       res.status(401).json({ ok: false, message: 'Pre-publish access password required.' });
@@ -113,6 +122,28 @@ async function startServer() {
 
     const estateMatches = searchEstateDocuments(query, lang, category, 8);
     const apiKey = process.env.GEMINI_API_KEY?.trim();
+
+    // Paid provider calls are metered: per-client and global budgets plus a
+    // concurrency cap. When exhausted, answer from local estate documents only.
+    const clientKey = String(req.ip || req.socket.remoteAddress || 'unknown');
+    const withinBudget = Boolean(apiKey) && searchRateLimiter.take(clientKey);
+    const slot = withinBudget && searchConcurrency.tryAcquire();
+    if (apiKey && !slot) {
+      res.status(200).json({
+        ok: true,
+        query,
+        estateMatches,
+        summary: null,
+        webSources: [],
+        searchQueries: [],
+        googleSearchStatus: 'rate_limited',
+        googleSearchError:
+          lang === 'th'
+            ? 'มีการค้นหาจำนวนมากในขณะนี้ แสดงผลลัพธ์จากเอกสารโครงการโดยตรง'
+            : 'Search is busy right now. Showing direct matches from official estate documentation.',
+      });
+      return;
+    }
 
     if (!apiKey) {
       res.status(200).json({
@@ -203,6 +234,8 @@ async function startServer() {
         googleSearchStatus: 'error',
         googleSearchError: friendlyError,
       });
+    } finally {
+      searchConcurrency.release();
     }
   });
 
@@ -276,7 +309,19 @@ async function startServer() {
     });
   });
 
+  const adobeJobLimiter = createRateLimiter({ windowMs: 60_000, perClient: 30, global: 120 });
+
   app.post('/api/adobe/photoshop/job', async (req, res) => {
+    // Uses the operator's Adobe service credentials: owner session required.
+    if (!requireAdminSession(req)) {
+      res.set('Cache-Control', 'no-store');
+      res.status(401).json({ detail: 'Owner authentication required.' });
+      return;
+    }
+    if (!adobeJobLimiter.take(String(req.ip || 'unknown'))) {
+      res.status(429).json({ detail: 'Too many Adobe job requests. Please wait a minute.' });
+      return;
+    }
     try {
       const endpoint = typeof req.body?.endpoint === 'string' ? req.body.endpoint.trim() : '';
       const payload = req.body?.payload;
@@ -306,6 +351,16 @@ async function startServer() {
   });
 
   app.get('/api/adobe/photoshop/job-status', async (req, res) => {
+    // Uses the operator's Adobe service credentials: owner session required.
+    if (!requireAdminSession(req)) {
+      res.set('Cache-Control', 'no-store');
+      res.status(401).json({ detail: 'Owner authentication required.' });
+      return;
+    }
+    if (!adobeJobLimiter.take(String(req.ip || 'unknown'))) {
+      res.status(429).json({ detail: 'Too many Adobe job requests. Please wait a minute.' });
+      return;
+    }
     try {
       const statusUrl = typeof req.query.url === 'string' ? req.query.url.trim() : '';
       if (!statusUrl || !/^https:\/\/(image\.adobe\.io|firefly-api\.adobe\.io)\//.test(statusUrl)) {
