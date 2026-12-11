@@ -34,7 +34,7 @@
 
 @layer base {
     * {
-        border-color: hsl(var(--border));
+        @apply border-border;
     }
     html {
         scroll-behavior: auto;
@@ -78,6 +78,8 @@
     @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
             animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
         }
     }
 }
@@ -104,7 +106,7 @@
         @apply font-display font-light leading-[0.98] tracking-[-0.01em] text-[44px] sm:text-6xl lg:text-[88px] xl:text-[104px];
     }
     .display-lg {
-        @apply font-display font-light leading-[1.04] tracking-[0.005em] text-4xl sm:text-5xl lg:text-[64px];
+        @apply font-display font-light leading-[1.04] tracking-[-0.005em] text-4xl sm:text-5xl lg:text-[64px];
     }
     .display-md {
         @apply font-display font-light leading-[1.1] text-3xl sm:text-4xl lg:text-[44px];
@@ -128,7 +130,7 @@
         @apply btn border-porcelain/50 text-porcelain hover:bg-porcelain hover:text-walnut;
     }
     .link-line {
-        @apply relative inline-flex items-center gap-3 pb-1.5 text-[11px] font-medium uppercase tracking-[0.24em] text-walnut after:absolute after:bottom-0 after:left-0 after:h-px after:w-full;
+        @apply relative inline-flex items-center gap-3 pb-1.5 text-[11px] font-medium uppercase tracking-[0.24em] text-walnut after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:bg-walnut/30 after:transition-transform after:duration-500 hover:after:bg-bronze;
     }
     html[data-lang='th'] .link-line {
         @apply text-[13px] tracking-[0.04em];
@@ -142,6 +144,7 @@
     html[data-lang='th'] .caption {
         @apply text-xs tracking-[0.04em];
     }
+    /* legacy helpers kept for components not yet restyled */
     .overline { @apply eyebrow; }
     .btn-primary { @apply btn-solid; }
     .btn-outline { @apply btn-line; }
