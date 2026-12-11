@@ -46,7 +46,7 @@ export default async function handler(req: any, res: any) {
     if (!cfg.configured) {
       return res.status(503).json({
         ok: false,
-        error: "Server authentication is not configured. Set MEDIA_ADMIN_PASSWORD and MEDIA_SESSION_SECRET.",
+        error: "Server authentication is not configured. Set MEDIA_ADMIN_PASSWORD and MEDIA_SESSION_SECRET (32+ characters).",
       });
     }
 

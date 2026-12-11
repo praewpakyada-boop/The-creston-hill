@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 
 export const MEDIA_SESSION_COOKIE = "ch_media_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
+const MIN_SESSION_SECRET_LENGTH = 32;
 
 export interface MediaAdminUser {
   email: string;
@@ -41,14 +42,20 @@ export function getAuthConfig() {
   const email = (process.env.MEDIA_ADMIN_EMAIL || "owner@crestonhill.com").trim().toLowerCase();
   const name = (process.env.MEDIA_ADMIN_NAME || "The Creston Hill Owner").trim();
   const secret = (process.env.MEDIA_SESSION_SECRET || "").trim();
-  // Local dev convenience fallback ONLY when not deployed on Vercel
   const isVercel = Boolean(process.env.VERCEL);
-  const effectivePassword = password || (!isVercel ? "creston-local-dev" : "");
-  const effectiveSecret =
-    secret ||
-    (effectivePassword
-      ? crypto.createHash("sha256").update(`ch-media-session::${effectivePassword}`).digest("hex")
-      : "");
+  // Any deployed runtime (Vercel or a self-hosted NODE_ENV=production server) must be
+  // configured explicitly. The well-known local password and the password-derived
+  // session secret are development conveniences only and never apply when deployed.
+  const isDeployed = isVercel || process.env.NODE_ENV === "production";
+  const effectivePassword = password || (!isDeployed ? "creston-local-dev" : "");
+  const effectiveSecret = isDeployed
+    ? secret.length >= MIN_SESSION_SECRET_LENGTH
+      ? secret
+      : ""
+    : secret ||
+      (effectivePassword
+        ? crypto.createHash("sha256").update(`ch-media-session::${effectivePassword}`).digest("hex")
+        : "");
   return {
     configured: Boolean(effectivePassword && effectiveSecret),
     email,

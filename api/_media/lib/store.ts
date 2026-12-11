@@ -124,17 +124,31 @@ const LOCAL_ROOT = path.resolve(process.cwd(), ".data/media-cms");
 const MAX_REVISIONS = 25;
 const MAX_AUDIT = 120;
 
-export function getStorageMode(): { mode: "vercel-blob" | "local-fs" | "unconfigured"; access: "private" | "public" } {
+/**
+ * Preview deployments share the production Blob token, so their CMS state is kept
+ * in a separate pathname: testing a preview can never alter production drafts or
+ * the published media snapshot.
+ */
+export function getStatePathname(): string {
+  return process.env.VERCEL_ENV === "preview" ? "cms/preview/media-store.json" : STATE_PATHNAME;
+}
+
+export function getStorageMode(): { mode: "vercel-blob" | "local-fs" | "unconfigured"; access: "private" } {
   const hasToken = Boolean((process.env.BLOB_READ_WRITE_TOKEN || "").trim());
   const isVercel = Boolean(process.env.VERCEL);
-  const access = (process.env.BLOB_STORE_ACCESS || "private").toLowerCase() === "public" ? "public" : "private";
+  // State, drafts, revisions, library media and original archives share this store.
+  // Never allow public Blob access, and never silently fall back on invalid configuration.
+  const access = (process.env.BLOB_STORE_ACCESS || "private").trim().toLowerCase();
+  if (access !== "private") {
+    return { mode: "unconfigured", access: "private" };
+  }
   if (hasToken) {
-    return { mode: "vercel-blob", access };
+    return { mode: "vercel-blob", access: "private" };
   }
   if (!isVercel) {
     return { mode: "local-fs", access: "private" };
   }
-  return { mode: "unconfigured", access };
+  return { mode: "unconfigured", access: "private" };
 }
 
 export function createEmptyState(): MediaStoreState {
@@ -149,7 +163,8 @@ export function createEmptyState(): MediaStoreState {
   return {
     schemaVersion: 1,
     published: { ...baseSnapshot },
-    draft: { ...baseSnapshot, hasUnpublishedChanges: false },
+    // Draft edits must never mutate the published maps, including on first save.
+    draft: { ...baseSnapshot, slots: {}, galleries: {}, hasUnpublishedChanges: false },
     library: [],
     revisions: [],
     audit: [],
@@ -161,31 +176,80 @@ function localFilePath(blobPathname: string): string {
   return path.join(LOCAL_ROOT, safe);
 }
 
+export class MediaStoreReadError extends Error {
+  constructor() {
+    super("Media store is unavailable. Please retry later.");
+    this.name = "MediaStoreReadError";
+  }
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function isSnapshot(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    isRecord(value.slots) &&
+    isRecord(value.galleries) &&
+    typeof value.updatedAt === "string" &&
+    typeof value.updatedBy === "string" &&
+    typeof value.revisionId === "string"
+  );
+}
+
+export function parseStoreState(text: string): MediaStoreState {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    throw new MediaStoreReadError();
+  }
+  if (
+    !isRecord(parsed) ||
+    parsed.schemaVersion !== 1 ||
+    !isSnapshot(parsed.published) ||
+    !isSnapshot(parsed.draft) ||
+    !isRecord(parsed.draft) ||
+    typeof parsed.draft.hasUnpublishedChanges !== "boolean" ||
+    !Array.isArray(parsed.library) ||
+    !Array.isArray(parsed.revisions) ||
+    !Array.isArray(parsed.audit)
+  ) {
+    throw new MediaStoreReadError();
+  }
+  return parsed as unknown as MediaStoreState;
+}
+
+/**
+ * Reads the CMS state. Only a confirmed-absent store (Blob 404 / local ENOENT)
+ * initialises fresh defaults; any other failure throws MediaStoreReadError so a
+ * subsequent write can never overwrite real published content with empty state.
+ */
 export async function readStoreState(): Promise<MediaStoreState> {
   const storage = getStorageMode();
+  const statePath = getStatePathname();
   if (storage.mode === "unconfigured") {
     return createEmptyState();
   }
-  if (storage.mode === "local-fs") {
-    const fp = localFilePath(STATE_PATHNAME);
-    if (!fs.existsSync(fp)) return createEmptyState();
-    try {
-      const parsed = JSON.parse(fs.readFileSync(fp, "utf8")) as MediaStoreState;
-      return parsed && parsed.published && parsed.draft ? parsed : createEmptyState();
-    } catch {
-      return createEmptyState();
-    }
-  }
   try {
-    const res = await get(STATE_PATHNAME, { access: storage.access, useCache: false });
-    if (!res || res.statusCode !== 200 || !res.stream) {
-      return createEmptyState();
+    if (storage.mode === "local-fs") {
+      let text: string;
+      try {
+        text = fs.readFileSync(localFilePath(statePath), "utf8");
+      } catch (err) {
+        if ((err as NodeJS.ErrnoException).code === "ENOENT") return createEmptyState();
+        throw err;
+      }
+      return parseStoreState(text);
     }
-    const text = await new Response(res.stream).text();
-    const parsed = JSON.parse(text) as MediaStoreState;
-    return parsed && parsed.published && parsed.draft ? parsed : createEmptyState();
+    const res = await get(statePath, { access: storage.access, useCache: false });
+    // @vercel/blob get() returns null only for 404; auth/network failures throw.
+    if (res === null) return createEmptyState();
+    if (res.statusCode !== 200 || !res.stream) throw new MediaStoreReadError();
+    return parseStoreState(await new Response(res.stream).text());
   } catch {
-    return createEmptyState();
+    throw new MediaStoreReadError();
   }
 }
 
@@ -204,13 +268,13 @@ export async function writeStoreState(state: MediaStoreState): Promise<void> {
 
   const payload = JSON.stringify(state, null, 2);
   if (storage.mode === "local-fs") {
-    const fp = localFilePath(STATE_PATHNAME);
+    const fp = localFilePath(getStatePathname());
     fs.mkdirSync(path.dirname(fp), { recursive: true });
     fs.writeFileSync(fp, payload, "utf8");
     return;
   }
 
-  await put(STATE_PATHNAME, payload, {
+  await put(getStatePathname(), payload, {
     access: storage.access,
     contentType: "application/json; charset=utf-8",
     addRandomSuffix: false,

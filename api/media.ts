@@ -1,3 +1,4 @@
+import { MediaStoreReadError } from "./_media/lib/store.js";
 import authHandler from "./_media/handlers/auth.js";
 import stateHandler from "./_media/handlers/state.js";
 import uploadHandler from "./_media/handlers/upload.js";
@@ -34,6 +35,16 @@ function resolveEndpoint(req: any): string {
 }
 
 export default async function handler(req: any, res: any) {
+  try {
+    return await dispatch(req, res);
+  } catch (err) {
+    if (!(err instanceof MediaStoreReadError)) throw err;
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(503).json({ error: err.message });
+  }
+}
+
+async function dispatch(req: any, res: any) {
   const endpoint = resolveEndpoint(req);
   switch (endpoint) {
     case "auth":
