@@ -1,0 +1,138 @@
+import crypto from "node:crypto";
+
+export const MEDIA_SESSION_COOKIE = "ch_media_session";
+const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
+
+export interface MediaAdminUser {
+  email: string;
+  role: "owner" | "admin";
+  name: string;
+}
+
+interface SessionPayload {
+  sub: string;
+  role: "owner" | "admin";
+  name: string;
+  iat: number;
+  exp: number;
+}
+
+export function parseCookies(cookieHeader: string | undefined): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!cookieHeader) return out;
+  for (const part of cookieHeader.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx === -1) continue;
+    const key = part.slice(0, idx).trim();
+    const val = part.slice(idx + 1).trim();
+    if (key) {
+      try {
+        out[key] = decodeURIComponent(val);
+      } catch {
+        out[key] = val;
+      }
+    }
+  }
+  return out;
+}
+
+export function getAuthConfig() {
+  const password = (process.env.MEDIA_ADMIN_PASSWORD || "").trim();
+  const email = (process.env.MEDIA_ADMIN_EMAIL || "owner@crestonhill.com").trim().toLowerCase();
+  const name = (process.env.MEDIA_ADMIN_NAME || "The Creston Hill Owner").trim();
+  const secret = (process.env.MEDIA_SESSION_SECRET || "").trim();
+  const isVercel = Boolean(process.env.VERCEL);
+  return {
+    configured: Boolean(password && secret),
+    email,
+    name,
+    password,
+    secret,
+    isVercel,
+  };
+}
+
+function safeEqualString(a: string, b: string): boolean {
+  const ha = crypto.createHash("sha256").update(a, "utf8").digest();
+  const hb = crypto.createHash("sha256").update(b, "utf8").digest();
+  return crypto.timingSafeEqual(ha, hb);
+}
+
+export function verifyAdminCredentials(emailInput: string, passwordInput: string): MediaAdminUser | null {
+  const cfg = getAuthConfig();
+  if (!cfg.configured) return null;
+  const normEmail = String(emailInput || "").trim().toLowerCase();
+  const normPass = String(passwordInput || "");
+  if (!normPass) return null;
+  // Allow either exact configured email or empty email if single-owner mode, while always enforcing password
+  const emailMatches = !normEmail || safeEqualString(normEmail, cfg.email);
+  const passMatches = safeEqualString(normPass, cfg.password);
+  if (!emailMatches || !passMatches) return null;
+  return { email: cfg.email, role: "owner", name: cfg.name };
+}
+
+function signPayload(b64Payload: string, secret: string): string {
+  return crypto.createHmac("sha256", secret).update(b64Payload).digest("base64url");
+}
+
+export function createSessionToken(user: MediaAdminUser): string {
+  const cfg = getAuthConfig();
+  const now = Math.floor(Date.now() / 1000);
+  const payload: SessionPayload = {
+    sub: user.email,
+    role: user.role,
+    name: user.name,
+    iat: now,
+    exp: now + SESSION_TTL_SECONDS,
+  };
+  const b64 = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
+  const sig = signPayload(b64, cfg.secret);
+  return `${b64}.${sig}`;
+}
+
+export function verifySessionCookie(cookieHeader: string | undefined): MediaAdminUser | null {
+  const cfg = getAuthConfig();
+  if (!cfg.configured) return null;
+  const cookies = parseCookies(cookieHeader);
+  const raw = cookies[MEDIA_SESSION_COOKIE];
+  if (!raw || !raw.includes(".")) return null;
+  const [b64, sig] = raw.split(".");
+  if (!b64 || !sig) return null;
+  const expected = signPayload(b64, cfg.secret);
+  if (!safeEqualString(sig, expected)) return null;
+  try {
+    const parsed = JSON.parse(Buffer.from(b64, "base64url").toString("utf8")) as SessionPayload;
+    const now = Math.floor(Date.now() / 1000);
+    if (!parsed.sub || !parsed.exp || parsed.exp <= now) return null;
+    return {
+      email: parsed.sub,
+      role: parsed.role === "admin" ? "admin" : "owner",
+      name: parsed.name || cfg.name,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function buildSessionCookieHeader(token: string, reqHeaders?: Record<string, any>): string {
+  const isHttps =
+    process.env.NODE_ENV === "production" ||
+    Boolean(process.env.VERCEL) ||
+    String(reqHeaders?.["x-forwarded-proto"] || "").includes("https");
+  const secure = isHttps ? "; Secure" : "";
+  return `${MEDIA_SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_TTL_SECONDS}${secure}`;
+}
+
+export function clearSessionCookieHeader(reqHeaders?: Record<string, any>): string {
+  const isHttps =
+    process.env.NODE_ENV === "production" ||
+    Boolean(process.env.VERCEL) ||
+    String(reqHeaders?.["x-forwarded-proto"] || "").includes("https");
+  const secure = isHttps ? "; Secure" : "";
+  return `${MEDIA_SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`;
+}
+
+export function requireAdminSession(req: { headers?: Record<string, any> }): MediaAdminUser | null {
+  const cookie = typeof req.headers?.cookie === "string" ? req.headers.cookie : undefined;
+  return verifySessionCookie(cookie);
+}
