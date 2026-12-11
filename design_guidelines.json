@@ -1,0 +1,122 @@
+{
+  "theme_strategy": {
+    "mode": "light",
+    "rationale": "Nature-led luxury real estate requires bright, refined cream backgrounds and near-white skies. Dark mode feels too tech-heavy for 'golden-morning mountain imagery'."
+  },
+  "typography": {
+    "font_pairings": {
+      "english_headings": "Cormorant Garamond, serif",
+      "thai_headings": "Pridi, serif",
+      "english_body": "Manrope, sans-serif",
+      "thai_body": "Sarabun, sans-serif"
+    },
+    "hierarchy": {
+      "h1": "text-5xl md:text-6xl lg:text-7xl tracking-tighter leading-[1.1]",
+      "h2": "text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.2]",
+      "h3": "text-xl md:text-2xl tracking-normal",
+      "body": "text-base md:text-lg leading-relaxed text-gray-800",
+      "overline": "text-xs font-semibold uppercase tracking-[0.2em] text-gray-500"
+    },
+    "guidelines": "Use 'Cormorant Garamond' + 'Manrope' for English, and 'Pridi' + 'Sarabun' for Thai. Build a context or simple state to toggle font classes on the body tag instantly when language changes."
+  },
+  "colors": {
+    "backgrounds": {
+      "page_base": "#FAFAF8",
+      "card_surface": "#F2F2EC",
+      "banyan_zone": "#FFFFFF",
+      "footer": "#1A1A1A"
+    },
+    "text": {
+      "primary": "#1A1A1A",
+      "secondary": "#5C5C5C",
+      "accent": "#9CA38F"
+    },
+    "brand_accents": {
+      "sage_green": "#6B705C",
+      "golden_morning": "#D4AF37",
+      "stone": "#8A8A85"
+    }
+  },
+  "visual_enhancers": {
+    "borders": "1px solid rgba(0,0,0,0.06)",
+    "shadows": "shadow-[0_24px_48px_-12px_rgba(0,0,0,0.05)]",
+    "glassmorphism": "backdrop-blur-xl bg-white/70 border border-white/20 for sticky navs and floating CTA bars. Must never be fully transparent.",
+    "photography": "Clipped-frame treatment: never let images bleed edge-to-edge unless it's the hero. Containerize imagery with p-4 or p-8 spacing and subtle radii."
+  },
+  "layouts": {
+    "spacing": "Generous. Use p-12, p-24, p-32 to create breathing room. The luxury feel comes from negative space.",
+    "grids": "Asymmetrical. Avoid 3 equal columns. Use 1/3 + 2/3 splits. Mode A (Tetris Grid) from E1 guidelines for galleries.",
+    "banyan_tree_separation": "The Creston Hill content runs on cream (#FAFAF8). Banyan Group privileges MUST be placed in a starker, pristine white (#FFFFFF) container with subtle 1px border to demarcate the hospitality/branded zone from the estate zone."
+  },
+  "motion": {
+    "scrolling": "Implement smooth scrolling using lenis or @studio-freight/react-lenis.",
+    "hero_reveal": "Kinetic masked line-by-line reveal: Map over lines of text, wrap each in an overflow-hidden div, and animate the inner motion.div from y: '100%' to y: 0.",
+    "scroll_reveal": "Framer motion whileInView for fade-ups (opacity: 0, y: 30 to opacity: 1, y: 0).",
+    "parallax": "Use useScroll and useTransform on the Hero background image to move it slightly slower than the scroll speed."
+  },
+  "components": {
+    "navigation": "Sticky glassmorphism header. Must include Language Switcher (ENG/TH client-side toggle).",
+    "cta_bar": "Fixed premium bottom/floating bar: 'Call', 'LINE' (placeholder link), 'Book a Private Visit', 'Request Estate Information'. Must have high contrast.",
+    "manifesto": "Numbered chapters. Use large background numerals (text-8xl text-sage_green/10 font-light) behind the text.",
+    "editorial_marquee": "One slow marquee using react-fast-marquee. Serif font, tracking-wide, large gaps.",
+    "estate_plan_svg": "Create an SVG graphic representing the estate schematic. It must contain the Creston Hill logo overlay, a dashed zone indicating 'Banyan Tree Residences', an external line for 'M6 Highway', and a caption 'Not to scale, boundaries indicative'.",
+    "residence_gallery": "Show Type A (5406), B (5405), C (5404), D (5403) with the curated imagery. Use a slider or staggered bento grid.",
+    "contact_form": "Build an enquiry form using standard controlled inputs. Implement an API endpoint using FastAPI to save this to a database."
+  },
+  "pages": [
+    "Home",
+    "Estate Legacy",
+    "The Estate",
+    "Partnered Developments",
+    "Amenities",
+    "Contact & Location"
+  ],
+  "image_urls": [
+    {
+      "url": "https://images.unsplash.com/photo-1604223190546-a43e4c7f29d7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwxfHxtb3VudGFpbiUyMGdvbGRlbiUyMG1vcm5pbmclMjBzdW5saWdodHxlbnwwfHx8fDE3ODc1Mzg1Njd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Layered mountain ridges under a warm orange sky with long shadows",
+      "category": "Hero Background (Golden Morning Khao Yai)"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1761158494764-bbf2a2e2a70d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBtb2Rlcm4lMjBmb3Jlc3QlMjB2aWxsYSUyMGV4dGVyaW9yfGVufDB8fHx8MTc4NzUzODU2N3ww&ixlib=rb-4.1.0&q=85",
+      "description": "A modern house nestled amongst lush green trees",
+      "category": "Residence Type A / The Estate Exterior"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1644620630296-29cba85e7a19?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjBtb2Rlcm4lMjBmb3Jlc3QlMjB2aWxsYSUyMGV4dGVyaW9yfGVufDB8fHx8MTc4NzUzODU2N3ww&ixlib=rb-4.1.0&q=85",
+      "description": "A house on top of a hill surrounded by trees",
+      "category": "Residence Type B / Estate Overview"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1782795799287-a3ca32de0d72?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2ODh8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBsaXZpbmclMjByb29tJTIwbmF0dXJlJTIwdmlld3xlbnwwfHx8fDE3ODc1Mzg1Njd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Modern living and dining area with mountain view",
+      "category": "Residence Type C / Interior Nature View"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1758565811178-6341e9999f48?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2ODh8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjBsaXZpbmclMjByb29tJTIwbmF0dXJlJTIwdmlld3xlbnwwfHx8fDE3ODc1Mzg1Njd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Modern living room with large windows overlooking nature",
+      "category": "Residence Type D / Interior"
+    },
+    {
+      "url": "https://images.pexels.com/photos/31090083/pexels-photo-31090083.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "A luxurious spa entrance surrounded by tropical plants",
+      "category": "Amenities / Banyan Group Owner Privileges"
+    },
+    {
+      "url": "https://images.pexels.com/photos/9920936/pexels-photo-9920936.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "A quiet road meanders through the lush forest",
+      "category": "Contact & Location / Nearby Khao Yai Experiences"
+    }
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Use .jsx / .js files. Do NOT use TypeScript (.tsx).",
+    "Install framer-motion, lenis (or @studio-freight/react-lenis), react-fast-marquee, and lucide-react.",
+    "All interactive elements MUST include a data-testid attribute. E.g., data-testid='btn-book-visit'.",
+    "Do NOT use pure transparent backgrounds for navbars or dropdowns; always use a solid color or backdrop-blur with a tint.",
+    "Build a custom HTML/Tailwind structure for marketing layouts. Do not rely heavily on strict Shadcn Cards for creative sections.",
+    "Set up a React Context for bilingual (ENG/TH) state to allow instant client-side toggling.",
+    "Ensure the design remains fully responsive (mobile-first) but scale up typography gracefully.",
+    "Never center align body paragraphs. Keep them left-aligned for readability. Centered alignment is strictly for specific hero titles or brief pull quotes.",
+    "In the FastAPI backend, create a simple database schema (e.g., via SQLite) and an endpoint to handle POST requests from the contact form."
+  ]
+}

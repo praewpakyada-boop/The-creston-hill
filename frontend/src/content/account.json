@@ -1,0 +1,220 @@
+{
+  "en": {
+    "auth": {
+      "signIn": "Sign in",
+      "signOut": "Sign out",
+      "privateAccess": "Private Access",
+      "welcome": "Welcome",
+      "loginTitle": "Welcome to The Creston Hill",
+      "loginLead": "Sign in to enter your private estate area and the estate concierge.",
+      "email": "Email",
+      "password": "Password (min. 8 characters)",
+      "name": "Full name",
+      "signInBtn": "Sign in",
+      "createBtn": "Create account",
+      "orContinue": "or continue with",
+      "google": "Continue with Google",
+      "noAccount": "New to The Creston Hill?",
+      "haveAccount": "Already have an account?",
+      "createOne": "Create one",
+      "signInInstead": "Sign in instead"
+    },
+    "concierge": {
+      "title": "Estate Concierge",
+      "subtitle": "Residences · Masterplan · Private visits",
+      "greeting": "Good day. I am the estate concierge of The Creston Hill. How may I assist — the residences, the masterplan, or arranging a private visit?",
+      "placeholder": "Type your question…",
+      "open": "Open estate concierge",
+      "error": "The concierge is momentarily unavailable. Please call 080 777 3636."
+    },
+    "privatePage": {
+      "overline": "Private Access",
+      "title": "Your private estate area",
+      "lead": "Residence dossiers, the estate information set and your concierge — in one quiet place.",
+      "dossiers": "Residence dossiers",
+      "dossiersLead": "Floor plans and specifications, Types A–D.",
+      "infoSet": "Estate information set",
+      "infoSetLead": "Request the full estate information set from our team.",
+      "infoSetCta": "Request information set",
+      "conciergeCard": "Estate concierge",
+      "conciergeLead": "Ask anything about the estate — your assistant remembers this conversation.",
+      "conciergeCta": "Open concierge",
+      "memberSince": "Signed in as"
+    },
+    "legal": {
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "facebook": "Facebook",
+      "privacyMeta": "Privacy Notice — The Creston Hill",
+      "privacyOverline": "Privacy Notice",
+      "privacyTitle": "How we handle your data.",
+      "privacyLead": "This notice explains what The Creston Hill collects through this website and why, under the Personal Data Protection Act B.E. 2562 (PDPA).",
+      "privacySections": [
+        {
+          "title": "Who is responsible",
+          "text": "The operator of The Creston Hill, Ban Tha Maprang, Mu Si, Pak Chong, Nakhon Ratchasima 30130. Telephone 080 777 3636, info@thecrestonhill.com."
+        },
+        {
+          "title": "What we collect",
+          "text": "Enquiries: your name, email, telephone (optional), the subject of your enquiry and your message. Accounts: your name, email and a securely hashed password, or the name and email Google shares when you sign in with Google. Estate concierge: the messages you exchange with the concierge."
+        },
+        {
+          "title": "Why we use it",
+          "text": "To reply to your enquiry, arrange a visit you have asked for and operate your private access area. The legal basis is taking steps at your request before entering into a contract (PDPA section 24(3)). We do not use your data for marketing unless you ask us to."
+        },
+        {
+          "title": "Who receives it",
+          "text": "The estate team. Concierge messages are processed by the AI model provider you select in the concierge (OpenAI, Anthropic or Google) to generate a reply. We do not sell or rent your data."
+        },
+        {
+          "title": "How long we keep it",
+          "text": "Up to 24 months after our last contact with you, after which it is deleted."
+        },
+        {
+          "title": "Your rights",
+          "text": "You may ask to access, receive a copy of, correct or delete your data, object to its use or ask us to restrict it, by contacting us at the details above. You may also complain to the Office of the Personal Data Protection Committee."
+        }
+      ],
+      "termsMeta": "Website Terms — The Creston Hill",
+      "termsOverline": "Website Terms",
+      "termsTitle": "Reading this website.",
+      "termsLead": "Please read the following before relying on anything shown here.",
+      "termsSections": [
+        {
+          "title": "Archive information",
+          "text": "Masterplans, residence specifications, images and floor plans are presented as reference material from the developer's brochures. They do not establish current inventory, ownership, condition, availability, price or an offer to sell."
+        },
+        {
+          "title": "Renderings and photographs",
+          "text": "Renderings are design-stage illustrations and are labelled as such. Photographs of completed residences show one example of each type; furniture and styling are not included."
+        },
+        {
+          "title": "Current information",
+          "text": "Confirm current specifications, access, availability, transaction terms and appointment details directly with the estate team before relying on them."
+        },
+        {
+          "title": "Appointments",
+          "text": "An enquiry does not create a confirmed appointment. Confirmation comes directly from the estate team."
+        },
+        {
+          "title": "Banyan Tree Residences",
+          "text": "Banyan Tree Residences Creston Hill is developed by Creston Holding Ltd. and managed by Banyan Group. Its branded-residence offer is separate from The Creston Hill estate content on this website."
+        }
+      ],
+      "notFoundMeta": "Page not found — The Creston Hill",
+      "notFoundOverline": "404",
+      "notFoundTitle": "This path leads nowhere.",
+      "notFoundLead": "The page you are looking for has moved or does not exist.",
+      "notFoundHome": "Return home"
+    }
+  },
+  "th": {
+    "auth": {
+      "signIn": "เข้าสู่ระบบ",
+      "signOut": "ออกจากระบบ",
+      "privateAccess": "พื้นที่ส่วนตัว",
+      "welcome": "ยินดีต้อนรับ",
+      "loginTitle": "ยินดีต้อนรับสู่เดอะ เครสตัน ฮิลล์",
+      "loginLead": "เข้าสู่ระบบเพื่อเข้าถึงพื้นที่ส่วนตัวของเอสเตทและผู้ช่วยคอนเซียร์จ",
+      "email": "อีเมล",
+      "password": "รหัสผ่าน (อย่างน้อย 8 ตัวอักษร)",
+      "name": "ชื่อ–นามสกุล",
+      "signInBtn": "เข้าสู่ระบบ",
+      "createBtn": "สร้างบัญชี",
+      "orContinue": "หรือเข้าสู่ระบบด้วย",
+      "google": "เข้าสู่ระบบด้วย Google",
+      "noAccount": "ยังไม่มีบัญชี?",
+      "haveAccount": "มีบัญชีอยู่แล้ว?",
+      "createOne": "สร้างบัญชี",
+      "signInInstead": "เข้าสู่ระบบ"
+    },
+    "concierge": {
+      "title": "คอนเซียร์จเอสเตท",
+      "subtitle": "บ้านพักอาศัย · แผนผัง · นัดหมายเยี่ยมชม",
+      "greeting": "สวัสดีครับ/ค่ะ ฉันคือคอนเซียร์จประจำเดอะ เครสตัน ฮิลล์ ไม่ทราบว่าจะให้ช่วยเหลือเรื่องใดดี — บ้านพักอาศัย แผนผังแม่บท หรือการนัดหมายเยี่ยมชมส่วนตัว",
+      "placeholder": "พิมพ์คำถามของคุณ…",
+      "open": "เปิดคอนเซียร์จเอสเตท",
+      "error": "ขออภัย คอนเซียร์จไม่พร้อมให้บริการชั่วคราว โปรดโทร 080 777 3636"
+    },
+    "privatePage": {
+      "overline": "พื้นที่ส่วนตัว",
+      "title": "พื้นที่ส่วนตัวของเอสเตท",
+      "lead": "เอกสารบ้านแต่ละแบบ ชุดข้อมูลเอสเตท และคอนเซียร์จของคุณ — รวมในที่เดียวอันเงียบสงบ",
+      "dossiers": "เอกสารบ้านพักอาศัย",
+      "dossiersLead": "แปลนชั้นและข้อมูลจำเพาะ แบบ A–D",
+      "infoSet": "ชุดข้อมูลเอสเตท",
+      "infoSetLead": "ขอชุดข้อมูลเอสเตทฉบับสมบูรณ์จากทีมงานของเรา",
+      "infoSetCta": "ขอชุดข้อมูล",
+      "conciergeCard": "คอนเซียร์จเอสเตท",
+      "conciergeLead": "สอบถามเรื่องใดก็ได้เกี่ยวกับเอสเตท — ผู้ช่วยของคุณจำบทสนทนานี้ได้",
+      "conciergeCta": "เปิดคอนเซียร์จ",
+      "memberSince": "เข้าสู่ระบบในชื่อ"
+    },
+    "legal": {
+      "privacy": "ความเป็นส่วนตัว",
+      "terms": "ข้อกำหนด",
+      "facebook": "Facebook",
+      "privacyMeta": "ประกาศความเป็นส่วนตัว — เดอะ เครสตัน ฮิลล์",
+      "privacyOverline": "ประกาศความเป็นส่วนตัว",
+      "privacyTitle": "เราดูแลข้อมูลของท่านอย่างไร",
+      "privacyLead": "ประกาศนี้อธิบายว่าเดอะ เครสตัน ฮิลล์ เก็บข้อมูลใดผ่านเว็บไซต์นี้ และเพื่ออะไร ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562",
+      "privacySections": [
+        {
+          "title": "ผู้ควบคุมข้อมูลส่วนบุคคล",
+          "text": "ผู้ดำเนินการโครงการเดอะ เครสตัน ฮิลล์ บ้านท่ามะปรางค์ ตำบลหมูสี อำเภอปากช่อง จังหวัดนครราชสีมา 30130 โทร 080 777 3636 อีเมล info@thecrestonhill.com"
+        },
+        {
+          "title": "ข้อมูลที่เก็บ",
+          "text": "การสอบถาม: ชื่อ อีเมล เบอร์โทรศัพท์ (ไม่บังคับ) หัวข้อที่สอบถาม และข้อความของท่าน บัญชีผู้ใช้: ชื่อ อีเมล และรหัสผ่านที่เข้ารหัสอย่างปลอดภัย หรือชื่อและอีเมลที่ Google ส่งให้เมื่อท่านเข้าสู่ระบบด้วย Google คอนเซียร์จ: ข้อความที่ท่านสนทนากับคอนเซียร์จ"
+        },
+        {
+          "title": "วัตถุประสงค์",
+          "text": "เพื่อตอบคำสอบถาม นัดหมายการเข้าชมตามที่ท่านร้องขอ และให้บริการพื้นที่ส่วนตัวของท่าน โดยอาศัยฐานการดำเนินการตามคำขอของท่านก่อนเข้าทำสัญญา (มาตรา 24(3)) จะไม่นำไปใช้เพื่อการตลาด เว้นแต่ท่านร้องขอ"
+        },
+        {
+          "title": "ผู้รับข้อมูล",
+          "text": "ทีมเอสเตท ข้อความในคอนเซียร์จจะถูกประมวลผลโดยผู้ให้บริการโมเดล AI ที่ท่านเลือก (OpenAI, Anthropic หรือ Google) เพื่อสร้างคำตอบ ไม่มีการขายหรือให้เช่าข้อมูลของท่าน"
+        },
+        {
+          "title": "ระยะเวลาการเก็บรักษา",
+          "text": "ไม่เกิน 24 เดือนนับจากการติดต่อครั้งล่าสุด หลังจากนั้นจะลบข้อมูล"
+        },
+        {
+          "title": "สิทธิของท่าน",
+          "text": "ท่านมีสิทธิขอเข้าถึง ขอรับสำเนา ขอแก้ไข ขอลบ คัดค้าน หรือขอให้ระงับการใช้ข้อมูล โดยติดต่อตามช่องทางข้างต้น และมีสิทธิร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล"
+        }
+      ],
+      "termsMeta": "ข้อกำหนดการใช้เว็บไซต์ — เดอะ เครสตัน ฮิลล์",
+      "termsOverline": "ข้อกำหนดการใช้เว็บไซต์",
+      "termsTitle": "ก่อนอ่านเว็บไซต์นี้",
+      "termsLead": "โปรดอ่านข้อความต่อไปนี้ก่อนนำข้อมูลบนเว็บไซต์ไปใช้",
+      "termsSections": [
+        {
+          "title": "ข้อมูลจากเอกสารจัดเก็บ",
+          "text": "ผังแม่บท ข้อมูลจำเพาะ ภาพ และแปลนบ้าน นำเสนอเป็นข้อมูลอ้างอิงจากโบรชัวร์ของผู้พัฒนา ไม่ได้ยืนยันจำนวนแปลงคงเหลือ กรรมสิทธิ์ สภาพ ความพร้อม ราคา หรือเป็นข้อเสนอขาย"
+        },
+        {
+          "title": "ภาพจำลองและภาพถ่าย",
+          "text": "ภาพจำลองเป็นภาพในขั้นออกแบบและมีการระบุไว้ ภาพถ่ายบ้านที่สร้างแล้วเป็นตัวอย่างหนึ่งหลังของแต่ละแบบ ไม่รวมเฟอร์นิเจอร์และการตกแต่ง"
+        },
+        {
+          "title": "ข้อมูลปัจจุบัน",
+          "text": "โปรดยืนยันข้อมูลจำเพาะ เส้นทาง ความพร้อม เงื่อนไขการซื้อขาย และการนัดหมายกับทีมเอสเตทโดยตรงก่อนนำไปใช้"
+        },
+        {
+          "title": "การนัดหมาย",
+          "text": "การส่งคำสอบถามไม่ถือเป็นการยืนยันนัดหมาย การยืนยันจะมาจากทีมเอสเตทโดยตรง"
+        },
+        {
+          "title": "บันยันทรี เรสซิเดนซ์",
+          "text": "บันยันทรี เรสซิเดนซ์ เครสตัน ฮิลล์ พัฒนาโดยบริษัท เครสตัน โฮลดิ้ง จำกัด และบริหารโดยบันยัน กรุ๊ป ข้อเสนอบ้านแบรนด์ดังกล่าวแยกจากเนื้อหาเอสเตทเดอะ เครสตัน ฮิลล์ บนเว็บไซต์นี้"
+        }
+      ],
+      "notFoundMeta": "ไม่พบหน้า — เดอะ เครสตัน ฮิลล์",
+      "notFoundOverline": "404",
+      "notFoundTitle": "ไม่พบเส้นทางนี้",
+      "notFoundLead": "หน้าที่ท่านค้นหาถูกย้ายหรือไม่มีอยู่",
+      "notFoundHome": "กลับหน้าแรก"
+    }
+  }
+}

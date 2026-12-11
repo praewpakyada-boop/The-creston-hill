@@ -1,7 +1,0 @@
-{
-  "release": "V4.4.2 Owner Studio Edition",
-  "targetProject": "latest-version",
-  "PRODUCTION_HOLD": true,
-  "baseline": "db424960747fd6a31ebc7d277bd3ce5d3e7a2d18",
-  "publication": "preview-only"
-}
