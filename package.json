@@ -12,7 +12,12 @@
     "lint": "tsc --noEmit",
     "check:publication": "node scripts/check-publication-gates.cjs",
     "check:i18n": "node scripts/check-i18n.mjs",
-    "test:enquiries": "tsx --test tests/enquiries.test.ts"
+    "test:enquiries": "tsx --test tests/enquiries.test.ts",
+    "test:site-gate": "tsx --test src/utils/siteGate.test.ts tests/site-gate-handlers.test.ts",
+    "test:cms": "tsx --test tests/media-storage.test.ts tests/cms-workflow.test.ts tests/editor-handler.test.ts",
+    "test:unit": "tsx --test src/data/footer.test.ts src/lib/editorialAtelier.test.ts src/lib/editorialMotion.test.ts src/lib/estateSearch.test.ts src/lib/googleDocsParser.test.ts src/lib/mediaLoading.test.ts src/utils/cookieConsent.test.ts src/utils/imageOptimizer.test.ts src/utils/lightbox.test.ts src/utils/validation.test.ts",
+    "test": "npm run test:enquiries && npm run test:site-gate && npm run test:cms && npm run test:unit",
+    "audit:report": "npm audit --audit-level=high"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
