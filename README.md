@@ -1,25 +1,45 @@
-# The Creston Hill — Private Estate Land in Khao Yai
+# The Creston Hill
 
-Official bilingual (EN / TH) web application for **The Creston Hill** (`crestonhill.com`), a private estate land offering in Khao Yai, Thailand.
+Bilingual (EN/TH) website for The Creston Hill, a private estate in Mu Si, Pak Chong, Khao Yai.
 
-## Run Locally
+- `frontend/` — React 19 + React Router 7 + Tailwind (CRA via craco). English at `/…`, Thai at `/th/…`.
+- `backend/` — FastAPI + MongoDB: enquiries, accounts (Private Access) and the estate concierge.
+- `docs/DESIGN_SYSTEM.md` — palette, type, layout, motion, components, and the design-direction decision.
+- `docs/CONTENT_REVIEW.md` — sources for every published fact, removed content, and items awaiting approval.
 
-**Prerequisites:** Node.js 20+
+## Local preview
 
-1. Install dependencies:
-   `npm install`
-2. Configure environment variables in `.env` (see `.env.example` for `VITE_GOOGLE_MAPS_API_KEY`, `SITE_ACCESS_PASSWORD`, and optional `GEMINI_API_KEY`).
-3. Start the development server:
-   `npm run dev`
-4. Build and run in production mode:
-   `npm run build && NODE_ENV=production ./node_modules/.bin/tsx server.ts`
+```bash
+cd frontend
+yarn install            # or: npm install --legacy-peer-deps
+REACT_APP_BACKEND_URL=http://localhost:8001 yarn start
+```
 
-## Governance & Owner Sign-Off
+The site runs without the backend; the enquiry form then shows its "could not be sent" state.
+Design directions for comparison: `/design/a` (chosen) and `/design/b`.
 
-- **Locked Editorial, Terminology & Design Rules (v5):** See [LOCKED-DECISIONS.md](./LOCKED-DECISIONS.md) (also enforced in [.agents/rules/creston-locked-decisions.md](./.agents/rules/creston-locked-decisions.md)).
-- **Pending Owner Sign-Off Items (Hidden Until Confirmed):** See [OPEN-ITEMS.md](./OPEN-ITEMS.md). Every unconfirmed stat or policy line uses `confirmed: false` in code so no placeholder ever leaks onto the live website.
+## Reading enquiries
 
-## Media CMS storage security
+Enquiries are stored in MongoDB. To read them through the API, set `ADMIN_TOKEN` on the backend and send it as a header:
 
-The media CMS requires a private Blob store; public storage is not supported.
-See [private storage configuration and existing-public-data remediation](./docs/media-storage-security.md).
+```bash
+curl -H "X-Admin-Token: $ADMIN_TOKEN" https://<backend>/api/enquiries
+```
+
+Without `ADMIN_TOKEN` the listing is switched off.
+
+## Checks
+
+CI (`.github/workflows/ci.yml`) builds the frontend with warnings treated as errors and runs the backend access test (`tests/test_enquiries_access.py`).
+
+## Production build
+
+```bash
+cd frontend && CI=true yarn build
+```
+
+Serve `frontend/build` with a fallback to `index.html` for client-side routes (including `/th/*`).
+
+## AI Studio preview branch
+
+For this branch only, use the repository-root `package.json` with `npm run dev` and `npm run build`. See `AI_STUDIO_MIGRATION_NOTES.md`. The original CRA run instructions above describe the legacy baseline.
