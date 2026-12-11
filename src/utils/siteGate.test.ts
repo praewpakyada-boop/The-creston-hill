@@ -4,6 +4,7 @@ import {
   SITE_GATE_COOKIE_NAME,
   buildSiteGateCookieHeader,
   createSiteGateToken,
+  getConfiguredSitePassword,
   isSiteGateEnabled,
   parseCookieHeader,
   verifySiteGateCookie,
@@ -51,4 +52,22 @@ test('parseCookieHeader and buildSiteGateCookieHeader format secure HttpOnly coo
 
   const parsed = parseCookieHeader('foo=bar; tch_site_gate=abc123');
   assert.equal(parsed[SITE_GATE_COOKIE_NAME], 'abc123');
+});
+
+test('legacy SITE_PASSWORD is honoured only when SITE_ACCESS_PASSWORD is unset', () => {
+  assert.equal(getConfiguredSitePassword({ SITE_PASSWORD: 'legacy' }), 'legacy');
+  assert.equal(isSiteGateEnabled({ SITE_PASSWORD: 'legacy' }), true);
+  assert.equal(getConfiguredSitePassword({ SITE_ACCESS_PASSWORD: 'canonical', SITE_PASSWORD: 'legacy' }), 'canonical');
+  assert.equal(getConfiguredSitePassword({ SITE_ACCESS_PASSWORD: '  ', SITE_PASSWORD: 'legacy' }), 'legacy');
+  assert.equal(isSiteGateEnabled({ SITE_PASSWORD: 'legacy', SITE_ACCESS_ENABLED: 'false' }), false);
+});
+
+test('explicitly enabled gate without a password stays locked (fail-closed)', () => {
+  const env = { SITE_ACCESS_ENABLED: 'true' };
+  assert.equal(isSiteGateEnabled(env), true);
+  assert.equal(getConfiguredSitePassword(env), '');
+  assert.equal(verifySitePassword('', ''), false);
+  assert.equal(verifySitePassword('anything', ''), false);
+  const forged = createSiteGateToken('', 'secret');
+  assert.equal(verifySiteGateCookie(`${SITE_GATE_COOKIE_NAME}=${forged}`, '', 'secret'), false);
 });

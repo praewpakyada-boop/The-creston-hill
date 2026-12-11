@@ -4,19 +4,42 @@ export const SITE_GATE_COOKIE_NAME = 'tch_site_gate';
 export const SITE_GATE_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 export interface SiteGateEnv {
+  /** Canonical pre-publish password. */
   SITE_ACCESS_PASSWORD?: string;
+  /** Legacy alias, honoured only when SITE_ACCESS_PASSWORD is unset (backward compatibility). */
+  SITE_PASSWORD?: string;
+  /** Optional explicit switch: "false" disables the gate, "true" forces it on (fail-closed). */
   SITE_ACCESS_ENABLED?: string;
   SITE_ACCESS_SECRET?: string;
 }
 
-export function getConfiguredSitePassword(env: SiteGateEnv): string {
-  return typeof env.SITE_ACCESS_PASSWORD === 'string' ? env.SITE_ACCESS_PASSWORD.trim() : '';
+const FALSE_FLAGS = new Set(['false', '0', 'off', 'no']);
+const TRUE_FLAGS = new Set(['true', '1', 'on', 'yes']);
+
+function clean(value: unknown): string {
+  return typeof value === 'string' ? value.trim() : '';
 }
 
+/**
+ * Resolves the configured password. SITE_ACCESS_PASSWORD wins; the legacy
+ * SITE_PASSWORD name is used only when the canonical name is unset or blank.
+ */
+export function getConfiguredSitePassword(env: SiteGateEnv): string {
+  return clean(env.SITE_ACCESS_PASSWORD) || clean(env.SITE_PASSWORD);
+}
+
+/**
+ * Gate is on when a password is configured, unless explicitly disabled.
+ * SITE_ACCESS_ENABLED=true without any password keeps the gate ON and locked
+ * (fail-closed): no password can unlock it until one is configured.
+ */
 export function isSiteGateEnabled(env: SiteGateEnv): boolean {
-  const flag = typeof env.SITE_ACCESS_ENABLED === 'string' ? env.SITE_ACCESS_ENABLED.trim().toLowerCase() : '';
-  if (flag === 'false' || flag === '0' || flag === 'off' || flag === 'no') {
+  const flag = clean(env.SITE_ACCESS_ENABLED).toLowerCase();
+  if (FALSE_FLAGS.has(flag)) {
     return false;
+  }
+  if (TRUE_FLAGS.has(flag)) {
+    return true;
   }
   return getConfiguredSitePassword(env).length > 0;
 }
@@ -66,7 +89,8 @@ export function verifySiteGateCookie(
   secret?: string,
 ): boolean {
   const configured = password.trim();
-  if (!configured) return true;
+  // Fail closed: with no configured password no cookie can be valid.
+  if (!configured) return false;
   const cookies = parseCookieHeader(cookieHeader);
   const token = cookies[SITE_GATE_COOKIE_NAME];
   if (!token) return false;
