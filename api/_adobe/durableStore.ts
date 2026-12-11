@@ -1,0 +1,103 @@
+/**
+ * Small JSON key/value store with compare-and-swap writes, used for Adobe job
+ * ownership records and request metering.
+ *
+ * - `vercel-blob`: private Vercel Blob objects with ETag (`ifMatch`) conditional
+ *   writes, so every server instance shares the same records and counters.
+ * - `memory`: per-process map. Local development and tests only; deployed
+ *   runtimes refuse to run Adobe jobs without a shared store (see resolve…).
+ */
+import { BlobPreconditionFailedError, get, put } from "@vercel/blob";
+
+export interface StoredJson<T> {
+  value: T;
+  etag: string;
+}
+
+export interface DurableJsonStore {
+  readonly kind: "vercel-blob" | "memory";
+  read<T>(key: string): Promise<StoredJson<T> | null>;
+  /**
+   * Writes `value`. With `etag: null` the write only succeeds when the key does
+   * not exist yet; with an etag it only succeeds when the stored etag matches.
+   * Returns false on a write conflict (another writer got there first).
+   */
+  write<T>(key: string, value: T, expect: { etag: string | null }): Promise<boolean>;
+}
+
+const KEY_PATTERN = /^[a-z0-9][a-z0-9/_.-]{0,200}$/;
+
+function assertKey(key: string) {
+  if (!KEY_PATTERN.test(key) || key.includes("..")) throw new Error("Invalid store key.");
+}
+
+export function createMemoryStore(): DurableJsonStore {
+  const data = new Map<string, { json: string; etag: number }>();
+  let seq = 0;
+  return {
+    kind: "memory",
+    async read<T>(key: string) {
+      assertKey(key);
+      const hit = data.get(key);
+      return hit ? { value: JSON.parse(hit.json) as T, etag: String(hit.etag) } : null;
+    },
+    async write<T>(key: string, value: T, expect: { etag: string | null }) {
+      assertKey(key);
+      const hit = data.get(key);
+      if (expect.etag === null ? Boolean(hit) : !hit || String(hit.etag) !== expect.etag) return false;
+      seq += 1;
+      data.set(key, { json: JSON.stringify(value), etag: seq });
+      return true;
+    },
+  };
+}
+
+export function createBlobStore(prefix = "adobe-jobs"): DurableJsonStore {
+  const path = (key: string) => `${prefix}/${key}.json`;
+  return {
+    kind: "vercel-blob",
+    async read<T>(key: string) {
+      assertKey(key);
+      // get() resolves null only for a missing object; any other failure throws.
+      const res = await get(path(key), { access: "private", useCache: false });
+      if (res === null) return null;
+      if (res.statusCode !== 200 || !res.stream) throw new Error("Unexpected Blob read result.");
+      const text = await new Response(res.stream).text();
+      return { value: JSON.parse(text) as T, etag: res.blob.etag };
+    },
+    async write<T>(key: string, value: T, expect: { etag: string | null }) {
+      assertKey(key);
+      try {
+        await put(path(key), JSON.stringify(value), {
+          access: "private",
+          addRandomSuffix: false,
+          contentType: "application/json",
+          cacheControlMaxAge: 60,
+          ...(expect.etag === null ? { allowOverwrite: false } : { ifMatch: expect.etag }),
+        });
+        return true;
+      } catch (err) {
+        if (err instanceof BlobPreconditionFailedError) return false;
+        // A create-only write that finds an existing object is also a conflict;
+        // the caller re-reads and retries, and gives up (fails closed) if it persists.
+        if (expect.etag === null) return false;
+        throw err;
+      }
+    },
+  };
+}
+
+export function isDeployedRuntime(env: NodeJS.ProcessEnv = process.env): boolean {
+  return Boolean(env.VERCEL) || env.NODE_ENV === "production";
+}
+
+/**
+ * Shared store when a Blob token is configured; per-process memory only for
+ * local development. Returns null for a deployed runtime without a shared
+ * store, so callers fail closed instead of metering per instance.
+ */
+export function resolveDurableStore(env: NodeJS.ProcessEnv = process.env): DurableJsonStore | null {
+  if ((env.BLOB_READ_WRITE_TOKEN || "").trim()) return createBlobStore();
+  if (isDeployedRuntime(env)) return null;
+  return createMemoryStore();
+}

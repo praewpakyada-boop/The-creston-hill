@@ -21,8 +21,15 @@ import {
 } from './src/lib/estateSearch';
 
 import mediaApiHandler from './api/media';
-import { requireAdminSession } from './api/_media/lib/auth';
 import { createConcurrencyGuard, createRateLimiter } from './api/_lib/rateLimit';
+import { resolveDurableStore } from './api/_adobe/durableStore';
+import {
+  ADOBE_MAX_BODY_BYTES,
+  getAdobeJobStatus,
+  limitsFromEnv,
+  storageHostsFromEnv,
+  submitAdobeJob,
+} from './api/_adobe/jobs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -34,6 +41,8 @@ async function startServer() {
   // Media uploads need the larger limit; mount it before the general 1 MB parser,
   // otherwise the general parser consumes the body first and rejects >1 MB uploads.
   app.use('/api/media', express.json({ limit: '6mb' }));
+  // Adobe job requests are small, strictly validated JSON.
+  app.use('/api/adobe/photoshop/job', express.json({ limit: ADOBE_MAX_BODY_BYTES }));
   app.use(express.json({ limit: '1mb' }));
 
   const startedAt = new Date().toISOString();
@@ -309,78 +318,32 @@ async function startServer() {
     });
   });
 
-  const adobeJobLimiter = createRateLimiter({ windowMs: 60_000, perClient: 30, global: 120 });
+  // Owner-only, allowlisted Adobe jobs. See api/_adobe/jobs.ts: the browser names an
+  // operation; the server fixes the Adobe destination, meters usage in shared storage
+  // and binds each job to the session that created it.
+  const adobeJobDeps = () => ({
+    store: resolveDurableStore(),
+    fetchImpl: fetch,
+    getAccessToken: getAdobeAccessToken,
+    clientId: (process.env.ADOBE_CLIENT_ID || '').trim(),
+    limits: limitsFromEnv(),
+    extraStorageHosts: storageHostsFromEnv(),
+    log: (message: string) => console.warn(message),
+  });
 
   app.post('/api/adobe/photoshop/job', async (req, res) => {
-    // Uses the operator's Adobe service credentials: owner session required.
-    if (!requireAdminSession(req)) {
-      res.set('Cache-Control', 'no-store');
-      res.status(401).json({ detail: 'Owner authentication required.' });
-      return;
-    }
-    if (!adobeJobLimiter.take(String(req.ip || 'unknown'))) {
-      res.status(429).json({ detail: 'Too many Adobe job requests. Please wait a minute.' });
-      return;
-    }
-    try {
-      const endpoint = typeof req.body?.endpoint === 'string' ? req.body.endpoint.trim() : '';
-      const payload = req.body?.payload;
-      if (!endpoint || !/^https:\/\/(image\.adobe\.io|firefly-api\.adobe\.io)\//.test(endpoint)) {
-        res.status(400).json({
-          detail: 'Endpoint must target https://image.adobe.io/ or https://firefly-api.adobe.io/.',
-        });
-        return;
-      }
-      const token = await getAdobeAccessToken();
-      const apiRes = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'x-api-key': (process.env.ADOBE_CLIENT_ID || '').trim(),
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(payload || {}),
-      });
-      const text = await apiRes.text();
-      res.status(apiRes.status).type('application/json').send(text);
-    } catch (err) {
-      res.status(502).json({
-        detail: err instanceof Error ? err.message : 'Adobe API request failed.',
-      });
-    }
+    const out = await submitAdobeJob({ headers: req.headers, body: req.body }, adobeJobDeps());
+    res.set('Cache-Control', 'no-store');
+    res.status(out.status).json(out.body);
   });
 
   app.get('/api/adobe/photoshop/job-status', async (req, res) => {
-    // Uses the operator's Adobe service credentials: owner session required.
-    if (!requireAdminSession(req)) {
-      res.set('Cache-Control', 'no-store');
-      res.status(401).json({ detail: 'Owner authentication required.' });
-      return;
-    }
-    if (!adobeJobLimiter.take(String(req.ip || 'unknown'))) {
-      res.status(429).json({ detail: 'Too many Adobe job requests. Please wait a minute.' });
-      return;
-    }
-    try {
-      const statusUrl = typeof req.query.url === 'string' ? req.query.url.trim() : '';
-      if (!statusUrl || !/^https:\/\/(image\.adobe\.io|firefly-api\.adobe\.io)\//.test(statusUrl)) {
-        res.status(400).json({ detail: 'Invalid Adobe job status URL.' });
-        return;
-      }
-      const token = await getAdobeAccessToken();
-      const apiRes = await fetch(statusUrl, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'x-api-key': (process.env.ADOBE_CLIENT_ID || '').trim(),
-        },
-      });
-      const text = await apiRes.text();
-      res.status(apiRes.status).type('application/json').send(text);
-    } catch (err) {
-      res.status(502).json({
-        detail: err instanceof Error ? err.message : 'Adobe job status check failed.',
-      });
-    }
+    const out = await getAdobeJobStatus(
+      { headers: req.headers, query: req.query as Record<string, unknown> },
+      adobeJobDeps(),
+    );
+    res.set('Cache-Control', 'no-store');
+    res.status(out.status).json(out.body);
   });
 
   app.get('/api/concierge/history', (_req, res) => {

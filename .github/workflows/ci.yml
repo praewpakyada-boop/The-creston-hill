@@ -48,6 +48,8 @@ jobs:
         run: npm run test:site-gate
       - name: CMS and editor security tests
         run: npm run test:cms
+      - name: Adobe job proxy security tests
+        run: npm run test:security
       - name: Unit tests
         run: npm run test:unit
       - name: Production build
