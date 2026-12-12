@@ -135,11 +135,16 @@ test("live: storage failures fail closed (invalid token)", opts, async () => {
   });
 });
 
-test("live: CMS state on a private store reads as empty, not as a failure", opts, async () => {
+test("live: CMS state on a private store reads as empty or stored, never as a failure", opts, async () => {
+  // Since the Preview branch uses this store, it may already hold Preview CMS state.
+  // The expected source follows what is really in the store: no state object means a
+  // confirmed-empty read ("initial"); an existing one must read back as "stored".
+  // Either way a read error would throw (503), which fails this test.
+  const existing = (await list({ prefix: "cms/preview/media-store.json" })).blobs
+    .some((b) => b.pathname === "cms/preview/media-store.json");
   await withEnv({ VERCEL: "1", VERCEL_ENV: "preview", BLOB_STORE_ACCESS: undefined }, async () => {
     const state = await readStoreState();
-    // The test store holds no cms/preview state: a confirmed-empty read, not a 503.
-    assert.equal(getStateSource(state), "initial");
+    assert.equal(getStateSource(state), existing ? "stored" : "initial");
   });
 });
 
