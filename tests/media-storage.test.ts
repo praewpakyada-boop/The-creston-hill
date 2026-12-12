@@ -295,3 +295,27 @@ test("binary deletion only targets media paths and never runs on preview deploym
   await deleteBinaryObjects(["originals/ast-1-photo.jpg", "variants/ast-1/desktop.webp"]);
   assert.equal(dispatch.mock.callCount(), 0, "nothing was sent to Blob");
 });
+
+test("owners can tell an empty CMS store from stored state; a public-store 400 is a 503, never empty", async () => {
+  // Blob 404: storage confirmed empty.
+  agent.get(privateOrigin).intercept({ method: "GET", path: stateReadPath }).reply(404, "");
+  const empty = await invoke(undefined, { method: "GET", query: { endpoint: "state", mode: "admin" } });
+  assert.equal(empty.status, 200);
+  assert.equal(empty.payload.stateSource, "initial");
+  // Blob 200: state read from storage.
+  agent.get(privateOrigin).intercept({ method: "GET", path: stateReadPath }).reply(200, JSON.stringify(createEmptyState()));
+  const stored = await invoke(undefined, { method: "GET", query: { endpoint: "state", mode: "admin" } });
+  assert.equal(stored.status, 200);
+  assert.equal(stored.payload.stateSource, "stored");
+  // Blob 400 (what a public store answers on the private host): failed read, not empty.
+  agent.get(privateOrigin).intercept({ method: "GET", path: stateReadPath }).reply(400, "");
+  const failed = await invoke(undefined, { method: "GET", query: { endpoint: "state", mode: "admin" } });
+  assert.equal(failed.status, 503);
+  assert.equal(failed.payload.stateSource, undefined);
+  // The public payload is unchanged: no diagnostic field for visitors.
+  agent.get(privateOrigin).intercept({ method: "GET", path: stateReadPath }).reply(404, "");
+  const pub = await invoke(undefined, { method: "GET", query: { endpoint: "state", mode: "published" }, authenticated: false });
+  assert.equal(pub.status, 200);
+  assert.equal(pub.payload.stateSource, undefined);
+  agent.assertNoPendingInterceptors();
+});

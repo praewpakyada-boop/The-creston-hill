@@ -226,11 +226,28 @@ export function parseStoreState(text: string): MediaStoreState {
  * initialises fresh defaults; any other failure throws MediaStoreReadError so a
  * subsequent write can never overwrite real published content with empty state.
  */
+/**
+ * States created because the store holds no state yet (confirmed absent, or no
+ * storage configured), as opposed to states read from storage. A failed read
+ * never reaches this set: it throws MediaStoreReadError instead.
+ */
+const initialStates = new WeakSet<MediaStoreState>();
+function initialState(): MediaStoreState {
+  const state = createEmptyState();
+  initialStates.add(state);
+  return state;
+}
+
+/** "stored" = read from storage; "initial" = storage confirmed empty (or unconfigured). */
+export function getStateSource(state: MediaStoreState): "stored" | "initial" {
+  return initialStates.has(state) ? "initial" : "stored";
+}
+
 export async function readStoreState(): Promise<MediaStoreState> {
   const storage = getStorageMode();
   const statePath = getStatePathname();
   if (storage.mode === "unconfigured") {
-    return createEmptyState();
+    return initialState();
   }
   try {
     if (storage.mode === "local-fs") {
@@ -238,14 +255,14 @@ export async function readStoreState(): Promise<MediaStoreState> {
       try {
         text = fs.readFileSync(localFilePath(statePath), "utf8");
       } catch (err) {
-        if ((err as NodeJS.ErrnoException).code === "ENOENT") return createEmptyState();
+        if ((err as NodeJS.ErrnoException).code === "ENOENT") return initialState();
         throw err;
       }
       return parseStoreState(text);
     }
     const res = await get(statePath, { access: storage.access, useCache: false });
     // @vercel/blob get() returns null only for 404; auth/network failures throw.
-    if (res === null) return createEmptyState();
+    if (res === null) return initialState();
     if (res.statusCode !== 200 || !res.stream) throw new MediaStoreReadError();
     return parseStoreState(await new Response(res.stream).text());
   } catch (err) {

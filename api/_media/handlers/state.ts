@@ -5,6 +5,7 @@ import {
   buildPublicAssetUrls,
   buildUsageMap,
   deleteBinaryObjects,
+  getStateSource,
   getStorageMode,
   readStoreState,
   serializePublicPayload,
@@ -44,6 +45,9 @@ export default async function handler(req: any, res: any) {
         user,
         storageMode: storage.mode,
         storageAccess: storage.access,
+        // Owner-only diagnostic: "initial" means storage holds no CMS state yet;
+        // a failed storage read never gets here (it is a 503).
+        stateSource: getStateSource(state),
         published: state.published,
         draft: state.draft,
         library: state.library.map((a) => ({

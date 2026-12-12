@@ -50,10 +50,42 @@ jobs:
         run: npm run test:cms
       - name: Adobe job proxy security tests
         run: npm run test:security
+      - name: Approved-baseline copy & publication tests
+        run: npm run test:legacy
       - name: Unit tests
         run: npm run test:unit
       - name: Production build
         run: npm run build
+
+  blob-live:
+    # Live check against the DEDICATED private test Blob store only. Runs when the
+    # BLOB_TEST_READ_WRITE_TOKEN repository secret exists (never on fork PRs).
+    # The test refuses tokens for any store other than BLOB_TEST_EXPECTED_STORE.
+    name: Live Blob self-test (test store)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: validate
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      BLOB_TEST_READ_WRITE_TOKEN: ${{ secrets.BLOB_TEST_READ_WRITE_TOKEN }}
+      BLOB_TEST_EXPECTED_STORE: tdhZ5DQ27VBcWgUc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Live Blob self-test
+        run: |
+          if [ -z "$BLOB_TEST_READ_WRITE_TOKEN" ]; then
+            echo "::warning::BLOB_TEST_READ_WRITE_TOKEN is not set: live Blob test NOT RUN (this is not a pass)."
+            echo "## Live Blob self-test: NOT RUN (secret missing)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          BLOB_LIVE_TEST=1 npx tsx --test --test-reporter=spec tests/blob-live.selftest.ts
 
   dependency-audit:
     name: Dependency security report
