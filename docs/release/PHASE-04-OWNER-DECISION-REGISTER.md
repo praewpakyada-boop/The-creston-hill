@@ -80,6 +80,8 @@ After the owner corrected the GitHub secret, the CI job `Live Blob self-test (te
 
 The earlier failure on the same commit (check run `150474982011`) was the guard rejecting a token from the wrong store: it stopped before any write.
 
+Re-run after the Preview acceptance (`93be699`, check run `150628934872`): **8/8 pass, 0 skipped**. The run before it, on `8c53f18`, failed one assertion because the test assumed the test store held no CMS state, while the Preview branch had by then written real state there. The test now expects `stored` when that object exists and `initial` when it does not. A read failure still fails it.
+
 Still open on the Vercel side at 11:37 UTC: Production `ENQUIRY_PRIVATE_BLOB_TOKEN` still present (C1); branch-scoped Preview `BLOB_READ_WRITE_TOKEN` still absent (B2); Preview `ENQUIRY_PRIVATE_BLOB_TOKEN` unchanged since it failed (not re-entered). The Preview acceptance round (owner login with limits and revocation over HTTP, CMS and enquiry storage through the deployed functions, Preview-cannot-touch-Production, frontend hash) is therefore **not run** yet.
 
 ### 3c. Preview acceptance on real storage (`afa560a`, `dpl_5KpJHmzt9ZoxpJFmEvWgnSAtZmpT`, 2026-12-12 12:00–12:15 UTC)
