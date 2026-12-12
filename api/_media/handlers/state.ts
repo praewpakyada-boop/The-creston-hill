@@ -5,6 +5,7 @@ import {
   buildPublicAssetUrls,
   buildUsageMap,
   deleteBinaryObjects,
+  getStateSource,
   getStorageMode,
   readStoreState,
   serializePublicPayload,
@@ -18,21 +19,23 @@ export default async function handler(req: any, res: any) {
 
   if (req.method === "GET") {
     const mode = String(req.query?.mode || "published");
-    const state = await readStoreState();
 
     if (mode === "published") {
+      const state = await readStoreState();
       // Published state JSON is tiny (~2-10 KB) and must reflect Publish / Rollback immediately.
       // Heavy binary assets (/api/media/asset?id=...&v=desktop) use immutable long-lived CDN caching.
       res.setHeader("Cache-Control", "no-store, max-age=0, must-revalidate");
       return res.status(200).json(serializePublicPayload(state, "published"));
     }
 
-    // Any non-published mode (draft or admin) strictly requires server-verified Owner session
+    // Any non-published mode (draft or admin) strictly requires server-verified Owner session,
+    // checked before storage is touched (anonymous callers learn nothing about storage health).
     res.setHeader("Cache-Control", "no-store");
-    const user = requireAdminSession(req);
+    const user = await requireAdminSession(req);
     if (!user) {
       return res.status(401).json({ error: "Authentication required." });
     }
+    const state = await readStoreState();
 
     if (mode === "draft") {
       return res.status(200).json(serializePublicPayload(state, "draft"));
@@ -44,6 +47,9 @@ export default async function handler(req: any, res: any) {
         user,
         storageMode: storage.mode,
         storageAccess: storage.access,
+        // Owner-only diagnostic: "initial" means storage holds no CMS state yet;
+        // a failed storage read never gets here (it is a 503).
+        stateSource: getStateSource(state),
         published: state.published,
         draft: state.draft,
         library: state.library.map((a) => ({
@@ -68,7 +74,7 @@ export default async function handler(req: any, res: any) {
 
   if (req.method === "POST" || req.method === "PATCH") {
     res.setHeader("Cache-Control", "no-store");
-    const user = requireAdminSession(req);
+    const user = await requireAdminSession(req);
     if (!user) {
       return res.status(401).json({ error: "Owner authentication required." });
     }

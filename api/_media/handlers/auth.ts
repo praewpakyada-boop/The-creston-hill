@@ -3,9 +3,11 @@ import {
   clearSessionCookieHeader,
   createSessionToken,
   getAuthConfig,
+  readSession,
   requireAdminSession,
   verifyAdminCredentials,
 } from "../lib/auth.js";
+import { clientKeyFromRequest, revokeSession, takeLoginAttempt } from "../lib/sessionGuard.js";
 import { appendAudit, getStorageMode, readStoreState, writeStoreState } from "../lib/store.js";
 
 export default async function handler(req: any, res: any) {
@@ -14,7 +16,7 @@ export default async function handler(req: any, res: any) {
   const storage = getStorageMode();
 
   if (req.method === "GET") {
-    const user = requireAdminSession(req);
+    const user = await requireAdminSession(req);
     return res.status(200).json({
       authenticated: Boolean(user),
       user: user || null,
@@ -29,25 +31,51 @@ export default async function handler(req: any, res: any) {
     const action = String(body.action || req.query?.action || "login");
 
     if (action === "logout") {
-      const existing = requireAdminSession(req);
+      // Signature-valid session (revoked or not): its id is revoked server-side,
+      // so a copied cookie stops working now rather than at expiry.
+      const session = readSession(req);
       res.setHeader("Set-Cookie", clearSessionCookieHeader(req.headers));
-      if (existing && storage.mode !== "unconfigured") {
+      if (!session) {
+        return res.status(200).json({ ok: true, authenticated: false, revoked: false });
+      }
+      const revoked = await revokeSession(session.sid, session.exp);
+      if (!revoked) {
+        console.error("[media] session revocation failed; the signed-out token stays valid until it expires");
+        return res.status(503).json({
+          ok: false,
+          authenticated: false,
+          revoked: false,
+          error: "Signed out in this browser, but the session could not be revoked on the server. Try again.",
+        });
+      }
+      if (storage.mode !== "unconfigured") {
         try {
           const state = await readStoreState();
-          appendAudit(state, existing.email, "auth.logout", "session", "Signed out of Private Media Manager");
+          appendAudit(state, session.user.email, "auth.logout", "session", "Signed out of Private Media Manager");
           await writeStoreState(state);
         } catch {
           // Best-effort audit on logout
         }
       }
-      return res.status(200).json({ ok: true, authenticated: false });
+      return res.status(200).json({ ok: true, authenticated: false, revoked: true });
     }
 
     if (!cfg.configured) {
       return res.status(503).json({
         ok: false,
-        error: "Server authentication is not configured. Set MEDIA_ADMIN_PASSWORD and MEDIA_SESSION_SECRET.",
+        error: "Server authentication is not configured. Set MEDIA_ADMIN_PASSWORD and MEDIA_SESSION_SECRET (32+ characters).",
       });
+    }
+
+    // Rate limit before the password is checked; every attempt counts, so
+    // parallel guesses cannot slip past the limit. Fails closed (503).
+    const gate = await takeLoginAttempt(clientKeyFromRequest(req));
+    if (!gate.allowed) {
+      if (gate.reason === "rate_limited") {
+        res.setHeader("Retry-After", String(gate.retryAfterSeconds));
+        return res.status(429).json({ ok: false, error: "Too many sign-in attempts. Try again later." });
+      }
+      return res.status(503).json({ ok: false, error: "Sign-in is temporarily unavailable." });
     }
 
     const email = String(body.email || "");

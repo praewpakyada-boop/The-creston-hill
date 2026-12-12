@@ -1,7 +1,9 @@
 import crypto from "node:crypto";
+import { isSessionActive, newSessionId } from "./sessionGuard.js";
 
 export const MEDIA_SESSION_COOKIE = "ch_media_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
+const MIN_SESSION_SECRET_LENGTH = 32;
 
 export interface MediaAdminUser {
   email: string;
@@ -13,7 +15,15 @@ interface SessionPayload {
   sub: string;
   role: "owner" | "admin";
   name: string;
+  /** Random session id; logout revokes it server-side (see sessionGuard.ts). */
+  sid: string;
   iat: number;
+  exp: number;
+}
+
+export interface VerifiedSession {
+  user: MediaAdminUser;
+  sid: string;
   exp: number;
 }
 
@@ -41,14 +51,20 @@ export function getAuthConfig() {
   const email = (process.env.MEDIA_ADMIN_EMAIL || "owner@crestonhill.com").trim().toLowerCase();
   const name = (process.env.MEDIA_ADMIN_NAME || "The Creston Hill Owner").trim();
   const secret = (process.env.MEDIA_SESSION_SECRET || "").trim();
-  // Local dev convenience fallback ONLY when not deployed on Vercel
   const isVercel = Boolean(process.env.VERCEL);
-  const effectivePassword = password || (!isVercel ? "creston-local-dev" : "");
-  const effectiveSecret =
-    secret ||
-    (effectivePassword
-      ? crypto.createHash("sha256").update(`ch-media-session::${effectivePassword}`).digest("hex")
-      : "");
+  // Any deployed runtime (Vercel or a self-hosted NODE_ENV=production server) must be
+  // configured explicitly. The well-known local password and the password-derived
+  // session secret are development conveniences only and never apply when deployed.
+  const isDeployed = isVercel || process.env.NODE_ENV === "production";
+  const effectivePassword = password || (!isDeployed ? "creston-local-dev" : "");
+  const effectiveSecret = isDeployed
+    ? secret.length >= MIN_SESSION_SECRET_LENGTH
+      ? secret
+      : ""
+    : secret ||
+      (effectivePassword
+        ? crypto.createHash("sha256").update(`ch-media-session::${effectivePassword}`).digest("hex")
+        : "");
   return {
     configured: Boolean(effectivePassword && effectiveSecret),
     email,
@@ -89,6 +105,7 @@ export function createSessionToken(user: MediaAdminUser): string {
     sub: user.email,
     role: user.role,
     name: user.name,
+    sid: newSessionId(),
     iat: now,
     exp: now + SESSION_TTL_SECONDS,
   };
@@ -97,7 +114,11 @@ export function createSessionToken(user: MediaAdminUser): string {
   return `${b64}.${sig}`;
 }
 
-export function verifySessionCookie(cookieHeader: string | undefined): MediaAdminUser | null {
+/**
+ * Signature and expiry check only. Callers must also confirm the session id has
+ * not been revoked: use requireAdminSession, which does both.
+ */
+export function verifySessionCookie(cookieHeader: string | undefined): VerifiedSession | null {
   const cfg = getAuthConfig();
   if (!cfg.configured) return null;
   const cookies = parseCookies(cookieHeader);
@@ -111,10 +132,16 @@ export function verifySessionCookie(cookieHeader: string | undefined): MediaAdmi
     const parsed = JSON.parse(Buffer.from(b64, "base64url").toString("utf8")) as SessionPayload;
     const now = Math.floor(Date.now() / 1000);
     if (!parsed.sub || !parsed.exp || parsed.exp <= now) return null;
+    // Tokens issued before server-side revocation existed carry no sid: reject them.
+    if (typeof parsed.sid !== "string" || !parsed.sid) return null;
     return {
-      email: parsed.sub,
-      role: parsed.role === "admin" ? "admin" : "owner",
-      name: parsed.name || cfg.name,
+      user: {
+        email: parsed.sub,
+        role: parsed.role === "admin" ? "admin" : "owner",
+        name: parsed.name || cfg.name,
+      },
+      sid: parsed.sid,
+      exp: parsed.exp,
     };
   } catch {
     return null;
@@ -139,7 +166,18 @@ export function clearSessionCookieHeader(reqHeaders?: Record<string, any>): stri
   return `${MEDIA_SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`;
 }
 
-export function requireAdminSession(req: { headers?: Record<string, any> }): MediaAdminUser | null {
+export function readSession(req: { headers?: Record<string, any> }): VerifiedSession | null {
   const cookie = typeof req.headers?.cookie === "string" ? req.headers.cookie : undefined;
   return verifySessionCookie(cookie);
+}
+
+/**
+ * The owner, when the request carries a valid, unexpired and unrevoked session.
+ * Fails closed: if revocation cannot be checked (no shared store, storage
+ * error), the request is treated as unauthenticated.
+ */
+export async function requireAdminSession(req: { headers?: Record<string, any> }): Promise<MediaAdminUser | null> {
+  const session = readSession(req);
+  if (!session) return null;
+  return (await isSessionActive(session.sid)) ? session.user : null;
 }

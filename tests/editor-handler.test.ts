@@ -1,0 +1,138 @@
+/**
+ * Owner Site Editor (/api/editor) access control and draft safety, with the
+ * Vercel Blob SDK exercised against a mocked HTTP layer (no real store).
+ */
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+import test, { after, afterEach, beforeEach } from "node:test";
+import { MockAgent, getGlobalDispatcher, setGlobalDispatcher } from "undici";
+import editorHandler from "../api/editor.ts";
+
+const keys = ["BLOB_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_BLOB_TOKEN", "SITE_EDITOR_PIN", "VERCEL_ENV", "VERCEL_BLOB_RETRIES", "VERCEL_BLOB_API_URL"];
+const originalEnv = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
+new Response();
+const originalDispatcher = getGlobalDispatcher();
+const agent = new MockAgent();
+agent.disableNetConnect();
+setGlobalDispatcher(agent);
+after(async () => { setGlobalDispatcher(originalDispatcher); await agent.close(); });
+
+const PIN = crypto.randomBytes(24).toString("hex");
+const privOrigin = "https://privstore.private.blob.vercel-storage.com";
+const api = "https://blob.vercel-storage.com";
+beforeEach(() => {
+  process.env.BLOB_READ_WRITE_TOKEN = `vercel_blob_rw_pubstore_${crypto.randomBytes(16).toString("hex")}`;
+  process.env.SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN = `vercel_blob_rw_privstore_${crypto.randomBytes(16).toString("hex")}`;
+  delete process.env.SITE_EDITOR_PRIVATE_BLOB_TOKEN;
+  process.env.SITE_EDITOR_PIN = PIN;
+  process.env.VERCEL_ENV = "production";
+  process.env.VERCEL_BLOB_RETRIES = "0";
+  process.env.VERCEL_BLOB_API_URL = api;
+});
+afterEach(() => {
+  for (const k of keys) {
+    if (originalEnv[k] === undefined) delete process.env[k];
+    else process.env[k] = originalEnv[k];
+  }
+});
+
+function stateFixture() {
+  const empty = { text: { en: {}, th: {} }, media: {}, galleries: {} };
+  return {
+    schemaVersion: 2,
+    updatedAt: "2026-01-01T00:00:00.000Z",
+    published: { text: { en: { "home.title": "Approved EN" }, th: { "home.title": "Approved TH" } }, media: {}, galleries: {}, revisionId: "rev_live", publishedAt: "2026-01-01T00:00:00.000Z" },
+    draft: { ...empty, updatedAt: null, hasUnpublishedChanges: false },
+    library: [],
+    revisions: [],
+  };
+}
+
+async function invoke(action: string, init: { method?: string; body?: any; pin?: string | null } = {}) {
+  let status = 0;
+  let payload: any;
+  const res = { setHeader() {}, status(c: number) { status = c; return this; }, json(v: unknown) { payload = v; return this; } };
+  const headers: Record<string, string> = {};
+  if (init.pin !== null) headers["x-editor-pin"] = init.pin ?? PIN;
+  await editorHandler({ method: init.method || "POST", url: `/api/editor?action=${action}`, query: { action }, body: init.body, headers }, res);
+  return { status, payload };
+}
+
+function interceptRead(path: string, reply: { status: number; body?: string }) {
+  agent.get(privOrigin).intercept({ method: "GET", path: `/${path}?cache=0` }).reply(reply.status, reply.body ?? "");
+}
+function interceptWrite(pathname: string, onWrite: (body: any) => void) {
+  agent.get(api).intercept({ method: "PUT", path: `/?pathname=${encodeURIComponent(pathname)}` }).reply((opts) => {
+    onWrite(JSON.parse(String(opts.body)));
+    return { statusCode: 200, data: { pathname, url: `${privOrigin}/${pathname}`, downloadUrl: `${privOrigin}/${pathname}?download=1`, contentType: "application/json", contentDisposition: "inline", etag: "x" } };
+  });
+}
+
+test("public readers receive only the published snapshot", async () => {
+  interceptRead("site-editor/private-state-v3.json", { status: 200, body: JSON.stringify({ ...stateFixture(), draft: { text: { en: { "home.title": "SECRET DRAFT" }, th: {} }, media: {}, galleries: {}, updatedAt: null, hasUnpublishedChanges: true } }) });
+  const r = await invoke("state", { method: "GET", pin: null });
+  assert.equal(r.status, 200);
+  assert.equal(r.payload.published.text.en["home.title"], "Approved EN");
+  assert.doesNotMatch(JSON.stringify(r.payload), /SECRET DRAFT/);
+  assert.equal(r.payload.draft, undefined);
+  agent.assertNoPendingInterceptors();
+});
+
+test("missing, short or wrong PIN is rejected before any storage access", async (t) => {
+  const dispatch = t.mock.method(agent, "dispatch");
+  for (const pin of [null, "", "wrong", PIN.slice(0, 10), PIN + "x"]) {
+    for (const action of ["admin-state", "save-draft", "upload-token", "register-asset"]) {
+      const r = await invoke(action, { method: action === "admin-state" ? "GET" : "POST", pin, body: {} });
+      assert.equal(r.status, 401, `${action} pin=${pin}`);
+    }
+  }
+  process.env.SITE_EDITOR_PIN = "short-pin";
+  const r = await invoke("save-draft", { body: {} , pin: "short-pin" });
+  assert.equal(r.status, 503, "PIN shorter than 24 characters disables the editor (fail-closed)");
+  assert.equal(dispatch.mock.callCount(), 0);
+});
+
+test("EN/TH text drafts save privately and never alter the published snapshot", async () => {
+  interceptRead("site-editor/private-state-v3.json", { status: 200, body: JSON.stringify(stateFixture()) });
+  let written: any;
+  interceptWrite("site-editor/private-state-v3.json", (b) => { written = b; });
+  const r = await invoke("save-draft", { body: { text: { en: { "home.title": "Draft EN" }, th: { "home.title": "ร่าง TH" } }, media: { "home.hero": { assetId: "ast_1" } } } });
+  assert.equal(r.status, 200);
+  assert.equal(written.draft.text.en["home.title"], "Draft EN");
+  assert.equal(written.draft.text.th["home.title"], "ร่าง TH");
+  assert.equal(written.draft.hasUnpublishedChanges, true);
+  assert.equal(written.published.text.en["home.title"], "Approved EN");
+  assert.equal(written.published.revisionId, "rev_live");
+  agent.assertNoPendingInterceptors();
+});
+
+test("publication, rollback and deletion remain under Production HOLD", async (t) => {
+  const dispatch = t.mock.method(agent, "dispatch");
+  for (const action of ["publish", "rollback", "delete-asset"]) {
+    const r = await invoke(action, { body: { revisionId: "baseline" } });
+    assert.equal(r.status, 423, action);
+  }
+  assert.equal(dispatch.mock.callCount(), 0);
+});
+
+test("a failed state read aborts the save without writing", async (t) => {
+  const dispatch = t.mock.method(agent, "dispatch");
+  interceptRead("site-editor/private-state-v3.json", { status: 500, body: "provider error" });
+  const r = await invoke("save-draft", { body: { text: { en: { a: "b" }, th: {} } } });
+  assert.equal(r.status, 500);
+  assert.ok(dispatch.mock.calls.every((c) => c.arguments[0].method === "GET"));
+  agent.assertNoPendingInterceptors();
+});
+
+test("preview deployments write drafts to an isolated path and only read production state", async () => {
+  process.env.VERCEL_ENV = "preview";
+  interceptRead("site-editor/preview/private-state-v3.json", { status: 404, body: "Not found" });
+  interceptRead("site-editor/private-state-v3.json", { status: 200, body: JSON.stringify(stateFixture()) });
+  let written: any;
+  interceptWrite("site-editor/preview/private-state-v3.json", (b) => { written = b; });
+  const r = await invoke("save-draft", { body: { text: { en: { "home.title": "Preview draft" }, th: {} } } });
+  assert.equal(r.status, 200);
+  assert.equal(written.draft.text.en["home.title"], "Preview draft");
+  assert.equal(written.published.text.en["home.title"], "Approved EN", "seeded read-only from production");
+  agent.assertNoPendingInterceptors(); // no PUT to the production pathname was intercepted or made
+});

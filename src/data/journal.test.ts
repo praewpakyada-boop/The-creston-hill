@@ -17,11 +17,12 @@ import {
 } from './journal.js';
 import { validateEnquiryPayload } from '../utils/validation.ts';
 
-test('Journal publish gate stays closed when fewer than 3 articles are published (A1 & A5)', () => {
+test('Journal publish gate: open with the 3 approved articles, closed below 3 (A1 & A5)', () => {
   assert.equal(JOURNAL_MIN_PUBLISHED, 3);
-  assert.equal(getPublishedArticles().length, 0);
-  assert.equal(isJournalLive(), false);
-  assert.equal(getJournalArticleBySlug(JOURNAL_ARTICLES[0].slug), undefined);
+  // Approved baseline (db42496) publishes exactly three Journal articles, so the gate is open.
+  assert.equal(getPublishedArticles().length, 3);
+  assert.equal(isJournalLive(), true);
+  assert.ok(getJournalArticleBySlug(getPublishedArticles()[0].slug));
 
   // Even 1 or 2 published articles must keep the gate closed
   const twoPublished = JOURNAL_ARTICLES.map((a, idx) => ({

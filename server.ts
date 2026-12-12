@@ -6,13 +6,11 @@ import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import enquiryHandler from './api/enquiries';
 import {
-  buildSiteGateCookieHeader,
-  createSiteGateToken,
-  getConfiguredSitePassword,
-  isSiteGateEnabled,
-  verifySiteGateCookie,
-  verifySitePassword,
-} from './src/utils/siteGate';
+  isSiteGateUnlocked,
+  siteGateLockHandler,
+  siteGateStatusHandler,
+  siteGateUnlockHandler,
+} from './api/_site-gate/handlers';
 import {
   buildEstateContextPrompt,
   extractGroundingSources,
@@ -22,12 +20,16 @@ import {
   type SearchLang,
 } from './src/lib/estateSearch';
 
-import mediaAuthHandler from './api/_media/handlers/auth';
-import mediaStateHandler from './api/_media/handlers/state';
-import mediaUploadHandler from './api/_media/handlers/upload';
-import mediaUploadTokenHandler from './api/_media/handlers/upload-token';
-import mediaUploadCompleteHandler from './api/_media/handlers/upload-complete';
-import mediaAssetHandler from './api/_media/handlers/asset';
+import mediaApiHandler from './api/media';
+import { createConcurrencyGuard } from './api/_lib/rateLimit';
+import { meterSearch, searchLimitsFromEnv } from './api/_lib/searchMeter';
+import { resolveDurableStore } from './api/_adobe/durableStore';
+import {
+  ADOBE_MAX_BODY_BYTES,
+  getAdobeJobStatus,
+  limitsFromEnv,
+  submitAdobeJob,
+} from './api/_adobe/jobs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -36,17 +38,28 @@ const PORT = Number(process.env.PORT || 3000);
 const IS_PROD = process.env.NODE_ENV === 'production';
 async function startServer() {
   const app = express();
+  // Media uploads need the larger limit; mount it before the general 1 MB parser,
+  // otherwise the general parser consumes the body first and rejects >1 MB uploads.
+  app.use('/api/media', express.json({ limit: '6mb' }));
+  // Adobe job requests are small, strictly validated JSON.
+  app.use('/api/adobe/photoshop/job', express.json({ limit: ADOBE_MAX_BODY_BYTES }));
   app.use(express.json({ limit: '1mb' }));
 
   const startedAt = new Date().toISOString();
 
-  app.use('/api/media', express.json({ limit: '6mb' }));
-  app.all('/api/media/auth', (req, res) => mediaAuthHandler(req, res));
-  app.all('/api/media/state', (req, res) => mediaStateHandler(req, res));
-  app.all('/api/media/upload', (req, res) => mediaUploadHandler(req, res));
-  app.all('/api/media/upload-token', (req, res) => mediaUploadTokenHandler(req, res));
-  app.all('/api/media/upload-complete', (req, res) => mediaUploadCompleteHandler(req, res));
-  app.all('/api/media/asset', (req, res) => mediaAssetHandler(req, res));
+  // Route through the same dispatcher as the Vercel function so store-read failures
+  // return a non-cacheable 503 instead of an unhandled rejection.
+  app.all('/api/media/:endpoint', async (req, res) => {
+    try {
+      await mediaApiHandler(req, res);
+    } catch (err) {
+      console.error('[api/media] unhandled error:', err instanceof Error ? err.message : err);
+      if (!res.headersSent) {
+        res.set('Cache-Control', 'no-store');
+        res.status(500).json({ error: 'Media service error.' });
+      }
+    }
+  });
 
   app.get('/api/health', (_req, res) => {
     res.set('Cache-Control', 'no-store');
@@ -58,56 +71,10 @@ async function startServer() {
     });
   });
 
-  app.get('/api/site-gate/status', (req, res) => {
-    res.set('Cache-Control', 'no-store');
-    const enabled = isSiteGateEnabled(process.env);
-    if (!enabled) {
-      res.json({ enabled: false, unlocked: true });
-      return;
-    }
-    const configured = getConfiguredSitePassword(process.env);
-    const unlocked = verifySiteGateCookie(
-      req.headers.cookie,
-      configured,
-      process.env.SITE_ACCESS_SECRET,
-    );
-    res.json({ enabled: true, unlocked });
-  });
-
-  app.post('/api/site-gate/unlock', (req, res) => {
-    res.set('Cache-Control', 'no-store');
-    const lang = req.body?.lang === 'th' ? 'th' : 'en';
-    const enabled = isSiteGateEnabled(process.env);
-    if (!enabled) {
-      res.status(200).json({ ok: true, enabled: false });
-      return;
-    }
-
-    const candidate = typeof req.body?.password === 'string' ? req.body.password : '';
-    const configured = getConfiguredSitePassword(process.env);
-    if (!verifySitePassword(candidate, configured)) {
-      res.status(401).json({
-        ok: false,
-        message:
-          lang === 'th'
-            ? 'ข้อผิดพลาด: รหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบและลองใหม่อีกครั้ง'
-            : 'Error: Incorrect password. Please check your password and try again.',
-      });
-      return;
-    }
-
-    const token = createSiteGateToken(configured, process.env.SITE_ACCESS_SECRET);
-    const isHttps = req.secure || req.get('x-forwarded-proto') === 'https';
-    res.setHeader('Set-Cookie', buildSiteGateCookieHeader(token, { secure: isHttps }));
-    res.status(200).json({ ok: true, enabled: true });
-  });
-
-  app.post('/api/site-gate/lock', (req, res) => {
-    res.set('Cache-Control', 'no-store');
-    const isHttps = req.secure || req.get('x-forwarded-proto') === 'https';
-    res.setHeader('Set-Cookie', buildSiteGateCookieHeader('', { secure: isHttps, maxAge: 0 }));
-    res.status(200).json({ ok: true });
-  });
+  // Same handlers as the Vercel functions in api/site-gate/* (single source of truth).
+  app.all('/api/site-gate/status', (req, res) => siteGateStatusHandler(req, res));
+  app.all('/api/site-gate/unlock', (req, res) => siteGateUnlockHandler(req, res));
+  app.all('/api/site-gate/lock', (req, res) => siteGateLockHandler(req, res));
 
   app.get('/api/maps-config', (_req, res) => {
     res.set('Cache-Control', 'no-store');
@@ -130,18 +97,16 @@ async function startServer() {
     'enquiry',
   ]);
 
+  // Shared (cross-instance) metering for paid Gemini calls; resolved once so the
+  // local-development memory store persists across requests.
+  const searchMeterStore = resolveDurableStore(process.env, 'search-metering');
+  const searchLimits = searchLimitsFromEnv();
+  const searchConcurrency = createConcurrencyGuard(4);
+
   app.post('/api/search', async (req, res) => {
-    if (isSiteGateEnabled(process.env)) {
-      const configured = getConfiguredSitePassword(process.env);
-      const unlocked = verifySiteGateCookie(
-        req.headers.cookie,
-        configured,
-        process.env.SITE_ACCESS_SECRET,
-      );
-      if (!unlocked) {
-        res.status(401).json({ ok: false, message: 'Pre-publish access password required.' });
-        return;
-      }
+    if (!isSiteGateUnlocked(req)) {
+      res.status(401).json({ ok: false, message: 'Pre-publish access password required.' });
+      return;
     }
 
     const rawQuery = typeof req.body?.query === 'string' ? req.body.query : '';
@@ -165,6 +130,28 @@ async function startServer() {
 
     const estateMatches = searchEstateDocuments(query, lang, category, 8);
     const apiKey = process.env.GEMINI_API_KEY?.trim();
+
+    // Paid provider calls are metered: per-client and global budgets plus a
+    // concurrency cap. When exhausted, answer from local estate documents only.
+    const clientKey = String(req.ip || req.socket.remoteAddress || 'unknown');
+    const decision = apiKey ? await meterSearch(searchMeterStore, clientKey, searchLimits) : 'unavailable';
+    const slot = decision === 'allowed' && searchConcurrency.tryAcquire();
+    if (apiKey && !slot) {
+      res.status(200).json({
+        ok: true,
+        query,
+        estateMatches,
+        summary: null,
+        webSources: [],
+        searchQueries: [],
+        googleSearchStatus: 'rate_limited',
+        googleSearchError:
+          lang === 'th'
+            ? 'มีการค้นหาจำนวนมากในขณะนี้ แสดงผลลัพธ์จากเอกสารโครงการโดยตรง'
+            : 'Search is busy right now. Showing direct matches from official estate documentation.',
+      });
+      return;
+    }
 
     if (!apiKey) {
       res.status(200).json({
@@ -255,6 +242,8 @@ async function startServer() {
         googleSearchStatus: 'error',
         googleSearchError: friendlyError,
       });
+    } finally {
+      searchConcurrency.release();
     }
   });
 
@@ -328,56 +317,32 @@ async function startServer() {
     });
   });
 
+  // Owner-only, allowlisted Adobe jobs. See api/_adobe/jobs.ts: the browser names an
+  // operation; the server fixes the Adobe destination, meters usage in shared storage
+  // and binds each job to the session that created it.
+  const adobeStore = resolveDurableStore(process.env, 'adobe-jobs');
+  const adobeJobDeps = () => ({
+    store: adobeStore,
+    fetchImpl: fetch,
+    getAccessToken: getAdobeAccessToken,
+    clientId: (process.env.ADOBE_CLIENT_ID || '').trim(),
+    limits: limitsFromEnv(),
+    log: (message: string) => console.warn(message),
+  });
+
   app.post('/api/adobe/photoshop/job', async (req, res) => {
-    try {
-      const endpoint = typeof req.body?.endpoint === 'string' ? req.body.endpoint.trim() : '';
-      const payload = req.body?.payload;
-      if (!endpoint || !/^https:\/\/(image\.adobe\.io|firefly-api\.adobe\.io)\//.test(endpoint)) {
-        res.status(400).json({
-          detail: 'Endpoint must target https://image.adobe.io/ or https://firefly-api.adobe.io/.',
-        });
-        return;
-      }
-      const token = await getAdobeAccessToken();
-      const apiRes = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'x-api-key': (process.env.ADOBE_CLIENT_ID || '').trim(),
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(payload || {}),
-      });
-      const text = await apiRes.text();
-      res.status(apiRes.status).type('application/json').send(text);
-    } catch (err) {
-      res.status(502).json({
-        detail: err instanceof Error ? err.message : 'Adobe API request failed.',
-      });
-    }
+    const out = await submitAdobeJob({ headers: req.headers, body: req.body }, adobeJobDeps());
+    res.set('Cache-Control', 'no-store');
+    res.status(out.status).json(out.body);
   });
 
   app.get('/api/adobe/photoshop/job-status', async (req, res) => {
-    try {
-      const statusUrl = typeof req.query.url === 'string' ? req.query.url.trim() : '';
-      if (!statusUrl || !/^https:\/\/(image\.adobe\.io|firefly-api\.adobe\.io)\//.test(statusUrl)) {
-        res.status(400).json({ detail: 'Invalid Adobe job status URL.' });
-        return;
-      }
-      const token = await getAdobeAccessToken();
-      const apiRes = await fetch(statusUrl, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'x-api-key': (process.env.ADOBE_CLIENT_ID || '').trim(),
-        },
-      });
-      const text = await apiRes.text();
-      res.status(apiRes.status).type('application/json').send(text);
-    } catch (err) {
-      res.status(502).json({
-        detail: err instanceof Error ? err.message : 'Adobe job status check failed.',
-      });
-    }
+    const out = await getAdobeJobStatus(
+      { headers: req.headers, query: req.query as Record<string, unknown> },
+      adobeJobDeps(),
+    );
+    res.set('Cache-Control', 'no-store');
+    res.status(out.status).json(out.body);
   });
 
   app.get('/api/concierge/history', (_req, res) => {

@@ -7,6 +7,16 @@ const MAX_REVISIONS = 25;
 // Owner release approval is a separate code change; never bypass from CMS.
 const PRODUCTION_HOLD = true;
 const PRIVATE_STATE_PATH = "site-editor/private-state-v3.json";
+// Preview deployments share the production tokens. Their drafts are written to a
+// separate pathname; production state is only ever read (never written) from preview.
+const PREVIEW_PRIVATE_STATE_PATH = "site-editor/preview/private-state-v3.json";
+
+function isPreviewDeployment(): boolean {
+  return process.env.VERCEL_ENV === "preview";
+}
+function writableStatePath(): string {
+  return isPreviewDeployment() ? PREVIEW_PRIVATE_STATE_PATH : PRIVATE_STATE_PATH;
+}
 
 interface TextOverrides {
   en: Record<string, string>;
@@ -138,10 +148,14 @@ function normalizeState(parsed: any): SiteEditorCloudState {
 async function readCloudState(): Promise<SiteEditorCloudState> {
   const token = privateToken();
   if (token) {
-    const result = await get(PRIVATE_STATE_PATH, { access: "private", token, useCache: false });
-    if (result) {
-      if (result.statusCode !== 200 || !result.stream) throw new Error("Private CMS state unavailable.");
-      return normalizeState(JSON.parse(await new Response(result.stream).text()));
+    // Preview reads its own state first, then seeds read-only from production state.
+    const paths = isPreviewDeployment() ? [PREVIEW_PRIVATE_STATE_PATH, PRIVATE_STATE_PATH] : [PRIVATE_STATE_PATH];
+    for (const statePath of paths) {
+      const result = await get(statePath, { access: "private", token, useCache: false });
+      if (result) {
+        if (result.statusCode !== 200 || !result.stream) throw new Error("Private CMS state unavailable.");
+        return normalizeState(JSON.parse(await new Response(result.stream).text()));
+      }
     }
   }
   // Read-only migration fallback: preserve the existing published revision and drafts.
@@ -157,7 +171,7 @@ async function readCloudState(): Promise<SiteEditorCloudState> {
 async function writeCloudState(state: SiteEditorCloudState): Promise<void> {
   if (!isCloudConfigured()) throw new Error("Private CMS storage or editor authentication is not configured.");
   state.updatedAt = new Date().toISOString();
-  await put(PRIVATE_STATE_PATH, JSON.stringify(state), {
+  await put(writableStatePath(), JSON.stringify(state), {
     token: privateToken(),
     access: "private",
     contentType: "application/json",

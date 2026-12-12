@@ -1,0 +1,113 @@
+# Continuous integration for THE CRESTON HILL (React + Vite + TypeScript).
+# Validation only: this workflow never deploys, promotes, aliases or publishes.
+# Production releases stay a manual, owner-approved action in Vercel.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # 26 = configured Vercel runtime; 24 = current LTS; 22 = previous LTS / local parity.
+        node: [26, 24, 22]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - name: Install (reproducible, lockfile only)
+        run: npm ci --no-audit --no-fund
+      - name: TypeScript
+        run: npm run lint
+      - name: EN/TH content parity
+        run: npm run check:i18n
+      - name: Publication gates
+        run: npm run check:publication
+      - name: Enquiry tests
+        run: npm run test:enquiries
+      - name: Site gate tests
+        run: npm run test:site-gate
+      - name: CMS and editor security tests
+        run: npm run test:cms
+      - name: Adobe job proxy security tests
+        run: npm run test:security
+      - name: Approved-baseline copy & publication tests
+        run: npm run test:legacy
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Production build
+        run: npm run build
+
+  blob-live:
+    # Live check against the DEDICATED private test Blob store only. Runs when the
+    # BLOB_TEST_READ_WRITE_TOKEN repository secret exists (never on fork PRs).
+    # The test refuses tokens for any store other than BLOB_TEST_EXPECTED_STORE.
+    name: Live Blob self-test (test store)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: validate
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      BLOB_TEST_READ_WRITE_TOKEN: ${{ secrets.BLOB_TEST_READ_WRITE_TOKEN }}
+      BLOB_TEST_EXPECTED_STORE: tdhZ5DQ27VBcWgUc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Live Blob self-test
+        run: |
+          if [ -z "$BLOB_TEST_READ_WRITE_TOKEN" ]; then
+            echo "::warning::BLOB_TEST_READ_WRITE_TOKEN is not set: live Blob test NOT RUN (this is not a pass)."
+            echo "## Live Blob self-test: NOT RUN (secret missing)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          BLOB_LIVE_TEST=1 npx tsx --test --test-reporter=spec tests/blob-live.selftest.ts
+
+  dependency-audit:
+    name: Dependency security report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: npm audit (fails on high or critical)
+        run: |
+          npm audit --json > npm-audit.json || true
+          node -e 'const a=require("./npm-audit.json").metadata.vulnerabilities;console.log(JSON.stringify(a));const s="## npm audit\n\n| severity | count |\n|---|---|\n"+Object.entries(a).map(([k,v])=>`| ${k} | ${v} |`).join("\n");require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY,s+"\n")'
+          npm audit --audit-level=high
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: npm-audit
+          path: npm-audit.json
+          retention-days: 14
