@@ -63,6 +63,25 @@ The owner accepted the S2/S3 implementation for live validation only and froze f
 
 Nothing in this section is a pass. The live Blob self-test, owner login with rate limiting and revocation on real storage, private CMS storage, encrypted enquiry storage, Preview-cannot-touch-Production checks, and storage-failure recovery all remain **not run** until C1 and B2 are fixed and the enquiry token is re-entered.
 
+### 3b. Live Blob self-test: PASSED on real storage (2026-12-12 11:37 UTC)
+
+After the owner corrected the GitHub secret, the CI job `Live Blob self-test (test store)` was re-run on `49c5a5a` (check run `150616893657`). It ran against `creston-phase04-test` only (the store-id guard passed). **tests 8, pass 8, fail 0, skipped 0**:
+
+| Live test | Result |
+|---|---|
+| ETag compare-and-swap, create-only writes, private access (anonymous fetch refused, public put refused) | pass |
+| 12 concurrent increments with limit 5 never over-admit | pass |
+| Search metering and Adobe job ownership on real storage (Adobe faked) | pass |
+| Storage failure with an invalid token fails closed | pass |
+| CMS state on a private store reads as empty (`initial`), not as a failure | pass |
+| Preview deployments never delete binaries (sentinel survives; non-media paths refused) | pass |
+| Enquiries encrypted at rest (AES-256-GCM), stored privately, no plaintext email, decrypt round-trip | pass |
+| **S2/S3:** owner logout revokes the session on real storage (copied cookie dead after logout); parallel login attempts never exceed the limit | pass |
+
+The earlier failure on the same commit (check run `150474982011`) was the guard rejecting a token from the wrong store: it stopped before any write.
+
+Still open on the Vercel side at 11:37 UTC: Production `ENQUIRY_PRIVATE_BLOB_TOKEN` still present (C1); branch-scoped Preview `BLOB_READ_WRITE_TOKEN` still absent (B2); Preview `ENQUIRY_PRIVATE_BLOB_TOKEN` unchanged since it failed (not re-entered). The Preview acceptance round (owner login with limits and revocation over HTTP, CMS and enquiry storage through the deployed functions, Preview-cannot-touch-Production, frontend hash) is therefore **not run** yet.
+
 ## 3. Not verified / blocked
 
 | # | Item | Blocked by | Owner action that unblocks it |
