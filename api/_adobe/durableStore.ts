@@ -96,8 +96,26 @@ export function isDeployedRuntime(env: NodeJS.ProcessEnv = process.env): boolean
  * local development. Returns null for a deployed runtime without a shared
  * store, so callers fail closed instead of metering per instance.
  */
-export function resolveDurableStore(env: NodeJS.ProcessEnv = process.env): DurableJsonStore | null {
-  if ((env.BLOB_READ_WRITE_TOKEN || "").trim()) return createBlobStore();
+export function resolveDurableStore(
+  env: NodeJS.ProcessEnv = process.env,
+  prefix = "adobe-jobs",
+): DurableJsonStore | null {
+  if ((env.BLOB_READ_WRITE_TOKEN || "").trim()) return createBlobStore(prefix);
   if (isDeployedRuntime(env)) return null;
   return createMemoryStore();
+}
+
+/**
+ * Atomically adds one to the counter at `key` (compare-and-swap). Returns false
+ * when the counter is already at `limit`, or when the write keeps conflicting:
+ * metering fails closed rather than over-admitting.
+ */
+export async function consumeQuota(store: DurableJsonStore, key: string, limit: number): Promise<boolean> {
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const current = await store.read<{ count: number }>(key);
+    const count = current?.value.count ?? 0;
+    if (count >= limit) return false;
+    if (await store.write(key, { count: count + 1 }, { etag: current?.etag ?? null })) return true;
+  }
+  return false;
 }

@@ -248,7 +248,11 @@ export async function readStoreState(): Promise<MediaStoreState> {
     if (res === null) return createEmptyState();
     if (res.statusCode !== 200 || !res.stream) throw new MediaStoreReadError();
     return parseStoreState(await new Response(res.stream).text());
-  } catch {
+  } catch (err) {
+    // Diagnostic only: error class and SDK message, never tokens or state contents.
+    const name = err instanceof Error ? err.constructor.name : typeof err;
+    const message = err instanceof Error ? err.message.replace(/vercel_blob_rw_[A-Za-z0-9_]+/g, "[redacted]").slice(0, 160) : "";
+    console.error(`[media] state read failed (${getStorageMode().mode}): ${name}: ${message}`);
     throw new MediaStoreReadError();
   }
 }
