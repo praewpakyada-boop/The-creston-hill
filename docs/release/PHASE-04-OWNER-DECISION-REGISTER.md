@@ -47,6 +47,22 @@ main                                            ◄──┘
 | L17 | Visual regression | see §5 | Playwright + pixelmatch |
 | L18 | Tests | enquiries 6/6 · site-gate 11/11 · CMS/editor 25/25 · security 16/16 · approved-baseline copy & publication 8/8 (D9) · unit 44/44 · lint · i18n · publication · build · audit 0; CI green on Node 26/24/22; Vercel Security Review **success** on `cef5b0d` and `a910dad` | GitHub Actions |
 
+## 3a. Live validation attempt after credential setup (2026-12-12 ~03:25 UTC)
+
+The owner accepted the S2/S3 implementation for live validation only and froze feature work. What was found when the credentials were checked:
+
+| Item | Observed | Consequence |
+|---|---|---|
+| `ENQUIRY_PRIVATE_BLOB_TOKEN`, Preview, branch `claude/phase-03-release-readiness` | present (Sensitive, id `iupLfNqefRPR8avn`) | enquiry storage could be exercised |
+| `ENQUIRY_PRIVATE_BLOB_TOKEN`, **Production** | **also present** (Sensitive, id `w06KeOW4s4l3UiN9`, created at the same second as the Preview entry) | **configuration error (C1).** The live production deployment is unaffected: env changes apply only to new deployments, and Production has no `ENQUIRY_ENCRYPTION_KEY`. But any future production deployment would use this token. Not changed by me (Production env is off-limits); the owner must remove it |
+| `BLOB_READ_WRITE_TOKEN`, Preview branch-scoped | **absent**; the branch still inherits the shared public-store token | CMS, owner login (S2/S3 records) and the live CMS checks cannot run (B2, B7) |
+| GitHub secret `BLOB_TEST_READ_WRITE_TOKEN` | not readable from this environment; see the CI result for the commit that adds this section | live Blob self-test status as reported by that run |
+| Preview redeploy (env refresh only, same commit `4fac0ea`) | `dpl_DsKwweVUAhh1FWQdEenkV44d2vKt`, target Preview, READY; branch alias moved to it; Production alias unchanged | |
+| Synthetic enquiry on that Preview | **503** "Unable to record your enquiry right now": token, key and notice version all present, so the private `put` itself was rejected | the stored token does not work for a private write |
+| Test store `creston-phase04-test` after the attempt | private, **0 objects, 0 bytes** | nothing was written anywhere it should be; the token is most likely not this store's read-write token, or was pasted with extra characters (for example the `BLOB_READ_WRITE_TOKEN=` prefix or quotes) |
+
+Nothing in this section is a pass. The live Blob self-test, owner login with rate limiting and revocation on real storage, private CMS storage, encrypted enquiry storage, Preview-cannot-touch-Production checks, and storage-failure recovery all remain **not run** until C1 and B2 are fixed and the enquiry token is re-entered.
+
 ## 3. Not verified / blocked
 
 | # | Item | Blocked by | Owner action that unblocks it |
