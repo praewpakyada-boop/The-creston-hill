@@ -1,6 +1,6 @@
 # THE CRESTON HILL: Phase 04 owner decision register
 
-Status: **testing continues. Merges and production release are not authorised (D1 HOLD).**
+Status: **Preview live validation complete (2026-12-12 12:15 UTC). Stopped at the owner approval checkpoint. Merges and production release are not authorised (D1 HOLD).**
 Supersedes the Phase 03 register (kept for history). Dates are UTC.
 
 ## 0. Locked production baseline (re-verified before and after every push)
@@ -82,17 +82,61 @@ The earlier failure on the same commit (check run `150474982011`) was the guard 
 
 Still open on the Vercel side at 11:37 UTC: Production `ENQUIRY_PRIVATE_BLOB_TOKEN` still present (C1); branch-scoped Preview `BLOB_READ_WRITE_TOKEN` still absent (B2); Preview `ENQUIRY_PRIVATE_BLOB_TOKEN` unchanged since it failed (not re-entered). The Preview acceptance round (owner login with limits and revocation over HTTP, CMS and enquiry storage through the deployed functions, Preview-cannot-touch-Production, frontend hash) is therefore **not run** yet.
 
+### 3c. Preview acceptance on real storage (`afa560a`, `dpl_5KpJHmzt9ZoxpJFmEvWgnSAtZmpT`, 2026-12-12 12:00–12:15 UTC)
+
+The owner fixed the GitHub secret, added the branch-scoped Preview `BLOB_READ_WRITE_TOKEN` (`RW69mHecPYPsZH9J`), re-entered the Preview `ENQUIRY_PRIVATE_BLOB_TOKEN` and redeployed Preview only. The run went through the protected branch alias with the temporary share link, using synthetic data only. **Run 1: 36 pass, 2 fail. The 2 failures are in the S3 burst check, explained and re-tested below.**
+
+| Area | Result |
+|---|---|
+| Deployment Protection (302 to SSO; share-link access) | pass |
+| Site gate: unlock, wrong password delay, TH message, cookie flags, tamper, lock | pass |
+| Owner login: configured, storage `vercel-blob/private`, wrong password 401, wrong email 401, correct login 200, cookie flags, 12 h lifetime, expired token rejected, control accepted, forged expiry rejected | pass |
+| **Private CMS storage**: admin state without session 401; with session **200, `stateSource=stored`, private**; owner draft write 200 and reads back; public state 200 and the draft is **not** published; anonymous write 401 | pass |
+| **S2 session revocation over HTTP**: logout returns `{"ok":true,"authenticated":false,"revoked":true}`; replaying the copied pre-logout cookie is rejected; the revoked token gets **401** on admin state | **pass** |
+| Editor `productionHold: true` | pass |
+| **Encrypted enquiry storage**: 405 / 415 / 400 as before; valid synthetic submission **200 persisted** (ref `TCH-20261212-9C13F7B8-…`) | pass |
+| S3 burst (15 parallel wrong logins, then the correct password) | **fail as written**: 401 ×11, 429 ×4, then the correct password got 200 |
+
+**S3 diagnosis and re-test.** The test store grew from 0 to 16 objects in run 1, far more than one client would create. The sandbox's outbound proxy reaches Vercel from more than one IP, and the limiter counts each IP as its own client, which is correct behaviour. The burst therefore spread over several client buckets. In the next 15-minute window (12:15:12 UTC) wrong passwords were sent **one at a time**:
+
+```
+attempts 1–20 → 401   attempt 21 → 429 (Retry-After 875 s)   22–23 → 429
+correct password immediately afterwards → 429, no session cookie
+```
+
+The limiter blocks, and it also refuses the **correct** password while the limit is active, so it cannot be bypassed by guessing right. The first 429 at attempt 21 rather than 11 fits two egress IPs × 10 attempts each. Nobody can confirm this from here, because the handler deliberately does not log client addresses. The exact-count proof of the per-client limit (20 parallel requests, limit 5 → exactly 5 admitted) and of the global limit is in the unit tests, and the live CI self-test proves parallel attempts never over-admit on real Blob. **Result: S3 verified over HTTP (lockout and correct-password refusal). The exact single-client threshold of 10 was not isolatable from this network.** Preview owner login for these test IPs stays locked until about 12:30 UTC; nothing else is affected.
+
+**Preview cannot read, change or delete Production data (store counts from the Vercel storage API):**
+
+| Store | Used by | Before the Preview run | After run 1 + S3 re-test |
+|---|---|---|---|
+| `creston-editor-media` (public) | Production `BLOB_READ_WRITE_TOKEN` | 0 objects | **0 objects** (unchanged) |
+| `creston-editor-drafts` (private) | `SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN` | 1 object / 761 B | **1 object / 761 B** (unchanged) |
+| `creston-phase04-test` (private, no project connection) | Preview branch tokens + CI | 0 | 20 objects / 2,725 B (counters, revocation records, CMS state, one encrypted enquiry) |
+
+Every CMS, session, rate-limit and enquiry write from Preview landed in the test store, and nothing touched the Production stores. Because the test token belongs to a different store, Preview has no credential that could reach Production objects.
+
+**Storage-failure recovery / fail-closed (evidence, by source):**
+- **Live CI on real Blob:** an invalid token fails closed (pass, §3b).
+- **Earlier live on this Preview branch:** login 503 "temporarily unavailable" while the branch had no private store (B7), never an unlimited login; an enquiry with a broken token returned 503, with **0 objects written** (§3a).
+- **Recovery after the token fix:** a plain redeploy restores both, with no manual cleanup (this run).
+- **Unit tests:** fail-closed paths for session checks, logout (503 + cookie cleared) and the rate limit.
+- **Not done:** fault injection against the running Preview. That would need yet another env change and redeploy.
+
+**Frontend:** a rebuild at `afa560a` gives `dist/` 320 files **sha256-identical** to the approved baseline (`fc9cd27`). Production alias `the-creston-hill.vercel.app` → `dpl_AWsReEBHobxFvgesV1Ju51vpL2nf`, checked before and after.
+
 ## 3. Not verified / blocked
 
 | # | Item | Blocked by | Owner action that unblocks it |
 |---|---|---|---|
-| B1 | **Live Blob**: real ETag CAS, concurrent rate limiting, private access (unauthenticated fetch refused, public put refused), job ownership, fail-closed, preview-never-deletes, encrypted enquiry at rest | test-store token. This session cannot open a secure credential form, and tokens are not requested in chat | add GitHub repository secret **`BLOB_TEST_READ_WRITE_TOKEN`** = token of `creston-phase04-test` (Vercel → Storage → creston-phase04-test). CI job "Live Blob self-test (test store)" then runs automatically; it refuses any other store. Today it reports **NOT RUN** (not a pass) |
-| B2 | Preview CMS state 200 and enquiry persistence on Preview | same token | Vercel → Settings → Environment Variables, **Preview, branch `claude/phase-03-release-readiness` only**, Sensitive: `BLOB_READ_WRITE_TOKEN` and `ENQUIRY_PRIVATE_BLOB_TOKEN` = test-store token, then redeploy the branch |
+| B1 | ~~**Live Blob**~~ **closed: 8/8 pass, §3b** |: real ETag CAS, concurrent rate limiting, private access (unauthenticated fetch refused, public put refused), job ownership, fail-closed, preview-never-deletes, encrypted enquiry at rest | test-store token. This session cannot open a secure credential form, and tokens are not requested in chat | add GitHub repository secret **`BLOB_TEST_READ_WRITE_TOKEN`** = token of `creston-phase04-test` (Vercel → Storage → creston-phase04-test). CI job "Live Blob self-test (test store)" then runs automatically; it refuses any other store. Today it reports **NOT RUN** (not a pass) |
+| B2 | ~~Preview CMS state 200~~ **closed: §3c** | and enquiry persistence on Preview | same token | Vercel → Settings → Environment Variables, **Preview, branch `claude/phase-03-release-readiness` only**, Sensitive: `BLOB_READ_WRITE_TOKEN` and `ENQUIRY_PRIVATE_BLOB_TOKEN` = test-store token, then redeploy the branch |
 | B3 | **Production media CMS** will return 503 after release | Production `BLOB_READ_WRITE_TOKEN` points to a public, empty, cross-project store | create a dedicated **private** Production media store and switch Production `BLOB_READ_WRITE_TOKEN` (Production env change: release-window approval, D2) |
 | B4 | Live Firefly | invalid client secret (L12) | new server-to-server credential (D5/D7) |
 | B5 | Production branch / auto-assign | dashboard-only settings | confirm Settings → Git (production branch) and Settings → Domains/Environments (auto-assign) |
+| C1 | **Production `ENQUIRY_PRIVATE_BLOB_TOKEN` (`w06KeOW4s4l3UiN9`) still present** at 12:16 UTC | added by mistake | owner deletes it (Vercel → Settings → Environment Variables → Production). Production env is not changed from this session |
 | B6 | Production enquiries | `ENQUIRY_*` not set in Production | D4 |
-| B7 | Owner login on this Preview branch | S2/S3 controls keep their records in private Blob; until B2 the branch still points at the public store, so login now fails closed with 503 (by design, never an unlimited login) | same as B2 |
+| B7 | ~~Owner login on this Preview branch~~ **closed: §3c** | | S2/S3 controls keep their records in private Blob; until B2 the branch still points at the public store, so login now fails closed with 503 (by design, never an unlimited login) | same as B2 |
 
 ## 4. Preview acceptance results (`a910dad`, `dpl_2NmpSdw2851q5hPz7ANvyYWHc3u1`)
 
@@ -126,8 +170,8 @@ Routes: `/`, estate, legacy, masterplan, collections, collections/a, collections
 | # | Item | Severity | Status / recommendation |
 |---|---|---|---|
 | S1 | "Client-only preview password gate fails open" ×4 (`SitePasswordGate.jsx`) | low, **active** | mitigated by Deployment Protection (D8). Must be server-enforced before a custom domain or before protection changes |
-| S2 | Owner sessions were stateless HMAC tokens: logout did not revoke a copied token (valid until its 12 h expiry) | medium | **fixed in code, pending live verification.** Every token now carries a random session id; logout writes a revocation record and every authenticated request checks it (`api/_media/lib/sessionGuard.ts`). Fails closed: no shared store or a storage error means unauthenticated, and a logout that cannot revoke returns 503. Tokens without a session id are rejected. Unit-tested and mutation-checked (`tests/media-session.test.ts`); the real-Blob check is in the live self-test and waits on B1 |
-| S3 | Owner login had only a 350 ms delay, no durable attempt limit | medium | **fixed in code, pending live verification.** Every login attempt consumes one unit of a per-client (10) and global (60) counter per 15-minute window, in the shared compare-and-swap store, before the password is checked; 429 with `Retry-After`; 503 when storage is unavailable. Limits are tunable via `MEDIA_LOGIN_LIMIT_PER_CLIENT` / `MEDIA_LOGIN_LIMIT_GLOBAL`. Production and Preview use separate counters (`media-auth/production` vs `media-auth/preview`) |
+| S2 | Owner sessions were stateless HMAC tokens: logout did not revoke a copied token (valid until its 12 h expiry) | medium | **fixed and verified live** (§3b, §3c). Every token now carries a random session id; logout writes a revocation record and every authenticated request checks it (`api/_media/lib/sessionGuard.ts`). Fails closed: no shared store or a storage error means unauthenticated, and a logout that cannot revoke returns 503. Tokens without a session id are rejected. Unit-tested and mutation-checked (`tests/media-session.test.ts`); the real-Blob check is in the live self-test and waits on B1 |
+| S3 | Owner login had only a 350 ms delay, no durable attempt limit | medium | **fixed and verified live** (§3b, §3c; exact single-client threshold not isolatable from the test network). Every login attempt consumes one unit of a per-client (10) and global (60) counter per 15-minute window, in the shared compare-and-swap store, before the password is checked; 429 with `Retry-After`; 503 when storage is unavailable. Limits are tunable via `MEDIA_LOGIN_LIMIT_PER_CLIENT` / `MEDIA_LOGIN_LIMIT_GLOBAL`. Production and Preview use separate counters (`media-auth/production` vs `media-auth/preview`) |
 | S4 | Production media store is public, empty and connected to a second project | high for the CMS release (B3) | dedicated private stores: Production, Preview, test |
 | S5 | `BLOB_READ_WRITE_TOKEN` and `SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN` are type *Encrypted* (Vercel flags them `readable-secret`); env var `owner` stores a phone number in its comment; `SITE_EDITOR_PIN1` appears unused | medium | rotation plan §8 |
 | S6 | Adobe client secret was pasted into chat; the value given as `VITE_ADOBE_CLIENT_ID` equals that value. `VITE_*` variables are bundled into browser JavaScript if ever referenced (not referenced today, so nothing shipped) | medium | rotate in Adobe Developer Console; never put a secret in a `VITE_*` variable |
@@ -167,9 +211,9 @@ Pre-conditions: D1 lifted for each step by the owner, B1–B3 closed, S2/S3 deci
 | D1 | HOLD all merges | **held**: no merge, `main` untouched |
 | D2 | Dedicated private test storage | **done** (L14) |
 | D3 | Preview-only authentication configuration | **done and tested** (L15, L2, L3) |
-| D4 | Enquiry backend validated before public launch | handling verified; storage/encryption live test waits for B1/B2 |
+| D4 | Enquiry backend validated before public launch | **validated on Preview** (§3b, §3c). Production still needs `ENQUIRY_*` (B6) and C1 removed |
 | D5 | Secret-rotation plan, no rotation yet | **prepared** (§8), nothing rotated |
-| D6 | Live Blob testing | CI job ready; **waits for the GitHub secret** (B1) |
+| D6 | Live Blob testing | **done**: 8/8 live CI, Preview acceptance on real storage (§3b, §3c) |
 | D7 | Firefly optional and disabled | **kept disabled**; live validation failed at Adobe IMS (L12) |
 | D8 | Preserve Deployment Protection | **preserved** (L1); share link is temporary |
 | D9 | Update stale tests without copy/asset changes | **done**: copy locked to an approved-baseline snapshot; v5-era guards kept with exceptions pinned to exact approved copy keys; journal/publication assertions match approved data; tests now run in CI. Correction to Phase 03: **13** images lack `assetSizes.json` entries, not 1 (pinned list, may only shrink) |
@@ -179,10 +223,11 @@ Pre-conditions: D1 lifted for each step by the owner, B1–B3 closed, S2/S3 deci
 
 ## 10. Approvals still required (exact)
 
-1. Add GitHub secret `BLOB_TEST_READ_WRITE_TOKEN` (test-store token) → unblocks B1.
-2. Add Preview-branch `BLOB_READ_WRITE_TOKEN` and `ENQUIRY_PRIVATE_BLOB_TOKEN` (same test token) → unblocks B2.
+1. Delete Production `ENQUIRY_PRIVATE_BLOB_TOKEN` (C1).
+2. Accept S2/S3 on the evidence in §3b/§3c (or ask for a per-client threshold test from a single-IP network).
 3. Confirm production branch and domain auto-assignment in the dashboard (B5).
-4. Approve creating a private Production media store and, in a release window, switching Production `BLOB_READ_WRITE_TOKEN` (B3/S4).
-5. S2 (session revocation) and S3 (login attempt limit) are fixed in code; accept them after the live Blob self-test and the Preview re-test pass (both need the test-store token, B1/B2).
-6. Rotate the Adobe client secret and supply a valid server-to-server credential if Firefly should be validated (B4/S6).
+4. Approve creating a private Production media store and, in a release window, switching Production `BLOB_READ_WRITE_TOKEN` (B3/S4); set Production `ENQUIRY_*` (B6).
+5. Rotate the Adobe client secret and supply a valid server-to-server credential if Firefly should be validated (B4/S6). Firefly stays disabled.
+6. After acceptance: remove the branch-scoped Preview test variables and let the share link expire (§8).
 7. Lift D1 step by step for merges 1 → 2 → 3, then approve promotion (§7).
+8. Creston I homepage image: the replacement file has not been received; release work waits for it.
