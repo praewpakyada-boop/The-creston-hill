@@ -138,12 +138,13 @@ test("deployed media auth fails closed without explicit password and strong sess
 
 test("unauthenticated requests cannot read drafts/admin state or change anything", async (t) => {
   const dispatch = t.mock.method(agent, "dispatch");
+  const start = dispatch.mock.callCount();
+  // Session is checked before storage: anonymous draft/admin reads are 401 even when
+  // storage is broken, and never touch the store (Phase 04 Preview finding).
   for (const mode of ["draft", "admin"]) {
-    agent.get(privateOrigin).intercept({ method: "GET", path: stateReadPath }).reply(404, "Not found");
     const result = await invoke(undefined, { method: "GET", query: { endpoint: "state", mode }, authenticated: false });
     assert.equal(result.status, 401);
   }
-  const start = dispatch.mock.callCount();
   for (const body of [...draftEdits, { action: "publish" }, { action: "delete_asset", assetId: "x" }]) {
     const result = await invoke(body, { authenticated: false });
     assert.equal(result.status, 401);
