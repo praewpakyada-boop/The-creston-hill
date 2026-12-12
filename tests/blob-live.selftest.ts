@@ -37,9 +37,13 @@ const { createSessionToken, MEDIA_SESSION_COOKIE } = await import("../api/_media
 const { meterSearch } = await import("../api/_lib/searchMeter.ts");
 const { deleteBinaryObjects, getStateSource, readStoreState } = await import("../api/_media/lib/store.ts");
 const { createEnquiryHandler } = await import("../api/enquiries.ts");
+const { isSessionActive, revokeSession, setSessionStoreForTests, takeLoginAttempt } = await import("../api/_media/lib/sessionGuard.ts");
+const { default: authHandler } = await import("../api/_media/handlers/auth.ts");
 
 const ns = `phase04-selftest/${crypto.randomUUID()}`;
 const sentinel = `originals/phase04-selftest-${crypto.randomUUID()}.jpg`;
+// Session revocation records and login counters stay inside the self-test namespace.
+if (enabled) setSessionStoreForTests(createBlobStore(`${ns}/auth`));
 const opts = { skip: enabled ? false : "set BLOB_LIVE_TEST=1, BLOB_TEST_EXPECTED_STORE and BLOB_TEST_READ_WRITE_TOKEN" };
 
 function withEnv<T>(vars: Record<string, string | undefined>, fn: () => Promise<T>): Promise<T> {
@@ -179,4 +183,49 @@ test("live: enquiries are encrypted at rest and stored privately (synthetic data
   const record = JSON.parse(Buffer.concat([decipher.update(Buffer.from(env.ciphertext, "base64")), decipher.final()]).toString("utf8"));
   assert.equal(record.email, email);
   assert.equal(record.privacyNoticeVersion, "phase04-selftest");
+});
+
+test("live: owner logout revokes the session and login attempts are rate limited on real storage", opts, async () => {
+  const store = createBlobStore(`${ns}/auth-direct`);
+  const sid = crypto.randomBytes(16).toString("hex");
+  assert.equal(await isSessionActive(sid, store), true);
+  assert.equal(await revokeSession(sid, Math.floor(Date.now() / 1000) + 600, store), true);
+  assert.equal(await isSessionActive(sid, store), false);
+  assert.equal(await revokeSession(sid, 0, store), true, "revoking twice is idempotent");
+
+  const limits = { perClientPerWindow: 4, globalPerWindow: 100 };
+  const now = Date.now();
+  const decisions = await Promise.all(Array.from({ length: 10 }, () => takeLoginAttempt("192.0.2.50", limits, now, store)));
+  assert.ok(decisions.filter((d) => d.allowed).length <= 4, "parallel attempts must never exceed the limit");
+
+  // End to end through the handler: login, copy the cookie, logout, replay.
+  const password = crypto.randomBytes(18).toString("hex");
+  await withEnv({
+    MEDIA_ADMIN_PASSWORD: password,
+    MEDIA_ADMIN_EMAIL: "selftest@example.invalid",
+    MEDIA_SESSION_SECRET: crypto.randomBytes(32).toString("hex"),
+    VERCEL: "1",
+    VERCEL_ENV: "preview",
+    BLOB_STORE_ACCESS: "public", // keep the CMS audit trail out of this test (storage mode unconfigured)
+  }, async () => {
+    const call = async (method: string, body?: unknown, cookie?: string) => {
+      let status = 0;
+      let payload: any;
+      const headers: Record<string, string> = {};
+      await authHandler({ method, body, query: {}, headers: { "x-forwarded-for": "192.0.2.60", ...(cookie ? { cookie } : {}) } }, {
+        setHeader(n: string, v: string) { headers[n.toLowerCase()] = v; },
+        status(c: number) { status = c; return this; },
+        json(v: unknown) { payload = v; return this; },
+      });
+      return { status, payload, headers };
+    };
+    const login = await call("POST", { action: "login", email: "selftest@example.invalid", password });
+    assert.equal(login.status, 200);
+    const cookie = login.headers["set-cookie"].split(";")[0];
+    assert.equal((await call("GET", undefined, cookie)).payload.authenticated, true);
+    const out = await call("POST", { action: "logout" }, cookie);
+    assert.equal(out.status, 200);
+    assert.equal(out.payload.revoked, true);
+    assert.equal((await call("GET", undefined, cookie)).payload.authenticated, false, "copied cookie must be dead after logout");
+  });
 });

@@ -16,6 +16,8 @@ import {
 } from "../api/_media/lib/store.ts";
 import { createSessionToken, getAuthConfig, MEDIA_SESSION_COOKIE } from "../api/_media/lib/auth.ts";
 import mediaHandler from "../api/media.ts";
+import { createMemoryStore } from "../api/_adobe/durableStore.ts";
+import { setSessionStoreForTests } from "../api/_media/lib/sessionGuard.ts";
 
 const keys = [
   "BLOB_READ_WRITE_TOKEN", "BLOB_STORE_ACCESS", "VERCEL", "VERCEL_ENV", "NODE_ENV",
@@ -40,8 +42,11 @@ beforeEach(() => {
   process.env.VERCEL = "1";
   process.env.VERCEL_ENV = "production";
   delete process.env.BLOB_STORE_ACCESS;
+  // Session revocation records: in memory here (the Blob layer is mocked per test).
+  setSessionStoreForTests(createMemoryStore());
 });
 afterEach(() => {
+  setSessionStoreForTests(undefined);
   for (const key of keys) {
     if (originalEnv[key] === undefined) delete process.env[key];
     else process.env[key] = originalEnv[key];

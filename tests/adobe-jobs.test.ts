@@ -8,6 +8,7 @@ import test, { afterEach, beforeEach } from "node:test";
 import { createMemoryStore, resolveDurableStore, type DurableJsonStore } from "../api/_adobe/durableStore.ts";
 import { getAdobeJobStatus, submitAdobeJob, type AdobeJobDeps } from "../api/_adobe/jobs.ts";
 import { createSessionToken, MEDIA_SESSION_COOKIE } from "../api/_media/lib/auth.ts";
+import { setSessionStoreForTests } from "../api/_media/lib/sessionGuard.ts";
 
 const keys = ["MEDIA_ADMIN_PASSWORD", "MEDIA_SESSION_SECRET", "VERCEL", "NODE_ENV", "BLOB_READ_WRITE_TOKEN"];
 const saved = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
@@ -17,8 +18,10 @@ beforeEach(() => {
   process.env.VERCEL = "1";
   delete process.env.NODE_ENV;
   delete process.env.BLOB_READ_WRITE_TOKEN;
+  setSessionStoreForTests(createMemoryStore());
 });
 afterEach(() => {
+  setSessionStoreForTests(undefined);
   for (const k of keys) {
     if (saved[k] === undefined) delete process.env[k];
     else process.env[k] = saved[k];

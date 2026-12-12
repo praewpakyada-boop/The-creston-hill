@@ -22,7 +22,7 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const user = requireAdminSession(req);
+  const user = await requireAdminSession(req);
   if (!user) {
     return res.status(401).json({ error: "Owner authentication required." });
   }

@@ -15,7 +15,7 @@
     "test:enquiries": "tsx --test tests/enquiries.test.ts",
     "test:site-gate": "tsx --test src/utils/siteGate.test.ts tests/site-gate-handlers.test.ts",
     "test:cms": "tsx --test tests/media-storage.test.ts tests/cms-workflow.test.ts tests/editor-handler.test.ts",
-    "test:security": "tsx --test tests/adobe-jobs.test.ts tests/shared-metering.test.ts",
+    "test:security": "tsx --test tests/adobe-jobs.test.ts tests/shared-metering.test.ts tests/media-session.test.ts",
     "test:blob-live": "tsx --test tests/blob-live.selftest.ts",
     "test:legacy": "tsx --test src/content/copyDeck.test.ts src/data/journal.test.ts src/data/publication.test.ts",
     "test:unit": "tsx --test tests/rate-limit.test.ts src/data/footer.test.ts src/lib/editorialAtelier.test.ts src/lib/editorialMotion.test.ts src/lib/estateSearch.test.ts src/lib/googleDocsParser.test.ts src/lib/mediaLoading.test.ts src/utils/cookieConsent.test.ts src/utils/imageOptimizer.test.ts src/utils/lightbox.test.ts src/utils/validation.test.ts",

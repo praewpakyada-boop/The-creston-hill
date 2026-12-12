@@ -31,7 +31,7 @@ export default async function handler(req: any, res: any) {
     // Any non-published mode (draft or admin) strictly requires server-verified Owner session,
     // checked before storage is touched (anonymous callers learn nothing about storage health).
     res.setHeader("Cache-Control", "no-store");
-    const user = requireAdminSession(req);
+    const user = await requireAdminSession(req);
     if (!user) {
       return res.status(401).json({ error: "Authentication required." });
     }
@@ -74,7 +74,7 @@ export default async function handler(req: any, res: any) {
 
   if (req.method === "POST" || req.method === "PATCH") {
     res.setHeader("Cache-Control", "no-store");
-    const user = requireAdminSession(req);
+    const user = await requireAdminSession(req);
     if (!user) {
       return res.status(401).json({ error: "Owner authentication required." });
     }

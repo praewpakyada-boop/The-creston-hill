@@ -192,8 +192,8 @@ async function meter(store: DurableJsonStore, owner: string, limits: AdobeLimits
   return null;
 }
 
-function authenticate(req: AdobeRequest, deps: AdobeJobDeps): string | AdobeResponse {
-  const user = requireAdminSession(req);
+async function authenticate(req: AdobeRequest, deps: AdobeJobDeps): Promise<string | AdobeResponse> {
+  const user = await requireAdminSession(req);
   if (!user) return reply(401, { detail: "Owner authentication required." });
   if (!deps.store) return reply(503, { detail: "Adobe jobs are unavailable: shared job storage is not configured." });
   if (!deps.clientId) return reply(503, { detail: "Adobe integration is not configured." });
@@ -207,7 +207,7 @@ function extractAdobeJobId(_service: Service, payload: any): string | null {
 }
 
 export async function submitAdobeJob(req: AdobeRequest, deps: AdobeJobDeps): Promise<AdobeResponse> {
-  const auth = authenticate(req, deps);
+  const auth = await authenticate(req, deps);
   if (typeof auth !== "string") return auth;
   const store = deps.store as DurableJsonStore;
   const now = (deps.now ?? Date.now)();
@@ -295,7 +295,7 @@ function normaliseStatus(_service: Service, payload: any): { status: string; out
 }
 
 export async function getAdobeJobStatus(req: AdobeRequest, deps: AdobeJobDeps): Promise<AdobeResponse> {
-  const auth = authenticate(req, deps);
+  const auth = await authenticate(req, deps);
   if (typeof auth !== "string") return auth;
   const store = deps.store as DurableJsonStore;
   const now = (deps.now ?? Date.now)();

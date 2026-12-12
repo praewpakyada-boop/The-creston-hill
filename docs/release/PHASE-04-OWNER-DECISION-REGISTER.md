@@ -57,6 +57,7 @@ main                                            ◄──┘
 | B4 | Live Firefly | invalid client secret (L12) | new server-to-server credential (D5/D7) |
 | B5 | Production branch / auto-assign | dashboard-only settings | confirm Settings → Git (production branch) and Settings → Domains/Environments (auto-assign) |
 | B6 | Production enquiries | `ENQUIRY_*` not set in Production | D4 |
+| B7 | Owner login on this Preview branch | S2/S3 controls keep their records in private Blob; until B2 the branch still points at the public store, so login now fails closed with 503 (by design, never an unlimited login) | same as B2 |
 
 ## 4. Preview acceptance results (`a910dad`, `dpl_2NmpSdw2851q5hPz7ANvyYWHc3u1`)
 
@@ -72,7 +73,7 @@ main                                            ◄──┘
 | Editor HOLD | 1 | pass |
 | Enquiry method / content type / validation | 3 | pass |
 | Enquiry valid submission | 1 | **503 fail-closed, expected until B2** |
-| Replay of a pre-logout token | 1 | **still accepted until expiry (S2)** |
+| Replay of a pre-logout token | 1 | still accepted until expiry on `a910dad` (S2). Fixed in code later in Phase 04; re-test on Preview once B2 is closed |
 
 ## 5. Visual regression (32 EN/TH routes)
 
@@ -90,8 +91,8 @@ Routes: `/`, estate, legacy, masterplan, collections, collections/a, collections
 | # | Item | Severity | Status / recommendation |
 |---|---|---|---|
 | S1 | "Client-only preview password gate fails open" ×4 (`SitePasswordGate.jsx`) | low, **active** | mitigated by Deployment Protection (D8). Must be server-enforced before a custom domain or before protection changes |
-| S2 | Owner sessions are stateless HMAC tokens: **logout does not revoke a copied token** (valid until its 12 h expiry) | medium | before owner auth goes live in Production: add a session version (server-side revocation) or accept and rotate `MEDIA_SESSION_SECRET` to revoke all sessions |
-| S3 | Owner login has only a 350 ms delay, **no durable attempt limit** | medium | add a durable per-client login limit (the shared CAS counters from Phase 03 can be reused) before Production owner auth |
+| S2 | Owner sessions were stateless HMAC tokens: logout did not revoke a copied token (valid until its 12 h expiry) | medium | **fixed in code, pending live verification.** Every token now carries a random session id; logout writes a revocation record and every authenticated request checks it (`api/_media/lib/sessionGuard.ts`). Fails closed: no shared store or a storage error means unauthenticated, and a logout that cannot revoke returns 503. Tokens without a session id are rejected. Unit-tested and mutation-checked (`tests/media-session.test.ts`); the real-Blob check is in the live self-test and waits on B1 |
+| S3 | Owner login had only a 350 ms delay, no durable attempt limit | medium | **fixed in code, pending live verification.** Every login attempt consumes one unit of a per-client (10) and global (60) counter per 15-minute window, in the shared compare-and-swap store, before the password is checked; 429 with `Retry-After`; 503 when storage is unavailable. Limits are tunable via `MEDIA_LOGIN_LIMIT_PER_CLIENT` / `MEDIA_LOGIN_LIMIT_GLOBAL`. Production and Preview use separate counters (`media-auth/production` vs `media-auth/preview`) |
 | S4 | Production media store is public, empty and connected to a second project | high for the CMS release (B3) | dedicated private stores: Production, Preview, test |
 | S5 | `BLOB_READ_WRITE_TOKEN` and `SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN` are type *Encrypted* (Vercel flags them `readable-secret`); env var `owner` stores a phone number in its comment; `SITE_EDITOR_PIN1` appears unused | medium | rotation plan §8 |
 | S6 | Adobe client secret was pasted into chat; the value given as `VITE_ADOBE_CLIENT_ID` equals that value. `VITE_*` variables are bundled into browser JavaScript if ever referenced (not referenced today, so nothing shipped) | medium | rotate in Adobe Developer Console; never put a secret in a `VITE_*` variable |
@@ -105,7 +106,7 @@ Pre-conditions: D1 lifted for each step by the owner, B1–B3 closed, S2/S3 deci
 1. **Merge 1: #45 → `claude/phase-02-integration`.** Preview only. Gate: CI, live Blob job **passed** (not "not run"), Security Review, Preview acceptance.
 2. **Merge 2: #44 → `claude/restore-approved-baseline-fc9cd27`.** Preview only. Gate: same, plus findings #10–#12 close as *resolved* on the PR #43 branch.
 3. **Release candidate check on the PR #43 head:** `dist/` hash = approved baseline, 32-route VR desktop + mobile, Preview acceptance (§4) with private Preview storage: CMS state 200 (`stateSource`), encrypted enquiry stored, then deleted.
-4. **Production configuration (owner, release window):** private Production media store → `BLOB_READ_WRITE_TOKEN`; `ENQUIRY_*` (D4); owner auth (`MEDIA_*`) only if S2/S3 are accepted. Env changes affect **new** deployments only; the live `dpl_AWsRe…` keeps its own build-time env.
+4. **Production configuration (owner, release window):** private Production media store → `BLOB_READ_WRITE_TOKEN`; `ENQUIRY_*` (D4); owner auth (`MEDIA_*`) only after S2/S3 pass live verification. Env changes affect **new** deployments only; the live `dpl_AWsRe…` keeps its own build-time env.
 5. **Auto-assign guard:** confirm production domain auto-assignment is **off** (or turn it off) so the merge cannot go live by itself.
 6. **Merge 3: #43 → `main`** (no force-push; history kept). Vercel builds a production-target deployment that is **not** live yet.
 7. **Verify on its unique URL:** site gate, owner login, CMS state 200, editor HOLD, enquiry (synthetic), 32-route VR, Security Review.
@@ -147,6 +148,6 @@ Pre-conditions: D1 lifted for each step by the owner, B1–B3 closed, S2/S3 deci
 2. Add Preview-branch `BLOB_READ_WRITE_TOKEN` and `ENQUIRY_PRIVATE_BLOB_TOKEN` (same test token) → unblocks B2.
 3. Confirm production branch and domain auto-assignment in the dashboard (B5).
 4. Approve creating a private Production media store and, in a release window, switching Production `BLOB_READ_WRITE_TOKEN` (B3/S4).
-5. Decide S2 (session revocation) and S3 (login attempt limit) before Production owner auth.
+5. S2 (session revocation) and S3 (login attempt limit) are fixed in code; accept them after the live Blob self-test and the Preview re-test pass (both need the test-store token, B1/B2).
 6. Rotate the Adobe client secret and supply a valid server-to-server credential if Firefly should be validated (B4/S6).
 7. Lift D1 step by step for merges 1 → 2 → 3, then approve promotion (§7).
