@@ -29,6 +29,19 @@ export const MEDIA_PAGES = [
 ];
 
 export const MEDIA_SLOTS = [
+  {
+    id: "home.architecture.creston-i",
+    page: "home",
+    label: "Homepage Architecture — Creston I",
+    labelTh: "ภาพ Creston I ในส่วนสถาปัตยกรรมหน้าแรก",
+    acceptedKinds: ["image"],
+    aspectRatio: "16:9",
+    essential: false,
+    defaultKind: "image",
+    defaultSrc: "/assets/creston-i-home-front.png",
+    defaultFocal: { x: 50, y: 50 },
+    defaultAlt: { en: "Creston I front elevation", th: "ด้านหน้าบ้าน Creston I" },
+  },
   // ── HOMEPAGE ────────────────────────────────────────────────────────────────
   {
     id: "home.hero.media",

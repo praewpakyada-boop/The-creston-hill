@@ -30,9 +30,12 @@ export default function CrestonChapterAccordion() {
           const isOpen = activeIdx === i;
           const info = t.residencesData[res.key];
           const cover = coverOf(res);
-          const cardMedia = resolveSlot(`${res.slug}.card.media`, lang, {
-            src: cover.src,
-            poster: cover.src,
+          const isCrestonI = res.slug === "creston-i";
+          const cardSlotId = isCrestonI ? "home.architecture.creston-i" : `${res.slug}.card.media`;
+          const cardFallback = isCrestonI ? "/assets/creston-i-home-front.png" : cover.src;
+          const cardMedia = resolveSlot(cardSlotId, lang, {
+            src: cardFallback,
+            poster: cardFallback,
           });
           const cardImgSrc = cardMedia.empty
             ? null
@@ -93,7 +96,7 @@ export default function CrestonChapterAccordion() {
                       "linear-gradient(180deg, rgba(42,32,27,0.36) 0%, rgba(42,32,27,0.06) 38%, rgba(42,32,27,0.72) 100%)",
                   }}
                 />
-                <VisualSlotBadge slotId={`${res.slug}.card.media`} position="top-right" />
+                <VisualSlotBadge slotId={cardSlotId} position="top-right" />
 
                 {/* Expanded Top Metadata */}
                 <div className="absolute inset-x-0 top-0 flex items-center justify-end px-8 py-6 text-[#F7F2EA]">
@@ -175,9 +178,12 @@ export default function CrestonChapterAccordion() {
           const isOpen = activeIdx === i;
           const info = t.residencesData[res.key];
           const cover = coverOf(res);
-          const cardMedia = resolveSlot(`${res.slug}.card.media`, lang, {
-            src: cover.src,
-            poster: cover.src,
+          const isCrestonI = res.slug === "creston-i";
+          const cardSlotId = isCrestonI ? "home.architecture.creston-i" : `${res.slug}.card.media`;
+          const cardFallback = isCrestonI ? "/assets/creston-i-home-front.png" : cover.src;
+          const cardMedia = resolveSlot(cardSlotId, lang, {
+            src: cardFallback,
+            poster: cardFallback,
           });
           const cardImgSrc = cardMedia.empty
             ? null
