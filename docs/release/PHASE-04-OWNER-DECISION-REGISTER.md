@@ -1,0 +1,152 @@
+# THE CRESTON HILL: Phase 04 owner decision register
+
+Status: **testing continues. Merges and production release are not authorised (D1 HOLD).**
+Supersedes the Phase 03 register (kept for history). Dates are UTC.
+
+## 0. Locked production baseline (re-verified before and after every push)
+
+| Item | Value |
+|---|---|
+| Domain | https://the-creston-hill.vercel.app/ |
+| Live deployment | `dpl_AWsReEBHobxFvgesV1Ju51vpL2nf`, commit `fc9cd274`, source `redeploy` |
+| Approved design snapshot | `db42496` (same tree as `fc9cd27` and PR #43 `431de2f`) |
+| Phase 03 commit | `14d86d1`; Phase 04 head: see PR #45 |
+| `main` today | `44f9af8`, **not** the approved tree (779 files differ from `fc9cd27`) |
+
+## 1. Stacked-PR integration sequence (corrected)
+
+```
+PR #45  claude/phase-03-release-readiness ─┐ merge 1
+PR #44  claude/phase-02-integration      ◄─┘─┐ merge 2
+PR #43  claude/restore-approved-baseline-fc9cd27 ◄┘─┐ merge 3 (production branch: owner approval + release window)
+main                                            ◄──┘
+```
+
+**#45 → #44 → #43 → main.** All security fixes are integrated and validated on the PR #43 head *before* anything touches `main`. PR #43 is never merged into `main` first. No merge is authorised now.
+
+## 2. Verified live results (Phase 04)
+
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| L1 | Deployment Protection | anonymous request → **302** to Vercel SSO; access only through a temporary share link (expires 2026-12-13 01:53) | Preview acceptance run |
+| L2 | Site gate (Preview) | enabled and locked → wrong password **401** after ≥350 ms (EN and TH messages) → correct password **200** + cookie `HttpOnly; Secure; SameSite=Lax; Max-Age=604800` → unlocked → tampered cookie rejected → lock clears cookie | §4 |
+| L3 | Owner login / session (Preview) | wrong password 401 (no cookie); correct password with wrong email 401; correct login 200 + cookie `HttpOnly; Secure; SameSite=Lax; Max-Age=43200`; token lifetime exactly 12 h; **expired but correctly signed token rejected**; unexpired token from the same signer accepted (control); extended-expiry payload with old signature rejected; logout clears cookie | §4 |
+| L4 | Owner auth in Production | **not enabled** (no `MEDIA_*` in Production; untouched) | env listing |
+| L5 | Editor | `PRODUCTION_HOLD` stays on in Preview (`productionHold:true`) | §4 |
+| L6 | Enquiry handling (Preview, synthetic data) | GET 405 · non-JSON 415 · invalid fields 400 with field errors · valid submission **503 fail-closed** (no storage token on Preview, so nothing is stored) | §4 |
+| L7 | **Preview `/api/media/state` 503: root cause** | `BLOB_READ_WRITE_TOKEN` (Production + Preview) belongs to store `store_1mcK5EVHUtR8zgEu` "creston-editor-media", which is **public** and **empty** (0 objects) and is also connected to a second project (`prj_0r2DutGbaLP4vZsHpNmtdLZIWKKo`, repo `crestonhill/latest-version`). The CMS only allows private access, so reads go to `<store>.private.blob.vercel-storage.com` → **400** → fail-closed 503. Runtime log on `a910dad`: `[media] state read failed (vercel-blob): BlobError: … 400 Bad Request` | Vercel storage API + runtime logs |
+| L8 | Production `/api/media/state` | returns 200 with a fresh empty state, because the baseline code swallows the same 400. **After release it will be 503** until Production gets a private store (B3). Visitors keep the approved static images either way | code + L7 |
+| L9 | Empty vs failed CMS state | owner-only `stateSource`: `initial` (store confirmed empty, Blob 404) vs `stored`; any failed read stays a 503 and never becomes "empty"; the public payload is unchanged | `tests/media-storage.test.ts` |
+| L10 | Anonymous admin-state request | **bug found in Preview and fixed** (`a910dad`): returned 503 (storage error) instead of 401, because storage was read before the session check. Now 401 without touching storage; mutation-tested | Preview re-run 33/33 |
+| L11 | Preview cannot delete or overwrite Production data | Media CMS: Preview writes its own state path (`cms/preview/…`) and **never deletes binaries**; deletion only accepts `originals/…`/`variants/…`. Site Editor: Preview writes `site-editor/preview/…`; publish/rollback/delete blocked by `PRODUCTION_HOLD`. **Residual:** with today's shared tokens, Preview *uploads* still land in the Production stores (added files, not changed or deleted ones). Physical isolation needs separate Preview tokens (D2/D3) | code + unit tests + Preview run |
+| L12 | Adobe Firefly live call | **not validated.** Adobe IMS answered `400 invalid_client: invalid client_secret parameter` for the supplied client ID. No Firefly request was made. Firefly stays disabled (D7) | live call from this session |
+| L13 | Vercel production branch / domain auto-assign | evidence only (settings are not readable through the API): pushes to `main` created **production-target** builds until 2026-12-10 (`6912baf` → `dpl_FZHQ…`), so the production branch is `main`; the domain did **not** move to that newer production build, so auto-assign appears **off** since the rollback/redeploy. The three newest `main` commits (2026-12-11) produced **no deployment**. **Owner must confirm in the dashboard** | `list_deployments` |
+| L14 | Dedicated test storage | private store `store_tdhZ5DQ27VBcWgUc` "creston-phase04-test" created, **not connected to any project** (no env var changed) | Vercel storage API |
+| L15 | Preview-only test config | `MEDIA_ADMIN_PASSWORD`, `MEDIA_SESSION_SECRET`, `SITE_ACCESS_PASSWORD` (override), `SITE_ACCESS_SECRET`, `ENQUIRY_ENCRYPTION_KEY`, `ENQUIRY_PRIVACY_NOTICE_VERSION`: **Preview + branch `claude/phase-03-release-readiness` only**, Sensitive, random test values. Production and other Preview branches unchanged | env API |
+| L16 | Frontend | `dist/` 320 files **sha256-identical** to the approved baseline build after every Phase 04 commit | local build |
+| L17 | Visual regression | see §5 | Playwright + pixelmatch |
+| L18 | Tests | enquiries 6/6 · site-gate 11/11 · CMS/editor 25/25 · security 16/16 · approved-baseline copy & publication 8/8 (D9) · unit 44/44 · lint · i18n · publication · build · audit 0; CI green on Node 26/24/22; Vercel Security Review **success** on `cef5b0d` and `a910dad` | GitHub Actions |
+
+## 3. Not verified / blocked
+
+| # | Item | Blocked by | Owner action that unblocks it |
+|---|---|---|---|
+| B1 | **Live Blob**: real ETag CAS, concurrent rate limiting, private access (unauthenticated fetch refused, public put refused), job ownership, fail-closed, preview-never-deletes, encrypted enquiry at rest | test-store token. This session cannot open a secure credential form, and tokens are not requested in chat | add GitHub repository secret **`BLOB_TEST_READ_WRITE_TOKEN`** = token of `creston-phase04-test` (Vercel → Storage → creston-phase04-test). CI job "Live Blob self-test (test store)" then runs automatically; it refuses any other store. Today it reports **NOT RUN** (not a pass) |
+| B2 | Preview CMS state 200 and enquiry persistence on Preview | same token | Vercel → Settings → Environment Variables, **Preview, branch `claude/phase-03-release-readiness` only**, Sensitive: `BLOB_READ_WRITE_TOKEN` and `ENQUIRY_PRIVATE_BLOB_TOKEN` = test-store token, then redeploy the branch |
+| B3 | **Production media CMS** will return 503 after release | Production `BLOB_READ_WRITE_TOKEN` points to a public, empty, cross-project store | create a dedicated **private** Production media store and switch Production `BLOB_READ_WRITE_TOKEN` (Production env change: release-window approval, D2) |
+| B4 | Live Firefly | invalid client secret (L12) | new server-to-server credential (D5/D7) |
+| B5 | Production branch / auto-assign | dashboard-only settings | confirm Settings → Git (production branch) and Settings → Domains/Environments (auto-assign) |
+| B6 | Production enquiries | `ENQUIRY_*` not set in Production | D4 |
+
+## 4. Preview acceptance results (`a910dad`, `dpl_2NmpSdw2851q5hPz7ANvyYWHc3u1`)
+
+33/33 checks as expected. The full output is kept in the session scratchpad (not committed, because it was produced with test credentials).
+
+| Area | Checks | Result |
+|---|---|---|
+| Deployment Protection | 2 | pass |
+| Site gate unlock / lock / tamper / cookie flags / TH message | 9 | pass |
+| Owner login, wrong email/password, cookie flags, 12 h lifetime, expiry, signature, logout | 14 | pass |
+| CMS: anonymous admin 401, anonymous write 401 | 2 | pass |
+| CMS storage (admin + public) | 2 | **503, expected until B2/B3** |
+| Editor HOLD | 1 | pass |
+| Enquiry method / content type / validation | 3 | pass |
+| Enquiry valid submission | 1 | **503 fail-closed, expected until B2** |
+| Replay of a pre-logout token | 1 | **still accepted until expiry (S2)** |
+
+## 5. Visual regression (32 EN/TH routes)
+
+Routes: `/`, estate, legacy, masterplan, collections, collections/a, collections/b, experiences, lifestyles, location, enquiry, studio, privacy, terms, journal, 404, each in EN and TH. Baseline server (approved tree) vs Phase 04 server.
+
+| Profile | Routes | Result |
+|---|---|---|
+| Desktop 1440×900 | 32/32 | 31 at **0.000 %**; `/collections/a` 0.001 % (render noise: `dist/` is byte-identical) |
+| Mobile iPhone 13 | 32/32 | **all 0.000 %** |
+
+0 title mismatches, 0 page errors, 0 three.js requests on public routes. Map tiles from `server.arcgisonline.com` are blocked in this test network for **both** servers equally, so the map areas are compared like for like.
+
+## 6. Security and configuration blockers
+
+| # | Item | Severity | Status / recommendation |
+|---|---|---|---|
+| S1 | "Client-only preview password gate fails open" ×4 (`SitePasswordGate.jsx`) | low, **active** | mitigated by Deployment Protection (D8). Must be server-enforced before a custom domain or before protection changes |
+| S2 | Owner sessions are stateless HMAC tokens: **logout does not revoke a copied token** (valid until its 12 h expiry) | medium | before owner auth goes live in Production: add a session version (server-side revocation) or accept and rotate `MEDIA_SESSION_SECRET` to revoke all sessions |
+| S3 | Owner login has only a 350 ms delay, **no durable attempt limit** | medium | add a durable per-client login limit (the shared CAS counters from Phase 03 can be reused) before Production owner auth |
+| S4 | Production media store is public, empty and connected to a second project | high for the CMS release (B3) | dedicated private stores: Production, Preview, test |
+| S5 | `BLOB_READ_WRITE_TOKEN` and `SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN` are type *Encrypted* (Vercel flags them `readable-secret`); env var `owner` stores a phone number in its comment; `SITE_EDITOR_PIN1` appears unused | medium | rotation plan §8 |
+| S6 | Adobe client secret was pasted into chat; the value given as `VITE_ADOBE_CLIENT_ID` equals that value. `VITE_*` variables are bundled into browser JavaScript if ever referenced (not referenced today, so nothing shipped) | medium | rotate in Adobe Developer Console; never put a secret in a `VITE_*` variable |
+| S7 | `main` (`44f9af8`) contains code behind historical findings (Python backend, OAuth/CORS, password-protection removal). Not deployed today | high if deployed | never deploy `main` as it stands; PR #43 replaces it with the approved tree |
+| S8 | Historical findings on `main`/`revert-*`/`renovation/*` branches | historical | **not dismissed** (D12) |
+
+## 7. Controlled production deployment and rollback plan (for later approval)
+
+Pre-conditions: D1 lifted for each step by the owner, B1–B3 closed, S2/S3 decided, B5 confirmed.
+
+1. **Merge 1: #45 → `claude/phase-02-integration`.** Preview only. Gate: CI, live Blob job **passed** (not "not run"), Security Review, Preview acceptance.
+2. **Merge 2: #44 → `claude/restore-approved-baseline-fc9cd27`.** Preview only. Gate: same, plus findings #10–#12 close as *resolved* on the PR #43 branch.
+3. **Release candidate check on the PR #43 head:** `dist/` hash = approved baseline, 32-route VR desktop + mobile, Preview acceptance (§4) with private Preview storage: CMS state 200 (`stateSource`), encrypted enquiry stored, then deleted.
+4. **Production configuration (owner, release window):** private Production media store → `BLOB_READ_WRITE_TOKEN`; `ENQUIRY_*` (D4); owner auth (`MEDIA_*`) only if S2/S3 are accepted. Env changes affect **new** deployments only; the live `dpl_AWsRe…` keeps its own build-time env.
+5. **Auto-assign guard:** confirm production domain auto-assignment is **off** (or turn it off) so the merge cannot go live by itself.
+6. **Merge 3: #43 → `main`** (no force-push; history kept). Vercel builds a production-target deployment that is **not** live yet.
+7. **Verify on its unique URL:** site gate, owner login, CMS state 200, editor HOLD, enquiry (synthetic), 32-route VR, Security Review.
+8. **Owner promotes** the verified deployment (Deployments → Promote). Re-check the alias.
+9. **Rollback (any time):** Instant Rollback / Promote `dpl_AWsReEBHobxFvgesV1Ju51vpL2nf`. No rebuild, and it keeps its original env (no owner auth). Data in the new private stores is untouched. Code rollback: `git revert` of the merge on `main`.
+
+## 8. Controlled secret-rotation plan (D5: prepare only, nothing rotated)
+
+| Secret | Where | When | How |
+|---|---|---|---|
+| Production media Blob token | Vercel Production | release window (step 4) | new private store → new token (Sensitive); old public store disconnected after rollback window |
+| `SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN` | Production + Preview | release window | re-issue as Sensitive; separate Preview token |
+| Adobe client secret | Adobe Developer Console | now (secret was in chat) | rotate; store only as server env (`ADOBE_CLIENT_SECRET`, Sensitive) |
+| `MEDIA_SESSION_SECRET` | per environment | on enabling Production owner auth, and to revoke all sessions | ≥32 random chars, Sensitive |
+| Phase 04 Preview test values (L15) | Preview, one branch | after owner acceptance | delete the six branch-scoped variables |
+| `owner` env var / `SITE_EDITOR_PIN1` | Production + Preview | any time | remove (phone number in comment; unused PIN) |
+| Temporary share link | Preview branch alias | expires 2026-12-13 01:53 | let it expire or revoke in Vercel |
+
+## 9. Owner decisions (Phase 04 status)
+
+| # | Decision | Status |
+|---|---|---|
+| D1 | HOLD all merges | **held**: no merge, `main` untouched |
+| D2 | Dedicated private test storage | **done** (L14) |
+| D3 | Preview-only authentication configuration | **done and tested** (L15, L2, L3) |
+| D4 | Enquiry backend validated before public launch | handling verified; storage/encryption live test waits for B1/B2 |
+| D5 | Secret-rotation plan, no rotation yet | **prepared** (§8), nothing rotated |
+| D6 | Live Blob testing | CI job ready; **waits for the GitHub secret** (B1) |
+| D7 | Firefly optional and disabled | **kept disabled**; live validation failed at Adobe IMS (L12) |
+| D8 | Preserve Deployment Protection | **preserved** (L1); share link is temporary |
+| D9 | Update stale tests without copy/asset changes | **done**: copy locked to an approved-baseline snapshot; v5-era guards kept with exceptions pinned to exact approved copy keys; journal/publication assertions match approved data; tests now run in CI. Correction to Phase 03: **13** images lack `assetSizes.json` entries, not 1 (pinned list, may only shrink) |
+| D10 | Image dimensions in a separate PR | **deferred** (13 entries) |
+| D11 | `PRODUCTION_HOLD` | **preserved** (L5) |
+| D12 | No dismissal of historical findings | **none dismissed** |
+
+## 10. Approvals still required (exact)
+
+1. Add GitHub secret `BLOB_TEST_READ_WRITE_TOKEN` (test-store token) → unblocks B1.
+2. Add Preview-branch `BLOB_READ_WRITE_TOKEN` and `ENQUIRY_PRIVATE_BLOB_TOKEN` (same test token) → unblocks B2.
+3. Confirm production branch and domain auto-assignment in the dashboard (B5).
+4. Approve creating a private Production media store and, in a release window, switching Production `BLOB_READ_WRITE_TOKEN` (B3/S4).
+5. Decide S2 (session revocation) and S3 (login attempt limit) before Production owner auth.
+6. Rotate the Adobe client secret and supply a valid server-to-server credential if Firefly should be validated (B4/S6).
+7. Lift D1 step by step for merges 1 → 2 → 3, then approve promotion (§7).
