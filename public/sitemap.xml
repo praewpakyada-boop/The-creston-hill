@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- 01. Homepage -->
+  <url>
+    <loc>https://www.thecrestonhill.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/" />
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/" />
+    <priority>1.0</priority>
+  </url>
+
+  <!-- 02. Philosophy -->
+  <url>
+    <loc>https://www.thecrestonhill.com/legacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/legacy" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/legacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/legacy" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/legacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/legacy" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/legacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/legacy" />
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 03. Masterplan -->
+  <url>
+    <loc>https://www.thecrestonhill.com/masterplan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/masterplan" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/masterplan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/masterplan" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/masterplan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/masterplan" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/masterplan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/masterplan" />
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 04. Collections -->
+  <url>
+    <loc>https://www.thecrestonhill.com/collections</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/collections" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/collections" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/collections" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/collections</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/collections" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/collections" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/collections" />
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 05. Land Collection -->
+  <url>
+    <loc>https://www.thecrestonhill.com/collections/land</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/collections/land" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/collections/land" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/collections/land" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/collections/land</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/collections/land" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/collections/land" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/collections/land" />
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 06. Creston I -->
+  <url>
+    <loc>https://www.thecrestonhill.com/collections/creston-i</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/collections/creston-i" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/collections/creston-i" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/collections/creston-i" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/collections/creston-i</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/collections/creston-i" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/collections/creston-i" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/collections/creston-i" />
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 07. Creston II -->
+  <url>
+    <loc>https://www.thecrestonhill.com/collections/creston-ii</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/collections/creston-ii" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/collections/creston-ii" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/collections/creston-ii" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/collections/creston-ii</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/collections/creston-ii" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/collections/creston-ii" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/collections/creston-ii" />
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 08. Creston III -->
+  <url>
+    <loc>https://www.thecrestonhill.com/collections/creston-iii</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/collections/creston-iii" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/collections/creston-iii" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/collections/creston-iii" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/collections/creston-iii</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/collections/creston-iii" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/collections/creston-iii" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/collections/creston-iii" />
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 09. Creston IV -->
+  <url>
+    <loc>https://www.thecrestonhill.com/collections/creston-iv</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/collections/creston-iv" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/collections/creston-iv" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/collections/creston-iv" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/collections/creston-iv</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/collections/creston-iv" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/collections/creston-iv" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/collections/creston-iv" />
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 10. Architectural Language -->
+  <url>
+    <loc>https://www.thecrestonhill.com/collections/architectural-language</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/collections/architectural-language" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/collections/architectural-language" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/collections/architectural-language" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/collections/architectural-language</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/collections/architectural-language" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/collections/architectural-language" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/collections/architectural-language" />
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 11. Lifestyle & Gallery -->
+  <url>
+    <loc>https://www.thecrestonhill.com/lifestyles</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/lifestyles" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/lifestyles" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/lifestyles" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/lifestyles</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/lifestyles" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/lifestyles" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/lifestyles" />
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 12. Location -->
+  <url>
+    <loc>https://www.thecrestonhill.com/location</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/location" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/location" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/location" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/location</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/location" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/location" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/location" />
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 13. Journal -->
+  <url>
+    <loc>https://www.thecrestonhill.com/journal</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/journal" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/journal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/journal" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/journal</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/journal" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/journal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/journal" />
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 14. Journal — Architecture -->
+  <url>
+    <loc>https://www.thecrestonhill.com/journal/the-quiet-dialogue-american-contemporary-khao-yai</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/journal/the-quiet-dialogue-american-contemporary-khao-yai" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/journal/the-quiet-dialogue-american-contemporary-khao-yai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/journal/the-quiet-dialogue-american-contemporary-khao-yai" />
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/journal/the-quiet-dialogue-american-contemporary-khao-yai</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/journal/the-quiet-dialogue-american-contemporary-khao-yai" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/journal/the-quiet-dialogue-american-contemporary-khao-yai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/journal/the-quiet-dialogue-american-contemporary-khao-yai" />
+    <priority>0.7</priority>
+  </url>
+
+  <!-- 15. Journal — Land -->
+  <url>
+    <loc>https://www.thecrestonhill.com/journal/land-first-choosing-a-legacy-plot</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/journal/land-first-choosing-a-legacy-plot" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/journal/land-first-choosing-a-legacy-plot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/journal/land-first-choosing-a-legacy-plot" />
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/journal/land-first-choosing-a-legacy-plot</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/journal/land-first-choosing-a-legacy-plot" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/journal/land-first-choosing-a-legacy-plot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/journal/land-first-choosing-a-legacy-plot" />
+    <priority>0.7</priority>
+  </url>
+
+  <!-- 16. Journal — Living -->
+  <url>
+    <loc>https://www.thecrestonhill.com/journal/days-set-by-the-valleys-light</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/journal/days-set-by-the-valleys-light" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/journal/days-set-by-the-valleys-light" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/journal/days-set-by-the-valleys-light" />
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/journal/days-set-by-the-valleys-light</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/journal/days-set-by-the-valleys-light" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/journal/days-set-by-the-valleys-light" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/journal/days-set-by-the-valleys-light" />
+    <priority>0.7</priority>
+  </url>
+
+  <!-- 17. Enquiry & Private Viewing -->
+  <url>
+    <loc>https://www.thecrestonhill.com/enquiry</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/enquiry" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/enquiry" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/enquiry" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/enquiry</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/enquiry" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/enquiry" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/enquiry" />
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Supporting Legal Pages -->
+  <url>
+    <loc>https://www.thecrestonhill.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/privacy" />
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/privacy" />
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/terms" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/terms" />
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.thecrestonhill.com/th/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thecrestonhill.com/terms" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.thecrestonhill.com/th/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thecrestonhill.com/terms" />
+    <priority>0.3</priority>
+  </url>
+</urlset>
