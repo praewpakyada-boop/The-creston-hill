@@ -21,13 +21,13 @@ import {
 } from './src/lib/estateSearch';
 
 import mediaApiHandler from './api/media';
-import { createConcurrencyGuard, createRateLimiter } from './api/_lib/rateLimit';
+import { createConcurrencyGuard } from './api/_lib/rateLimit';
+import { meterSearch, searchLimitsFromEnv } from './api/_lib/searchMeter';
 import { resolveDurableStore } from './api/_adobe/durableStore';
 import {
   ADOBE_MAX_BODY_BYTES,
   getAdobeJobStatus,
   limitsFromEnv,
-  storageHostsFromEnv,
   submitAdobeJob,
 } from './api/_adobe/jobs';
 
@@ -97,11 +97,10 @@ async function startServer() {
     'enquiry',
   ]);
 
-  const searchRateLimiter = createRateLimiter({
-    windowMs: 60_000,
-    perClient: Number(process.env.SEARCH_RATE_LIMIT_PER_MINUTE || 6),
-    global: Number(process.env.SEARCH_GLOBAL_LIMIT_PER_MINUTE || 60),
-  });
+  // Shared (cross-instance) metering for paid Gemini calls; resolved once so the
+  // local-development memory store persists across requests.
+  const searchMeterStore = resolveDurableStore(process.env, 'search-metering');
+  const searchLimits = searchLimitsFromEnv();
   const searchConcurrency = createConcurrencyGuard(4);
 
   app.post('/api/search', async (req, res) => {
@@ -135,8 +134,8 @@ async function startServer() {
     // Paid provider calls are metered: per-client and global budgets plus a
     // concurrency cap. When exhausted, answer from local estate documents only.
     const clientKey = String(req.ip || req.socket.remoteAddress || 'unknown');
-    const withinBudget = Boolean(apiKey) && searchRateLimiter.take(clientKey);
-    const slot = withinBudget && searchConcurrency.tryAcquire();
+    const decision = apiKey ? await meterSearch(searchMeterStore, clientKey, searchLimits) : 'unavailable';
+    const slot = decision === 'allowed' && searchConcurrency.tryAcquire();
     if (apiKey && !slot) {
       res.status(200).json({
         ok: true,
@@ -321,13 +320,13 @@ async function startServer() {
   // Owner-only, allowlisted Adobe jobs. See api/_adobe/jobs.ts: the browser names an
   // operation; the server fixes the Adobe destination, meters usage in shared storage
   // and binds each job to the session that created it.
+  const adobeStore = resolveDurableStore(process.env, 'adobe-jobs');
   const adobeJobDeps = () => ({
-    store: resolveDurableStore(),
+    store: adobeStore,
     fetchImpl: fetch,
     getAccessToken: getAdobeAccessToken,
     clientId: (process.env.ADOBE_CLIENT_ID || '').trim(),
     limits: limitsFromEnv(),
-    extraStorageHosts: storageHostsFromEnv(),
     log: (message: string) => console.warn(message),
   });
 

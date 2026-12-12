@@ -226,11 +226,28 @@ export function parseStoreState(text: string): MediaStoreState {
  * initialises fresh defaults; any other failure throws MediaStoreReadError so a
  * subsequent write can never overwrite real published content with empty state.
  */
+/**
+ * States created because the store holds no state yet (confirmed absent, or no
+ * storage configured), as opposed to states read from storage. A failed read
+ * never reaches this set: it throws MediaStoreReadError instead.
+ */
+const initialStates = new WeakSet<MediaStoreState>();
+function initialState(): MediaStoreState {
+  const state = createEmptyState();
+  initialStates.add(state);
+  return state;
+}
+
+/** "stored" = read from storage; "initial" = storage confirmed empty (or unconfigured). */
+export function getStateSource(state: MediaStoreState): "stored" | "initial" {
+  return initialStates.has(state) ? "initial" : "stored";
+}
+
 export async function readStoreState(): Promise<MediaStoreState> {
   const storage = getStorageMode();
   const statePath = getStatePathname();
   if (storage.mode === "unconfigured") {
-    return createEmptyState();
+    return initialState();
   }
   try {
     if (storage.mode === "local-fs") {
@@ -238,17 +255,21 @@ export async function readStoreState(): Promise<MediaStoreState> {
       try {
         text = fs.readFileSync(localFilePath(statePath), "utf8");
       } catch (err) {
-        if ((err as NodeJS.ErrnoException).code === "ENOENT") return createEmptyState();
+        if ((err as NodeJS.ErrnoException).code === "ENOENT") return initialState();
         throw err;
       }
       return parseStoreState(text);
     }
     const res = await get(statePath, { access: storage.access, useCache: false });
     // @vercel/blob get() returns null only for 404; auth/network failures throw.
-    if (res === null) return createEmptyState();
+    if (res === null) return initialState();
     if (res.statusCode !== 200 || !res.stream) throw new MediaStoreReadError();
     return parseStoreState(await new Response(res.stream).text());
-  } catch {
+  } catch (err) {
+    // Diagnostic only: error class and SDK message, never tokens or state contents.
+    const name = err instanceof Error ? err.constructor.name : typeof err;
+    const message = err instanceof Error ? err.message.replace(/vercel_blob_rw_[A-Za-z0-9_]+/g, "[redacted]").slice(0, 160) : "";
+    console.error(`[media] state read failed (${getStorageMode().mode}): ${name}: ${message}`);
     throw new MediaStoreReadError();
   }
 }
@@ -340,9 +361,28 @@ export async function readBinaryObject(
   }
 }
 
+/**
+ * Binary media objects live only under these two shapes. Anything else (CMS
+ * state under cms/, editor state, other namespaces) is never a deletion target.
+ */
+const ORIGINAL_PATH = /^originals\/[A-Za-z0-9][A-Za-z0-9._-]{0,200}$/;
+const VARIANT_PATH = /^variants\/[A-Za-z0-9][A-Za-z0-9._-]{0,120}\/[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/;
+
+export function isOriginalPath(p: string): boolean {
+  return ORIGINAL_PATH.test(p) && !p.includes("..");
+}
+
+export function isBinaryMediaPath(p: string): boolean {
+  return (ORIGINAL_PATH.test(p) || VARIANT_PATH.test(p)) && !p.includes("..");
+}
+
 export async function deleteBinaryObjects(pathnames: string[]): Promise<void> {
-  const unique = Array.from(new Set(pathnames.filter(Boolean)));
+  // Only well-formed binary media paths can ever be deleted.
+  const unique = Array.from(new Set(pathnames.filter((p) => typeof p === "string" && isBinaryMediaPath(p))));
   if (!unique.length) return;
+  // Preview deployments share the production Blob store: they never delete binaries,
+  // so a preview session cannot remove objects that production state references.
+  if (process.env.VERCEL_ENV === "preview") return;
   const storage = getStorageMode();
   if (storage.mode === "local-fs") {
     for (const p of unique) {

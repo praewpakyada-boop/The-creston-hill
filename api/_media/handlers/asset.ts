@@ -32,7 +32,7 @@ export default async function handler(req: any, res: any) {
   // - Original protected archives (v=original) ALWAYS require owner authentication.
   // - Unpublished drafts / unassigned library items ALWAYS require owner authentication.
   if (wantsOriginalArchive || !isPublished) {
-    const user = requireAdminSession(req);
+    const user = await requireAdminSession(req);
     if (!user) {
       res.setHeader("Cache-Control", "no-store");
       return res.status(401).json({ error: "Protected asset requires owner authentication." });

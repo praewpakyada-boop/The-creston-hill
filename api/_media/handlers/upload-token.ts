@@ -24,7 +24,7 @@ export default async function handler(req: any, res: any) {
       body,
       request: req,
       onBeforeGenerateToken: async (pathname) => {
-        const user = requireAdminSession(req);
+        const user = await requireAdminSession(req);
         if (!user) {
           throw new Error("Owner authentication required.");
         }

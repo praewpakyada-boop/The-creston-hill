@@ -7,6 +7,8 @@ import {
   buildPublicAssetUrls,
   deleteBinaryObjects,
   getStorageMode,
+  isBinaryMediaPath,
+  isOriginalPath,
   putBinaryObject,
   readStoreState,
   writeStoreState,
@@ -20,7 +22,7 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const user = requireAdminSession(req);
+  const user = await requireAdminSession(req);
   if (!user) {
     return res.status(401).json({ error: "Owner authentication required." });
   }
@@ -33,8 +35,16 @@ export default async function handler(req: any, res: any) {
     const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
     const originalPath = String(body.originalPath || "");
     const displayPath = String(body.displayPath || originalPath);
-    if (!originalPath.startsWith("originals/")) {
+    if (!isOriginalPath(originalPath)) {
       return res.status(400).json({ error: "Invalid original pathname." });
+    }
+    // Every caller-supplied path must be the original itself or a variants/ object.
+    // Validated before any storage read or deletion.
+    for (const p of [displayPath, body.desktopPath, body.mobilePath, body.thumbPath]) {
+      if (p === undefined || p === null || p === "") continue;
+      if (typeof p !== "string" || (p !== originalPath && !isBinaryMediaPath(p))) {
+        return res.status(400).json({ error: "Invalid media variant pathname." });
+      }
     }
 
     // Read header bytes directly from Vercel Blob to verify actual binary file magic bytes

@@ -16,6 +16,8 @@ import {
 } from "../api/_media/lib/store.ts";
 import { createSessionToken, getAuthConfig, MEDIA_SESSION_COOKIE } from "../api/_media/lib/auth.ts";
 import mediaHandler from "../api/media.ts";
+import { createMemoryStore } from "../api/_adobe/durableStore.ts";
+import { setSessionStoreForTests } from "../api/_media/lib/sessionGuard.ts";
 
 const keys = [
   "BLOB_READ_WRITE_TOKEN", "BLOB_STORE_ACCESS", "VERCEL", "VERCEL_ENV", "NODE_ENV",
@@ -40,8 +42,11 @@ beforeEach(() => {
   process.env.VERCEL = "1";
   process.env.VERCEL_ENV = "production";
   delete process.env.BLOB_STORE_ACCESS;
+  // Session revocation records: in memory here (the Blob layer is mocked per test).
+  setSessionStoreForTests(createMemoryStore());
 });
 afterEach(() => {
+  setSessionStoreForTests(undefined);
   for (const key of keys) {
     if (originalEnv[key] === undefined) delete process.env[key];
     else process.env[key] = originalEnv[key];
@@ -138,12 +143,13 @@ test("deployed media auth fails closed without explicit password and strong sess
 
 test("unauthenticated requests cannot read drafts/admin state or change anything", async (t) => {
   const dispatch = t.mock.method(agent, "dispatch");
+  const start = dispatch.mock.callCount();
+  // Session is checked before storage: anonymous draft/admin reads are 401 even when
+  // storage is broken, and never touch the store (Phase 04 Preview finding).
   for (const mode of ["draft", "admin"]) {
-    agent.get(privateOrigin).intercept({ method: "GET", path: stateReadPath }).reply(404, "Not found");
     const result = await invoke(undefined, { method: "GET", query: { endpoint: "state", mode }, authenticated: false });
     assert.equal(result.status, 401);
   }
-  const start = dispatch.mock.callCount();
   for (const body of [...draftEdits, { action: "publish" }, { action: "delete_asset", assetId: "x" }]) {
     const result = await invoke(body, { authenticated: false });
     assert.equal(result.status, 401);
@@ -257,4 +263,65 @@ test("local read failures never reset stored state", async (t) => {
     assert.equal(result.status, 503);
     assert.equal(write.mock.callCount(), 0);
   }
+});
+
+test("upload finalisation rejects non-media paths before any storage call (Security Review: preview deletion)", async (t) => {
+  const { default: uploadComplete } = await import("../api/_media/handlers/upload-complete.ts");
+  const dispatch = t.mock.method(agent, "dispatch");
+  const user = { email: "synthetic@example.invalid", role: "owner" as const, name: "Synthetic Owner" };
+  const headers = { cookie: `${MEDIA_SESSION_COOKIE}=${createSessionToken(user)}` };
+  const bad = [
+    { originalPath: "originals/ast-1-a.jpg", displayPath: "cms/media-store.json" },
+    { originalPath: "originals/ast-1-a.jpg", thumbPath: "cms/preview/media-store.json" },
+    { originalPath: "originals/ast-1-a.jpg", desktopPath: "site-editor/private-state-v3.json" },
+    { originalPath: "originals/ast-1-a.jpg", mobilePath: "variants/../cms/media-store.json" },
+    { originalPath: "originals/../cms/media-store.json" },
+    { originalPath: "originals/" },
+    { originalPath: "cms/media-store.json" },
+  ];
+  for (const body of bad) {
+    let status = 0;
+    const res = { setHeader() {}, status(c: number) { status = c; return this; }, json() { return this; } };
+    await uploadComplete({ method: "POST", headers, body }, res);
+    assert.equal(status, 400, JSON.stringify(body));
+  }
+  assert.equal(dispatch.mock.callCount(), 0, "no Blob read or delete was attempted");
+});
+
+test("binary deletion only targets media paths and never runs on preview deployments", async (t) => {
+  const { deleteBinaryObjects, isBinaryMediaPath } = await import("../api/_media/lib/store.ts");
+  assert.equal(isBinaryMediaPath("originals/ast-1-photo.jpg"), true);
+  assert.equal(isBinaryMediaPath("variants/ast-1/desktop.webp"), true);
+  for (const p of ["cms/media-store.json", "originals/../cms/x", "variants/a/../../cms/x", "site-editor/x.json", "/originals/a.jpg"]) {
+    assert.equal(isBinaryMediaPath(p), false, p);
+  }
+  const dispatch = t.mock.method(agent, "dispatch");
+  await deleteBinaryObjects(["cms/media-store.json", "cms/preview/media-store.json", "site-editor/private-state-v3.json"]);
+  process.env.VERCEL_ENV = "preview";
+  await deleteBinaryObjects(["originals/ast-1-photo.jpg", "variants/ast-1/desktop.webp"]);
+  assert.equal(dispatch.mock.callCount(), 0, "nothing was sent to Blob");
+});
+
+test("owners can tell an empty CMS store from stored state; a public-store 400 is a 503, never empty", async () => {
+  // Blob 404: storage confirmed empty.
+  agent.get(privateOrigin).intercept({ method: "GET", path: stateReadPath }).reply(404, "");
+  const empty = await invoke(undefined, { method: "GET", query: { endpoint: "state", mode: "admin" } });
+  assert.equal(empty.status, 200);
+  assert.equal(empty.payload.stateSource, "initial");
+  // Blob 200: state read from storage.
+  agent.get(privateOrigin).intercept({ method: "GET", path: stateReadPath }).reply(200, JSON.stringify(createEmptyState()));
+  const stored = await invoke(undefined, { method: "GET", query: { endpoint: "state", mode: "admin" } });
+  assert.equal(stored.status, 200);
+  assert.equal(stored.payload.stateSource, "stored");
+  // Blob 400 (what a public store answers on the private host): failed read, not empty.
+  agent.get(privateOrigin).intercept({ method: "GET", path: stateReadPath }).reply(400, "");
+  const failed = await invoke(undefined, { method: "GET", query: { endpoint: "state", mode: "admin" } });
+  assert.equal(failed.status, 503);
+  assert.equal(failed.payload.stateSource, undefined);
+  // The public payload is unchanged: no diagnostic field for visitors.
+  agent.get(privateOrigin).intercept({ method: "GET", path: stateReadPath }).reply(404, "");
+  const pub = await invoke(undefined, { method: "GET", query: { endpoint: "state", mode: "published" }, authenticated: false });
+  assert.equal(pub.status, 200);
+  assert.equal(pub.payload.stateSource, undefined);
+  agent.assertNoPendingInterceptors();
 });
