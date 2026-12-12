@@ -258,3 +258,40 @@ test("local read failures never reset stored state", async (t) => {
     assert.equal(write.mock.callCount(), 0);
   }
 });
+
+test("upload finalisation rejects non-media paths before any storage call (Security Review: preview deletion)", async (t) => {
+  const { default: uploadComplete } = await import("../api/_media/handlers/upload-complete.ts");
+  const dispatch = t.mock.method(agent, "dispatch");
+  const user = { email: "synthetic@example.invalid", role: "owner" as const, name: "Synthetic Owner" };
+  const headers = { cookie: `${MEDIA_SESSION_COOKIE}=${createSessionToken(user)}` };
+  const bad = [
+    { originalPath: "originals/ast-1-a.jpg", displayPath: "cms/media-store.json" },
+    { originalPath: "originals/ast-1-a.jpg", thumbPath: "cms/preview/media-store.json" },
+    { originalPath: "originals/ast-1-a.jpg", desktopPath: "site-editor/private-state-v3.json" },
+    { originalPath: "originals/ast-1-a.jpg", mobilePath: "variants/../cms/media-store.json" },
+    { originalPath: "originals/../cms/media-store.json" },
+    { originalPath: "originals/" },
+    { originalPath: "cms/media-store.json" },
+  ];
+  for (const body of bad) {
+    let status = 0;
+    const res = { setHeader() {}, status(c: number) { status = c; return this; }, json() { return this; } };
+    await uploadComplete({ method: "POST", headers, body }, res);
+    assert.equal(status, 400, JSON.stringify(body));
+  }
+  assert.equal(dispatch.mock.callCount(), 0, "no Blob read or delete was attempted");
+});
+
+test("binary deletion only targets media paths and never runs on preview deployments", async (t) => {
+  const { deleteBinaryObjects, isBinaryMediaPath } = await import("../api/_media/lib/store.ts");
+  assert.equal(isBinaryMediaPath("originals/ast-1-photo.jpg"), true);
+  assert.equal(isBinaryMediaPath("variants/ast-1/desktop.webp"), true);
+  for (const p of ["cms/media-store.json", "originals/../cms/x", "variants/a/../../cms/x", "site-editor/x.json", "/originals/a.jpg"]) {
+    assert.equal(isBinaryMediaPath(p), false, p);
+  }
+  const dispatch = t.mock.method(agent, "dispatch");
+  await deleteBinaryObjects(["cms/media-store.json", "cms/preview/media-store.json", "site-editor/private-state-v3.json"]);
+  process.env.VERCEL_ENV = "preview";
+  await deleteBinaryObjects(["originals/ast-1-photo.jpg", "variants/ast-1/desktop.webp"]);
+  assert.equal(dispatch.mock.callCount(), 0, "nothing was sent to Blob");
+});

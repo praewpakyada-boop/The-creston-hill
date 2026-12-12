@@ -344,9 +344,28 @@ export async function readBinaryObject(
   }
 }
 
+/**
+ * Binary media objects live only under these two shapes. Anything else (CMS
+ * state under cms/, editor state, other namespaces) is never a deletion target.
+ */
+const ORIGINAL_PATH = /^originals\/[A-Za-z0-9][A-Za-z0-9._-]{0,200}$/;
+const VARIANT_PATH = /^variants\/[A-Za-z0-9][A-Za-z0-9._-]{0,120}\/[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/;
+
+export function isOriginalPath(p: string): boolean {
+  return ORIGINAL_PATH.test(p) && !p.includes("..");
+}
+
+export function isBinaryMediaPath(p: string): boolean {
+  return (ORIGINAL_PATH.test(p) || VARIANT_PATH.test(p)) && !p.includes("..");
+}
+
 export async function deleteBinaryObjects(pathnames: string[]): Promise<void> {
-  const unique = Array.from(new Set(pathnames.filter(Boolean)));
+  // Only well-formed binary media paths can ever be deleted.
+  const unique = Array.from(new Set(pathnames.filter((p) => typeof p === "string" && isBinaryMediaPath(p))));
   if (!unique.length) return;
+  // Preview deployments share the production Blob store: they never delete binaries,
+  // so a preview session cannot remove objects that production state references.
+  if (process.env.VERCEL_ENV === "preview") return;
   const storage = getStorageMode();
   if (storage.mode === "local-fs") {
     for (const p of unique) {
