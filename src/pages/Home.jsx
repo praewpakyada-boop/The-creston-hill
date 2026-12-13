@@ -436,16 +436,16 @@ export default function Home({ preview = false }) {
         </Reveal>
       </section>
 
-      {/* 02 / THE WIDER VALLEY — FULL-BLEED 100SVH ON DESKTOP, UNCROPPED 16:9 CINEMA STAGE ON MOBILE */}
+      {/* 02 / THE WIDER VALLEY — FULL-VIEWPORT MEDIA */}
       <section
         ref={legacyRef}
         id="legacy"
-        className="relative flex w-full snap-start flex-col justify-between overflow-hidden bg-[#2E2520] text-[#F7F2EA] md:min-h-[100svh]"
+        className="relative flex w-full snap-start flex-col justify-between overflow-hidden bg-[#2E2520] text-[#F7F2EA] min-h-[100svh]"
         data-cursor-theme="dark"
         data-testid="home-legacy"
       >
         {/* Top Eyebrow */}
-        <div className="container-x relative z-10 flex w-full justify-center pt-10 pb-6 text-center md:pt-20 md:pb-0">
+        <div className="container-x relative z-10 flex w-full justify-center pt-10 text-center md:pt-20">
           <Reveal className="max-w-3xl">
             <div className="flex items-center justify-center gap-3.5">
               <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
@@ -457,9 +457,9 @@ export default function Home({ preview = false }) {
           </Reveal>
         </div>
 
-        {/* 16:9 Uncropped Cinema Stage on Mobile -> Full-Bleed Edge-to-Edge 4K UHD Background on Desktop */}
+        {/* Full-bleed media */}
         <div
-          className="relative aspect-[16/9] w-full overflow-hidden md:absolute md:inset-0 md:aspect-auto md:h-full"
+          className="absolute inset-0 overflow-hidden"
           data-testid="home-legacy-mountain-mask"
         >
           {reduce ? (
@@ -491,10 +491,10 @@ export default function Home({ preview = false }) {
           )}
         </div>
 
-        {/* Subtle Top & Bottom Atmospheric Scrims on Desktop (Center stays crystal-clear) */}
+        {/* Top and bottom contrast for overlay text */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden md:block"
+          className="pointer-events-none absolute inset-0"
           style={{
             background:
               "linear-gradient(180deg, rgba(42,32,26,0.34) 0%, rgba(42,32,26,0.04) 28%, rgba(42,32,26,0.04) 68%, rgba(42,32,26,0.58) 100%)",
@@ -502,7 +502,7 @@ export default function Home({ preview = false }) {
         />
 
         {/* Bottom CTA (Leaves center video completely unobstructed) */}
-        <div className="container-x relative z-10 flex w-full justify-center pt-6 pb-12 text-center md:pt-0 md:pb-20">
+        <div className="container-x relative z-10 flex w-full justify-center pb-12 text-center md:pb-20">
           <Reveal delay={0.12} className="flex max-w-xl flex-col items-center">
             <Link
               to={to("/legacy")}

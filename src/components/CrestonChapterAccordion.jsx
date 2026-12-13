@@ -32,10 +32,9 @@ export default function CrestonChapterAccordion() {
           const cover = coverOf(res);
           const isCrestonI = res.slug === "creston-i";
           const cardSlotId = isCrestonI ? "home.architecture.creston-i" : `${res.slug}.card.media`;
-          const cardFallback = isCrestonI ? "/assets/creston-i-home-front.png" : cover.src;
-          const cardMedia = resolveSlot(cardSlotId, lang, {
-            src: cardFallback,
-            poster: cardFallback,
+          const cardMedia = resolveSlot(cardSlotId, lang, isCrestonI ? undefined : {
+            src: cover.src,
+            poster: cover.src,
           });
           const cardImgSrc = cardMedia.empty
             ? null
@@ -180,10 +179,9 @@ export default function CrestonChapterAccordion() {
           const cover = coverOf(res);
           const isCrestonI = res.slug === "creston-i";
           const cardSlotId = isCrestonI ? "home.architecture.creston-i" : `${res.slug}.card.media`;
-          const cardFallback = isCrestonI ? "/assets/creston-i-home-front.png" : cover.src;
-          const cardMedia = resolveSlot(cardSlotId, lang, {
-            src: cardFallback,
-            poster: cardFallback,
+          const cardMedia = resolveSlot(cardSlotId, lang, isCrestonI ? undefined : {
+            src: cover.src,
+            poster: cover.src,
           });
           const cardImgSrc = cardMedia.empty
             ? null

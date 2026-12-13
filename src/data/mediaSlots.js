@@ -38,7 +38,7 @@ export const MEDIA_SLOTS = [
     aspectRatio: "16:9",
     essential: false,
     defaultKind: "image",
-    defaultSrc: "/assets/creston-i-home-front.png",
+    defaultSrc: "/assets/creston-i-home-front.jpg",
     defaultFocal: { x: 50, y: 50 },
     defaultAlt: { en: "Creston I front elevation", th: "ด้านหน้าบ้าน Creston I" },
   },
