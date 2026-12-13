@@ -174,7 +174,7 @@ export function formatJournalDate(isoDate, lang = "en") {
 }
 
 /** @returns {Record<string, any> | null} */
-export function buildArticleJsonLd(article, lang = "en", siteUrl = "https://www.thecrestonhill.com") {
+export function buildArticleJsonLd(article, lang = "en", siteUrl = "https://www.crestonhill.com") {
   if (!article) return null;
   const isThai = lang === "th";
   const headline = isThai ? article.title_th : article.title_en;

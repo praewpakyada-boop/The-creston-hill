@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { localePath, stripLocale } from "@/context/LanguageContext";
 import { PUBLICATION_GATES } from "@/data/publication";
 
-export const SITE_URL = "https://www.thecrestonhill.com";
+export const SITE_URL = "https://www.crestonhill.com";
 const DEFAULT_IMAGE = "/og-image.jpg";
 
 function setMeta(attr, key, content) {

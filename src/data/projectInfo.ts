@@ -11,7 +11,7 @@ export const PROJECT_INFO = Object.freeze({
     en: "Rooted in Nature. Defined by Design.",
     th: "หยั่งรากในธรรมชาติ นิยามด้วยงานออกแบบ",
   },
-  domain: "https://www.thecrestonhill.com/",
+  domain: "https://www.crestonhill.com/",
   languages: ["en", "th"] as const,
   address: {
     full: "555 Moo 3, Mu Si, Pak Chong, Nakhon Ratchasima 30450, Thailand",
