@@ -1392,12 +1392,12 @@ const en = {
         {
           "destination": "Bangkok Hospital Pak Chong",
           "distance": "–",
-          "time": "25 min"
+          "time": "20 min"
         },
         {
-          "destination": "HomePro Khao Yai, Mittraphap Rd, Pak Chong",
+          "destination": "Shopping Center",
           "distance": "–",
-          "time": "~20 min"
+          "time": "20 min"
         }
       ],
       "footnote": "Approximate driving times by private car in normal traffic; holiday periods may take longer. · Bangkok timing reflects the M6 motorway (Bang Pa-in–Pak Chong trial opening Friday noon to Sunday midnight); on other days Mittraphap Road may take longer.",
@@ -1410,7 +1410,7 @@ const en = {
     "connectivity": [
       {
         "title": "Pak Chong Town",
-        "text": "Shopping in Pak Chong about 20 minutes; Bangkok Hospital Pak Chong 25 minutes; HomePro Khao Yai 20 minutes.",
+        "text": "Situated in Mu Si near Khao Yai National Park, about 20 minutes from Pak Chong town and 20 minutes from both the shopping center and Bangkok Hospital Pak Chong.",
         "confirmed": true
       },
       {

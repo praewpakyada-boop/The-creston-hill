@@ -13,22 +13,10 @@ export default function Location() {
 
   usePageMeta(l.metaTitle, l.metaDesc, { image: IMG.lake });
 
-  // Verified project distances (matched against src/content/en.js connectivity & gettingHere records)
-  const distances = isThai
-    ? [
-        { place: "ท่าอากาศยานดอนเมือง", value: "155 กม." },
-        { place: "ท่าอากาศยานสุวรรณภูมิ", value: "179 กม." },
-        { place: "ตัวเมืองปากช่อง", value: "~20 นาที" },
-        { place: "โรงพยาบาลกรุงเทพปากช่อง", value: "25 นาที" },
-        { place: "โฮมโปร เขาใหญ่", value: "20 นาที" },
-      ]
-    : [
-        { place: "Don Mueang Airport", value: "155 km" },
-        { place: "Suvarnabhumi Airport", value: "179 km" },
-        { place: "Pak Chong town", value: "~20 min" },
-        { place: "Bangkok Hospital Pak Chong", value: "25 min" },
-        { place: "HomePro Khao Yai", value: "20 min" },
-      ];
+  const distances = l.gettingHere.rows.slice(1).map(({ destination, distance, time }) => ({
+    place: destination,
+    value: distance === "–" ? time : distance,
+  }));
 
   const addressText = isThai
     ? "555 หมู่ 3 ต.หมูสี อ.ปากช่อง จ.นครราชสีมา 30450"
@@ -148,9 +136,7 @@ export default function Location() {
                     {isThai ? "ปากช่อง และเชิงเขาใหญ่" : "Pak Chong & Khao Yai Foothills"}
                   </h3>
                   <p className="mt-2 max-w-[50ch] font-editorial-sans text-[14.5px] leading-[1.8] text-[#625D58]">
-                    {isThai
-                      ? "ตั้งอยู่ในตำบลหมูสี ใกล้อุทยานแห่งชาติเขาใหญ่ ขับรถเข้าตัวเมืองปากช่องหรือโฮมโปร เขาใหญ่ ราว 20 นาที และโรงพยาบาลกรุงเทพปากช่อง 25 นาที"
-                      : "Situated in Mu Si near Khao Yai National Park, within ~20 minutes of Pak Chong town, 20 minutes of HomePro Khao Yai, and 25 minutes of Bangkok Hospital Pak Chong."}
+                    {l.connectivity[0].text}
                   </p>
                 </div>
               </div>
