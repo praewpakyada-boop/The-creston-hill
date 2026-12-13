@@ -29,19 +29,22 @@ export const MEDIA_PAGES = [
 ];
 
 export const MEDIA_SLOTS = [
-  {
-    id: "home.architecture.creston-i",
-    page: "home",
-    label: "Homepage Architecture — Creston I",
-    labelTh: "ภาพ Creston I ในส่วนสถาปัตยกรรมหน้าแรก",
-    acceptedKinds: ["image"],
-    aspectRatio: "16:9",
-    essential: false,
-    defaultKind: "image",
-    defaultSrc: "/assets/creston-i-home-front.jpg",
-    defaultFocal: { x: 50, y: 50 },
-    defaultAlt: { en: "Creston I front elevation", th: "ด้านหน้าบ้าน Creston I" },
-  },
+  ...RESIDENCES.map(({ slug }) => {
+    const name = `Creston ${slug.slice("creston-".length).toUpperCase()}`;
+    return {
+      id: `home.architecture.${slug}`,
+      page: "home",
+      label: `Homepage Architecture — ${name}`,
+      labelTh: `ภาพ ${name} ในส่วนสถาปัตยกรรมหน้าแรก`,
+      acceptedKinds: ["image"],
+      aspectRatio: "16:9",
+      essential: false,
+      defaultKind: "image",
+      defaultSrc: `/assets/${slug}-home-front.jpg`,
+      defaultFocal: { x: 50, y: 50 },
+      defaultAlt: { en: `${name} front elevation`, th: `ด้านหน้าบ้าน ${name}` },
+    };
+  }),
   // ── HOMEPAGE ────────────────────────────────────────────────────────────────
   {
     id: "home.hero.media",

@@ -30,12 +30,8 @@ export default function CrestonChapterAccordion() {
           const isOpen = activeIdx === i;
           const info = t.residencesData[res.key];
           const cover = coverOf(res);
-          const isCrestonI = res.slug === "creston-i";
-          const cardSlotId = isCrestonI ? "home.architecture.creston-i" : `${res.slug}.card.media`;
-          const cardMedia = resolveSlot(cardSlotId, lang, isCrestonI ? undefined : {
-            src: cover.src,
-            poster: cover.src,
-          });
+          const cardSlotId = `home.architecture.${res.slug}`;
+          const cardMedia = resolveSlot(cardSlotId, lang);
           const cardImgSrc = cardMedia.empty
             ? null
             : cardMedia.kind === "video"
@@ -177,12 +173,8 @@ export default function CrestonChapterAccordion() {
           const isOpen = activeIdx === i;
           const info = t.residencesData[res.key];
           const cover = coverOf(res);
-          const isCrestonI = res.slug === "creston-i";
-          const cardSlotId = isCrestonI ? "home.architecture.creston-i" : `${res.slug}.card.media`;
-          const cardMedia = resolveSlot(cardSlotId, lang, isCrestonI ? undefined : {
-            src: cover.src,
-            poster: cover.src,
-          });
+          const cardSlotId = `home.architecture.${res.slug}`;
+          const cardMedia = resolveSlot(cardSlotId, lang);
           const cardImgSrc = cardMedia.empty
             ? null
             : cardMedia.kind === "video"
@@ -211,7 +203,8 @@ export default function CrestonChapterAccordion() {
                 </span>
               </button>
               {isOpen && (
-                <div className="px-5 pb-6">
+                <div className="relative px-5 pb-6">
+                  <VisualSlotBadge slotId={cardSlotId} empty={cardMedia.empty} />
                   {cardImgSrc && (
                     <div className="aspect-[4/3] w-full overflow-hidden bg-[#D8D0C5]">
                       <Img
