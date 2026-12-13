@@ -144,7 +144,7 @@ export default function Legacy() {
         { id: "pillar-1", label: "ผืนดิน" },
         { id: "pillar-2", label: "ข้อกำหนด" },
         { id: "pillar-3", label: "American Contemporary" },
-        { id: "our-role", label: "บทบาทของเรา" },
+        { id: "our-role", label: "การดูแลและการออกแบบ" },
         { id: "architectural-language", label: "ภาษาสถาปัตยกรรม" },
       ]
     : [
@@ -152,7 +152,7 @@ export default function Legacy() {
         { id: "pillar-1", label: "The Land" },
         { id: "pillar-2", label: "Guidelines" },
         { id: "pillar-3", label: "American Contemporary" },
-        { id: "our-role", label: "Our Role" },
+        { id: "our-role", label: "Estate Care & Design" },
         { id: "architectural-language", label: "Architecture" },
       ];
 
@@ -177,7 +177,7 @@ export default function Legacy() {
         compactHeadline
         italicSecondLine
         bottomScrollCue={{
-          label: isThai ? "บทบาทของเรา" : "OUR ROLE",
+          label: isThai ? "การดูแลและการออกแบบ" : "ESTATE CARE & DESIGN",
           href: "#our-role",
           testid: "legacy-hero-role-cta",
         }}
@@ -358,25 +358,19 @@ export default function Legacy() {
         </svg>
 
         <div className="container-x relative">
-          <EditorialDividerHeader label={isThai ? "บทบาทของเรา" : "OUR ROLE"} />
+          <EditorialDividerHeader label={isThai ? "การดูแลและการออกแบบ" : "ESTATE CARE & DESIGN"} />
 
           <Reveal className="mt-8 text-left">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
-              <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
-                {isThai ? "พันธสัญญาแห่งการดูแล" : "STEWARDSHIP CHARTER"}
-              </p>
-            </div>
             <h2
-              className={`mt-4 font-display font-light text-[#4A3B34] ${
+              className={`font-display font-light text-[#4A3B34] ${
                 isThai
                   ? "text-[clamp(28px,3.2vw,40px)] leading-[1.35] tracking-normal"
                   : "text-[clamp(32px,3.5vw,46px)] leading-[1.14]"
               }`}
             >
               {isThai
-                ? "เราดูแลโครงการ บ้านเป็นของคุณ"
-                : "We Care for the Valley. The Home Is Yours."}
+                ? "การดูแลโครงการและอิสระในการออกแบบบ้าน"
+                : "Estate Stewardship and the Freedom to Design"}
             </h2>
           </Reveal>
 
