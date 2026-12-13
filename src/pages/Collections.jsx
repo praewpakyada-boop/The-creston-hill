@@ -136,7 +136,7 @@ export default function Collections() {
                 </p>
                 <div className="mt-auto pt-7">
                   <Link
-                    to={to("/legacy#architectural-language")}
+                    to={to("/collections/architectural-language")}
                     className="link-line inline-flex items-center gap-2"
                     data-testid="collections-arch-lang-link"
                   >

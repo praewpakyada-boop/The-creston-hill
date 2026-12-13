@@ -307,7 +307,7 @@ export default function Home({ preview = false }) {
                       { label: isThai ? "ผังแม่บทโครงการ" : "MASTERPLAN", path: "/masterplan", img: "/assets/project-aerial.webp" },
                       { label: isThai ? "ที่ดินในหุบเขา" : "LAND COLLECTION", path: "/collections/land", img: "/assets/estate-valley-sunset.jpg" },
                       { label: isThai ? "แบบอ้างอิง Creston I–IV" : "CRESTON I–IV", path: "/collections", img: "/assets/creston-i-exterior.jpg" },
-                      { label: isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE", path: "/legacy#architectural-language", img: "/assets/creston-iv-pergola.webp" },
+                      { label: isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE", path: "/collections/architectural-language", img: "/assets/creston-iv-pergola.webp" },
                       { label: isThai ? "ทำเลและการเดินทาง" : "LOCATION", path: "/location", img: "/assets/estate-lake.webp" },
                       { label: isThai ? "สอบถามข้อมูล" : "ENQUIRE", path: "/enquiry?interest=viewing", img: "/assets/enquiry-gate-hero.jpg" },
                     ].map((item, idx) => (
@@ -553,7 +553,7 @@ export default function Home({ preview = false }) {
             </h2>
             <div className="mt-6 flex justify-center">
               <Link
-                to={to("/legacy#architectural-language")}
+                to={to("/collections/architectural-language")}
                 className={`link-line inline-flex items-center gap-2 font-editorial-sans text-[#3A2E28] transition-colors hover:text-[#5D4B43] ${
                   isThai ? "text-[13px] tracking-normal" : "text-[11px] uppercase tracking-[0.22em]"
                 }`}

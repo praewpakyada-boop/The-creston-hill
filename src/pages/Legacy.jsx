@@ -1,6 +1,6 @@
 import { SLOTS_BY_ID } from "@/data/mediaSlots";
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
@@ -12,12 +12,11 @@ import {
   FullBleedPhotoHero,
 } from "@/components/restored/RestoredPrimitives";
 import { EditableMediaElement } from "@/components/media/EditableMedia";
-import { ArchitecturalLanguageSection } from "@/pages/ArchitecturalLanguage";
 
 const philosophyHero = SLOTS_BY_ID["philosophy.hero"];
 
 export default function Legacy() {
-  const { lang, t } = useLanguage();
+  const { lang, t, to } = useLanguage();
   const { resolveSlot, visualEditMode } = useMedia();
   const { hash } = useLocation();
   const isThai = lang === "th";
@@ -486,8 +485,12 @@ export default function Legacy() {
         </div>
       </section>
 
-      {/* Section IV: Full Architectural Language (Arch Portal, Materials 3x2 Grid & Four Principles) */}
-      <ArchitecturalLanguageSection embedded />
+      <section id="architectural-language" className="container-x scroll-mt-24 py-16 text-center sm:py-20">
+        <Link to={to("/collections/architectural-language")} className="link-line inline-flex min-h-11 items-center gap-2">
+          {isThai ? "สำรวจภาษาสถาปัตยกรรม" : "EXPLORE ARCHITECTURAL LANGUAGE"}
+          <span aria-hidden="true">→</span>
+        </Link>
+      </section>
     </div>
   );
 }
