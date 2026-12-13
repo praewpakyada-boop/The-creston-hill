@@ -13,7 +13,8 @@ import {
   FullBleedPhotoHero,
 } from "@/components/restored/RestoredPrimitives";
 import { EmptySlotAdminPlaceholder, VisualSlotBadge } from "@/components/media/EditableMedia";
-import { RESIDENCES, coverOf, resolveResidence } from "@/data/estate";
+import { RESIDENCES, resolveResidence } from "@/data/estate";
+import { SLOTS_BY_ID } from "@/data/mediaSlots";
 
 export default function ResidenceDetail() {
   const { key } = useParams();
@@ -22,6 +23,7 @@ export default function ResidenceDetail() {
   const [open, setOpen] = useState(null);
   const residence = resolveResidence(key);
   const data = residence ? t.residencesData[residence.key] : null;
+  const heroSlot = residence ? SLOTS_BY_ID[`${residence.slug}.hero`] : null;
   const r = t.residence;
   const isThai = lang === "th";
   const brand = isThai ? "เดอะ เครสตัน ฮิลล์" : "The Creston Hill";
@@ -29,7 +31,7 @@ export default function ResidenceDetail() {
   usePageMeta(
     data ? `${data.type}${data.subtitle ? ` — ${data.subtitle}` : ""} · ${brand}` : brand,
     data?.desc,
-    { image: residence ? coverOf(residence).src : undefined },
+    { image: heroSlot?.defaultPoster },
   );
 
   if (!residence || !data) return <Navigate to={to("/collections")} replace />;
@@ -37,9 +39,6 @@ export default function ResidenceDetail() {
   const idx = RESIDENCES.findIndex((item) => item.key === residence.key);
   const prevRes = idx > 0 ? RESIDENCES[idx - 1] : null;
   const nextRes = idx < RESIDENCES.length - 1 ? RESIDENCES[idx + 1] : null;
-
-  const heroImage = residence.exterior || residence.heroImage || coverOf(residence).src;
-  const heroPosition = residence.key === "b" ? "50% 18%" : residence.heroPosition || "50% 45%";
 
   const galleryId = `${residence.slug}.gallery`;
   const resolvedGal = resolveGallery(galleryId, lang);
@@ -69,12 +68,13 @@ export default function ResidenceDetail() {
   return (
     <div id="residence-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid={`residence-detail-${residence.slug}`}>
       <ChapterRail side="left" chapters={railChapters} />
-      {/* Restored Full-Width Exterior Photography Hero matching EN 06 · Creston II@1x.png */}
+      {/* Full-bleed architectural reference film */}
       <FullBleedPhotoHero
-        slotId={`${residence.slug}.hero`}
-        image={heroImage}
+        slotId={heroSlot.id}
+        video={heroSlot.defaultSrc}
+        poster={heroSlot.defaultPoster}
+        image={heroSlot.defaultPoster}
         alt={`${data.type} — ${data.subtitle}`}
-        objectPosition={heroPosition}
         eyebrow={data.eyebrow}
         lines={[isThai ? data.type : data.type.toUpperCase(), data.subtitle]}
         bottomScrollCue={{

@@ -5,7 +5,6 @@ import { useMedia } from "@/context/MediaContext";
 import { VisualSlotBadge, EmptySlotAdminPlaceholder, buildCropStyle } from "@/components/media/EditableMedia";
 import Img from "@/components/Img";
 import { ImageReveal } from "@/components/motion";
-import { coverOf } from "@/data/estate";
 
 // Completed architectural reference card matching the clean editorial .rcard layout
 // with real completed photography, 4-column spec strip, non-sales disclaimer, and detail link.
@@ -19,12 +18,8 @@ export default function ResidenceCard({
   const reduce = useReducedMotion();
   const isThai = lang === "th";
   const data = t.residencesData[residence.key];
-  const cover = coverOf(residence);
   const slotId = `${residence.slug}.card.media`;
   const resolved = resolveSlot(slotId, lang, {
-    kind: residence.video ? "video" : "image",
-    src: residence.video || cover.src,
-    poster: cover.src,
     alt: `${data.type} — ${t.residence.completedCaption}`,
   });
   const mediaStyle = buildCropStyle(resolved);
