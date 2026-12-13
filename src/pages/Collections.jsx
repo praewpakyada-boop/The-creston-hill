@@ -12,9 +12,9 @@ import {
   FullBleedPhotoHero,
 } from "@/components/restored/RestoredPrimitives";
 import { RESIDENCES } from "@/data/estate";
+import { SLOTS_BY_ID } from "@/data/mediaSlots";
 
-const COLLECTIONS_HERO_VIDEO = "/media/collections-hero-starry.mp4?v=3";
-const COLLECTIONS_HERO_POSTER = "/assets/collections-starry-poster.jpg?v=3";
+const collectionsHero = SLOTS_BY_ID["collections.hero"];
 
 export default function Collections() {
   const { lang, t, to } = useLanguage();
@@ -22,7 +22,7 @@ export default function Collections() {
   const r = t.residences;
   const [filter, setFilter] = useState("all");
 
-  usePageMeta(r.metaTitle, r.metaDesc, { image: COLLECTIONS_HERO_POSTER });
+  usePageMeta(r.metaTitle, r.metaDesc, { image: collectionsHero.defaultPoster });
 
   const showArch = filter === "all" || filter === "arch";
 
@@ -41,10 +41,10 @@ export default function Collections() {
       <ChapterRail side="left" chapters={railChapters} />
       <FullBleedPhotoHero
         slotId="collections.hero"
-        video={COLLECTIONS_HERO_VIDEO}
-        poster={COLLECTIONS_HERO_POSTER}
-        image={COLLECTIONS_HERO_POSTER}
-        alt={r.hero.lines.join(" ")}
+        video={collectionsHero.defaultSrc}
+        poster={collectionsHero.defaultPoster}
+        image={collectionsHero.defaultPoster}
+        alt={collectionsHero.defaultAlt[lang]}
         objectPosition="50% 50%"
         eyebrow={r.hero.eyebrow}
         lines={r.hero.lines}

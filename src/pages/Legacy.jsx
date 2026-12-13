@@ -1,3 +1,4 @@
+import { SLOTS_BY_ID } from "@/data/mediaSlots";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
@@ -12,6 +13,8 @@ import {
 } from "@/components/restored/RestoredPrimitives";
 import { EditableMediaElement } from "@/components/media/EditableMedia";
 import { ArchitecturalLanguageSection } from "@/pages/ArchitecturalLanguage";
+
+const philosophyHero = SLOTS_BY_ID["philosophy.hero"];
 
 export default function Legacy() {
   const { lang, t } = useLanguage();
@@ -156,17 +159,13 @@ export default function Legacy() {
   return (
     <div id="legacy-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="legacy-page">
       <ChapterRail side="left" chapters={railChapters} />
-      {/* Full-Width Lakeside Pavilion Hero */}
+      {/* Full-Width Valley Lake Hero */}
       <FullBleedPhotoHero
         slotId="philosophy.hero"
-        video="/media/philosophy-hero-pavilion.mp4?v=1"
-        poster="/assets/philosophy-hero-pavilion.jpg"
-        image="/assets/philosophy-hero-pavilion.jpg"
-        alt={
-          isThai
-            ? "ศาลาริมทะเลสาบ สนามหญ้าสีเขียว และทิวเขาใหญ่ยามเช้า ณ เดอะ เครสตัน ฮิลล์"
-            : "Lakeside stone-and-timber pavilion, sunlit lawn and misty Khao Yai hills at The Creston Hill"
-        }
+        video={philosophyHero.defaultSrc}
+        poster={philosophyHero.defaultPoster}
+        image={philosophyHero.defaultPoster}
+        alt={philosophyHero.defaultAlt[lang]}
         objectPosition="50% 50%"
         eyebrow={isThai ? "ปรัชญา" : "PHILOSOPHY"}
         lines={

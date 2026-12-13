@@ -121,10 +121,10 @@ export const MEDIA_SLOTS = [
     aspectRatio: "16:9",
     essential: true,
     defaultKind: "video",
-    defaultSrc: "/media/philosophy-hero.mp4?v=4",
-    defaultPoster: "/media/philosophy-hero-poster.jpg?v=4",
-    defaultFocal: { x: 50, y: 45 },
-    defaultAlt: { en: "Aerial view of the Khao Yai valley ridgeline and estate lake", th: "ทิวทัศน์มุมสูงหุบเขาและทะเลสาบเขาใหญ่" },
+    defaultSrc: "/media/collections-hero-starry.mp4?v=3",
+    defaultPoster: "/assets/collections-starry-poster.jpg?v=3",
+    defaultFocal: { x: 50, y: 50 },
+    defaultAlt: { en: "Starry twilight boardwalk and valley lake at The Creston Hill", th: "สะพานไม้ริมทะเลสาบใต้ท้องฟ้าประดับดาว ณ เดอะ เครสตัน ฮิลล์" },
   },
   {
     id: "philosophy.pillar-1",
@@ -277,10 +277,10 @@ export const MEDIA_SLOTS = [
     aspectRatio: "16:9",
     essential: true,
     defaultKind: "video",
-    defaultSrc: "/media/collections-hero-starry.mp4?v=3",
-    defaultPoster: "/assets/collections-starry-poster.jpg?v=3",
+    defaultSrc: "/media/collections-architecture-hero.mp4",
+    defaultPoster: "/assets/collections-architecture-hero.webp",
     defaultFocal: { x: 50, y: 50 },
-    defaultAlt: { en: "Starry twilight boardwalk and valley lake at The Creston Hill", th: "สะพานไม้ริมทะเลสาบใต้ท้องฟ้าประดับดาว ณ เดอะ เครสตัน ฮิลล์" },
+    defaultAlt: { en: "American Contemporary architectural references at The Creston Hill", th: "แบบอ้างอิงสถาปัตยกรรมอเมริกัน คอนเทมโพรารี ณ เดอะ เครสตัน ฮิลล์" },
   },
 
   // ── ARCHITECTURAL LANGUAGE ──────────────────────────────────────────────────
