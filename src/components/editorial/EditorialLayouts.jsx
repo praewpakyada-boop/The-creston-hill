@@ -87,7 +87,7 @@ export function AsymmetricEditorialSplit({
             ))}
           </h1>
 
-          <span aria-hidden="true" className="mt-8 block h-px w-12 bg-[#C4AD8A]" />
+          <span aria-hidden="true" className="mt-8 block bg-[#C4AD8A] editorial-diamond" />
 
           <p className="v4-body mt-7 max-w-[38ch] text-[#5D4B43]" data-testid="home-hero-lead">
             {lead}
@@ -193,7 +193,7 @@ export function ReversedEditorialSplit({
               <h2 className={`mt-6 text-[#4A3B34] ${isThai ? "v4-display-th" : "v4-display-en"}`}>
                 {heading}
               </h2>
-              <span aria-hidden="true" className="mt-8 block h-px w-10 bg-[#C4AD8A]" />
+              <span aria-hidden="true" className="mt-8 block bg-[#C4AD8A] editorial-diamond" />
               <p className="v4-body mt-7 text-[#4A3B34]">{body}</p>
               {quote && (
                 <blockquote
@@ -442,7 +442,7 @@ export function StatementPage({
     >
       <div className="container-editorial text-center">
         <EditorialReveal className="mx-auto flex max-w-4xl flex-col items-center">
-          <span aria-hidden="true" className="block h-px w-12 bg-[#C4AD8A]" />
+          <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond" />
           {eyebrow && (
             <p
               className={`mt-7 text-[#EFE7DC] ${
@@ -462,7 +462,7 @@ export function StatementPage({
           {subline && (
             <p className="v4-body mt-7 max-w-[52ch] text-[#EFE7DC]">{subline}</p>
           )}
-          <span aria-hidden="true" className="mt-10 block h-px w-20 bg-[#A49386]/60" />
+          <span aria-hidden="true" className="mt-10 block bg-[#A49386]/60 editorial-diamond" />
           {cta && (
             <Link
               to={cta.to}
@@ -604,7 +604,7 @@ export function ClosingComposition({
               <h2 className={`mt-6 text-[#4A3B34] ${isThai ? "v4-display-th" : "v4-display-en"}`}>
                 {heading}
               </h2>
-              <span aria-hidden="true" className="mt-8 block h-px w-10 bg-[#C4AD8A]" />
+              <span aria-hidden="true" className="mt-8 block bg-[#C4AD8A] editorial-diamond" />
               <p className="v4-body mt-7 text-[#5D4B43]">{body}</p>
               {cta && (
                 <div className="mt-10">

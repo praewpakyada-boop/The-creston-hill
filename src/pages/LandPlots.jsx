@@ -246,7 +246,7 @@ export default function LandPlots() {
               >
                 {ed.indexLabel}
               </p>
-              <span aria-hidden="true" className="mt-3 block h-px w-8 bg-[#C4AD8A]" />
+              <span aria-hidden="true" className="mt-3 block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
 
               <ul className="mt-5 space-y-3">
                 <li>
@@ -256,7 +256,7 @@ export default function LandPlots() {
                       isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.16em]"
                     }`}
                   >
-                    <span aria-hidden="true" className="inline-block h-px w-2.5 bg-[#4A3B34]" />
+                    <span aria-hidden="true" className="inline-block bg-[#4A3B34] editorial-diamond editorial-diamond--small" />
                     <span>{ed.landNavLabel}</span>
                   </span>
                 </li>
@@ -279,7 +279,7 @@ export default function LandPlots() {
             <div className="lg:col-span-10">
               <div className="max-w-[460px] pb-12 pt-1 text-left md:pb-16 lg:pb-20">
                 <Reveal>
-                  <span aria-hidden="true" className="mb-5 block h-px w-7 bg-[#4A3B34]" />
+                  <span aria-hidden="true" className="mb-5 block bg-[#4A3B34] editorial-diamond editorial-diamond--small" />
                   <p
                     className={`font-editorial-sans text-[11.5px] font-medium text-[#4A3B34] ${
                       isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.22em]"
@@ -395,7 +395,7 @@ export default function LandPlots() {
           <div className="container-x relative z-10 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="text-left lg:col-span-5">
               <div className="flex items-center gap-3.5">
-                <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
+                <span aria-hidden="true" className="block shrink-0 bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                 <p className="eyebrow">{l.facts.eyebrow}</p>
               </div>
               <h2 className="display-lg mt-6">{l.facts.title}</h2>
@@ -434,7 +434,7 @@ export default function LandPlots() {
                         <dt className="eyebrow flex items-center gap-2.5 pt-1 sm:col-span-2">
                           <span
                             aria-hidden="true"
-                            className="inline-block h-px w-3 bg-[#C4AD8A] transition-all duration-300 group-hover:w-5"
+                            className="inline-block bg-[#C4AD8A] editorial-diamond editorial-diamond--small"
                           />
                           <span>{f.label}</span>
                         </dt>
@@ -480,7 +480,7 @@ export default function LandPlots() {
               <p className="lead mt-6 max-w-3xl text-[#5D4B43]">{infrastructure.lead}</p>
             </Reveal>
             <Reveal className="border border-[#D8D0C5] bg-[#FAF7F2] p-7 text-left sm:p-9 lg:col-span-5 lg:mt-2">
-              <span aria-hidden="true" className="block h-px w-10 bg-[#C4AD8A]" />
+              <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond" />
               <h3 className="display-md mt-5">{infrastructure.featureTitle}</h3>
               <p className="mt-4 leading-relaxed text-[#5D4B43]">{infrastructure.featureText}</p>
             </Reveal>

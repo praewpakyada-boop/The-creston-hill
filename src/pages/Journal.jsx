@@ -169,7 +169,7 @@ export default function Journal() {
                   </div>
                   <div className="lg:col-span-5">
                     <div className="flex items-center gap-2.5">
-                      <span aria-hidden="true" className="block h-px w-6 bg-[#C4AD8A] transition-all duration-500 group-hover:w-10" />
+                      <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                       <p
                         className={`font-editorial-sans text-[#625D58] ${
                           isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.2em]"
@@ -226,7 +226,7 @@ export default function Journal() {
                       );
                     })()}
                     <div className="mt-6 flex items-center gap-2.5">
-                      <span aria-hidden="true" className="block h-px w-5 bg-[#C4AD8A] transition-all duration-500 group-hover:w-9" />
+                      <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                       <p
                         className={`font-editorial-sans text-[#625D58] ${
                           isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.2em]"

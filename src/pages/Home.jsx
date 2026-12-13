@@ -155,7 +155,7 @@ export default function Home({ preview = false }) {
               whileInView={{ scaleX: 1 }}
               viewport={EDITORIAL_VIEWPORT}
               transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE }}
-              className="mb-10 block h-px w-16 bg-[#C4AD8A]"
+              className="mb-10 block bg-[#C4AD8A] editorial-diamond"
             />
             <blockquote
               className={`text-balance font-display text-[clamp(26px,3.4vw,44px)] font-light text-[#3A2E28] ${
@@ -169,7 +169,7 @@ export default function Home({ preview = false }) {
             </p>
             <span
               aria-hidden="true"
-              className="mt-10 block h-14 w-px bg-gradient-to-b from-[#C4AD8A] to-transparent"
+              className="mt-10 block editorial-diamond bg-[#C4AD8A]"
             />
           </div>
         </Reveal>
@@ -234,7 +234,7 @@ export default function Home({ preview = false }) {
           <div className="grid items-center gap-14 text-left lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-6">
               <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+                <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                 <p className={`eyebrow ${isThai ? "!tracking-normal" : ""}`}>
                   {isThai ? "01 · ที่ดินและการออกแบบ" : "01 · THE LAND"}
                 </p>
@@ -260,7 +260,7 @@ export default function Home({ preview = false }) {
                 whileInView={{ scaleX: 1 }}
                 viewport={EDITORIAL_VIEWPORT}
                 transition={reduce ? { duration: 0 } : { duration: 0.95, ease: EDITORIAL_EASE, delay: 0.12 }}
-                className="mt-8 block h-px w-16 origin-left bg-[#C4AD8A]"
+                className="mt-8 block bg-[#C4AD8A] editorial-diamond"
               />
               <p className="lead mt-8 max-w-xl !leading-[1.88] text-[#625D58]">
                 {isThai
@@ -289,7 +289,7 @@ export default function Home({ preview = false }) {
               <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
                 <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 backdrop-blur-xs sm:p-9">
                   <div className="flex items-center gap-2.5">
-                    <span aria-hidden="true" className="block h-px w-5 bg-[#C4AD8A]" />
+                    <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                     <p
                       className={`font-editorial-sans font-medium text-[#625D58] ${
                         isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.26em]"
@@ -448,11 +448,11 @@ export default function Home({ preview = false }) {
         <div className="container-x relative z-10 flex w-full justify-center pt-10 text-center md:pt-20">
           <Reveal className="max-w-3xl">
             <div className="flex items-center justify-center gap-3.5">
-              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
+              <span aria-hidden="true" className="block bg-[#C4AD8A]/85 editorial-diamond editorial-diamond--small" />
               <p className={`eyebrow !text-[#F7F2EA] drop-shadow-[0_1px_8px_rgba(24,18,14,0.45)] ${isThai ? "!tracking-normal" : ""}`}>
                 {`02 · ${h.legacy.eyebrow}`}
               </p>
-              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]/85" />
+              <span aria-hidden="true" className="block bg-[#C4AD8A]/85 editorial-diamond editorial-diamond--small" />
             </div>
           </Reveal>
         </div>
@@ -526,11 +526,11 @@ export default function Home({ preview = false }) {
           {/* Centered Editorial Monograph Heading */}
           <Reveal className="mx-auto max-w-2xl text-center">
             <div className="mb-5 flex items-center justify-center gap-3.5">
-              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+              <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
               <p className={`eyebrow !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
                 {isThai ? "03 · วัสดุและรายละเอียด" : "03 · MATERIALITY"}
               </p>
-              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+              <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
             </div>
             <h2
               className={`font-display font-light text-[#3A2E28] ${
@@ -644,7 +644,7 @@ export default function Home({ preview = false }) {
         <div className="container-x">
           <Reveal className="max-w-3xl text-left">
             <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+              <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
               <p className={`eyebrow !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
                 {isThai ? "04 · แนวทางสถาปัตยกรรม" : "04 · ARCHITECTURE"}
               </p>

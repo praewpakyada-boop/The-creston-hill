@@ -95,7 +95,7 @@ export default function ResidenceDetail() {
           {/* Left Column: Narrative */}
           <Reveal className="text-left lg:col-span-5">
             <div className="flex items-center gap-3.5">
-              <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
+              <span aria-hidden="true" className="block shrink-0 bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
               <p
                 className={`font-editorial-sans text-[#625D58] ${
                   isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.22em]"
@@ -205,7 +205,7 @@ export default function ResidenceDetail() {
                     <ul className="divide-y divide-[#D8D0C5]/80">
                       {leftFeatures.map((feat) => (
                         <li key={feat} className="flex items-start gap-2.5 py-3.5 font-editorial-sans text-[14px] text-[#4A3B34]/90">
-                          <span aria-hidden="true" className="mt-2.5 block h-px w-2.5 shrink-0 bg-[#C4AD8A]" />
+                          <span aria-hidden="true" className="mt-2.5 block shrink-0 bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -213,7 +213,7 @@ export default function ResidenceDetail() {
                     <ul className="divide-y divide-[#D8D0C5]/80 border-t border-[#D8D0C5]/80 sm:border-t-0">
                       {rightFeatures.map((feat) => (
                         <li key={feat} className="flex items-start gap-2.5 py-3.5 font-editorial-sans text-[14px] text-[#4A3B34]/90">
-                          <span aria-hidden="true" className="mt-2.5 block h-px w-2.5 shrink-0 bg-[#C4AD8A]" />
+                          <span aria-hidden="true" className="mt-2.5 block shrink-0 bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                           <span>{feat}</span>
                         </li>
                       ))}

@@ -102,7 +102,7 @@ export default function Enquiry() {
             {/* Left Column: Get in touch + Direct Contact */}
             <Reveal className="text-left lg:col-span-5" data-testid="contact-details-column">
               <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+                <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                 <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
                   {isThai ? "สำนักงานที่ปรึกษาส่วนตัว" : "PRIVATE ADVISORY"}
                 </p>
@@ -138,7 +138,7 @@ export default function Enquiry() {
                         isThai ? "tracking-normal" : "uppercase tracking-[0.18em]"
                       }`}
                     >
-                      <span aria-hidden="true" className="block h-px w-3 bg-[#C4AD8A] transition-all duration-300 group-hover:w-5" />
+                      <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                       <span>{d.label}</span>
                     </dt>
                     <dd className="mt-2 pl-5.5 font-editorial-sans text-[15.5px] leading-relaxed text-[#4A3B34]">
@@ -191,7 +191,7 @@ export default function Enquiry() {
                   <span aria-hidden="true" className="absolute inset-x-0 top-0 block h-[3px] bg-gradient-to-r from-[#C4AD8A]/0 via-[#C4AD8A] to-[#C4AD8A]/0" />
                   <div className="border border-[#E6DDD0] bg-gradient-to-b from-[#FDFBF7] to-[#F7F2EA] p-7 sm:p-10">
                   <div className="flex items-center gap-2.5">
-                    <span aria-hidden="true" className="block h-px w-5 bg-[#C4AD8A]" />
+                    <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                     <p
                       className={`font-editorial-sans text-[#625D58] ${
                         isThai ? "text-[12.5px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.22em]"
@@ -235,7 +235,7 @@ export default function Enquiry() {
                 </p>
                 <span
                   aria-hidden="true"
-                  className="mt-4 block h-px w-8 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-14"
+                  className="mt-4 block bg-[#C4AD8A] editorial-diamond editorial-diamond--small"
                 />
                 <h2 className="mt-5 font-display text-[25px] font-normal leading-[1.2] text-[#4A3B34]">
                   {pillar.title}

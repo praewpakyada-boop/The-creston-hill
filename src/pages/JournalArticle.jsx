@@ -87,7 +87,7 @@ export default function JournalArticle() {
       <header className="container-x pb-14 pt-[132px] text-center md:pb-16 md:pt-[156px]">
         <Reveal className="mx-auto max-w-[820px]">
           <div className="inline-flex items-center justify-center gap-4">
-            <span aria-hidden="true" className="h-px w-12 bg-[#D8D0C5]" />
+            <span aria-hidden="true" className="bg-[#D8D0C5] editorial-diamond" />
             <p
               className={`font-editorial-sans text-[#625D58] ${
                 isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.22em]"
@@ -96,7 +96,7 @@ export default function JournalArticle() {
             >
               {isThai ? `บันทึก · ${categoryLabel}` : `JOURNAL · ${categoryLabel}`}
             </p>
-            <span aria-hidden="true" className="h-px w-12 bg-[#D8D0C5]" />
+            <span aria-hidden="true" className="bg-[#D8D0C5] editorial-diamond" />
           </div>
 
           <h1
@@ -288,7 +288,7 @@ export default function JournalArticle() {
             >
               {isThai ? "อ่านต่อ" : "CONTINUE READING"}
             </p>
-            <span aria-hidden="true" className="h-px w-14 bg-[#C4AD8A]" />
+            <span aria-hidden="true" className="bg-[#C4AD8A] editorial-diamond" />
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-12">

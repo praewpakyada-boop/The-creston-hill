@@ -87,7 +87,7 @@ export default function Collections() {
               <div className="flex h-full flex-col border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 text-left md:p-10">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-2.5">
-                    <span aria-hidden="true" className="block h-px w-5 bg-[#C4AD8A]" />
+                    <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                     <p className="eyebrow">{r.land.eyebrow}</p>
                   </div>
                   <span className="font-display text-[22px] font-light text-[#C4AD8A]">01</span>
@@ -95,7 +95,7 @@ export default function Collections() {
                 <h2 className="display-md mt-5 text-[#4A3B34]">{r.land.title}</h2>
                 <span
                   aria-hidden="true"
-                  className="mt-4 block h-px w-8 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-14"
+                  className="mt-4 block bg-[#C4AD8A] editorial-diamond editorial-diamond--small"
                 />
                 <p className="mt-4 font-editorial-sans text-[14.5px] leading-[1.78] text-[#625D58]">
                   {r.land.text}
@@ -117,7 +117,7 @@ export default function Collections() {
               <div className="flex h-full flex-col border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 text-left md:p-10">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-2.5">
-                    <span aria-hidden="true" className="block h-px w-5 bg-[#C4AD8A]" />
+                    <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                     <p className="eyebrow">{isThai ? "แนวทางการออกแบบ" : "UNIFIED GRAMMAR"}</p>
                   </div>
                   <span className="font-display text-[22px] font-light text-[#C4AD8A]">02</span>
@@ -127,7 +127,7 @@ export default function Collections() {
                 </h2>
                 <span
                   aria-hidden="true"
-                  className="mt-4 block h-px w-8 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-14"
+                  className="mt-4 block bg-[#C4AD8A] editorial-diamond editorial-diamond--small"
                 />
                 <p className="mt-4 font-editorial-sans text-[14.5px] leading-[1.78] text-[#625D58]">
                   {isThai

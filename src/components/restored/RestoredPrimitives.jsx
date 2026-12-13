@@ -102,8 +102,7 @@ export function DescriptorStrip({ items = null, className = "" }) {
 
 /**
  * Fine architectural hairline section header matching original references:
- * "MATERIALS ——————————————————————————————"
- * Hairline draws smoothly left-to-right on scroll arrival.
+ * Section label with a decorative diamond.
  */
 export function EditorialDividerHeader({ label, className = "" }) {
   const { lang } = useLanguage();
@@ -130,7 +129,7 @@ export function EditorialDividerHeader({ label, className = "" }) {
         whileInView={{ scaleX: 1 }}
         viewport={EDITORIAL_VIEWPORT}
         transition={reduce ? { duration: 0 } : { duration: 1.15, ease: EDITORIAL_EASE, delay: 0.08 }}
-        className="h-px flex-1 origin-left bg-[#D8D0C5]"
+        className="editorial-diamond bg-[#C4AD8A]"
       />
     </div>
   );
@@ -331,7 +330,7 @@ export function FullBleedPhotoHero({
                 initial={reduce ? false : { scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE, delay: 0.1 }}
-                className="block h-px w-8 shrink-0 origin-left bg-[#C4AD8A]"
+                className="block shrink-0 bg-[#C4AD8A] editorial-diamond editorial-diamond--small"
               />
               <p
                 className={`font-editorial-sans text-[#F7F2EA]/95 ${

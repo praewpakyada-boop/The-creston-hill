@@ -125,7 +125,7 @@ export default function Masterplan() {
           <div className="flex items-center px-6 py-16 text-left sm:px-10 lg:px-16 lg:py-24">
             <Reveal className="max-w-md">
               <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>{m.archive.eyebrow}</p>
-              <div className="mt-4 h-[1px] w-10 bg-[#C4AD8A]" aria-hidden="true" />
+              <div className="mt-4 bg-[#C4AD8A] editorial-diamond" aria-hidden="true" />
               <h2 className="display-md mt-6 text-[#4A3B34]">{m.archive.title}</h2>
               <p className="lead mt-5 text-[#5D4B43]">{m.archive.text}</p>
               <Link

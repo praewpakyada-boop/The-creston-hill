@@ -1400,3 +1400,17 @@ input[type="date"].estate-date-input::-webkit-calendar-picker-indicator {
   outline: 2px solid #4A3B34;
   outline-offset: 4px;
 }
+
+/* Rotated squares mark editorial sections and list items. */
+.editorial-diamond {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  flex: none;
+  border-radius: 1px;
+  rotate: 45deg;
+}
+
+.editorial-diamond--small {
+  width: 0.3125rem;
+  height: 0.3125rem;
+}

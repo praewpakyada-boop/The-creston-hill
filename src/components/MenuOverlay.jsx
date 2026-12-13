@@ -118,7 +118,7 @@ export default function MenuOverlay({ open, onClose }) {
                           }
                           data-testid="menu-land-collection-link"
                         >
-                          <span aria-hidden="true" className="inline-block h-px w-3 bg-[#C4AD8A]/80" />
+                          <span aria-hidden="true" className="inline-block bg-[#C4AD8A]/80 editorial-diamond editorial-diamond--small" />
                           <span>{t.land.editorial.landNavLabel}</span>
                         </NavLink>
                         <NavLink
@@ -131,7 +131,7 @@ export default function MenuOverlay({ open, onClose }) {
                           }
                           data-testid="menu-arch-lang-link"
                         >
-                          <span aria-hidden="true" className="inline-block h-px w-3 bg-[#C4AD8A]/80" />
+                          <span aria-hidden="true" className="inline-block bg-[#C4AD8A]/80 editorial-diamond editorial-diamond--small" />
                           <span>{isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE"}</span>
                         </NavLink>
                       </div>

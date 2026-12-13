@@ -102,7 +102,7 @@ export default function Location() {
             {/* Right: Travelling to The Creston Hill + Sculpted Distance & Address Ledger */}
             <Reveal delay={0.08} className="text-left lg:col-span-6">
               <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="block h-px w-7 bg-[#C4AD8A]" />
+                <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                 <p className={`eyebrow !text-[#625D58] ${isThai ? "!tracking-normal" : ""}`}>
                   {isThai ? "การเดินทาง" : "GETTING HERE"}
                 </p>
@@ -148,7 +148,7 @@ export default function Location() {
                     {distances.map((row) => (
                       <div key={row.place} className="group flex items-baseline justify-between gap-4 py-3 first:pt-0">
                         <dt className="flex items-center gap-2.5 font-editorial-sans text-[14.5px] font-normal text-[#4A3B34]">
-                          <span aria-hidden="true" className="block h-px w-3 bg-[#C4AD8A] transition-all duration-300 group-hover:w-5" />
+                          <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                           <span>{row.place}</span>
                         </dt>
                         <dd className="shrink-0 font-display text-[19px] font-normal text-[#4A3B34] tabular-nums">

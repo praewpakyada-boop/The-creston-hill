@@ -212,7 +212,7 @@ export default function Legacy() {
         data-testid="legacy-intro-title"
       >
         <Reveal className="container-x text-center">
-          <div className="mx-auto mb-5 h-px w-10 bg-[#C4AD8A]" aria-hidden="true" />
+          <div className="mx-auto mb-5 bg-[#C4AD8A] editorial-diamond" aria-hidden="true" />
           {isThai && (
             <p className="mb-3 font-editorial-sans text-[10.5px] uppercase tracking-[0.26em] text-[#625D58]">
               PHILOSOPHY OF A LIVING LEGACY
@@ -227,7 +227,7 @@ export default function Legacy() {
           >
             {isThai ? "ปรัชญาแห่งมรดกที่มีชีวิต" : "Philosophy of a Living Legacy"}
           </h2>
-          <div className="mx-auto mt-7 h-16 w-px bg-[#C4AD8A] md:mt-8 md:h-24" aria-hidden="true" />
+          <div className="mx-auto mt-7 editorial-diamond bg-[#C4AD8A] md:mt-8" aria-hidden="true" />
         </Reveal>
       </section>
 

@@ -205,7 +205,7 @@ export default function MonographCarousel() {
             style={{ textShadow: "0 2px 14px rgba(14, 10, 7, 0.65)" }}
           >
             <div className="inline-flex items-center gap-3 bg-[#1E1612]/45 px-3 py-1 backdrop-blur-[4px]">
-              <span aria-hidden="true" className="block h-px w-6 shrink-0 bg-[#D6BF99]" />
+              <span aria-hidden="true" className="block shrink-0 bg-[#D6BF99] editorial-diamond editorial-diamond--small" />
               <p
                 className={`font-editorial-sans text-[12.5px] font-semibold text-[#FFFFFF] ${
                   isThai ? "leading-[1.6] tracking-[0.04em]" : "uppercase tracking-[0.2em]"

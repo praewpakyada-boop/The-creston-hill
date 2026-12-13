@@ -110,7 +110,7 @@ export default function Footer() {
             className="relative z-10 mx-auto flex w-full max-w-[820px] flex-col items-center px-6 py-8 text-center"
           >
             <div className="flex items-center justify-center gap-4">
-              <span aria-hidden="true" className="block h-px w-9 bg-[#C4AD8A]" />
+              <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond" />
               <p
                 className={`font-editorial-sans text-[#DFCFAF] drop-shadow-[0_1px_10px_rgba(16,11,8,0.55)] ${
                   isThai ? "text-[15px] tracking-normal md:text-[16.5px]" : "text-[12px] uppercase tracking-[0.28em] md:text-[13px]"
@@ -118,7 +118,7 @@ export default function Footer() {
               >
                 {isThai ? "การนัดหมายส่วนตัว" : "PRIVATE APPOINTMENT"}
               </p>
-              <span aria-hidden="true" className="block h-px w-9 bg-[#C4AD8A]" />
+              <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond" />
             </div>
 
             {banner.line2 && (

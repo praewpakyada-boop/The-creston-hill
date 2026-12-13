@@ -239,7 +239,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
             {/* Centered Editorial Statement Directly Beneath the Arch */}
             <Reveal className="mt-12 flex max-w-[680px] flex-col items-center text-center md:mt-16">
               <div className="flex items-center justify-center gap-3.5">
-                <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
+                <span aria-hidden="true" className="block shrink-0 bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                 <p
                   className={`font-editorial-sans text-[#625D58] ${
                     isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.24em]"
@@ -247,7 +247,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
                 >
                   {isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE"}
                 </p>
-                <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
+                <span aria-hidden="true" className="block shrink-0 bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
               </div>
 
               <h2
@@ -405,7 +405,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
                           </span>
                           <span
                             aria-hidden="true"
-                            className="block h-px w-5 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-9"
+                            className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small"
                           />
                           <span
                             className={`font-editorial-sans text-[#4A3B34] ${
@@ -451,7 +451,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
               <PrincipleIcon type={p.icon} />
               <span
                 aria-hidden="true"
-                className="mt-5 block h-px w-8 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-14"
+                className="mt-5 block bg-[#C4AD8A] editorial-diamond editorial-diamond--small"
               />
               <h2
                 className={`mt-5 whitespace-pre-line font-display font-light text-[#4A3B34] ${

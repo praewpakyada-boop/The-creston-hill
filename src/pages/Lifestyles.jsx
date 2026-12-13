@@ -282,7 +282,7 @@ export default function Lifestyles() {
                           </h2>
                           <span
                             aria-hidden="true"
-                            className="mt-2.5 block h-px w-8 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-14"
+                            className="mt-2.5 block bg-[#C4AD8A] editorial-diamond editorial-diamond--small"
                           />
                           <p className="mt-3 max-w-[30ch] font-editorial-sans text-[13.5px] leading-[1.6] text-[#F7F2EA]/88">
                             {moment.text}
