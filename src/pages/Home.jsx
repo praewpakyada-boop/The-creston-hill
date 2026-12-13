@@ -273,13 +273,13 @@ export default function Home({ preview = false }) {
                   className="link-line inline-flex items-center gap-2"
                   data-testid="home-vision-legacy-link"
                 >
-                  <span>{isThai ? "ดูรายละเอียดที่ดิน →" : "DISCOVER THE LAND →"}</span>
+                  <span>{h.land.cta}</span>
                 </Link>
                 <Link
                   to={to("/masterplan")}
                   className="link-line inline-flex items-center gap-2"
                 >
-                  <span>{isThai ? "ดูผังแม่บทโครงการ →" : "VIEW THE MASTERPLAN →"}</span>
+                  <span>{h.masterplan.cta}</span>
                 </Link>
               </div>
             </Reveal>

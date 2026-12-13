@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { CONTENT } from "@/content";
 import { useMedia } from "@/context/MediaContext";
 import { useOverlayHeader } from "@/components/HeaderTone";
 import { VisualSlotBadge, buildCropStyle } from "@/components/media/EditableMedia";
@@ -27,9 +28,18 @@ function detectShouldUseVideo() {
 
 export default function HomeHero() {
   useOverlayHeader("light");
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const { resolveSlot } = useMedia();
   const isThai = lang === "th";
+  const { title, lines, lead, scrollLabel } = t.home.hero;
+  const baseline = CONTENT[lang].home.hero;
+  const titleEdited = title !== baseline.title;
+  const showTitleLines = !titleEdited && lines.some((line, index) => line !== baseline.lines[index]);
+  const visibleTitle = titleEdited ? title : showTitleLines ? lines.join(" ") : "";
+  const visibleLead = lead !== baseline.lead ? lead : "";
+  const accessibleHeading = isThai
+    ? "เดอะ เครสตัน ฮิลล์ เขาใหญ่ — ที่ดินส่วนบุคคลและสถาปัตยกรรม American Contemporary"
+    : "The Creston Hill, Khao Yai — Private Valley Land & American Contemporary Architecture";
 
   const heroMedia = resolveSlot("home.hero.media", lang, {
     kind: "video",
@@ -195,11 +205,7 @@ export default function HomeHero() {
       data-testid="home-hero"
       data-media-slot="home.hero.media"
     >
-      <h1 className="sr-only">
-        {isThai
-          ? "เดอะ เครสตัน ฮิลล์ เขาใหญ่ — ที่ดินส่วนบุคคลและสถาปัตยกรรม American Contemporary"
-          : "The Creston Hill, Khao Yai — Private Valley Land & American Contemporary Architecture"}
-      </h1>
+      {!visibleTitle && <h1 className="sr-only">{accessibleHeading}</h1>}
       {/* Full-Frame Valley Film with Restrained 4% Cinematic Scroll Depth */}
       <motion.div
         className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
@@ -266,6 +272,17 @@ export default function HomeHero() {
         )}
       </motion.div>
 
+      {(visibleTitle || visibleLead) && (
+        <div className="absolute inset-x-0 bottom-32 z-20 mx-auto max-w-4xl px-6 text-center text-[#F7F2EA] [text-shadow:0_1px_12px_rgba(0,0,0,0.8)] sm:bottom-36">
+          {visibleTitle && (
+            <h1 className={`text-3xl leading-tight sm:text-5xl ${isThai ? "font-thai" : "font-editorial-serif"}`}>
+              {showTitleLines ? lines.map((line, index) => <span className="block" key={index}>{line}</span>) : visibleTitle}
+            </h1>
+          )}
+          {visibleLead && <p className="mt-3 text-base sm:text-lg">{visibleLead}</p>}
+        </div>
+      )}
+
       <VisualSlotBadge slotId="home.hero.media" empty={!hasHeroMedia} position="bottom-right" />
 
       {/* Centered Scroll-to-Explore Cue + Bottom-Right Video Controls */}
@@ -283,7 +300,7 @@ export default function HomeHero() {
             <a
               href="#vision"
               data-testid="home-hero-primary"
-              aria-label={isThai ? "สัมผัสประสบการณ์" : "Scroll to explore"}
+              aria-label={scrollLabel}
               className="group inline-flex min-h-11 flex-col items-center gap-2 px-4 py-1 text-[#F7F2EA] drop-shadow-[0_1px_10px_rgba(74,59,52,0.45)] transition-opacity duration-300 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7F2EA]"
             >
               <span
@@ -291,7 +308,7 @@ export default function HomeHero() {
                   isThai ? "font-thai text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.26em]"
                 }`}
               >
-                {isThai ? "สัมผัสประสบการณ์" : "SCROLL TO EXPLORE"}
+                {scrollLabel}
               </span>
               <motion.span
                 aria-hidden="true"
