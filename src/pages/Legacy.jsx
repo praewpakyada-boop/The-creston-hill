@@ -14,6 +14,7 @@ import {
 import { EditableMediaElement } from "@/components/media/EditableMedia";
 
 const philosophyHero = SLOTS_BY_ID["philosophy.hero"];
+const guidelinesMedia = SLOTS_BY_ID["philosophy.pillar-2"];
 
 export default function Legacy() {
   const { lang, t, to } = useLanguage();
@@ -65,8 +66,8 @@ export default function Legacy() {
           lines: ["ข้อกำหนด", "ไม่ใช่แบบสำเร็จรูป"],
           body: "บ้านตัวอย่างที่สร้างเสร็จสมบูรณ์ของเราถ่ายทอดสัดส่วนและความอบอุ่นที่เหมาะสมกับผืนหุบเขาแห่งนี้ คุณมีอิสระในการเลือกสถาปนิกและผู้รับเหมาก่อสร้างด้วยตนเอง ภายใต้กรอบภาษาสถาปัตยกรรม American Contemporary เดียวกัน เพื่อรักษาความงดงามและความกลมกลืนของภาพรวมโครงการให้ยืนยาว",
           tags: ["American Contemporary", "สถาปนิกและผู้รับเหมาของคุณ", "การพิจารณาแบบ"],
-          img: "/media/philosophy-pillar-2.mov",
-          poster: "/assets/estate-lakeside.webp",
+          img: guidelinesMedia.defaultSrc,
+          poster: guidelinesMedia.defaultPoster,
           imgLeft: true,
         },
         {
@@ -97,8 +98,8 @@ export default function Legacy() {
           lines: ["Guidelines,", "Not Templates."],
           body: "Our completed reference residences illustrate the proportion and warmth suited to this valley. You are free to appoint your own architect and builder, while every home honours one shared American Contemporary theme—preserving the visual harmony and enduring beauty of the entire estate.",
           tags: ["American Contemporary", "Your Architect & Builder", "Design Review"],
-          img: "/media/philosophy-pillar-2.mov",
-          poster: "/assets/estate-lakeside.webp",
+          img: guidelinesMedia.defaultSrc,
+          poster: guidelinesMedia.defaultPoster,
           imgLeft: true,
         },
         {
