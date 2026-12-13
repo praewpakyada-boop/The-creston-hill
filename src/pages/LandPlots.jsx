@@ -1,3 +1,4 @@
+import { CONTENT } from "@/content";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
@@ -176,6 +177,7 @@ export default function LandPlots() {
   const l = t.land;
   const m = t.masterplan;
   const ed = l.editorial;
+  const infrastructure = l.infrastructure;
   const isThai = lang === "th";
   const [lightboxImage, setLightboxImage] = useState(null);
   const stripGallery = resolveGallery("land.strip.gallery", lang);
@@ -188,13 +190,13 @@ export default function LandPlots() {
         { id: "masterplan-top", label: "ผังแม่บท" },
         { id: "land-collection", label: "แปลงที่ดิน" },
         { id: "land-facts", label: "ข้อมูลโครงการ" },
-        { id: "building-guidelines", label: "ข้อกำหนดการออกแบบ" },
+        { id: "underground-infrastructure", label: "ระบบใต้ดิน" },
       ]
     : [
         { id: "masterplan-top", label: "Masterplan" },
         { id: "land-collection", label: "Land Collection" },
         { id: "land-facts", label: "Estate Overview" },
-        { id: "building-guidelines", label: "Guidelines" },
+        { id: "underground-infrastructure", label: "Underground Infrastructure" },
       ];
 
   return (
@@ -463,120 +465,33 @@ export default function LandPlots() {
         </section>
       )}
 
-      {/* LAND & BUILDING GUIDELINES — Sculpted Dimensional Architectural Cards & Review Steps */}
       <section
-        id="building-guidelines"
-        className="border-t border-[#D8D0C5] bg-[#F7F2EA] py-20 md:py-28"
-        data-testid="land-guidelines"
+        id="underground-infrastructure"
+        aria-labelledby="infrastructure-title"
+        className="scroll-mt-20 border-t border-[#D8D0C5] bg-[#F7F2EA] py-20 md:py-28"
       >
         <div className="container-x">
-          <Reveal className="max-w-3xl text-left">
-            <div className="flex items-center gap-3.5">
-              <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
-              <p className="eyebrow">{l.guidelines.eyebrow}</p>
-            </div>
-            <h2 className="display-lg mt-5">{l.guidelines.title}</h2>
-            <p className="lead mt-5 text-[#5D4B43]">{l.guidelines.lead}</p>
-          </Reveal>
-
-          {/* Elevated Architectural Guideline Cards with Tactile Hover Lift & Brass Rule */}
-          <dl className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {l.guidelines.metrics.map((metric, idx) => (
-              <Reveal
-                key={metric.label}
-                delay={idx * 0.08}
-                className="group relative flex flex-col justify-between border border-[#D8D0C5] bg-gradient-to-b from-[#FAF7F2] to-[#EFE7DC]/65 p-7 text-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_28px_64px_-34px_rgba(74,59,52,0.28)]"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-display text-[14px] tracking-[0.16em] text-[#A49386] tabular-nums">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="block h-px w-8 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-14"
-                    />
-                  </div>
-                  <dt className={`mt-5 ${isThai ? "v4-meta-th" : "v4-meta-en"}`}>{metric.label}</dt>
-                  <dd className="mt-4">
-                    <span className="block font-display text-[36px] font-light leading-none tracking-[-0.015em] text-[#4A3B34] tabular-nums sm:text-[42px]">
-                      {metric.value}
-                    </span>
-                    <span className="mt-4 block text-[14.5px] leading-[1.68] text-[#4A3B34]">{metric.summary}</span>
-                  </dd>
-                </div>
-                <span className="mt-5 block border-t border-[#D8D0C5]/80 pt-3.5 text-[12.5px] leading-[1.65] text-[#625D58]">
-                  {metric.note}
-                </span>
-              </Reveal>
-            ))}
-          </dl>
-        </div>
-
-        {/* Full-Bleed 4K Architectural Waterfall Interlude between Guidelines & Architectural Review */}
-        <div
-          className="relative my-16 w-full overflow-hidden border-y border-[#D8D0C5] bg-[#2E2520] md:my-24"
-          data-cursor-theme="dark"
-          data-testid="land-guidelines-interlude"
-        >
-          <div className="relative aspect-[16/9] w-full md:max-h-[82svh]">
-            <video
-              src="/media/masterplan-waterfall-interlude.mp4?v=1"
-              poster="/assets/masterplan-waterfall-interlude.jpg"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              aria-label={
-                isThai
-                  ? "ม่านน้ำตกหินธรรมชาติ สนามหญ้าสีเขียว และบ้านพักอาศัยท่ามกลางแสงแดดยามเช้า ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
-                  : "Cascading stone weir waterfall, sunlit lawn and limestone residence at The Creston Hill, Khao Yai"
-              }
-              className="h-full w-full object-cover object-center !filter-none"
-            />
-          </div>
-        </div>
-
-        <div className="container-x">
-          <div className="grid items-start gap-10 text-left lg:grid-cols-12 lg:gap-16">
-            <Reveal className="lg:col-span-5">
-              <div className="flex items-center gap-3.5">
-                <span aria-hidden="true" className="block h-px w-8 shrink-0 bg-[#C4AD8A]" />
-                <p className="eyebrow">{l.guidelines.review.eyebrow}</p>
-              </div>
-              <h3 className="display-md mt-5">{l.guidelines.review.title}</h3>
-              <p className="lead mt-5 text-[#5D4B43]">{l.guidelines.review.lead}</p>
+          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+            <Reveal className="text-left lg:col-span-7">
+              <h2 id="infrastructure-title" lang="en" className="display-lg">
+                {isThai ? CONTENT.en.land.infrastructure.title : infrastructure.title}
+              </h2>
+              {isThai && <p className="mt-5 text-lg leading-relaxed text-[#4A3B34]">{infrastructure.title}</p>}
+              <p className="lead mt-6 max-w-3xl text-[#5D4B43]">{infrastructure.lead}</p>
             </Reveal>
-
-            <div className="lg:col-span-6 lg:col-start-7">
-              <ol className="space-y-4">
-                {l.guidelines.review.items.map((item, idx) => (
-                  <Reveal
-                    as="li"
-                    key={item.title}
-                    delay={idx * 0.06}
-                    className="group grid gap-2 border border-[#D8D0C5]/85 bg-[#FAF7F2]/80 px-6 py-5 transition-all duration-400 hover:border-[#C4AD8A] hover:bg-[#EFE7DC]/70 sm:grid-cols-12 sm:gap-5"
-                  >
-                    <span className="font-display text-[18px] font-light text-[#A49386] tabular-nums transition-colors group-hover:text-[#4A3B34] sm:col-span-2">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <div className="sm:col-span-10">
-                      <h4 className="font-display text-[22px] font-light leading-snug text-[#4A3B34]">
-                        {item.title}
-                      </h4>
-                      <p className="mt-1.5 text-[14.5px] leading-[1.7] text-[#625D58]">
-                        {item.text}
-                      </p>
-                    </div>
-                  </Reveal>
-                ))}
-              </ol>
-              <p className="mt-6 border-l-2 border-[#C4AD8A] pl-5 text-[13.5px] leading-relaxed text-[#625D58]">
-                {l.guidelines.footnote}
-              </p>
-            </div>
+            <Reveal className="border border-[#D8D0C5] bg-[#FAF7F2] p-7 text-left sm:p-9 lg:col-span-5 lg:mt-2">
+              <span aria-hidden="true" className="block h-px w-10 bg-[#C4AD8A]" />
+              <h3 className="display-md mt-5">{infrastructure.featureTitle}</h3>
+              <p className="mt-4 leading-relaxed text-[#5D4B43]">{infrastructure.featureText}</p>
+            </Reveal>
           </div>
+          <Reveal className="mt-12 max-w-3xl border-t border-[#D8D0C5] pt-7 text-left md:mt-16">
+            <p className="lead text-[#5D4B43]">{infrastructure.invitation}</p>
+            <a href="#land-collection" className="link-line mt-4 inline-flex min-h-11 items-center gap-2">
+              <span>{infrastructure.cta}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </Reveal>
         </div>
       </section>
 

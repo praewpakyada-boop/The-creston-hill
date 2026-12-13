@@ -1239,7 +1239,7 @@
    "facts": {
     "eyebrow": "UNIFIED ARCHITECTURAL LANGUAGE",
     "title": "A Valley Held in One Language.",
-    "text": "Before a single line is drawn, walk the terrain with our estate team to understand parcel orientation, natural light and the shared architectural guidelines.",
+    "text": "Walk the terrain with our estate team to understand the orientation, natural light and views of each plot.",
     "items": [
      {
       "label": "Estate Land",
@@ -1254,64 +1254,13 @@
     "countNote": "Exact parcel boundaries, land area measurements and permitted residential uses are confirmed directly through official estate documentation.",
     "cta": "EXPLORE MASTERPLAN"
    },
-   "guidelines": {
-    "eyebrow": "LAND & BUILDING GUIDELINES",
-    "title": "Thoughtful Guidelines, Architectural Harmony.",
-    "lead": "Measured architectural principles designed to keep every horizon open and every home in quiet conversation with the valley.",
-    "metrics": [
-     {
-      "label": "TIMEFRAME",
-      "value": "3 YEARS",
-      "summary": "Commencing construction after title transfer.",
-      "note": "Owners begin building within three years of title transfer."
-     },
-     {
-      "label": "MAXIMUM HEIGHT",
-      "value": "12 METRES",
-      "summary": "Keeping every home below the valley canopy.",
-      "note": "Measured from the road level in front of the plot to the top of the roof."
-     },
-     {
-      "label": "SITE COVERAGE",
-      "value": "50 : 50",
-      "summary": "Balanced footprint and open green space.",
-      "note": "Ratio of built area to open space on the plot."
-     },
-     {
-      "label": "EAVE SETBACK",
-      "value": "4 METRES",
-      "summary": "Generous breathing room on every side.",
-      "note": "Clearance on all sides, measured from the roof eaves."
-     }
-    ],
-    "review": {
-     "eyebrow": "DESIGN REVIEW",
-     "title": "Stewardship of a Shared Valley.",
-     "lead": "Every residence is commissioned independently with your chosen architect, and reviewed quietly so each home enriches the valley’s American Contemporary character.",
-     "items": [
-      {
-       "title": "Review Before Building",
-       "text": "Architectural drawings are shared with The Creston Hill for design review prior to commencing construction."
-      },
-      {
-       "title": "Fifteen Days to Review",
-       "text": "Design review is completed within 15 days."
-      },
-      {
-       "title": "Your Chosen Team",
-       "text": "Landowners appoint their own architect, engineer and builder, working within the estate’s unified American Contemporary language."
-      },
-      {
-       "title": "Care During Construction",
-       "text": "All building works follow the estate’s construction guidelines so the valley’s calm and lanes remain undisturbed."
-      },
-      {
-       "title": "American Contemporary",
-       "text": "Within this shared language, your home is entirely your own—crafted in honest materials and quiet tones that belong naturally to Khao Yai."
-      }
-     ]
-    },
-    "footnote": "All numerical parameters, measurement baselines and review conditions follow the official estate house rules and construction regulations shared during private consultation."
+   "infrastructure": {
+     "title": "Seamless Living, Engineered Beneath the Surface",
+     "lead": "True luxury is often defined by what you don’t see. At The Creston Hill, we believe that nature’s masterpiece should never be interrupted. By concealing our entire infrastructure beneath the earth, we leave only pure, unobstructed mountain views and timeless tranquility for you to build your legacy upon.",
+     "featureTitle": "Uninterrupted Skyline",
+     "featureText": "Zero overhead cables. Wake up to a panoramic view of Khao Yai that remains untouched, just as nature intended.",
+     "invitation": "Come experience the untouched serenity of The Creston Hill. Select the canvas for your future home.",
+     "cta": "Explore the land"
    },
    "verify": {
     "eyebrow": "PARCEL CONSULTATION",
@@ -1319,7 +1268,7 @@
     "body": "Exact parcel boundaries, land area measurements and permitted residential uses are confirmed exclusively through official estate documentation.",
     "items": [
      "Individual parcel boundaries, land area measurements, and topography.",
-     "Approved Estate Design Guidelines and permitted residential uses.",
+     "Permitted residential uses.",
      "Site orientation, access and utility provisions.",
      "Private consultation and full estate documentation shared directly through our advisory team."
     ],
@@ -3039,7 +2988,7 @@
    "facts": {
     "eyebrow": "ภาษาสถาปัตยกรรมเดียวกัน",
     "title": "หนึ่งหุบเขา ในภาษาการออกแบบเดียวกัน",
-    "text": "ก่อนที่เส้นสายแรกจะถูกร่างลงบนกระดาษ ร่วมเดินชมผืนดินกับทีมงานของเรา เพื่อทำความเข้าใจทิศทางแปลง แสงธรรมชาติ และแนวทางการออกแบบร่วมกัน",
+    "text": "ร่วมเดินชมพื้นที่กับทีมงานของเรา เพื่อทำความรู้จักทิศทางแปลง แสงธรรมชาติ และทิวทัศน์ของแต่ละแปลง",
     "items": [
      {
       "label": "ขนาดพื้นที่",
@@ -3054,64 +3003,13 @@
     "countNote": "ขอบเขตแปลงที่ดิน ขนาดพื้นที่ และการใช้ประโยชน์ที่ได้รับอนุญาต ยืนยันผ่านเอกสารอย่างเป็นทางการของ เดอะ เครสตัน ฮิลล์",
     "cta": "สำรวจผังแม่บท"
    },
-   "guidelines": {
-    "eyebrow": "แนวทางและข้อกำหนดการก่อสร้าง",
-    "title": "ข้อกำหนดที่พอดี ความกลมกลืนที่ยั่งยืน",
-    "lead": "เกณฑ์ทางสถาปัตยกรรมที่ออกแบบไว้เพื่อรักษาเส้นขอบฟ้าให้โปร่งโล่ง และให้บ้านทุกหลังสนทนากับหุบเขาอย่างสงบงาม",
-    "metrics": [
-     {
-      "label": "กำหนดเริ่มก่อสร้าง",
-      "value": "3 ปี",
-      "summary": "เริ่มก่อสร้างหลังโอนกรรมสิทธิ์",
-      "note": "เจ้าของที่ดินเริ่มสร้างบ้านภายใน 3 ปีหลังโอนกรรมสิทธิ์"
-     },
-     {
-      "label": "ความสูงสูงสุด",
-      "value": "12 เมตร",
-      "summary": "รักษาแนวหลังคาให้อยู่ใต้เรือนยอดไม้",
-      "note": "วัดจากระดับพื้นถนนหน้าที่ดินถึงยอดหลังคาบ้าน"
-     },
-     {
-      "label": "สัดส่วนพื้นที่ก่อสร้าง",
-      "value": "50 : 50",
-      "summary": "สมดุลระหว่างตัวบ้านและพื้นที่สีเขียว",
-      "note": "อัตราส่วนพื้นที่ก่อสร้างบ้านต่อพื้นที่โล่ง"
-     },
-     {
-      "label": "ระยะร่นจากชายคา",
-      "value": "4 เมตร",
-      "summary": "ระยะหายใจที่โปร่งสบายรอบทุกด้าน",
-      "note": "เว้นระยะโดยรอบพื้นที่ โดยวัดจากชายคาบ้าน"
-     }
-    ],
-    "review": {
-     "eyebrow": "การพิจารณาแบบสถาปัตยกรรม",
-     "title": "ดูแลภาพรวมของหุบเขาร่วมกัน",
-     "lead": "เจ้าของที่ดินแต่งตั้งสถาปนิกออกแบบบ้านของตนเอง และส่งแบบให้พิจารณาอย่างเรียบง่ายเพื่อให้บ้านทุกหลังกลมกลืนในบุคลิก American Contemporary ของหุบเขา",
-     "items": [
-      {
-       "title": "พิจารณาแบบก่อนก่อสร้าง",
-       "text": "นำเสนอแบบสถาปัตยกรรมให้เดอะ เครสตัน ฮิลล์ พิจารณาร่วมกันก่อนเริ่มดำเนินการก่อสร้าง"
-      },
-      {
-       "title": "พิจารณาภายใน 15 วัน",
-       "text": "โครงการใช้เวลาพิจารณาแบบไม่เกิน 15 วัน"
-      },
-      {
-       "title": "ทีมออกแบบที่คุณเลือกเอง",
-       "text": "เจ้าของที่ดินแต่งตั้งสถาปนิก วิศวกร และผู้รับเหมาก่อสร้างของตนเอง ภายใต้ภาษาสถาปัตยกรรม American Contemporary เดียวกัน"
-      },
-      {
-       "title": "ความเรียบร้อยระหว่างก่อสร้าง",
-       "text": "การก่อสร้างปฏิบัติตามระเบียบของโครงการ เพื่อรักษาความสงบและถนนร่มรื่นของหุบเขาไว้เสมอ"
-      },
-      {
-       "title": "American Contemporary",
-       "text": "ภายใต้ภาษาการออกแบบร่วมนี้ บ้านทุกหลังยังเป็นของคุณอย่างแท้จริง ด้วยวัสดุธรรมชาติและโทนสีที่กลมกลืนกับเขาใหญ่"
-      }
-     ]
-    },
-    "footnote": "เกณฑ์ตัวเลขทั้งหมด วิธีวัดระยะ และขั้นตอนการพิจารณาแบบ ให้ถือตามระเบียบข้อบังคับในการสร้างบ้านและระเบียบการก่อสร้างฉบับทางการที่มอบให้ในการปรึกษาส่วนตัว"
+   "infrastructure": {
+     "title": "สุนทรียภาพแห่งการอยู่อาศัย ด้วยระบบโครงสร้างพื้นฐานใต้ดินเต็มรูปแบบ",
+     "lead": "ความหรูหราที่แท้จริง มักวัดกันที่สิ่งที่ \"มองไม่เห็น\" ที่ The Creston Hill เราเชื่อว่างานศิลปะชิ้นเอกของธรรมชาติไม่ควรถูกบดบัง เราจึงซ่อนทุกระบบโครงสร้างพื้นฐานไว้ใต้ผืนดิน เพื่อให้เหลือเพียงทิวทัศน์ของขุนเขาที่บริสุทธิ์และไร้สายตาใดรบกวน เป็นผืนผ้าใบที่สมบูรณ์แบบสำหรับให้คุณวาดฝันและสร้างบ้านในอุดมคติ",
+     "featureTitle": "ทัศนียภาพที่ไร้ขีดจำกัด",
+     "featureText": "ไม่มีเสาไฟหรือสายสื่อสารบดบังสายตา ให้คุณตื่นมารับวิวพาโนรามาของเขาใหญ่ได้อย่างเต็มอิ่ม ราวกับได้ครอบครองธรรมชาติที่บริสุทธิ์ไว้เพียงผู้เดียว",
+     "invitation": "เชิญสัมผัสความเงียบสงบที่ไร้การปรุงแต่งของ The Creston Hill และเลือกผืนดินที่ใช่... เพื่อเริ่มต้นเรื่องราวบทใหม่ของคุณ",
+     "cta": "สำรวจแปลงที่ดิน"
    },
    "verify": {
     "eyebrow": "การปรึกษาเฉพาะแปลง",
@@ -3119,7 +3017,7 @@
     "body": "ขอบเขตแปลงที่ดิน ขนาดพื้นที่ และการใช้ประโยชน์ที่ได้รับอนุญาต ยืนยันผ่านเอกสารอย่างเป็นทางการของ เดอะ เครสตัน ฮิลล์",
     "items": [
      "ขอบเขตแปลง ขนาดพื้นที่จริง และลักษณะภูมิประเทศของแต่ละแปลง",
-     "แนวทางการออกแบบของเดอะ เครสตัน ฮิลล์ และการใช้ประโยชน์ที่อยู่อาศัยที่ได้รับอนุญาต",
+     "การใช้ประโยชน์ที่อยู่อาศัยที่ได้รับอนุญาต",
      "ทิศทางของแปลง ทางเข้าออก และระบบสาธารณูปโภค",
      "การปรึกษาส่วนตัวและเอกสารรายละเอียดเฉพาะแปลงนำเสนอโดยตรงผ่านทีมที่ปรึกษาของเรา"
     ],

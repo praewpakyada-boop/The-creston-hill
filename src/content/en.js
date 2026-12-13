@@ -1239,7 +1239,7 @@ const en = {
     "facts": {
       "eyebrow": "UNIFIED ARCHITECTURAL LANGUAGE",
       "title": "A Valley Held in One Language.",
-      "text": "Before a single line is drawn, walk the terrain with our estate team to understand parcel orientation, natural light and the shared architectural guidelines.",
+      "text": "Walk the terrain with our estate team to understand the orientation, natural light and views of each plot.",
       "items": [
         {
           "label": "Estate Land",
@@ -1254,64 +1254,13 @@ const en = {
       "countNote": "Exact parcel boundaries, land area measurements and permitted residential uses are confirmed directly through official estate documentation.",
       "cta": "EXPLORE MASTERPLAN"
     },
-    "guidelines": {
-      "eyebrow": "LAND & BUILDING GUIDELINES",
-      "title": "Thoughtful Guidelines, Architectural Harmony.",
-      "lead": "Measured architectural principles designed to keep every horizon open and every home in quiet conversation with the valley.",
-      "metrics": [
-        {
-          "label": "TIMEFRAME",
-          "value": "3 YEARS",
-          "summary": "Commencing construction after title transfer.",
-          "note": "Owners begin building within three years of title transfer."
-        },
-        {
-          "label": "MAXIMUM HEIGHT",
-          "value": "12 METRES",
-          "summary": "Keeping every home below the valley canopy.",
-          "note": "Measured from the road level in front of the plot to the top of the roof."
-        },
-        {
-          "label": "SITE COVERAGE",
-          "value": "50 : 50",
-          "summary": "Balanced footprint and open green space.",
-          "note": "Ratio of built area to open space on the plot."
-        },
-        {
-          "label": "EAVE SETBACK",
-          "value": "4 METRES",
-          "summary": "Generous breathing room on every side.",
-          "note": "Clearance on all sides, measured from the roof eaves."
-        }
-      ],
-      "review": {
-        "eyebrow": "DESIGN REVIEW",
-        "title": "Stewardship of a Shared Valley.",
-        "lead": "Every residence is commissioned independently with your chosen architect, and reviewed quietly so each home enriches the valley’s American Contemporary character.",
-        "items": [
-          {
-            "title": "Review Before Building",
-            "text": "Architectural drawings are shared with The Creston Hill for design review prior to commencing construction."
-          },
-          {
-            "title": "Fifteen Days to Review",
-            "text": "Design review is completed within 15 days."
-          },
-          {
-            "title": "Your Chosen Team",
-            "text": "Landowners appoint their own architect, engineer and builder, working within the estate’s unified American Contemporary language."
-          },
-          {
-            "title": "Care During Construction",
-            "text": "All building works follow the estate’s construction guidelines so the valley’s calm and lanes remain undisturbed."
-          },
-          {
-            "title": "American Contemporary",
-            "text": "Within this shared language, your home is entirely your own—crafted in honest materials and quiet tones that belong naturally to Khao Yai."
-          }
-        ]
-      },
-      "footnote": "All numerical parameters, measurement baselines and review conditions follow the official estate house rules and construction regulations shared during private consultation."
+    "infrastructure": {
+      "title": "Seamless Living, Engineered Beneath the Surface",
+      "lead": "True luxury is often defined by what you don’t see. At The Creston Hill, we believe that nature’s masterpiece should never be interrupted. By concealing our entire infrastructure beneath the earth, we leave only pure, unobstructed mountain views and timeless tranquility for you to build your legacy upon.",
+      "featureTitle": "Uninterrupted Skyline",
+      "featureText": "Zero overhead cables. Wake up to a panoramic view of Khao Yai that remains untouched, just as nature intended.",
+      "invitation": "Come experience the untouched serenity of The Creston Hill. Select the canvas for your future home.",
+      "cta": "Explore the land"
     },
     "verify": {
       "eyebrow": "PARCEL CONSULTATION",
@@ -1319,7 +1268,7 @@ const en = {
       "body": "Exact parcel boundaries, land area measurements and permitted residential uses are confirmed exclusively through official estate documentation.",
       "items": [
         "Individual parcel boundaries, land area measurements, and topography.",
-        "Approved Estate Design Guidelines and permitted residential uses.",
+        "Permitted residential uses.",
         "Site orientation, access and utility provisions.",
         "Private consultation and full estate documentation shared directly through our advisory team."
       ],
