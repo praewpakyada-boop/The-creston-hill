@@ -8,7 +8,6 @@ import ChapterRail from "@/components/ChapterRail";
 import { ImageReveal, Reveal } from "@/components/motion";
 import ParallaxFrame from "@/components/ParallaxFrame";
 import {
-  EditorialDividerHeader,
   FullBleedPhotoHero,
 } from "@/components/restored/RestoredPrimitives";
 import { EditableMediaElement } from "@/components/media/EditableMedia";
@@ -114,29 +113,7 @@ export default function Legacy() {
         },
       ];
 
-  const estateResponsibilities = isThai
-    ? [
-        "เป็นเจ้าของและถือครองที่ดินของโครงการ",
-        "กำหนดและดูแลผังแม่บทและข้อกำหนดการออกแบบ",
-        "ดูแลภูมิทัศน์และสาธารณูปโภคส่วนกลาง",
-      ]
-    : [
-        "Develops and holds the masterplanned valley estate",
-        "Stewards the masterplan and Estate Design Guidelines",
-        "Maintains estate landscaping and shared infrastructure",
-      ];
-
-  const ownerResponsibilities = isThai
-    ? [
-        "เลือกแปลงที่ดินของคุณ",
-        "แต่งตั้งสถาปนิก วิศวกร และผู้รับเหมาของคุณเอง",
-        "ออกแบบบ้านในแบบที่คุณต้องการ ตามข้อกำหนดการออกแบบ",
-      ]
-    : [
-        "Select your private land parcel",
-        "Appoint your own architect, engineer and contractor",
-        "Design your home to your family’s rhythm within the guidelines",
-      ];
+  const architectureLabel = isThai ? "วิสัยทัศน์ทางสถาปัตยกรรม" : "Architectural Vision";
 
   const railChapters = isThai
     ? [
@@ -144,7 +121,7 @@ export default function Legacy() {
         { id: "pillar-1", label: "ผืนดิน" },
         { id: "pillar-2", label: "ข้อกำหนด" },
         { id: "pillar-3", label: "American Contemporary" },
-        { id: "our-role", label: "การดูแลและการออกแบบ" },
+        { id: "our-role", label: architectureLabel },
         { id: "architectural-language", label: "ภาษาสถาปัตยกรรม" },
       ]
     : [
@@ -152,7 +129,7 @@ export default function Legacy() {
         { id: "pillar-1", label: "The Land" },
         { id: "pillar-2", label: "Guidelines" },
         { id: "pillar-3", label: "American Contemporary" },
-        { id: "our-role", label: "Estate Care & Design" },
+        { id: "our-role", label: architectureLabel },
         { id: "architectural-language", label: "Architecture" },
       ];
 
@@ -177,7 +154,7 @@ export default function Legacy() {
         compactHeadline
         italicSecondLine
         bottomScrollCue={{
-          label: isThai ? "การดูแลและการออกแบบ" : "ESTATE CARE & DESIGN",
+          label: architectureLabel,
           href: "#our-role",
           testid: "legacy-hero-role-cta",
         }}
@@ -337,122 +314,40 @@ export default function Legacy() {
         ))}
       </div>
 
-      {/* Sculpted Project vs. Landowner Responsibility Charter — Positioned Directly After Pillar III */}
       <section
         id="our-role"
-        className="relative flex min-h-[85svh] scroll-mt-24 snap-start flex-col justify-center overflow-hidden border-t border-[#D8D0C5] bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28"
+        aria-labelledby="legacy-architecture-vision"
+        className="scroll-mt-24 border-t border-[#D8D0C5] bg-[#F3ECE2] py-20 md:py-28"
         data-testid="legacy-our-role"
       >
-        {/* Philosophy Signature Motif: Classical Arch & Golden-Ratio Proportion Curves */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1440 720"
-          fill="none"
-          preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.42]"
-        >
-          <path d="M 380 720 L 380 340 A 340 340 0 0 1 1060 340 L 1060 720" stroke="#C4AD8A" strokeWidth="0.85" />
-          <path d="M 460 720 L 460 340 A 260 260 0 0 1 980 340 L 980 720" stroke="#D8D0C5" strokeWidth="0.75" strokeDasharray="4 7" />
-          <line x1="720" y1="0" x2="720" y2="720" stroke="#D8D0C5" strokeWidth="0.65" />
-          <circle cx="720" cy="340" r="140" stroke="#D8D0C5" strokeWidth="0.65" />
-        </svg>
-
-        <div className="container-x relative">
-          <EditorialDividerHeader label={isThai ? "การดูแลและการออกแบบ" : "ESTATE CARE & DESIGN"} />
-
-          <Reveal className="mt-8 text-left">
+        <Reveal className="container-x">
+          <div className="mx-auto max-w-4xl text-left">
             <h2
-              className={`font-display font-light text-[#4A3B34] ${
-                isThai
-                  ? "text-[clamp(28px,3.2vw,40px)] leading-[1.35] tracking-normal"
-                  : "text-[clamp(32px,3.5vw,46px)] leading-[1.14]"
-              }`}
+              id="legacy-architecture-vision"
+              className={`font-display font-light ${isThai
+                ? "text-[clamp(28px,4vw,48px)] leading-[1.4]"
+                : "text-[clamp(38px,5vw,68px)] leading-[1.08]"}`}
             >
               {isThai
-                ? "การดูแลโครงการและอิสระในการออกแบบบ้าน"
-                : "Estate Stewardship and the Freedom to Design"}
+                ? "สุนทรียภาพแห่งสถาปัตยกรรม American Contemporary ที่ถูกรังสรรค์อย่างเป็นหนึ่งเดียว"
+                : "Timeless American Contemporary, Curated in Harmony."}
             </h2>
-          </Reveal>
-
-          <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-2 lg:gap-9">
-            {/* Left: The Creston Hill — Double-Framed Sculpted Charter Card */}
-            <Reveal className="group border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#C4AD8A]">
-              <div className="flex h-full flex-col border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 text-left sm:p-9">
-                <div className="flex items-center justify-between gap-4">
-                  <span className="font-display text-[36px] font-light leading-none text-[#C4AD8A] transition-colors duration-400 group-hover:text-[#4A3B34]">
-                    I
-                  </span>
-                  <span
-                    className={`font-editorial-sans text-[#625D58] ${
-                      isThai ? "text-[12px] tracking-normal" : "text-[10px] uppercase tracking-[0.22em]"
-                    }`}
-                  >
-                    {isThai ? "ความรับผิดชอบของโครงการ" : "ESTATE STEWARDSHIP"}
-                  </span>
-                </div>
-                <span
-                  aria-hidden="true"
-                  className="mt-4 block h-px w-10 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-16"
-                />
-                <h3
-                  className={`mt-5 font-display font-light text-[#4A3B34] ${
-                    isThai ? "text-[26px] leading-[1.35] tracking-normal" : "text-[30px] leading-[1.2]"
-                  }`}
-                >
-                  {isThai ? "เดอะ เครสตัน ฮิลล์" : "The Creston Hill"}
-                </h3>
-                <ul className="mt-6 divide-y divide-[#D8D0C5]/80 border-y border-[#D8D0C5]/80">
-                  {estateResponsibilities.map((item) => (
-                    <li key={item} className="flex items-start gap-3 py-4 font-editorial-sans text-[14.5px] leading-[1.7] text-[#4A3B34]/90">
-                      <span aria-hidden="true" className="mt-2.5 block h-px w-3 shrink-0 bg-[#C4AD8A]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-
-            {/* Right: You & Your Team — Double-Framed Sculpted Charter Card */}
-            <Reveal delay={0.08} className="group border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#C4AD8A]">
-              <div className="flex h-full flex-col border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 text-left sm:p-9">
-                <div className="flex items-center justify-between gap-4">
-                  <span className="font-display text-[36px] font-light leading-none text-[#C4AD8A] transition-colors duration-400 group-hover:text-[#4A3B34]">
-                    II
-                  </span>
-                  <span
-                    className={`font-editorial-sans text-[#625D58] ${
-                      isThai ? "text-[12px] tracking-normal" : "text-[10px] uppercase tracking-[0.22em]"
-                    }`}
-                  >
-                    {isThai ? "อิสระของเจ้าของบ้าน" : "LANDOWNER FREEDOM"}
-                  </span>
-                </div>
-                <span
-                  aria-hidden="true"
-                  className="mt-4 block h-px w-10 bg-[#C4AD8A] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-16"
-                />
-                <h3
-                  className={`mt-5 font-display font-light text-[#4A3B34] ${
-                    isThai ? "text-[26px] leading-[1.35] tracking-normal" : "text-[30px] leading-[1.2]"
-                  }`}
-                >
-                  {isThai ? "คุณและทีมของคุณ" : "You & Your Team"}
-                </h3>
-                <ul className="mt-6 divide-y divide-[#D8D0C5]/80 border-y border-[#D8D0C5]/80">
-                  {ownerResponsibilities.map((item) => (
-                    <li key={item} className="flex items-start gap-3 py-4 font-editorial-sans text-[14.5px] leading-[1.7] text-[#4A3B34]/90">
-                      <span aria-hidden="true" className="mt-2.5 block h-px w-3 shrink-0 bg-[#C4AD8A]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+            <p className="mt-7 max-w-[65ch] font-editorial-sans text-base leading-[1.85] text-[#625D58] sm:text-lg">
+              {isThai
+                ? "ความสง่างามที่ยั่งยืน เกิดจากวิสัยทัศน์แห่งความงามที่เป็นหนึ่งเดียวกัน ที่ The Creston Hill เราถ่ายทอดจิตวิญญาณแห่งการอยู่อาศัยท่ามกลางขุนเขาผ่านภาษาทางสถาปัตยกรรมสไตล์ American Contemporary การกำหนดแนวทางการออกแบบให้เป็นมาตรฐานเดียวกันทั้งโครงการ ไม่เพียงช่วยรักษาบรรยากาศที่อบอุ่นและกลมกลืนกับธรรมชาติ แต่ยังเป็นการปกป้องคุณค่าและมูลค่าของอาณาจักรแห่งนี้ให้คงความงดงามเหนือกาลเวลา"
+                : "True prestige comes from a shared vision of beauty. At The Creston Hill, we preserve the soul of the landscape through a unified architectural language—American Contemporary. By curating every residence under a cohesive design standard, we protect the timeless charm, visual harmony, and enduring value of our community for generations to come."}
+            </p>
+            <p className={`mt-9 max-w-[60ch] border-l border-[#C4AD8A] pl-5 font-display ${isThai
+              ? "text-lg leading-[1.65]"
+              : "text-[clamp(25px,3vw,36px)] italic leading-[1.25]"}`}>
+              {isThai
+                ? "เพราะวิสัยทัศน์ทางสถาปัตยกรรมที่เป็นหนึ่งเดียว คือหลักประกันว่าทิวทัศน์ที่คุณมองเห็น และมรดกที่คุณครอบครอง จะงดงามทรงคุณค่าตลอดไป"
+                : "A unified architectural vision ensures that your view—and your investment—remains a masterpiece forever."}
+            </p>
           </div>
-        </div>
+        </Reveal>
       </section>
 
-      {/* Moved Misty Forest Ridgeline Cinema Interlude — Positioned Between Our Role and Architectural Language */}
       <section
         className="relative w-full overflow-hidden border-y border-[#D8D0C5] bg-[#2E2520]"
         data-cursor-theme="dark"
