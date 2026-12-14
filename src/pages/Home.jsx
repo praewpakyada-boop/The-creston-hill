@@ -284,7 +284,7 @@ export default function Home({ preview = false }) {
               </div>
             </Reveal>
 
-            {/* Right Double-Framed Sculpted Estate Directory — Interactive Hover-Preview Index */}
+            {/* Editorial Estate Directory — Interactive Hover-Preview Index */}
             <Reveal delay={0.08} className="relative lg:col-span-5 lg:col-start-8">
               <div className="border-y border-[#D8D0C5] bg-[#F7F2EA]">
                 <div className="px-2 py-7 sm:px-6 sm:py-9">
@@ -380,7 +380,7 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-      {/* Double-Framed Sculpted Warm Ivory Brand Introduction Panel */}
+      {/* Open Editorial Brand Introduction */}
       <section className="container-x snap-start py-20 md:py-28" data-testid="home-intro-pillars">
         <Reveal
           delay={0.1}
@@ -572,10 +572,7 @@ export default function Home({ preview = false }) {
                   : idx === 1
                     ? "md:mt-16 lg:mt-24"
                     : "md:mt-8 lg:mt-12";
-              const draftingBorders =
-                idx === 1
-                  ? "border-t border-[#D8D0C5]"
-                  : "border-t border-[#D8D0C5]";
+              const draftingBorders = "border-t border-[#D8D0C5]";
 
               return (
                 <motion.div
@@ -601,7 +598,7 @@ export default function Home({ preview = false }) {
                         </h3>
                       </div>
 
-                      {/* Crisp Hairline Framed Portrait Photograph */}
+                      {/* Unframed Portrait Photograph */}
                       <div className="bg-[#F7F2EA]">
                         <div className="overflow-hidden bg-[#EFE7DC]">
                           <ImageReveal delay={idx * 0.1} className="aspect-[3/4] w-full">
