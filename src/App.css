@@ -1,1 +1,36 @@
-/* The Creston Hill — global app styles live in index.css */
+/* The Creston Hill — R08 high-density architectural presentation.
+ * Optical depth, not reconstructed geometry. Keep maps and controls undistorted.
+ * Photographs retain their original content, colour grade and aspect ratio.
+ */
+#main {
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+}
+#main :where(h1,h2,h3,h4,blockquote) {
+  font-kerning: normal;
+  font-optical-sizing: auto;
+}
+#main :where(img, video) {
+  image-rendering: auto;
+}
+/* Depth on editorial photographs only, not the interactive masterplan or hero. */
+#main :where([data-testid="home-materiality"], [data-testid="home-photograph"], [data-testid="home-architectural-references"]) [data-motion-reveal="image"] {
+  box-shadow: 0 1px 1px rgba(74,59,52,.12), 0 12px 30px -18px rgba(74,59,52,.30);
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #main [data-testid="home-materiality"] figure {
+    perspective: 1600px;
+  }
+  #main [data-testid="home-materiality"] figure [data-motion-reveal="image"] {
+    transition: box-shadow 500ms var(--ease-editorial);
+  }
+  #main [data-testid="home-materiality"] figure:hover [data-motion-reveal="image"] {
+    box-shadow: 0 1px 1px rgba(74,59,52,.12), 0 24px 45px -18px rgba(74,59,52,.35);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main [data-testid="home-materiality"] figure [data-motion-reveal="image"] {
+    transition: none;
+  }
+}
