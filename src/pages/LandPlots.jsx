@@ -18,8 +18,8 @@ import {
 import { IMG, RESIDENCES, ZONES } from "@/data/estate";
 import { PUBLICATION_GATES } from "@/data/publication";
 
-const MASTERPLAN_HERO_VIDEO = "/media/masterplan-hero-lakeside.mp4?v=4";
-const MASTERPLAN_HERO_POSTER = "/assets/masterplan-lakeside-poster.jpg?v=4";
+const MASTERPLAN_HERO_VIDEO = "/media/masterplan-hero-owner-selected.mp4";
+const MASTERPLAN_HERO_POSTER = "/assets/masterplan-hero-owner-selected-poster.jpg";
 
 const LAND_STRIP_PHOTOS = [
   "/assets/estate-valley-sunset.jpg",
