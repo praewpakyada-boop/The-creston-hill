@@ -30,3 +30,15 @@ test('builds imgix auto-format WebP URLs and responsive srcSet', () => {
   const url = buildCdnImageUrl('/assets/estate-lake.webp', 1200, 'imgix', 'https://creston.imgix.net');
   assert.equal(url, 'https://creston.imgix.net/assets/estate-lake.webp?auto=format,compress&q=82&w=1200&fit=max');
 });
+
+test('offers 8K candidates when the source supports 8K, without exceeding native width', () => {
+  const env = { provider: 'cloudinary', base: 'https://res.cloudinary.com/creston' };
+  const source = '/assets/estate-master.webp';
+  const full = resolveOptimizedImage(source, { w: 7680, h: 4320 }, env);
+  assert.ok(full.srcSet?.includes('3840w'));
+  assert.ok(full.srcSet?.includes('7680w'));
+  const smaller = resolveOptimizedImage(source, { w: 2560, h: 1440 }, env);
+  assert.ok(smaller.srcSet?.includes('2560w'));
+  assert.ok(!smaller.srcSet?.includes('3840w'));
+  assert.ok(!smaller.srcSet?.includes('7680w'));
+});
