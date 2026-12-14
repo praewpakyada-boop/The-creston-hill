@@ -5,7 +5,7 @@ export interface OptimizedImageSource {
   srcSet?: string;
 }
 
-const RESPONSIVE_WIDTHS = [480, 760, 1200, 1600];
+const RESPONSIVE_WIDTHS = [480, 760, 1200, 1600, 1920, 2560, 3840, 5120, 7680];
 
 function cleanBase(base: string): string {
   return base.replace(/\/+$/, '');
