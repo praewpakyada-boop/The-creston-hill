@@ -1,18 +1,15 @@
-import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import PageHero from "@/components/PageHero";
 import AerialExplorer, { DESTINATIONS } from "@/components/AerialExplorer";
-import MasterplanExplorer from "@/components/MasterplanExplorer";
-import Lightbox from "@/components/Lightbox";
+import ParcelPlan from "@/components/ParcelPlan";
+import MasterplanVideoHero from "@/components/MasterplanVideoHero";
 import { Reveal } from "@/components/motion";
 import { IMG } from "@/data/estate";
 
 export default function Masterplan() {
   const { t, to } = useLanguage();
   const m = t.masterplan;
-  const [full, setFull] = useState(null);
   const [params, setParams] = useSearchParams();
   const view = DESTINATIONS.some((d) => d.key === params.get("view")) ? params.get("view") : "overview";
   usePageMeta(m.metaTitle, m.metaDesc, { image: IMG.estateAerial });
@@ -22,7 +19,7 @@ export default function Masterplan() {
 
   return (
     <div data-testid="masterplan-page">
-      <PageHero eyebrow={m.hero.eyebrow} lines={m.hero.lines} lead={m.hero.lead} testid="masterplan-hero" />
+      <MasterplanVideoHero eyebrow={m.hero.eyebrow} lines={m.hero.lines} lead={m.hero.lead} />
 
       <section className="container-x pb-24 md:pb-32" data-testid="masterplan-destination">
         <Reveal className="mb-10 max-w-2xl">
@@ -35,18 +32,9 @@ export default function Masterplan() {
         </p>
       </section>
 
-      <section className="border-t border-walnut/12 py-24 md:py-32" id="zones" data-testid="masterplan-zones">
-        <div className="container-x">
-          <Reveal className="mb-12 max-w-2xl">
-            <p className="eyebrow">{m.explorer.eyebrow}</p>
-            <h2 className="display-md mt-5">{m.explorer.heading}</h2>
-            <p className="lead mt-5">{m.explorer.lead}</p>
-          </Reveal>
-          <Reveal>
-            <MasterplanExplorer onOpenFull={() => setFull({ src: IMG.masterplan, caption: m.explorer.caption })} />
-          </Reveal>
-        </div>
-      </section>
+      <div id="zones" data-testid="masterplan-zones">
+        <ParcelPlan />
+      </div>
 
       <section className="bg-ivory py-24 md:py-32" data-testid="masterplan-archive">
         <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -63,7 +51,6 @@ export default function Masterplan() {
         </div>
       </section>
 
-      <Lightbox image={full} onClose={() => setFull(null)} />
     </div>
   );
 }

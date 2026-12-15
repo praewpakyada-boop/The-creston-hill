@@ -1,0 +1,49 @@
+.section {
+  border-top: 1px solid #d8d0c5;
+  background: #f7f2ea;
+  padding: clamp(48px, 7vw, 104px) 0;
+  color: #4a3b34;
+  scroll-margin-top: 85px;
+}
+.layout { display: grid; grid-template-columns: minmax(240px, 0.8fr) minmax(0, 2.5fr); gap: clamp(20px, 3vw, 48px); align-items: stretch; }
+.sidebar { display: flex; flex-direction: column; align-items: stretch; padding: clamp(20px, 2.2vw, 34px); background: #efe9e0; border: 1px solid #e0d7cb; }
+.eyebrow, .keyTitle, .mapTag { font-family: var(--font-editorial-sans, Arial, sans-serif); font-size: 10px; line-height: 1.5; letter-spacing: .18em; text-transform: uppercase; color: #756b63; }
+.eyebrow { margin: 0 0 18px; }
+.title { margin: 0; font-family: var(--font-display, Georgia, serif); font-size: clamp(27px, 2.8vw, 42px); font-weight: 400; line-height: 1.15; }
+.lead { margin: 14px 0 24px; font-family: var(--font-display, Georgia, serif); font-size: 15px; line-height: 1.65; color: #756b63; }
+.key { border-top: 1px solid #d8cec2; padding-top: 16px; display: grid; gap: 3px; }
+.keyTitle { margin: 0 0 8px; }
+.zoneButton { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 34px; padding: 5px 8px; border: 1px solid transparent; text-align: left; background: transparent; color: #4a3b34; font-size: 12px; letter-spacing: .1em; cursor: pointer; }
+.zoneButton:hover, .zoneButton[aria-pressed="true"] { background: #f7f2ea; border-color: #d8cec2; }
+.swatch, .allSwatch { display: inline-block; flex: 0 0 30px; height: 10px; border: 1px solid rgba(74,59,52,.12); }
+.allSwatch { background: linear-gradient(90deg,#f0ed86 0 20%,#91d6e8 20% 40%,#e9a9c9 40% 60%,#b8d8a9 60% 80%,#c78be5 80%); }
+.plotList, .selection { margin-top: 18px; border-top: 1px solid #d8cec2; padding-top: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button, .controls button { border: 1px solid #cfc2b4; color: #4a3b34; background: #f7f2ea; cursor: pointer; }
+.chips button { min-height: 34px; padding: 4px 9px; font-size: 12px; }
+.chips button[aria-pressed="true"], .chips button:hover { background: #4a3b34; color: #f7f2ea; }
+.selection strong { display: block; font-family: var(--font-display, Georgia, serif); font-weight: 400; font-size: 28px; }
+.selection a { display: inline-block; margin-top: 8px; color: #4a3b34; text-decoration: underline; text-underline-offset: 4px; font-size: 13px; }
+.note, .help { color: #756b63; font-size: 12px; line-height: 1.6; }
+.note { margin: auto 0 0; padding-top: 24px; }
+.mapColumn { min-width: 0; }
+.stage { position: relative; overflow: hidden; background: #fafafa; border: 1px solid #d9d0c5; }
+.map { display: block; width: 100%; height: clamp(440px, 52vw, 760px); touch-action: none; cursor: grab; }
+.map:active { cursor: grabbing; }
+.mapTag { position: absolute; z-index: 1; top: 16px; left: 16px; padding: 7px 10px; background: rgba(247,242,234,.94); border: 1px solid #d8d0c5; pointer-events: none; font-size: 9px; }
+.hit { fill: transparent; cursor: pointer; }
+.hit:hover { fill: rgba(74,59,52,.16); stroke: #4a3b34; stroke-width: 1.5; }
+.marker { fill: rgba(255,255,255,.2); stroke: #4a3b34; stroke-width: 3; pointer-events: none; }
+.controls { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 4px; }
+.controls button { min-width: 36px; min-height: 36px; font-size: 19px; }
+.controls .reset { padding: 0 11px; font-size: 11px; }
+.zoneButton:focus-visible, .chips button:focus-visible, .controls button:focus-visible, .selection a:focus-visible { outline: 2px solid #4a3b34; outline-offset: 2px; }
+.help { margin: 9px 0 0; }
+@media (max-width: 850px) {
+  .layout { grid-template-columns: 1fr; gap: 14px; }
+  .mapColumn { grid-row: 1; }
+  .map { height: clamp(360px, 105vw, 620px); }
+  .key { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .keyTitle { grid-column: 1 / -1; }
+  .sidebar { padding: 20px; }
+}
