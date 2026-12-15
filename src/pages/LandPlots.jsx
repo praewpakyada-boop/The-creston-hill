@@ -5,6 +5,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import Img from "@/components/Img";
+import ParcelPlan from "@/components/ParcelPlan";
 import Lightbox from "@/components/Lightbox";
 import ChapterRail from "@/components/ChapterRail";
 import { Reveal } from "@/components/motion";
@@ -189,12 +190,14 @@ export default function LandPlots() {
     ? [
         { id: "masterplan-top", label: "ผังแม่บท" },
         { id: "land-collection", label: "แปลงที่ดิน" },
+        { id: "parcel-plan", label: "ผังแปลงที่ดิน" },
         { id: "land-facts", label: "ข้อมูลโครงการ" },
         { id: "underground-infrastructure", label: "ระบบใต้ดิน" },
       ]
     : [
         { id: "masterplan-top", label: "Masterplan" },
         { id: "land-collection", label: "Land Collection" },
+        { id: "parcel-plan", label: "Parcel Plan" },
         { id: "land-facts", label: "Estate Overview" },
         { id: "underground-infrastructure", label: "Underground Infrastructure" },
       ];
@@ -365,6 +368,8 @@ export default function LandPlots() {
           </div>
         </div>
       </section>
+
+      {PUBLICATION_GATES.cadastralGeometryApproved && <ParcelPlan />}
 
       {/* Aerial Spatial Overview */}
       {(!aerialOverview.empty || visualEditMode) && (
