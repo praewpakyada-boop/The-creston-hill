@@ -1,0 +1,21 @@
+{
+  "characterId": "TCH_EGRET_01",
+  "version": "4.3.1-living-egret",
+  "glbReady": true,
+  "url": "/assets/3d/TCH_EGRET_01_4INF.glb",
+  "sha256": "476f81df164e87564ce6f0eac42e447e1b47774938cec9b41fae09d6847b7d35",
+  "bytes": 2671724,
+  "maxInfluences": 4,
+  "clips": [
+    { "name": "Idle", "durationSeconds": 4.233 },
+    { "name": "Takeoff", "durationSeconds": 2.1 },
+    { "name": "Flight", "durationSeconds": 1.5 },
+    { "name": "Glide", "durationSeconds": 6.667 },
+    { "name": "Landing", "durationSeconds": 3.0 }
+  ],
+  "compression": "EXT_meshopt_compression",
+  "archivedAssets": {
+    "eightInfluenceCandidate": "/assets/3d/TCH_EGRET_01_PHOTO.glb",
+    "stylizedFallbackArchive": "/assets/3d/archive/TCH_EGRET_01_STYLIZED.glb"
+  }
+}
