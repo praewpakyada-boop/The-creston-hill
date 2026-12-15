@@ -27,26 +27,7 @@ test('no unverified 3D experience is active while gate is closed', () => {
   }
 });
 
-// Known gap, tracked by owner decision D10 (image-dimension work deferred to a separate PR,
-// because adding it changes the built bundle). The list must shrink, never grow.
-const KNOWN_SIZE_GAPS = new Set([
-  '/assets/creston-i-lakeside-master.jpg',
-  '/assets/creston-i-dusk.jpg',
-  '/assets/creston-iv-lakeside-master.jpg',
-  '/assets/creston-iv-pool-terrace-master.jpg',
-  '/assets/creston-iv-turret.webp',
-  '/assets/creston-iv-garden.webp',
-  '/assets/creston-iv-pergola.webp',
-  '/assets/creston-iv-foyer-real.webp',
-  '/assets/creston-iv-staircase.webp',
-  '/assets/creston-iv-living-hall.webp',
-  '/assets/creston-iv-living-salon.webp',
-  '/assets/creston-iv-dining.webp',
-  '/assets/creston-iv-kitchen.webp',
-]);
-
 test('all estate images and residence assets exist in public/ and assetSizes.json with no floor plans', () => {
-  for (const gap of KNOWN_SIZE_GAPS) assert.ok(!(gap in SIZES), `${gap} now has dimensions: remove it from KNOWN_SIZE_GAPS`);
   const pathsToCheck = [
     ...Object.values(IMG),
     ...RESIDENCES.flatMap((r) => [
@@ -58,7 +39,7 @@ test('all estate images and residence assets exist in public/ and assetSizes.jso
 
   for (const assetPath of pathsToCheck) {
     assert.ok(!/floor|plan/i.test(assetPath.replace('masterplan', '')), `Unexpected floor plan path: ${assetPath}`);
-    if (!KNOWN_SIZE_GAPS.has(assetPath)) assert.ok(assetPath in SIZES, `Missing ${assetPath} in assetSizes.json`);
+    assert.ok(assetPath in SIZES, `Missing ${assetPath} in assetSizes.json`);
     assert.ok(fs.existsSync(path.join(process.cwd(), 'public', assetPath)), `Missing file public${assetPath}`);
   }
 });
