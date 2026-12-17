@@ -114,7 +114,7 @@ export default function Home({ preview = false }) {
       {/* Section 2 — Editorial Quote Statement directly below Hero with Blended Mountain Crest Backdrop */}
       <section
         id="statement"
-        className="relative flex min-h-[75svh] snap-start items-center justify-center overflow-hidden border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2]"
+        className="relative flex min-h-[52svh] snap-start items-center justify-center overflow-hidden border-b border-[#D8D0C5] bg-[#F7F2EA] md:min-h-[64svh]"
         data-testid="home-quote-section"
       >
         {/* Sculpted Creston Hill Mountain Crest Architectural Watermark — centered behind the quote */}
@@ -133,7 +133,7 @@ export default function Home({ preview = false }) {
             <img
               src={logoMarkMask}
               alt=""
-              className="relative w-[min(1180px,92vw)] object-contain opacity-[0.065] mix-blend-multiply"
+              className="relative w-[min(1180px,92vw)] object-contain opacity-[0.035] mix-blend-multiply"
               style={{
                 WebkitMaskImage:
                   "linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.95) 64%, rgba(0,0,0,0.22) 100%)",
@@ -145,7 +145,7 @@ export default function Home({ preview = false }) {
         </div>
 
         <Reveal
-          className="relative z-10 w-full px-6 py-24 text-center md:py-32"
+          className="relative z-10 w-full px-6 py-20 text-center md:py-28"
           data-testid="home-photograph-quote"
         >
           <div className="mx-auto flex max-w-4xl flex-col items-center">
@@ -158,7 +158,7 @@ export default function Home({ preview = false }) {
               className="mb-10 block bg-[#C4AD8A] editorial-diamond"
             />
             <blockquote
-              className={`text-balance font-display text-[clamp(26px,3.4vw,44px)] font-light text-[#3A2E28] ${
+              className={`text-balance font-display text-[clamp(29px,3.6vw,50px)] font-light text-[#3A2E28] ${
                 isThai ? "not-italic leading-[1.52] tracking-normal" : "italic leading-[1.24]"
               }`}
             >
@@ -200,7 +200,7 @@ export default function Home({ preview = false }) {
       {/* 01 / THE LAND — Sculpted Valley Horizon Backdrop & Double-Framed Estate Directory */}
       <section
         id="vision"
-        className="relative scroll-mt-24 snap-start overflow-hidden border-b border-[#D8D0C5]/80 bg-gradient-to-b from-[#F7F2EA] via-[#F4EDE3] to-[#F7F2EA] py-24 md:py-36"
+        className="relative scroll-mt-24 snap-start overflow-hidden border-b border-[#D8D0C5]/80 bg-[#F7F2EA] py-20 md:py-32"
         data-testid="home-intro"
       >
         {/* Home Signature Motif: Layered Khao Yai Ridgeline & Horizon Drafting Hairlines */}
@@ -209,7 +209,7 @@ export default function Home({ preview = false }) {
           viewBox="0 0 1440 620"
           fill="none"
           preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.42]"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.18]"
         >
           <path
             d="M-60 470 Q 220 340, 480 410 T 1020 330 T 1500 390"
@@ -231,7 +231,7 @@ export default function Home({ preview = false }) {
         </svg>
 
         <div className="container-x relative">
-          <div className="grid items-center gap-14 text-left lg:grid-cols-12 lg:gap-16">
+          <div className="grid items-start gap-12 text-left lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-6">
               <div className="flex items-center gap-3">
                 <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
@@ -284,15 +284,15 @@ export default function Home({ preview = false }) {
               </div>
             </Reveal>
 
-            {/* Right Double-Framed Sculpted Estate Directory — Interactive Hover-Preview Index */}
+            {/* Editorial Estate Directory — Interactive Hover-Preview Index */}
             <Reveal delay={0.08} className="relative lg:col-span-5 lg:col-start-8">
-              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
-                <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 backdrop-blur-xs sm:p-9">
+              <div className="border-y border-[#D8D0C5] bg-[#F7F2EA]">
+                <div className="px-2 py-7 sm:px-6 sm:py-9">
                   <div className="flex items-center gap-2.5">
                     <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                     <p
                       className={`font-editorial-sans font-medium text-[#625D58] ${
-                        isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.26em]"
+                        isThai ? "text-[13px] tracking-normal" : "text-[12px] uppercase tracking-[0.13em]"
                       }`}
                     >
                       {isThai ? "เดอะ เครสตัน ฮิลล์ · สารบัญโครงการ" : "THE CRESTON HILL · INDEX"}
@@ -318,8 +318,8 @@ export default function Home({ preview = false }) {
                         <Link
                           to={to(item.path)}
                           onFocus={() => setHoveredIndexItem({ ...item, num: String(idx + 1).padStart(2, "0") })}
-                          className={`group relative flex items-center justify-between gap-4 py-3.5 font-editorial-sans font-medium text-[#4A3B34] transition-colors duration-200 hover:text-[#5D4B43] ${
-                            isThai ? "text-[14px] tracking-normal" : "text-[11px] uppercase tracking-[0.18em]"
+                          className={`group relative flex items-center justify-between gap-4 py-4 font-editorial-sans font-medium text-[#4A3B34] transition-colors duration-200 hover:text-[#5D4B43] ${
+                            isThai ? "text-[14px] tracking-normal" : "text-[12px] uppercase tracking-[0.13em]"
                           }`}
                         >
                           <span className="inline-flex items-baseline gap-3.5">
@@ -380,16 +380,16 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-      {/* Double-Framed Sculpted Warm Ivory Brand Introduction Panel */}
+      {/* Open Editorial Brand Introduction */}
       <section className="container-x snap-start py-20 md:py-28" data-testid="home-intro-pillars">
         <Reveal
           delay={0.1}
-          className="relative border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 text-left shadow-[0_32px_80px_-42px_rgba(74,59,52,0.22)]"
+          className="relative border-y border-[#D8D0C5] bg-[#F7F2EA] text-left"
         >
-          <div className="border border-[#D8D0C5]/75 bg-[#EFE7DC]/85 px-6 py-11 sm:px-11 sm:py-15">
+          <div className="px-0 py-12 sm:px-6 sm:py-16">
             <div className="grid items-start gap-8 border-b border-[#D8D0C5] pb-10 lg:grid-cols-12 lg:gap-12">
               <blockquote
-                className={`font-display text-[clamp(24px,2.5vw,34px)] font-light text-[#4A3B34] lg:col-span-6 ${
+                className={`font-display text-[clamp(28px,3vw,42px)] font-light text-[#4A3B34] lg:col-span-6 ${
                   isThai ? "not-italic leading-[1.45] tracking-normal" : "italic leading-[1.25]"
                 }`}
               >
@@ -418,7 +418,7 @@ export default function Home({ preview = false }) {
                       <span className="font-display text-[30px] font-light leading-none text-[#81736A] transition-colors duration-300 group-hover:text-[#4A3B34]">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8D0C5] bg-[#F7F2EA]/70 text-[#81736A] transition-all duration-300 group-hover:border-[#C4AD8A] group-hover:bg-[#F7F2EA] group-hover:text-[#4A3B34]">
+                      <span className="inline-flex h-9 w-9 items-center justify-center text-[#81736A] transition-all duration-300 group-hover:border-[#C4AD8A] group-hover:bg-[#F7F2EA] group-hover:text-[#4A3B34]">
                         <PillarIcon className="h-4 w-4" strokeWidth={1.35} aria-hidden="true" />
                       </span>
                     </div>
@@ -564,18 +564,15 @@ export default function Home({ preview = false }) {
           </Reveal>
 
           {/* Staggered 3-Column Interlocking Architectural Drafting Grid */}
-          <div className="mx-auto mt-16 grid max-w-[1160px] grid-cols-1 items-start gap-12 md:mt-20 md:grid-cols-3 md:gap-0">
+          <div className="mx-auto mt-12 grid max-w-[1280px] grid-cols-1 items-start gap-10 md:mt-16 md:grid-cols-3 md:gap-6 lg:gap-10">
             {MATERIAL_TRIO.map((item, idx) => {
               const stepOffset =
                 idx === 0
                   ? "md:mt-0"
                   : idx === 1
-                    ? "md:mt-48 lg:mt-56"
-                    : "md:mt-16 lg:mt-20";
-              const draftingBorders =
-                idx === 1
-                  ? "border-t border-x border-[#C4AD8A]/75"
-                  : "border-t border-l border-[#C4AD8A]/75";
+                    ? "md:mt-16 lg:mt-24"
+                    : "md:mt-8 lg:mt-12";
+              const draftingBorders = "border-t border-[#D8D0C5]";
 
               return (
                 <motion.div
@@ -586,8 +583,8 @@ export default function Home({ preview = false }) {
                   <Reveal delay={idx * 0.12}>
                     <figure className={`group text-left ${draftingBorders}`}>
                       {/* Top Architectural Index & Material Title */}
-                      <div className="px-4 pb-4 pt-3 md:px-5 md:pb-5 md:pt-4">
-                        <span className="block font-display text-[48px] font-light leading-[0.95] tracking-[-0.02em] text-[#4A3B34] md:text-[58px]">
+                      <div className="pb-5 pt-5 md:pb-6 md:pt-6">
+                        <span className="block font-display text-[24px] font-light leading-none tracking-[-0.01em] text-[#81736A] md:text-[30px]">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
                         <h3
@@ -601,8 +598,8 @@ export default function Home({ preview = false }) {
                         </h3>
                       </div>
 
-                      {/* Crisp Hairline Framed Portrait Photograph */}
-                      <div className="border-y border-[#C4AD8A]/75 bg-[#F7F2EA] p-2.5 md:p-3">
+                      {/* Unframed Portrait Photograph */}
+                      <div className="bg-[#F7F2EA]">
                         <div className="overflow-hidden bg-[#EFE7DC]">
                           <ImageReveal delay={idx * 0.1} className="aspect-[3/4] w-full">
                             <Img
@@ -617,7 +614,7 @@ export default function Home({ preview = false }) {
                       </div>
 
                       {/* Italic Editorial Caption */}
-                      <figcaption className="px-4 pb-8 pt-4 md:px-5 md:pb-12">
+                      <figcaption className="pb-5 pt-5 md:pb-8">
                         <p
                           className={`font-editorial-sans text-[13.5px] leading-[1.68] text-[#4A3B34]/85 md:text-[14px] ${
                             isThai ? "not-italic" : "italic"
@@ -638,7 +635,7 @@ export default function Home({ preview = false }) {
       {/* 04 / ARCHITECTURE — FOUR PERSPECTIVES ON HOME (CRESTON I–IV) */}
       <section
         id="architectural-references"
-        className="bg-gradient-to-b from-[#F7F2EA] via-[#F4EDE3] to-[#F7F2EA] pt-14 pb-20 md:pt-20 md:pb-24"
+        className="border-t border-[#D8D0C5] bg-[#F7F2EA] pt-20 pb-20 md:pt-28 md:pb-24"
         data-testid="home-architectural-references"
       >
         <div className="container-x">
