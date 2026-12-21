@@ -35,24 +35,28 @@ function assertKey(key: string) {
 export const MEMORY_STORE_MAX_ENTRIES = 5000;
 
 /**
- * Drops the least recently written record, preferring rate/quota counters over
- * session revocations so a flood of spoofed client keys cannot un-revoke a
- * session that was logged out.
+ * Records idle longer than this may be pruned when the store is full. It is
+ * longer than the longest quota window (one day), so an active counter is
+ * never dropped and reset early.
  */
-function evictOne(data: Map<string, unknown>): void {
-  for (const key of data.keys()) {
-    if (!key.startsWith("revoked/")) {
-      data.delete(key);
-      return;
-    }
-  }
-  const oldest = data.keys().next();
-  if (!oldest.done) data.delete(oldest.value);
-}
+export const MEMORY_STORE_IDLE_MS = 25 * 60 * 60_000;
 
-export function createMemoryStore(maxEntries = MEMORY_STORE_MAX_ENTRIES): DurableJsonStore {
-  const data = new Map<string, { json: string; etag: number }>();
+export function createMemoryStore(
+  maxEntries = MEMORY_STORE_MAX_ENTRIES,
+  now: () => number = Date.now,
+): DurableJsonStore {
+  const data = new Map<string, { json: string; etag: number; writtenAt: number }>();
   let seq = 0;
+
+  /** Drops idle records (never session revocations). Returns true if room was made. */
+  function pruneIdle(): boolean {
+    const cutoff = now() - MEMORY_STORE_IDLE_MS;
+    for (const [key, entry] of data) {
+      if (entry.writtenAt < cutoff && !key.startsWith("revoked/")) data.delete(key);
+    }
+    return data.size < maxEntries;
+  }
+
   return {
     kind: "memory",
     async read<T>(key: string) {
@@ -64,11 +68,12 @@ export function createMemoryStore(maxEntries = MEMORY_STORE_MAX_ENTRIES): Durabl
       assertKey(key);
       const hit = data.get(key);
       if (expect.etag === null ? Boolean(hit) : !hit || String(hit.etag) !== expect.etag) return false;
+      // When full, a brand-new key is refused (fail closed: callers treat it as
+      // a conflict and deny the request) rather than evicting a live record,
+      // which would reset a quota counter. Revocations are always recorded.
+      if (!hit && data.size >= maxEntries && !pruneIdle() && !key.startsWith("revoked/")) return false;
       seq += 1;
-      // Re-insert so Map order is least-recently-written first.
-      data.delete(key);
-      while (data.size >= maxEntries) evictOne(data);
-      data.set(key, { json: JSON.stringify(value), etag: seq });
+      data.set(key, { json: JSON.stringify(value), etag: seq, writtenAt: now() });
       return true;
     },
   };
