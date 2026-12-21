@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import {fileURLToPath} from 'node:url';
 import {defineConfig, loadEnv} from 'vite';
+import {deploymentSocialImage} from './scripts/social-image.ts';
 
 const ROOT_DIR = import.meta.dirname ?? path.dirname(fileURLToPath(import.meta.url));
 
@@ -22,6 +23,10 @@ export default defineConfig(({mode}) => {
     },
     plugins: [
       react(),
+      {
+        name: 'deployment-social-image',
+        transformIndexHtml: (html) => deploymentSocialImage(html, process.env.VERCEL_URL),
+      },
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve

@@ -10,6 +10,8 @@ import test, { after, afterEach, beforeEach } from "node:test";
 import { MockAgent, getGlobalDispatcher, setGlobalDispatcher } from "undici";
 import {
   createEmptyState,
+  putBinaryObject,
+  canWriteMediaBinaries,
   getStatePathname,
   getStorageMode,
   readStoreState,
@@ -324,4 +326,18 @@ test("owners can tell an empty CMS store from stored state; a public-store 400 i
   assert.equal(pub.status, 200);
   assert.equal(pub.payload.stateSource, undefined);
   agent.assertNoPendingInterceptors();
+});
+
+test("shared-store Preview cannot upload, mint tokens, finalize or write binaries", async () => {
+  process.env.VERCEL_ENV = "preview";
+  assert.equal(canWriteMediaBinaries(), false);
+  for (const endpoint of ["upload", "upload-token", "upload-complete"]) {
+    const result = await invoke({}, { query: { endpoint } });
+    assert.equal(result.status, 403, endpoint);
+    assert.match(result.payload.error, /uploads are disabled/);
+  }
+  await assert.rejects(putBinaryObject("originals/test.jpg", Buffer.from("test"), "image/jpeg"), /uploads are disabled/);
+  // No Blob request can succeed: MockAgent has no matching interceptors here.
+  process.env.VERCEL_ENV = "production";
+  assert.equal(canWriteMediaBinaries(), true);
 });

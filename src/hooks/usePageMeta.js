@@ -41,7 +41,7 @@ export default function usePageMeta(title, description, options = {}) {
     const base = stripLocale(pathname);
     const lang = pathname === "/th" || pathname.startsWith("/th/") ? "th" : "en";
     const url = `${SITE_URL}${localePath(lang, base)}`;
-    const imageUrl = image.startsWith("http") ? image : `${SITE_URL}${image}`;
+    const imageUrl = image.startsWith("http") ? image : new URL(image, window.location.origin).href;
     const isPreviewHost = typeof window !== "undefined" && (window.location.hostname.endsWith(".vercel.app") || window.location.hostname === "localhost");
 
     document.documentElement.lang = lang;
