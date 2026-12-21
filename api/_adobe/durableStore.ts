@@ -52,6 +52,11 @@ export function createMemoryStore(): DurableJsonStore {
   };
 }
 
+/** Same private store as the media CMS; see mediaBlobToken() in api/_media/lib/store.ts. */
+function blobToken(env: NodeJS.ProcessEnv = process.env): string {
+  return (env.MEDIA_BLOB_READ_WRITE_TOKEN || env.BLOB_READ_WRITE_TOKEN || "").trim();
+}
+
 export function createBlobStore(prefix = "adobe-jobs"): DurableJsonStore {
   const path = (key: string) => `${prefix}/${key}.json`;
   return {
@@ -59,7 +64,7 @@ export function createBlobStore(prefix = "adobe-jobs"): DurableJsonStore {
     async read<T>(key: string) {
       assertKey(key);
       // get() resolves null only for a missing object; any other failure throws.
-      const res = await get(path(key), { access: "private", useCache: false });
+      const res = await get(path(key), { access: "private", token: blobToken(), useCache: false });
       if (res === null) return null;
       if (res.statusCode !== 200 || !res.stream) throw new Error("Unexpected Blob read result.");
       const text = await new Response(res.stream).text();
@@ -70,6 +75,7 @@ export function createBlobStore(prefix = "adobe-jobs"): DurableJsonStore {
       try {
         await put(path(key), JSON.stringify(value), {
           access: "private",
+          token: blobToken(),
           addRandomSuffix: false,
           contentType: "application/json",
           cacheControlMaxAge: 60,
@@ -100,7 +106,7 @@ export function resolveDurableStore(
   env: NodeJS.ProcessEnv = process.env,
   prefix = "adobe-jobs",
 ): DurableJsonStore | null {
-  if ((env.BLOB_READ_WRITE_TOKEN || "").trim()) return createBlobStore(prefix);
+  if (blobToken(env)) return createBlobStore(prefix);
   if (isDeployedRuntime(env)) return null;
   return createMemoryStore();
 }

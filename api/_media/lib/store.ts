@@ -140,8 +140,19 @@ export function canWriteMediaBinaries(): boolean {
   return process.env.VERCEL_ENV !== "preview" && (!process.env.VERCEL || process.env.VERCEL_ENV === "production");
 }
 
+/**
+ * Read-write token for the media CMS Blob store. The CMS only ever uses private
+ * access, so this must belong to a *private* store. MEDIA_BLOB_READ_WRITE_TOKEN is
+ * created by connecting the dedicated private store with the "MEDIA_BLOB" prefix;
+ * the project-wide BLOB_READ_WRITE_TOKEN belongs to a public store in Vercel and
+ * answers private reads with 400, so it is only a fallback (local development, tests).
+ */
+export function mediaBlobToken(): string {
+  return (process.env.MEDIA_BLOB_READ_WRITE_TOKEN || process.env.BLOB_READ_WRITE_TOKEN || "").trim();
+}
+
 export function getStorageMode(): { mode: "vercel-blob" | "local-fs" | "unconfigured"; access: "private" } {
-  const hasToken = Boolean((process.env.BLOB_READ_WRITE_TOKEN || "").trim());
+  const hasToken = Boolean(mediaBlobToken());
   const isVercel = Boolean(process.env.VERCEL);
   // State, drafts, revisions, library media and original archives share this store.
   // Never allow public Blob access, and never silently fall back on invalid configuration.
@@ -267,7 +278,7 @@ export async function readStoreState(): Promise<MediaStoreState> {
       }
       return parseStoreState(text);
     }
-    const res = await get(statePath, { access: storage.access, useCache: false });
+    const res = await get(statePath, { access: storage.access, token: mediaBlobToken(), useCache: false });
     // @vercel/blob get() returns null only for 404; auth/network failures throw.
     if (res === null) return initialState();
     if (res.statusCode !== 200 || !res.stream) throw new MediaStoreReadError();
@@ -304,6 +315,7 @@ export async function writeStoreState(state: MediaStoreState): Promise<void> {
 
   await put(getStatePathname(), payload, {
     access: storage.access,
+    token: mediaBlobToken(),
     contentType: "application/json; charset=utf-8",
     addRandomSuffix: false,
     allowOverwrite: true,
@@ -328,6 +340,7 @@ export async function putBinaryObject(
   }
   const result = await put(pathname, Buffer.from(body), {
     access: storage.access,
+    token: mediaBlobToken(),
     contentType,
     addRandomSuffix: false,
     allowOverwrite: true,
@@ -357,7 +370,7 @@ export async function readBinaryObject(
     return { stream: null, buffer, contentType: mimeMap[ext] || "application/octet-stream", size: buffer.length };
   }
   try {
-    const res = await get(pathname, { access: storage.access, useCache: false });
+    const res = await get(pathname, { access: storage.access, token: mediaBlobToken(), useCache: false });
     if (!res || res.statusCode !== 200 || !res.stream) return null;
     return {
       stream: res.stream,
@@ -400,7 +413,7 @@ export async function deleteBinaryObjects(pathnames: string[]): Promise<void> {
     return;
   }
   if (storage.mode === "vercel-blob") {
-    await del(unique).catch(() => {});
+    await del(unique, { token: mediaBlobToken() }).catch(() => {});
   }
 }
 

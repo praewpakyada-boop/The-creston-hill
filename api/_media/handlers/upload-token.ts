@@ -1,6 +1,6 @@
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 import { requireAdminSession } from "../lib/auth.js";
-import { canWriteMediaBinaries, PREVIEW_UPLOAD_ERROR, getStorageMode, isBinaryMediaPath } from "../lib/store.js";
+import { canWriteMediaBinaries, PREVIEW_UPLOAD_ERROR, getStorageMode, isBinaryMediaPath, mediaBlobToken } from "../lib/store.js";
 import { MAX_VIDEO_BYTES } from "../lib/validate.js";
 
 export default async function handler(req: any, res: any) {
@@ -16,7 +16,7 @@ export default async function handler(req: any, res: any) {
   const storage = getStorageMode();
   if (storage.mode !== "vercel-blob") {
     return res.status(503).json({
-      error: "Direct large-file Blob uploads require Vercel Blob (BLOB_READ_WRITE_TOKEN).",
+      error: "Direct large-file Blob uploads require a private Vercel Blob store (MEDIA_BLOB_READ_WRITE_TOKEN).",
     });
   }
 
@@ -26,6 +26,7 @@ export default async function handler(req: any, res: any) {
     const jsonResponse = await handleUpload({
       body,
       request: req,
+      token: mediaBlobToken(),
       onBeforeGenerateToken: async (pathname) => {
         const user = await requireAdminSession(req);
         if (!user) {

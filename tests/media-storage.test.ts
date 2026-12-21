@@ -24,6 +24,7 @@ import { setSessionStoreForTests } from "../api/_media/lib/sessionGuard.ts";
 const keys = [
   "BLOB_READ_WRITE_TOKEN", "BLOB_STORE_ACCESS", "VERCEL", "VERCEL_ENV", "NODE_ENV",
   "MEDIA_ADMIN_PASSWORD", "MEDIA_SESSION_SECRET", "VERCEL_BLOB_RETRIES", "VERCEL_BLOB_API_URL",
+  "MEDIA_BLOB_READ_WRITE_TOKEN",
 ];
 const originalEnv = Object.fromEntries(keys.map((key) => [key, process.env[key]]));
 new Response(); // initialise fetch globals before installing the mock dispatcher
@@ -44,6 +45,7 @@ beforeEach(() => {
   process.env.VERCEL = "1";
   process.env.VERCEL_ENV = "production";
   delete process.env.BLOB_STORE_ACCESS;
+  delete process.env.MEDIA_BLOB_READ_WRITE_TOKEN;
   // Session revocation records: in memory here (the Blob layer is mocked per test).
   setSessionStoreForTests(createMemoryStore());
 });
@@ -340,4 +342,19 @@ test("shared-store Preview cannot upload, mint tokens, finalize or write binarie
   // No Blob request can succeed: MockAgent has no matching interceptors here.
   process.env.VERCEL_ENV = "production";
   assert.equal(canWriteMediaBinaries(), true);
+});
+
+test("MEDIA_BLOB_READ_WRITE_TOKEN (private store) wins over the project-wide public-store token", async () => {
+  // The project-wide token belongs to a public store; a private read there answers 400.
+  process.env.BLOB_READ_WRITE_TOKEN = `vercel_blob_rw_publicstore_${crypto.randomBytes(24).toString("hex")}`;
+  process.env.MEDIA_BLOB_READ_WRITE_TOKEN = `vercel_blob_rw_syntheticstore_${crypto.randomBytes(24).toString("hex")}`;
+  agent.get("https://publicstore.private.blob.vercel-storage.com")
+    .intercept({ path: stateReadPath, method: "GET" }).reply(400, "Bad Request").persist();
+  const stored = createEmptyState();
+  stored.published.revisionId = "rev-private-store";
+  agent.get(privateOrigin)
+    .intercept({ path: stateReadPath, method: "GET" })
+    .reply(200, JSON.stringify(stored), { headers: { "content-type": "application/json", etag: '"e1"' } });
+  const state = await readStoreState();
+  assert.equal(state.published.revisionId, "rev-private-store");
 });
