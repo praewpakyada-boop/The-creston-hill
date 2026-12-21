@@ -156,3 +156,10 @@ test("rate limiting fails closed on storage errors", async () => {
   assert.deepEqual(await takeLoginAttempt("192.0.2.9", undefined, Date.now(), broken), { allowed: false, reason: "unavailable" });
   assert.deepEqual(await takeLoginAttempt("192.0.2.9", undefined, Date.now(), null), { allowed: false, reason: "unavailable" });
 });
+
+test("login throttle ignores spoofable forwarding headers off Vercel", async () => {
+  const { clientKeyFromRequest } = await import("../api/_media/lib/sessionGuard.ts");
+  const req = { headers: { "x-forwarded-for": "198.51.100.7", "x-real-ip": "198.51.100.8" }, socket: { remoteAddress: "192.168.1.20" } };
+  assert.equal(clientKeyFromRequest(req, {} as NodeJS.ProcessEnv), "192.168.1.20");
+  assert.equal(clientKeyFromRequest(req, { VERCEL: "1" } as NodeJS.ProcessEnv), "198.51.100.7");
+});

@@ -186,9 +186,9 @@ function ownerKey(sub: string): string {
 async function meter(store: DurableJsonStore, owner: string, limits: AdobeLimits, now: number): Promise<string | null> {
   const minute = Math.floor(now / 60_000);
   const day = new Date(now).toISOString().slice(0, 10);
-  if (!(await consume(store, `rate/${minute}/owner-${owner}`, limits.perOwnerPerMinute))) return "rate";
-  if (!(await consume(store, `rate/${minute}/global`, limits.globalPerMinute))) return "rate";
-  if (!(await consume(store, `budget/${day}`, limits.dailyBudget))) return "budget";
+  if (!(await consume(store, `rate/${minute}/owner-${owner}`, limits.perOwnerPerMinute, 2 * 60_000))) return "rate";
+  if (!(await consume(store, `rate/${minute}/global`, limits.globalPerMinute, 2 * 60_000))) return "rate";
+  if (!(await consume(store, `budget/${day}`, limits.dailyBudget, 2 * 24 * 60 * 60_000))) return "budget";
   return null;
 }
 
@@ -325,7 +325,7 @@ export async function getAdobeJobStatus(req: AdobeRequest, deps: AdobeJobDeps): 
     const owner = ownerKey(auth);
     const minute = Math.floor(now / 60_000);
     // Status polls are metered separately from job submissions (they do not consume the daily budget).
-    if (!(await consume(store, `rate/${minute}/status-${owner}`, deps.limits.perOwnerPerMinute * 6))) {
+    if (!(await consume(store, `rate/${minute}/status-${owner}`, deps.limits.perOwnerPerMinute * 6, 2 * 60_000))) {
       return reply(429, { detail: "Too many status requests. Please wait a minute." });
     }
     const token = await deps.getAccessToken();

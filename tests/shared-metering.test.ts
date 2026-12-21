@@ -168,24 +168,21 @@ test("local memory store persists between resolutions (revocations survive)", as
   }
 });
 
-test("full local memory store fails closed instead of resetting live counters", async () => {
-  const { createMemoryStore, MEMORY_STORE_IDLE_MS } = await import("../api/_adobe/durableStore.ts");
+test("local memory store expires quota windows and never resets a live counter", async () => {
+  const { createMemoryStore } = await import("../api/_adobe/durableStore.ts");
   let clock = 1_000_000;
   const store = createMemoryStore(50, () => clock);
-  // Global login limit reached for this window.
-  for (let i = 0; i < 3; i += 1) assert.equal(await consumeQuota(store, "login/1/global", 3), true);
-  assert.equal(await consumeQuota(store, "login/1/global", 3), false);
-  // Flood with spoofed client keys until the store is full.
+  const ttl = 30 * 60_000;
+  for (let i = 0; i < 3; i += 1) assert.equal(await consumeQuota(store, "login/1/global", 3, ttl), true);
+  assert.equal(await consumeQuota(store, "login/1/global", 3, ttl), false);
+  // A flood of new keys fills the store; extra keys are refused, nothing live is evicted.
   let accepted = 0;
-  for (let i = 0; i < 500; i += 1) if (await consumeQuota(store, `login/1/client-${i}`, 5)) accepted += 1;
-  assert.equal(accepted, 49); // capacity 50 including the global counter; extra keys refused
-  // The global throttle was not reset by the flood.
+  for (let i = 0; i < 500; i += 1) if (await consumeQuota(store, `login/1/client-${i}`, 5, ttl)) accepted += 1;
+  assert.equal(accepted, 49);
   assert.equal((await store.read<{ count: number }>("login/1/global"))?.value.count, 3);
-  assert.equal(await consumeQuota(store, "login/1/global", 3), false);
-  // Logout revocations are still recorded when full.
-  assert.equal(await store.write("revoked/abc", { exp: 1 }, { etag: null }), true);
-  // After the longest quota window has passed, idle counters are pruned and new keys fit again.
-  clock += MEMORY_STORE_IDLE_MS + 1;
-  assert.equal(await consumeQuota(store, "login/999/client-new", 5), true);
-  assert.notEqual(await store.read("revoked/abc"), null);
+  assert.equal(await consumeQuota(store, "login/1/global", 3, ttl), false);
+  // Once the window's records expire, the store frees itself (minutes, not a day).
+  clock += ttl + 1;
+  assert.equal(await consumeQuota(store, "login/2/client-new", 5, ttl), true);
+  assert.equal(await store.read("login/1/global"), null);
 });

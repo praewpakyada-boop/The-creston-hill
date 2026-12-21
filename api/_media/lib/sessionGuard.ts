@@ -58,8 +58,16 @@ function firstHeader(value: unknown): string {
   return typeof raw === "string" ? raw.split(",")[0].trim() : "";
 }
 
-/** Client address as set by the platform proxy (Vercel overwrites these headers). */
-export function clientKeyFromRequest(req: { headers?: Record<string, any>; socket?: { remoteAddress?: string } }): string {
+/**
+ * Client address for login throttling. Forwarding headers are trusted only on
+ * Vercel, whose proxy overwrites them; anywhere else (the local dev server on
+ * the LAN) they are client-controlled, so the socket address is used instead.
+ */
+export function clientKeyFromRequest(
+  req: { headers?: Record<string, any>; socket?: { remoteAddress?: string } },
+  env: NodeJS.ProcessEnv = process.env,
+): string {
+  if (!env.VERCEL) return String(req.socket?.remoteAddress || "") || "unknown";
   const h = req.headers || {};
   return (
     firstHeader(h["x-vercel-forwarded-for"]) ||
@@ -90,10 +98,10 @@ export async function takeLoginAttempt(
   const window = Math.floor(now / LOGIN_WINDOW_MS);
   const retryAfterSeconds = Math.max(1, Math.ceil(((window + 1) * LOGIN_WINDOW_MS - now) / 1000));
   try {
-    if (!(await consumeQuota(store, `login/${window}/client-${hashClient(clientKey)}`, limits.perClientPerWindow))) {
+    if (!(await consumeQuota(store, `login/${window}/client-${hashClient(clientKey)}`, limits.perClientPerWindow, 2 * LOGIN_WINDOW_MS))) {
       return { allowed: false, reason: "rate_limited", retryAfterSeconds };
     }
-    if (!(await consumeQuota(store, `login/${window}/global`, limits.globalPerWindow))) {
+    if (!(await consumeQuota(store, `login/${window}/global`, limits.globalPerWindow, 2 * LOGIN_WINDOW_MS))) {
       return { allowed: false, reason: "rate_limited", retryAfterSeconds };
     }
     return { allowed: true };
@@ -129,7 +137,12 @@ export async function revokeSession(
 ): Promise<boolean> {
   if (!SID_PATTERN.test(sid) || !store) return false;
   try {
-    if (await store.write(`revoked/${sid}`, { revokedAt: new Date().toISOString(), exp }, { etag: null })) return true;
+    if (await store.write(
+        `revoked/${sid}`,
+        { revokedAt: new Date().toISOString(), exp },
+        // Keep the record until the signed session itself expires (plus a minute of clock skew).
+        { etag: null, ttlMs: Math.max(60_000, exp * 1000 - Date.now() + 60_000) },
+      )) return true;
     // Create-only write conflicted: the session is already revoked if the record exists.
     return (await store.read(`revoked/${sid}`)) !== null;
   } catch {
