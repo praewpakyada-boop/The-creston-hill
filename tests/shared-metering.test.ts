@@ -167,3 +167,17 @@ test("local memory store persists between resolutions (revocations survive)", as
     if (saved.env === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = saved.env;
   }
 });
+
+test("local memory store stays bounded and keeps revocations under a key flood", async () => {
+  const { createMemoryStore } = await import("../api/_adobe/durableStore.ts");
+  const store = createMemoryStore(50);
+  assert.equal(await store.write("revoked/keepme", { exp: 1 }, { etag: null }), true);
+  for (let i = 0; i < 500; i += 1) {
+    assert.equal(await consumeQuota(store, `login/1/client-${i}`, 5), true);
+    assert.equal(await consumeQuota(store, "login/1/global", 10_000), true);
+  }
+  assert.notEqual(await store.read("revoked/keepme"), null);
+  assert.equal((await store.read<{ count: number }>("login/1/global"))?.value.count, 500);
+  assert.equal(await store.read("login/1/client-0"), null); // oldest counter evicted
+  assert.notEqual(await store.read("login/1/client-499"), null);
+});

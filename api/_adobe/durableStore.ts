@@ -31,7 +31,26 @@ function assertKey(key: string) {
   if (!KEY_PATTERN.test(key) || key.includes("..")) throw new Error("Invalid store key.");
 }
 
-export function createMemoryStore(): DurableJsonStore {
+/** Upper bound on records kept by the local per-process memory store. */
+export const MEMORY_STORE_MAX_ENTRIES = 5000;
+
+/**
+ * Drops the least recently written record, preferring rate/quota counters over
+ * session revocations so a flood of spoofed client keys cannot un-revoke a
+ * session that was logged out.
+ */
+function evictOne(data: Map<string, unknown>): void {
+  for (const key of data.keys()) {
+    if (!key.startsWith("revoked/")) {
+      data.delete(key);
+      return;
+    }
+  }
+  const oldest = data.keys().next();
+  if (!oldest.done) data.delete(oldest.value);
+}
+
+export function createMemoryStore(maxEntries = MEMORY_STORE_MAX_ENTRIES): DurableJsonStore {
   const data = new Map<string, { json: string; etag: number }>();
   let seq = 0;
   return {
@@ -46,6 +65,9 @@ export function createMemoryStore(): DurableJsonStore {
       const hit = data.get(key);
       if (expect.etag === null ? Boolean(hit) : !hit || String(hit.etag) !== expect.etag) return false;
       seq += 1;
+      // Re-insert so Map order is least-recently-written first.
+      data.delete(key);
+      while (data.size >= maxEntries) evictOne(data);
       data.set(key, { json: JSON.stringify(value), etag: seq });
       return true;
     },
