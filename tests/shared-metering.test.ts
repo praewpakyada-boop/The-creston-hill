@@ -147,3 +147,23 @@ test("search metering fails closed: storage outage, no shared store when deploye
   process.env.NODE_ENV = "production";
   assert.equal(resolveDurableStore(process.env, "search-metering"), null);
 });
+
+test("local memory store persists between resolutions (revocations survive)", async () => {
+  const saved = { token: process.env.BLOB_READ_WRITE_TOKEN, vercel: process.env.VERCEL, env: process.env.NODE_ENV };
+  delete process.env.BLOB_READ_WRITE_TOKEN;
+  delete process.env.VERCEL;
+  process.env.NODE_ENV = "development";
+  try {
+    const first = resolveDurableStore(process.env, "media-auth/preview-reuse-test");
+    assert.ok(first);
+    assert.equal(await first.write("revoked/abc", { revokedAt: "now" }, { etag: null }), true);
+    const second = resolveDurableStore(process.env, "media-auth/preview-reuse-test");
+    assert.equal(second, first);
+    assert.notEqual(await second!.read("revoked/abc"), null);
+    assert.notEqual(resolveDurableStore(process.env, "other-prefix-reuse-test"), first);
+  } finally {
+    if (saved.token === undefined) delete process.env.BLOB_READ_WRITE_TOKEN; else process.env.BLOB_READ_WRITE_TOKEN = saved.token;
+    if (saved.vercel === undefined) delete process.env.VERCEL; else process.env.VERCEL = saved.vercel;
+    if (saved.env === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = saved.env;
+  }
+});

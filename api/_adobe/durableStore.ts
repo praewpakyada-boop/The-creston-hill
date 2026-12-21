@@ -102,8 +102,18 @@ export function resolveDurableStore(
 ): DurableJsonStore | null {
   if ((env.BLOB_READ_WRITE_TOKEN || "").trim()) return createBlobStore(prefix);
   if (isDeployedRuntime(env)) return null;
-  return createMemoryStore();
+  // Reuse one memory store per prefix for the life of the process. Callers
+  // resolve the store on every request, so a fresh map each time would drop
+  // records such as session revocations and quota counters between requests.
+  let store = localMemoryStores.get(prefix);
+  if (!store) {
+    store = createMemoryStore();
+    localMemoryStores.set(prefix, store);
+  }
+  return store;
 }
+
+const localMemoryStores = new Map<string, DurableJsonStore>();
 
 /**
  * Atomically adds one to the counter at `key` (compare-and-swap). Returns false
