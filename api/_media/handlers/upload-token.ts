@@ -1,6 +1,6 @@
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 import { requireAdminSession } from "../lib/auth.js";
-import { getStorageMode } from "../lib/store.js";
+import { canWriteMediaBinaries, PREVIEW_UPLOAD_ERROR, getStorageMode, isBinaryMediaPath } from "../lib/store.js";
 import { MAX_VIDEO_BYTES } from "../lib/validate.js";
 
 export default async function handler(req: any, res: any) {
@@ -10,6 +10,9 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
+  if (!canWriteMediaBinaries()) {
+    return res.status(403).json({ error: PREVIEW_UPLOAD_ERROR });
+  }
   const storage = getStorageMode();
   if (storage.mode !== "vercel-blob") {
     return res.status(503).json({
@@ -28,7 +31,7 @@ export default async function handler(req: any, res: any) {
         if (!user) {
           throw new Error("Owner authentication required.");
         }
-        if (!pathname.startsWith("originals/") && !pathname.startsWith("variants/")) {
+        if (!isBinaryMediaPath(pathname)) {
           throw new Error("Disallowed upload path prefix.");
         }
         return {
@@ -42,7 +45,7 @@ export default async function handler(req: any, res: any) {
           ],
           maximumSizeInBytes: MAX_VIDEO_BYTES,
           addRandomSuffix: false,
-          allowOverwrite: true,
+          allowOverwrite: false,
           tokenPayload: JSON.stringify({ uploadedBy: user.email }),
         };
       },

@@ -133,6 +133,13 @@ export function getStatePathname(): string {
   return process.env.VERCEL_ENV === "preview" ? "cms/preview/media-store.json" : STATE_PATHNAME;
 }
 
+// Until Preview has a separately provisioned store, keep shared binaries read-only.
+// CMS draft state remains isolated and editable; production uploads are unchanged.
+export const PREVIEW_UPLOAD_ERROR = "Media uploads are disabled outside Production while Blob storage is shared.";
+export function canWriteMediaBinaries(): boolean {
+  return process.env.VERCEL_ENV !== "preview" && (!process.env.VERCEL || process.env.VERCEL_ENV === "production");
+}
+
 export function getStorageMode(): { mode: "vercel-blob" | "local-fs" | "unconfigured"; access: "private" } {
   const hasToken = Boolean((process.env.BLOB_READ_WRITE_TOKEN || "").trim());
   const isVercel = Boolean(process.env.VERCEL);
@@ -308,6 +315,7 @@ export async function putBinaryObject(
   body: Buffer | Uint8Array,
   contentType: string,
 ): Promise<{ pathname: string; url: string }> {
+  if (!canWriteMediaBinaries()) throw new Error(PREVIEW_UPLOAD_ERROR);
   const storage = getStorageMode();
   if (storage.mode === "unconfigured") {
     throw new Error("Persistent storage is not configured (BLOB_READ_WRITE_TOKEN missing).");

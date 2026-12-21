@@ -3,6 +3,8 @@ import { requireAdminSession } from "../lib/auth.js";
 import { detectMagicBytes, sanitizeFilename, validateFileSize } from "../lib/validate.js";
 import {
   appendAudit,
+  canWriteMediaBinaries,
+  PREVIEW_UPLOAD_ERROR,
   buildPublicAssetUrls,
   getStorageMode,
   putBinaryObject,
@@ -35,6 +37,9 @@ export default async function handler(req: any, res: any) {
   const user = await requireAdminSession(req);
   if (!user) {
     return res.status(401).json({ error: "Owner authentication required." });
+  }
+  if (!canWriteMediaBinaries()) {
+    return res.status(403).json({ error: PREVIEW_UPLOAD_ERROR });
   }
   const storage = getStorageMode();
   if (storage.mode === "unconfigured") {
