@@ -75,13 +75,15 @@ test("public readers receive only the published snapshot", async () => {
   assert.equal(r.payload.published.text.en["home.title"], "Approved EN");
   assert.doesNotMatch(JSON.stringify(r.payload), /SECRET DRAFT/);
   assert.equal(r.payload.draft, undefined);
+  assert.equal(r.payload.productionHold, false);
+  assert.equal(r.payload.pinRequired, true);
   agent.assertNoPendingInterceptors();
 });
 
 test("missing, short or wrong PIN is rejected before any storage access", async (t) => {
   const dispatch = t.mock.method(agent, "dispatch");
   for (const pin of [null, "", "wrong", PIN.slice(0, 10), PIN + "x"]) {
-    for (const action of ["admin-state", "save-draft", "upload-token", "register-asset"]) {
+    for (const action of ["admin-state", "save-draft", "upload-token", "register-asset", "publish", "rollback", "delete-asset"]) {
       const r = await invoke(action, { method: action === "admin-state" ? "GET" : "POST", pin, body: {} });
       assert.equal(r.status, 401, `${action} pin=${pin}`);
     }
@@ -106,11 +108,76 @@ test("EN/TH text drafts save privately and never alter the published snapshot", 
   agent.assertNoPendingInterceptors();
 });
 
-test("publication, rollback and deletion remain under Production HOLD", async (t) => {
+test("non-production publication, rollback and deletion remain locked without storage access", async (t) => {
   const dispatch = t.mock.method(agent, "dispatch");
-  for (const action of ["publish", "rollback", "delete-asset"]) {
-    const r = await invoke(action, { body: { revisionId: "baseline" } });
-    assert.equal(r.status, 423, action);
+  for (const environment of ["preview", "development", undefined]) {
+    if (environment === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = environment;
+    for (const action of ["publish", "rollback", "delete-asset"]) {
+      const r = await invoke(action, { body: { revisionId: "baseline" } });
+      assert.equal(r.status, 423, `${environment}: ${action}`);
+    }
+  }
+  assert.equal(dispatch.mock.callCount(), 0);
+});
+
+test("preview reports its hold to public readers and authenticated owners", async () => {
+  process.env.VERCEL_ENV = "preview";
+  for (const action of ["state", "admin-state"]) {
+    interceptRead("site-editor/preview/private-state-v3.json", { status: 200, body: JSON.stringify(stateFixture()) });
+    const r = await invoke(action, { method: "GET", pin: action === "state" ? null : PIN });
+    assert.equal(r.status, 200);
+    assert.equal(r.payload.productionHold, true);
+    assert.equal(r.payload.pinRequired, true);
+  }
+  agent.assertNoPendingInterceptors();
+});
+
+test("authenticated production publication writes bilingual drafts privately with revision history", async () => {
+  const state = stateFixture();
+  state.draft = { ...state.draft, text: { en: { "home.title": "Release EN" }, th: { "home.title": "เผยแพร่ TH" } }, hasUnpublishedChanges: true };
+  interceptRead("site-editor/private-state-v3.json", { status: 200, body: JSON.stringify(state) });
+  let written: any;
+  interceptWrite("site-editor/private-state-v3.json", (b) => { written = b; });
+  const r = await invoke("publish", { body: { note: "Owner release" } });
+  assert.equal(r.status, 200);
+  assert.equal(written.published.text.en["home.title"], "Release EN");
+  assert.equal(written.published.text.th["home.title"], "เผยแพร่ TH");
+  assert.equal(written.draft.hasUnpublishedChanges, false);
+  assert.match(written.published.revisionId, /^rev_/);
+  assert.equal(written.revisions[0].revisionId, written.published.revisionId);
+  assert.equal(written.revisions[0].note, "Owner release");
+  agent.assertNoPendingInterceptors();
+});
+
+test("authenticated production rollback restores a recorded bilingual revision privately", async () => {
+  const state = stateFixture();
+  state.revisions = [{ revisionId: "rev_approved", createdAt: state.updatedAt, note: "Approved", snapshot: { text: { en: { "home.title": "Previous EN" }, th: { "home.title": "ก่อนหน้า TH" } }, media: {}, galleries: {} } }] as any;
+  interceptRead("site-editor/private-state-v3.json", { status: 200, body: JSON.stringify(state) });
+  let written: any;
+  interceptWrite("site-editor/private-state-v3.json", (b) => { written = b; });
+  const r = await invoke("rollback", { body: { revisionId: "rev_approved" } });
+  assert.equal(r.status, 200);
+  assert.equal(written.published.text.en["home.title"], "Previous EN");
+  assert.equal(written.published.text.th["home.title"], "ก่อนหน้า TH");
+  assert.equal(written.revisions.length, 2);
+  assert.equal(written.revisions[1].revisionId, "rev_approved");
+  agent.assertNoPendingInterceptors();
+});
+
+test("asset deletion remains locked in production after release", async (t) => {
+  const dispatch = t.mock.method(agent, "dispatch");
+  const r = await invoke("delete-asset", { body: {} });
+  assert.equal(r.status, 423);
+  assert.equal(dispatch.mock.callCount(), 0);
+});
+
+test("missing secure configuration still blocks publication and rollback after release", async (t) => {
+  const dispatch = t.mock.method(agent, "dispatch");
+  delete process.env.SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN;
+  for (const action of ["publish", "rollback"]) {
+    const r = await invoke(action, { body: {} });
+    assert.equal(r.status, 503);
   }
   assert.equal(dispatch.mock.callCount(), 0);
 });
