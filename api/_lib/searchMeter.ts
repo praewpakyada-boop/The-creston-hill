@@ -45,11 +45,11 @@ export async function meterSearch(
   const minute = Math.floor(now / 60_000);
   const day = new Date(now).toISOString().slice(0, 10);
   try {
-    if (!(await consumeQuota(store, `rate/${minute}/client-${hashClient(clientKey)}`, limits.perClientPerMinute))) {
+    if (!(await consumeQuota(store, `rate/${minute}/client-${hashClient(clientKey)}`, limits.perClientPerMinute, 2 * 60_000))) {
       return "rate_limited";
     }
-    if (!(await consumeQuota(store, `rate/${minute}/global`, limits.globalPerMinute))) return "rate_limited";
-    if (!(await consumeQuota(store, `budget/${day}`, limits.dailyBudget))) return "budget_exhausted";
+    if (!(await consumeQuota(store, `rate/${minute}/global`, limits.globalPerMinute, 2 * 60_000))) return "rate_limited";
+    if (!(await consumeQuota(store, `budget/${day}`, limits.dailyBudget, 2 * 24 * 60 * 60_000))) return "budget_exhausted";
     return "allowed";
   } catch {
     return "unavailable";

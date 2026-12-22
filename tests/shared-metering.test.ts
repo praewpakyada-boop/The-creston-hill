@@ -147,3 +147,42 @@ test("search metering fails closed: storage outage, no shared store when deploye
   process.env.NODE_ENV = "production";
   assert.equal(resolveDurableStore(process.env, "search-metering"), null);
 });
+
+test("local memory store persists between resolutions (revocations survive)", async () => {
+  const saved = { token: process.env.BLOB_READ_WRITE_TOKEN, vercel: process.env.VERCEL, env: process.env.NODE_ENV };
+  delete process.env.BLOB_READ_WRITE_TOKEN;
+  delete process.env.VERCEL;
+  process.env.NODE_ENV = "development";
+  try {
+    const first = resolveDurableStore(process.env, "media-auth/preview-reuse-test");
+    assert.ok(first);
+    assert.equal(await first.write("revoked/abc", { revokedAt: "now" }, { etag: null }), true);
+    const second = resolveDurableStore(process.env, "media-auth/preview-reuse-test");
+    assert.equal(second, first);
+    assert.notEqual(await second!.read("revoked/abc"), null);
+    assert.notEqual(resolveDurableStore(process.env, "other-prefix-reuse-test"), first);
+  } finally {
+    if (saved.token === undefined) delete process.env.BLOB_READ_WRITE_TOKEN; else process.env.BLOB_READ_WRITE_TOKEN = saved.token;
+    if (saved.vercel === undefined) delete process.env.VERCEL; else process.env.VERCEL = saved.vercel;
+    if (saved.env === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = saved.env;
+  }
+});
+
+test("local memory store expires quota windows and never resets a live counter", async () => {
+  const { createMemoryStore } = await import("../api/_adobe/durableStore.ts");
+  let clock = 1_000_000;
+  const store = createMemoryStore(50, () => clock);
+  const ttl = 30 * 60_000;
+  for (let i = 0; i < 3; i += 1) assert.equal(await consumeQuota(store, "login/1/global", 3, ttl), true);
+  assert.equal(await consumeQuota(store, "login/1/global", 3, ttl), false);
+  // A flood of new keys fills the store; extra keys are refused, nothing live is evicted.
+  let accepted = 0;
+  for (let i = 0; i < 500; i += 1) if (await consumeQuota(store, `login/1/client-${i}`, 5, ttl)) accepted += 1;
+  assert.equal(accepted, 49);
+  assert.equal((await store.read<{ count: number }>("login/1/global"))?.value.count, 3);
+  assert.equal(await consumeQuota(store, "login/1/global", 3, ttl), false);
+  // Once the window's records expire, the store frees itself (minutes, not a day).
+  clock += ttl + 1;
+  assert.equal(await consumeQuota(store, "login/2/client-new", 5, ttl), true);
+  assert.equal(await store.read("login/1/global"), null);
+});

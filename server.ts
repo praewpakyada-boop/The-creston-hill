@@ -24,6 +24,7 @@ import mediaApiHandler from './api/media';
 import { createConcurrencyGuard } from './api/_lib/rateLimit';
 import { meterSearch, searchLimitsFromEnv } from './api/_lib/searchMeter';
 import { resolveDurableStore } from './api/_adobe/durableStore';
+import { isPrivateDevPath } from './scripts/dev-private-paths';
 import {
   ADOBE_MAX_BODY_BYTES,
   getAdobeJobStatus,
@@ -396,6 +397,15 @@ async function startServer() {
     });
   } else {
     const { createServer: createViteServer } = await import('vite');
+    // Local CMS and session storage live under .data/; refuse any URL that
+    // reaches into it (directly, via /@fs/ or encoded) before Vite sees it.
+    app.use((req, res, next) => {
+      if (isPrivateDevPath(req.originalUrl || req.url || '')) {
+        res.status(404).end();
+        return;
+      }
+      next();
+    });
     const vite = await createViteServer({
       server: {
         middlewareMode: true,

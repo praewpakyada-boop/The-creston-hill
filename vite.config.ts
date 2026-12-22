@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import {fileURLToPath} from 'node:url';
 import {defineConfig, loadEnv} from 'vite';
+import {LOCAL_PRIVATE_PATHS} from './scripts/dev-private-paths.ts';
 import {deploymentSocialImage} from './scripts/social-image.ts';
 
 const ROOT_DIR = import.meta.dirname ?? path.dirname(fileURLToPath(import.meta.url));
@@ -61,6 +62,11 @@ export default defineConfig(({mode}) => {
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      fs: {
+        // The dev server listens on the LAN; never serve local CMS/session
+        // storage, secrets or build metadata from the project root.
+        deny: LOCAL_PRIVATE_PATHS,
+      },
     },
   };
 });

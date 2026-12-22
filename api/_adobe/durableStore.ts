@@ -22,7 +22,7 @@ export interface DurableJsonStore {
    * not exist yet; with an etag it only succeeds when the stored etag matches.
    * Returns false on a write conflict (another writer got there first).
    */
-  write<T>(key: string, value: T, expect: { etag: string | null }): Promise<boolean>;
+  write<T>(key: string, value: T, expect: { etag: string | null; ttlMs?: number }): Promise<boolean>;
 }
 
 const KEY_PATTERN = /^[a-z0-9][a-z0-9/_.-]{0,200}$/;
@@ -31,22 +31,50 @@ function assertKey(key: string) {
   if (!KEY_PATTERN.test(key) || key.includes("..")) throw new Error("Invalid store key.");
 }
 
-export function createMemoryStore(): DurableJsonStore {
-  const data = new Map<string, { json: string; etag: number }>();
+/** Upper bound on records kept by the local per-process memory store. */
+export const MEMORY_STORE_MAX_ENTRIES = 5000;
+
+export function createMemoryStore(
+  maxEntries = MEMORY_STORE_MAX_ENTRIES,
+  now: () => number = Date.now,
+): DurableJsonStore {
+  const data = new Map<string, { json: string; etag: number; expiresAt: number }>();
   let seq = 0;
+
+  function live(key: string) {
+    const hit = data.get(key);
+    if (hit && hit.expiresAt <= now()) {
+      data.delete(key);
+      return undefined;
+    }
+    return hit;
+  }
+
+  function pruneExpired(): void {
+    const t = now();
+    for (const [key, entry] of data) if (entry.expiresAt <= t) data.delete(key);
+  }
+
   return {
     kind: "memory",
     async read<T>(key: string) {
       assertKey(key);
-      const hit = data.get(key);
+      const hit = live(key);
       return hit ? { value: JSON.parse(hit.json) as T, etag: String(hit.etag) } : null;
     },
-    async write<T>(key: string, value: T, expect: { etag: string | null }) {
+    async write<T>(key: string, value: T, expect: { etag: string | null; ttlMs?: number }) {
       assertKey(key);
-      const hit = data.get(key);
+      const hit = live(key);
       if (expect.etag === null ? Boolean(hit) : !hit || String(hit.etag) !== expect.etag) return false;
+      if (!hit && data.size >= maxEntries) {
+        pruneExpired();
+        // Still full: refuse the new key (callers deny the request) rather than
+        // evicting a live record such as a quota counter or a revocation.
+        if (data.size >= maxEntries) return false;
+      }
       seq += 1;
-      data.set(key, { json: JSON.stringify(value), etag: seq });
+      const ttl = expect.ttlMs && expect.ttlMs > 0 ? expect.ttlMs : Infinity;
+      data.set(key, { json: JSON.stringify(value), etag: seq, expiresAt: now() + ttl });
       return true;
     },
   };
@@ -108,20 +136,35 @@ export function resolveDurableStore(
 ): DurableJsonStore | null {
   if (blobToken(env)) return createBlobStore(prefix);
   if (isDeployedRuntime(env)) return null;
-  return createMemoryStore();
+  // Reuse one memory store per prefix for the life of the process. Callers
+  // resolve the store on every request, so a fresh map each time would drop
+  // records such as session revocations and quota counters between requests.
+  let store = localMemoryStores.get(prefix);
+  if (!store) {
+    store = createMemoryStore();
+    localMemoryStores.set(prefix, store);
+  }
+  return store;
 }
+
+const localMemoryStores = new Map<string, DurableJsonStore>();
 
 /**
  * Atomically adds one to the counter at `key` (compare-and-swap). Returns false
  * when the counter is already at `limit`, or when the write keeps conflicting:
  * metering fails closed rather than over-admitting.
  */
-export async function consumeQuota(store: DurableJsonStore, key: string, limit: number): Promise<boolean> {
+export async function consumeQuota(
+  store: DurableJsonStore,
+  key: string,
+  limit: number,
+  ttlMs?: number,
+): Promise<boolean> {
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const current = await store.read<{ count: number }>(key);
     const count = current?.value.count ?? 0;
     if (count >= limit) return false;
-    if (await store.write(key, { count: count + 1 }, { etag: current?.etag ?? null })) return true;
+    if (await store.write(key, { count: count + 1 }, { etag: current?.etag ?? null, ttlMs })) return true;
   }
   return false;
 }
