@@ -4,8 +4,9 @@ import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 
 const STATE_PATHNAME = "site-editor/state.json";
 const MAX_REVISIONS = 25;
-// Owner release approval is a separate code change; never bypass from CMS.
-const PRODUCTION_HOLD = true;
+// Owner-approved production release; never bypass from CMS.
+// Non-production environments remain locked even after production is released.
+const PRODUCTION_HOLD = false;
 const PRIVATE_STATE_PATH = "site-editor/private-state-v3.json";
 // Preview deployments share the production tokens. Their drafts are written to a
 // separate pathname; production state is only ever read (never written) from preview.
@@ -211,13 +212,14 @@ export default async function handler(req: any, res: any) {
   const action = resolveAction(req);
   const cloudEnabled = isCloudConfigured();
   const pinRequired = true;
+  const productionHold = PRODUCTION_HOLD || process.env.VERCEL_ENV !== "production";
   res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
 
   // Public readers receive only the published snapshot, never draft or revision history.
   if (req.method === "GET" && action === "state") {
     try {
       const state = await readCloudState();
-      return res.status(200).json({ cloudEnabled, pinRequired, productionHold: PRODUCTION_HOLD, published: state.published });
+      return res.status(200).json({ cloudEnabled, pinRequired, productionHold, published: state.published });
     } catch {
       return res.status(503).json({ error: "Published CMS state unavailable." });
     }
@@ -230,7 +232,7 @@ export default async function handler(req: any, res: any) {
   }
   if (req.method === "GET" && action === "admin-state") {
     try {
-      return res.status(200).json({ cloudEnabled, pinRequired, productionHold: PRODUCTION_HOLD, ...await readCloudState() });
+      return res.status(200).json({ cloudEnabled, pinRequired, productionHold, ...await readCloudState() });
     } catch {
       return res.status(503).json({ error: "Private CMS state unavailable." });
     }
@@ -238,7 +240,7 @@ export default async function handler(req: any, res: any) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed." });
   }
-  if (PRODUCTION_HOLD && ["publish", "rollback", "delete-asset"].includes(action)) {
+  if (productionHold && ["publish", "rollback", "delete-asset"].includes(action)) {
     return res.status(423).json({ error: "Production HOLD: live changes are locked." });
   }
   const body = parseBody(req);
