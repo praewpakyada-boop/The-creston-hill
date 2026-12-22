@@ -11,6 +11,7 @@ import {
   getStorageMode,
   isBinaryMediaPath,
   isOriginalPath,
+  mediaBlobToken,
   putBinaryObject,
   readStoreState,
   writeStoreState,
@@ -53,7 +54,7 @@ export default async function handler(req: any, res: any) {
     }
 
     // Read header bytes directly from Vercel Blob to verify actual binary file magic bytes
-    const blobRes = await get(originalPath, { access: storage.access, useCache: false });
+    const blobRes = await get(originalPath, { access: storage.access, token: mediaBlobToken(), useCache: false });
     if (!blobRes || blobRes.statusCode !== 200 || !blobRes.stream) {
       return res.status(404).json({ error: "Uploaded object not found in storage." });
     }
