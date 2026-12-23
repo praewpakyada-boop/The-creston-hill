@@ -1,0 +1,26 @@
+name: Browser acceptance
+on:
+  pull_request:
+    paths:
+      - scripts/browser-acceptance.cjs
+      - .github/workflows/browser-acceptance.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Install isolated browser tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser-audit" --no-save playwright@1.66.1
+          "$RUNNER_TEMP/browser-audit/node_modules/.bin/playwright" install --with-deps webkit
+      - name: Check live English and Thai pages
+        run: NODE_PATH="$RUNNER_TEMP/browser-audit/node_modules" node scripts/browser-acceptance.cjs
