@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { put } from "@vercel/blob";
+import { meterEnquiry } from "./_enquiryMeter.js";
 
 const INTERESTS = ["land", "viewing", "both"] as const;
 type Interest = typeof INTERESTS[number];
@@ -26,6 +27,7 @@ interface Dependencies {
   env: NodeJS.ProcessEnv;
   now: () => Date;
   persist: Persist;
+  meter?: typeof meterEnquiry;
 }
 
 function parseBody(raw: unknown): Record<string, unknown> | null {
@@ -116,6 +118,14 @@ export function createEnquiryHandler(deps: Dependencies) {
     const key = encryptionKey((deps.env.ENQUIRY_ENCRYPTION_KEY || "").trim());
     const privacyNoticeVersion = (deps.env.ENQUIRY_PRIVACY_NOTICE_VERSION || "").trim();
     if (!token || !key || !privacyNoticeVersion || privacyNoticeVersion.length > 100) {
+      return res.status(503).json({ ok: false, message: msg("Enquiry storage is temporarily unavailable. Please contact our team directly.", "ระบบรับข้อมูลยังไม่พร้อมใช้งาน กรุณาติดต่อทีมงานโดยตรง") });
+    }
+    const limit = await (deps.meter ?? meterEnquiry)(req, deps.env, key, now.getTime());
+    if (!limit.allowed) {
+      if (limit.reason === "rate_limited") {
+        res.setHeader("Retry-After", String(limit.retryAfterSeconds));
+        return res.status(429).json({ ok: false, message: msg("Too many requests. Please try again later.", "ส่งคำขอบ่อยเกินไป กรุณาลองใหม่ภายหลัง") });
+      }
       return res.status(503).json({ ok: false, message: msg("Enquiry storage is temporarily unavailable. Please contact our team directly.", "ระบบรับข้อมูลยังไม่พร้อมใช้งาน กรุณาติดต่อทีมงานโดยตรง") });
     }
     const receivedAt = now.toISOString();
