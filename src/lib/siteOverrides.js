@@ -217,7 +217,7 @@ export async function fetchCloudEditorState(force = false) {
 export async function fetchAdminEditorState(pin = "") {
   const res = await fetch(`/api/editor?action=admin-state&t=${Date.now()}`, {
     cache: "no-store",
-    headers: pin ? { "x-editor-pin": pin } : {},
+    headers: pin ? { "x-editor-pin-encoded": encodeURIComponent(pin) } : {},
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -231,7 +231,7 @@ export async function fetchAdminEditorState(pin = "") {
 
 function editorHeaders(pin = "") {
   const headers = { "Content-Type": "application/json" };
-  if (pin) headers["x-editor-pin"] = pin;
+  if (pin) headers["x-editor-pin-encoded"] = encodeURIComponent(pin);
   return headers;
 }
 
@@ -286,7 +286,7 @@ export async function uploadFileToCloud(file, pin = "") {
   const blob = await blobUpload(pathname, file, {
     access: "public",
     handleUploadUrl: "/api/editor?action=upload-token",
-    headers: pin ? { "x-editor-pin": pin } : undefined,
+    headers: pin ? { "x-editor-pin-encoded": encodeURIComponent(pin) } : undefined,
   });
 
   // Register in cloud media library
