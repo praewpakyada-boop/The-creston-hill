@@ -27,10 +27,10 @@ jobs:
         # 26 = configured Vercel runtime; 24 = current LTS; 22 = previous LTS / local parity.
         node: [26, 24, 22]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node }}
           cache: npm
@@ -70,10 +70,10 @@ jobs:
       BLOB_TEST_READ_WRITE_TOKEN: ${{ secrets.BLOB_TEST_READ_WRITE_TOKEN }}
       BLOB_TEST_EXPECTED_STORE: tdhZ5DQ27VBcWgUc
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 26
           cache: npm
@@ -81,9 +81,9 @@ jobs:
       - name: Live Blob self-test
         run: |
           if [ -z "$BLOB_TEST_READ_WRITE_TOKEN" ]; then
-            echo "::warning::BLOB_TEST_READ_WRITE_TOKEN is not set: live Blob test NOT RUN (this is not a pass)."
-            echo "## Live Blob self-test: NOT RUN (secret missing)" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+            echo "::error::BLOB_TEST_READ_WRITE_TOKEN is required for the live Blob test."
+            echo "## Live Blob self-test: FAILED (secret missing)" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
           BLOB_LIVE_TEST=1 npx tsx --test --test-reporter=spec tests/blob-live.selftest.ts
 
@@ -92,10 +92,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 26
           cache: npm
@@ -105,7 +105,7 @@ jobs:
           npm audit --json > npm-audit.json || true
           node -e 'const a=require("./npm-audit.json").metadata.vulnerabilities;console.log(JSON.stringify(a));const s="## npm audit\n\n| severity | count |\n|---|---|\n"+Object.entries(a).map(([k,v])=>`| ${k} | ${v} |`).join("\n");require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY,s+"\n")'
           npm audit --audit-level=high
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: npm-audit
