@@ -161,3 +161,20 @@ test("shared enquiry quota enforces a global limit across clients", async () => 
   const result = await meterEnquiry({ socket: { remoteAddress: "198.51.100.1" } }, env, key, now.getTime(), store);
   assert.equal(result.allowed, false);
 });
+
+test("concurrent submissions never exceed the client quota", async () => {
+  const store = createMemoryStore();
+  const req = { socket: { remoteAddress: "192.0.2.22" } };
+  const results = await Promise.all(Array.from({ length: 20 }, () =>
+    meterEnquiry(req, env, key, now.getTime(), store)));
+  assert.ok(results.filter(r => r.allowed).length <= 5);
+  assert.ok(results.some(r => r.allowed));
+  const record = await store.read<{ count: number }>("window/current");
+  assert.equal(record?.value.count, results.filter(r => r.allowed).length);
+});
+
+test("corrupt or future quota records fail closed", async () => {
+  const store = createMemoryStore();
+  await store.write("window/current", { window: Math.floor(now.getTime() / ENQUIRY_WINDOW_MS) + 1, count: 0, clients: {} }, { etag: null });
+  assert.deepEqual(await meterEnquiry({}, env, key, now.getTime(), store), { allowed: false, reason: "unavailable" });
+});
