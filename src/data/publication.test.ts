@@ -7,14 +7,13 @@ import { EXPERIENCE_3D, isActiveExperience } from './experiences.js';
 import { IMG, RESIDENCES } from './estate.js';
 import SIZES from './assetSizes.json' with { type: 'json' };
 
-test('publication gates match the approved baseline; enquiry backend stays unverified until D4 validation', () => {
+test('publication gates match the approved baseline; enquiry backend verified by production D4 validation', () => {
   assert.equal(PUBLICATION_GATES.canonicalLogoSvgApproved, true);
   assert.equal(PUBLICATION_GATES.cadastralGeometryApproved, true);
   assert.equal(PUBLICATION_GATES.developerLegalNameApproved, true);
   assert.equal(PUBLICATION_GATES.officialContactApproved, true);
-  // Accurate today: production has no enquiry storage configured. Flip only after the
-  // owner-approved D4 enquiry validation on the production configuration.
-  assert.equal(PUBLICATION_GATES.enquiryBackendVerified, false);
+  // Owner-approved production D4 test returned a persisted receipt on 2026-12-23.
+  assert.equal(PUBLICATION_GATES.enquiryBackendVerified, true);
   assert.equal(PUBLICATION_GATES.productionReleasePending, true);
 });
 

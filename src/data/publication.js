@@ -12,7 +12,7 @@ export const PUBLICATION_GATES = Object.freeze({
   visitorEntranceApproved: true,
   developerLegalNameApproved: true,
   officialContactApproved: true,
-  enquiryBackendVerified: false,
+  enquiryBackendVerified: true,
   ivoryBandApproved: true,
   ownerFinalApproval: true,
   customizationOpen: true,
