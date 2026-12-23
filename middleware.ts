@@ -50,6 +50,8 @@ export default async function middleware(request: Request): Promise<Response> {
     return new Response(null, { status: 303, headers: responseHeaders });
   }
   if (gateEndpoints.has(url.pathname)) return next();
+  // Flags Explorer uses its own cryptographic access proof; bypass only its metadata endpoints.
+  if (url.pathname === '/.well-known/vercel/flags' || url.pathname === '/api/flags-discovery') return next();
   if (!isSiteGateEnabled(process.env)) return next();
   if (isSiteGateUnlocked(req)) return next({ headers: { 'Cache-Control': 'private, no-store' } });
   if ((request.method === 'GET' || request.method === 'HEAD') && request.headers.get('accept')?.includes('text/html')) {

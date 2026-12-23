@@ -5,6 +5,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import enquiryHandler from './api/enquiries';
+import flagsHandler from './api/flags';
+import flagsDiscoveryHandler from './api/flags-discovery';
 import {
   isSiteGateUnlocked,
   siteGateLockHandler,
@@ -86,6 +88,9 @@ async function startServer() {
     res.json({ apiKey });
   });
 
+  app.all('/api/flags', flagsHandler);
+  app.all('/.well-known/vercel/flags', flagsDiscoveryHandler);
+  app.all('/api/flags-discovery', flagsDiscoveryHandler);
   app.all('/api/enquiries', (req, res) => enquiryHandler(req, res));
 
   const VALID_CATEGORIES: ReadonlySet<string> = new Set([
