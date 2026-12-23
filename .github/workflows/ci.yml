@@ -54,6 +54,8 @@ jobs:
         run: npm run test:legacy
       - name: Unit tests
         run: npm run test:unit
+      - name: Feature flag tests
+        run: npm run test:flags
       - name: Production build
         run: npm run build
 

@@ -5,6 +5,10 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/.well-known/vercel/flags",
+      "destination": "/api/flags-discovery"
+    },
+    {
       "source": "/api/media/:endpoint",
       "destination": "/api/media?endpoint=:endpoint"
     },

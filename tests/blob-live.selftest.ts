@@ -101,9 +101,12 @@ test("live: concurrent increments never over-admit", opts, async () => {
 test("live: search metering and Adobe job ownership on real storage", opts, async () => {
   const meter = createBlobStore(`${ns}/search`);
   const limits = { perClientPerMinute: 1, globalPerMinute: 5, dailyBudget: 5 };
-  assert.equal(await meterSearch(meter, "client-a", limits), "allowed");
-  assert.equal(await meterSearch(meter, "client-a", limits), "rate_limited");
-  assert.equal(await meterSearch(createBlobStore(`${ns}/search`), "client-b", limits), "allowed", "other client, other instance");
+  // Use one logical minute for all three real-store calls. Network latency can
+  // cross a wall-clock minute boundary and incorrectly reset the quota mid-test.
+  const now = Date.now();
+  assert.equal(await meterSearch(meter, "client-a", limits, now), "allowed");
+  assert.equal(await meterSearch(meter, "client-a", limits, now), "rate_limited");
+  assert.equal(await meterSearch(createBlobStore(`${ns}/search`), "client-b", limits, now), "allowed", "other client, other instance");
 
   process.env.MEDIA_ADMIN_PASSWORD ||= crypto.randomBytes(16).toString("hex");
   process.env.MEDIA_SESSION_SECRET ||= crypto.randomBytes(32).toString("hex");
