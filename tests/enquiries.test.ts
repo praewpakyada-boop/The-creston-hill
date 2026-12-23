@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import test from "node:test";
 import { createEnquiryHandler } from "../api/enquiries.ts";
+import { ENQUIRY_WINDOW_MS, meterEnquiry } from "../api/_enquiryMeter.ts";
+import { createMemoryStore } from "../api/_adobe/durableStore.ts";
 
 const key = Buffer.alloc(32, 7);
 const now = new Date("2026-12-01T10:00:00.000Z");
@@ -26,7 +28,7 @@ const valid = {
 
 async function invoke(
   body: unknown,
-  options: { env?: NodeJS.ProcessEnv; failWrite?: boolean; method?: string; contentType?: string } = {},
+  options: { env?: NodeJS.ProcessEnv; failWrite?: boolean; method?: string; contentType?: string; meter?: typeof meterEnquiry } = {},
 ) {
   const writes: { path: string; sealed: string; token: string }[] = [];
   const headers: Record<string, string> = {};
@@ -40,6 +42,7 @@ async function invoke(
   const handler = createEnquiryHandler({
     env: options.env ?? env,
     now: () => now,
+    meter: options.meter ?? (async () => ({ allowed: true })),
     persist: async (path, sealed, token) => {
       if (options.failWrite) throw new Error("synthetic private storage failure");
       writes.push({ path, sealed, token });
@@ -119,4 +122,42 @@ test("land interest permits no viewing date; references are unique", async () =>
   assert.equal(a.status, 200);
   assert.equal(b.status, 200);
   assert.notEqual(a.payload.referenceId, b.payload.referenceId);
+});
+
+test("shared enquiry quotas limit clients and reset in the next window", async () => {
+  const store = createMemoryStore();
+  const req = { socket: { remoteAddress: "192.0.2.1" } };
+  const time = now.getTime();
+  for (let i = 0; i < 5; i++) {
+    assert.deepEqual(await meterEnquiry(req, env, key, time, store), { allowed: true });
+  }
+  const blocked = await meterEnquiry(req, env, key, time, store);
+  assert.equal(blocked.allowed, false);
+  if (!blocked.allowed) assert.equal(blocked.reason, "rate_limited");
+  assert.deepEqual(await meterEnquiry(req, env, key, time + ENQUIRY_WINDOW_MS, store), { allowed: true });
+  assert.deepEqual(await meterEnquiry(req, env, key, time, null), { allowed: false, reason: "unavailable" });
+});
+
+test("rate-limited and unavailable requests never persist an enquiry", async () => {
+  const limited = await invoke(valid, {
+    meter: async () => ({ allowed: false, reason: "rate_limited", retryAfterSeconds: 30 }),
+  });
+  assert.equal(limited.status, 429);
+  assert.equal(limited.headers["Retry-After"], "30");
+  assert.equal(limited.writes.length, 0);
+  const unavailable = await invoke(valid, {
+    meter: async () => ({ allowed: false, reason: "unavailable" }),
+  });
+  assert.equal(unavailable.status, 503);
+  assert.equal(unavailable.writes.length, 0);
+});
+
+test("shared enquiry quota enforces a global limit across clients", async () => {
+  const store = createMemoryStore();
+  for (let i = 0; i < 120; i++) {
+    const req = { socket: { remoteAddress: `192.0.2.${i}` } };
+    assert.equal((await meterEnquiry(req, env, key, now.getTime(), store)).allowed, true);
+  }
+  const result = await meterEnquiry({ socket: { remoteAddress: "198.51.100.1" } }, env, key, now.getTime(), store);
+  assert.equal(result.allowed, false);
 });
