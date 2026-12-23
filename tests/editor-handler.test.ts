@@ -203,3 +203,18 @@ test("preview deployments write drafts to an isolated path and only read product
   assert.equal(written.published.text.en["home.title"], "Approved EN", "seeded read-only from production");
   agent.assertNoPendingInterceptors(); // no PUT to the production pathname was intercepted or made
 });
+
+test("encoded Unicode PIN is verified without exposing credentials", async () => {
+  const unicodePin = "รหัสผู้ดูแลระบบ-" + crypto.randomBytes(24).toString("hex");
+  process.env.SITE_EDITOR_PIN = unicodePin;
+  interceptRead("site-editor/private-state-v3.json", { status: 200, body: JSON.stringify(stateFixture()) });
+  let status = 0;
+  const res = { setHeader() {}, status(c: number) { status = c; return this; }, json() { return this; } };
+  await editorHandler({ method: "GET", query: { action: "admin-state" }, headers: { "x-editor-pin-encoded": encodeURIComponent(unicodePin) } }, res);
+  assert.equal(status, 200);
+  for (const encoded of ["%ZZ", "%E0%A4", "x".repeat(6145), encodeURIComponent(unicodePin + "x")]) {
+    await editorHandler({ method: "GET", query: { action: "admin-state" }, headers: { "x-editor-pin-encoded": encoded } }, res);
+    assert.equal(status, 401);
+  }
+  agent.assertNoPendingInterceptors();
+});
