@@ -120,7 +120,16 @@ function isCloudConfigured(): boolean {
 }
 function checkPin(req: any): boolean {
   const expected = editorSecret();
-  const provided = req?.headers?.["x-editor-pin"];
+  const encoded = req?.headers?.["x-editor-pin-encoded"];
+  let provided = req?.headers?.["x-editor-pin"];
+  if (encoded !== undefined) {
+    if (typeof encoded !== "string" || encoded.length > 6144) return false;
+    try {
+      provided = decodeURIComponent(encoded);
+    } catch {
+      return false;
+    }
+  }
   if (expected.length < 24 || typeof provided !== "string" || provided.length > 512) return false;
   const hash = (value: string) => crypto.createHash("sha256").update(value).digest();
   return crypto.timingSafeEqual(hash(expected), hash(provided));
