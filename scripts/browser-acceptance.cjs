@@ -21,6 +21,9 @@ const routes = ["/", "/th", "/masterplan", "/th/masterplan", "/collections", "/t
             const response = await page.goto(base + route, { waitUntil: "domcontentloaded", timeout: 45000 });
             assert.equal(response?.status(), 200);
             await page.locator("h1").first().waitFor({ state: "visible", timeout: 20000 });
+            // Wait for React to set the document language after hydration.
+            const lang = route.startsWith("/th") ? "th" : "en";
+            await page.locator(`html[lang="${lang}"]`).waitFor({ state: "attached", timeout: 20000 });
             const state = await page.evaluate(() => ({
               lang: document.documentElement.lang,
               overflow: document.documentElement.scrollWidth > innerWidth + 2,
