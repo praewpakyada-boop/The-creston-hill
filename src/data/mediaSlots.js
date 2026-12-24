@@ -157,10 +157,10 @@ export const MEDIA_SLOTS = [
     aspectRatio: "16:9",
     essential: true,
     defaultKind: "video",
-    defaultSrc: "/media/collections-hero-starry.mp4?v=3",
-    defaultPoster: "/assets/collections-starry-poster.jpg?v=3",
+    defaultSrc: "/media/philosophy-hero-owner-20261225.mp4",
+    defaultPoster: "/media/philosophy-hero-owner-20261225.jpg",
     defaultFocal: { x: 50, y: 50 },
-    defaultAlt: { en: "Starry twilight boardwalk and valley lake at The Creston Hill", th: "สะพานไม้ริมทะเลสาบใต้ท้องฟ้าประดับดาว ณ เดอะ เครสตัน ฮิลล์" },
+    defaultAlt: { en: "Illuminated timber boardwalk, spreading valley rain tree and twilight Khao Yai hills at The Creston Hill", th: "สะพานไม้ริมผืนน้ำ ต้นไม้ใหญ่ และทิวเขาใหญ่ยามสนธยา ณ เดอะ เครสตัน ฮิลล์" },
   },
   {
     id: "philosophy.pillar-1",
