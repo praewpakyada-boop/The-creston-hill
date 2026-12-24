@@ -116,7 +116,7 @@ export default function Home({ preview = false }) {
       {/* Section 2 — Editorial Quote Statement directly below Hero with Blended Mountain Crest Backdrop */}
       <section
         id="statement"
-        className="relative flex min-h-[75svh] snap-start items-center justify-center overflow-hidden border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2]"
+        className="relative flex min-h-[75svh] snap-start items-center justify-center overflow-hidden border-b border-[#D8D0C5] bg-[#EFE7DC]"
         data-testid="home-quote-section"
       >
         {/* Sculpted Creston Hill Mountain Crest Architectural Watermark — centered behind the quote */}
@@ -204,7 +204,7 @@ export default function Home({ preview = false }) {
       {/* 01 / THE LAND — Sculpted Valley Horizon Backdrop & Double-Framed Estate Directory */}
       <section
         id="vision"
-        className="relative scroll-mt-24 snap-start overflow-hidden border-b border-[#D8D0C5]/80 bg-gradient-to-b from-[#F7F2EA] via-[#F4EDE3] to-[#F7F2EA] py-24 md:py-36"
+        className="relative scroll-mt-24 snap-start overflow-hidden border-b border-[#D8D0C5]/80 bg-[#F7F2EA] py-24 md:py-36"
         data-testid="home-intro"
       >
         {/* Home Signature Motif: Layered Khao Yai Ridgeline & Horizon Drafting Hairlines */}
@@ -640,7 +640,7 @@ export default function Home({ preview = false }) {
       {/* 04 / ARCHITECTURE — FOUR PERSPECTIVES ON HOME (CRESTON I–IV) */}
       <section
         id="architectural-references"
-        className="bg-gradient-to-b from-[#F7F2EA] via-[#F4EDE3] to-[#F7F2EA] pt-14 pb-20 md:pt-20 md:pb-24"
+        className="bg-[#EFE7DC] pt-14 pb-20 md:pt-20 md:pb-24"
         data-testid="home-architectural-references"
       >
         <div className="container-x">

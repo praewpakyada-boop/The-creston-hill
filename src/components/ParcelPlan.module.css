@@ -1,6 +1,9 @@
 .section {
   border-top: 1px solid #d8d0c5;
-  background: #f7f2ea;
+  background-color: #f7f2ea;
+  background-image: var(--heritage-texture-light, none);
+  background-size: var(--heritage-texture-size, 384px 384px);
+  background-repeat: repeat;
   padding: clamp(56px, 7.5vw, 120px) 0;
   color: #4a3b34;
   scroll-margin-top: 85px;
@@ -16,7 +19,10 @@
   flex-direction: column;
   align-items: stretch;
   padding: clamp(22px, 2.4vw, 36px);
-  background: #efe7dc;
+  background-color: #efe7dc;
+  background-image: var(--heritage-texture-light, none);
+  background-size: var(--heritage-texture-size, 384px 384px);
+  background-repeat: repeat;
   border: 1px solid #d8d0c5;
 }
 .eyebrowRow {
@@ -112,7 +118,10 @@
   padding-top: 16px;
 }
 .selection {
-  background: #f7f2ea;
+  background-color: #f7f2ea;
+  background-image: var(--heritage-texture-light, none);
+  background-size: var(--heritage-texture-size, 384px 384px);
+  background-repeat: repeat;
   border: 1px solid #c4ad8a;
   padding: 16px;
 }

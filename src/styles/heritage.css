@@ -4,6 +4,14 @@
    All colours & typefaces derive strictly from approved CI tokens (tokens.css).
    ============================================================================ */
 
+:root,
+[data-heritage] {
+  /* Architectural Surface Materiality — Seamless Honed Limestone Paper & Venetian Espresso Plaster */
+  --heritage-texture-light: url("/assets/texture-paper-ivory.png");
+  --heritage-texture-dark: url("/assets/texture-plaster-espresso.png");
+  --heritage-texture-size: 384px 384px;
+}
+
 [data-heritage] {
   /* Swiss Grid & Responsive Spacing Tokens (Fixed Monograph Design System) */
   --heritage-margin: clamp(64px, 5.5vw, 96px);
@@ -17,6 +25,47 @@
   --heritage-diamond-sm: 5px;
   --heritage-transition: 700ms;
   --heritage-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================================
+   SITEWIDE ARCHITECTURAL TEXTURE SYSTEM (WHOLE WEBSITE)
+   Strictly preserves Nine Architectural Neutrals while lending authentic
+   350gsm cotton-rag paper, honed limestone, and Venetian lime-plaster depth.
+   Applied only to background surfaces — never overlays photography or film.
+   ============================================================================ */
+html,
+body,
+[data-heritage] {
+  background-color: var(--pearl-ivory);
+  background-image: var(--heritage-texture-light);
+  background-size: var(--heritage-texture-size);
+  background-repeat: repeat;
+}
+
+[data-heritage] .bg-\[\#F7F2EA\],
+[data-heritage] .bg-\[\#EFE7DC\],
+[data-heritage] .bg-\[\#F3ECE2\],
+[data-heritage] .bg-canvas,
+[data-heritage] .bg-porcelain,
+[data-heritage] .bg-parchment,
+[data-heritage] .bg-ivory,
+[data-heritage] .heritage-surface-ivory,
+[data-heritage] .heritage-surface-stone {
+  background-image: var(--heritage-texture-light);
+  background-size: var(--heritage-texture-size);
+  background-repeat: repeat;
+}
+
+.heritage-surface-dark,
+[data-testid="site-menu"],
+.heritage-footer-colophon {
+  background-color: var(--dark-walnut);
+  background-image:
+    var(--heritage-texture-dark),
+    radial-gradient(ellipse 84% 72% at 50% 0%, rgba(196, 173, 138, 0.09) 0%, rgba(74, 59, 52, 0) 70%),
+    linear-gradient(180deg, #4E3E37 0%, #4A3B34 52%, #40322C 100%);
+  background-size: var(--heritage-texture-size), 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat;
 }
 
 /* Container & Swiss 12-Column Alignment */
@@ -97,7 +146,12 @@
 /* ── HOMEPAGE MONOGRAPH CHAPTER RHYTHM ────────────────────────────────────── */
 [data-heritage] [data-testid="home-quote-section"] {
   min-height: 0;
-  background: var(--warm-ivory);
+  background-color: var(--warm-ivory);
+  background-image:
+    var(--heritage-texture-light),
+    linear-gradient(180deg, rgba(239, 231, 220, 0.65) 0%, rgba(247, 242, 234, 0.35) 100%);
+  background-size: var(--heritage-texture-size), 100% 100%;
+  background-repeat: repeat, no-repeat;
   border-bottom: 1px solid var(--limestone);
 }
 
@@ -110,7 +164,10 @@
 }
 
 [data-heritage] [data-testid="home-intro"] {
-  background: var(--pearl-ivory);
+  background-color: var(--pearl-ivory);
+  background-image: var(--heritage-texture-light);
+  background-size: var(--heritage-texture-size);
+  background-repeat: repeat;
   padding-block: var(--heritage-section);
   border-bottom: 1px solid var(--limestone);
 }
@@ -120,11 +177,18 @@
 }
 
 [data-heritage] [data-testid="home-intro-pillars"] {
-  padding-block: clamp(48px, 6vw, 96px) var(--heritage-section);
+  background-color: var(--warm-ivory);
+  background-image: var(--heritage-texture-light);
+  background-size: var(--heritage-texture-size);
+  background-repeat: repeat;
+  padding-block: clamp(56px, 6.5vw, 104px) var(--heritage-section);
 }
 
 [data-heritage] [data-testid="home-intro-pillars"] > div {
-  background: var(--warm-ivory);
+  background-color: var(--pearl-ivory);
+  background-image: var(--heritage-texture-light);
+  background-size: var(--heritage-texture-size);
+  background-repeat: repeat;
   box-shadow: none;
   border: 1px solid var(--limestone);
   padding: 0;
@@ -136,25 +200,37 @@
 }
 
 [data-heritage] [data-testid="home-architectural-references"] {
-  background: var(--warm-ivory);
+  background-color: var(--warm-ivory);
+  background-image: var(--heritage-texture-light);
+  background-size: var(--heritage-texture-size);
+  background-repeat: repeat;
   padding-block: var(--heritage-section);
   border-top: 1px solid var(--limestone);
 }
 
 [data-heritage] [data-testid="home-materiality"] {
-  background: var(--pearl-ivory);
+  background-color: var(--pearl-ivory);
+  background-image: var(--heritage-texture-light);
+  background-size: var(--heritage-texture-size);
+  background-repeat: repeat;
   padding-block: var(--heritage-section);
   border-top: 1px solid var(--limestone);
 }
 
 /* ── PAGE-SPECIFIC EDITORIAL COMPOSITIONS ─────────────────────────────────── */
 [data-heritage] [data-testid="legacy-intro-title"] {
-  background: var(--pearl-ivory);
+  background-color: var(--pearl-ivory);
+  background-image: var(--heritage-texture-light);
+  background-size: var(--heritage-texture-size);
+  background-repeat: repeat;
   padding-block: var(--heritage-section);
 }
 
 [data-heritage] [data-testid="legacy-our-role"] {
-  background: var(--warm-ivory);
+  background-color: var(--warm-ivory);
+  background-image: var(--heritage-texture-light);
+  background-size: var(--heritage-texture-size);
+  background-repeat: repeat;
 }
 
 [data-heritage] [data-testid="estate-page"] > section:not(:first-child) {
@@ -170,7 +246,10 @@
 }
 
 [data-heritage] [data-testid="land-facts"] {
-  background: var(--warm-ivory);
+  background-color: var(--warm-ivory);
+  background-image: var(--heritage-texture-light);
+  background-size: var(--heritage-texture-size);
+  background-repeat: repeat;
 }
 
 [data-heritage] [data-testid="land-aerial"],
@@ -253,15 +332,24 @@
 
 /* Individual Creston I–IV Monograph Rhythms */
 [data-heritage] [data-monograph-variant="ii"] [data-testid="residence-overview"] {
-  background: var(--warm-ivory);
+  background-color: var(--warm-ivory);
+  background-image: var(--heritage-texture-light);
+  background-size: var(--heritage-texture-size);
+  background-repeat: repeat;
 }
 
 [data-heritage] [data-monograph-variant="iii"] [data-testid="residence-completed-photography"] {
-  background: var(--warm-ivory);
+  background-color: var(--warm-ivory);
+  background-image: var(--heritage-texture-light);
+  background-size: var(--heritage-texture-size);
+  background-repeat: repeat;
 }
 
 [data-heritage] [data-monograph-variant="iv"] [data-testid="creston-iv-viewing-note"] {
-  background: var(--warm-ivory);
+  background-color: var(--warm-ivory);
+  background-image: var(--heritage-texture-light);
+  background-size: var(--heritage-texture-size);
+  background-repeat: repeat;
   border-left: 2px solid var(--champagne-stone);
   padding: 1rem 1.25rem;
 }

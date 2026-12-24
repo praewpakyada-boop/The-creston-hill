@@ -11,6 +11,7 @@ import { EDITORIAL_EASE, EDITORIAL_VIEWPORT } from "@/lib/editorialMotion";
 import { FOOTER_NAV } from "@/data/nav";
 import { CONTACT } from "@/data/estate";
 import { isJournalLive } from "@/data/journal";
+import logoMarkParchment from "@/assets/brand/logo-mark-parchment.svg";
 
 function resolveBannerConfig(pathname, isThai) {
   const clean = pathname.replace(/^\/th(?=\/|$)/, "") || "/";
@@ -157,26 +158,55 @@ export default function Footer() {
         </section>
       )}
 
-      {/* Restored Dark Walnut Corporate Footer */}
-      <Reveal y={12} duration={0.7} className="container-x">
-        {/* Tier 1: Original Logo | Two-Line Tagline (left) and Phone | Email / Google Maps | Facebook (right) */}
-        <div className="flex flex-col items-start justify-between gap-8 py-10 md:flex-row md:items-center md:py-12">
-          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-7">
-            <Link
-              to={to("/")}
-              aria-label="The Creston Hill — Home"
-              className="inline-block shrink-0 transition-opacity duration-200 hover:opacity-85"
-              data-testid="footer-logo-link"
-            >
-              <PrimaryLogo dark className="h-[58px] w-auto sm:h-[64px]" />
-            </Link>
+      {/* Architectural Monograph Colophon — Tactile Venetian Espresso Plaster & 12-Column Swiss Composition */}
+      <div className="heritage-footer-colophon relative overflow-hidden border-t border-[#C4AD8A]/28">
+        {/* Whisper-Subtle Mountain Crest Watermark embedded in the Venetian plaster */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden select-none"
+        >
+          <img
+            src={logoMarkParchment}
+            alt=""
+            className="w-[min(860px,82vw)] translate-y-6 object-contain opacity-[0.038]"
+          />
+        </div>
 
-            <span aria-hidden="true" className="hidden h-12 w-px bg-[#F7F2EA]/25 sm:block" />
+        {/* Centered Champagne Diamond Crest Divider */}
+        <div aria-hidden="true" className="container-x relative z-10 flex items-center justify-center pt-10 md:pt-12">
+          <span className="h-px flex-1 bg-[#F7F2EA]/12" />
+          <span className="mx-5 block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
+          <span className="h-px flex-1 bg-[#F7F2EA]/12" />
+        </div>
 
-            <div className="text-left">
+        <Reveal y={12} duration={0.7} className="container-x relative z-10">
+          {/* Tier 1: 12-Column Balanced Monograph Colophon (Brand Philosophy | Directory | Private Advisory) */}
+          <div className="grid grid-cols-1 gap-12 py-12 text-left md:grid-cols-12 md:gap-10 md:py-16">
+            {/* Cols 1–5: Original Brand Mark & Signature Philosophy */}
+            <div className="md:col-span-5">
+              <Link
+                to={to("/")}
+                aria-label="The Creston Hill — Home"
+                className="inline-block shrink-0 transition-opacity duration-200 hover:opacity-85"
+                data-testid="footer-logo-link"
+              >
+                <PrimaryLogo dark className="h-[62px] w-auto sm:h-[68px]" />
+              </Link>
+
+              <div className="mt-7 flex items-center gap-2.5">
+                <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
+                <p
+                  className={`font-editorial-sans text-[#C4AD8A] ${
+                    isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.26em]"
+                  }`}
+                >
+                  {isThai ? "เขาใหญ่ · ประเทศไทย" : "KHAO YAI · THAILAND"}
+                </p>
+              </div>
+
               <p
-                className={`font-display text-[22px] font-light text-[#F7F2EA] sm:text-[24px] ${
-                  isThai ? "leading-[1.5] tracking-normal" : "leading-[1.26] tracking-[0.01em]"
+                className={`mt-4 font-display text-[26px] font-light text-[#F7F2EA] sm:text-[31px] ${
+                  isThai ? "leading-[1.48] tracking-normal" : "leading-[1.2] tracking-[0.005em]"
                 }`}
                 data-testid="footer-tagline"
               >
@@ -187,115 +217,129 @@ export default function Footer() {
                 ))}
               </p>
             </div>
-          </div>
 
-          <address
-            className="flex flex-col items-start gap-2.5 not-italic md:items-end"
-            data-testid="footer-contact"
-          >
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[14px] text-[#F7F2EA] md:justify-end">
-              {t.common.phone?.confirmed === true && t.common.phone?.value && (
-                <>
+            {/* Cols 6–9: Curated Two-Column Estate Directory */}
+            <nav
+              aria-label={f.explore}
+              className="border-t border-[#F7F2EA]/14 pt-8 md:col-span-4 md:border-l md:border-t-0 md:pl-9 md:pt-1"
+              data-testid="footer-nav"
+            >
+              <div className="flex items-center gap-2.5">
+                <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
+                <p
+                  className={`font-editorial-sans text-[#C4AD8A] ${
+                    isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.26em]"
+                  }`}
+                >
+                  {isThai ? "สารบัญโครงการ" : f.explore}
+                </p>
+              </div>
+
+              <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3.5">
+                {footerNavItems.map((item) => (
+                  <li key={item.key}>
+                    <NavLink
+                      to={to(item.path)}
+                      end={item.path === "/"}
+                      className={`luxury-nav-link inline-block py-0.5 text-[11.5px] font-normal text-[#F7F2EA]/88 transition-colors hover:text-[#F7F2EA] ${
+                        isThai ? "text-[14px] tracking-normal" : "uppercase tracking-[0.18em]"
+                      }`}
+                      data-testid={`footer-${item.key}-link`}
+                    >
+                      {f.nav[item.key]}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {/* Cols 10–12: Private Advisory & Verified Coordinates */}
+            <address
+              className="flex flex-col items-start border-t border-[#F7F2EA]/14 pt-8 not-italic md:col-span-3 md:border-l md:border-t-0 md:pl-9 md:pt-1"
+              data-testid="footer-contact"
+            >
+              <div className="flex items-center gap-2.5">
+                <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
+                <p
+                  className={`font-editorial-sans text-[#C4AD8A] ${
+                    isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.26em]"
+                  }`}
+                >
+                  {isThai ? "ติดต่อฝ่ายที่ปรึกษา" : "PRIVATE ADVISORY"}
+                </p>
+              </div>
+
+              <div className="mt-6 flex flex-col items-start gap-2.5">
+                {t.common.phone?.confirmed === true && t.common.phone?.value && (
                   <a
                     href={`tel:${CONTACT.tel}`}
-                    className="luxury-contact-link tracking-[0.02em] text-[#F7F2EA] tabular-nums"
+                    className="luxury-contact-link font-display text-[22px] font-light tracking-[0.03em] text-[#F7F2EA] tabular-nums"
                     data-testid="footer-phone-link"
                   >
                     <span className="luxury-contact-label">{t.common.phone.value}</span>
                   </a>
-                  <span aria-hidden="true" className="text-[#F7F2EA]/30">|</span>
-                </>
-              )}
-              <a
-                href={`mailto:${CONTACT.email}`}
-                className="luxury-contact-link tracking-[0.02em] text-[#F7F2EA]"
-                data-testid="footer-email-link"
-              >
-                <span className="luxury-contact-label">{CONTACT.email}</span>
-              </a>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] uppercase tracking-[0.16em] text-[#F7F2EA]/85">
-              <a
-                href={CONTACT.googleMaps}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={f.mapsTooltip}
-                aria-label={f.mapsTooltip}
-                className="luxury-colophon-link inline-flex items-center gap-1 whitespace-nowrap"
-                data-testid="footer-maps-link"
-              >
-                <span>{f.mapsLabel}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <span aria-hidden="true" className="text-[#F7F2EA]/25">|</span>
-              <a
-                href={CONTACT.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={f.facebookTooltip}
-                aria-label={f.facebookTooltip}
-                className="luxury-colophon-link inline-flex items-center gap-1 whitespace-nowrap"
-                data-testid="footer-facebook-link"
-              >
-                <span>{f.facebookLabel}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </address>
-        </div>
-
-        {/* Tier 2: Full-width horizontal navigation bar with subtle vertical pipe separators */}
-        <nav
-          aria-label={f.explore}
-          className="border-y border-[#F7F2EA]/16 py-4"
-          data-testid="footer-nav"
-        >
-          <ul className="grid grid-cols-2 gap-y-3 sm:grid-cols-4 md:flex md:items-center md:justify-between">
-            {footerNavItems.map((item, idx) => (
-              <li
-                key={item.key}
-                className={`flex flex-1 items-center justify-center ${
-                  idx > 0 ? "md:border-l md:border-[#F7F2EA]/16" : ""
-                }`}
-              >
-                <NavLink
-                  to={to(item.path)}
-                  end={item.path === "/"}
-                  className={`luxury-nav-link whitespace-nowrap px-3 py-1 text-[11px] font-normal text-[#F7F2EA]/90 ${
-                    isThai ? "text-[13.5px] tracking-normal" : "uppercase tracking-[0.18em]"
-                  }`}
-                  data-testid={`footer-${item.key}-link`}
+                )}
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  className="luxury-contact-link text-[13.5px] tracking-[0.03em] text-[#F7F2EA]/86"
+                  data-testid="footer-email-link"
                 >
-                  {f.nav[item.key]}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
+                  <span className="luxury-contact-label">{CONTACT.email}</span>
+                </a>
+              </div>
 
-        {/* Tier 3: Legal Colophon & PDPA Controller (left) | Policy Links (right) */}
-        <div className="flex flex-col gap-4 pb-[max(2.25rem,env(safe-area-inset-bottom))] pt-5 text-left md:flex-row md:items-center md:justify-between">
-          <div className="space-y-1 text-[12px] leading-relaxed text-[#F7F2EA]/78">
-            <p className="text-[#F7F2EA]/92" data-testid="footer-legal">
-              {f.legal}
-            </p>
-            <p data-testid="footer-pdpa-controller">
-              {f.pdpaController}
-            </p>
+              <div className="mt-6 flex flex-wrap items-center gap-3 text-[10.5px] uppercase tracking-[0.18em] text-[#F7F2EA]/86">
+                <a
+                  href={CONTACT.googleMaps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={f.mapsTooltip}
+                  aria-label={f.mapsTooltip}
+                  className="inline-flex min-h-[34px] items-center gap-1.5 border border-[#F7F2EA]/22 px-3 py-1.5 whitespace-nowrap transition-colors duration-300 hover:border-[#C4AD8A] hover:text-[#F7F2EA]"
+                  data-testid="footer-maps-link"
+                >
+                  <span>{f.mapsLabel}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href={CONTACT.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={f.facebookTooltip}
+                  aria-label={f.facebookTooltip}
+                  className="inline-flex min-h-[34px] items-center gap-1.5 border border-[#F7F2EA]/22 px-3 py-1.5 whitespace-nowrap transition-colors duration-300 hover:border-[#C4AD8A] hover:text-[#F7F2EA]"
+                  data-testid="footer-facebook-link"
+                >
+                  <span>{f.facebookLabel}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </address>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-[#F7F2EA]/82">
-            <Link to={to("/privacy")} className="luxury-colophon-link whitespace-nowrap" data-testid="footer-privacy-link">
-              {f.privacyLabel}
-            </Link>
-            <span aria-hidden="true" className="text-[#F7F2EA]/25">|</span>
-            <Link to={to("/terms")} className="luxury-colophon-link whitespace-nowrap" data-testid="footer-terms-link">
-              {f.termsLabel}
-            </Link>
+          {/* Tier 2: Quiet Legal Colophon & PDPA Controller */}
+          <div className="flex flex-col gap-4 border-t border-[#F7F2EA]/14 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-6 text-left md:flex-row md:items-center md:justify-between">
+            <div className="space-y-1 text-[12px] leading-relaxed text-[#F7F2EA]/76">
+              <p className="text-[#F7F2EA]/92" data-testid="footer-legal">
+                {f.legal}
+              </p>
+              <p data-testid="footer-pdpa-controller">
+                {f.pdpaController}
+              </p>
+            </div>
+
+            <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-[#F7F2EA]/82">
+              <Link to={to("/privacy")} className="luxury-colophon-link whitespace-nowrap" data-testid="footer-privacy-link">
+                {f.privacyLabel}
+              </Link>
+              <span aria-hidden="true" className="block bg-[#C4AD8A]/70 editorial-diamond editorial-diamond--small" />
+              <Link to={to("/terms")} className="luxury-colophon-link whitespace-nowrap" data-testid="footer-terms-link">
+                {f.termsLabel}
+              </Link>
+            </div>
           </div>
-        </div>
-      </Reveal>
+        </Reveal>
+      </div>
     </footer>
   );
 }
