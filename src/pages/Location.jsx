@@ -15,7 +15,18 @@ export default function Location() {
 
   const distances = l.gettingHere.rows.slice(1).map(({ destination, distance, time }, idx) => ({
     place: destination,
-    value: idx === 0 ? (isThai ? "90 นาที" : "90 min") : distance === "–" ? time : distance,
+    value:
+      idx === 0
+        ? isThai
+          ? "ประมาณ 90 นาที"
+          : "approx. 90 min"
+        : idx === 1
+          ? isThai
+            ? "ประมาณ 120 นาที"
+            : "approx. 120 min"
+          : distance === "–"
+            ? time
+            : distance,
   }));
 
   const addressText = isThai
@@ -126,8 +137,8 @@ export default function Location() {
                   </h3>
                   <p className="mt-2 max-w-[50ch] font-editorial-sans text-[14.5px] leading-[1.8] text-[#625D58]">
                     {isThai
-                      ? "เดินทางจากกรุงเทพฯ สะดวกสบาย — ราว 90 นาทีจากท่าอากาศยานดอนเมือง และ 179 กม. จากท่าอากาศยานสุวรรณภูมิ"
-                      : "Accessible north-east from Bangkok — approximately 90 minutes from Don Mueang International Airport and 179 km from Suvarnabhumi International Airport."}
+                      ? "เดินทางจากกรุงเทพฯ สะดวกสบาย — ประมาณ 90 นาทีจากท่าอากาศยานดอนเมือง และประมาณ 120 นาทีจากท่าอากาศยานสุวรรณภูมิ"
+                      : "Accessible north-east from Bangkok — approximately 90 minutes from Don Mueang International Airport and approximately 120 minutes from Suvarnabhumi International Airport."}
                   </p>
                 </div>
 
