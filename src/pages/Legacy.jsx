@@ -10,7 +10,6 @@ import Img from "@/components/Img";
 import { ImageReveal, Reveal } from "@/components/motion";
 import ParallaxFrame from "@/components/ParallaxFrame";
 import {
-  DescriptorStrip,
   FullBleedPhotoHero,
 } from "@/components/restored/RestoredPrimitives";
 import { EditableMediaElement } from "@/components/media/EditableMedia";
@@ -128,32 +127,45 @@ export default function Legacy() {
         testid="legacy-hero"
       />
 
-      <DescriptorStrip />
-
-      {/* Horizontal Five-Dimension Chapter Index */}
+      {/* Single Continuous Marquee Strip — Five Brand Dimension Chapters */}
       <nav
         aria-label={isThai ? "บทความปรัชญาทั้งห้ามิติ" : "Five brand dimension chapters"}
-        className="w-full border-b border-[#D8D0C5] bg-[#F7F2EA]"
+        className="w-full overflow-hidden border-b border-[#D8D0C5] bg-[#F7F2EA]"
         data-testid="legacy-chapter-nav"
       >
-        <div className="container-x overflow-x-auto py-5">
-          <ul className="flex min-w-max items-center justify-between gap-7 sm:gap-10">
-            {chapters.map((ch, idx) => (
-              <li key={ch.id} className="inline-flex shrink-0 items-center gap-7 sm:gap-10">
-                <a
-                  href={`#${ch.id}`}
-                  className={`whitespace-nowrap font-editorial-sans text-[#625D58] transition-colors hover:text-[#4A3B34] ${
-                    isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.2em]"
-                  }`}
-                >
-                  {ch.label}
-                </a>
-                {idx < chapters.length - 1 && (
-                  <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
-                )}
-              </li>
+        <div
+          className="relative w-full py-5"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+          }}
+        >
+          <div className="estate-marquee-track flex w-max items-center">
+            {[0, 1, 2, 3].map((copyIdx) => (
+              <div
+                key={`ch-group-${copyIdx}`}
+                aria-hidden={copyIdx > 0 || undefined}
+                className="flex shrink-0 items-center gap-8 pr-8 sm:gap-10 sm:pr-10"
+              >
+                {chapters.map((ch) => (
+                  <div key={`${copyIdx}-${ch.id}`} className="inline-flex shrink-0 items-center gap-8 sm:gap-10">
+                    <a
+                      href={`#${ch.id}`}
+                      tabIndex={copyIdx > 0 ? -1 : undefined}
+                      className={`whitespace-nowrap font-editorial-sans text-[#625D58] transition-colors hover:text-[#4A3B34] ${
+                        isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.2em]"
+                      }`}
+                    >
+                      {ch.label}
+                    </a>
+                    <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
+                  </div>
+                ))}
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </nav>
 
