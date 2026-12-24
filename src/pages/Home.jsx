@@ -78,9 +78,9 @@ export default function Home({ preview = false }) {
   const estatePhoto = resolveSlot("home.estate.photograph", lang, {
     kind: "video",
     src: "/media/home-estate-plate.mp4",
-    poster: "/assets/estate-valley-sunset.jpg",
+    poster: "/media/home-estate-plate-poster.jpg",
     alt: h.photograph.alt,
-    objectPosition: "50% 54%",
+    objectPosition: "50% 38%",
   });
 
   usePageMeta(h.metaTitle, h.metaDesc, { noindex: preview });
@@ -183,9 +183,9 @@ export default function Home({ preview = false }) {
               <EditableMediaElement
                 slotId="home.estate.photograph"
                 fallbackSrc="/media/home-estate-plate.mp4"
-                fallbackPoster="/assets/estate-valley-sunset.jpg"
+                fallbackPoster="/media/home-estate-plate-poster.jpg"
                 fallbackAlt={h.photograph.alt}
-                fallbackPosition="50% 54%"
+                fallbackPosition="50% 38%"
                 className="h-full w-full object-cover"
               />
             </ParallaxFrame>
