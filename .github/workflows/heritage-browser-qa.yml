@@ -1,0 +1,50 @@
+name: Heritage browser QA (isolated)
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.head_ref == 'preview/heritage-editorial-20261224'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HERITAGE_FIXTURE_PASSWORD: heritage-local-test-only
+      SITE_ACCESS_ENABLED: "true"
+      SITE_ACCESS_PASSWORD: heritage-local-test-only
+      SITE_ACCESS_SECRET: heritage-ephemeral-fixture-secret
+      PORT: "4173"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Install isolated test browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/heritage-browser" --no-save playwright@1.66.1
+          "$RUNNER_TEMP/heritage-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Start local build and test all routes
+        run: |
+          npm run start > "$RUNNER_TEMP/heritage-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 45); do
+            if curl --fail --silent http://127.0.0.1:4173/api/health > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/api/health > /dev/null
+          NODE_PATH="$RUNNER_TEMP/heritage-browser/node_modules" node scripts/heritage-browser-acceptance.cjs
+      - name: Upload local server log
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: heritage-local-server
+          path: ${{ runner.temp }}/heritage-server.log
+          if-no-files-found: ignore

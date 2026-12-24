@@ -186,6 +186,8 @@ function App() {
                     }
                   />
                   <Route path="/admin/edit" element={<Navigate to="/edit" replace />} />
+                  <Route path="/th/edit" element={<LanguageProvider lang="th"><ErrorBoundary resetKey="/th/edit"><Suspense fallback={<PageLoader />}><SiteEditor /></Suspense></ErrorBoundary></LanguageProvider>} />
+                  <Route path="/th/admin/edit" element={<Navigate to="/th/edit" replace />} />
                   <Route path="/th/*" element={<LocaleSite lang="th" />} />
                   <Route path="/*" element={<LocaleSite lang="en" />} />
                 </Routes>

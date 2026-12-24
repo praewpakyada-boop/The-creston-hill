@@ -258,7 +258,7 @@ function buildPreviewUrl(route, lang, previewState, clickToEdit = true) {
 export default function SiteEditor() {
   const [mode, setMode] = useState("media"); // "media" | "text" | "brand" | "ai" | "sheets" | "galleries" | "revisions"
   const [pageId, setPageId] = useState("home");
-  const [previewLang, setPreviewLang] = useState("en");
+  const [previewLang, setPreviewLang] = useState(() => /^\/th(?:\/|$)/.test(window.location.pathname) ? "th" : "en");
   const [previewState, setPreviewState] = useState("draft"); // "draft" | "published"
   const [viewport, setViewport] = useState("desktop"); // "desktop" | "tablet" | "mobile"
   const [canvasZoom, setCanvasZoom] = useState(100); // 100 | 75
