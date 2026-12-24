@@ -1,8 +1,13 @@
 import { isEditorialRewriteKey } from "../../src/lib/editorialRewritePolicy.js";
-import { createBlobStore, consumeQuota } from "../_adobe/durableStore.js";
+import { createBlobStore, consumeQuota, type BlobStoreCredentials } from "../_adobe/durableStore.js";
 
 type Language = "en" | "th";
 type Rewrite = { key: string; lang: Language; source: string; instruction: string };
+type RewriteOptions = {
+  oidcToken?: string;
+  quotaPrefix?: string;
+  quotaCredentials?: BlobStoreCredentials | null;
+};
 
 export function parseRewrite(body: unknown): Rewrite | null {
   if (!body || typeof body !== "object") return null;
@@ -24,16 +29,20 @@ export function validateRewrite(source: string, output: unknown): string | null 
   return value;
 }
 
-export async function handleEditorialRewrite(body: unknown, res: any) {
+export async function handleEditorialRewrite(body: unknown, res: any, options: RewriteOptions = {}) {
   if (process.env.VERCEL_ENV !== "preview") return res.status(403).json({ error: "AI rewriting is preview-only." });
   const input = parseRewrite(body);
   if (!input) return res.status(400).json({ error: "Select a supported editorial field and a valid instruction." });
-  const token = process.env.VERCEL_OIDC_TOKEN || process.env.AI_GATEWAY_API_KEY;
-  if (!token || !process.env.MEDIA_BLOB_READ_WRITE_TOKEN) {
+  const token = options.oidcToken || process.env.VERCEL_OIDC_TOKEN || process.env.AI_GATEWAY_API_KEY;
+  const hasExplicitQuota = "quotaCredentials" in options;
+  const hasQuotaStore = hasExplicitQuota ? Boolean(options.quotaCredentials) : Boolean(process.env.MEDIA_BLOB_READ_WRITE_TOKEN);
+  if (!token || !hasQuotaStore) {
     return res.status(503).json({ error: "AI or shared quota storage is not configured. Manual editing remains available." });
   }
   try {
-    const quota = createBlobStore("site-editor/preview/ai-quota");
+    const quota = hasExplicitQuota
+      ? createBlobStore(options.quotaPrefix || "site-editor/preview/ai-quota", options.quotaCredentials!)
+      : createBlobStore("site-editor/preview/ai-quota");
     const now = Date.now();
     const minute = Math.floor(now / 60000);
     const day = new Date(now).toISOString().slice(0, 10);

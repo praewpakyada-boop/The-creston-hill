@@ -85,6 +85,7 @@ import {
   rollbackCloudRevision,
   saveCloudDraft,
   saveMediaBlob,
+  setCachedCloudState,
   setGalleryOverride,
   setMediaOverride,
   setTextOverride,
@@ -376,16 +377,14 @@ export default function SiteEditor() {
   const hydrateFromCloudSnapshot = useCallback((data) => {
     const source = data?.draft?.hasUnpublishedChanges ? data.draft : data?.published;
     if (!source) return;
-    const localText = readTextOverrides();
-    const localMedia = readMediaOverrides();
-    const localGalleries = readGalleryOverrides();
-
+    // Cloud state is authoritative after unlock so reloads verify cloud persistence
+    // and reset/cleared overrides never resurrect from stale browser storage.
     writeTextOverrides({
-      en: { ...(source?.text?.en || {}), ...(localText.en || {}) },
-      th: { ...(source?.text?.th || {}), ...(localText.th || {}) },
+      en: { ...(source?.text?.en || {}) },
+      th: { ...(source?.text?.th || {}) },
     });
-    writeMediaOverrides({ ...(source?.media || {}), ...(localMedia || {}) });
-    writeGalleryOverrides({ ...(source?.galleries || {}), ...(localGalleries || {}) });
+    writeMediaOverrides({ ...(source?.media || {}) });
+    writeGalleryOverrides({ ...(source?.galleries || {}) });
   }, []);
 
   const unlockAdminSession = useCallback(
@@ -403,6 +402,7 @@ export default function SiteEditor() {
         setPrivateDraftMedia(Boolean(adminData.privateDraftMedia) || import.meta.env.VITE_OWNER_LIVE_STUDIO === "1");
         setProductionHold(adminData.productionHold !== false);
         setCloudState(adminData);
+        setEditorPin(trimmed);
         setAdminAuthed(true);
         try {
           window.sessionStorage.setItem("ch_editor_pin", trimmed);
@@ -436,18 +436,62 @@ export default function SiteEditor() {
     [hydrateFromCloudSnapshot, showToast],
   );
 
-  const lockAdminSession = useCallback(() => {
-    if (privateDraftMedia && editorPin) void fetch("/api/editor?action=lock-session", { method: "POST", headers: { "x-editor-pin-encoded": encodeURIComponent(editorPin), "Content-Type": "application/json" }, body: "{}" }).catch(() => {});
+  const lockAdminSession = useCallback(async () => {
+    const activePin = editorPin;
+    if (autoSaveTimerRef.current) {
+      window.clearTimeout(autoSaveTimerRef.current);
+      autoSaveTimerRef.current = null;
+      if (cloudEnabled && adminAuthed && activePin) {
+        try {
+          const snap = {
+            text: readTextOverrides(),
+            media: readMediaOverrides(),
+            galleries: readGalleryOverrides(),
+          };
+          await queuedSave(snap, activePin);
+        } catch {
+          // Proceed with locking even if the final debounced save failed.
+        }
+      }
+    }
+    if (privateDraftMedia && activePin) {
+      try {
+        await fetch("/api/editor?action=lock-session", {
+          method: "POST",
+          headers: { "x-editor-pin-encoded": encodeURIComponent(activePin), "Content-Type": "application/json" },
+          body: "{}",
+          keepalive: true,
+        });
+      } catch {
+        // ignore network error while clearing local session
+      }
+    }
     setAdminAuthed(false);
     setEditorPin("");
     setAuthError("");
+    setShowPublishBox(false);
+    setAutoSaveState("idle");
+    lastSyncedHashRef.current = "";
+    const publicOnly = cloudState ? {
+      cloudEnabled: cloudState.cloudEnabled,
+      pinRequired: cloudState.pinRequired,
+      productionHold: cloudState.productionHold,
+      privateDraftMedia: cloudState.privateDraftMedia,
+      published: cloudState.published,
+    } : null;
+    setCloudState(publicOnly);
+    setCachedCloudState(publicOnly);
+    clearAllTextOverrides();
+    await clearAllMediaOverrides();
+    clearAllGalleryOverrides();
+    setIframeKey((k) => k + 1);
     try {
       window.sessionStorage.removeItem("ch_editor_pin");
     } catch {
       // ignore
     }
     showToast("Administrator session locked.");
-  }, [showToast, privateDraftMedia, editorPin]);
+  }, [showToast, privateDraftMedia, editorPin, cloudEnabled, adminAuthed, queuedSave, cloudState]);
 
   // Load public Cloud state on mount; if a session PIN exists, verify against /api/editor?action=admin-state
   const loadCloud = useCallback(async () => {
@@ -826,8 +870,13 @@ export default function SiteEditor() {
         if (uploaded.library) {
           setCloudState((s) => (s ? { ...s, library: uploaded.library } : s));
         }
+        const snap = currentSnapshot();
+        const updated = await queuedSave(snap, editorPin);
+        lastSyncedHashRef.current = JSON.stringify(snap);
+        setCloudState(updated);
+        setAutoSaveState("saved");
         showToast(
-          `Uploaded "${file.name}" to ${privateDraftMedia ? "private draft storage" : "Vercel Cloud"}. Draft preview updated.`,
+          `Uploaded "${file.name}" to ${privateDraftMedia ? "private draft storage" : "Vercel Cloud"} and saved draft.`,
         );
       } else {
         const blobKey = `slot_${activeSlot.id}_${Date.now()}`;
@@ -916,12 +965,13 @@ export default function SiteEditor() {
   const handleGalleryUpload = async (file) => {
     if (!file || !selectedGalleryId) return;
     if (privateDraftMedia && !adminAuthed) { showToast("Unlock the owner session before uploading private media.", "err"); return; }
-    if (isExcludedMediaName(file.name) || file.size > 250 * 1024 * 1024 || !/^(image|video)\//.test(file.type)) { showToast("Excluded, unsupported, or oversized media.", "err"); return; }
+    const isVideo = file.type.startsWith("video/") || /\.(mp4|webm|mov|m4v)$/i.test(file.name);
+    const isImage = file.type.startsWith("image/") || /\.(jpe?g|png|webp|avif|gif)$/i.test(file.name);
+    if (isExcludedMediaName(file.name) || file.size > 250 * 1024 * 1024 || (!isVideo && !isImage)) { showToast("Excluded, unsupported, or oversized media.", "err"); return; }
     setBusyAction("uploading");
     try {
       await saveQueueRef.current;
       let url;
-      const isVideo = file.type.startsWith("video/") || /\.(mp4|webm|mov|m4v)$/i.test(file.name);
       if (cloudEnabled && adminAuthed) {
         const uploaded = await uploadFileToCloud(file, editorPin, privateDraftMedia);
         url = uploaded.url;
@@ -941,7 +991,14 @@ export default function SiteEditor() {
         caption: { en: "", th: "" },
       };
       updateGalleryItems([...activeGalleryItems, newItem]);
-      showToast(`Added "${file.name}" to ${activeGalleryDef?.label}`);
+      if (cloudEnabled && adminAuthed) {
+        const snap = currentSnapshot();
+        const updated = await queuedSave(snap, editorPin);
+        lastSyncedHashRef.current = JSON.stringify(snap);
+        setCloudState(updated);
+        setAutoSaveState("saved");
+      }
+      showToast(`Added "${file.name}" to ${activeGalleryDef?.label}${cloudEnabled && adminAuthed ? " and saved draft" : ""}`);
     } catch (err) {
       showToast(err?.message || "Gallery upload failed.", "err");
     } finally {
@@ -1513,8 +1570,9 @@ export default function SiteEditor() {
           <select
             aria-label="Select page"
             value={pageId}
+            disabled={studioLocked}
             onChange={(e) => setPageId(e.target.value)}
-            className="h-7 border border-white/15 bg-[#242126] px-2 font-editorial-sans text-[11px] text-[#F7F2EA] outline-none focus:border-[#C4AD8A]"
+            className="h-7 border border-white/15 bg-[#242126] px-2 font-editorial-sans text-[11px] text-[#F7F2EA] outline-none focus:border-[#C4AD8A] disabled:opacity-40"
             data-testid="editor-page-select"
           >
             {EDITOR_PAGES.map((p) => (
@@ -1529,8 +1587,9 @@ export default function SiteEditor() {
               <button
                 key={l}
                 type="button"
+                disabled={studioLocked}
                 onClick={() => setPreviewLang(l)}
-                className={`h-full px-2 font-editorial-sans text-[10px] uppercase ${
+                className={`h-full px-2 font-editorial-sans text-[10px] uppercase disabled:opacity-40 ${
                   previewLang === l ? "bg-[#C4AD8A] font-semibold text-[#161518]" : "text-[#F7F2EA]/75 hover:text-white"
                 }`}
               >
@@ -1551,8 +1610,9 @@ export default function SiteEditor() {
                 <button
                   key={vp.id}
                   type="button"
+                  disabled={studioLocked}
                   onClick={() => setViewport(vp.id)}
-                  className={`inline-flex h-7 items-center border px-2 text-[11px] ${
+                  className={`inline-flex h-7 items-center border px-2 text-[11px] disabled:opacity-40 ${
                     viewport === vp.id
                       ? "border-[#C4AD8A] bg-[#C4AD8A] text-[#161518]"
                       : "border-white/15 bg-[#242126] text-[#E5DDD2] hover:border-white/40"
@@ -1569,8 +1629,9 @@ export default function SiteEditor() {
                 <button
                   key={z}
                   type="button"
+                  disabled={studioLocked}
                   onClick={() => setCanvasZoom(z)}
-                  className={`h-full px-1.5 font-mono text-[10px] ${
+                  className={`h-full px-1.5 font-mono text-[10px] disabled:opacity-40 ${
                     canvasZoom === z ? "bg-white/15 font-semibold text-[#F7F2EA]" : "text-[#A49386] hover:text-white"
                   }`}
                   title={`Canvas Zoom ${z}%`}
@@ -1582,8 +1643,9 @@ export default function SiteEditor() {
 
             <button
               type="button"
+              disabled={studioLocked}
               onClick={() => setShowGridOverlay((v) => !v)}
-              className={`inline-flex h-7 items-center gap-1 border px-2 text-[10px] uppercase tracking-[0.08em] ${
+              className={`inline-flex h-7 items-center gap-1 border px-2 text-[10px] uppercase tracking-[0.08em] disabled:opacity-40 ${
                 showGridOverlay
                   ? "border-[#C4AD8A] bg-[#C4AD8A] font-semibold text-[#161518]"
                   : "border-white/15 bg-[#242126] text-[#E5DDD2] hover:border-white/40"
@@ -1653,7 +1715,7 @@ export default function SiteEditor() {
             type="button"
             onClick={handleExport}
             disabled={studioLocked}
-            className="inline-flex h-7 items-center border border-white/15 bg-[#242126] px-2 text-[#E5DDD2] hover:border-[#C4AD8A]"
+            className="inline-flex h-7 items-center border border-white/15 bg-[#242126] px-2 text-[#E5DDD2] hover:border-[#C4AD8A] disabled:opacity-40"
             title="Export JSON backup"
           >
             <Download className="h-3.5 w-3.5" />
@@ -1662,7 +1724,7 @@ export default function SiteEditor() {
             type="button"
             onClick={() => importInputRef.current?.click()}
             disabled={studioLocked}
-            className="inline-flex h-7 items-center border border-white/15 bg-[#242126] px-2 text-[#E5DDD2] hover:border-[#C4AD8A]"
+            className="inline-flex h-7 items-center border border-white/15 bg-[#242126] px-2 text-[#E5DDD2] hover:border-[#C4AD8A] disabled:opacity-40"
             title="Import JSON backup"
           >
             <Upload className="h-3.5 w-3.5" />
@@ -1691,8 +1753,9 @@ export default function SiteEditor() {
 
           <button
             type="button"
+            disabled={studioLocked}
             onClick={() => setShowLeftDrawer((v) => !v)}
-            className={`inline-flex h-7 items-center border px-2 ${
+            className={`inline-flex h-7 items-center border px-2 disabled:opacity-40 ${
               showLeftDrawer ? "border-[#C4AD8A]/60 bg-[#2A262B] text-[#C4AD8A]" : "border-white/15 bg-[#242126] text-[#A49386]"
             }`}
             title="Toggle Left Studio Drawer"
@@ -1702,8 +1765,9 @@ export default function SiteEditor() {
 
           <button
             type="button"
+            disabled={studioLocked}
             onClick={() => setShowInspector((v) => !v)}
-            className={`hidden h-7 items-center border px-2 lg:inline-flex ${
+            className={`hidden h-7 items-center border px-2 disabled:opacity-40 lg:inline-flex ${
               showInspector ? "border-[#C4AD8A]/60 bg-[#2A262B] text-[#C4AD8A]" : "border-white/15 bg-[#242126] text-[#A49386]"
             }`}
             title="Toggle Adobe Properties Inspector"
@@ -1713,12 +1777,13 @@ export default function SiteEditor() {
 
           <button
             type="button"
+            disabled={studioLocked}
             onClick={() => {
               setMode("ai");
               setShowLeftDrawer(true);
             }}
-            className="inline-flex h-7 items-center gap-1 rounded bg-[#2563EB] px-2.5 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-white hover:bg-[#1D4ED8]"
-            title="Open editing tools and AI rewrite"
+            className="inline-flex h-7 items-center gap-1 rounded bg-[#2563EB] px-2.5 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-white hover:bg-[#1D4ED8] disabled:opacity-40"
+            title={studioLocked ? "Unlock with Administrator PIN to use AI tools" : "Open editing tools and AI rewrite"}
           >
             <Sparkles className="h-3 w-3" />
             <span>AI</span>
@@ -1766,17 +1831,26 @@ export default function SiteEditor() {
         </form>
       )}
 
-      {/* Configuration Notice when Private Blob Token or 24+ char PIN is not yet set on Vercel */}
+      {/* Configuration Notice when Private Blob Storage or 24+ char PIN is not available */}
       {!cloudLoading && !cloudEnabled && (
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#D8D0C5] bg-[#EFE7DC]/80 px-4 py-1.5 text-[11.5px] text-[#625D58]">
-          <span>
-            <strong className="text-[#4A3B34]">Local Live Mode:</strong> Real-time preview edits are active in this
-            browser. To sync Private Cloud Drafts across devices, connect{" "}
-            <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN</code> (or{" "}
-            <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PRIVATE_BLOB_TOKEN</code>) and{" "}
-            <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PIN</code> (24+ chars) in Vercel
-            Environment Variables.
-          </span>
+          {privateDraftMedia ? (
+            <span>
+              <strong className="text-[#4A3B34]">Private Preview Storage Unavailable:</strong> Check OIDC authentication,{" "}
+              <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PREVIEW_STORE_ID</code>, and{" "}
+              <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PIN</code> (24+ chars) in Vercel Preview
+              Environment Variables.
+            </span>
+          ) : (
+            <span>
+              <strong className="text-[#4A3B34]">Local Live Mode:</strong> Real-time preview edits are active in this
+              browser. To sync Private Cloud Drafts across devices, connect{" "}
+              <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN</code> (or{" "}
+              <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PRIVATE_BLOB_TOKEN</code>) and{" "}
+              <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PIN</code> (24+ chars) in Vercel
+              Environment Variables.
+            </span>
+          )}
         </div>
       )}
 
