@@ -55,10 +55,10 @@ export const MEDIA_SLOTS = [
     aspectRatio: "16:9",
     essential: true,
     defaultKind: "video",
-    defaultSrc: "/media/hero-valley.mp4?v=7",
-    defaultPoster: "/media/hero-valley.jpg?v=6",
+    defaultSrc: "/media/home-hero-owner-20261224.mp4",
+    defaultPoster: "/media/home-hero-owner-20261224.jpg",
     defaultFocal: { x: 50, y: 50 },
-    defaultAlt: { en: "Aerial view of The Creston Hill valley in Khao Yai", th: "ภาพมุมสูงของหุบเขาเดอะ เครสตัน ฮิลล์ เขาใหญ่" },
+    defaultAlt: { en: "Architectural details and a framed mountain view in Khao Yai", th: "รายละเอียดงานสถาปัตยกรรมและทิวเขาที่มองผ่านกรอบหน้าต่างในเขาใหญ่" },
   },
   {
     id: "home.estate.photograph",

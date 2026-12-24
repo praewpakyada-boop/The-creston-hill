@@ -8,7 +8,7 @@ import test, { after, afterEach, beforeEach } from "node:test";
 import { MockAgent, getGlobalDispatcher, setGlobalDispatcher } from "undici";
 import editorHandler from "../api/editor.ts";
 
-const keys = ["BLOB_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_BLOB_TOKEN", "SITE_EDITOR_PIN", "VERCEL_ENV", "VERCEL_BLOB_RETRIES", "VERCEL_BLOB_API_URL"];
+const keys = ["BLOB_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_BLOB_TOKEN", "SITE_EDITOR_PIN", "VERCEL_ENV", "VERCEL_GIT_COMMIT_REF", "VERCEL_BLOB_RETRIES", "VERCEL_BLOB_API_URL"];
 const originalEnv = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
 new Response();
 const originalDispatcher = getGlobalDispatcher();
@@ -26,6 +26,7 @@ beforeEach(() => {
   delete process.env.SITE_EDITOR_PRIVATE_BLOB_TOKEN;
   process.env.SITE_EDITOR_PIN = PIN;
   process.env.VERCEL_ENV = "production";
+  delete process.env.VERCEL_GIT_COMMIT_REF;
   process.env.VERCEL_BLOB_RETRIES = "0";
   process.env.VERCEL_BLOB_API_URL = api;
 });
@@ -217,4 +218,90 @@ test("encoded Unicode PIN is verified without exposing credentials", async () =>
     assert.equal(status, 401);
   }
   agent.assertNoPendingInterceptors();
+});
+
+
+test("AI rewrite rejects unauthenticated and production requests before provider access", async (t) => {
+  const dispatch = t.mock.method(agent, "dispatch");
+  const body = { key: "home.hero.lead", lang: "th", source: "ที่ดินเขาใหญ่", instruction: "" };
+  assert.equal((await invoke("ai-rewrite", { pin: null, body })).status, 401);
+  assert.equal((await invoke("ai-rewrite", { body })).status, 403);
+  process.env.VERCEL_ENV = "preview";
+  assert.equal((await invoke("ai-rewrite", { body: { ...body, key: "nav.home" } })).status, 400);
+  assert.equal(dispatch.mock.callCount(), 0);
+});
+test("AI rewrite input and output policy protects locked fields and facts", async () => {
+  const { parseRewrite, validateRewrite } = await import("../api/_lib/editorialRewrite.ts");
+  assert.ok(parseRewrite({ key: "home.hero.lead", lang: "en", source: "Private land", instruction: "" }));
+  assert.equal(parseRewrite({ key: "legal.privacy", lang: "en", source: "Private land", instruction: "" }), null);
+  assert.equal(validateRewrite("4 references", "5 references"), null);
+  assert.equal(validateRewrite("Private land", "Luxury villa for sale"), null);
+  assert.equal(validateRewrite("Private land", "Private land in Khao Yai"), "Private land in Khao Yai");
+});
+
+for (const [branch, namespace] of [
+  ["preview/owner-live-studio-20261224", "owner-live-studio-20261224"],
+  ["integration/latest-unified-20261224", "latest-unified-20261224"],
+]) {
+test(`${branch} seeds latest hero and writes only to its own private draft`, async () => {
+  process.env.VERCEL_ENV = "preview";
+  process.env.VERCEL_GIT_COMMIT_REF = branch;
+  const path = `site-editor/preview/${namespace}/private-state-v3.json`;
+  interceptRead(path, { status: 404, body: "Not found" });
+  interceptRead("site-editor/private-state-v3.json", { status: 200, body: JSON.stringify(stateFixture()) });
+  const start = await invoke("admin-state", { method: "GET" });
+  assert.equal(start.status, 200);
+  assert.equal(start.payload.privateDraftMedia, true);
+  assert.equal(start.payload.studioMediaPrefix, `site-editor/preview/${namespace}/media/`);
+  assert.equal(start.payload.productionHold, true);
+  assert.equal(start.payload.draft.media["home.hero.media"].src, "/media/home-hero-owner-20261224.mp4");
+  interceptRead(path, { status: 404, body: "Not found" });
+  interceptRead("site-editor/private-state-v3.json", { status: 200, body: JSON.stringify(stateFixture()) });
+  let written: any;
+  interceptWrite(path, b => { written = b; });
+  const saved = await invoke("save-draft", { body: { ...start.payload.draft } });
+  assert.equal(saved.status, 200);
+  assert.equal(written.published.revisionId, "rev_live");
+  assert.equal(written.draft.media["home.hero.media"].src, "/media/home-hero-owner-20261224.mp4");
+  agent.assertNoPendingInterceptors();
+});
+
+}
+
+test("AI and private draft media reject anonymous access; locked copy and publish remain blocked", async () => {
+  process.env.VERCEL_ENV = "preview";
+  process.env.VERCEL_GIT_COMMIT_REF = "preview/owner-live-studio-20261224";
+  assert.equal((await invoke("ai-copy", { pin: null })).status, 401);
+  assert.equal((await invoke("studio-media", { method: "GET", pin: null })).status, 401);
+  assert.equal((await invoke("ai-copy", { body: { key: "nav.home", en: "Home", th: "หน้าแรก", instruction: "Rewrite" } })).status, 400);
+  assert.equal((await invoke("publish", { body: {} })).status, 423);
+});
+
+
+test("unified preview keeps both AI actions authenticated and publication locked", async (t) => {
+  process.env.VERCEL_ENV = "preview";
+  process.env.VERCEL_GIT_COMMIT_REF = "integration/latest-unified-20261224";
+  const dispatch = t.mock.method(agent, "dispatch");
+  for (const action of ["ai-copy", "ai-rewrite", "studio-media"]) {
+    assert.equal((await invoke(action, { method: action === "studio-media" ? "GET" : "POST", pin: null })).status, 401);
+  }
+  for (const action of ["publish", "rollback", "delete-asset"]) {
+    assert.equal((await invoke(action)).status, 423);
+  }
+  assert.equal((await invoke("ai-copy", { body: { key: "nav.home", en: "Home", th: "หน้าแรก", instruction: "Rewrite" } })).status, 400);
+  assert.equal((await invoke("ai-rewrite", { body: { key: "nav.home", lang: "en", source: "Home", instruction: "" } })).status, 400);
+  assert.equal(dispatch.mock.callCount(), 0);
+});
+
+
+test("unified studio refuses assets from the source preview namespace before storage access", async (t) => {
+  process.env.VERCEL_ENV = "preview";
+  process.env.VERCEL_GIT_COMMIT_REF = "integration/latest-unified-20261224";
+  const dispatch = t.mock.method(agent, "dispatch");
+  const result = await invoke("register-asset", { body: {
+    pathname: "site-editor/preview/owner-live-studio-20261224/media/photos/test.jpg",
+    url: `${privOrigin}/site-editor/preview/owner-live-studio-20261224/media/photos/test.jpg`,
+  } });
+  assert.equal(result.status, 400);
+  assert.equal(dispatch.mock.callCount(), 0);
 });

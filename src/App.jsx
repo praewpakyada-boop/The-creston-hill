@@ -3,6 +3,7 @@ import "@/assets/cursor/creston-cursor.css";
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useParams, Navigate } from "react-router-dom";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import { Analytics } from "@vercel/analytics/react";
 import { MotionConfig } from "framer-motion";
 import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
 import { CookieConsentProvider } from "@/context/CookieConsentContext";
@@ -194,6 +195,7 @@ function App() {
         </CookieConsentProvider>
       </SitePasswordGate>
       <SpeedInsights />
+      <Analytics />
     </MotionConfig>
   );
 }
