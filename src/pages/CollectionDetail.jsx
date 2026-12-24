@@ -162,8 +162,8 @@ export default function ResidenceDetail() {
 
           {/* Right Column: Double-Framed Sculpted Architectural Specification Ledger */}
           <Reveal delay={0.08} className="text-left lg:col-span-7">
-            <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
-              <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 sm:p-9">
+            <div className="border border-[#D8D0C5] bg-[#EFE7DC] p-2">
+              <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA] p-7 sm:p-9">
                 {/* Large Numerical Specifications Bar */}
                 <dl
                   className="grid grid-cols-1 gap-8 border-b border-[#D8D0C5] pb-8 sm:grid-cols-3"

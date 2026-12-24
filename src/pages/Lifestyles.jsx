@@ -216,16 +216,16 @@ export default function Lifestyles() {
       <EditorialSequence page="lifestyles">
       <section
         id="lifestyles-moments"
-        className="relative scroll-mt-12 overflow-hidden bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28"
+        className="relative scroll-mt-12 overflow-hidden bg-[#F7F2EA] py-20 md:py-28"
         data-testid="lifestyles-moments"
       >
-        {/* Lifestyle Signature Motif: Serene Valley Horizon & Lakeside Ripple Curves */}
+        {/* Lifestyle Signature Motif: Quiet Valley Horizon Hairlines */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 620"
           fill="none"
           preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.42]"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]"
         >
           <path d="M -80 180 C 260 120, 520 240, 860 170 C 1120 115, 1300 200, 1520 155" stroke="#C4AD8A" strokeWidth="0.85" />
           <path d="M -80 220 C 280 165, 540 275, 880 210 C 1140 160, 1320 235, 1520 195" stroke="#D8D0C5" strokeWidth="0.75" />
@@ -244,7 +244,7 @@ export default function Lifestyles() {
                   {moment.resolved.empty ? (
                     <EmptySlotAdminPlaceholder slotId={moment.slotId} className="aspect-[3/4]" />
                   ) : (
-                    <div className="group border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_72px_-40px_rgba(74,59,52,0.28)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_36px_80px_-36px_rgba(74,59,52,0.34)]">
+                    <div className="group border border-[#D8D0C5] bg-[#EFE7DC] p-2 transition-colors duration-400 hover:border-[#C4AD8A]">
                       <button
                         ref={(el) => {
                           triggerRefs.current[idx] = el;

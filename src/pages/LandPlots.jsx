@@ -393,7 +393,7 @@ export default function LandPlots({ variant = "masterplan" }) {
       {/* Aerial Spatial Overview */}
       {(!aerialOverview.empty || visualEditMode) && (
         <Reveal as="figure" id="land-details" className="container-x border-b border-walnut/12 py-16 md:py-24" data-testid="land-aerial">
-          <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
+          <div className="border border-[#D8D0C5] bg-[#EFE7DC] p-2">
             <div className="relative aspect-[16/9] overflow-hidden bg-limestone md:aspect-[2.2/1]">
               <EditableMediaElement
                 slotId="land.aerial.overview"
@@ -412,7 +412,7 @@ export default function LandPlots({ variant = "masterplan" }) {
       {PUBLICATION_GATES.cadastralGeometryApproved ? (
         <section
           id="land-facts"
-          className="relative overflow-hidden border-t border-[#D8D0C5] bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28"
+          className="relative overflow-hidden border-t border-[#D8D0C5] bg-[#EFE7DC] py-20 md:py-28"
           data-testid="land-facts"
         >
           <TopographicContours />
@@ -444,9 +444,9 @@ export default function LandPlots({ variant = "masterplan" }) {
               </div>
             </Reveal>
 
-            {/* Double-Framed Sculpted Architectural Ledger Panel */}
+            {/* Double-Framed Architectural Ledger Panel */}
             <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
-              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 text-left shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
+              <div className="border border-[#D8D0C5] bg-[#F7F2EA] p-2 text-left">
                 <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA] px-6 py-8 sm:px-10 sm:py-10">
                   <dl className="divide-y divide-[#D8D0C5]">
                     {l.facts.items.map((f, i) => (

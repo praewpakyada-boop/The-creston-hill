@@ -67,17 +67,17 @@ export default function Enquiry() {
       {/* Sculpted Private Advisory Contact & Double-Framed Enquiry Form — Estate Crest Drafting Motif */}
       <section
         id="contact-enquiry"
-        className="relative scroll-mt-12 overflow-hidden bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28 lg:py-32"
+        className="relative scroll-mt-12 overflow-hidden bg-[#F7F2EA] py-20 md:py-28 lg:py-32"
         data-testid="contact-enquiry"
         data-motion-exclude="true"
       >
-        {/* Enquiry Signature Motif: Private Correspondence Architectural Frame & Seal Curves */}
+        {/* Enquiry Signature Motif: Quiet Correspondence Architectural Frame */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 780"
           fill="none"
           preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.42]"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]"
         >
           <rect x="64" y="48" width="1312" height="684" stroke="#D8D0C5" strokeWidth="0.75" />
           <rect x="84" y="68" width="1272" height="644" stroke="#C4AD8A" strokeWidth="0.65" strokeDasharray="4 8" />
@@ -85,17 +85,11 @@ export default function Enquiry() {
           <circle cx="240" cy="610" r="120" stroke="#C4AD8A" strokeWidth="0.65" strokeDasharray="3 6" />
         </svg>
 
-        {/* Deep espresso backdrop plate (full-bleed right) behind the form — floating, layered depth */}
+        {/* Assouline Book-Linen Espresso backdrop plate behind the correspondence folio */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-12 right-0 top-12 hidden w-[42%] overflow-hidden bg-[#3A2E28] lg:block"
+          className="heritage-surface-dark pointer-events-none absolute bottom-12 right-0 top-12 hidden w-[42%] overflow-hidden lg:block"
         >
-          <img
-            src="/assets/location-gate-poster.jpg"
-            alt=""
-            className="h-full w-full object-cover opacity-[0.22] mix-blend-luminosity"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#2A201A]/40 via-transparent to-[#2A201A]/70" />
           <div className="absolute inset-y-6 left-6 right-0 border-y border-l border-[#C4AD8A]/25" />
         </div>
 
@@ -126,7 +120,7 @@ export default function Enquiry() {
                 {details.map((d, idx) => (
                   <div
                     key={d.label}
-                    className="group relative -mx-4 border-b border-[#D8D0C5] px-4 py-5 text-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#FBF8F3] hover:shadow-[0_18px_40px_-28px_rgba(74,59,52,0.35)]"
+                    className="group relative -mx-4 border-b border-[#D8D0C5] px-4 py-5 text-left transition-colors duration-300 hover:bg-[#EFE7DC]/55"
                     data-testid={d.testid}
                   >
                     <span
@@ -189,9 +183,9 @@ export default function Enquiry() {
                   aria-hidden="true"
                   className="absolute inset-0 hidden translate-x-4 translate-y-4 border border-[#C4AD8A]/55 lg:block"
                 />
-                <div className="relative border border-[#D8D0C5] bg-[#FBF8F3] p-2.5 shadow-[0_2px_4px_rgba(74,59,52,0.05),0_24px_48px_-20px_rgba(74,59,52,0.25),0_70px_120px_-50px_rgba(28,21,17,0.6)]">
-                  <span aria-hidden="true" className="absolute inset-x-0 top-0 block h-[3px] bg-gradient-to-r from-[#C4AD8A]/0 via-[#C4AD8A] to-[#C4AD8A]/0" />
-                  <div className="border border-[#E6DDD0] bg-gradient-to-b from-[#FDFBF7] to-[#F7F2EA] p-7 sm:p-10">
+                <div className="relative border border-[#D8D0C5] bg-[#EFE7DC] p-2">
+                  <span aria-hidden="true" className="absolute inset-x-0 top-0 block h-[2px] bg-[#C4AD8A]" />
+                  <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA] p-7 sm:p-10">
                   <div className="flex items-center gap-2.5">
                     <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                     <p
@@ -222,15 +216,17 @@ export default function Enquiry() {
         </div>
       </section>
 
-      {/* Visit Pillars: I · II · III — Sculpted Hover-Lift Cards */}
+      {/* Visit Pillars: I · II · III — Unified Swiss Monograph Hairline Panel */}
       <section className="border-t border-[#D8D0C5] bg-[#EFE7DC] py-16 md:py-24" data-testid="enquiry-pillars">
         <div className="container-x">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 border border-[#D8D0C5] bg-[#F7F2EA] md:grid-cols-3">
             {c.pillars.map((pillar, i) => (
               <Reveal
                 key={pillar.title}
                 delay={i * 0.06}
-                className="group flex h-full flex-col border border-[#D8D0C5] bg-gradient-to-b from-[#FAF6EF] to-[#F3ECE2] p-7 text-left shadow-[0_18px_48px_-34px_rgba(74,59,52,0.22)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_28px_64px_-34px_rgba(74,59,52,0.28)] sm:p-8"
+                className={`group flex h-full flex-col p-7 text-left sm:p-9 ${
+                  i > 0 ? "border-t border-[#D8D0C5] md:border-l md:border-t-0" : ""
+                }`}
               >
                 <p className="font-display text-[32px] font-light leading-none text-[#C4AD8A] transition-colors duration-400 group-hover:text-[#4A3B34]">
                   {pillar.numeral}

@@ -288,10 +288,10 @@ export default function Home({ preview = false }) {
               </div>
             </Reveal>
 
-            {/* Right Double-Framed Sculpted Estate Directory — Interactive Hover-Preview Index */}
+            {/* Right Double-Framed Architectural Estate Directory — Interactive Hover-Preview Index */}
             <Reveal delay={0.08} className="relative lg:col-span-5 lg:col-start-8">
-              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
-                <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 backdrop-blur-xs sm:p-9">
+              <div className="border border-[#D8D0C5] bg-[#EFE7DC] p-2">
+                <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA] p-7 sm:p-9">
                   <div className="flex items-center gap-2.5">
                     <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                     <p

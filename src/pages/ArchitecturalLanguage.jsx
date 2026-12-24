@@ -195,7 +195,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
       {/* Architectural Arch Portal with Centered Copy Below when embedded inside Philosophy; Full-Bleed when standalone */}
       {embedded ? (
         <section
-          className="w-full bg-gradient-to-b from-[#EFE7DC] via-[#EFE7DC] to-[#F7F2EA] px-4 pt-16 pb-8 sm:px-8 md:pt-24 md:pb-12"
+          className="w-full bg-[#EFE7DC] px-4 pt-16 pb-8 sm:px-8 md:pt-24 md:pb-12"
           data-testid="architectural-language-hero"
         >
           <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center">
@@ -209,7 +209,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
               <motion.div
                 animate={reduce ? undefined : { rotateX: tilt.rx * 0.55, rotateY: tilt.ry * 0.55 }}
                 transition={{ type: "spring", stiffness: 120, damping: 18, mass: 0.6 }}
-                className="relative mx-auto h-[58svh] w-full overflow-hidden rounded-none bg-[#2E2520] shadow-[0_42px_100px_-34px_rgba(42,32,26,0.48)] will-change-transform sm:h-[68svh] lg:h-[78svh]"
+                className="relative mx-auto h-[58svh] w-full overflow-hidden rounded-none border border-[#D8D0C5] bg-[#2E2520] will-change-transform sm:h-[68svh] lg:h-[78svh]"
                 style={{ transformStyle: "preserve-3d" }}
               >
                 <ParallaxFrame className="h-full w-full" range={6}>
@@ -443,12 +443,16 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
       <section className="container-x pb-24 pt-6 md:pb-32" data-testid="arch-lang-principles">
         <EditorialDividerHeader label={isThai ? "สี่หลักการสำคัญ" : "FOUR PRINCIPLES"} />
 
-        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid grid-cols-1 border border-[#D8D0C5] bg-[#EFE7DC] sm:grid-cols-2 lg:grid-cols-4">
           {principles.map((p, idx) => (
             <Reveal
               key={p.icon}
               delay={idx * 0.06}
-              className="group relative flex flex-col items-center border border-[#D8D0C5] bg-gradient-to-b from-[#FAF6EF] to-[#F3ECE2] px-6 py-9 text-center shadow-[0_18px_48px_-34px_rgba(74,59,52,0.22)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_28px_64px_-34px_rgba(74,59,52,0.28)]"
+              className={`group relative flex flex-col items-center bg-[#F7F2EA] px-6 py-10 text-center transition-colors duration-300 hover:bg-[#EFE7DC]/55 ${
+                idx > 0 ? "border-t border-[#D8D0C5] sm:border-t-0" : ""
+              } ${idx % 2 === 1 ? "sm:border-l sm:border-[#D8D0C5]" : ""} ${
+                idx >= 2 ? "sm:border-t sm:border-[#D8D0C5] lg:border-t-0" : ""
+              } ${idx > 0 ? "lg:border-l lg:border-[#D8D0C5]" : ""}`}
             >
               <span className="mb-4 font-display text-[13px] font-light tracking-[0.2em] text-[#A49386] tabular-nums">
                 {String(idx + 1).padStart(2, "0")}
