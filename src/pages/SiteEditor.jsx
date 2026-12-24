@@ -91,6 +91,7 @@ import {
   rollbackCloudRevision,
   saveCloudDraft,
   saveMediaBlob,
+  setCachedCloudState,
   setGalleryOverride,
   setMediaOverride,
   setTextOverride,
@@ -501,16 +502,14 @@ export default function SiteEditor({ initialLang = "en" }) {
     if (!source) return;
     applyingHistoryRef.current = true;
     try {
-      const localText = readTextOverrides();
-      const localMedia = readMediaOverrides();
-      const localGalleries = readGalleryOverrides();
-
+      // Cloud state is authoritative after unlock so reloads verify true cloud persistence
+      // and cleared overrides never resurrect from stale browser storage.
       writeTextOverrides({
-        en: { ...(source?.text?.en || {}), ...(localText.en || {}) },
-        th: { ...(source?.text?.th || {}), ...(localText.th || {}) },
+        en: { ...(source?.text?.en || {}) },
+        th: { ...(source?.text?.th || {}) },
       });
-      writeMediaOverrides({ ...(source?.media || {}), ...(localMedia || {}) });
-      writeGalleryOverrides({ ...(source?.galleries || {}), ...(localGalleries || {}) });
+      writeMediaOverrides({ ...(source?.media || {}) });
+      writeGalleryOverrides({ ...(source?.galleries || {}) });
       if (isHeritageServer(data)) {
         writeLayoutOverrides(source.layout || {});
       }
@@ -580,25 +579,76 @@ export default function SiteEditor({ initialLang = "en" }) {
     [hydrateFromCloudSnapshot, showToast],
   );
 
-  const lockAdminSession = useCallback(() => {
-    if (privateDraftMedia && editorPin) {
-      void fetch("/api/editor?action=lock-session", {
-        method: "POST",
-        headers: { "x-editor-pin-encoded": encodeURIComponent(editorPin), "Content-Type": "application/json" },
-        body: "{}",
-      }).catch(() => {});
+  const lockAdminSession = useCallback(async () => {
+    const activePin = editorPin;
+    if (autoSaveTimerRef.current) {
+      window.clearTimeout(autoSaveTimerRef.current);
+      autoSaveTimerRef.current = null;
+      if (cloudEnabled && adminAuthed && activePin) {
+        try {
+          const snap = {
+            text: readTextOverrides(),
+            media: readMediaOverrides(),
+            galleries: readGalleryOverrides(),
+            ...(heritageStudio ? { layout: readLayoutOverrides() } : {}),
+            ...(expectedUpdatedAtRef.current ? { expectedUpdatedAt: expectedUpdatedAtRef.current } : {}),
+          };
+          await queuedSave(snap, activePin);
+        } catch {
+          // Proceed with locking even if final debounced save failed.
+        }
+      }
+    }
+    if (privateDraftMedia && activePin) {
+      try {
+        await fetch("/api/editor?action=lock-session", {
+          method: "POST",
+          headers: { "x-editor-pin-encoded": encodeURIComponent(activePin), "Content-Type": "application/json" },
+          body: "{}",
+          keepalive: true,
+        });
+      } catch {
+        // Proceed with clearing local session even on network error.
+      }
     }
     setAdminAuthed(false);
     setEditorPin("");
     setAuthError("");
     setConflictError("");
+    setShowPublishBox(false);
+    setAutoSaveState("idle");
+    lastSyncedHashRef.current = "";
+    expectedUpdatedAtRef.current = null;
+    const publicOnly = cloudState
+      ? {
+          cloudEnabled: cloudState.cloudEnabled,
+          pinRequired: cloudState.pinRequired,
+          productionHold: cloudState.productionHold,
+          privateDraftMedia: cloudState.privateDraftMedia,
+          heritageStudio: cloudState.heritageStudio,
+          published: cloudState.published,
+          ...(cloudState.previewPublished ? { previewPublished: cloudState.previewPublished } : {}),
+        }
+      : null;
+    setCloudState(publicOnly);
+    setCachedCloudState(publicOnly);
+    applyingHistoryRef.current = true;
+    try {
+      clearAllTextOverrides();
+      await clearAllMediaOverrides();
+      clearAllGalleryOverrides();
+      writeLayoutOverrides({});
+    } finally {
+      applyingHistoryRef.current = false;
+    }
+    setIframeKey((k) => k + 1);
     try {
       window.sessionStorage.removeItem("ch_editor_pin");
     } catch {
       // ignore
     }
     showToast("Administrator session locked.");
-  }, [showToast, privateDraftMedia, editorPin]);
+  }, [showToast, privateDraftMedia, editorPin, cloudEnabled, adminAuthed, heritageStudio, queuedSave, cloudState]);
 
   // Load public Cloud state on mount; if a session PIN exists, verify against /api/editor?action=admin-state
   const loadCloud = useCallback(async () => {

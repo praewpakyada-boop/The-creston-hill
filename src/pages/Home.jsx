@@ -2,7 +2,6 @@ import EditorialSequence from "@/components/editorial/EditorialSequence";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Compass, Layers, Trees } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
@@ -385,52 +384,50 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-      {/* Double-Framed Sculpted Warm Ivory Brand Introduction Panel */}
+      {/* Quiet Monograph Brand Introduction Panel — Flat Warm Ivory & Limestone Hairlines */}
       <section className="container-x snap-start py-20 md:py-28" data-testid="home-intro-pillars">
         <Reveal
-          delay={0.1}
-          className="relative border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 text-left shadow-[0_32px_80px_-42px_rgba(74,59,52,0.22)]"
+          delay={0.08}
+          className="relative border border-[#D8D0C5] bg-[#EFE7DC] p-2 text-left"
         >
-          <div className="border border-[#D8D0C5]/75 bg-[#EFE7DC]/85 px-6 py-11 sm:px-11 sm:py-15">
-            <div className="grid items-start gap-8 border-b border-[#D8D0C5] pb-10 lg:grid-cols-12 lg:gap-12">
+          <div className="border border-[#D8D0C5]/85 bg-[#F7F2EA]/75 px-6 py-12 sm:px-12 sm:py-16">
+            <div className="grid items-start gap-8 border-b border-[#D8D0C5] pb-11 lg:grid-cols-12 lg:gap-14">
               <blockquote
                 className={`font-display text-[clamp(24px,2.5vw,34px)] font-light text-[#4A3B34] lg:col-span-6 ${
-                  isThai ? "not-italic leading-[1.45] tracking-normal" : "italic leading-[1.25]"
+                  isThai ? "not-italic leading-[1.48] tracking-normal" : "italic leading-[1.26]"
                 }`}
               >
                 {isThai
                   ? "บ้านหนึ่งหลังเริ่มต้นขึ้นก่อนลงเสาเข็ม — จากความเข้าใจในผืนดิน แสงธรรมชาติ และวิถีชีวิตที่อยากใช้ในแต่ละวัน"
                   : "A home begins long before its foundations are laid — with an understanding of the land and the life that will unfold there."}
               </blockquote>
-              <p className="font-editorial-sans text-[15px] leading-[1.82] text-[#625D58] lg:col-span-5 lg:col-start-8">
+              <p className="font-editorial-sans text-[15.5px] leading-[1.86] text-[#625D58] lg:col-span-5 lg:col-start-8">
                 {isThai
                   ? "บ้านทุกหลังออกแบบภายใต้ธีมและแนวทางสถาปัตยกรรม American Contemporary เดียวกัน เพื่อรักษาทัศนียภาพและบรรยากาศสงบของทั้งหุบเขาเขาใหญ่"
                   : "Every residence is shaped within one unified American Contemporary architectural theme, protecting the stillness, horizon, and enduring character of the entire valley."}
               </p>
             </div>
 
-            <ol className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-0">
+            <ol className="mt-11 grid grid-cols-1 gap-9 md:grid-cols-3 md:gap-0">
               {h.intro.pillars.map((pillar, i) => {
-                const PillarIcon = [Compass, Layers, Trees][i] || Compass;
+                const roman = ["I", "II", "III"][i] || String(i + 1);
                 return (
                   <li
                     key={pillar.title}
-                    className={`group relative transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 ${
-                      i > 0 ? "border-t border-[#D8D0C5] pt-8 md:border-l md:border-t-0 md:pl-8 md:pt-0" : ""
-                    } ${i < h.intro.pillars.length - 1 ? "md:pr-8" : ""}`}
+                    className={`group relative ${
+                      i > 0 ? "border-t border-[#D8D0C5] pt-8 md:border-l md:border-t-0 md:pl-9 md:pt-0" : ""
+                    } ${i < h.intro.pillars.length - 1 ? "md:pr-9" : ""}`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-display text-[30px] font-light leading-none text-[#81736A] transition-colors duration-300 group-hover:text-[#4A3B34]">
-                        {String(i + 1).padStart(2, "0")}
+                    <div className="flex items-center gap-3.5">
+                      <span className="font-display text-[32px] font-light leading-none text-[#81736A] transition-colors duration-400 group-hover:text-[#4A3B34]">
+                        {roman}
                       </span>
-                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8D0C5] bg-[#F7F2EA]/70 text-[#81736A] transition-all duration-300 group-hover:border-[#C4AD8A] group-hover:bg-[#F7F2EA] group-hover:text-[#4A3B34]">
-                        <PillarIcon className="h-4 w-4" strokeWidth={1.35} aria-hidden="true" />
-                      </span>
+                      <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                     </div>
-                    <h3 className="mt-5 font-display text-[23px] font-light leading-snug text-[#4A3B34]">
+                    <h3 className="mt-5 font-display text-[24px] font-light leading-snug text-[#4A3B34]">
                       {pillar.title}
                     </h3>
-                    <p className="mt-2 font-editorial-sans text-[13.5px] leading-[1.7] text-[#625D58]">
+                    <p className="mt-2.5 font-editorial-sans text-[14px] leading-[1.76] text-[#625D58]">
                       {pillar.subtitle}
                     </p>
                   </li>
