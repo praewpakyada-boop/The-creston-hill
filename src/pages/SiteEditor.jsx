@@ -376,16 +376,14 @@ export default function SiteEditor() {
   const hydrateFromCloudSnapshot = useCallback((data) => {
     const source = data?.draft?.hasUnpublishedChanges ? data.draft : data?.published;
     if (!source) return;
-    const localText = readTextOverrides();
-    const localMedia = readMediaOverrides();
-    const localGalleries = readGalleryOverrides();
-
+    // Cloud state is authoritative after unlock so reloads verify cloud persistence
+    // and reset/cleared overrides never resurrect from stale browser storage.
     writeTextOverrides({
-      en: { ...(source?.text?.en || {}), ...(localText.en || {}) },
-      th: { ...(source?.text?.th || {}), ...(localText.th || {}) },
+      en: { ...(source?.text?.en || {}) },
+      th: { ...(source?.text?.th || {}) },
     });
-    writeMediaOverrides({ ...(source?.media || {}), ...(localMedia || {}) });
-    writeGalleryOverrides({ ...(source?.galleries || {}), ...(localGalleries || {}) });
+    writeMediaOverrides({ ...(source?.media || {}) });
+    writeGalleryOverrides({ ...(source?.galleries || {}) });
   }, []);
 
   const unlockAdminSession = useCallback(
@@ -436,18 +434,60 @@ export default function SiteEditor() {
     [hydrateFromCloudSnapshot, showToast],
   );
 
-  const lockAdminSession = useCallback(() => {
-    if (privateDraftMedia && editorPin) void fetch("/api/editor?action=lock-session", { method: "POST", headers: { "x-editor-pin-encoded": encodeURIComponent(editorPin), "Content-Type": "application/json" }, body: "{}" }).catch(() => {});
+  const lockAdminSession = useCallback(async () => {
+    const activePin = editorPin;
+    if (autoSaveTimerRef.current) {
+      window.clearTimeout(autoSaveTimerRef.current);
+      autoSaveTimerRef.current = null;
+      if (cloudEnabled && adminAuthed && activePin) {
+        try {
+          const snap = {
+            text: readTextOverrides(),
+            media: readMediaOverrides(),
+            galleries: readGalleryOverrides(),
+          };
+          await queuedSave(snap, activePin);
+        } catch {
+          // Proceed with locking even if the final debounced save failed.
+        }
+      }
+    }
+    if (privateDraftMedia && activePin) {
+      try {
+        await fetch("/api/editor?action=lock-session", {
+          method: "POST",
+          headers: { "x-editor-pin-encoded": encodeURIComponent(activePin), "Content-Type": "application/json" },
+          body: "{}",
+          keepalive: true,
+        });
+      } catch {
+        // ignore network error while clearing local session
+      }
+    }
     setAdminAuthed(false);
     setEditorPin("");
     setAuthError("");
+    setShowPublishBox(false);
+    setAutoSaveState("idle");
+    lastSyncedHashRef.current = "";
+    setCloudState((prev) => (prev ? {
+      cloudEnabled: prev.cloudEnabled,
+      pinRequired: prev.pinRequired,
+      productionHold: prev.productionHold,
+      privateDraftMedia: prev.privateDraftMedia,
+      published: prev.published,
+    } : null));
+    clearAllTextOverrides();
+    await clearAllMediaOverrides();
+    clearAllGalleryOverrides();
+    setIframeKey((k) => k + 1);
     try {
       window.sessionStorage.removeItem("ch_editor_pin");
     } catch {
       // ignore
     }
     showToast("Administrator session locked.");
-  }, [showToast, privateDraftMedia, editorPin]);
+  }, [showToast, privateDraftMedia, editorPin, cloudEnabled, adminAuthed, queuedSave]);
 
   // Load public Cloud state on mount; if a session PIN exists, verify against /api/editor?action=admin-state
   const loadCloud = useCallback(async () => {
@@ -1713,12 +1753,13 @@ export default function SiteEditor() {
 
           <button
             type="button"
+            disabled={studioLocked}
             onClick={() => {
               setMode("ai");
               setShowLeftDrawer(true);
             }}
-            className="inline-flex h-7 items-center gap-1 rounded bg-[#2563EB] px-2.5 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-white hover:bg-[#1D4ED8]"
-            title="Open editing tools and AI rewrite"
+            className="inline-flex h-7 items-center gap-1 rounded bg-[#2563EB] px-2.5 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-white hover:bg-[#1D4ED8] disabled:opacity-40"
+            title={studioLocked ? "Unlock with Administrator PIN to use AI tools" : "Open editing tools and AI rewrite"}
           >
             <Sparkles className="h-3 w-3" />
             <span>AI</span>
@@ -1766,17 +1807,26 @@ export default function SiteEditor() {
         </form>
       )}
 
-      {/* Configuration Notice when Private Blob Token or 24+ char PIN is not yet set on Vercel */}
+      {/* Configuration Notice when Private Blob Storage or 24+ char PIN is not available */}
       {!cloudLoading && !cloudEnabled && (
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#D8D0C5] bg-[#EFE7DC]/80 px-4 py-1.5 text-[11.5px] text-[#625D58]">
-          <span>
-            <strong className="text-[#4A3B34]">Local Live Mode:</strong> Real-time preview edits are active in this
-            browser. To sync Private Cloud Drafts across devices, connect{" "}
-            <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN</code> (or{" "}
-            <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PRIVATE_BLOB_TOKEN</code>) and{" "}
-            <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PIN</code> (24+ chars) in Vercel
-            Environment Variables.
-          </span>
+          {privateDraftMedia ? (
+            <span>
+              <strong className="text-[#4A3B34]">Private Preview Storage Unavailable:</strong> Check OIDC authentication,{" "}
+              <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PREVIEW_STORE_ID</code>, and{" "}
+              <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PIN</code> (24+ chars) in Vercel Preview
+              Environment Variables.
+            </span>
+          ) : (
+            <span>
+              <strong className="text-[#4A3B34]">Local Live Mode:</strong> Real-time preview edits are active in this
+              browser. To sync Private Cloud Drafts across devices, connect{" "}
+              <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN</code> (or{" "}
+              <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PRIVATE_BLOB_TOKEN</code>) and{" "}
+              <code className="bg-white px-1 py-0.5 text-[#4A3B34]">SITE_EDITOR_PIN</code> (24+ chars) in Vercel
+              Environment Variables.
+            </span>
+          )}
         </div>
       )}
 

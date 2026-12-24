@@ -462,3 +462,154 @@ test("readiness preview refuses to fall back to production tokens when its store
   assert.equal((await invoke("save-draft", { body: {} })).status, 503);
   assert.equal(dispatch.mock.callCount(), 0);
 });
+
+const VERCEL_REQUEST_CONTEXT = Symbol.for("@vercel/request-context");
+
+function withFluidOidcContext<T>(token: string, fn: () => Promise<T>): Promise<T> {
+  const prev = (globalThis as any)[VERCEL_REQUEST_CONTEXT];
+  (globalThis as any)[VERCEL_REQUEST_CONTEXT] = { get: () => ({ headers: { "x-vercel-oidc-token": token } }) };
+  return fn().finally(() => {
+    if (prev === undefined) delete (globalThis as any)[VERCEL_REQUEST_CONTEXT];
+    else (globalThis as any)[VERCEL_REQUEST_CONTEXT] = prev;
+  });
+}
+
+function configureFluidReadinessPreview() {
+  process.env.VERCEL_ENV = "preview";
+  process.env.VERCEL_GIT_COMMIT_REF = "preview/editor-readiness-20261224";
+  process.env.SITE_EDITOR_PREVIEW_STORE_ID = "store_acceptancestore";
+  process.env.SITE_EDITOR_PREVIEW_WEBHOOK_PUBLIC_KEY = "unused-no-callback";
+  delete process.env.VERCEL_OIDC_TOKEN;
+  delete process.env.BLOB_READ_WRITE_TOKEN;
+  delete process.env.SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN;
+  delete process.env.MEDIA_BLOB_READ_WRITE_TOKEN;
+  return `test.${Buffer.from(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 })).toString("base64url")}.fluid`;
+}
+
+test("Fluid Compute OIDC request context unlocks readiness preview, saves draft, presigns upload, registers asset, streams media, and locks cleanly", async () => {
+  const fluidToken = configureFluidReadinessPreview();
+  const acceptanceOrigin = "https://acceptancestore.private.blob.vercel-storage.com";
+  const statePath = "site-editor/preview/editor-readiness-20261224/private-state-v3.json";
+  const mediaPath = "site-editor/preview/editor-readiness-20261224/media/photos/1234-villa-check.jpg";
+  const mediaUrl = `${acceptanceOrigin}/${mediaPath}`;
+
+  await withFluidOidcContext(fluidToken, async () => {
+    // 1. Public state reports cloudEnabled=true via request-context OIDC without process.env.VERCEL_OIDC_TOKEN
+    agent.get(acceptanceOrigin).intercept({ method: "GET", path: `/${statePath}?cache=0` }).reply(404, "missing");
+    const pub = await invoke("state", { method: "GET", pin: null });
+    assert.equal(pub.status, 200);
+    assert.equal(pub.payload.cloudEnabled, true);
+    assert.equal(pub.payload.privateDraftMedia, true);
+
+    // 2. PIN unlock sets HttpOnly studio cookie
+    agent.get(acceptanceOrigin).intercept({ method: "GET", path: `/${statePath}?cache=0` }).reply(404, "missing");
+    const unlocked = await invoke("admin-state", { method: "GET" });
+    assert.equal(unlocked.status, 200);
+    assert.equal(unlocked.payload.cloudEnabled, true);
+    const cookie = unlocked.headers["set-cookie"].split(";")[0];
+    assert.match(cookie, /^ch_owner_studio=/);
+
+    // 3. Presigned upload uses OIDC against the isolated acceptance store
+    agent.get(api).intercept({ method: "POST", path: "/signed-token" }).reply((opts) => {
+      const headers = new Headers(opts.headers as any);
+      assert.equal(headers.get("x-vercel-blob-store-id"), "acceptancestore");
+      assert.equal(headers.get("authorization"), `Bearer ${fluidToken}`);
+      const scope = JSON.parse(String(opts.body));
+      assert.equal(scope.pathname, mediaPath);
+      return { statusCode: 200, data: { delegationToken: `${Buffer.from(JSON.stringify({ ...scope, storeId: "acceptancestore" })).toString("base64url")}.fixture`, clientSigningToken: "fixture-key", validUntil: scope.validUntil } };
+    });
+    const presigned = await invoke("upload-presigned", { body: { type: "blob.generate-presigned-url", payload: { pathname: mediaPath, multipart: false } } });
+    assert.equal(presigned.status, 200);
+    assert.ok(presigned.payload.presignedUrlPayload);
+
+    // 4. register-asset falls back to head() if list() has not indexed yet, and writes library to acceptance store
+    agent.get(api).intercept({ method: "GET", path: `/?limit=5&prefix=${encodeURIComponent(mediaPath)}` }).reply(200, { blobs: [], hasMore: false });
+    agent.get(api).intercept({ method: "GET", path: `/?url=${encodeURIComponent(mediaPath)}` }).reply(200, { url: mediaUrl, downloadUrl: `${mediaUrl}?download=1`, pathname: mediaPath, size: 42, contentType: "image/jpeg", contentDisposition: "inline", cacheControl: "no-store", uploadedAt: new Date().toISOString(), etag: "e1" });
+    agent.get(acceptanceOrigin).intercept({ method: "GET", path: `/${statePath}?cache=0` }).reply(404, "missing");
+    agent.get(api).intercept({ method: "PUT", path: `/?pathname=${encodeURIComponent(statePath)}` }).reply((opts) => {
+      const headers = new Headers(opts.headers as any);
+      assert.equal(headers.get("x-vercel-blob-store-id"), "acceptancestore");
+      return { statusCode: 200, data: { pathname: statePath, url: `${acceptanceOrigin}/${statePath}`, downloadUrl: `${acceptanceOrigin}/${statePath}?download=1`, contentType: "application/json", contentDisposition: "inline", etag: "s1" } };
+    });
+    const registered = await invoke("register-asset", { body: { url: mediaUrl, pathname: mediaPath, kind: "image", mime: "image/jpeg", fileName: "check.jpg", size: 42 } });
+    assert.equal(registered.status, 200);
+    assert.equal(registered.payload.asset.url, `/api/editor?action=studio-media&pathname=${encodeURIComponent(mediaPath)}`);
+
+    // 5. Private media stream works with studio cookie and OIDC
+    agent.get(acceptanceOrigin).intercept({ method: "GET", path: `/${mediaPath}?cache=0` }).reply(200, "jpgbytes", { headers: { "content-type": "image/jpeg", "content-length": "8" } });
+    const chunks: Buffer[] = [];
+    const mediaRes = new Writable({ write(c, _e, d) { chunks.push(Buffer.from(c)); d(); } }) as any;
+    const mHeaders: Record<string, string> = {};
+    let mStatus = 0;
+    mediaRes.setHeader = (k: string, v: string) => { mHeaders[k.toLowerCase()] = v; };
+    mediaRes.status = (c: number) => { mStatus = c; return mediaRes; };
+    mediaRes.json = () => { mediaRes.end(); return mediaRes; };
+    await editorHandler({ method: "GET", query: { action: "studio-media", pathname: mediaPath }, headers: { cookie } }, mediaRes);
+    assert.equal(mStatus, 200);
+    assert.equal(mHeaders["cache-control"], "private, no-store, max-age=0");
+    assert.equal(Buffer.concat(chunks).toString(), "jpgbytes");
+
+    // 6. lock-session clears cookie and subsequent unauthenticated media request fails with 401
+    const locked = await invoke("lock-session", { method: "POST" });
+    assert.equal(locked.status, 200);
+    assert.match(locked.headers["set-cookie"], /Max-Age=0/);
+    const denied = await invoke("studio-media", { method: "GET", pin: null });
+    assert.equal(denied.status, 401);
+  });
+  agent.assertNoPendingInterceptors();
+});
+
+test("Fluid Compute OIDC powers ai-copy and ai-rewrite using only the isolated preview store without MEDIA_BLOB_READ_WRITE_TOKEN", async (t) => {
+  const fluidToken = configureFluidReadinessPreview();
+  const acceptanceOrigin = "https://acceptancestore.private.blob.vercel-storage.com";
+
+  await withFluidOidcContext(fluidToken, async () => {
+    const provider = t.mock.method(globalThis, "fetch", async (url: string | URL | Request, init?: RequestInit) => {
+      assert.equal(url, "https://ai-gateway.vercel.sh/v1/chat/completions");
+      assert.equal((init?.headers as Record<string, string>)?.Authorization, `Bearer ${fluidToken}`);
+      const reqBody = JSON.parse(String(init?.body || "{}"));
+      if (reqBody.model === "google/gemini-2.5-flash-lite") {
+        return Response.json({ choices: [{ message: { content: JSON.stringify({ en: "Private valley land", th: "ที่ดินในหุบเขาส่วนตัว" }) } }] });
+      }
+      return Response.json({ choices: [{ message: { content: "ที่ดินส่วนตัวท่ามกลางหุบเขาเขาใหญ่" } }] });
+    });
+
+    // ai-copy succeeds with request-context OIDC and does not touch storage
+    const copyRes = await invoke("ai-copy", { body: { key: "home.land.heading", en: "Private land", th: "ที่ดินส่วนตัว", instruction: "Refine" } });
+    assert.equal(copyRes.status, 200);
+    assert.equal(copyRes.payload.en, "Private valley land");
+
+    // ai-rewrite meters quota in the isolated preview store via OIDC (no MEDIA_BLOB_READ_WRITE_TOKEN)
+    agent.get(acceptanceOrigin).intercept({ method: "GET", path: /^\/site-editor\/preview\/editor-readiness-20261224\/ai-quota\/minute\/\d+\.json\?cache=0$/ }).reply(404, "missing");
+    agent.get(api).intercept({ method: "PUT", path: /^\/\?pathname=site-editor%2Fpreview%2Feditor-readiness-20261224%2Fai-quota%2Fminute%2F\d+\.json$/ }).reply((opts) => {
+      assert.equal(new Headers(opts.headers as any).get("x-vercel-blob-store-id"), "acceptancestore");
+      return { statusCode: 200, data: { pathname: "m", url: `${acceptanceOrigin}/m`, downloadUrl: `${acceptanceOrigin}/m?download=1`, contentType: "application/json", contentDisposition: "inline", etag: "m1" } };
+    });
+    agent.get(acceptanceOrigin).intercept({ method: "GET", path: /^\/site-editor\/preview\/editor-readiness-20261224\/ai-quota\/day\/\d{4}-\d{2}-\d{2}\.json\?cache=0$/ }).reply(404, "missing");
+    agent.get(api).intercept({ method: "PUT", path: /^\/\?pathname=site-editor%2Fpreview%2Feditor-readiness-20261224%2Fai-quota%2Fday%2F\d{4}-\d{2}-\d{2}\.json$/ }).reply((opts) => {
+      assert.equal(new Headers(opts.headers as any).get("x-vercel-blob-store-id"), "acceptancestore");
+      return { statusCode: 200, data: { pathname: "d", url: `${acceptanceOrigin}/d`, downloadUrl: `${acceptanceOrigin}/d?download=1`, contentType: "application/json", contentDisposition: "inline", etag: "d1" } };
+    });
+
+    const rewriteRes = await invoke("ai-rewrite", { body: { key: "home.hero.lead", lang: "th", source: "ที่ดินเขาใหญ่", instruction: "สุขุมขึ้น" } });
+    assert.equal(rewriteRes.status, 200);
+    assert.equal(rewriteRes.payload.suggestion, "ที่ดินส่วนตัวท่ามกลางหุบเขาเขาใหญ่");
+    assert.equal(rewriteRes.payload.draft, undefined);
+    assert.equal(provider.mock.callCount(), 2);
+  });
+  agent.assertNoPendingInterceptors();
+});
+
+test("request header x-vercel-oidc-token works when neither request context nor env var is populated", async () => {
+  const headerToken = configureFluidReadinessPreview();
+  const acceptanceOrigin = "https://acceptancestore.private.blob.vercel-storage.com";
+  const statePath = "site-editor/preview/editor-readiness-20261224/private-state-v3.json";
+  agent.get(acceptanceOrigin).intercept({ method: "GET", path: `/${statePath}?cache=0` }).reply((opts) => {
+    assert.equal(new Headers(opts.headers as any).get("authorization"), `Bearer ${headerToken}`);
+    return { statusCode: 404, data: "missing" };
+  });
+  const res = await invoke("admin-state", { method: "GET", headers: { "x-vercel-oidc-token": headerToken } });
+  assert.equal(res.status, 200);
+  assert.equal(res.payload.cloudEnabled, true);
+  agent.assertNoPendingInterceptors();
+});

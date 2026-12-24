@@ -3,7 +3,7 @@ import { handleEditorialRewrite } from "./_lib/editorialRewrite.js";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { isEditorialCandidate, validEditorialText, isExcludedMediaName, isLockedEditorialKey } from "../src/lib/ownerEditorialGuard.js";
-import { get, list, put, issueSignedToken } from "@vercel/blob";
+import { get, head, list, put, issueSignedToken } from "@vercel/blob";
 import { handleUpload, handleUploadPresigned, type HandleUploadBody, type HandleUploadPresignedBody } from "@vercel/blob/client";
 
 const STATE_PATHNAME = "site-editor/state.json";
@@ -150,6 +150,22 @@ function sanitizeSnapshot(raw: any): EditorSnapshot {
   };
 }
 
+type BlobCredentials = { token: string } | { storeId: string; oidcToken?: string };
+const VERCEL_REQUEST_CONTEXT = Symbol.for("@vercel/request-context");
+function requestContextOidcToken(): string {
+  const headers = (globalThis as any)[VERCEL_REQUEST_CONTEXT]?.get?.()?.headers;
+  const value = headers?.["x-vercel-oidc-token"];
+  return typeof value === "string" ? value.trim() : "";
+}
+function requestHeaderOidcToken(req?: any): string {
+  const value = req?.headers?.["x-vercel-oidc-token"];
+  if (typeof value === "string") return value.trim();
+  if (Array.isArray(value) && typeof value[0] === "string") return value[0].trim();
+  return "";
+}
+function resolveOidcToken(req?: any): string {
+  return requestContextOidcToken() || requestHeaderOidcToken(req) || (process.env.VERCEL_OIDC_TOKEN || "").trim();
+}
 function privateToken(): string {
   return (
     process.env.SITE_EDITOR_PRIVATE_BLOB_TOKEN ||
@@ -165,18 +181,24 @@ function editorSecret(): string {
 function isolatedReadinessPreview(): boolean {
   return isPreviewDeployment() && process.env.VERCEL_GIT_COMMIT_REF === "preview/editor-readiness-20261224";
 }
-function privateCredentials(): { token: string } | { storeId: string } | null {
+function privateCredentials(req?: any): BlobCredentials | null {
+  const sdkManagedOidc = Boolean(requestContextOidcToken() || (process.env.VERCEL_OIDC_TOKEN || "").trim());
+  const headerOidc = sdkManagedOidc ? "" : requestHeaderOidcToken(req);
+  const hasOidc = sdkManagedOidc || Boolean(headerOidc);
   if (isolatedReadinessPreview()) {
     const storeId = (process.env.SITE_EDITOR_PREVIEW_STORE_ID || "").trim();
-    return process.env.VERCEL_OIDC_TOKEN && storeId ? { storeId } : null;
+    if (!hasOidc || !storeId) return null;
+    return headerOidc ? { storeId, oidcToken: headerOidc } : { storeId };
   }
   const storeId = (process.env.SITE_EDITOR_PRIVATE_STORE_ID || "").trim();
-  if (liveStudio() && process.env.VERCEL_OIDC_TOKEN && storeId) return { storeId };
+  if (liveStudio() && hasOidc && storeId) {
+    return headerOidc ? { storeId, oidcToken: headerOidc } : { storeId };
+  }
   const token = privateToken();
   return token ? { token } : null;
 }
-function isCloudConfigured(): boolean {
-  return Boolean(privateCredentials() && (liveStudio() || process.env.BLOB_READ_WRITE_TOKEN) && editorSecret().length >= 24);
+function isCloudConfigured(req?: any): boolean {
+  return Boolean(privateCredentials(req) && (liveStudio() || process.env.BLOB_READ_WRITE_TOKEN) && editorSecret().length >= 24);
 }
 function checkPin(req: any): boolean {
   const expected = editorSecret();
@@ -215,8 +237,8 @@ function normalizeState(parsed: any): SiteEditorCloudState {
     revisions: Array.isArray(parsed.revisions) ? parsed.revisions : [],
   };
 }
-async function readCloudState(): Promise<SiteEditorCloudState> {
-  const credentials = privateCredentials();
+async function readCloudState(req?: any): Promise<SiteEditorCloudState> {
+  const credentials = privateCredentials(req);
   if (credentials) {
     // Preview reads its own state first, then seeds read-only from production state.
     const paths = isolatedReadinessPreview() ? [studioStatePath()] : liveStudio() ? [studioStatePath(), PRIVATE_STATE_PATH] : isPreviewDeployment() ? [PREVIEW_PRIVATE_STATE_PATH, PRIVATE_STATE_PATH] : [PRIVATE_STATE_PATH];
@@ -242,11 +264,11 @@ async function readCloudState(): Promise<SiteEditorCloudState> {
   const legacy = normalizeState(await resp.json());
   return liveStudio() ? seedStudio(legacy) : legacy;
 }
-async function writeCloudState(state: SiteEditorCloudState): Promise<void> {
-  if (!isCloudConfigured()) throw new Error("Private CMS storage or editor authentication is not configured.");
+async function writeCloudState(state: SiteEditorCloudState, req?: any): Promise<void> {
+  if (!isCloudConfigured(req)) throw new Error("Private CMS storage or editor authentication is not configured.");
   state.updatedAt = new Date().toISOString();
   await put(writableStatePath(), JSON.stringify(state), {
-    ...privateCredentials()!,
+    ...privateCredentials(req)!,
     access: "private",
     contentType: "application/json",
     addRandomSuffix: false,
@@ -281,20 +303,21 @@ function parseBody(req: any): any {
 }
 
 export default async function handler(req: any, res: any) {
-  res.setHeader("Cache-Control", "no-store, max-age=0");
+  res.setHeader("Cache-Control", "private, no-store, max-age=0");
   const action = resolveAction(req);
-  const cloudEnabled = isCloudConfigured();
+  const cloudEnabled = isCloudConfigured(req);
   const pinRequired = true;
   const productionHold = PRODUCTION_HOLD || process.env.VERCEL_ENV !== "production";
   res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
 
   // Authenticated, same-origin private image/video delivery for this isolated preview.
   if (req.method === "GET" && action === "studio-media") {
+    res.setHeader("Vary", "Cookie");
     if (!studioSession(req)) return res.status(401).json({ error: "Owner session required." });
     const pathname = String(req?.query?.pathname || "");
     if (!studioPath(pathname)) return res.status(400).json({ error: "Invalid draft asset." });
     try {
-      const credentials = privateCredentials();
+      const credentials = privateCredentials(req);
       if (!credentials) return res.status(503).json({ error: "Private storage unavailable." });
       const range = req.headers?.range;
       const response = await get(pathname, { access: "private", ...credentials, useCache: false,
@@ -317,7 +340,7 @@ export default async function handler(req: any, res: any) {
   // Public readers receive only the published snapshot, never draft or revision history.
   if (req.method === "GET" && action === "state") {
     try {
-      const state = await readCloudState();
+      const state = await readCloudState(req);
       return res.status(200).json({ cloudEnabled, pinRequired, productionHold, privateDraftMedia: liveStudio(), published: state.published });
     } catch {
       return res.status(503).json({ error: "Published CMS state unavailable." });
@@ -331,7 +354,7 @@ export default async function handler(req: any, res: any) {
   }
   if (req.method === "GET" && action === "admin-state") {
     try {
-      const state = await readCloudState();
+      const state = await readCloudState(req);
       if (liveStudio()) {
         const exp = String(Math.floor(Date.now()/1000) + 8*3600);
         res.setHeader("Set-Cookie", STUDIO_COOKIE + "=" + exp + "." + studioSignature(exp) + "; Path=/api/editor; HttpOnly; Secure; SameSite=Strict; Max-Age=28800");
@@ -348,7 +371,14 @@ export default async function handler(req: any, res: any) {
     return res.status(423).json({ error: "Production HOLD: live changes are locked." });
   }
   const body = parseBody(req);
-  if (action === "ai-rewrite") return handleEditorialRewrite(body, res);
+  if (action === "ai-rewrite") {
+    return handleEditorialRewrite(body, res, {
+      oidcToken: resolveOidcToken(req) || undefined,
+      ...(isolatedReadinessPreview()
+        ? { quotaPrefix: `${studioRoot()}/ai-quota`, quotaCredentials: privateCredentials(req) }
+        : {}),
+    });
+  }
 
   if (action === "lock-session" && liveStudio()) {
     res.setHeader("Set-Cookie", STUDIO_COOKIE + "=; Path=/api/editor; HttpOnly; Secure; SameSite=Strict; Max-Age=0");
@@ -361,7 +391,7 @@ export default async function handler(req: any, res: any) {
       || typeof body?.instruction !== "string" || !body.instruction.trim() || body.instruction.length > 1000) {
       return res.status(400).json({ error: "Choose an eligible bilingual editorial field and enter a brief." });
     }
-    const token = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
+    const token = process.env.AI_GATEWAY_API_KEY || resolveOidcToken(req);
     if (!token) return res.status(503).json({ error: "AI Gateway authentication unavailable. Manual editing remains available." });
     try {
       const response = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
@@ -399,7 +429,7 @@ export default async function handler(req: any, res: any) {
         webhookPublicKey: isolatedReadinessPreview() ? process.env.SITE_EDITOR_PREVIEW_WEBHOOK_PUBLIC_KEY : process.env.SITE_EDITOR_PRIVATE_WEBHOOK_PUBLIC_KEY,
         getSignedToken: async (pathname) => ({
           token: await issueSignedToken({
-            ...privateCredentials()!, pathname, operations: ["put"],
+            ...privateCredentials(req)!, pathname, operations: ["put"],
             validUntil: Date.now() + 15 * 60 * 1000,
             maximumSizeInBytes: 250 * 1024 * 1024,
             allowedContentTypes: ["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif", "video/mp4", "video/webm", "video/quicktime"],
@@ -449,7 +479,7 @@ export default async function handler(req: any, res: any) {
   // ── SAVE DRAFT ─────────────────────────────────────────────────────────────
   if (action === "save-draft") {
     try {
-      const state = await readCloudState();
+      const state = await readCloudState(req);
       const snap = sanitizeSnapshot(body);
       if (liveStudio()) {
         const previous = state.draft.hasUnpublishedChanges ? state.draft : state.published;
@@ -466,7 +496,7 @@ export default async function handler(req: any, res: any) {
         updatedAt: new Date().toISOString(),
         hasUnpublishedChanges: true,
       };
-      await writeCloudState(state);
+      await writeCloudState(state, req);
       return res.status(200).json({ ok: true, cloudEnabled: true, ...state });
     } catch (err: any) {
       return res.status(500).json({ error: "Failed to save draft." });
@@ -476,7 +506,7 @@ export default async function handler(req: any, res: any) {
   // ── PUBLISH TO ALL VISITORS ────────────────────────────────────────────────
   if (action === "publish") {
     try {
-      const state = await readCloudState();
+      const state = await readCloudState(req);
       const now = new Date().toISOString();
       const snap =
         body?.text || body?.media || body?.galleries
@@ -508,7 +538,7 @@ export default async function handler(req: any, res: any) {
         ...state.revisions,
       ].slice(0, MAX_REVISIONS);
 
-      await writeCloudState(state);
+      await writeCloudState(state, req);
       return res.status(200).json({ ok: true, cloudEnabled: true, ...state });
     } catch (err: any) {
       return res.status(500).json({ error: "Failed to publish changes." });
@@ -519,7 +549,7 @@ export default async function handler(req: any, res: any) {
   if (action === "rollback") {
     try {
       const revisionId = String(body?.revisionId || "").trim();
-      const state = await readCloudState();
+      const state = await readCloudState(req);
       const now = new Date().toISOString();
 
       let targetSnap: EditorSnapshot;
@@ -558,7 +588,7 @@ export default async function handler(req: any, res: any) {
         ...state.revisions,
       ].slice(0, MAX_REVISIONS);
 
-      await writeCloudState(state);
+      await writeCloudState(state, req);
       return res.status(200).json({ ok: true, cloudEnabled: true, ...state });
     } catch (err: any) {
       return res.status(500).json({ error: "Rollback failed." });
@@ -571,9 +601,19 @@ export default async function handler(req: any, res: any) {
       const url = String(body?.url || "").trim();
       const pathname = String(body?.pathname || "");
       if (liveStudio() ? !studioPath(pathname) : !/^site-editor\/(photos|videos)\//.test(pathname)) return res.status(400).json({ error: "Invalid asset pathname." });
-      const { blobs } = await list({ prefix: pathname, limit: 5, ...(liveStudio() ? privateCredentials()! : {}) });
-      if (!blobs.some((blob) => blob.pathname === pathname && blob.url === url)) return res.status(400).json({ error: "Asset is not registered in this media store." });
-      const state = await readCloudState();
+      const creds = liveStudio() ? privateCredentials(req)! : {};
+      const { blobs } = await list({ prefix: pathname, limit: 5, ...creds });
+      let verified = blobs.some((blob) => blob.pathname === pathname && blob.url === url);
+      if (!verified) {
+        try {
+          const meta = await head(pathname, creds);
+          verified = meta.pathname === pathname && meta.url === url;
+        } catch {
+          verified = false;
+        }
+      }
+      if (!verified) return res.status(400).json({ error: "Asset is not registered in this media store." });
+      const state = await readCloudState(req);
       const asset: LibraryAsset = {
         id: `ast_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`,
         url: liveStudio() ? proxyUrl(pathname) : url,
@@ -585,7 +625,7 @@ export default async function handler(req: any, res: any) {
         uploadedAt: new Date().toISOString(),
       };
       state.library = [asset, ...state.library.filter((a) => a.url !== asset.url)].slice(0, 120);
-      await writeCloudState(state);
+      await writeCloudState(state, req);
       return res.status(200).json({ ok: true, asset, library: state.library });
     } catch (err: any) {
       return res.status(500).json({ error: "Failed to register asset." });

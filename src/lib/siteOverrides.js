@@ -277,9 +277,36 @@ export async function rollbackCloudRevision(revisionId, pin = "") {
   return data;
 }
 
+const ALLOWED_UPLOAD_CONTENT_TYPES = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/avif",
+  "image/gif",
+  "video/mp4",
+  "video/webm",
+  "video/quicktime",
+]);
+
+function resolveUploadContentType(file, isVideo) {
+  const raw = String(file?.type || "").toLowerCase().split(";")[0].trim();
+  if (ALLOWED_UPLOAD_CONTENT_TYPES.has(raw)) return raw;
+  if (raw === "image/jpg") return "image/jpeg";
+  if (raw === "video/x-m4v") return "video/mp4";
+  const name = String(file?.name || "").toLowerCase();
+  if (name.endsWith(".png")) return "image/png";
+  if (name.endsWith(".webp")) return "image/webp";
+  if (name.endsWith(".avif")) return "image/avif";
+  if (name.endsWith(".gif")) return "image/gif";
+  if (name.endsWith(".webm")) return "video/webm";
+  if (name.endsWith(".mov")) return "video/quicktime";
+  return isVideo ? "video/mp4" : "image/jpeg";
+}
+
 export async function uploadFileToCloud(file, pin = "", privateDraft = false) {
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
   const isVideo = file.type.startsWith("video/") || /\.(mp4|webm|mov|m4v)$/i.test(file.name);
+  const contentType = resolveUploadContentType(file, isVideo);
   const folder = isVideo ? "site-editor/videos" : "site-editor/photos";
   // Resolve the server-selected namespace; never upload into another preview's draft.
   const studio = privateDraft ? await fetchAdminEditorState(pin) : null;
@@ -291,6 +318,7 @@ export async function uploadFileToCloud(file, pin = "", privateDraft = false) {
   const upload = privateDraft ? uploadPresigned : blobUpload;
   const blob = await upload(pathname, file, {
     access: privateDraft ? "private" : "public",
+    contentType,
     multipart: file.size > 10 * 1024 * 1024,
     handleUploadUrl: privateDraft ? "/api/editor?action=upload-presigned" : "/api/editor?action=upload-token",
     headers: pin ? { "x-editor-pin-encoded": encodeURIComponent(pin) } : undefined,
@@ -304,7 +332,7 @@ export async function uploadFileToCloud(file, pin = "", privateDraft = false) {
       url: blob.url,
       pathname: blob.pathname,
       kind: isVideo ? "video" : "image",
-      mime: file.type || (isVideo ? "video/mp4" : "image/jpeg"),
+      mime: contentType,
       fileName: file.name,
       size: file.size,
     }),
@@ -315,7 +343,7 @@ export async function uploadFileToCloud(file, pin = "", privateDraft = false) {
     url: regData.asset.url,
     pathname: blob.pathname,
     kind: isVideo ? "video" : "image",
-    mime: file.type || (isVideo ? "video/mp4" : "image/jpeg"),
+    mime: contentType,
     fileName: file.name,
     size: file.size,
     library: regData?.library || null,
