@@ -507,6 +507,34 @@ export default function Legacy() {
           </div>
         </section>
 
+        {/* Full-Bleed Calm Valley Mist Interlude — Bridge between Chapter III & Chapter IV */}
+        <section
+          className="relative w-full overflow-hidden border-b border-[#D8D0C5] bg-[#2E2520]"
+          data-cursor-theme="dark"
+          data-testid="legacy-valley-interlude"
+        >
+          <div className="relative aspect-[16/9] w-full md:max-h-[78svh]">
+            <video
+              src="/media/philosophy-hero.mp4?v=4"
+              poster="/media/philosophy-hero-poster.jpg?v=4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              ref={(el) => {
+                if (el) el.playbackRate = 0.45;
+              }}
+              aria-label={
+                isThai
+                  ? "ทิวทัศน์หุบเขาและสายหมอกยามเช้าแห่งเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
+                  : "Misty morning light drifting over the Khao Yai forest ridges at The Creston Hill"
+              }
+              className="h-full w-full object-cover object-center !filter-none"
+            />
+          </div>
+        </section>
+
         {/* CHAPTER IV — THE ENVIRONMENT: Staggered Asymmetric Diptych on Warm Ivory */}
         <section
           id="dimension-environment"
@@ -622,15 +650,15 @@ export default function Legacy() {
           </div>
         </section>
 
-        {/* CHAPTER V — THE PERMANENCE: Quiet Centered Monograph Finale + Calm Valley Mist Film */}
+        {/* CHAPTER V — THE PERMANENCE: Quiet Centered Monograph Finale */}
         <section
           id="dimension-permanence"
           aria-labelledby="chapter-v-heading"
-          className="scroll-mt-24 bg-[#F7F2EA] pt-24 pb-0 md:pt-36"
+          className="scroll-mt-24 bg-[#F7F2EA] py-24 md:py-36"
           data-testid="legacy-dimension-permanence"
           data-brand-dimension="the-permanence"
         >
-          <div className="container-x pb-20 md:pb-28">
+          <div className="container-x">
             <Reveal className="mx-auto max-w-3xl text-center">
               <span className="block font-display text-[64px] font-light leading-none text-[#A49386] md:text-[78px]">
                 V
@@ -690,34 +718,6 @@ export default function Legacy() {
                 </Link>
               </div>
             </Reveal>
-          </div>
-
-          {/* Full-Bleed Calm Valley Mist Interlude */}
-          <div
-            className="relative w-full overflow-hidden border-t border-[#D8D0C5] bg-[#2E2520]"
-            data-cursor-theme="dark"
-            data-testid="legacy-valley-interlude"
-          >
-            <div className="relative aspect-[16/9] w-full md:max-h-[78svh]">
-              <video
-                src="/media/philosophy-hero.mp4?v=4"
-                poster="/media/philosophy-hero-poster.jpg?v=4"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                ref={(el) => {
-                  if (el) el.playbackRate = 0.45;
-                }}
-                aria-label={
-                  isThai
-                    ? "ทิวทัศน์หุบเขาและสายหมอกยามเช้าแห่งเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์"
-                    : "Misty morning light drifting over the Khao Yai forest ridges at The Creston Hill"
-                }
-                className="h-full w-full object-cover object-center !filter-none"
-              />
-            </div>
           </div>
         </section>
       </EditorialSequence>

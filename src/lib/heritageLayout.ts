@@ -21,6 +21,7 @@ export const HERITAGE_SECTIONS: Readonly<Record<string, readonly string[]>> = Ob
     "legacy-dimension-land",
     "legacy-dimension-architecture",
     "legacy-dimension-individuality",
+    "legacy-valley-interlude",
     "legacy-dimension-environment",
     "legacy-dimension-permanence",
   ],

@@ -23,6 +23,7 @@ const LABELS = {
   "legacy-dimension-land": "Chapter I — The Land",
   "legacy-dimension-architecture": "Chapter II — The Architecture",
   "legacy-dimension-individuality": "Chapter III — The Individuality",
+  "legacy-valley-interlude": "Valley mist interlude",
   "legacy-dimension-environment": "Chapter IV — The Environment",
   "legacy-dimension-permanence": "Chapter V — The Permanence",
   "collections-land-summary": "Land & architectural language index",

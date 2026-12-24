@@ -429,6 +429,7 @@ test("Heritage layout schema validates ordering, protected sections, spacing, an
           "legacy-dimension-land",
           "legacy-dimension-architecture",
           "legacy-dimension-individuality",
+          "legacy-valley-interlude",
           "legacy-dimension-environment",
           "legacy-dimension-permanence",
         ],
