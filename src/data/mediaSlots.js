@@ -70,8 +70,8 @@ export const MEDIA_SLOTS = [
     essential: false,
     defaultKind: "video",
     defaultSrc: "/media/home-estate-plate.mp4",
-    defaultPoster: "/assets/estate-valley-sunset.jpg",
-    defaultFocal: { x: 50, y: 54 },
+    defaultPoster: "/media/home-estate-plate-poster.jpg",
+    defaultFocal: { x: 50, y: 38 },
     defaultAlt: { en: "Khao Yai valley ridgeline at golden hour", th: "ทิวเขาและหุบเขาเขาใหญ่ยามแสงเย็น" },
   },
   {
