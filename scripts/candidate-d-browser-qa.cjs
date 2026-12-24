@@ -154,7 +154,7 @@ async function verifyLanguageSwitchAndInteractiveFlows(browser) {
     await runCheck(results.functional, "Enquiry form validation rejects empty submission", async () => {
       await page.goto(`${BASE}/enquiry`, { waitUntil: "domcontentloaded" });
       await page.getByTestId("enquiry-form").waitFor({ state: "visible", timeout: 15000 });
-      await page.getByTestId("enquiry-submit").click();
+      await page.getByTestId("enquiry-submit-button").click();
       await page.locator('[role="alert"]').first().waitFor({ state: "visible", timeout: 10000 });
     });
 
