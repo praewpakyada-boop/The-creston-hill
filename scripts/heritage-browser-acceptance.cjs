@@ -41,6 +41,11 @@ async function newContext(browser, options) {
   // No cross-origin services, real enquiries, AI or private Blob calls.
   await context.route("**/*", route => {
     const u = new URL(route.request().url());
+    // These two scripts are served by Vercel's edge, not Express. Prevent the
+    // SPA fallback HTML from being parsed as JavaScript in this local-only run.
+    if (u.origin === BASE && ["/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"].includes(u.pathname)) {
+      return route.fulfill({status:200,contentType:"application/javascript",body:"/* local analytics disabled */"});
+    }
     return u.origin === BASE ? route.continue() : route.abort();
   });
   const locked = await context.request.get(BASE+"/api/site-gate/status");
@@ -55,7 +60,7 @@ async function newContext(browser, options) {
 async function verifyRoute(context, lang, path, testid, expectedPath = path) {
   const page = await context.newPage();
   const errors = [];
-  page.on("pageerror", e => errors.push(e.message));
+  page.on("pageerror", e => errors.push(e.stack || e.message));
   try {
     const response = await page.goto(BASE+localized(lang,path),{waitUntil:"domcontentloaded",timeout:25000});
     assert.equal(response.status(),200);
