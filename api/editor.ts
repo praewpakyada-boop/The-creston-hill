@@ -314,7 +314,14 @@ export default async function handler(req: any, res: any) {
   if (req.method === "GET" && action === "studio-media") {
     res.setHeader("Vary", "Cookie");
     if (!studioSession(req)) return res.status(401).json({ error: "Owner session required." });
-    const pathname = String(req?.query?.pathname || "");
+    let pathname = typeof req?.query?.pathname === "string" ? req.query.pathname : "";
+    if (!pathname) {
+      try {
+        pathname = new URL(String(req?.url || ""), "http://localhost").searchParams.get("pathname") || "";
+      } catch {
+        pathname = "";
+      }
+    }
     if (!studioPath(pathname)) return res.status(400).json({ error: "Invalid draft asset." });
     try {
       const credentials = privateCredentials(req);
@@ -410,7 +417,7 @@ export default async function handler(req: any, res: any) {
       const raw = output?.choices?.[0]?.message?.content;
       if (typeof raw !== "string") throw new Error("missing output");
       const proposed = JSON.parse(raw.trim().replace(/^\x60\x60\x60(?:json)?\s*/i, "").replace(/\s*\x60\x60\x60$/, ""));
-      if (!validEditorialText(proposed?.en) || !validEditorialText(proposed?.th)) return res.status(422).json({ error: "Suggestion failed the editorial guard. Try another brief." });
+      if (!validEditorialText(proposed?.en) || !validEditorialText(proposed?.th) || /<[^>]*>/.test(proposed.en) || /<[^>]*>/.test(proposed.th)) return res.status(422).json({ error: "Suggestion failed the editorial guard. Try another brief." });
       return res.status(200).json({ key: body.key, en: proposed.en, th: proposed.th, model: "google/gemini-2.5-flash-lite" });
     } catch { return res.status(502).json({ error: "No valid AI proposal returned. Manual editing remains available." }); }
   }
@@ -443,7 +450,7 @@ export default async function handler(req: any, res: any) {
 
   // ── CLIENT BLOB UPLOAD TOKEN (Supports large MP4/WebM videos up to 250MB) ──
   if (action === "upload-token") {
-    if (liveStudio() && !privateToken()) return res.status(400).json({ error: "Use private presigned uploads for this preview." });
+    if (isolatedReadinessPreview() || (liveStudio() && !privateToken())) return res.status(400).json({ error: "Use private presigned uploads for this preview." });
     try {
       const jsonResponse = await handleUpload({
         body: body as HandleUploadBody,

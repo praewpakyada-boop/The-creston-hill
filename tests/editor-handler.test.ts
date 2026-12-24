@@ -613,3 +613,66 @@ test("request header x-vercel-oidc-token works when neither request context nor 
   assert.equal(res.payload.cloudEnabled, true);
   agent.assertNoPendingInterceptors();
 });
+
+test("readiness preview blocks legacy upload-token even if a legacy private token env var is set", async (t) => {
+  const fluidToken = configureFluidReadinessPreview();
+  process.env.SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN = `vercel_blob_rw_privstore_${crypto.randomBytes(16).toString("hex")}`;
+  const dispatch = t.mock.method(agent, "dispatch");
+  await withFluidOidcContext(fluidToken, async () => {
+    const res = await invoke("upload-token", {
+      body: {
+        type: "blob.generate-client-token",
+        payload: { pathname: "site-editor/preview/editor-readiness-20261224/media/photos/test.jpg", multipart: false, clientPayload: null },
+      },
+    });
+    assert.equal(res.status, 400);
+  });
+  assert.equal(dispatch.mock.callCount(), 0);
+});
+
+test("studio-media resolves pathname from req.url when req.query.pathname is absent", async () => {
+  const fluidToken = configureFluidReadinessPreview();
+  const acceptanceOrigin = "https://acceptancestore.private.blob.vercel-storage.com";
+  const statePath = "site-editor/preview/editor-readiness-20261224/private-state-v3.json";
+  const mediaPath = "site-editor/preview/editor-readiness-20261224/media/photos/url-fallback.jpg";
+
+  await withFluidOidcContext(fluidToken, async () => {
+    agent.get(acceptanceOrigin).intercept({ method: "GET", path: `/${statePath}?cache=0` }).reply(404, "missing");
+    const unlocked = await invoke("admin-state", { method: "GET" });
+    const cookie = unlocked.headers["set-cookie"].split(";")[0];
+
+    agent.get(acceptanceOrigin).intercept({ method: "GET", path: `/${mediaPath}?cache=0` }).reply(200, "imgdata", {
+      headers: { "content-type": "image/jpeg", "content-length": "7" },
+    });
+    const chunks: Buffer[] = [];
+    const mediaRes = new Writable({ write(c, _e, d) { chunks.push(Buffer.from(c)); d(); } }) as any;
+    let status = 0;
+    mediaRes.setHeader = () => {};
+    mediaRes.status = (c: number) => { status = c; return mediaRes; };
+    mediaRes.json = () => { mediaRes.end(); return mediaRes; };
+    await editorHandler({
+      method: "GET",
+      url: `/api/editor?action=studio-media&pathname=${encodeURIComponent(mediaPath)}`,
+      headers: { cookie },
+    }, mediaRes);
+    assert.equal(status, 200);
+    assert.equal(Buffer.concat(chunks).toString(), "imgdata");
+  });
+  agent.assertNoPendingInterceptors();
+});
+
+test("ai-copy rejects HTML markup in AI proposals with 422 and never writes storage", async (t) => {
+  const fluidToken = configureFluidReadinessPreview();
+  const dispatch = t.mock.method(agent, "dispatch");
+  await withFluidOidcContext(fluidToken, async () => {
+    t.mock.method(globalThis, "fetch", async () =>
+      Response.json({ choices: [{ message: { content: JSON.stringify({ en: "<b>Private land</b>", th: "ที่ดินส่วนตัว" }) } }] }),
+    );
+    const res = await invoke("ai-copy", {
+      body: { key: "home.land.heading", en: "Private land", th: "ที่ดินส่วนตัว", instruction: "Refine" },
+    });
+    assert.equal(res.status, 422);
+  });
+  assert.equal(dispatch.mock.callCount(), 0);
+});
+
