@@ -115,7 +115,7 @@ export default function Legacy() {
         eyebrow={l.hero.eyebrow}
         lines={l.hero.lines}
         lead={l.hero.lead}
-        align="bottom-left"
+        align="center"
         compactHeadline
         italicSecondLine
         bottomScrollCue={{

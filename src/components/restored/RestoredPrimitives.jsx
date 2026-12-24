@@ -149,7 +149,7 @@ export function FullBleedPhotoHero({
   primaryCta = null, // { label, to?, href?, onClick?, variant?: 'solid' | 'outline' }
   secondaryCta = null,
   bottomScrollCue = null,
-  align = "bottom-left",
+  align = "center",
   compactHeadline = true,
   italicSecondLine = true,
   headlineTestId = undefined,
@@ -300,23 +300,29 @@ export function FullBleedPhotoHero({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[1]"
           style={{
-            background:
-              "linear-gradient(90deg, rgba(42,32,27,0.48) 0%, rgba(42,32,27,0.20) 46%, rgba(42,32,27,0.03) 100%), linear-gradient(180deg, rgba(42,32,27,0.30) 0%, rgba(42,32,27,0) 22%)",
+            background: isBottomLeft
+              ? "linear-gradient(90deg, rgba(42,32,27,0.48) 0%, rgba(42,32,27,0.20) 46%, rgba(42,32,27,0.03) 100%), linear-gradient(180deg, rgba(42,32,27,0.30) 0%, rgba(42,32,27,0) 22%)"
+              : "radial-gradient(ellipse 68% 54% at 50% 50%, rgba(30,22,18,0.42) 0%, rgba(30,22,18,0.16) 62%, rgba(30,22,18,0.26) 100%), linear-gradient(180deg, rgba(30,22,18,0.34) 0%, rgba(30,22,18,0) 22%, rgba(30,22,18,0) 74%, rgba(30,22,18,0.42) 100%)",
           }}
         />
       )}
       {slotId && <VisualSlotBadge slotId={slotId} empty={!hasMedia} position="bottom-right" />}
 
       <motion.div
-        className={`container-x relative z-10 text-left ${
-          isBottomLeft ? "pb-24 pt-12 md:pb-16 md:pt-16" : "py-16 md:py-24"
+        className={`container-x relative z-10 w-full ${
+          isBottomLeft
+            ? "pb-24 pt-12 text-left md:pb-16 md:pt-16"
+            : "flex flex-col items-center py-20 text-center md:py-28"
         }`}
         style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}
       >
-        <div className="max-w-[660px] text-[#F7F2EA]" style={{ textShadow: "0 2px 16px rgba(24,18,14,0.42)" }}>
+        <div
+          className={`${isBottomLeft ? "max-w-[660px]" : "mx-auto flex max-w-[840px] flex-col items-center"} text-[#F7F2EA]`}
+          style={{ textShadow: "0 2px 18px rgba(24,18,14,0.48)" }}
+        >
           {eyebrow && (
             <motion.div
-              className="flex items-center gap-3.5"
+              className={`flex items-center gap-3.5 ${isBottomLeft ? "" : "justify-center"}`}
               initial={reduce ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE, delay: 0.08 }}
@@ -338,21 +344,30 @@ export function FullBleedPhotoHero({
               >
                 {eyebrow}
               </p>
+              {!isBottomLeft && (
+                <motion.span
+                  aria-hidden="true"
+                  initial={reduce ? false : { scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE, delay: 0.1 }}
+                  className="block shrink-0 bg-[#C4AD8A] editorial-diamond editorial-diamond--small"
+                />
+              )}
             </motion.div>
           )}
 
           <h1
             data-testid={headlineTestId}
-            className={`${compactHeadline ? "mt-3.5" : "mt-5"} font-display font-light text-[#F7F2EA] ${
+            className={`${compactHeadline ? "mt-4" : "mt-5"} font-display font-light text-[#F7F2EA] ${
               compactHeadline
                 ? isThai
-                  ? "text-[clamp(22px,2.4vw,32px)] leading-[1.36] tracking-normal"
-                  : "text-[clamp(20px,2.2vw,30px)] uppercase leading-[1.24] tracking-[0.08em]"
+                  ? "text-[clamp(26px,3vw,42px)] leading-[1.34] tracking-normal"
+                  : "text-[clamp(26px,3.2vw,44px)] uppercase leading-[1.18] tracking-[0.07em]"
                 : isThai
                   ? "text-[clamp(36px,4.4vw,56px)] leading-[1.32] tracking-normal"
                   : "text-[clamp(42px,4.8vw,64px)] uppercase leading-[1.06] tracking-[0.03em]"
             }`}
-            style={{ textShadow: "0 2px 16px rgba(0,0,0,0.34)" }}
+            style={{ textShadow: "0 2px 18px rgba(0,0,0,0.38)" }}
           >
             {italicSecondLine ? (
               lines.map((line, i) => (
@@ -378,7 +393,7 @@ export function FullBleedPhotoHero({
               initial={reduce ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={reduce ? { duration: 0 } : { duration: 1.0, ease: EDITORIAL_EASE, delay: 0.34 }}
-              className={`mt-5 max-w-[44ch] text-[#F7F2EA]/95 ${
+              className={`mt-5 max-w-[44ch] text-[#F7F2EA]/95 ${isBottomLeft ? "" : "mx-auto"} ${
                 isThai
                   ? "font-editorial-sans text-[17px] font-light leading-[1.72] tracking-normal"
                   : "font-display text-[21px] italic leading-[1.48] sm:text-[23px]"
@@ -394,7 +409,7 @@ export function FullBleedPhotoHero({
               initial={reduce ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={reduce ? { duration: 0 } : { duration: 0.95, ease: EDITORIAL_EASE, delay: 0.46 }}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              className={`mt-8 flex flex-wrap items-center gap-3.5 ${isBottomLeft ? "" : "justify-center"}`}
             >
               {renderBtn(primaryCta, "outline", "primary")}
               {renderBtn(secondaryCta, "outline", "secondary")}
