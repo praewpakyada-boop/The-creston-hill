@@ -1,5 +1,5 @@
 {
- "baseline": "db42496 (production fc9cd27)",
+ "baseline": "db42496 (production fc9cd27) + owner-authorised Rev04 wording subset on 1b65ba8 (2026-12-24)",
  "en": {
   "nav": {
    "home": "HOME",
@@ -22,13 +22,13 @@
    "index": "Index"
   },
   "cta": {
-   "exploreEstate": "ENTER THE ESTATE",
-   "watchFilm": "WATCH THE FILM",
-   "philosophy": "OUR PHILOSOPHY",
-   "legacy": "EXPLORE OUR PHILOSOPHY",
-   "collections": "VIEW COLLECTIONS",
-   "land": "DISCOVER LAND COLLECTION",
-   "masterplan": "EXPLORE MASTERPLAN",
+   "exploreEstate": "Explore the estate",
+   "watchFilm": "Watch the estate film",
+   "philosophy": "Our philosophy",
+   "legacy": "Discover our philosophy",
+   "collections": "Explore the collections",
+   "land": "Explore the Land Collection",
+   "masterplan": "Explore the masterplan",
    "c1": "VIEW CRESTON I →",
    "c2": "VIEW CRESTON II →",
    "c3": "VIEW CRESTON III →",
@@ -37,10 +37,10 @@
    "enquireLand": "ENQUIRE →",
    "enquireArch": "ENQUIRE →",
    "directions": "Google Maps",
-   "backCollections": "BACK TO COLLECTIONS",
-   "returnHome": "RETURN TO HOME",
+   "backCollections": "Back to collections",
+   "returnHome": "Return home",
    "submit": "ENQUIRE →",
-   "privacy": "PRIVACY NOTICE"
+   "privacy": "Privacy notice"
   },
   "common": {
    "phone": {
@@ -53,7 +53,7 @@
    },
    "sqm": "sq m",
    "ref": "Ref.",
-   "viewFull": "View full size",
+   "viewFull": "View at full size",
    "close": "Close",
    "previous": "Previous",
    "next": "Next",
@@ -62,18 +62,18 @@
    "directions": "Google Maps",
    "enquire": "ENQUIRE →",
    "bookVisit": "ENQUIRE →",
-   "rendering": "Illustrative image — architectural overview",
-   "renderingShort": "Illustrative",
+   "rendering": "Architectural illustration",
+   "renderingShort": "Illustration",
    "photograph": "COMPLETED ARCHITECTURAL REFERENCE · THE CRESTON HILL",
    "storeys": {
-    "1": "Single storey",
-    "2": "Two storeys"
+    "1": "Single-storey",
+    "2": "Two-storey"
    },
    "loading": "Loading",
-   "errorTitle": "This page could not be displayed.",
-   "errorText": "Please reload the page. If the problem continues, contact the estate team.",
+   "errorTitle": "Unable to display this page.",
+   "errorText": "Reload the page. If the issue persists, please contact our estate team.",
    "reload": "Reload",
-   "sourceNote": "Presented as an estate-wide spatial overview. Specific details are confirmed directly with the estate advisory team."
+   "sourceNote": "This overview illustrates the estate's layout. Confirm specific details with the estate advisory team."
   },
   "home": {
    "metaTitle": "The Creston Hill — At Home in Khao Yai",
@@ -109,7 +109,7 @@
      },
      {
       "title": "Lasting Privacy",
-      "subtitle": "A LOW-DENSITY VALLEY"
+      "subtitle": "Low-density valley planning"
      }
     ],
     "cta": "EXPLORE OUR PHILOSOPHY →"
@@ -128,7 +128,7 @@
     "slides": [
      {
       "id": "land",
-      "title": "LAND COLLECTION",
+      "title": "Land Collection",
       "sub": "UNIFIED ARCHITECTURE IN KHAO YAI",
       "body": "Begin with the land. Private valley plots governed by a single architectural theme so every residence belongs harmoniously to the Khao Yai landscape.",
       "stats": "57 Private Plots · 8 Planning Zones · Pak Chong, Khao Yai",
@@ -137,17 +137,17 @@
      },
      {
       "id": "masterplan",
-      "title": "THE MASTERPLAN",
+      "title": "Masterplan",
       "sub": "SHAPED BY NATURAL ELEVATION, FACING STILL WATER",
       "body": "Planned with low-density discipline. Wooded lanes follow the ridge contours, with the valley lagoon as the outlook, giving every plot room to breathe.",
-      "footnote": "Presented as an estate-wide spatial illustration. Exact plot boundaries are confirmed directly through official title documents.",
+      "footnote": "This plan illustrates the estate's layout. Confirm legal plot boundaries against official title documents.",
       "cta": "VIEW THE MASTERPLAN →",
       "to": "/masterplan"
      },
      {
       "id": "sanctuary",
-      "title": "SANCTUARY LIVING",
-      "sub": "A QUIETER RHYTHM, AWAY FROM THE CITY",
+      "title": "Life in the valley",
+      "sub": "A slower pace beyond the city",
       "body": "Mornings touched by highland mist and long afternoons on sunlit terraces, removed from the urgency of the city.",
       "cta": "EXPLORE LIFESTYLE & GALLERY →",
       "to": "/lifestyles"
@@ -163,13 +163,13 @@
    },
    "monograph": {
     "label": "THE LAND",
-    "tabsLabel": "Curated folio slides",
+    "tabsLabel": "Estate folio navigation",
     "prevLabel": "Previous slide",
     "nextLabel": "Next slide",
     "illustrativeCaption": "ILLUSTRATIVE IMAGE",
     "slides": {
      "terrain": {
-      "tab": "The Terrain",
+      "tab": "Terrain",
       "eyebrow": "THE LAND",
       "lines": [
        "Before Architecture."
@@ -304,13 +304,13 @@
     "caption": "The valley lagoon and the quiet valley around it"
    },
    "land": {
-    "eyebrow": "LAND COLLECTION",
-    "heading": "Begin with the Land.",
+    "eyebrow": "Land Collection",
+    "heading": "Begin with the land",
     "body": "Private valley plots governed by a single architectural theme so every residence belongs harmoniously to the Khao Yai landscape.",
     "cta": "VIEW THE LAND COLLECTION →"
    },
    "masterplan": {
-    "eyebrow": "THE MASTERPLAN",
+    "eyebrow": "Masterplan",
     "title": "One Valley. Thoughtfully Governed.",
     "text": "Planned with low-density discipline. Wooded lanes follow the ridge contours, with the valley lagoon as the outlook, giving every plot room to breathe.",
     "cta": "VIEW THE MASTERPLAN →"
@@ -323,7 +323,7 @@
     "cta": "VIEW ARCHITECTURAL REFERENCES →"
    },
    "nature": {
-    "eyebrow": "SANCTUARY LIVING",
+    "eyebrow": "Life in the valley",
     "title": "A Quieter World. A Lasting Legacy.",
     "text": "Mornings touched by highland mist and long afternoons on sunlit terraces, removed from the urgency of the city.",
     "cta": "EXPLORE LIFESTYLE & GALLERY →"
@@ -348,13 +348,13 @@
    },
    "philosophy": {
     "eyebrow": "02 / PHILOSOPHY",
-    "title": "Nature Sets the Rhythm. Architecture Answers.",
+    "title": "Landscape Informs Architecture",
     "paragraphs": [
      "Wooded ridges, still water and shifting mountain light set the terms here. The estate's design guidelines exist to protect them, so every home an owner commissions belongs to the valley rather than competing with it.",
      "Defined less by excess than by belonging, quiet permanence, and the stillness to live at your own pace."
     ]
    },
-   "factsTitle": "The Estate in Detail",
+   "factsTitle": "Estate facts",
    "facts": [
     {
      "label": "Estate Location",
@@ -378,23 +378,23 @@
     }
    ],
    "architecture": {
-    "eyebrow": "ARCHITECTURAL REFERENCES",
+    "eyebrow": "Architectural references",
     "title": "Four Perspectives. One Estate Setting.",
     "text": "Four completed architectural references illustrating how bespoke homes may converse with the terrain within the Estate Design Guidelines.",
     "caption": "COMPLETED ARCHITECTURAL REFERENCE · THE CRESTON HILL"
    },
    "components": {
-    "eyebrow": "ONE MASTERPLAN",
+    "eyebrow": "A shared masterplan",
     "title": "Two Distinct Pillars.",
     "items": [
      {
       "name": "Land Collection",
       "text": "Private land parcels nestled within The Creston Hill—an enclave defined by space, stillness, and understated grace.",
       "to": "/collections/land",
-      "cta": "DISCOVER LAND COLLECTION"
+      "cta": "Explore the Land Collection"
      },
      {
-      "name": "Architectural References",
+      "name": "Architectural references",
       "text": "Four completed architectural references — Creston I to IV — showing the spatial and aesthetic possibilities within The Creston Hill's design guidelines.",
       "to": "/collections",
       "cta": "VIEW ARCHITECTURAL REFERENCES →"
@@ -507,9 +507,9 @@
     "lead": "Low-density valley land and four completed architectural references—built not as fixed templates, but to show how architecture answers this landscape."
    },
    "filters": {
-    "all": "ALL COLLECTIONS",
-    "land": "LAND COLLECTION",
-    "arch": "ARCHITECTURAL REFERENCES"
+    "all": "All collections",
+    "land": "Land Collection",
+    "arch": "Architectural references"
    },
    "arch": {
     "eyebrow": "ARCHITECTURAL REFERENCES",
@@ -521,12 +521,12 @@
     "eyebrow": "LAND COLLECTION",
     "title": "Low-Density Valley Land",
     "text": "Generous titled parcels shaped by the valley’s contours. Each home is designed with your own architect within The Creston Hill’s shared American Contemporary language.",
-    "cta": "DISCOVER LAND COLLECTION",
+    "cta": "Explore the Land Collection",
     "alt": "Spatial aerial view of the private land parcels within The Creston Hill"
    },
    "explore": "Explore",
    "compare": {
-    "title": "Completed Architectural References at a Glance",
+    "title": "Compare the completed architectural references",
     "cols": {
      "type": "Architectural Reference",
      "ref": "Ref.",
@@ -539,24 +539,24 @@
    }
   },
   "residence": {
-   "all": "BACK TO COLLECTIONS",
+   "all": "Back to collections",
    "completedCaption": "COMPLETED ARCHITECTURAL REFERENCE · THE CRESTON HILL",
    "crestonIvInteriorViewing": "Interior viewing by appointment",
-   "specEyebrow": "COMPLETED ARCHITECTURAL REFERENCE",
+   "specEyebrow": "Completed architectural reference",
    "specNote": "Creston I to IV are four completed architectural references showing what may be crafted within The Creston Hill’s shared design guidelines. Each landowner commissions their own home with their chosen architect.",
    "disclaimer": "Creston I to IV are four completed architectural references showing what may be crafted within The Creston Hill’s shared design guidelines. Each landowner commissions their own home with their chosen architect.",
-   "reference": "Completed Architectural Reference",
-   "plansEyebrow": "PRIVATE CONSULTATION",
-   "plansTitle": "Shared privately, on request.",
+   "reference": "Completed architectural reference",
+   "plansEyebrow": "Private consultation",
+   "plansTitle": "Architectural information on request",
    "plansText": "Detailed architectural briefs, site specifications, and Estate Design Guidelines are shared directly by our estate advisory team during private consultation.",
    "plansCta": "ENQUIRE →",
-   "photosEyebrow": "COMPLETED PHOTOGRAPHY",
-   "photosTitle": "Built in the Valley.",
+   "photosEyebrow": "Photography of completed homes",
+   "photosTitle": "Photographs of the Completed Home",
    "photosNote": "Photographs of this completed architectural reference at The Creston Hill, illustrating spatial and material possibilities within the Estate Design Guidelines.",
-   "renderingsEyebrow": "ARCHITECTURAL OVERVIEW",
+   "renderingsEyebrow": "Architectural overview",
    "renderingsNote": "Completed architectural references showing spatial and material possibilities within the Estate Design Guidelines.",
    "enquire": "ENQUIRE →",
-   "next": "NEXT ARCHITECTURAL REFERENCE",
+   "next": "Next architectural reference",
    "facts": {
     "area": "Reference Area",
     "ref": "Ref. Code",
@@ -813,19 +813,19 @@
    },
    "body2": "A place to build once, and keep for generations.",
    "rhythm": {
-    "eyebrow": "THE PRINCIPLE",
+    "eyebrow": "The principle",
     "heading": "Nature Sets the Rhythm. Architecture Answers.",
     "body": "Wooded ridges, still water and shifting mountain light set the terms here. The estate's design guidelines exist to protect them, so every home an owner commissions belongs to the valley rather than competing with it."
    },
    "pillars": [
     {
      "label": "I — LAND",
-     "subhead": "Held for Generations",
+     "subhead": "Responsibility across generations",
      "body": "Titled plot by plot: build once, and pass on."
     },
     {
      "label": "II — GUIDELINES",
-     "subhead": "A Shared Character",
+     "subhead": "Shared architectural character",
      "body": "American Contemporary guidelines keep the valley coherent, while every design remains the owner's own."
     },
     {
@@ -837,7 +837,7 @@
    "disclaimer": "Four completed architectural references (Creston I–IV) stand within The Creston Hill. Owners commission their own home on their land parcel within the Estate Design Guidelines.",
    "videoCaption": "Lakeside valley mist — Completed Architectural References at The Creston Hill.",
    "built": {
-    "eyebrow": "ESTATE IMPRESSIONS",
+    "eyebrow": "Completed homes",
     "title": "Four Homes Already Standing.",
     "text": "Creston I to IV show what the guidelines make possible: four interpretations, one valley."
    },
@@ -887,7 +887,7 @@
    "metaTitle": "Lifestyle & Gallery — The Creston Hill, Khao Yai",
    "metaDesc": "Living in Harmony with Nature's Pace. Step away from the city's pace into a Khao Yai valley where time slows.",
    "hero": {
-    "eyebrow": "05 / LIFESTYLE & GALLERY",
+    "eyebrow": "05 / lifestyle & gallery",
     "lines": [
      "Living in Harmony",
      "with Nature's Pace."
@@ -895,31 +895,31 @@
     "lead": "Step away from the city's pace into a valley where time slows."
    },
    "editorial": {
-    "eyebrow": "05 / LIFESTYLE & GALLERY",
+    "eyebrow": "05 / lifestyle & gallery",
     "lines": [
      "Living in Harmony",
      "with Nature's",
      "Pace."
     ],
     "lead": "Step away from the city's pace into a valley where time slows.",
-    "subHeading": "A Place for Unhurried Time.",
-    "subBody": "Crisp Khao Yai mornings, light filtering through the trees, and still evenings: a place for family time, amid quiet, understated architecture.",
-    "cta": "EXPLORE THE GALLERY →",
-    "prevLabel": "Previous photograph",
+    "subHeading": "Time Spent Well",
+    "subBody": "Cool mornings, filtered daylight and quieter evenings make room for family life among the valley's understated architecture.",
+    "cta": "Explore the gallery →",
+    "prevLabel": "Explore the gallery",
     "nextLabel": "Next photograph",
-    "galleryHeading": "The Valley in Photographs"
+    "galleryHeading": "Photographs of the Valley"
    },
    "composed": {
-    "eyebrow": "LIFESTYLE & GALLERY",
+    "eyebrow": "Lifestyle & gallery",
     "title": "A Life Well Composed.",
     "lead": "Space, natural beauty and the quiet luxury of time, in harmony at The Creston Hill.",
-    "cta": "VIEW THE GALLERY ↓",
+    "cta": "View the gallery ↓",
     "locationLabel": "KHAO YAI, THAILAND",
     "introLines": [
-     "Days Set by",
-     "the Valley’s Light."
+     "Life Follows",
+     "the Valley's Light."
     ],
-    "introBody": "Mornings over the misted valley. Long afternoons on open land. Evenings that end beneath the ridges.",
+    "introBody": "Mist over the valley in the morning, afternoons on open land and evenings beneath the ridges.",
     "moments": [
      {
       "no": "01",
@@ -943,39 +943,39 @@
       "alt": "Lakeside homes framed by the cooling Khao Yai ridges at dusk"
      }
     ],
-    "galleryEyebrow": "GALLERY",
+    "galleryEyebrow": "Gallery",
     "galleryTitle": "The Valley, Seen.",
     "galleryNote": "Images are illustrative."
    },
    "themes": [
     {
      "numeral": "I",
-     "title": "The Terrain",
+     "title": "Terrain",
      "text": "Ridges, valleys and the surrounding green."
     },
     {
      "numeral": "II",
-     "title": "The Craft",
+     "title": "Materials and craft",
      "text": "Natural materials in detail."
     },
     {
      "numeral": "III",
-     "title": "The Spaces",
+     "title": "Interior and outdoor spaces",
      "text": "Airy proportions and easy indoor–outdoor flow."
     }
    ],
    "sec1": {
-    "eyebrow": "A SENSE OF PLACE",
+    "eyebrow": "A sense of place",
     "heading": "The Everyday, Beautifully Considered.",
     "body": "From morning mist drifting across still waters to fireside evenings beneath starlit skies, life here unfolds without haste."
    },
    "sec2": {
-    "eyebrow": "VALLEY RHYTHM",
+    "eyebrow": "Valley rhythm",
     "heading": "Moments Shaped by Nature.",
     "body": "Where expansive lawns, quiet lanes and mountain air invite reflection and easy gathering, with the lagoon as the backdrop."
    },
    "residence": {
-    "eyebrow": "A SENSE OF PLACE",
+    "eyebrow": "A sense of place",
     "title": "The Everyday, Beautifully Considered.",
     "items": [
      {
@@ -1001,7 +1001,7 @@
     ]
    },
    "estate": {
-    "eyebrow": "VALLEY RHYTHM",
+    "eyebrow": "Valley rhythm",
     "title": "Moments Shaped by Nature.",
     "items": [
      {
@@ -1069,19 +1069,19 @@
    ]
   },
   "experience": {
-   "metaTitle": "360° Experiences — The Creston Hill, Khao Yai",
+   "metaTitle": "Architectural photography and 360° status | The Creston Hill",
    "metaDesc": "Explore the four completed architectural references (Creston I–IV) through curated photography. Verified 360° captures are published only once authenticated.",
    "hero": {
-    "eyebrow": "ARCHITECTURAL OVERVIEW",
+    "eyebrow": "Architectural overview",
     "lines": [
-     "Creston I to IV,",
-     "space by space."
+     "Creston I–IV",
+     "Room by Room"
     ],
     "lead": "Explore photography of the four completed architectural references before arranging a private viewing."
    },
    "status": "Verified 360° capture not yet available",
    "refs": {
-    "eyebrow": "ARCHITECTURAL REFERENCES",
+    "eyebrow": "Architectural references",
     "title": "Choose an Architectural Reference.",
     "text": "Each sequence presents photography of one of the four completed architectural references at The Creston Hill.",
     "badge": "Completed Reference",
@@ -1089,9 +1089,9 @@
     "renderings": "Architectural Illustrations"
    },
    "pano": {
-    "eyebrow": "PANORAMIC VIEW",
+    "eyebrow": "Panoramic view",
     "title": "Across the Valley Lagoon.",
-    "hint": "Drag, or use the arrow keys, to look around",
+    "hint": "Drag the photograph or use arrow keys to look around.",
     "badge": "Panoramic photograph",
     "left": "Look left",
     "right": "Look right",
@@ -1105,26 +1105,26 @@
     "open": "Open the experience"
    },
    "walk": {
-    "eyebrow": "SPATIAL SEQUENCE",
-    "title": "Spatial Overview",
+    "eyebrow": "Spatial sequence",
+    "title": "A Photographic Spatial Sequence",
     "text": "Photographs illustrating the spatial sequence and atmosphere of this completed architectural reference.",
     "textRenderings": "Architectural illustrations showing the spatial character within the Estate Design Guidelines.",
     "step": "Step",
     "of": "of"
    },
    "closing": {
-    "title": "Experience the estate at your own pace.",
-    "text": "Connect with our estate team to plan your visit."
+    "title": "Arrange Your Visit",
+    "text": "Contact our estate team to arrange a visit."
    }
   },
   "contact": {
    "metaTitle": "Private Enquiry — The Creston Hill, Khao Yai",
    "metaDesc": "For further details or a private viewing at The Creston Hill, please connect with our advisory team.",
    "hero": {
-    "eyebrow": "ENQUIRY",
+    "eyebrow": "Enquiry",
     "lines": [
-     "A Private",
-     "Enquiry"
+     "Speak with",
+     "Our Estate Team"
     ],
     "lead": "The Creston Hill · Khao Yai"
    },
@@ -1158,31 +1158,31 @@
     "cta": "VIEW THE MASTERPLAN →"
    },
    "form": {
-    "eyebrow": "PRIVATE CLIENT DESK",
+    "eyebrow": "Estate advisory team",
     "title": "We Look Forward to Welcoming You.",
     "lead": "Walk the contours of the valley in person. Share a note below, and our advisory team will arrange your private visit.",
-    "name": "FULL NAME",
-    "namePlaceholder": "Enter your full name",
-    "email": "EMAIL ADDRESS",
+    "name": "Full name",
+    "namePlaceholder": "Enter your name and surname",
+    "email": "Email address",
     "emailPlaceholder": "name@domain.com",
-    "phone": "TELEPHONE",
-    "phonePlaceholder": "Contact number",
+    "phone": "Telephone",
+    "phonePlaceholder": "Enter your telephone number",
     "phoneHint": "Optional",
     "interest": "YOUR INTEREST",
     "interestPlaceholder": "Choose a subject",
-    "preferredDate": "PREFERRED VIEWING DATE",
+    "preferredDate": "Preferred viewing date",
     "preferredDateHint": "Optional",
-    "message": "MESSAGE",
-    "messagePlaceholder": "How may we assist you?",
+    "message": "Your message",
+    "messagePlaceholder": "Tell us what you would like to know.",
     "consentPre": "I acknowledge that my personal data will be processed to respond to this enquiry, in accordance with the",
     "consentLink": "Privacy Notice",
     "marketingConsent": "I consent to receiving occasional news and Journal articles from The Creston Hill (optional).",
     "submit": "ENQUIRE →",
-    "sending": "SENDING",
+    "sending": "Sending enquiry…",
     "confidentiality": "Your details are used only to respond to your enquiry and are never sold or passed to third parties.",
     "verticalLabel": "KHAO YAI · THE CRESTON HILL",
-    "illustrativeBadge": "ILLUSTRATIVE IMAGE",
-    "referenceLabel": "Enquiry reference",
+    "illustrativeBadge": "Illustrative image",
+    "referenceLabel": "Enquiry reference number",
     "interests": {
      "land": "Land",
      "viewing": "Arrange a viewing",
@@ -1194,22 +1194,22 @@
      "emailRequired": "Please enter your email address.",
      "email": "Please enter a valid email address.",
      "phone": "Please enter a valid telephone number, or leave it blank.",
-     "message": "Please enter your message or preferred viewing dates.",
+     "message": "Enter a message or indicate your preferred viewing date.",
      "messageLength": "Please keep your message within 2,000 characters.",
      "consent": "Please confirm you have read the Privacy Notice."
     },
-    "successTitle": "Thank you.",
-    "successText": "Thank you. A member of our estate team will be in touch personally.",
-    "another": "Send another enquiry",
-    "failTitle": "Your enquiry could not be sent.",
-    "failText": "Please try again in a moment."
+    "successTitle": "Enquiry received",
+    "successText": "Our estate team will contact you personally in response to your enquiry.",
+    "another": "Send a new enquiry",
+    "failTitle": "We could not send your enquiry.",
+    "failText": "Please try sending your enquiry again shortly."
    }
   },
   "land": {
    "metaTitle": "LAND Collection — The Creston Hill, Khao Yai",
    "metaDesc": "Space for Your Own Vision. A private introduction to estate land at The Creston Hill, where the landscape comes first.",
    "hero": {
-    "eyebrow": "04 / LAND COLLECTION",
+    "eyebrow": "04 / land collection",
     "lines": [
      "Space for",
      "Your Own Vision."
@@ -1217,7 +1217,7 @@
     "lead": "A private introduction to estate land at The Creston Hill, where the landscape comes first."
    },
    "editorial": {
-    "eyebrow": "LAND COLLECTION",
+    "eyebrow": "Land Collection",
     "lines": [
      "The Land",
      "Collection"
@@ -1225,8 +1225,8 @@
     "subtitle": "A quiet valley, carefully kept.",
     "body": "A rare chance to own generous land in a quiet Khao Yai valley, where nature, privacy and permanence come first.",
     "cta": "EXPLORE THE LAND →",
-    "indexLabel": "COLLECTIONS",
-    "landNavLabel": "LAND COLLECTION",
+    "indexLabel": "Collections",
+    "landNavLabel": "Land Collection",
     "stripAlts": [
      "Sunset mist drifting across the Khao Yai valley hills",
      "Lakeside sanctuary and forested ridgelines at The Creston Hill",
@@ -1255,16 +1255,16 @@
     "cta": "EXPLORE MASTERPLAN"
    },
    "infrastructure": {
-     "title": "Seamless Living, Engineered Beneath the Surface",
-     "lead": "True luxury is often defined by what you don’t see. At The Creston Hill, we believe that nature’s masterpiece should never be interrupted. By concealing our entire infrastructure beneath the earth, we leave only pure, unobstructed mountain views and timeless tranquility for you to build your legacy upon.",
-     "featureTitle": "Uninterrupted Skyline",
-     "featureText": "Zero overhead cables. Wake up to a panoramic view of Khao Yai that remains untouched, just as nature intended.",
-     "invitation": "Come experience the untouched serenity of The Creston Hill. Select the canvas for your future home.",
-     "cta": "Explore the land"
+    "title": "Seamless Living, Engineered Beneath the Surface",
+    "lead": "True luxury is often defined by what you don’t see. At The Creston Hill, we believe that nature’s masterpiece should never be interrupted. By concealing our entire infrastructure beneath the earth, we leave only pure, unobstructed mountain views and timeless tranquility for you to build your legacy upon.",
+    "featureTitle": "Uninterrupted Skyline",
+    "featureText": "Zero overhead cables. Wake up to a panoramic view of Khao Yai that remains untouched, just as nature intended.",
+    "invitation": "Come experience the untouched serenity of The Creston Hill. Select the canvas for your future home.",
+    "cta": "Explore the land"
    },
    "verify": {
-    "eyebrow": "PARCEL CONSULTATION",
-    "title": "Begin with the Setting.",
+    "eyebrow": "Parcel consultation",
+    "title": "Understand the Site Before Choosing",
     "body": "Exact parcel boundaries, land area measurements and permitted residential uses are confirmed exclusively through official estate documentation.",
     "items": [
      "Individual parcel boundaries, land area measurements, and topography.",
@@ -1374,7 +1374,7 @@
     }
    ],
    "sec1": {
-    "eyebrow": "THE SETTING",
+    "eyebrow": "The setting",
     "heading": "A Setting Worth Experiencing.",
     "body": "Situated in the foothills of Khao Yai, Pak Chong — surrounded by forested ridges yet removed from the urgency of the city."
    },
@@ -1403,9 +1403,9 @@
     "disclaimer": "Indicative only · not to scale"
    },
    "sec2": {
-    "eyebrow": "THE ARRIVAL",
-    "heading": "A Quiet Arrival. A Distinct Setting.",
-    "body": "Entering through a tree-lined valley road, the ground rises and the horizon opens to the mountains."
+    "eyebrow": "The arrival",
+    "heading": "Arriving in the Valley",
+    "body": "The tree-lined approach follows the valley road as the ground rises towards the mountain horizon."
    },
    "addressLabel": "ADDRESS",
    "addressDetail": "The Creston Hill\n555 Moo 3, Mu Si, Pak Chong,\nNakhon Ratchasima 30450",
@@ -1449,11 +1449,11 @@
    "logo": "THE CRESTON HILL",
    "tagline": "Where Nature Shapes a Finer Life.",
    "locationLine": "KHAO YAI · THAILAND",
-   "explore": "NAVIGATION",
-   "contact": "PRIVATE CLIENT DESK",
-   "follow": "FOLLOW",
+   "explore": "Explore the estate",
+   "contact": "Estate advisory team",
+   "follow": "Follow",
    "mapsLabel": "Google Maps",
-   "mapsTooltip": "View estate on Google Maps",
+   "mapsTooltip": "Locate the estate on Google Maps",
    "facebookLabel": "Facebook",
    "facebookTooltip": "Follow on Facebook",
    "nav": {
@@ -1512,32 +1512,32 @@
    }
   },
   "lightbox": {
-   "eyebrow": "Lifestyle & Gallery",
-   "openImage": "Open fullscreen view",
-   "close": "Close gallery",
+   "eyebrow": "Lifestyle and gallery",
+   "openImage": "View image in full screen",
+   "close": "Close the gallery",
    "previous": "Previous image",
    "next": "Next image",
-   "hint": "Arrow keys to navigate · ESC to close",
+   "hint": "Use the arrow keys to navigate; press Esc to close.",
    "counterLabel": "Image",
    "of": "of",
    "thumbnailsLabel": "Gallery thumbnails"
   },
   "atelier": {
    "eyebrow": "02 / 06 · THE CURATED FOLIO",
-   "stageLabel": "Architectural chapters",
+   "stageLabel": "Architectural sections",
    "prevChapter": "Previous chapter",
    "nextChapter": "Next chapter",
    "disclaimer": "Four completed architectural references stand within The Creston Hill; owners commission their own home within the Estate Design Guidelines.",
    "chapters": {
     "terrain": {
-     "tab": "The Terrain",
+     "tab": "Terrain",
      "lines": [
-      "QUIET PERMANENCE",
-      "A LIFE APART"
+      "ROOTED IN",
+      "THE LANDSCAPE"
      ],
-     "declaration": "PRIVATE VALLEY PLOTS FRAMED BY ANCIENT RIDGES",
+     "declaration": "PRIVATE VALLEY PLOTS SET AMONG WOODED RIDGES",
      "body": "Conceived for those who measure luxury in stillness, horizon, and proportion. At The Creston Hill, the valley contours dictate every sightline—leaving the landscape undisturbed while placing your private sanctuary in timeless harmony with Khao Yai.",
-     "cta": "EXPLORE OUR PHILOSOPHY",
+     "cta": "Discover our philosophy",
      "specs": [
       {
        "label": "Estate Scale",
@@ -1555,12 +1555,12 @@
      "alt": "Timber architectural pavilion looking out towards the forested ridges of Khao Yai"
     },
     "craft": {
-     "tab": "Architectural Craft",
+     "tab": "Architectural craft",
      "lines": [
-      "TIMELESS FORM",
-      "MEASURED DETAIL"
+      "ARCHITECTURAL FORM",
+      "MATERIAL AND DETAIL"
      ],
-     "declaration": "NATURAL MATERIALS · WARM PROPORTIONS · GENEROUS LIGHT",
+     "declaration": "Natural materials, considered proportions and daylight",
      "body": "Inspired by enduring highland estates where natural materials, warm proportions and generous glazing invite daylight across every room. Four completed architectural references — Creston I to IV — show the possibilities within The Creston Hill's design guidelines.",
      "cta": "VIEW ARCHITECTURAL REFERENCES →",
      "specs": [
@@ -1580,10 +1580,10 @@
      "alt": "American Contemporary limestone and timber home overlooking the lake and wooded Khao Yai hills"
     },
     "sanctuary": {
-     "tab": "Private Sanctuary",
+     "tab": "Private valley living",
      "lines": [
-      "UNHURRIED",
-      "VALLEY LIVING"
+      "LIFE IN",
+      "THE VALLEY"
      ],
      "declaration": "UNIFIED ARCHITECTURE WITHIN A GUIDED VALLEY ESTATE",
      "body": "Experience the quiet stillness of a secluded valley estate: every residence crafted within one cohesive architectural theme that keeps the entire valley in harmony.",
@@ -1607,25 +1607,25 @@
    },
    "folio": {
     "eyebrow": "THE CRESTON HILL · SIGNATURE EDITIONS",
-    "title": "THE CURATED FOLIO",
+    "title": "Estate folio",
     "lead": "Three defining dimensions of the valley—from private land ownership to masterplanned stillness.",
-    "openLabel": "DISCOVER",
+    "openLabel": "Explore",
     "plates": {
      "land": {
-      "title": "LAND COLLECTION",
+      "title": "Land Collection",
       "declaration": "UNIFIED ARCHITECTURE, BEGINNING WITH THE LAND",
       "body": "Begin with the land itself. Generous valley plots governed by one unified architectural theme, preserving enduring privacy and visual cohesion across the entire estate.",
       "alt": "Lakeside valley grounds and tranquil water reflection at The Creston Hill"
      },
      "masterplan": {
-      "title": "THE MASTERPLAN",
+      "title": "Masterplan",
       "declaration": "EIGHT ZONES SHAPED BY NATURAL ELEVATION, FACING STILL WATER",
       "body": "Planned with deliberate low-density discipline: winding wooded lanes follow the ridge contours, with the valley lagoon as the outlook, so every parcel has room to breathe.",
       "alt": "Estate lakeside vista framed by wooded Khao Yai slopes"
      },
      "lifestyle": {
-      "title": "SANCTUARY LIVING",
-      "declaration": "A QUIETER RHYTHM IN THE HILLS, REMOVED FROM THE CITY'S URGENCY",
+      "title": "Life in the valley",
+      "declaration": "A slower pace in the hills, away from the city",
       "body": "Mornings touched by highland mist, unhurried gatherings across sunlit terraces, and serene highland stillness—crafted for multi-generational permanence.",
       "alt": "Serene contemporary home interior opening to garden light"
      }
@@ -1637,13 +1637,13 @@
    "metaDesc": "Notes from the Valley. Land, architecture and the slower rhythm of life in Khao Yai.",
    "lifestylesLink": "The Journal →",
    "illustrativeCaption": "ILLUSTRATIVE IMAGE",
-   "filterLabel": "Journal categories",
+   "filterLabel": "Article categories",
    "readCta": "READ →",
    "minRead": "min read",
-   "backToJournal": "← THE JOURNAL",
+   "backToJournal": "Back to the Journal",
    "articleNavLabel": "Article navigation",
-   "prevArticle": "← PREVIOUS",
-   "nextArticle": "NEXT →",
+   "prevArticle": "← previous",
+   "nextArticle": "Next →",
    "hero": {
     "eyebrow": "THE CRESTON HILL JOURNAL",
     "lines": [
@@ -1656,10 +1656,10 @@
    },
    "categories": {
     "all": "ALL",
-    "land": "LAND",
-    "architecture": "ARCHITECTURE",
-    "landscape": "LANDSCAPE",
-    "living": "LIVING"
+    "land": "Land",
+    "architecture": "Architecture",
+    "landscape": "Landscape",
+    "living": "Living"
    }
   },
   "legal": {
@@ -1771,13 +1771,13 @@
    "index": "สารบัญ"
   },
   "cta": {
-   "exploreEstate": "สำรวจเดอะ เครสตัน ฮิลล์",
-   "watchFilm": "ชมภาพยนตร์สั้น",
-   "philosophy": "ปรัชญาของเรา",
-   "legacy": "สำรวจปรัชญาของเรา",
-   "collections": "ชมคอลเลกชัน",
-   "land": "ดูรายละเอียดที่ดิน",
-   "masterplan": "สำรวจผังแม่บท",
+   "exploreEstate": "ทำความรู้จักโครงการ",
+   "watchFilm": "ชมภาพยนตร์ของโครงการ",
+   "philosophy": "แนวคิดโครงการ",
+   "legacy": "แนวคิดของโครงการ",
+   "collections": "สำรวจที่ดินและงานสถาปัตยกรรม",
+   "land": "สำรวจแปลงที่ดิน",
+   "masterplan": "สำรวจผังโครงการ",
    "c1": "ชม Creston I →",
    "c2": "ชม Creston II →",
    "c3": "ชม Creston III →",
@@ -1786,8 +1786,8 @@
    "enquireLand": "สอบถามข้อมูล →",
    "enquireArch": "สอบถามข้อมูล →",
    "directions": "Google Maps",
-   "backCollections": "กลับสู่คอลเลกชัน",
-   "returnHome": "กลับสู่หน้าแรก",
+   "backCollections": "กลับไปยังที่ดินและงานสถาปัตยกรรม",
+   "returnHome": "กลับหน้าแรก",
    "submit": "สอบถามข้อมูล →",
    "privacy": "ประกาศความเป็นส่วนตัว"
   },
@@ -1802,7 +1802,7 @@
    },
    "sqm": "ตร.ม.",
    "ref": "อ้างอิง",
-   "viewFull": "ดูขนาดเต็ม",
+   "viewFull": "ดูภาพขนาดเต็ม",
    "close": "ปิด",
    "previous": "ก่อนหน้า",
    "next": "ถัดไป",
@@ -1811,7 +1811,7 @@
    "directions": "Google Maps",
    "enquire": "สอบถามข้อมูล →",
    "bookVisit": "สอบถามข้อมูล →",
-   "rendering": "ภาพประกอบเพื่อแสดงภาพรวมสถาปัตยกรรม",
+   "rendering": "ภาพประกอบแนวคิดทางสถาปัตยกรรม",
    "renderingShort": "ภาพประกอบ",
    "photograph": "แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง · เดอะ เครสตัน ฮิลล์",
    "storeys": {
@@ -1820,9 +1820,9 @@
    },
    "loading": "กำลังโหลด",
    "errorTitle": "ไม่สามารถแสดงหน้านี้ได้",
-   "errorText": "โปรดโหลดหน้าใหม่อีกครั้ง หากยังพบปัญหา โปรดติดต่อทีมงานเดอะ เครสตัน ฮิลล์",
+   "errorText": "โปรดลองโหลดหน้าใหม่ หากยังเปิดไม่ได้ กรุณาติดต่อทีมงานโครงการ",
    "reload": "โหลดใหม่",
-   "sourceNote": "นำเสนอเพื่อการอ้างอิงเชิงพื้นที่ในภาพรวม รายละเอียดเฉพาะแปลงยืนยันโดยตรงกับทีมที่ปรึกษาของเรา"
+   "sourceNote": "ผังนี้แสดงภาพรวมการจัดวางพื้นที่ รายละเอียดเฉพาะโปรดสอบถามทีมที่ปรึกษาโครงการ"
   },
   "home": {
    "metaTitle": "เดอะ เครสตัน ฮิลล์ — ที่ดินส่วนบุคคลในหุบเขาเขาใหญ่",
@@ -1858,7 +1858,7 @@
      },
      {
       "title": "ความเป็นส่วนตัวที่ยั่งยืน",
-      "subtitle": "หุบเขาที่วางผังอย่างไม่หนาแน่น"
+      "subtitle": "การวางผังที่มีความหนาแน่นต่ำ"
      }
     ],
     "cta": "สำรวจปรัชญาของเรา →"
@@ -1886,17 +1886,17 @@
      },
      {
       "id": "masterplan",
-      "title": "ผังแม่บท",
+      "title": "ผังโครงการ",
       "sub": "วางผังตามระดับเนินธรรมชาติ หันสู่ผืนน้ำ",
       "body": "วางผังอย่างไม่หนาแน่น ถนนร่มรื่นไล่ตามแนวเนินเขา โดยมีทะเลสาบกลางหุบเขาเป็นทิวทัศน์ ให้ทุกแปลงมีพื้นที่โปร่งสบาย",
-      "footnote": "ภาพแสดงภาพรวมของพื้นที่ แนวเขตที่ดินที่แน่นอนยืนยันตามเอกสารสิทธิ์อย่างเป็นทางการ",
+      "footnote": "ผังนี้แสดงภาพรวมพื้นที่ ขอบเขตกรรมสิทธิ์ของแต่ละแปลงต้องยืนยันจากเอกสารสิทธิ์ทางการ",
       "cta": "ชมผังแม่บท →",
       "to": "/masterplan"
      },
      {
       "id": "sanctuary",
-      "title": "ชีวิตกลางหุบเขา",
-      "sub": "จังหวะชีวิตที่เนิบช้า ห่างไกลความเร่งรีบของเมือง",
+      "title": "ชีวิตในหุบเขา",
+      "sub": "เวลาที่ไม่ต้องเร่งรีบนอกเมือง",
       "body": "เช้าที่ห่มด้วยสายหมอกและบ่ายอันยาวนานบนระเบียงรับแสง ห่างไกลจากความเร่งรีบของเมืองใหญ่",
       "cta": "ชมไลฟ์สไตล์และแกลเลอรี →",
       "to": "/lifestyles"
@@ -1912,13 +1912,13 @@
    },
    "monograph": {
     "label": "ผืนดิน",
-    "tabsLabel": "หมวดหมู่คอลเลกชันคัดสรร",
+    "tabsLabel": "เมนูเลือกมุมมองโครงการ",
     "prevLabel": "สไลด์ก่อนหน้า",
     "nextLabel": "สไลด์ถัดไป",
     "illustrativeCaption": "ภาพประกอบ",
     "slides": {
      "terrain": {
-      "tab": "ภูมิประเทศและหุบเขา",
+      "tab": "ภูมิประเทศ",
       "eyebrow": "ผืนดิน",
       "lines": [
        "ก่อนสิ่งปลูกสร้าง"
@@ -2054,12 +2054,12 @@
    },
    "land": {
     "eyebrow": "ที่ดินในโครงการ",
-    "heading": "เริ่มต้นจากผืนดิน",
+    "heading": "เริ่มต้นจากที่ดิน",
     "body": "เริ่มต้นจากผืนดิน แปลงที่ดินในหุบเขาส่วนตัวที่คุมแนวทางสถาปัตยกรรมเดียวกันทั้งโครงการ เพื่อให้บ้านทุกหลังกลมกลืนเป็นภาพเดียวกับภูมิทัศน์เขาใหญ่",
     "cta": "ดูรายละเอียดที่ดิน →"
    },
    "masterplan": {
-    "eyebrow": "ผังแม่บท",
+    "eyebrow": "ผังโครงการ",
     "title": "หนึ่งหุบเขา ภายใต้แนวทางที่ใส่ใจ",
     "text": "วางผังอย่างไม่หนาแน่น ถนนร่มรื่นไล่ตามแนวเนินเขา โดยมีทะเลสาบกลางหุบเขาเป็นทิวทัศน์ ให้ทุกแปลงมีพื้นที่โปร่งสบาย",
     "cta": "ชมผังแม่บท →"
@@ -2072,7 +2072,7 @@
     "cta": "ชมแบบอ้างอิงทางสถาปัตยกรรม →"
    },
    "nature": {
-    "eyebrow": "ชีวิตกลางหุบเขา",
+    "eyebrow": "ชีวิตในหุบเขา",
     "title": "โลกที่เงียบสงบกว่า มรดกที่ยั่งยืนกว่า",
     "text": "เช้าที่ห่มด้วยสายหมอกและบ่ายอันยาวนานบนระเบียงรับแสง ห่างไกลความเร่งรีบของเมืองใหญ่",
     "cta": "ชมไลฟ์สไตล์และแกลเลอรี →"
@@ -2097,13 +2097,13 @@
    },
    "philosophy": {
     "eyebrow": "02 / ปรัชญา",
-    "title": "ธรรมชาติกำหนดจังหวะ สถาปัตยกรรมขานรับ",
+    "title": "ภูมิทัศน์เป็นจุดเริ่มต้นของสถาปัตยกรรม",
     "paragraphs": [
      "แนวสันเขา ผืนน้ำสงบ และแสงภูเขาที่เปลี่ยนไปตามเวลา คือสิ่งที่กำหนดทิศทางของเดอะ เครสตัน ฮิลล์ แนวทางการออกแบบมีไว้เพื่อรักษาสิ่งเหล่านี้ บ้านทุกหลังที่เจ้าของสร้างจึงเป็นส่วนหนึ่งของหุบเขา ไม่ใช่สิ่งที่แข่งกับหุบเขา",
      "ความหรูหราที่นี่ไม่ได้วัดจากความฟุ่มเฟือย แต่วัดจากความรู้สึกเป็นส่วนหนึ่ง ความมั่นคงอันเงียบสงบ และความลงตัวในการใช้ชีวิตในจังหวะของตัวเอง"
     ]
    },
-   "factsTitle": "ข้อมูลสำคัญของเดอะ เครสตัน ฮิลล์",
+   "factsTitle": "ข้อมูลโครงการ",
    "facts": [
     {
      "label": "ที่ตั้ง",
@@ -2127,23 +2127,23 @@
     }
    ],
    "architecture": {
-    "eyebrow": "แบบอ้างอิงทางสถาปัตยกรรม",
+    "eyebrow": "ตัวอย่างสถาปัตยกรรม",
     "title": "สี่มุมมอง หนึ่งบริบทแห่งหุบเขา",
     "text": "แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง 4 หลัง เพื่อสะท้อนว่าบ้านสั่งสร้างสามารถสนทนากับภูมิประเทศได้อย่างไร",
     "caption": "แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง · เดอะ เครสตัน ฮิลล์"
    },
    "components": {
-    "eyebrow": "หนึ่งผังแม่บท",
+    "eyebrow": "ผังโครงการร่วมกัน",
     "title": "สององค์ประกอบหลักของเดอะ เครสตัน ฮิลล์",
     "items": [
      {
       "name": "ที่ดินในโครงการ",
       "text": "แปลงที่ดินส่วนบุคคลภายในเดอะ เครสตัน ฮิลล์ ดินแดนที่โดดเด่นด้วยพื้นที่ ความสงบ และความงดงามอันเรียบหรู",
       "to": "/collections/land",
-      "cta": "ดูรายละเอียดที่ดิน"
+      "cta": "สำรวจแปลงที่ดิน"
      },
      {
-      "name": "แบบอ้างอิงทางสถาปัตยกรรม",
+      "name": "ตัวอย่างสถาปัตยกรรม",
       "text": "แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง 4 หลัง (Creston I – IV) ถ่ายทอดความเป็นไปได้ของการออกแบบพื้นที่ภายใต้แนวทางของเดอะ เครสตัน ฮิลล์",
       "to": "/collections",
       "cta": "ชมแบบอ้างอิงทางสถาปัตยกรรม →"
@@ -2153,7 +2153,7 @@
    }
   },
   "masterplan": {
-   "metaTitle": "ผังแม่บท — เดอะ เครสตัน ฮิลล์ เขาใหญ่",
+   "metaTitle": "ผังโครงการ — เดอะ เครสตัน ฮิลล์ เขาใหญ่",
    "metaDesc": "ผังแม่บทเดอะ เครสตัน ฮิลล์ ที่ดินส่วนบุคคลความหนาแน่นต่ำในหุบเขาเขาใหญ่ วางผังตามแนวลาดธรรมชาติและแนวต้นไม้",
    "hero": {
     "eyebrow": "ผังแม่บท · เขาใหญ่",
@@ -2256,9 +2256,9 @@
     "lead": "ที่ดินส่วนบุคคลกลางหุบเขาและแบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริงทั้งสี่หลัง ไม่ได้สร้างขึ้นเพื่อเป็นแบบสำเร็จรูป แต่เพื่อแสดงให้เห็นว่าสถาปัตยกรรมขานรับกับผืนดินแห่งนี้อย่างไร"
    },
    "filters": {
-    "all": "ทุกคอลเลกชัน",
-    "land": "ที่ดิน",
-    "arch": "แบบอ้างอิงทางสถาปัตยกรรม"
+    "all": "ทั้งหมด",
+    "land": "ที่ดินในโครงการ",
+    "arch": "ตัวอย่างสถาปัตยกรรม"
    },
    "arch": {
     "eyebrow": "แบบอ้างอิงทางสถาปัตยกรรม",
@@ -2270,12 +2270,12 @@
     "eyebrow": "ที่ดินในโครงการ",
     "title": "ที่ดินส่วนบุคคลในหุบเขา",
     "text": "แปลงที่ดินโฉนดกว้างขวางที่วางตัวตามแนวลาดธรรมชาติของหุบเขา บ้านทุกหลังออกแบบร่วมกับสถาปนิกที่คุณเลือกเอง ภายใต้ภาษาสถาปัตยกรรม American Contemporary เดียวกัน",
-    "cta": "ดูรายละเอียดที่ดิน",
+    "cta": "สำรวจแปลงที่ดิน",
     "alt": "ภาพมุมสูงอ้างอิงเชิงพื้นที่ของแปลงที่ดินส่วนบุคคลภายในเดอะ เครสตัน ฮิลล์"
    },
    "explore": "ดูรายละเอียด",
    "compare": {
-    "title": "ภาพรวมแบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง",
+    "title": "เปรียบเทียบตัวอย่างสถาปัตยกรรมที่สร้างแล้ว",
     "cols": {
      "type": "แบบอ้างอิงทางสถาปัตยกรรม",
      "ref": "อ้างอิง",
@@ -2288,24 +2288,24 @@
    }
   },
   "residence": {
-   "all": "กลับสู่คอลเลกชัน",
+   "all": "กลับไปยังที่ดินและงานสถาปัตยกรรม",
    "completedCaption": "แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง · เดอะ เครสตัน ฮิลล์",
    "crestonIvInteriorViewing": "เปิดให้ชมภายในโดยการนัดหมาย",
-   "specEyebrow": "แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง",
+   "specEyebrow": "ตัวอย่างสถาปัตยกรรมที่สร้างแล้ว",
    "specNote": "Creston I ถึง IV เป็นแบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริงทั้ง 4 หลัง เพื่อถ่ายทอดความเป็นไปได้ภายใต้ข้อกำหนดการออกแบบของเดอะ เครสตัน ฮิลล์ เจ้าของที่ดินแต่ละแปลงออกแบบบ้านร่วมกับสถาปนิกที่เลือกเอง",
    "disclaimer": "Creston I ถึง IV เป็นแบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริงทั้ง 4 หลัง เพื่อถ่ายทอดความเป็นไปได้ภายใต้ข้อกำหนดการออกแบบของเดอะ เครสตัน ฮิลล์ เจ้าของที่ดินแต่ละแปลงออกแบบบ้านร่วมกับสถาปนิกที่เลือกเอง",
-   "reference": "แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง",
+   "reference": "ตัวอย่างสถาปัตยกรรมที่สร้างแล้ว",
    "plansEyebrow": "การปรึกษาส่วนตัว",
-   "plansTitle": "แบ่งปันรายละเอียดโดยตรงตามคำขอ",
+   "plansTitle": "ขอข้อมูลสถาปัตยกรรม",
    "plansText": "ข้อมูลเชิงพื้นที่ ข้อกำหนดเฉพาะแปลง และแนวทางการออกแบบของเดอะ เครสตัน ฮิลล์ จะนำเสนอโดยตรงโดยทีมที่ปรึกษาของเรา",
    "plansCta": "สอบถามข้อมูล →",
-   "photosEyebrow": "ภาพถ่ายอาคารสร้างจริง",
-   "photosTitle": "สร้างจริงในหุบเขา",
+   "photosEyebrow": "ภาพถ่ายบ้านที่สร้างแล้ว",
+   "photosTitle": "ภาพถ่ายบ้านที่สร้างแล้ว",
    "photosNote": "ภาพถ่ายแบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง ณ เดอะ เครสตัน ฮิลล์ ถ่ายทอดความเป็นไปได้ด้านพื้นที่และวัสดุภายใต้แนวทางการออกแบบของเดอะ เครสตัน ฮิลล์",
    "renderingsEyebrow": "ภาพรวมสถาปัตยกรรม",
    "renderingsNote": "แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริงเพื่อสะท้อนความเป็นไปได้ภายใต้แนวทางการออกแบบของเดอะ เครสตัน ฮิลล์",
    "enquire": "สอบถามข้อมูล →",
-   "next": "แบบอ้างอิงทางสถาปัตยกรรมถัดไป",
+   "next": "ดูตัวอย่างสถาปัตยกรรมหลังถัดไป",
    "facts": {
     "area": "พื้นที่ใช้สอย",
     "ref": "รหัสอ้างอิง",
@@ -2569,12 +2569,12 @@
    "pillars": [
     {
      "label": "I — ผืนดิน",
-     "subhead": "ถือครองข้ามรุ่น",
+     "subhead": "ความรับผิดชอบต่อผืนดินในระยะยาว",
      "body": "ที่ดินถือครองกรรมสิทธิ์ส่วนตัว สร้างบ้านครั้งเดียวเพื่ออยู่และส่งต่อในระยะยาว"
     },
     {
      "label": "II — แนวทาง",
-     "subhead": "บุคลิกร่วมกัน",
+     "subhead": "เอกลักษณ์สถาปัตยกรรมร่วม",
      "body": "แนวทาง American Contemporary ช่วยให้ทั้งหุบเขากลมกลืน ขณะที่แบบบ้านทุกหลังยังเป็นของเจ้าของเอง"
     },
     {
@@ -2586,7 +2586,7 @@
    "disclaimer": "ภายในเดอะ เครสตัน ฮิลล์ มีแบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง 4 หลัง (Creston I–IV) เจ้าของที่ดินสร้างบ้านของตนเองบนแปลงที่ดินภายใต้แนวทางการออกแบบของเดอะ เครสตัน ฮิลล์",
    "videoCaption": "สายหมอกเหนือทะเลสาบและหุบเขา — แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง · เดอะ เครสตัน ฮิลล์",
    "built": {
-    "eyebrow": "บรรยากาศแห่งหุบเขา",
+    "eyebrow": "บ้านที่สร้างแล้ว",
     "title": "บ้านสี่หลังที่สร้างเสร็จแล้ว",
     "text": "Creston I–IV แสดงสิ่งที่แนวทางการออกแบบเปิดให้ทำได้ สี่การตีความ ในหุบเขาเดียว"
    },
@@ -2633,10 +2633,10 @@
    }
   },
   "amenities": {
-   "metaTitle": "ไลฟ์สไตล์และแกลเลอรี — เดอะ เครสตัน ฮิลล์ เขาใหญ่",
+   "metaTitle": "ไลฟ์สไตล์และภาพถ่าย — เดอะ เครสตัน ฮิลล์ เขาใหญ่",
    "metaDesc": "ชีวิตที่สอดประสานกับจังหวะของธรรมชาติ ห่างจากความเร่งรีบ สู่หุบเขาเขาใหญ่ที่เวลาเดินช้าลง",
    "hero": {
-    "eyebrow": "05 / ไลฟ์สไตล์และแกลเลอรี",
+    "eyebrow": "05 / ไลฟ์สไตล์และภาพถ่าย",
     "lines": [
      "ชีวิตที่สอดประสาน",
      "กับจังหวะของธรรมชาติ"
@@ -2644,31 +2644,31 @@
     "lead": "ห่างจากความเร่งรีบ สู่พื้นที่ที่เวลาเดินช้าลง"
    },
    "editorial": {
-    "eyebrow": "05 / ไลฟ์สไตล์และแกลเลอรี",
+    "eyebrow": "05 / ไลฟ์สไตล์และภาพถ่าย",
     "lines": [
      "ชีวิตที่สอดประสาน",
      "กับจังหวะของ",
      "ธรรมชาติ"
     ],
     "lead": "ห่างจากความเร่งรีบ สู่พื้นที่ที่เวลาเดินช้าลง",
-    "subHeading": "พื้นที่สำหรับช่วงเวลาอันเนิบช้า",
-    "subBody": "อากาศสดชื่นของเขาใหญ่ในยามเช้า แสงแดดที่ลอดผ่านแนวไม้ และความเงียบสงบยามค่ำคืน พื้นที่ให้ครอบครัวได้ใช้เวลาร่วมกัน ท่ามกลางสถาปัตยกรรมที่เรียบง่ายและหนักแน่น",
-    "cta": "ชมแกลเลอรีทั้งหมด →",
-    "prevLabel": "ภาพก่อนหน้า",
+    "subHeading": "เวลาเพื่อสิ่งสำคัญ",
+    "subBody": "เช้าที่อากาศเย็น แสงลอดผ่านต้นไม้ และยามเย็นที่สงบ เป็นช่วงเวลาของครอบครัวท่ามกลางสถาปัตยกรรมที่กลมกลืนกับหุบเขา",
+    "cta": "ชมภาพถ่ายทั้งหมด →",
+    "prevLabel": "ชมภาพถ่าย",
     "nextLabel": "ภาพถัดไป",
-    "galleryHeading": "หุบเขาผ่านมุมมองภาพถ่าย"
+    "galleryHeading": "ภาพถ่ายหุบเขา"
    },
    "composed": {
-    "eyebrow": "ไลฟ์สไตล์และแกลเลอรี",
+    "eyebrow": "วิถีชีวิตและภาพถ่าย",
     "title": "ชีวิตที่เรียบง่ายและละเมียดละไม",
     "lead": "พื้นที่กว้าง ความงดงามของธรรมชาติ และความสงบแห่งกาลเวลา ที่ผสานกันอย่างลงตัว ณ เดอะ เครสตัน ฮิลล์",
-    "cta": "ชมแกลเลอรี ↓",
+    "cta": "ชมภาพถ่าย ↓",
     "locationLabel": "เขาใหญ่ ประเทศไทย",
     "introLines": [
-     "วันเวลาที่ดำเนินไป",
-     "ตามแสงของหุบเขา"
+     "ชีวิตดำเนินไป",
+     "ตามจังหวะของแสงในหุบเขา"
     ],
-    "introBody": "ยามเช้าเหนือหุบเขาในสายหมอก ยามบ่ายอันเนิบช้าท่ามกลางผืนดินกว้าง และยามเย็นที่ปิดฉากลงใต้แนวสันเขา",
+    "introBody": "หมอกเหนือหุบเขายามเช้า ช่วงบ่ายท่ามกลางพื้นที่เปิดโล่ง และยามเย็นใต้แนวเขา",
     "moments": [
      {
       "no": "01",
@@ -2692,7 +2692,7 @@
       "alt": "บ้านพักริมทะเลสาบโอบล้อมด้วยแนวเขาใหญ่ยามเย็น"
      }
     ],
-    "galleryEyebrow": "แกลเลอรี",
+    "galleryEyebrow": "ภาพถ่าย",
     "galleryTitle": "มุมมองแห่งหุบเขา",
     "galleryNote": "ภาพถ่ายและภาพประกอบบรรยากาศ"
    },
@@ -2704,12 +2704,12 @@
     },
     {
      "numeral": "II",
-     "title": "สถาปัตยกรรม",
+     "title": "วัสดุและงานฝีมือ",
      "text": "รายละเอียดของวัสดุธรรมชาติ"
     },
     {
      "numeral": "III",
-     "title": "พื้นที่อยู่อาศัย",
+     "title": "พื้นที่ภายในและภายนอก",
      "text": "ความโปร่งสบายและการเปิดรับแสงธรรมชาติ"
     }
    ],
@@ -2818,19 +2818,19 @@
    ]
   },
   "experience": {
-   "metaTitle": "ประสบการณ์ 360° — เดอะ เครสตัน ฮิลล์ เขาใหญ่",
+   "metaTitle": "ภาพถ่ายสถาปัตยกรรมและสถานะสื่อ 360° | เดอะ เครสตัน ฮิลล์",
    "metaDesc": "สำรวจแบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง 4 หลัง (Creston I–IV) ผ่านภาพถ่ายที่คัดสรร ภาพ 360° ที่ยืนยันแล้วจะเผยแพร่เมื่อผ่านการรับรอง",
    "hero": {
     "eyebrow": "ลำดับพื้นที่สถาปัตยกรรม",
     "lines": [
-     "Creston I ถึง IV",
-     "ทีละมิติพื้นที่"
+     "บ้าน Creston I–IV",
+     "มองผ่านแต่ละพื้นที่"
     ],
     "lead": "สำรวจภาพถ่ายของแบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริงทั้ง 4 หลัง ก่อนนัดหมายเข้าชมหุบเขาด้วยตนเอง"
    },
    "status": "ยังไม่มีภาพ 360° ที่ยืนยันได้",
    "refs": {
-    "eyebrow": "แบบอ้างอิงทางสถาปัตยกรรม",
+    "eyebrow": "ตัวอย่างสถาปัตยกรรม",
     "title": "เลือกแบบอ้างอิงทางสถาปัตยกรรม",
     "text": "แต่ละชุดแสดงภาพถ่ายของแบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง ณ เดอะ เครสตัน ฮิลล์",
     "badge": "สร้างจริง",
@@ -2840,7 +2840,7 @@
    "pano": {
     "eyebrow": "ภาพพาโนรามา",
     "title": "มองข้ามทะเลสาบกลางหุบเขา",
-    "hint": "ลาก หรือใช้ปุ่มลูกศร เพื่อมองไปรอบ ๆ",
+    "hint": "ลากภาพหรือใช้ปุ่มลูกศรเพื่อเลื่อนมุมมอง",
     "badge": "ภาพถ่ายพาโนรามา",
     "left": "มองไปทางซ้าย",
     "right": "มองไปทางขวา",
@@ -2855,15 +2855,15 @@
    },
    "walk": {
     "eyebrow": "ลำดับพื้นที่",
-    "title": "เดินชม",
+    "title": "ลำดับพื้นที่ผ่านภาพถ่าย",
     "text": "ภาพถ่ายที่คัดสรรเพื่อสะท้อนลำดับพื้นที่และบรรยากาศของแบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริงหลังนี้",
     "textRenderings": "ภาพประกอบสถาปัตยกรรมเพื่อสะท้อนบุคลิกพื้นที่ภายใต้แนวทางการออกแบบของเดอะ เครสตัน ฮิลล์",
     "step": "ลำดับที่",
     "of": "จาก"
    },
    "closing": {
-    "title": "สัมผัสหุบเขาในจังหวะเวลาของคุณเอง",
-    "text": "ติดต่อทีมงานของเราเพื่อวางแผนการเข้าชมตามความสะดวกของคุณ"
+    "title": "นัดหมายเข้าเยี่ยมชม",
+    "text": "ติดต่อทีมงานเพื่อวางแผนเข้าเยี่ยมชม"
    }
   },
   "contact": {
@@ -2872,8 +2872,8 @@
    "hero": {
     "eyebrow": "สอบถามข้อมูล",
     "lines": [
-     "สอบถามข้อมูล",
-     "เป็นการเฉพาะ"
+     "พูดคุยกับ",
+     "ทีมงานโครงการ"
     ],
     "lead": "เดอะ เครสตัน ฮิลล์ · เขาใหญ่"
    },
@@ -2907,31 +2907,31 @@
     "cta": "ชมผังแม่บท →"
    },
    "form": {
-    "eyebrow": "ฝ่ายดูแลลูกค้าส่วนตัว",
+    "eyebrow": "ทีมที่ปรึกษาโครงการ",
     "title": "เรายินดีต้อนรับคุณสู่หุบเขา",
     "lead": "มาเดินดูผืนดินและบรรยากาศจริงในหุบเขาด้วยตัวเอง ฝากข้อความไว้ด้านล่าง แล้วทีมที่ปรึกษาจะนัดหมายเวลาที่สะดวกให้คุณ",
-    "name": "ชื่อ–นามสกุล",
-    "namePlaceholder": "ระบุชื่อ–นามสกุลของคุณ",
+    "name": "ชื่อและนามสกุล",
+    "namePlaceholder": "กรอกชื่อและนามสกุล",
     "email": "อีเมล",
     "emailPlaceholder": "name@domain.com",
-    "phone": "โทรศัพท์",
-    "phonePlaceholder": "หมายเลขติดต่อ",
-    "phoneHint": "ไม่บังคับ",
+    "phone": "เบอร์โทรศัพท์",
+    "phonePlaceholder": "กรอกเบอร์โทรศัพท์",
+    "phoneHint": "ระบุได้ตามความสมัครใจ",
     "interest": "หัวข้อที่สนใจ",
     "interestPlaceholder": "เลือกหัวข้อ",
     "preferredDate": "วันที่สะดวกเข้าชม",
-    "preferredDateHint": "ไม่บังคับ",
-    "message": "ข้อความ",
-    "messagePlaceholder": "ให้เราช่วยเหลือคุณอย่างไรได้บ้าง",
+    "preferredDateHint": "ระบุได้ตามความสมัครใจ",
+    "message": "ข้อความสอบถาม",
+    "messagePlaceholder": "แจ้งข้อมูลที่คุณต้องการสอบถาม",
     "consentPre": "ฉันรับทราบการประมวลผลข้อมูลส่วนบุคคลเพื่อดำเนินการตามคำขอนี้ ตาม",
     "consentLink": "ประกาศความเป็นส่วนตัว",
     "marketingConsent": "ฉันยินยอมรับข่าวสารและบทความจากเดอะ เครสตัน ฮิลล์ (ไม่บังคับ)",
     "submit": "สอบถามข้อมูล →",
-    "sending": "กำลังส่ง",
+    "sending": "กำลังส่งข้อความสอบถาม…",
     "confidentiality": "ข้อมูลของคุณใช้เพื่อตอบข้อสอบถามเท่านั้น และจะไม่ถูกขายหรือส่งต่อให้บุคคลภายนอก",
     "verticalLabel": "เขาใหญ่ · พื้นที่ส่วนบุคคล",
     "illustrativeBadge": "ภาพประกอบ",
-    "referenceLabel": "รหัสอ้างอิงคำขอ",
+    "referenceLabel": "หมายเลขอ้างอิงการสอบถาม",
     "interests": {
      "land": "ที่ดิน",
      "viewing": "นัดหมายเข้าชม",
@@ -2943,15 +2943,15 @@
      "emailRequired": "โปรดกรอกอีเมลของคุณ",
      "email": "โปรดกรอกอีเมลให้ถูกต้อง",
      "phone": "โปรดกรอกเบอร์โทรศัพท์ให้ถูกต้อง หรือเว้นว่างไว้",
-     "message": "โปรดระบุข้อความหรือวันที่ที่สะดวก",
+     "message": "กรุณาระบุข้อความหรือวันที่สะดวกเข้าชม",
      "messageLength": "โปรดระบุข้อความไม่เกิน 2,000 ตัวอักษร",
      "consent": "โปรดยืนยันว่าคุณได้อ่านประกาศความเป็นส่วนตัวแล้ว"
     },
-    "successTitle": "ขอบคุณ",
-    "successText": "ขอบคุณ ทีมงานของเราจะติดต่อกลับหาคุณโดยตรง",
-    "another": "ส่งข้อความอื่น",
-    "failTitle": "ไม่สามารถส่งข้อความได้",
-    "failText": "โปรดลองอีกครั้งในอีกสักครู่"
+    "successTitle": "ได้รับข้อความสอบถามแล้ว",
+    "successText": "ทีมงานโครงการจะติดต่อกลับเพื่อให้ข้อมูลตามที่คุณสอบถาม",
+    "another": "ส่งข้อความสอบถามใหม่",
+    "failTitle": "ไม่สามารถส่งข้อความสอบถามได้",
+    "failText": "กรุณาลองส่งข้อความสอบถามอีกครั้งในอีกสักครู่"
    }
   },
   "land": {
@@ -2974,7 +2974,7 @@
     "subtitle": "หุบเขาอันเงียบสงบ ที่ได้รับการดูแลอย่างใส่ใจ",
     "body": "โอกาสในการเป็นเจ้าของที่ดินกว้างขวางในหุบเขาอันเงียบสงบของเขาใหญ่ ที่ซึ่งธรรมชาติ ความเป็นส่วนตัว และความมั่นคงยั่งยืนมาก่อนเสมอ",
     "cta": "สำรวจผืนดิน →",
-    "indexLabel": "คอลเลกชัน",
+    "indexLabel": "ที่ดินและสถาปัตยกรรม",
     "landNavLabel": "ที่ดินในโครงการ",
     "stripAlts": [
      "สายหมอกและแสงอาทิตย์เหนือแนวเขาใหญ่",
@@ -3004,16 +3004,16 @@
     "cta": "สำรวจผังแม่บท"
    },
    "infrastructure": {
-     "title": "สุนทรียภาพแห่งการอยู่อาศัย ด้วยระบบโครงสร้างพื้นฐานใต้ดินเต็มรูปแบบ",
-     "lead": "ความหรูหราที่แท้จริง มักวัดกันที่สิ่งที่ \"มองไม่เห็น\" ที่ The Creston Hill เราเชื่อว่างานศิลปะชิ้นเอกของธรรมชาติไม่ควรถูกบดบัง เราจึงซ่อนทุกระบบโครงสร้างพื้นฐานไว้ใต้ผืนดิน เพื่อให้เหลือเพียงทิวทัศน์ของขุนเขาที่บริสุทธิ์และไร้สายตาใดรบกวน เป็นผืนผ้าใบที่สมบูรณ์แบบสำหรับให้คุณวาดฝันและสร้างบ้านในอุดมคติ",
-     "featureTitle": "ทัศนียภาพที่ไร้ขีดจำกัด",
-     "featureText": "ไม่มีเสาไฟหรือสายสื่อสารบดบังสายตา ให้คุณตื่นมารับวิวพาโนรามาของเขาใหญ่ได้อย่างเต็มอิ่ม ราวกับได้ครอบครองธรรมชาติที่บริสุทธิ์ไว้เพียงผู้เดียว",
-     "invitation": "เชิญสัมผัสความเงียบสงบที่ไร้การปรุงแต่งของ The Creston Hill และเลือกผืนดินที่ใช่... เพื่อเริ่มต้นเรื่องราวบทใหม่ของคุณ",
-     "cta": "สำรวจแปลงที่ดิน"
+    "title": "สุนทรียภาพแห่งการอยู่อาศัย ด้วยระบบโครงสร้างพื้นฐานใต้ดินเต็มรูปแบบ",
+    "lead": "ความหรูหราที่แท้จริง มักวัดกันที่สิ่งที่ \"มองไม่เห็น\" ที่ The Creston Hill เราเชื่อว่างานศิลปะชิ้นเอกของธรรมชาติไม่ควรถูกบดบัง เราจึงซ่อนทุกระบบโครงสร้างพื้นฐานไว้ใต้ผืนดิน เพื่อให้เหลือเพียงทิวทัศน์ของขุนเขาที่บริสุทธิ์และไร้สายตาใดรบกวน เป็นผืนผ้าใบที่สมบูรณ์แบบสำหรับให้คุณวาดฝันและสร้างบ้านในอุดมคติ",
+    "featureTitle": "ทัศนียภาพที่ไร้ขีดจำกัด",
+    "featureText": "ไม่มีเสาไฟหรือสายสื่อสารบดบังสายตา ให้คุณตื่นมารับวิวพาโนรามาของเขาใหญ่ได้อย่างเต็มอิ่ม ราวกับได้ครอบครองธรรมชาติที่บริสุทธิ์ไว้เพียงผู้เดียว",
+    "invitation": "เชิญสัมผัสความเงียบสงบที่ไร้การปรุงแต่งของ The Creston Hill และเลือกผืนดินที่ใช่... เพื่อเริ่มต้นเรื่องราวบทใหม่ของคุณ",
+    "cta": "สำรวจแปลงที่ดิน"
    },
    "verify": {
     "eyebrow": "การปรึกษาเฉพาะแปลง",
-    "title": "เริ่มต้นจากบริบทของผืนดิน",
+    "title": "ทำความเข้าใจพื้นที่ก่อนเลือกแปลง",
     "body": "ขอบเขตแปลงที่ดิน ขนาดพื้นที่ และการใช้ประโยชน์ที่ได้รับอนุญาต ยืนยันผ่านเอกสารอย่างเป็นทางการของ เดอะ เครสตัน ฮิลล์",
     "items": [
      "ขอบเขตแปลง ขนาดพื้นที่จริง และลักษณะภูมิประเทศของแต่ละแปลง",
@@ -3153,8 +3153,8 @@
    },
    "sec2": {
     "eyebrow": "การเดินทางมาถึง",
-    "heading": "การมาเยือนที่เงียบสงบ ในดินแดนอันเป็นเอกลักษณ์",
-    "body": "เดินทางผ่านถนนในหุบเขาที่เรียงรายด้วยต้นไม้ พื้นที่ค่อย ๆ สูงขึ้น และเส้นขอบฟ้าเปิดสู่แนวเขา"
+    "heading": "เส้นทางเข้าสู่หุบเขา",
+    "body": "ถนนเข้าสู่โครงการทอดผ่านแนวไม้และระดับพื้นที่ที่ค่อย ๆ สูงขึ้น เปิดมุมมองสู่แนวเขา"
    },
    "addressLabel": "ที่อยู่",
    "addressDetail": "เดอะ เครสตัน ฮิลล์\n555 หมู่ 3 ต.หมูสี อ.ปากช่อง\nจ.นครราชสีมา 30450",
@@ -3198,11 +3198,11 @@
    "logo": "เดอะ เครสตัน ฮิลล์",
    "tagline": "ที่ซึ่งธรรมชาติ หล่อหลอมชีวิตที่งดงามกว่า",
    "locationLine": "เขาใหญ่ · ประเทศไทย",
-   "explore": "สารบัญหลัก",
-   "contact": "ฝ่ายดูแลลูกค้าส่วนตัว",
+   "explore": "สำรวจโครงการ",
+   "contact": "ทีมที่ปรึกษาโครงการ",
    "follow": "ติดตาม",
    "mapsLabel": "Google Maps",
-   "mapsTooltip": "ดูตำแหน่งบน Google Maps",
+   "mapsTooltip": "ดูที่ตั้งโครงการบน Google Maps",
    "facebookLabel": "Facebook",
    "facebookTooltip": "ติดตามบน Facebook",
    "nav": {
@@ -3261,32 +3261,32 @@
    }
   },
   "lightbox": {
-   "eyebrow": "ไลฟ์สไตล์และแกลเลอรี",
-   "openImage": "เปิดดูภาพขนาดเต็ม",
-   "close": "ปิดแกลเลอรี",
+   "eyebrow": "วิถีชีวิตและภาพถ่าย",
+   "openImage": "ดูภาพเต็มหน้าจอ",
+   "close": "ปิดภาพถ่าย",
    "previous": "ภาพก่อนหน้า",
    "next": "ภาพถัดไป",
-   "hint": "ใช้ปุ่มลูกศรเพื่อเปลี่ยนภาพ · กด ESC เพื่อปิด",
+   "hint": "ใช้ปุ่มลูกศรเพื่อเปลี่ยนภาพ กด Esc เพื่อปิด",
    "counterLabel": "ภาพที่",
    "of": "จาก",
-   "thumbnailsLabel": "ภาพย่อในแกลเลอรี"
+   "thumbnailsLabel": "ภาพขนาดย่อ"
   },
   "atelier": {
    "eyebrow": "02 / 06 · คอลเลกชันคัดสรร",
-   "stageLabel": "บทนำแห่งสถาปัตยกรรม",
+   "stageLabel": "หัวข้อสถาปัตยกรรม",
    "prevChapter": "บทก่อนหน้า",
    "nextChapter": "บทถัดไป",
    "disclaimer": "ภายในเดอะ เครสตัน ฮิลล์ มีแบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง 4 หลัง เจ้าของที่ดินสร้างบ้านของตนเองภายใต้แนวทางการออกแบบของเดอะ เครสตัน ฮิลล์",
    "chapters": {
     "terrain": {
-     "tab": "ผืนดินและหุบเขา",
+     "tab": "ภูมิประเทศ",
      "lines": [
-      "ความสงบที่ยั่งยืน",
-      "ชีวิตที่สงบงาม"
+      "ตั้งอยู่บน",
+      "บริบทของธรรมชาติ"
      ],
-     "declaration": "ที่ดินหุบเขาส่วนตัว โอบล้อมด้วยทิวเขาธรรมชาติแห่งเขาใหญ่",
+     "declaration": "ที่ดินส่วนตัวในหุบเขาที่โอบล้อมด้วยแนวเขา",
      "body": "ออกแบบสำหรับผู้ที่ให้คุณค่ากับความเงียบสงบ เส้นขอบฟ้า และสัดส่วนพื้นที่อันลงตัว ณ เดอะ เครสตัน ฮิลล์ แนวเนินหุบเขาเป็นผู้กำหนดมุมมองทุกองศา เพื่อให้ผืนดินคงความบริสุทธิ์และกลมกลืนกับธรรมชาติอย่างยั่งยืน",
-     "cta": "สำรวจปรัชญาของเรา",
+     "cta": "แนวคิดของโครงการ",
      "specs": [
       {
        "label": "ขนาดพื้นที่",
@@ -3304,12 +3304,12 @@
      "alt": "ศาลาสถาปัตยกรรมไม้เปิดรับทิวทัศน์แนวป่าและขุนเขาแห่งเขาใหญ่"
     },
     "craft": {
-     "tab": "ประณีตศิลป์สถาปัตยกรรม",
+     "tab": "รายละเอียดงานสถาปัตยกรรม",
      "lines": [
-      "รูปทรงเหนือกาลเวลา",
-      "รายละเอียดอันประณีต"
+      "รูปทรงสถาปัตยกรรม",
+      "วัสดุและรายละเอียด"
      ],
-     "declaration": "วัสดุธรรมชาติ · สัดส่วนอบอุ่น · แสงธรรมชาติโปร่งสบาย",
+     "declaration": "วัสดุธรรมชาติ สัดส่วนที่รอบคอบ และแสงธรรมชาติ",
      "body": "ผสานวัสดุธรรมชาติ สัดส่วนอบอุ่น และกรอบกระจกบานกว้างที่เปิดรับแสงธรรมชาติในทุกห้อง แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง 4 หลัง (Creston I – IV) ถ่ายทอดความเป็นไปได้ภายใต้แนวทางการออกแบบของเดอะ เครสตัน ฮิลล์",
      "cta": "ชมแบบอ้างอิงทางสถาปัตยกรรม →",
      "specs": [
@@ -3329,10 +3329,10 @@
      "alt": "บ้านหินธรรมชาติและไม้จริงริมทะเลสาบท่ามกลางขุนเขาเขาใหญ่"
     },
     "sanctuary": {
-     "tab": "พื้นที่ส่วนตัวอันเงียบสงบ",
+     "tab": "ชีวิตส่วนตัวในหุบเขา",
      "lines": [
-      "จังหวะชีวิตอันเนิบช้า",
-      "ท่ามกลางหุบเขาส่วนตัว"
+      "ชีวิตใน",
+      "หุบเขา"
      ],
      "declaration": "สถาปัตยกรรมภายใต้ธีมเดียวกัน เพื่อความกลมกลืนของหุบเขา",
      "body": "สัมผัสความเงียบสงบของหุบเขาส่วนตัว พร้อมออกแบบบ้านร่วมกับสถาปนิกที่คุณเลือกเอง ภายใต้ภาษาสถาปัตยกรรม American Contemporary และข้อกำหนดที่ช่วยให้สถาปัตยกรรมกลมกลืนกับภูมิทัศน์อย่างยั่งยืน",
@@ -3356,9 +3356,9 @@
    },
    "folio": {
     "eyebrow": "เดอะ เครสตัน ฮิลล์ · คอลเลกชันคัดสรร",
-    "title": "คอลเลกชันคัดสรร",
+    "title": "มุมมองโครงการ",
     "lead": "สามมิติสำคัญแห่งหุบเขา — จากการถือครองผืนดินส่วนบุคคล สู่ผังแม่บทและวิถีชีวิตอันสงบงาม",
-    "openLabel": "สำรวจรายละเอียด",
+    "openLabel": "ดูรายละเอียด",
     "plates": {
      "land": {
       "title": "ที่ดินในโครงการ",
@@ -3367,14 +3367,14 @@
       "alt": "พื้นที่ริมทะเลสาบและเงาสะท้อนผืนน้ำอันเงียบสงบ ณ เดอะ เครสตัน ฮิลล์"
      },
      "masterplan": {
-      "title": "ผังแม่บท",
+      "title": "ผังโครงการ",
       "declaration": "8 โซนที่วางตามแนวเนินธรรมชาติ หันสู่ผืนน้ำ",
       "body": "วางผังอย่างไม่หนาแน่น ถนนร่มรื่นไล่ตามแนวเนินเขา โดยมีทะเลสาบกลางหุบเขาเป็นทิวทัศน์ ให้ทุกแปลงมีพื้นที่โปร่งสบาย",
       "alt": "ทิวทัศน์ริมทะเลสาบโอบล้อมด้วยแนวป่าเขาใหญ่"
      },
      "lifestyle": {
-      "title": "ชีวิตกลางหุบเขา",
-      "declaration": "จังหวะชีวิตที่ช้าลงท่ามกลางขุนเขา ห่างไกลความเร่งรีบของเมืองใหญ่",
+      "title": "ชีวิตในหุบเขา",
+      "declaration": "ชีวิตในจังหวะที่ไม่ต้องเร่งรีบท่ามกลางภูเขา",
       "body": "ยามเช้าที่โอบล้อมด้วยไอหมอก การพบปะสังสรรค์อย่างไม่เร่งรีบบนระเบียงรับแสงแดด และความสงบกลางหุบเขา — ออกแบบมาเพื่ออยู่สบายและส่งต่อจากรุ่นสู่รุ่น",
       "alt": "พื้นที่ภายในบ้านพักร่วมสมัยเปิดรับแสงธรรมชาติจากสวน"
      }
@@ -3386,10 +3386,10 @@
    "metaDesc": "บันทึกจากหุบเขา เรื่องราวของผืนดิน สถาปัตยกรรม และจังหวะชีวิตที่เนิบช้าแห่งเขาใหญ่",
    "lifestylesLink": "บันทึก →",
    "illustrativeCaption": "ภาพประกอบ",
-   "filterLabel": "หมวดหมู่บันทึก",
+   "filterLabel": "หมวดหมู่บทความ",
    "readCta": "อ่านต่อ →",
    "minRead": "นาทีในการอ่าน",
-   "backToJournal": "← กลับสู่บันทึก",
+   "backToJournal": "กลับไปยังบทความทั้งหมด",
    "articleNavLabel": "นำทางบทความ",
    "prevArticle": "← ก่อนหน้า",
    "nextArticle": "ถัดไป →",
