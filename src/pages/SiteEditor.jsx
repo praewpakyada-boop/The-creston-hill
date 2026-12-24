@@ -275,7 +275,7 @@ export default function SiteEditor() {
   // Cloud CMS state
   const [cloudLoading, setCloudLoading] = useState(true);
   const [cloudEnabled, setCloudEnabled] = useState(false);
-  const [privateDraftMedia, setPrivateDraftMedia] = useState(false);
+  const [privateDraftMedia, setPrivateDraftMedia] = useState(() => import.meta.env.VITE_OWNER_LIVE_STUDIO === "1");
   const [productionHold, setProductionHold] = useState(true);
   const [cloudState, setCloudState] = useState(null);
   const [pinRequired, setPinRequired] = useState(true);
@@ -399,7 +399,7 @@ export default function SiteEditor() {
       try {
         const adminData = await fetchAdminEditorState(trimmed);
         setCloudEnabled(Boolean(adminData.cloudEnabled));
-        setPrivateDraftMedia(Boolean(adminData.privateDraftMedia));
+        setPrivateDraftMedia(Boolean(adminData.privateDraftMedia) || import.meta.env.VITE_OWNER_LIVE_STUDIO === "1");
         setProductionHold(adminData.productionHold !== false);
         setCloudState(adminData);
         setAdminAuthed(true);
@@ -455,7 +455,7 @@ export default function SiteEditor() {
       const data = await fetchCloudEditorState(true);
       if (data) {
         setCloudEnabled(Boolean(data.cloudEnabled));
-        setPrivateDraftMedia(Boolean(data.privateDraftMedia));
+        setPrivateDraftMedia(Boolean(data.privateDraftMedia) || import.meta.env.VITE_OWNER_LIVE_STUDIO === "1");
         setPinRequired(data.pinRequired !== false);
         setProductionHold(data.productionHold !== false);
         setCloudState(data);
@@ -1454,6 +1454,7 @@ export default function SiteEditor() {
     clickToEdit,
   );
   const activePreview = activeSlot ? resolvePreviewMedia(activeSlot) : null;
+  const studioLocked = privateDraftMedia && !adminAuthed;
   const cloudLibrary = cloudState?.library || [];
   const cloudRevisions = cloudState?.revisions || [];
 
@@ -1650,6 +1651,7 @@ export default function SiteEditor() {
           <button
             type="button"
             onClick={handleExport}
+            disabled={studioLocked}
             className="inline-flex h-7 items-center border border-white/15 bg-[#242126] px-2 text-[#E5DDD2] hover:border-[#C4AD8A]"
             title="Export JSON backup"
           >
@@ -1658,6 +1660,7 @@ export default function SiteEditor() {
           <button
             type="button"
             onClick={() => importInputRef.current?.click()}
+            disabled={studioLocked}
             className="inline-flex h-7 items-center border border-white/15 bg-[#242126] px-2 text-[#E5DDD2] hover:border-[#C4AD8A]"
             title="Import JSON backup"
           >
@@ -1843,7 +1846,7 @@ export default function SiteEditor() {
       )}
 
       {/* Main 4-in-1 Studio Workspace: Far-Left Dock + Left Drawer + Center Canvas + Right Adobe Inspector */}
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
+      {studioLocked ? <div className="flex flex-1 items-center justify-center px-6 text-center text-[#4A3B34]"><p role="status">Unlock the Owner Editor with your Administrator PIN to view and edit the private draft.</p></div> : <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
         <div className="flex min-h-0 flex-1 overflow-hidden lg:contents">
           {/* FAR-LEFT WIX / CANVA ICON DOCK */}
           <nav
@@ -3126,7 +3129,7 @@ export default function SiteEditor() {
             />
           </aside>
         )}
-      </div>
+      </div>}
     </div>
   );
 }
