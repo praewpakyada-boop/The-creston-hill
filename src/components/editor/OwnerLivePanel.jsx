@@ -1,7 +1,13 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CONTENT } from "@/content";
 import { flattenContentStrings, readTextOverrides, writeTextOverrides } from "@/lib/siteOverrides";
 import { isEditorialCandidate, validEditorialText } from "@/lib/ownerEditorialGuard";
+import {
+  BRAND_DIMENSIONS,
+  BRAND_DIMENSION_LIST,
+  getDefaultDimensionForKey,
+  getRouteGovernanceByPageId,
+} from "@/lib/brandDimensions";
 
 const baseline = Object.fromEntries(
   ["en", "th"].map((lang) => [
@@ -22,17 +28,25 @@ const AI_PRESETS = [
   { id: "alternative", label: "Alternative wording", brief: "Offer an alternative understated editorial phrasing with independent EN and TH composition." },
   { id: "en-gb", label: "British English check", brief: "Verify British English spelling, punctuation and quiet editorial register; keep Thai idiomatic and independent." },
   { id: "thai", label: "Natural Thai check", brief: "Refine Thai phrasing to sound natural, composed and idiomatic using คุณ only where appropriate, avoiding translationese." },
-  { id: "compliance", label: "Brand & land-only check", brief: "Verify strict compliance with THE CRESTON HILL private land-only business model (Creston I–IV are completed architectural references, enquiry-first, zero pricing or sales clichés)." },
+  { id: "compliance", label: "Brand & land-only check", brief: "Verify strict compliance with THE CRESTON HILL Five Brand Dimensions, land-only business model (Creston I–IV are completed architectural references, enquiry-first, zero pricing, resort framing, or sales clichés)." },
 ];
 
 export default function OwnerLivePanel({ adminAuthed, editorPin, activePage, textOverrides, showToast, onDraft }) {
   const [key, setKey] = useState("");
+  const [brandDimension, setBrandDimension] = useState(() =>
+    getDefaultDimensionForKey("", activePage?.id),
+  );
   const [instruction, setInstruction] = useState(AI_PRESETS[0].brief);
   const [proposal, setProposal] = useState(null);
   const [working, setWorking] = useState(false);
   const [error, setError] = useState("");
   const [deck, setDeck] = useState([]);
   const [summary, setSummary] = useState(null);
+
+  const routeGovernance = useMemo(
+    () => getRouteGovernanceByPageId(activePage?.id || "home"),
+    [activePage?.id],
+  );
 
   const preferred = useMemo(
     () => editable.filter((k) => activePage.contentKeys.some((root) => k === root || k.startsWith(root + "."))),
@@ -41,6 +55,12 @@ export default function OwnerLivePanel({ adminAuthed, editorPin, activePage, tex
   const keys = preferred.length ? [...preferred, ...editable.filter((k) => !preferred.includes(k))] : editable;
   const selected = keys.includes(key) ? key : keys[0];
   const current = (k) => ({ en: textOverrides.en?.[k] ?? baseline.en[k], th: textOverrides.th?.[k] ?? baseline.th[k] });
+
+  useEffect(() => {
+    setBrandDimension(getDefaultDimensionForKey(selected || "", activePage?.id));
+  }, [selected, activePage?.id]);
+
+  const activeDimensionSpec = BRAND_DIMENSIONS[brandDimension] || BRAND_DIMENSIONS["the-land"];
 
   const applyRows = (rows) => {
     if (!adminAuthed || !rows.length) return;
@@ -68,13 +88,19 @@ export default function OwnerLivePanel({ adminAuthed, editorPin, activePage, tex
       const response = await fetch("/api/editor?action=ai-copy", {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-editor-pin-encoded": encodeURIComponent(editorPin) },
-        body: JSON.stringify({ key: selected, ...before, instruction }),
+        body: JSON.stringify({
+          key: selected,
+          ...before,
+          instruction,
+          brandDimension,
+          pagePurpose: routeGovernance.editorialPurposeEn,
+        }),
       });
       const result = await response.json();
       if (!response.ok || !usable(result) || result.key !== selected) {
         throw new Error(result.error || "No valid proposal returned.");
       }
-      setProposal({ ...result, before });
+      setProposal({ ...result, brandDimension: result.brandDimension || brandDimension, before });
     } catch (e) {
       setError(e?.message || "AI request failed. Manual editing remains available.");
     } finally {
@@ -125,15 +151,60 @@ export default function OwnerLivePanel({ adminAuthed, editorPin, activePage, tex
 
   return (
     <section className="space-y-3 border border-[#C4AD8A] bg-[#F7F2EA] p-3" data-testid="owner-live-studio">
-      <h3 className="font-display text-xl text-[#4A3B34]">Owner AI Editorial Assistant</h3>
-      <p className="text-[11px] text-[#625D58]">
-        Private draft only · AI proposals require explicit owner approval · locked CI and legal keys are protected.
-      </p>
+      <div className="flex items-start justify-between gap-2">
+        <div>
+          <h3 className="font-display text-xl text-[#4A3B34]">Owner AI Brand Intelligence</h3>
+          <p className="text-[11px] text-[#625D58]">
+            Five Brand Dimensions governance · draft-only proposals · protected CI &amp; legal rules enforced.
+          </p>
+        </div>
+      </div>
+
+      {/* Route Governance Context Strip */}
+      <div className="border border-[#D8D0C5] bg-white p-2 text-[11px] text-[#4A3B34]" data-testid="owner-route-governance">
+        <p className="font-medium">
+          Page Dimension:{" "}
+          <span className="text-[#625D58]">
+            {BRAND_DIMENSIONS[routeGovernance.primary].titleEn} ({BRAND_DIMENSIONS[routeGovernance.primary].titleTh})
+          </span>
+        </p>
+        <p className="mt-0.5 text-[10.5px] leading-snug text-[#625D58]">
+          {routeGovernance.editorialPurposeEn}
+        </p>
+      </div>
+
       {!adminAuthed && (
         <p role="status" className="text-[12px]">
           Unlock with your Administrator PIN to use the AI assistant and copy register.
         </p>
       )}
+
+      {/* Brand Dimension Selector (Section 24) */}
+      <label className="block text-[11px]">
+        Brand Dimension (Strategic Lens)
+        <select
+          className={fieldClass}
+          value={brandDimension}
+          onChange={(e) => {
+            setBrandDimension(e.target.value);
+            setProposal(null);
+          }}
+          disabled={!adminAuthed || working}
+          data-testid="owner-ai-brand-dimension"
+        >
+          {BRAND_DIMENSION_LIST.map((dim) => (
+            <option key={dim.id} value={dim.id}>
+              {`${dim.roman}. ${dim.titleEn} · ${dim.titleTh}`}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <div className="border-l-2 border-[#C4AD8A] bg-[#EFE7DC]/60 px-2.5 py-2 text-[10.5px] leading-relaxed text-[#4A3B34]">
+        <p className="font-medium">{activeDimensionSpec.thesisEn}</p>
+        <p className="mt-1 text-[#625D58]">Guardrail: {activeDimensionSpec.guardrails[0]}</p>
+      </div>
+
       <label className="block text-[11px]">
         Bilingual editorial field
         <select
@@ -204,7 +275,7 @@ export default function OwnerLivePanel({ adminAuthed, editorPin, activePage, tex
         onClick={generate}
         data-testid="owner-ai-generate"
       >
-        {working ? "Generating proposal…" : "Generate EN / TH proposal"}
+        {working ? "Evaluating & generating…" : "Generate EN / TH proposal"}
       </button>
 
       {error && (
@@ -215,9 +286,14 @@ export default function OwnerLivePanel({ adminAuthed, editorPin, activePage, tex
 
       {proposal && (
         <div className="space-y-2.5 border border-[#4A3B34] bg-white p-2.5" data-testid="owner-ai-proposal">
-          <p className="text-[11px] font-medium text-[#4A3B34]">
-            Compare Original vs Proposed ({proposal.key}) — Not applied yet
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <p className="text-[11px] font-medium text-[#4A3B34]">
+              Original vs Proposed ({proposal.key})
+            </p>
+            <span className="border border-[#C4AD8A] bg-[#F7F2EA] px-1.5 py-0.5 text-[9.5px] uppercase tracking-[0.1em] text-[#4A3B34]">
+              {BRAND_DIMENSIONS[proposal.brandDimension]?.titleEn || "Brand Checked"} · Draft Only
+            </span>
+          </div>
           {["en", "th"].map((lang) => (
             <div key={lang} className="space-y-1 border-t border-[#D8D0C5] pt-2">
               <p className="text-[10.5px] text-[#625D58]">

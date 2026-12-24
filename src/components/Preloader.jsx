@@ -1,35 +1,26 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { PrimaryLogo } from "@/components/Logo";
 import { useEntranceCurtain } from "@/hooks/useImmersiveMotion";
 
+/**
+ * Simplified quiet-monograph entrance curtain (Candidate D).
+ * Minimal logo presentation, swift settle, zero ticking counters or visual noise.
+ */
 export default function Preloader() {
   const { pathname } = useLocation();
   const isHome = pathname === "/" || pathname === "/th" || pathname === "/th/";
   const { phase, visible, dismiss, skip } = useEntranceCurtain(isHome);
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     if (!visible || phase !== "open") return undefined;
 
     let cancelled = false;
-    const tick = window.setInterval(() => {
-      setProgress((prev) => (prev >= 92 ? 92 : prev + 10));
-    }, 60);
-
-    const minTimer = new Promise((resolve) => window.setTimeout(resolve, 680));
+    const minTimer = new Promise((resolve) => window.setTimeout(resolve, 340));
     const fontsReady = document.fonts?.ready?.catch(() => undefined) ?? Promise.resolve();
-    const docReady =
-      document.readyState === "complete"
-        ? Promise.resolve()
-        : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
 
-    Promise.all([minTimer, fontsReady, docReady]).then(() => {
-      if (cancelled) return;
-      setProgress(100);
-      window.setTimeout(() => {
-        if (!cancelled) dismiss();
-      }, 100);
+    Promise.all([minTimer, fontsReady]).then(() => {
+      if (!cancelled) dismiss();
     });
 
     const onKeyDown = (e) => {
@@ -39,7 +30,6 @@ export default function Preloader() {
 
     return () => {
       cancelled = true;
-      window.clearInterval(tick);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [visible, phase, dismiss, skip]);
@@ -56,32 +46,12 @@ export default function Preloader() {
       data-curtain-phase={phase}
       className="ch-curtain fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#4A3B34] px-6 text-[#F7F2EA]"
     >
-      {/* Subtle Khao Yai valley contour hairlines */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-20"
-      >
-        <path d="M0 640 Q 360 470 720 560 T 1440 490" fill="none" stroke="#C4AD8A" strokeWidth="0.75" />
-        <path d="M0 720 Q 420 560 840 630 T 1440 580" fill="none" stroke="#C4AD8A" strokeWidth="0.6" />
-      </svg>
-
       <div className="relative z-10 flex flex-col items-center">
-        <p className="mb-6 font-editorial-sans text-[10px] font-medium uppercase tracking-[0.32em] text-[#C4AD8A]">
+        <p className="mb-5 font-editorial-sans text-[10px] font-medium uppercase tracking-[0.3em] text-[#C4AD8A]">
           KHAO YAI · THAILAND
         </p>
-        <PrimaryLogo dark className="h-20 w-auto sm:h-24" />
-        <div className="mt-8 h-px w-44 overflow-hidden bg-[#F7F2EA]/15">
-          <div
-            aria-hidden="true"
-            style={{ width: `${progress}%` }}
-            className="h-full bg-[#C4AD8A] transition-[width] duration-150 ease-out"
-          />
-        </div>
-        <span className="mt-3 font-display text-[15px] tracking-[0.2em] text-[#D8D0C5] tabular-nums">
-          {String(progress).padStart(2, "0")}
-        </span>
+        <PrimaryLogo dark className="h-18 w-auto sm:h-22" />
+        <span aria-hidden="true" className="mt-7 block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
       </div>
 
       <button
@@ -92,7 +62,7 @@ export default function Preloader() {
           isThai ? "tracking-normal" : "uppercase tracking-[0.2em]"
         }`}
       >
-        {isThai ? "ข้าม ↗" : "Skip Intro ↗"}
+        {isThai ? "ข้าม ↗" : "Skip ↗"}
       </button>
     </div>
   );

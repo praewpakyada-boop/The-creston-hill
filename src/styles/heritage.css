@@ -5,14 +5,14 @@
    ============================================================================ */
 
 [data-heritage] {
-  /* Swiss Grid & Responsive Spacing Tokens */
+  /* Swiss Grid & Responsive Spacing Tokens (Fixed Monograph Design System) */
   --heritage-margin: clamp(64px, 5.5vw, 96px);
-  --heritage-section: clamp(120px, 9.5vw, 156px);
+  --heritage-section: clamp(120px, 9.5vw, 160px);
   --heritage-section-compact: clamp(72px, 6vw, 104px);
   --heritage-section-generous: clamp(144px, 11vw, 180px);
-  --heritage-h1-en: clamp(56px, 6.2vw, 100px);
-  --heritage-h1-th: clamp(40px, 4.2vw, 60px);
-  --heritage-body: clamp(16px, 1.1vw, 18px);
+  --heritage-h1-en: clamp(88px, 6.8vw, 112px);
+  --heritage-h1-th: clamp(48px, 4.2vw, 64px);
+  --heritage-body: clamp(16px, 1.15vw, 18px);
   --heritage-diamond: 6px;
   --heritage-diamond-sm: 5px;
   --heritage-transition: 700ms;

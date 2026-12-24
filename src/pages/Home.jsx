@@ -7,6 +7,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import HomeHero from "@/components/HomeHero";
+import { PrimaryLogo } from "@/components/Logo";
 import ChapterRail from "@/components/ChapterRail";
 import CrestonChapterAccordion from "@/components/CrestonChapterAccordion";
 import Img from "@/components/Img";
@@ -151,14 +152,16 @@ export default function Home({ preview = false }) {
           data-testid="home-photograph-quote"
         >
           <div className="mx-auto flex max-w-4xl flex-col items-center">
-            <motion.span
-              aria-hidden="true"
-              initial={reduce ? false : { scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={EDITORIAL_VIEWPORT}
-              transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE }}
-              className="mb-10 block bg-[#C4AD8A] editorial-diamond"
-            />
+              transition={reduce ? { duration: 0 } : { duration: 0.75, ease: EDITORIAL_EASE }}
+              className="mb-8"
+              data-testid="home-quote-logo"
+            >
+              <PrimaryLogo className="h-16 w-auto md:h-20" />
+            </motion.div>
             <blockquote
               className={`text-balance font-display text-[clamp(26px,3.4vw,44px)] font-light text-[#3A2E28] ${
                 isThai ? "not-italic leading-[1.52] tracking-normal" : "italic leading-[1.24]"
@@ -167,7 +170,7 @@ export default function Home({ preview = false }) {
               {isThai ? EDITORIAL_QUOTE.th : EDITORIAL_QUOTE.en}
             </blockquote>
             <p className={`eyebrow mt-8 !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
-              {isThai ? "เดอะ เครสตัน ฮิลล์ · เขาใหญ่" : "THE CRESTON HILL · KHAO YAI"}
+              {isThai ? "เขาใหญ่ · ประเทศไทย" : "KHAO YAI · THAILAND"}
             </p>
             <span
               aria-hidden="true"
@@ -402,7 +405,7 @@ export default function Home({ preview = false }) {
               <p className="font-editorial-sans text-[15px] leading-[1.82] text-[#625D58] lg:col-span-5 lg:col-start-8">
                 {isThai
                   ? "บ้านทุกหลังออกแบบภายใต้ธีมและแนวทางสถาปัตยกรรม American Contemporary เดียวกัน เพื่อรักษาทัศนียภาพและบรรยากาศสงบของทั้งหุบเขาเขาใหญ่"
-                  : "Every residence is shaped within one unified American Contemporary architectural theme, protecting the stillness, horizon, and enduring value of the entire valley."}
+                  : "Every residence is shaped within one unified American Contemporary architectural theme, protecting the stillness, horizon, and enduring character of the entire valley."}
               </p>
             </div>
 

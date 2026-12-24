@@ -420,5 +420,89 @@ test("Heritage layout schema validates ordering, protected sections, spacing, an
     reorderSections(["hero", "collections-land-summary", "fixed", "collections-arch", "footer"], order, (x) => x, hidden),
     ["hero", "collections-arch", "fixed", "footer"],
   );
+  // Philosophy Five-Dimension layout protects opening statement and Chapter I (The Land)
+  assert.equal(
+    isHeritageLayout({
+      philosophy: {
+        order: [
+          "legacy-intro-title",
+          "legacy-dimension-land",
+          "legacy-dimension-architecture",
+          "legacy-dimension-individuality",
+          "legacy-dimension-environment",
+          "legacy-dimension-permanence",
+        ],
+        hidden: ["legacy-dimension-land"],
+      },
+    }),
+    false,
+  );
+});
+
+test("Five Brand Dimensions framework governs all 19 canonical routes and AI Brand Intelligence guards", async () => {
+  const {
+    BRAND_DIMENSION_IDS,
+    ROUTE_BRAND_GOVERNANCE,
+    buildBrandDimensionPromptGuidance,
+    getDefaultDimensionForKey,
+    isValidBrandDimension,
+  } = await import("../src/lib/brandDimensions.ts");
+  const { parseRewrite, validateRewrite } = await import("../api/_lib/editorialRewrite.ts");
+
+  assert.deepEqual([...BRAND_DIMENSION_IDS], [
+    "the-land",
+    "the-architecture",
+    "the-individuality",
+    "the-environment",
+    "the-permanence",
+  ]);
+  assert.equal(ROUTE_BRAND_GOVERNANCE.length, 19);
+  assert.equal(isValidBrandDimension("the-permanence"), true);
+  assert.equal(isValidBrandDimension("luxury-resort"), false);
+  assert.equal(getDefaultDimensionForKey("legacy.dimensions.architecture.body"), "the-architecture");
+  assert.equal(getDefaultDimensionForKey("legacy.dimensions.permanence.thesis"), "the-permanence");
+  assert.match(buildBrandDimensionPromptGuidance("the-permanence", "Philosophy essay"), /CHAPTER V · THE PERMANENCE/);
+
+  // parseRewrite accepts valid Brand Dimension and rejects invalid Brand Dimension
+  const parsed = parseRewrite({
+    key: "legacy.dimensions.land.body",
+    lang: "en",
+    source: "Every parcel traces the natural valley contours.",
+    instruction: "Refine British English clarity",
+    brandDimension: "the-land",
+    pagePurpose: "Philosophy essay",
+  });
+  assert.equal(parsed?.brandDimension, "the-land");
+  assert.equal(
+    parseRewrite({
+      key: "legacy.dimensions.land.body",
+      lang: "en",
+      source: "Every parcel traces the natural valley contours.",
+      instruction: "",
+      brandDimension: "invalid-dimension",
+    }),
+    null,
+  );
+
+  // validateRewrite blocks resort/hotel positioning, guaranteed returns, show house, and excluded media
+  assert.equal(validateRewrite("Private estate in Khao Yai", "Luxury resort retreat in Khao Yai"), null);
+  assert.equal(validateRewrite("Private estate in Khao Yai", "Guaranteed return on investment in Khao Yai"), null);
+  assert.equal(validateRewrite("บ้านในเขาใหญ่", "รีสอร์ตและโรงแรมในเขาใหญ่"), null);
+  assert.equal(validateRewrite("บ้านในเขาใหญ่", "การันตีผลตอบแทนการลงทุนในเขาใหญ่"), null);
+  assert.equal(validateRewrite("Completed reference", "ARCH-004 completed reference"), null);
+
+  // ai-copy rejects invalid Brand Dimension before any network call
+  process.env.VERCEL_ENV = "preview";
+  process.env.VERCEL_GIT_COMMIT_REF = "preview/heritage-editorial-candidate-d";
+  const invalidDimRes = await invoke("ai-copy", {
+    body: {
+      key: "legacy.dimensions.land.body",
+      en: "Every parcel traces the natural valley contours.",
+      th: "ที่ดินแต่ละแปลงวางผังตามแนวลาดธรรมชาติของหุบเขา",
+      instruction: "Refine tone",
+      brandDimension: "resort-mode",
+    },
+  });
+  assert.equal(invalidDimRes.status, 400);
 });
 

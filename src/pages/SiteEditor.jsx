@@ -2335,7 +2335,7 @@ export default function SiteEditor({ initialLang = "en" }) {
                           )}
                         </div>
                       </div>
-                      <EditorialRewritePanel row={row} pin={editorPin} enabled={adminAuthed && cloudEnabled && productionHold} />
+                      <EditorialRewritePanel row={row} pin={editorPin} enabled={adminAuthed && cloudEnabled && productionHold} activePage={activePage} />
                     </div>
                   );
                 })}

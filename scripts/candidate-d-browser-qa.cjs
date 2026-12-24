@@ -43,7 +43,7 @@ const CANONICAL_ROUTES = [
   ["/terms", "terms-page", "terms"],
 ];
 
-const SCREENSHOT_ROUTES = new Set(["home", "masterplan", "collections", "land-collection", "creston-iv", "journal-art-2", "enquiry"]);
+const SCREENSHOT_ROUTES = new Set(["home", "philosophy", "masterplan", "collections", "land-collection", "creston-iv", "journal-art-2", "enquiry"]);
 
 const localized = (lang, routePath) => (lang === "th" ? (routePath === "/" ? "/th" : `/th${routePath}`) : routePath);
 
@@ -156,6 +156,22 @@ async function verifyLanguageSwitchAndInteractiveFlows(browser) {
       await page.getByTestId("enquiry-form").waitFor({ state: "visible", timeout: 15000 });
       await page.getByTestId("enquiry-submit-button").click();
       await page.locator('[role="alert"]').first().waitFor({ state: "visible", timeout: 10000 });
+    });
+
+    // 5. Philosophy Five-Dimension Editorial Essay (EN + TH)
+    await runCheck(results.functional, "Philosophy Five-Dimension essay renders opening statement & Chapters I–V in EN and TH", async () => {
+      for (const [pathUrl, expectedStatement] of [
+        ["/legacy", "Serenity Is the Ultimate Sophistication."],
+        ["/th/legacy", "ความสงบคือที่สุดของความมีระดับ"],
+      ]) {
+        await page.goto(`${BASE}${pathUrl}`, { waitUntil: "domcontentloaded" });
+        await page.getByTestId("legacy-opening-statement").waitFor({ state: "visible", timeout: 15000 });
+        const statementText = await page.getByTestId("legacy-opening-statement").textContent();
+        assert.ok(statementText?.includes(expectedStatement), `Missing opening statement on ${pathUrl}`);
+        for (const dim of ["land", "architecture", "individuality", "environment", "permanence"]) {
+          await page.getByTestId(`legacy-dimension-${dim}`).waitFor({ state: "visible", timeout: 15000 });
+        }
+      }
     });
 
     // 4. Small mobile 320px layout sanity
@@ -288,6 +304,14 @@ async function verifyOwnerLiveStudio(browser) {
       for (const vp of ["laptop", "tablet", "mobile", "small-mobile", "desktop"]) {
         await page.getByTestId(`editor-viewport-${vp}`).click();
       }
+
+      // Verify Owner AI Brand Intelligence dimension selector (all 5 Brand Dimensions)
+      await page.getByTestId("editor-tab-ai").click();
+      const dimSelect = page.getByTestId("owner-ai-brand-dimension");
+      await dimSelect.waitFor({ state: "visible", timeout: 10000 });
+      const dimValues = await dimSelect.locator("option").evaluateAll((opts) => opts.map((o) => o.value));
+      assert.deepEqual(dimValues, ["the-land", "the-architecture", "the-individuality", "the-environment", "the-permanence"]);
+      await dimSelect.selectOption("the-permanence");
 
       // Test isolated preview workflow & version history restore
       await page.getByTestId("editor-tab-revisions").click();

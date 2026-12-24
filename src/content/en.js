@@ -881,6 +881,57 @@ const en = {
           "text": "Individual parcel viewings arranged directly with our advisory team."
         }
       ]
+    },
+    "openingStatement": "Serenity Is the Ultimate Sophistication.",
+    "openingEyebrow": "FIVE BRAND DIMENSIONS · ARCHITECTURAL ESSAY",
+    "openingNote": "At The Creston Hill, residential life in Khao Yai is governed by five enduring principles — beginning with the contours of the valley and culminating in a home conceived to last.",
+    "dimensions": {
+      "land": {
+        "eyebrow": "CHAPTER I · THE LAND",
+        "title": "The Land",
+        "thesis": "The foundation of the entire experience, rather than merely a setting for a residence.",
+        "body": "Every parcel at The Creston Hill traces the natural elevation, drainage lines and open horizons of the Khao Yai valley. Rather than flattening the terrain into uniform rows, internal lanes and underground utilities follow the land quietly so each plot retains its own relationship with morning light, ridge lines and distance.",
+        "secondary": "Here, land discovery precedes every architectural conversation. Choosing a parcel means understanding wind, aspect and quietude long before a first drawing is made.",
+        "primaryCta": "Explore the Masterplan",
+        "secondaryCta": "View Land Collection"
+      },
+      "architecture": {
+        "eyebrow": "CHAPTER II · THE ARCHITECTURE",
+        "title": "The Architecture",
+        "thesis": "A coherent American Contemporary architectural language that establishes visual continuity across the estate.",
+        "body": "Visual harmony across the valley depends on shared discipline rather than repetition. Pitched rooflines, deep timber eaves, hand-laid natural stone and calm classical proportion anchor each home gently within the foothills.",
+        "secondary": "Four completed architectural references — Creston I to IV — illustrate how proportion, materiality and craft operate in practice within The Creston Hill’s design guidelines, without implying houses offered for sale.",
+        "primaryCta": "Explore Architectural Language",
+        "secondaryCta": "View Creston I–IV References"
+      },
+      "individuality": {
+        "eyebrow": "CHAPTER III · THE INDIVIDUALITY",
+        "title": "The Individuality",
+        "thesis": "Each landowner can commission a home reflecting their family’s way of life within the established architectural framework.",
+        "body": "A private estate should never resemble a catalogue of identical houses. Within the shared American Contemporary framework, every landowner appoints their own architect and builder to shape room proportions, gathering spaces and gardens around their family’s daily rhythm.",
+        "secondary": "Personal residential requirements belong entirely to the family; the estate’s architectural principles exist simply to safeguard proportion, height and visual composure for every neighbour in the valley.",
+        "quote": "Shared discipline protects the valley; personal authorship makes the house unmistakably yours.",
+        "primaryCta": "Explore Creston I–IV",
+        "secondaryCta": "Discover Land Plots"
+      },
+      "environment": {
+        "eyebrow": "CHAPTER IV · THE ENVIRONMENT",
+        "title": "The Environment",
+        "thesis": "The relationship between landscape, natural materials, open space, daylight and residential living.",
+        "body": "Nature at The Creston Hill is neither ornament nor backdrop; it shapes how rooms breathe, where verandas open and how daylight moves from dawn mist to evening stillness. Natural stone, warm timber and shaded lawns allow architecture and landscape to meet without friction.",
+        "secondary": "Low-density spatial planning and concealed infrastructure preserve unobstructed ridge views and quiet air across the foothills of Khao Yai.",
+        "primaryCta": "Explore Lifestyle & Gallery",
+        "secondaryCta": "View Location & Geography"
+      },
+      "permanence": {
+        "eyebrow": "CHAPTER V · THE PERMANENCE",
+        "title": "The Permanence",
+        "thesis": "The aspiration to establish a lasting home, rather than a temporary experience of hospitality.",
+        "body": "The Creston Hill is conceived strictly as a private residential estate — a place of belonging built with materials that weather honestly and proportions that remain composed across decades.",
+        "secondary": "Nothing here chases seasonal spectacle or transient retreat trends. Each parcel offers the quiet continuity required to build once, inhabit deeply and pass a true family home to the next generation.",
+        "primaryCta": "Read The Journal",
+        "secondaryCta": "Arrange a Consultation"
+      }
     }
   },
   "amenities": {

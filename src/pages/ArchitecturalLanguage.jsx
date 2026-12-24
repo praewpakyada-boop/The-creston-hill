@@ -209,7 +209,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
               <motion.div
                 animate={reduce ? undefined : { rotateX: tilt.rx * 0.55, rotateY: tilt.ry * 0.55 }}
                 transition={{ type: "spring", stiffness: 120, damping: 18, mass: 0.6 }}
-                className="relative mx-auto h-[58svh] w-full overflow-hidden rounded-t-[999px] bg-[#2E2520] shadow-[0_42px_100px_-34px_rgba(42,32,26,0.48)] will-change-transform sm:h-[68svh] lg:h-[78svh]"
+                className="relative mx-auto h-[58svh] w-full overflow-hidden rounded-none bg-[#2E2520] shadow-[0_42px_100px_-34px_rgba(42,32,26,0.48)] will-change-transform sm:h-[68svh] lg:h-[78svh]"
                 style={{ transformStyle: "preserve-3d" }}
               >
                 <ParallaxFrame className="h-full w-full" range={6}>
@@ -284,11 +284,13 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
       ) : (
         <FullBleedPhotoHero
           slotId="archlang.hero"
-          image="/assets/arch-language-detail-master.jpg"
+          video="/media/arch-language-hero.mp4"
+          poster="/media/arch-language-hero.jpg"
+          image="/media/arch-language-hero.jpg"
           alt={
             isThai
-              ? "สถาปัตยกรรม American Contemporary หินธรรมชาติและไม้ ณ เดอะ เครสตัน ฮิลล์"
-              : "Completed American Contemporary stone and timber residence at The Creston Hill, Khao Yai"
+              ? "รายละเอียดงานหินธรรมชาติ ไม้ชายคา และทิวเขาที่มองผ่านกรอบหน้าต่าง ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+              : "Architectural stone, warm timber joinery and framed Khao Yai mountain view at The Creston Hill"
           }
           objectPosition="50% 45%"
           eyebrow={isThai ? "IV · ภาษาสถาปัตยกรรม" : "IV · ARCHITECTURAL LANGUAGE"}
