@@ -34,9 +34,11 @@ function resolveBannerConfig(pathname, isThai) {
     slotId, image,
     tag: isThai ? "06 / 06 · นัดหมายเข้าชม" : "06 / 06 · PRIVATE VIEWING",
     heading: isThai ? "นัดหมายเข้าชมเป็นการส่วนตัว" : "A Private Viewing",
-    line1: isThai ? "การเข้าชมแต่ละครั้งจัดเป็นการเฉพาะ ทีมงานจะพาคุณชมแปลงที่ดินและบ้านตัวอย่างด้วยตนเอง" : "Each viewing is arranged individually. Our team will accompany you across the land and the show houses.",
-    line2: isThai ? "ยินดีต้อนรับการเยี่ยมชม การพาชมโดยทีมงานกรุณานัดหมายล่วงหน้า" : "Visits welcome. Guided viewings by confirmed appointment.",
-    cta: isThai ? "สอบถามข้อมูล →" : "ENQUIRY →",
+    line1: isThai ? "การเข้าชมแต่ละครั้งจัดเป็นการเฉพาะ ทีมงานจะพาคุณชมแปลงที่ดินและบ้านตัวอย่างด้วยตนเอง" : "Each viewing is arranged individually. Our team will accompany you across the land and architectural references.",
+    line2: isThai
+      ? "ขอเชิญสัมผัสความสงบแห่งหุบเขาเขาใหญ่ด้วยตนเอง การพาชมโครงการจัดขึ้นเป็นการส่วนตัวโดยการนัดหมายล่วงหน้า"
+      : "An invitation to experience the valley in stillness. Private viewings are arranged by confirmed appointment.",
+    cta: isThai ? "นัดหมายเข้าชมเป็นการส่วนตัว →" : "ARRANGE A PRIVATE VIEWING →",
   };
 }
 
@@ -52,9 +54,22 @@ export default function Footer() {
   const resolvedBanner = resolveSlot(banner.slotId, lang, { src: banner.image, alt: f.appointment.alt });
   const bannerHasPhoto = !resolvedBanner.empty && Boolean(resolvedBanner.src);
 
+  // Insert Architectural Language directly after Collections for a balanced 8-item (4x2) estate directory
+  const navWithArchLang = FOOTER_NAV.flatMap((item) =>
+    item.key === "collections"
+      ? [
+          item,
+          {
+            key: "architecturalLanguage",
+            path: "/collections/architectural-language",
+            label: isThai ? "ภาษาสถาปัตยกรรม" : "ARCHITECTURAL LANGUAGE",
+          },
+        ]
+      : [item],
+  );
   const footerNavItems = isJournalLive()
-    ? [...FOOTER_NAV, { key: "journal", path: "/journal", label: "JOURNAL" }]
-    : FOOTER_NAV;
+    ? [...navWithArchLang, { key: "journal", path: "/journal", label: "JOURNAL" }]
+    : navWithArchLang;
 
   const bannerRef = useRef(null);
   const { scrollYProgress: bannerProgress } = useScroll({
@@ -200,7 +215,7 @@ export default function Footer() {
                     isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.26em]"
                   }`}
                 >
-                  {isThai ? "เขาใหญ่ · ประเทศไทย" : "KHAO YAI · THAILAND"}
+                  {isThai ? "โครงการที่ดินเพื่อการอยู่อาศัยส่วนบุคคล · เขาใหญ่" : "PRIVATE RESIDENTIAL ESTATE · KHAO YAI"}
                 </p>
               </div>
 
@@ -215,6 +230,12 @@ export default function Footer() {
                     {line}
                   </span>
                 ))}
+              </p>
+
+              <p className="mt-4 max-w-[38ch] font-editorial-sans text-[13px] leading-[1.78] text-[#F7F2EA]/68">
+                {isThai
+                  ? "ผืนดินเพื่อการอยู่อาศัยส่วนบุคคล ท่ามกลางแนวสันเขาเขาใหญ่และภาษาสถาปัตยกรรม American Contemporary อันยืนยาว"
+                  : "Private residential land framed by Khao Yai’s natural ridges and one enduring American Contemporary architectural language."}
               </p>
             </div>
 
@@ -246,7 +267,7 @@ export default function Footer() {
                       }`}
                       data-testid={`footer-${item.key}-link`}
                     >
-                      {f.nav[item.key]}
+                      {f.nav[item.key] || item.label}
                     </NavLink>
                   </li>
                 ))}

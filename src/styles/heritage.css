@@ -6,10 +6,10 @@
 
 :root,
 [data-heritage] {
-  /* Architectural Surface Materiality — Seamless Honed Limestone Paper & Venetian Espresso Plaster */
-  --heritage-texture-light: url("/assets/texture-paper-ivory.png");
-  --heritage-texture-dark: url("/assets/texture-plaster-espresso.png");
-  --heritage-texture-size: 384px 384px;
+  /* Architectural Surface Materiality — Fabriano 600gsm Cotton Rag Paper & Assouline Espresso Book-Linen */
+  --heritage-texture-light: url("/assets/texture-paper-ivory.png?v=3");
+  --heritage-texture-dark: url("/assets/texture-plaster-espresso.png?v=3");
+  --heritage-texture-size: 256px 256px;
 }
 
 [data-heritage] {
@@ -441,6 +441,11 @@ body,
 
 [data-heritage] [data-cursor-theme="dark"] :focus-visible {
   outline-color: var(--pearl-ivory);
+}
+
+[data-heritage] [data-cursor-theme="dark"] ::selection {
+  background: rgba(196, 173, 138, 0.34);
+  color: var(--pearl-ivory);
 }
 
 /* Reduced Motion Support */
