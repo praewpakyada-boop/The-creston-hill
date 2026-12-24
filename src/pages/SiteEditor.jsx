@@ -275,7 +275,7 @@ export default function SiteEditor() {
   // Cloud CMS state
   const [cloudLoading, setCloudLoading] = useState(true);
   const [cloudEnabled, setCloudEnabled] = useState(false);
-  const [privateDraftMedia, setPrivateDraftMedia] = useState(() => import.meta.env.VITE_OWNER_LIVE_STUDIO === "1");
+  const [privateDraftMedia, setPrivateDraftMedia] = useState(true);
   const [productionHold, setProductionHold] = useState(true);
   const [cloudState, setCloudState] = useState(null);
   const [pinRequired, setPinRequired] = useState(true);
