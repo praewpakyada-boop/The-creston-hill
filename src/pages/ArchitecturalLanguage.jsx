@@ -214,13 +214,14 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
                 <ParallaxFrame className="h-full w-full" range={6}>
                   <EditableMediaElement
                     slotId="archlang.hero"
-                    fallbackSrc="/assets/arch-language-detail-master.jpg"
+                    fallbackSrc="/media/arch-language-hero.mp4"
+                    fallbackPoster="/media/arch-language-hero.jpg"
                     fallbackAlt={
                       isThai
-                        ? "รายละเอียดงานหินธรรมชาติ ไม้ชายคา และโคมไฟสีบรอนซ์ ณ เดอะ เครสตัน ฮิลล์"
-                        : "Architectural stone masonry, warm timber eaves and bronze lantern at The Creston Hill, Khao Yai"
+                        ? "รายละเอียดงานหินธรรมชาติ ไม้ชายคา และกรอบทิวเขา ณ เดอะ เครสตัน ฮิลล์"
+                        : "Architectural stone masonry, warm timber eaves and framed Khao Yai valley view at The Creston Hill"
                     }
-                    fallbackPosition="50% 35%"
+                    fallbackPosition="50% 42%"
                     sizes="(min-width: 1440px) 1440px, 100vw"
                     className="h-full w-full object-cover [image-rendering:high-quality]"
                   />
@@ -283,13 +284,15 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
       ) : (
         <FullBleedPhotoHero
           slotId="archlang.hero"
-          image="/assets/arch-language-detail-master.jpg"
+          video="/media/arch-language-hero.mp4"
+          image="/media/arch-language-hero.jpg"
+          poster="/media/arch-language-hero.jpg"
           alt={
             isThai
-              ? "สถาปัตยกรรม American Contemporary หินธรรมชาติและไม้ ณ เดอะ เครสตัน ฮิลล์"
-              : "Completed American Contemporary stone and timber residence at The Creston Hill, Khao Yai"
+              ? "รายละเอียดงานสถาปัตยกรรม American Contemporary หินธรรมชาติและไม้ ณ เดอะ เครสตัน ฮิลล์"
+              : "Architectural timber eaves, stonework, and framed Khao Yai valley view at The Creston Hill"
           }
-          objectPosition="50% 45%"
+          objectPosition="50% 42%"
           eyebrow={isThai ? "IV · ภาษาสถาปัตยกรรม" : "IV · ARCHITECTURAL LANGUAGE"}
           lines={
             isThai
