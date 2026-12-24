@@ -17,7 +17,7 @@
 | 2. Owner Live Studio URL (EN / TH) | `https://the-creston-hill-git-preview-heritage-830f17-praewpakyada-7857.vercel.app/edit` · `/th/edit` |
 | 3. Git Branch | `preview/heritage-editorial-candidate-d` |
 | 4. Latest Commit SHA | See latest commit on `preview/heritage-editorial-candidate-d` (updated with Architectural Grade 01 & Master QA Report) |
-| 5. Pull Request URL | Isolated Preview branch (`preview/heritage-editorial-candidate-d`); not merged to `main` |
+| 5. Pull Request URL | https://github.com/praewpakyada-boop/The-creston-hill/pull/73 (draft, not merged to `main`) |
 | 6. Vercel Project & Team | `the-creston-hill` (`prj_DJtSHXUPmQVWreFkxsCRcb6rAY8Y` / `team_rltAH46h8aCm9gglZ2ZHKGL1`) |
 | 7. Build Status | `npm run lint` (0 errors) · `npm run check:i18n` (OK) · `npm run check:publication` (PASS) · `npm test` (160/160 PASS) · `npm run build` (PASS) · Vercel Preview `READY` |
 
@@ -48,7 +48,7 @@ All 38 canonical routes exist in `src/App.jsx` without silent redirects:
 | Production Bundle Build | Vite 8 bundle + enquiry verification | **PASS** | `npm run build` exited `0` |
 | Live Desktop (`1440×900`) Preview Checks | `/`, `/th`, `/legacy`, `/th/legacy`, `/collections/architectural-language`, `/th/journal/days-set-by-the-valleys-light`, `/edit` (locked) | **PASS** | 0 console/page errors, 0 horizontal overflow, all 5 Philosophy chapters verified, single marquee verified, interlude placement verified, Footer tagline EN/TH verified, valley video order verified |
 | Live Four Perspectives Accordion (Desktop `1440×900`, Tablet `768×1024`, Mobile `390×844`) | All 4 panels (`Creston I–IV`), keyboard `ArrowRight`, Architectural Grade 01 plates, disclaimer, zero overflow | **PASS** | Live browser verification across all 3 viewports + Before/After screenshots |
-| Automated 114-Route Playwright CI Matrix (`scripts/candidate-d-browser-qa.cjs`) | 38 routes × 3 viewports (`1440`, `768`, `390`) + 320px + Masterplan + Enquiry + Studio fixture E2E | **NOT TESTED LOCALLY** (configured in `.github/workflows/candidate-d-browser-qa.yml`; Playwright is not installed in local `node_modules`) | Script updated with Philosophy 5-chapter & Owner AI Brand Dimension assertions; executes in GitHub Actions CI |
+| Automated 114-Route Playwright CI Matrix (`scripts/candidate-d-browser-qa.cjs`) | 38 routes × 3 viewports (`1440`, `768`, `390`) + 320px + Masterplan + Enquiry + Studio fixture E2E | **PASS** (114/114 matrix + 6/6 functional) | GitHub Actions `browser-qa` green on every PR #73 head through `637d6f5`; local run with global Playwright on `117c66c`: 120 passed, 0 failed |
 | Live Authenticated Owner Live Studio E2E (PIN unlock + live AI Brand Dimension call on `preview/heritage-editorial-candidate-d`) | `/edit` & `/th/edit` behind owner PIN | **NOT TESTED LIVE ON THIS BRANCH** (verified via unit tests in `tests/editor-handler.test.ts` & previously live-verified on `preview/editor-readiness-20261224`; owner enters PIN directly per security policy) | Locked UI verified live (`HTTP 200`, `Private Cloud CMS Locked`, PIN prompt active, 0 console errors) |
 
 ---
@@ -97,5 +97,4 @@ All 38 canonical routes exist in `src/App.jsx` without silent redirects:
   4. Refined “Four Perspectives on Home” accordion with non-destructive 3D-LUT **Architectural Grade 01** plates, wide architectural proportion (`~968×578`), authentic 3/4 Creston IV lakeside perspective, keyboard navigation, responsive 16:10 tablet/mobile layout, and mandatory reference disclaimer.
 - **Remaining Blockers / Open Owner Actions:**
   - Live authenticated AI generation test inside `/edit` on this branch awaits owner PIN entry in browser (by design, agent never enters owner PIN).
-  - Full 114-route Playwright CI run executes via GitHub Actions workflow `.github/workflows/candidate-d-browser-qa.yml`.
 - **Production Confirmation (Deliverable #20):** **`main` and `https://the-creston-hill.vercel.app` remain completely unchanged.**
