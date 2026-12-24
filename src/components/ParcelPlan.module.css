@@ -215,7 +215,7 @@
 }
 
 .allSwatch {
-  background: linear-gradient(90deg, #c8b87e 0 20%, #86a9b5 20% 40%, #b88e9f 40% 60%, #8fa884 60% 80%, #9e84b3 80%);
+  background: linear-gradient(90deg, #cbc7a2 0 20%, #aec2c4 20% 40%, #cfc9b8 40% 60%, #bcc5a4 60% 80%, #c5ccb6 80%);
 }
 
 .plotList,
@@ -457,8 +457,11 @@
 }
 
 .stagePaper {
-  background: #f7f2ea;
-  border: 1px solid #d8d0c5;
+  background-color: #f7f2ea;
+  background-image: var(--heritage-texture-light, none);
+  background-size: var(--heritage-texture-size, 256px 256px);
+  border: 1px solid #c4ad8a;
+  box-shadow: inset 0 0 0 6px #efe7dc, inset 0 0 0 7px #d8d0c5;
 }
 
 .hudTopLeft {

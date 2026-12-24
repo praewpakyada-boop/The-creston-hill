@@ -54,7 +54,6 @@ export default function ResidenceDetail() {
   const leftFeatures = features.slice(0, half);
   const rightFeatures = features.slice(half);
 
-  const storeysLabel = t.common.storeys?.[residence.storeys] || String(residence.storeys);
   const monographVariant = residence.roman.toLowerCase();
 
   const railChapters = isThai
@@ -166,7 +165,7 @@ export default function ResidenceDetail() {
               <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA] p-7 sm:p-9">
                 {/* Large Numerical Specifications Bar */}
                 <dl
-                  className="grid grid-cols-1 gap-8 border-b border-[#D8D0C5] pb-8 sm:grid-cols-3"
+                  className="grid grid-cols-1 gap-8 border-b border-[#D8D0C5] pb-8 sm:grid-cols-2"
                   data-testid="residence-key-metrics"
                 >
                   <div>
@@ -179,18 +178,6 @@ export default function ResidenceDetail() {
                       }`}
                     >
                       {isThai ? "ตร.ม. · พื้นที่ใช้สอยอ้างอิง" : "SQ M · REFERENCE HOME AREA"}
-                    </dt>
-                  </div>
-                  <div>
-                    <dd className="font-display text-[38px] font-light leading-[1.06] text-[#4A3B34]">
-                      {storeysLabel}
-                    </dd>
-                    <dt
-                      className={`mt-2.5 font-editorial-sans text-[#625D58] ${
-                        isThai ? "text-[12.5px] tracking-normal" : "text-[10px] uppercase tracking-[0.2em]"
-                      }`}
-                    >
-                      {isThai ? "จำนวนชั้น" : "STOREYS"}
                     </dt>
                   </div>
                   <div>

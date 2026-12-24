@@ -6,16 +6,16 @@ import styles from "./ParcelPlan.module.css";
 
 const FULL_VIEW = { x: 420, y: 35, w: 1116, h: 1190 };
 
-/** Refined architectural mineral tones harmonised with Nine Architectural Neutrals. */
+/** Refined Khao Yai Botanical Estate palette harmonised with Nine Architectural Neutrals. */
 const ZONE_MINERAL_TONE = {
-  a: "#C8B87E",
-  b: "#86A9B5",
-  c: "#B88E9F",
-  d: "#8FA884",
-  e1: "#C49A62",
-  e2: "#CEB776",
-  f: "#BFA2AC",
-  g: "#9E84B3",
+  a: "#CBC7A2",
+  b: "#AEC2C4",
+  c: "#CFC9B8",
+  d: "#BCC5A4",
+  e1: "#C4BC82",
+  e2: "#CCC794",
+  f: "#DDD7CC",
+  g: "#C5CCB6",
 };
 
 const ALL_PLOTS = PARCEL_ZONES.flatMap((zone) =>
@@ -40,7 +40,7 @@ const copy = {
     selected: "Selected land plot",
     map: "Illustrative spatial atlas · Not to scale",
     modeCad: "Spatial CAD",
-    modePaper: "Monograph",
+    modePaper: "Estate Atlas",
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
     reset: "Reset view",
@@ -63,7 +63,7 @@ const copy = {
     selected: "แปลงที่ดินที่เลือก",
     map: "ผังแม่บทเพื่อการอ้างอิง · ไม่ได้ยึดตามมาตราส่วนจริง",
     modeCad: "Spatial CAD",
-    modePaper: "โทนกระดาษ",
+    modePaper: "ผังโครงการ",
     zoomIn: "ซูมเข้า",
     zoomOut: "ซูมออก",
     reset: "คืนค่ามุมมอง",
@@ -113,7 +113,7 @@ export default function ParcelPlan() {
   const { lang, to } = useLanguage();
   const isThai = lang === "th";
   const c = copy[isThai ? "th" : "en"];
-  const [atlasMode, setAtlasMode] = useState("cad"); // "cad" (Spatial CAD Dark) | "paper" (Monograph Light)
+  const [atlasMode, setAtlasMode] = useState("paper"); // "paper" (Luxury Botanical Estate Atlas) | "cad" (Spatial CAD Dark)
   const [zoneKey, setZoneKey] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
   const [hoveredId, setHoveredId] = useState(null);
@@ -354,22 +354,22 @@ export default function ParcelPlan() {
                 <div className={styles.modeSwitch} role="group" aria-label="Atlas render mode" data-testid="atlas-mode-switch">
                   <button
                     type="button"
-                    aria-pressed={isCad}
-                    onClick={() => setAtlasMode("cad")}
-                    className={styles.modeButton}
-                    data-testid="atlas-mode-cad"
-                  >
-                    <span className={styles.modeDot} aria-hidden="true" />
-                    <span>{c.modeCad}</span>
-                  </button>
-                  <button
-                    type="button"
                     aria-pressed={!isCad}
                     onClick={() => setAtlasMode("paper")}
                     className={styles.modeButton}
                     data-testid="atlas-mode-paper"
                   >
+                    <span className={styles.modeDot} aria-hidden="true" />
                     <span>{c.modePaper}</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={isCad}
+                    onClick={() => setAtlasMode("cad")}
+                    className={styles.modeButton}
+                    data-testid="atlas-mode-cad"
+                  >
+                    <span>{c.modeCad}</span>
                   </button>
                 </div>
                 <span className={styles.mapTag}>{c.map}</span>
@@ -434,9 +434,9 @@ export default function ParcelPlan() {
                   )}
                 </g>
 
-                {/* Authentic Masterplan Plate (Spatial CAD Dark or Archival Monograph Paper) */}
+                {/* Authentic Masterplan Plate (Luxury Botanical Estate Atlas or Spatial CAD Dark) */}
                 <image
-                  href={isCad ? "/assets/creston-parcel-plan-dark.webp" : "/assets/creston-parcel-plan-editorial.webp"}
+                  href={isCad ? "/assets/creston-parcel-plan-dark.webp?v=2" : "/assets/creston-parcel-plan-editorial.webp?v=2"}
                   width="1536"
                   height="1330"
                 />
