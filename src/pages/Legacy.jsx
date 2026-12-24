@@ -1,3 +1,4 @@
+import EditorialSequence from "@/components/editorial/EditorialSequence";
 import { SLOTS_BY_ID } from "@/data/mediaSlots";
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -207,6 +208,7 @@ export default function Legacy() {
       </nav>
 
       {/* Centered Monograph Opening Statement before Pillar I (The Land Leads) */}
+      <EditorialSequence page="philosophy">
       <section
         className="w-full bg-[#F7F2EA] pt-16 pb-4 md:pt-24 md:pb-6"
         data-testid="legacy-intro-title"
@@ -381,6 +383,7 @@ export default function Legacy() {
           <span aria-hidden="true">→</span>
         </Link>
       </section>
+      </EditorialSequence>
     </div>
   );
 }

@@ -1,0 +1,305 @@
+/* ============================================================================
+   THE CRESTON HILL — Candidate D: The Heritage Editorial Collection
+   Quiet Luxury Architectural Monograph · Swiss 12-Column Grid System
+   All colours & typefaces derive strictly from approved CI tokens (tokens.css).
+   ============================================================================ */
+
+[data-heritage] {
+  /* Swiss Grid & Responsive Spacing Tokens */
+  --heritage-margin: clamp(64px, 5.5vw, 96px);
+  --heritage-section: clamp(120px, 9.5vw, 156px);
+  --heritage-section-compact: clamp(72px, 6vw, 104px);
+  --heritage-section-generous: clamp(144px, 11vw, 180px);
+  --heritage-h1-en: clamp(56px, 6.2vw, 100px);
+  --heritage-h1-th: clamp(40px, 4.2vw, 60px);
+  --heritage-body: clamp(16px, 1.1vw, 18px);
+  --heritage-diamond: 6px;
+  --heritage-diamond-sm: 5px;
+  --heritage-transition: 700ms;
+  --heritage-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Container & Swiss 12-Column Alignment */
+[data-heritage] .container-x {
+  max-inline-size: 1512px;
+  padding-inline: var(--heritage-margin);
+}
+
+/* Refined Diamond Ornaments (Editorial Chapter Markers) */
+[data-heritage] .editorial-diamond {
+  width: var(--heritage-diamond);
+  height: var(--heritage-diamond);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  border-radius: 0;
+}
+
+[data-heritage] .editorial-diamond--small {
+  width: var(--heritage-diamond-sm);
+  height: var(--heritage-diamond-sm);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  border-radius: 0;
+}
+
+/* Square-Edge Architectural Photography Discipline (Zero Decorative Arches / Blobby Corners) */
+[data-heritage] figure img,
+[data-heritage] figure video,
+[data-heritage] .heritage-plate {
+  border-radius: 0;
+}
+
+/* Editorial Spacing Presets controlled by Owner Live Studio */
+[data-heritage] [data-heritage-spacing="compact"] {
+  --heritage-section: var(--heritage-section-compact);
+}
+
+[data-heritage] [data-heritage-spacing="generous"] {
+  --heritage-section: var(--heritage-section-generous);
+}
+
+/* Editorial Media Alignment Presets controlled by Owner Live Studio */
+[data-heritage] [data-heritage-align="left"] figure img,
+[data-heritage] [data-heritage-align="left"] figure video {
+  object-position: left center;
+}
+
+[data-heritage] [data-heritage-align="right"] figure img,
+[data-heritage] [data-heritage-align="right"] figure video {
+  object-position: right center;
+}
+
+/* Editorial Aspect Ratio Presets controlled by Owner Live Studio */
+[data-heritage] [data-heritage-aspect="4/3"] .heritage-media-frame {
+  aspect-ratio: 4 / 3;
+}
+
+[data-heritage] [data-heritage-aspect="16/10"] .heritage-media-frame {
+  aspect-ratio: 16 / 10;
+}
+
+[data-heritage] [data-heritage-aspect="16/9"] .heritage-media-frame {
+  aspect-ratio: 16 / 9;
+}
+
+[data-heritage] [data-heritage-aspect="3/4"] .heritage-media-frame {
+  aspect-ratio: 3 / 4;
+}
+
+/* ── HOMEPAGE MONOGRAPH CHAPTER RHYTHM ────────────────────────────────────── */
+[data-heritage] [data-testid="home-quote-section"] {
+  min-height: 0;
+  background: var(--warm-ivory);
+  border-bottom: 1px solid var(--limestone);
+}
+
+[data-heritage] [data-testid="home-photograph-quote"] {
+  padding-block: var(--heritage-section);
+}
+
+[data-heritage] [data-testid="home-photograph-quote"] blockquote {
+  max-width: 42ch;
+}
+
+[data-heritage] [data-testid="home-intro"] {
+  background: var(--pearl-ivory);
+  padding-block: var(--heritage-section);
+  border-bottom: 1px solid var(--limestone);
+}
+
+[data-heritage] [data-testid="home-intro"] > svg {
+  opacity: 0.14;
+}
+
+[data-heritage] [data-testid="home-intro-pillars"] {
+  padding-block: clamp(48px, 6vw, 96px) var(--heritage-section);
+}
+
+[data-heritage] [data-testid="home-intro-pillars"] > div {
+  background: var(--warm-ivory);
+  box-shadow: none;
+  border: 1px solid var(--limestone);
+  padding: 0;
+}
+
+[data-heritage] [data-testid="home-intro-pillars"] > div > div {
+  background: transparent;
+  border: 0;
+}
+
+[data-heritage] [data-testid="home-architectural-references"] {
+  background: var(--warm-ivory);
+  padding-block: var(--heritage-section);
+  border-top: 1px solid var(--limestone);
+}
+
+[data-heritage] [data-testid="home-materiality"] {
+  background: var(--pearl-ivory);
+  padding-block: var(--heritage-section);
+  border-top: 1px solid var(--limestone);
+}
+
+/* ── PAGE-SPECIFIC EDITORIAL COMPOSITIONS ─────────────────────────────────── */
+[data-heritage] [data-testid="legacy-intro-title"] {
+  background: var(--pearl-ivory);
+  padding-block: var(--heritage-section);
+}
+
+[data-heritage] [data-testid="legacy-our-role"] {
+  background: var(--warm-ivory);
+}
+
+[data-heritage] [data-testid="estate-page"] > section:not(:first-child) {
+  padding-block: var(--heritage-section);
+}
+
+[data-heritage] [data-testid="collections-arch"],
+[data-heritage] [data-testid="arch-lang-materials"],
+[data-heritage] [data-testid="arch-lang-principles"],
+[data-heritage] [data-testid="lifestyles-gallery"],
+[data-heritage] [data-testid="residence-completed-photography"] {
+  padding-block: var(--heritage-section);
+}
+
+[data-heritage] [data-testid="land-facts"] {
+  background: var(--warm-ivory);
+}
+
+[data-heritage] [data-testid="land-aerial"],
+[data-heritage] [data-testid="location-getting-here"],
+[data-heritage] [data-testid="journal-index"],
+[data-heritage] [data-testid="contact-enquiry"],
+[data-heritage] [data-testid="journal-article-body"],
+[data-heritage] [data-testid="residence-overview"] {
+  padding-block: var(--heritage-section);
+}
+
+[data-heritage] [data-testid="journal-article-body"] p {
+  font-size: var(--heritage-body);
+  line-height: 1.88;
+}
+
+[data-heritage] [data-testid="enquiry-pillars"] {
+  padding-block: clamp(64px, 7vw, 108px);
+}
+
+[data-heritage] [data-testid="experience-registry"],
+[data-heritage] [data-testid="experience-references"] {
+  padding-block: clamp(56px, 6.5vw, 104px);
+}
+
+/* Flat Quiet Luxury Framing (Strip Heavy Marketing Drop Shadows) */
+[data-heritage] [data-testid="home-intro"] .shadow-\[0_32px_80px_-42px_rgba\(74\,59\,52\,0\.26\)\],
+[data-heritage] [data-testid="collections-land-summary"] .shadow-\[0_32px_80px_-42px_rgba\(74\,59\,52\,0\.26\)\],
+[data-heritage] [data-testid="journal-featured"] .shadow-\[0_32px_80px_-42px_rgba\(74\,59\,52\,0\.26\)\] {
+  box-shadow: none;
+}
+
+/* ChapterRail Diamond Markers */
+[data-heritage] [data-testid="home-chapter-rail"] button > span[aria-hidden="true"] {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  border: 1px solid var(--mushroom);
+  border-radius: 0;
+  transition: transform var(--heritage-transition) var(--heritage-ease), background-color var(--heritage-transition) var(--heritage-ease);
+}
+
+[data-heritage] [data-testid="home-chapter-rail"] button[aria-current="true"] > span[aria-hidden="true"] {
+  background: var(--dark-walnut);
+  border-color: var(--dark-walnut);
+  width: 7px;
+  height: 7px;
+}
+
+/* Staggered Architectural Monograph Composition on Desktop */
+@media (min-width: 1024px) {
+  [data-heritage] [data-testid="collections-arch"] .collection-showcase {
+    align-items: start;
+    column-gap: clamp(40px, 6vw, 96px);
+    row-gap: 72px;
+  }
+
+  [data-heritage] [data-testid="collections-arch"] .collection-showcase > :nth-child(even) {
+    margin-top: 84px;
+  }
+
+  [data-heritage] [data-heritage-variant="panoramic"] .collection-showcase {
+    grid-template-columns: 1fr;
+    max-inline-size: 1080px;
+    margin-inline: auto;
+  }
+
+  [data-heritage] [data-heritage-variant="panoramic"] .collection-showcase > :nth-child(even) {
+    margin-top: 0;
+  }
+
+  [data-heritage] [data-testid="home-materiality"] figure {
+    box-shadow: none;
+  }
+
+  [data-heritage] [data-testid="home-intro"] .container-x > div {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+/* Individual Creston I–IV Monograph Rhythms */
+[data-heritage] [data-monograph-variant="ii"] [data-testid="residence-overview"] {
+  background: var(--warm-ivory);
+}
+
+[data-heritage] [data-monograph-variant="iii"] [data-testid="residence-completed-photography"] {
+  background: var(--warm-ivory);
+}
+
+[data-heritage] [data-monograph-variant="iv"] [data-testid="creston-iv-viewing-note"] {
+  background: var(--warm-ivory);
+  border-left: 2px solid var(--champagne-stone);
+  padding: 1rem 1.25rem;
+}
+
+/* Tablet Layout (768px–1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  [data-heritage] {
+    --heritage-margin: 40px;
+    --heritage-section: clamp(80px, 10vw, 112px);
+  }
+}
+
+/* Mobile Layout (<= 767px) — 4-Column Grid, 24px Margins, 64–88px Section Spacing */
+@media (max-width: 767px) {
+  [data-heritage] {
+    --heritage-margin: 24px;
+    --heritage-section: clamp(64px, 12vw, 88px);
+    --heritage-section-compact: 56px;
+    --heritage-section-generous: 96px;
+    --heritage-h1-en: clamp(44px, 10vw, 56px);
+    --heritage-h1-th: clamp(32px, 7.8vw, 40px);
+    --heritage-body: clamp(15px, 3.8vw, 16px);
+    --heritage-diamond: 5px;
+    --heritage-diamond-sm: 4px;
+    --heritage-transition: 400ms;
+  }
+
+  [data-heritage] [data-testid="home-intro-pillars"] {
+    padding-top: 24px;
+  }
+}
+
+/* Accessible Focus States */
+[data-heritage] :focus-visible {
+  outline: 2px solid var(--dark-walnut);
+  outline-offset: 3px;
+}
+
+[data-heritage] [data-cursor-theme="dark"] :focus-visible {
+  outline-color: var(--pearl-ivory);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  [data-heritage] {
+    --heritage-transition: 0ms;
+    scroll-behavior: auto;
+  }
+}

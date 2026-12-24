@@ -159,13 +159,13 @@ export default function Enquiry() {
                 ))}
               </dl>
 
-              {/* Arch-topped estate plate — layered frame + offset gold hairline for depth */}
+              {/* Square-edged architectural plate — quiet luxury hairline frame */}
               <div className="relative mt-12 hidden max-w-[420px] lg:block">
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-[999px] border border-[#C4AD8A]/60"
+                  className="absolute inset-0 translate-x-3 translate-y-3 border border-[#C4AD8A]/65"
                 />
-                <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] shadow-[0_2px_6px_rgba(74,59,52,0.06),0_30px_60px_-28px_rgba(42,32,26,0.45)]">
+                <div className="heritage-plate relative aspect-[4/5] overflow-hidden border border-[#D8D0C5] bg-[#EFE7DC]">
                   <img
                     src="/assets/creston-iii-staircase.jpg"
                     alt={isThai ? "โถงบันไดวนไม้วอลนัตและโคมไฟระย้ามองเห็นทิวเขาใหญ่ ณ เดอะ เครสตัน ฮิลล์" : "Curved walnut staircase, bronze chandelier and Khao Yai ridge views at The Creston Hill"}
@@ -174,7 +174,7 @@ export default function Enquiry() {
                     className="h-full w-full object-cover"
                     style={{ objectPosition: "50% 45%" }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2A201A]/25 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#2A201A]/20 via-transparent to-transparent" />
                 </div>
               </div>
             </Reveal>

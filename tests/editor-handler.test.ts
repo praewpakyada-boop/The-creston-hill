@@ -305,3 +305,120 @@ test("unified studio refuses assets from the source preview namespace before sto
   assert.equal(result.status, 400);
   assert.equal(dispatch.mock.callCount(), 0);
 });
+
+test("Candidate D preview isolates draft, enforces layout/media guards, detects conflicts, runs preview workflow, and restores draft without touching production", async () => {
+  process.env.VERCEL_ENV = "preview";
+  process.env.VERCEL_GIT_COMMIT_REF = "preview/heritage-editorial-candidate-d";
+  const pathname = "site-editor/preview/heritage-editorial-candidate-d/private-state-v3.json";
+  const baseline = stateFixture();
+  const richLayout = {
+    collections: {
+      order: ["collections-arch", "collections-land-summary"],
+      hidden: ["collections-land-summary"],
+      spacing: "generous",
+      variant: "monograph",
+      mediaAlign: "center",
+      mediaAspect: "16/10",
+    },
+  };
+
+  // Unauthenticated access rejected; production actions stay blocked by 423 HOLD
+  assert.equal((await invoke("restore-draft", { pin: null, body: {} })).status, 401);
+  assert.equal((await invoke("preview-workflow", { pin: null, body: { stage: "review" } })).status, 401);
+  assert.equal((await invoke("publish", { body: {} })).status, 423);
+  assert.equal((await invoke("rollback", { body: { revisionId: "baseline" } })).status, 423);
+  assert.equal((await invoke("delete-asset", { body: { url: "x" } })).status, 423);
+
+  // Invalid layout (hiding protected section collections-arch) rejected with 422
+  interceptRead(pathname, { status: 200, body: JSON.stringify(baseline) });
+  assert.equal(
+    (await invoke("save-draft", {
+      body: { ...baseline.draft, layout: { collections: { order: ["collections-land-summary", "collections-arch"], hidden: ["collections-arch"] } } },
+    })).status,
+    422,
+  );
+
+  // Excluded media asset (ARCH-004 / ARCH-008) rejected with 422
+  interceptRead(pathname, { status: 200, body: JSON.stringify(baseline) });
+  assert.equal(
+    (await invoke("save-draft", {
+      body: { ...baseline.draft, media: { "home.estate.photograph": { src: "/assets/ARCH-004.jpg", fileName: "ARCH-004.jpg" } } },
+    })).status,
+    422,
+  );
+
+  // Valid layout saves cleanly, records revision history, and never alters published state
+  interceptRead(pathname, { status: 200, body: JSON.stringify(baseline) });
+  let written: any;
+  interceptWrite(pathname, (b) => { written = b; });
+  const saved = await invoke("save-draft", { body: { ...baseline.draft, layout: richLayout, changeSummary: "Reorder collections" } });
+  assert.equal(saved.status, 200);
+  assert.deepEqual(written.draft.layout, richLayout);
+  assert.deepEqual(written.published, baseline.published);
+  assert.equal(written.revisions.length, 1);
+  assert.equal(written.revisions[0].note, "Reorder collections");
+  assert.equal(written.revisions[0].author, "Owner");
+
+  // Optimistic conflict detection returns 409 on stale expectedUpdatedAt
+  interceptRead(pathname, { status: 200, body: JSON.stringify(written) });
+  assert.equal(
+    (await invoke("save-draft", { body: { ...written.draft, expectedUpdatedAt: "2020-01-01T00:00:00.000Z" } })).status,
+    409,
+  );
+
+  // Preview workflow stages advance inside isolated preview without modifying production published state
+  interceptRead(pathname, { status: 200, body: JSON.stringify(written) });
+  interceptWrite(pathname, (b) => { written = b; });
+  const workflowRes = await invoke("preview-workflow", { body: { stage: "preview-published", note: "Candidate D review" } });
+  assert.equal(workflowRes.status, 200);
+  assert.equal(written.previewWorkflow.stage, "preview-published");
+  assert.deepEqual(written.previewPublished.layout, richLayout);
+  assert.deepEqual(written.published, baseline.published);
+
+  // Restore draft rolls back to previous revision without altering published state
+  const previousRevision = written.revisions[written.revisions.length - 1].revisionId;
+  interceptRead(pathname, { status: 200, body: JSON.stringify(written) });
+  interceptWrite(pathname, (b) => { written = b; });
+  const restored = await invoke("restore-draft", { body: { revisionId: previousRevision } });
+  assert.equal(restored.status, 200);
+  assert.deepEqual(written.draft.layout ?? {}, {});
+  assert.equal(written.draft.hasUnpublishedChanges, true);
+  assert.deepEqual(written.published, baseline.published);
+  agent.assertNoPendingInterceptors();
+});
+
+test("Heritage layout schema validates ordering, protected sections, spacing, and media framing", async () => {
+  const { isHeritageLayout, sectionOrder, reorderSections, hiddenSections } = await import("../src/lib/heritageLayout.ts");
+  assert.equal(isHeritageLayout({ home: ["home-intro", "home-intro"] }), false);
+  assert.equal(isHeritageLayout({ malicious: [] }), false);
+  assert.equal(
+    isHeritageLayout({
+      home: {
+        order: ["home-intro", "home-quote-section", "home-intro-pillars", "home-architectural-references", "home-materiality", "home-legacy", "home-photograph"],
+        hidden: ["home-quote-section"],
+        spacing: "generous",
+        variant: "monograph",
+        mediaAlign: "left",
+        mediaAspect: "16/9",
+      },
+    }),
+    true,
+  );
+  assert.equal(
+    isHeritageLayout({
+      home: {
+        order: ["home-intro", "home-quote-section", "home-intro-pillars", "home-architectural-references", "home-materiality", "home-legacy", "home-photograph"],
+        hidden: ["home-intro"],
+      },
+    }),
+    false,
+  );
+  const cfg = { collections: { order: ["collections-arch", "collections-land-summary"], hidden: ["collections-land-summary"] } };
+  const order = sectionOrder("collections", cfg);
+  const hidden = hiddenSections("collections", cfg);
+  assert.deepEqual(
+    reorderSections(["hero", "collections-land-summary", "fixed", "collections-arch", "footer"], order, (x) => x, hidden),
+    ["hero", "collections-arch", "fixed", "footer"],
+  );
+});
+

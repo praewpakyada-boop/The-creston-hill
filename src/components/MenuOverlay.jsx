@@ -121,6 +121,27 @@ export default function MenuOverlay({ open, onClose }) {
                           <span aria-hidden="true" className="inline-block bg-[#C4AD8A]/80 editorial-diamond editorial-diamond--small" />
                           <span>{t.land.editorial.landNavLabel}</span>
                         </NavLink>
+                        {[
+                          { slug: "creston-i", label: "Creston I" },
+                          { slug: "creston-ii", label: "Creston II" },
+                          { slug: "creston-iii", label: "Creston III" },
+                          { slug: "creston-iv", label: "Creston IV" },
+                        ].map((refItem) => (
+                          <NavLink
+                            key={refItem.slug}
+                            to={to(`/collections/${refItem.slug}`)}
+                            onClick={onClose}
+                            className={({ isActive }) =>
+                              `inline-flex min-h-[36px] items-center gap-2.5 font-editorial-sans text-[12px] font-normal transition-colors duration-300 ${
+                                isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.18em]"
+                              } ${isActive ? "text-[#C4AD8A]" : "text-[#F4EFEA]/72 hover:text-[#F4EFEA]"}`
+                            }
+                            data-testid={`menu-${refItem.slug}-link`}
+                          >
+                            <span aria-hidden="true" className="inline-block bg-[#C4AD8A]/60 editorial-diamond editorial-diamond--small" />
+                            <span>{refItem.label}</span>
+                          </NavLink>
+                        ))}
                         <NavLink
                           to={to("/collections/architectural-language")}
                           onClick={onClose}

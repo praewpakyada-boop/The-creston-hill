@@ -1,3 +1,4 @@
+import EditorialSequence from "@/components/editorial/EditorialSequence";
 import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
@@ -54,6 +55,7 @@ export default function ResidenceDetail() {
   const rightFeatures = features.slice(half);
 
   const storeysLabel = t.common.storeys?.[residence.storeys] || String(residence.storeys);
+  const monographVariant = residence.roman.toLowerCase();
 
   const railChapters = isThai
     ? [
@@ -66,7 +68,12 @@ export default function ResidenceDetail() {
       ];
 
   return (
-    <div id="residence-top" className="bg-[#F7F2EA] text-[#4A3B34]" data-testid={`residence-detail-${residence.slug}`}>
+    <div
+      id="residence-top"
+      className="bg-[#F7F2EA] text-[#4A3B34]"
+      data-testid={`residence-detail-${residence.slug}`}
+      data-monograph-variant={monographVariant}
+    >
       <ChapterRail side="left" chapters={railChapters} />
       {/* Full-bleed architectural reference film */}
       <FullBleedPhotoHero
@@ -89,7 +96,8 @@ export default function ResidenceDetail() {
       {/* Restored Horizontal Descriptor Strip */}
       <DescriptorStrip />
 
-      {/* Section 1: Completed Architectural Reference — Two-Column Editorial Information Layout */}
+      {/* Section 1: Completed Architectural Reference — Individual Monograph Composition */}
+      <EditorialSequence page={residence.slug}>
       <section id="residence-overview" className="container-x scroll-mt-12 py-20 md:py-28" data-testid="residence-overview">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Narrative */}
@@ -244,13 +252,31 @@ export default function ResidenceDetail() {
               const cap = photoItem.resolvedCaption || (photoItem.capKey ? r.photoCaps[photoItem.capKey] : null) || data.type;
               const mod = pIdx % 4;
               const spanClass =
-                mod === 0
-                  ? "lg:col-span-12"
-                  : mod === 1
-                    ? "lg:col-span-7"
-                    : mod === 2
-                      ? "lg:col-span-5"
-                      : "lg:col-span-10 lg:col-start-2";
+                monographVariant === "ii"
+                  ? "lg:col-span-10 lg:col-start-2"
+                  : monographVariant === "iii"
+                    ? mod === 0
+                      ? "lg:col-span-8"
+                      : mod === 1
+                        ? "lg:col-span-4"
+                        : mod === 2
+                          ? "lg:col-span-12"
+                          : "lg:col-span-6"
+                    : monographVariant === "iv"
+                      ? mod === 0
+                        ? "lg:col-span-12"
+                        : mod === 1
+                          ? "lg:col-span-5"
+                          : mod === 2
+                            ? "lg:col-span-7"
+                            : "lg:col-span-12"
+                      : mod === 0
+                        ? "lg:col-span-12"
+                        : mod === 1
+                          ? "lg:col-span-7"
+                          : mod === 2
+                            ? "lg:col-span-5"
+                            : "lg:col-span-10 lg:col-start-2";
               const aspectClass =
                 mod === 0
                   ? "aspect-[16/10] md:aspect-[21/10]"
@@ -380,6 +406,7 @@ export default function ResidenceDetail() {
           onChange={setOpen}
         />
       )}
+      </EditorialSequence>
     </div>
   );
 }

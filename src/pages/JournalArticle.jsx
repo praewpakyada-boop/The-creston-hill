@@ -81,81 +81,179 @@ export default function JournalArticle() {
   const heroMedia = resolveSlot(artSlots.hero, lang, { src: article.hero_image, alt: title });
   const insetMedia = resolveSlot(artSlots.inset, lang, { src: plate.insetImage, alt: isThai ? plate.insetCaptionTh : plate.insetCaptionEn });
 
+  const articleLayout =
+    article.slug === "land-first-choosing-a-legacy-plot"
+      ? "asymmetric-split"
+      : article.slug === "days-set-by-the-valleys-light"
+        ? "cinematic-essay"
+        : "monograph-centered";
+
   return (
-    <article className="bg-[#F7F2EA] text-[#4A3B34]" data-testid="journal-article-page">
-      {/* Centered Editorial Introduction — matching EN 16 · Journal — Article 1@1x.png */}
-      <header className="container-x pb-14 pt-[132px] text-center md:pb-16 md:pt-[156px]">
-        <Reveal className="mx-auto max-w-[820px]">
-          <div className="inline-flex items-center justify-center gap-4">
-            <span aria-hidden="true" className="bg-[#D8D0C5] editorial-diamond" />
-            <p
-              className={`font-editorial-sans text-[#625D58] ${
-                isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.22em]"
-              }`}
-              data-testid="journal-article-category"
-            >
-              {isThai ? `บันทึก · ${categoryLabel}` : `JOURNAL · ${categoryLabel}`}
-            </p>
-            <span aria-hidden="true" className="bg-[#D8D0C5] editorial-diamond" />
-          </div>
+    <article
+      className="bg-[#F7F2EA] text-[#4A3B34]"
+      data-testid="journal-article-page"
+      data-article-layout={articleLayout}
+    >
+      {articleLayout === "asymmetric-split" ? (
+        <header className="container-x border-b border-[#D8D0C5] pb-16 pt-[132px] md:pb-20 md:pt-[156px]">
+          <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-14">
+            <Reveal className="text-left lg:col-span-5">
+              <div className="inline-flex items-center gap-3.5">
+                <span aria-hidden="true" className="bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
+                <p
+                  className={`font-editorial-sans text-[#625D58] ${
+                    isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.22em]"
+                  }`}
+                  data-testid="journal-article-category"
+                >
+                  {isThai ? `บันทึก · ${categoryLabel}` : `JOURNAL · ${categoryLabel}`}
+                </p>
+              </div>
+              <h1
+                className={`mt-6 font-display font-light text-[#4A3B34] ${
+                  isThai
+                    ? "text-[clamp(30px,3.8vw,48px)] leading-[1.34] tracking-normal"
+                    : "text-[clamp(34px,3.8vw,52px)] leading-[1.1] tracking-[-0.01em]"
+                }`}
+                data-testid="journal-article-title"
+              >
+                {title}
+              </h1>
+              <p
+                className={`mt-6 text-[#5D4B43] ${
+                  isThai
+                    ? "font-editorial-sans text-[16.5px] leading-[1.78]"
+                    : "font-display text-[20px] italic leading-[1.52]"
+                }`}
+              >
+                {excerpt}
+              </p>
+              {article.read_time_minutes && (
+                <p
+                  className={`mt-7 border-t border-[#D8D0C5] pt-4 font-editorial-sans text-[#625D58] ${
+                    isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.22em]"
+                  }`}
+                  data-testid="journal-article-meta"
+                >
+                  {`${article.read_time_minutes} ${j.minRead}`}
+                </p>
+              )}
+            </Reveal>
 
-          <h1
-            className={`mx-auto mt-7 max-w-[780px] font-display font-light text-[#4A3B34] ${
-              isThai
-                ? "text-[clamp(32px,4.2vw,52px)] leading-[1.32] tracking-normal"
-                : "text-[clamp(36px,4.2vw,56px)] leading-[1.12] tracking-[-0.01em]"
-            }`}
-            data-testid="journal-article-title"
-          >
-            {title}
-          </h1>
-
-          <p
-            className={`mx-auto mt-6 max-w-[600px] text-[#5D4B43] ${
-              isThai
-                ? "font-editorial-sans text-[17px] leading-[1.78]"
-                : "font-display text-[20px] italic leading-[1.52] sm:text-[21px]"
-            }`}
-          >
-            {excerpt}
-          </p>
-
-          {article.read_time_minutes && (
-            <p
-              className={`mt-7 font-editorial-sans text-[#625D58] ${
-                isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.22em]"
-              }`}
-              data-testid="journal-article-meta"
-            >
-              {`${article.read_time_minutes} ${j.minRead}`}
-            </p>
-          )}
-        </Reveal>
-      </header>
-
-      {/* Full-Width Architectural Lead Photograph */}
-      {(!heroMedia.empty || visualEditMode) && (
-        <figure className="w-full" data-testid="journal-article-hero-image">
-          <div className="relative mx-auto w-full max-w-[1440px] overflow-hidden bg-[#EFE7DC]">
-            {heroMedia.empty ? (
-              <EmptySlotAdminPlaceholder slotId={artSlots.hero} className="aspect-[16/9] max-h-[560px]" />
-            ) : (
-              <EditableMediaElement
-                slotId={artSlots.hero}
-                fallbackSrc={article.hero_image}
-                fallbackAlt={title}
-                priority
-                sizes="100vw"
-                className="aspect-[16/9] max-h-[760px] w-full object-cover"
-              />
+            {(!heroMedia.empty || visualEditMode) && (
+              <figure className="lg:col-span-7" data-testid="journal-article-hero-image">
+                <div className="relative overflow-hidden border border-[#D8D0C5] bg-[#EFE7DC]">
+                  {heroMedia.empty ? (
+                    <EmptySlotAdminPlaceholder slotId={artSlots.hero} className="aspect-[16/10]" />
+                  ) : (
+                    <EditableMediaElement
+                      slotId={artSlots.hero}
+                      fallbackSrc={article.hero_image}
+                      fallbackAlt={title}
+                      priority
+                      sizes="(min-width: 1024px) 58vw, 100vw"
+                      className="aspect-[16/10] w-full object-cover"
+                    />
+                  )}
+                </div>
+                {!heroMedia.empty && (
+                  <figcaption className="mt-3 text-left font-editorial-sans text-[12px] text-[#625D58]">
+                    {heroMedia.caption || (isThai ? plate.heroCaptionTh : plate.heroCaptionEn)}
+                  </figcaption>
+                )}
+              </figure>
             )}
           </div>
-          {!heroMedia.empty && (
-            <figcaption className="container-x mt-3 text-left font-editorial-sans text-[12px] text-[#625D58]">
-              {heroMedia.caption || (isThai ? plate.heroCaptionTh : plate.heroCaptionEn)}
-            </figcaption>
+        </header>
+      ) : (
+        <>
+          {/* Centered Editorial Monograph or Cinematic Essay Header */}
+          <header
+            className={`container-x pb-14 pt-[132px] md:pb-16 md:pt-[156px] ${
+              articleLayout === "cinematic-essay" ? "bg-[#EFE7DC] text-center" : "text-center"
+            }`}
+          >
+            <Reveal className="mx-auto max-w-[820px]">
+              <div className="inline-flex items-center justify-center gap-4">
+                <span aria-hidden="true" className="bg-[#C4AD8A] editorial-diamond" />
+                <p
+                  className={`font-editorial-sans text-[#625D58] ${
+                    isThai ? "text-[13.5px] tracking-normal" : "text-[11px] uppercase tracking-[0.22em]"
+                  }`}
+                  data-testid="journal-article-category"
+                >
+                  {isThai ? `บันทึก · ${categoryLabel}` : `JOURNAL · ${categoryLabel}`}
+                </p>
+                <span aria-hidden="true" className="bg-[#C4AD8A] editorial-diamond" />
+              </div>
+
+              <h1
+                className={`mx-auto mt-7 max-w-[780px] font-display font-light text-[#4A3B34] ${
+                  isThai
+                    ? "text-[clamp(32px,4.2vw,52px)] leading-[1.32] tracking-normal"
+                    : "text-[clamp(36px,4.2vw,56px)] leading-[1.12] tracking-[-0.01em]"
+                }`}
+                data-testid="journal-article-title"
+              >
+                {title}
+              </h1>
+
+              <p
+                className={`mx-auto mt-6 max-w-[600px] text-[#5D4B43] ${
+                  isThai
+                    ? "font-editorial-sans text-[17px] leading-[1.78]"
+                    : "font-display text-[20px] italic leading-[1.52] sm:text-[21px]"
+                }`}
+              >
+                {excerpt}
+              </p>
+
+              {article.read_time_minutes && (
+                <p
+                  className={`mt-7 font-editorial-sans text-[#625D58] ${
+                    isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.22em]"
+                  }`}
+                  data-testid="journal-article-meta"
+                >
+                  {`${article.read_time_minutes} ${j.minRead}`}
+                </p>
+              )}
+            </Reveal>
+          </header>
+
+          {/* Full-Width Architectural Lead Photograph */}
+          {(!heroMedia.empty || visualEditMode) && (
+            <figure className="w-full" data-testid="journal-article-hero-image">
+              <div
+                className={`relative mx-auto w-full overflow-hidden bg-[#EFE7DC] ${
+                  articleLayout === "cinematic-essay" ? "max-w-none" : "max-w-[1440px]"
+                }`}
+              >
+                {heroMedia.empty ? (
+                  <EmptySlotAdminPlaceholder slotId={artSlots.hero} className="aspect-[16/9] max-h-[560px]" />
+                ) : (
+                  <EditableMediaElement
+                    slotId={artSlots.hero}
+                    fallbackSrc={article.hero_image}
+                    fallbackAlt={title}
+                    priority
+                    sizes="100vw"
+                    className={
+                      articleLayout === "cinematic-essay"
+                        ? "aspect-[21/9] max-h-[780px] w-full object-cover"
+                        : "aspect-[16/9] max-h-[760px] w-full object-cover"
+                    }
+                  />
+                )}
+              </div>
+              {!heroMedia.empty && (
+                <figcaption className="container-x mt-3 text-left font-editorial-sans text-[12px] text-[#625D58]">
+                  {heroMedia.caption || (isThai ? plate.heroCaptionTh : plate.heroCaptionEn)}
+                </figcaption>
+              )}
+            </figure>
           )}
-        </figure>
+        </>
       )}
 
       {/* Narrow Editorial Reading Column with Drop Cap, Pull Quote & Large Inset Plate */}

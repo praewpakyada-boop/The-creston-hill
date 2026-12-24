@@ -173,18 +173,31 @@ export default function Footer() {
 
             <span aria-hidden="true" className="hidden h-12 w-px bg-[#F7F2EA]/25 sm:block" />
 
-            <p
-              className={`font-display text-[22px] font-light text-[#F7F2EA] sm:text-[24px] ${
-                isThai ? "leading-[1.5] tracking-normal" : "leading-[1.26] tracking-[0.01em]"
-              }`}
-              data-testid="footer-tagline"
-            >
-              {f.taglineLines.map((line, i) => (
-                <span key={i} className="block">
-                  {line}
+            <div className="text-left">
+              <p
+                className={`font-display text-[22px] font-light text-[#F7F2EA] sm:text-[24px] ${
+                  isThai ? "leading-[1.5] tracking-normal" : "leading-[1.26] tracking-[0.01em]"
+                }`}
+                data-testid="footer-tagline"
+              >
+                {f.taglineLines.map((line, i) => (
+                  <span key={i} className="block">
+                    {line}
+                  </span>
+                ))}
+              </p>
+              <p
+                className={`mt-2 flex items-center gap-2 font-editorial-sans text-[11.5px] text-[#C4AD8A] ${
+                  isThai ? "tracking-normal" : "tracking-[0.12em]"
+                }`}
+                data-testid="footer-philosophy-signature"
+              >
+                <span aria-hidden="true" className="inline-block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
+                <span>
+                  {isThai ? "ความสงบคือที่สุดของความมีระดับ" : "Serenity Is the Ultimate Sophistication."}
                 </span>
-              ))}
-            </p>
+              </p>
+            </div>
           </div>
 
           <address

@@ -15,6 +15,7 @@ import {
   Grid3X3,
   History,
   Image as ImageIcon,
+  Laptop,
   Layers,
   Link2,
   Loader2,
@@ -26,6 +27,7 @@ import {
   PanelLeft,
   PanelRight,
   Plus,
+  Redo2,
   RefreshCw,
   RotateCcw,
   Save,
@@ -38,6 +40,7 @@ import {
   Tablet,
   Trash2,
   Type,
+  Undo2,
   Upload,
   UploadCloud,
 } from "lucide-react";
@@ -46,8 +49,10 @@ import { PrimaryLogo } from "@/components/Logo";
 import AdobeInspectorPanel from "@/components/editor/AdobeInspectorPanel";
 import Base44CommandPanel from "@/components/editor/Base44CommandPanel";
 import EditorialRewritePanel from "@/components/editor/EditorialRewritePanel";
+import HeritageLayoutPanel from "@/components/editor/HeritageLayoutPanel";
 import OwnerLivePanel from "@/components/editor/OwnerLivePanel";
 import { isExcludedMediaName, isLockedEditorialKey } from "@/lib/ownerEditorialGuard";
+import { readLayoutOverrides, writeLayoutOverrides } from "@/lib/heritageLayoutClient";
 import CanvaBrandKitPanel from "@/components/editor/CanvaBrandKitPanel";
 import RealMasterplanOverlay from "@/components/editor/RealMasterplanOverlay";
 import Render3DControlPanel from "@/components/editor/Render3DControlPanel";
@@ -82,6 +87,7 @@ import {
   readMediaOverrides,
   readTextOverrides,
   resolveAllMediaBlobUrls,
+  restoreCloudDraftRevision,
   rollbackCloudRevision,
   saveCloudDraft,
   saveMediaBlob,
@@ -89,6 +95,7 @@ import {
   setMediaOverride,
   setTextOverride,
   subscribeOverridesChanged,
+  updatePreviewWorkflow,
   uploadFileToCloud,
   writeGalleryOverrides,
   writeMediaOverrides,
@@ -114,8 +121,8 @@ const EDITOR_PAGES = [
   },
   {
     id: "masterplan",
-    label: "Masterplan & Land",
-    labelTh: "ผังแม่บทและที่ดิน",
+    label: "Masterplan (Spatial Atlas)",
+    labelTh: "ผังแม่บท",
     route: "/masterplan",
     contentKeys: ["masterplan", "land"],
     mediaPages: ["masterplan", "land"],
@@ -127,6 +134,14 @@ const EDITOR_PAGES = [
     route: "/collections",
     contentKeys: ["residences", "residence"],
     mediaPages: ["collections"],
+  },
+  {
+    id: "land",
+    label: "Land Collection",
+    labelTh: "คอลเลกชันที่ดิน",
+    route: "/collections/land",
+    contentKeys: ["land", "masterplan"],
+    mediaPages: ["land", "masterplan"],
   },
   {
     id: "creston-i",
@@ -193,12 +208,52 @@ const EDITOR_PAGES = [
     mediaPages: ["journal"],
   },
   {
+    id: "journal-art-1",
+    label: "Journal — The Quiet Dialogue",
+    labelTh: "บทความ — บทสนทนาอันเงียบสงบ",
+    route: "/journal/the-quiet-dialogue-american-contemporary-khao-yai",
+    contentKeys: ["journal"],
+    mediaPages: ["journal"],
+  },
+  {
+    id: "journal-art-2",
+    label: "Journal — Land First",
+    labelTh: "บทความ — เริ่มต้นจากที่ดิน",
+    route: "/journal/land-first-choosing-a-legacy-plot",
+    contentKeys: ["journal"],
+    mediaPages: ["journal"],
+  },
+  {
+    id: "journal-art-3",
+    label: "Journal — Days Set by the Valley's Light",
+    labelTh: "บทความ — วันเวลาตามแสงแห่งหุบเขา",
+    route: "/journal/days-set-by-the-valleys-light",
+    contentKeys: ["journal"],
+    mediaPages: ["journal"],
+  },
+  {
     id: "enquiry",
     label: "Enquiry / Contact",
     labelTh: "ติดต่อและนัดหมาย",
     route: "/enquiry",
     contentKeys: ["contact"],
     mediaPages: ["enquiry"],
+  },
+  {
+    id: "privacy",
+    label: "Privacy Notice (Protected)",
+    labelTh: "ประกาศความเป็นส่วนตัว",
+    route: "/privacy",
+    contentKeys: ["legal"],
+    mediaPages: [],
+  },
+  {
+    id: "terms",
+    label: "Terms of Use (Protected)",
+    labelTh: "ข้อกำหนดการใช้งาน",
+    route: "/terms",
+    contentKeys: ["legal"],
+    mediaPages: [],
   },
   {
     id: "global",
@@ -251,12 +306,12 @@ function buildPreviewUrl(route, lang, previewState, clickToEdit = true) {
   return `${localized}?editorPreview=${previewState}&editorBridge=1&clickToEdit=${clickToEdit ? "1" : "0"}`;
 }
 
-export default function SiteEditor() {
-  const [mode, setMode] = useState("media"); // "media" | "text" | "brand" | "ai" | "sheets" | "galleries" | "revisions"
+export default function SiteEditor({ initialLang = "en" }) {
+  const [mode, setMode] = useState("media"); // "media" | "text" | "brand" | "ai" | "sheets" | "galleries" | "layout" | "revisions"
   const [pageId, setPageId] = useState("home");
-  const [previewLang, setPreviewLang] = useState("en");
+  const [previewLang, setPreviewLang] = useState(initialLang === "th" ? "th" : "en");
   const [previewState, setPreviewState] = useState("draft"); // "draft" | "published"
-  const [viewport, setViewport] = useState("desktop"); // "desktop" | "tablet" | "mobile"
+  const [viewport, setViewport] = useState("desktop"); // "desktop" | "laptop" | "tablet" | "mobile" | "small-mobile"
   const [canvasZoom, setCanvasZoom] = useState(100); // 100 | 75
   const [showGridOverlay, setShowGridOverlay] = useState(false);
   const [showLeftDrawer, setShowLeftDrawer] = useState(true);
@@ -277,6 +332,7 @@ export default function SiteEditor() {
   const [cloudLoading, setCloudLoading] = useState(true);
   const [cloudEnabled, setCloudEnabled] = useState(false);
   const [privateDraftMedia, setPrivateDraftMedia] = useState(true);
+  const [heritageStudio, setHeritageStudio] = useState(false);
   const [productionHold, setProductionHold] = useState(true);
   const [cloudState, setCloudState] = useState(null);
   const [pinRequired, setPinRequired] = useState(true);
@@ -292,8 +348,10 @@ export default function SiteEditor() {
   const [authError, setAuthError] = useState("");
   const [publishNote, setPublishNote] = useState("");
   const [showPublishBox, setShowPublishBox] = useState(false);
-  const [busyAction, setBusyAction] = useState(""); // "" | "uploading" | "saving" | "publishing" | "rollback"
-  const [autoSaveState, setAutoSaveState] = useState("idle"); // "idle" | "saving" | "saved" | "error"
+  const [busyAction, setBusyAction] = useState(""); // "" | "uploading" | "saving" | "publishing" | "rollback" | "workflow"
+  const [autoSaveState, setAutoSaveState] = useState("idle"); // "idle" | "saving" | "saved" | "error" | "conflict"
+  const [lastSavedAt, setLastSavedAt] = useState(null);
+  const [conflictError, setConflictError] = useState("");
   const [notice, setNotice] = useState(null);
   const [iframeKey, setIframeKey] = useState(0);
 
@@ -301,7 +359,12 @@ export default function SiteEditor() {
   const [textOverrides, setTextOverrides] = useState(() => readTextOverrides());
   const [mediaOverrides, setMediaOverrides] = useState(() => readMediaOverrides());
   const [galleryOverrides, setGalleryOverrides] = useState(() => readGalleryOverrides());
+  const [layoutOverrides, setLayoutOverrides] = useState(() => readLayoutOverrides());
   const [blobUrls, setBlobUrls] = useState({});
+  const [undoStack, setUndoStack] = useState([]);
+  const [redoStack, setRedoStack] = useState([]);
+  const historySnapshotRef = useRef(null);
+  const applyingHistoryRef = useRef(false);
   const [canvasStage, setCanvasStage] = useState("site"); // "site" | "render3d"
   const [render3dConfig, setRender3dConfig] = useState(DEFAULT_RENDER3D_CONFIG);
   const [conceptEnabled, setConceptEnabled] = useState(false);
@@ -321,6 +384,7 @@ export default function SiteEditor() {
   const glbInputRef = useRef(null);
   const panoInputRef = useRef(null);
   const lastSyncedHashRef = useRef("");
+  const expectedUpdatedAtRef = useRef(null);
   const autoSaveTimerRef = useRef(null);
   const saveQueueRef = useRef(Promise.resolve());
   const queuedSave = useCallback((snapshot, pin) => {
@@ -349,7 +413,7 @@ export default function SiteEditor() {
 
   // Ensure robots noindex + clear page title
   useEffect(() => {
-    document.title = "Site Editor (Full Operation) — The Creston Hill";
+    document.title = "Owner Live Studio — The Creston Hill";
     let meta = document.querySelector('meta[name="robots"]');
     const prevContent = meta?.getAttribute("content") || null;
     if (!meta) {
@@ -367,25 +431,98 @@ export default function SiteEditor() {
     const nextText = readTextOverrides();
     const nextMedia = readMediaOverrides();
     const nextGalleries = readGalleryOverrides();
+    const nextLayout = readLayoutOverrides();
+    const nextSnap = {
+      text: nextText,
+      media: nextMedia,
+      galleries: nextGalleries,
+      layout: nextLayout,
+    };
+    const nextHash = JSON.stringify(nextSnap);
+    if (!applyingHistoryRef.current && historySnapshotRef.current && JSON.stringify(historySnapshotRef.current) !== nextHash) {
+      const prevSnap = historySnapshotRef.current;
+      setUndoStack((stack) => [...stack.slice(-24), prevSnap]);
+      setRedoStack([]);
+    }
+    historySnapshotRef.current = nextSnap;
     setTextOverrides(nextText);
     setMediaOverrides(nextMedia);
     setGalleryOverrides(nextGalleries);
+    setLayoutOverrides(nextLayout);
     resolveAllMediaBlobUrls(nextMedia).then(setBlobUrls);
   }, []);
+
+  const applyLocalSnapshot = useCallback((snap) => {
+    applyingHistoryRef.current = true;
+    try {
+      writeTextOverrides(snap.text || { en: {}, th: {} });
+      writeMediaOverrides(snap.media || {});
+      writeGalleryOverrides(snap.galleries || {});
+      writeLayoutOverrides(snap.layout || {});
+      historySnapshotRef.current = snap;
+    } finally {
+      applyingHistoryRef.current = false;
+    }
+  }, []);
+
+  const handleUndo = useCallback(() => {
+    setUndoStack((stack) => {
+      if (!stack.length) return stack;
+      const previous = stack[stack.length - 1];
+      const current = historySnapshotRef.current;
+      if (current) setRedoStack((r) => [...r.slice(-24), current]);
+      applyLocalSnapshot(previous);
+      showToast("Undid last draft change.");
+      return stack.slice(0, -1);
+    });
+  }, [applyLocalSnapshot, showToast]);
+
+  const handleRedo = useCallback(() => {
+    setRedoStack((stack) => {
+      if (!stack.length) return stack;
+      const next = stack[stack.length - 1];
+      const current = historySnapshotRef.current;
+      if (current) setUndoStack((u) => [...u.slice(-24), current]);
+      applyLocalSnapshot(next);
+      showToast("Redid draft change.");
+      return stack.slice(0, -1);
+    });
+  }, [applyLocalSnapshot, showToast]);
+
+  const isHeritageServer = (data) =>
+    Boolean(
+      data?.heritageStudio ||
+        data?.studioMediaPrefix?.includes("/heritage-editorial-candidate-d/") ||
+        data?.studioMediaPrefix?.includes("/heritage-editorial-20261224/"),
+    );
 
   const hydrateFromCloudSnapshot = useCallback((data) => {
     const source = data?.draft?.hasUnpublishedChanges ? data.draft : data?.published;
     if (!source) return;
-    const localText = readTextOverrides();
-    const localMedia = readMediaOverrides();
-    const localGalleries = readGalleryOverrides();
+    applyingHistoryRef.current = true;
+    try {
+      const localText = readTextOverrides();
+      const localMedia = readMediaOverrides();
+      const localGalleries = readGalleryOverrides();
 
-    writeTextOverrides({
-      en: { ...(source?.text?.en || {}), ...(localText.en || {}) },
-      th: { ...(source?.text?.th || {}), ...(localText.th || {}) },
-    });
-    writeMediaOverrides({ ...(source?.media || {}), ...(localMedia || {}) });
-    writeGalleryOverrides({ ...(source?.galleries || {}), ...(localGalleries || {}) });
+      writeTextOverrides({
+        en: { ...(source?.text?.en || {}), ...(localText.en || {}) },
+        th: { ...(source?.text?.th || {}), ...(localText.th || {}) },
+      });
+      writeMediaOverrides({ ...(source?.media || {}), ...(localMedia || {}) });
+      writeGalleryOverrides({ ...(source?.galleries || {}), ...(localGalleries || {}) });
+      if (isHeritageServer(data)) {
+        writeLayoutOverrides(source.layout || {});
+      }
+      historySnapshotRef.current = {
+        text: readTextOverrides(),
+        media: readMediaOverrides(),
+        galleries: readGalleryOverrides(),
+        layout: readLayoutOverrides(),
+      };
+    } finally {
+      applyingHistoryRef.current = false;
+    }
   }, []);
 
   const unlockAdminSession = useCallback(
@@ -397,13 +534,19 @@ export default function SiteEditor() {
       }
       setAuthBusy(true);
       setAuthError("");
+      setConflictError("");
       try {
         const adminData = await fetchAdminEditorState(trimmed);
+        const isHeritage = isHeritageServer(adminData);
         setCloudEnabled(Boolean(adminData.cloudEnabled));
         setPrivateDraftMedia(Boolean(adminData.privateDraftMedia) || import.meta.env.VITE_OWNER_LIVE_STUDIO === "1");
         setProductionHold(adminData.productionHold !== false);
+        setHeritageStudio(isHeritage);
         setCloudState(adminData);
+        setEditorPin(trimmed);
         setAdminAuthed(true);
+        expectedUpdatedAtRef.current = adminData?.draft?.updatedAt || null;
+        if (adminData?.draft?.updatedAt) setLastSavedAt(adminData.draft.updatedAt);
         try {
           window.sessionStorage.setItem("ch_editor_pin", trimmed);
         } catch {
@@ -414,6 +557,7 @@ export default function SiteEditor() {
           text: readTextOverrides(),
           media: readMediaOverrides(),
           galleries: readGalleryOverrides(),
+          ...(isHeritage ? { layout: readLayoutOverrides() } : {}),
         });
         setAutoSaveState("saved");
         if (!silent) showToast("Administrator session unlocked. Private Cloud Draft is ready.");
@@ -437,10 +581,17 @@ export default function SiteEditor() {
   );
 
   const lockAdminSession = useCallback(() => {
-    if (privateDraftMedia && editorPin) void fetch("/api/editor?action=lock-session", { method: "POST", headers: { "x-editor-pin-encoded": encodeURIComponent(editorPin), "Content-Type": "application/json" }, body: "{}" }).catch(() => {});
+    if (privateDraftMedia && editorPin) {
+      void fetch("/api/editor?action=lock-session", {
+        method: "POST",
+        headers: { "x-editor-pin-encoded": encodeURIComponent(editorPin), "Content-Type": "application/json" },
+        body: "{}",
+      }).catch(() => {});
+    }
     setAdminAuthed(false);
     setEditorPin("");
     setAuthError("");
+    setConflictError("");
     try {
       window.sessionStorage.removeItem("ch_editor_pin");
     } catch {
@@ -480,11 +631,12 @@ export default function SiteEditor() {
 
   // Real-Time Cloud Auto-Save: debounce edits 1.4s and push draft silently when unlocked
   useEffect(() => {
-    if (!cloudEnabled || !adminAuthed || !editorPin || busyAction === "uploading") return undefined;
+    if (!cloudEnabled || !adminAuthed || !editorPin || busyAction === "uploading" || busyAction === "rollback") return undefined;
     const snap = {
       text: textOverrides,
       media: mediaOverrides,
       galleries: galleryOverrides,
+      ...(heritageStudio ? { layout: layoutOverrides } : {}),
     };
     const hash = JSON.stringify(snap);
     if (hash === lastSyncedHashRef.current) return undefined;
@@ -495,12 +647,26 @@ export default function SiteEditor() {
     setAutoSaveState("saving");
     autoSaveTimerRef.current = window.setTimeout(async () => {
       try {
-        const updated = await queuedSave(snap, editorPin);
+        const updated = await queuedSave(
+          {
+            ...snap,
+            ...(expectedUpdatedAtRef.current ? { expectedUpdatedAt: expectedUpdatedAtRef.current } : {}),
+          },
+          editorPin,
+        );
         lastSyncedHashRef.current = hash;
+        expectedUpdatedAtRef.current = updated?.draft?.updatedAt || null;
+        if (updated?.draft?.updatedAt) setLastSavedAt(updated.draft.updatedAt);
+        setConflictError("");
         setCloudState(updated);
         setAutoSaveState("saved");
-      } catch {
-        setAutoSaveState("error");
+      } catch (err) {
+        if (err?.status === 409) {
+          setAutoSaveState("conflict");
+          setConflictError(err?.message || "Draft conflict detected. Reload latest draft before saving.");
+        } else {
+          setAutoSaveState("error");
+        }
       }
     }, 1400);
 
@@ -509,7 +675,18 @@ export default function SiteEditor() {
         window.clearTimeout(autoSaveTimerRef.current);
       }
     };
-  }, [cloudEnabled, adminAuthed, editorPin, textOverrides, mediaOverrides, galleryOverrides, busyAction, queuedSave]);
+  }, [
+    cloudEnabled,
+    adminAuthed,
+    editorPin,
+    textOverrides,
+    mediaOverrides,
+    galleryOverrides,
+    layoutOverrides,
+    heritageStudio,
+    busyAction,
+    queuedSave,
+  ]);
 
   const activePage = useMemo(
     () => EDITOR_PAGES.find((p) => p.id === pageId) || EDITOR_PAGES[0],
@@ -702,15 +879,17 @@ export default function SiteEditor() {
     Object.keys(textOverrides.en || {}).length + Object.keys(textOverrides.th || {}).length;
   const totalMediaEdits = Object.keys(mediaOverrides || {}).length;
   const totalGalleryEdits = Object.keys(galleryOverrides || {}).length;
-  const totalEdits = totalTextEdits + totalMediaEdits + totalGalleryEdits;
+  const totalLayoutEdits = Object.keys(layoutOverrides || {}).length;
+  const totalEdits = totalTextEdits + totalMediaEdits + totalGalleryEdits + (heritageStudio ? totalLayoutEdits : 0);
 
   const currentSnapshot = useCallback(
     () => ({
       text: readTextOverrides(),
       media: readMediaOverrides(),
       galleries: readGalleryOverrides(),
+      ...(heritageStudio ? { layout: readLayoutOverrides() } : {}),
     }),
-    [],
+    [heritageStudio],
   );
 
   // Check if any media slot still uses a local-only IndexedDB blobKey
@@ -729,13 +908,71 @@ export default function SiteEditor() {
     setBusyAction("saving");
     try {
       const snap = currentSnapshot();
-      const updated = await queuedSave(snap, editorPin);
+      const updated = await queuedSave(
+        {
+          ...snap,
+          ...(expectedUpdatedAtRef.current ? { expectedUpdatedAt: expectedUpdatedAtRef.current } : {}),
+        },
+        editorPin,
+      );
       lastSyncedHashRef.current = JSON.stringify(snap);
+      expectedUpdatedAtRef.current = updated?.draft?.updatedAt || null;
+      if (updated?.draft?.updatedAt) setLastSavedAt(updated.draft.updatedAt);
+      setConflictError("");
       setAutoSaveState("saved");
       setCloudState(updated);
-      showToast("Draft saved to Vercel Cloud. Preview safely before publishing.");
+      showToast("Draft saved to isolated preview cloud storage.");
     } catch (err) {
+      if (err?.status === 409) {
+        setAutoSaveState("conflict");
+        setConflictError(err?.message || "Draft conflict detected.");
+      }
       showToast(err?.message || "Failed to save draft.", "err");
+    } finally {
+      setBusyAction("");
+    }
+  };
+
+  const handleDraftRestore = async (revisionId, label) => {
+    if (!heritageStudio || !adminAuthed || !window.confirm(`Restore "${label}" to the private working draft?`)) return;
+    setBusyAction("rollback");
+    window.clearTimeout(autoSaveTimerRef.current);
+    try {
+      await saveQueueRef.current;
+      const updated = await restoreCloudDraftRevision(revisionId, editorPin);
+      setCloudState(updated);
+      const snap = updated.draft;
+      expectedUpdatedAtRef.current = snap?.updatedAt || null;
+      if (snap?.updatedAt) setLastSavedAt(snap.updatedAt);
+      applyLocalSnapshot({
+        text: snap?.text || { en: {}, th: {} },
+        media: snap?.media || {},
+        galleries: snap?.galleries || {},
+        layout: snap?.layout || {},
+      });
+      lastSyncedHashRef.current = JSON.stringify(currentSnapshot());
+      setConflictError("");
+      setAutoSaveState("saved");
+      setPreviewState("draft");
+      setIframeKey((k) => k + 1);
+      showToast("Private draft restored. Production published content is unchanged.");
+    } catch (err) {
+      showToast(err?.message || "Draft restore failed.", "err");
+    } finally {
+      setBusyAction("");
+    }
+  };
+
+  const handleWorkflowAdvance = async (stage, label) => {
+    if (!heritageStudio || !adminAuthed) return;
+    setBusyAction("workflow");
+    try {
+      await saveQueueRef.current;
+      const updated = await updatePreviewWorkflow(stage, label, editorPin);
+      setCloudState(updated);
+      showToast(`Isolated preview workflow updated: ${label}. Production remains unchanged.`);
+    } catch (err) {
+      showToast(err?.message || "Failed to update preview workflow.", "err");
     } finally {
       setBusyAction("");
     }
@@ -1115,7 +1352,8 @@ export default function SiteEditor() {
     clearAllTextOverrides();
     await clearAllMediaOverrides();
     clearAllGalleryOverrides();
-    showToast("Cleared local draft edits. Click Publish Live if you also want to reset the live cloud site.");
+    if (heritageStudio) writeLayoutOverrides({});
+    showToast("Cleared local draft edits. Production remains unchanged.");
   };
 
   const handleSelectLayer = (slotId) => {
@@ -1494,16 +1732,22 @@ export default function SiteEditor() {
                     className={`hidden items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-medium sm:inline-flex ${
                       autoSaveState === "saving"
                         ? "bg-[#5D4B43] text-[#F7F2EA]"
-                        : autoSaveState === "error"
+                        : autoSaveState === "conflict" || autoSaveState === "error"
                           ? "bg-[#7A2E22] text-[#F7F2EA]"
                           : "bg-[#243B2E] text-[#CFEBD9]"
                     }`}
+                    title={lastSavedAt ? `Last saved: ${formatDate(lastSavedAt)}` : "Auto-save active"}
+                    data-testid="editor-autosave-status"
                   >
                     {autoSaveState === "saving"
                       ? "Syncing..."
-                      : autoSaveState === "error"
-                        ? "Sync Error"
-                        : "Auto-Save Live"}
+                      : autoSaveState === "conflict"
+                        ? "Conflict Detected"
+                        : autoSaveState === "error"
+                          ? "Sync Error"
+                          : lastSavedAt
+                            ? `Auto-Save Live · ${new Date(lastSavedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`
+                            : "Auto-Save Live"}
                   </span>
                 )}
               </div>
@@ -1539,12 +1783,14 @@ export default function SiteEditor() {
             ))}
           </div>
 
-          {/* Wix Studio Responsive Breakpoints, Zoom & 12-Col Architectural Grid */}
+          {/* Responsive Breakpoints (1440 / 1280 / 768 / 390 / 320), Undo/Redo, Zoom & 12-Col Grid */}
           <div className="hidden items-center gap-1 border-l border-white/15 pl-2 md:flex">
             {[
-              { id: "desktop", icon: Monitor, title: "Desktop viewport (100%)" },
-              { id: "tablet", icon: Tablet, title: "Tablet viewport (768px)" },
-              { id: "mobile", icon: Smartphone, title: "Mobile viewport (390px)" },
+              { id: "desktop", icon: Monitor, label: "1440", title: "Desktop viewport (1440px)" },
+              { id: "laptop", icon: Laptop, label: "1280", title: "Laptop viewport (1280px)" },
+              { id: "tablet", icon: Tablet, label: "768", title: "Tablet viewport (768px)" },
+              { id: "mobile", icon: Smartphone, label: "390", title: "Mobile viewport (390px)" },
+              { id: "small-mobile", icon: Smartphone, label: "320", title: "Small mobile viewport (320px)" },
             ].map((vp) => {
               const Icon = vp.icon;
               return (
@@ -1552,17 +1798,42 @@ export default function SiteEditor() {
                   key={vp.id}
                   type="button"
                   onClick={() => setViewport(vp.id)}
-                  className={`inline-flex h-7 items-center border px-2 text-[11px] ${
+                  className={`inline-flex h-7 items-center gap-1 border px-1.5 text-[10px] ${
                     viewport === vp.id
-                      ? "border-[#C4AD8A] bg-[#C4AD8A] text-[#161518]"
+                      ? "border-[#C4AD8A] bg-[#C4AD8A] font-semibold text-[#161518]"
                       : "border-white/15 bg-[#242126] text-[#E5DDD2] hover:border-white/40"
                   }`}
                   title={vp.title}
+                  data-testid={`editor-viewport-${vp.id}`}
                 >
-                  <Icon className="h-3.5 w-3.5" />
+                  <Icon className="h-3 w-3" />
+                  <span className="hidden xl:inline font-mono text-[9.5px]">{vp.label}</span>
                 </button>
               );
             })}
+
+            <div className="flex h-7 items-center border border-white/15 bg-[#242126]">
+              <button
+                type="button"
+                disabled={undoStack.length === 0 || studioLocked}
+                onClick={handleUndo}
+                className="inline-flex h-full items-center px-1.5 text-[#E5DDD2] hover:bg-white/10 disabled:opacity-35"
+                title="Undo last draft edit"
+                data-testid="editor-undo-button"
+              >
+                <Undo2 className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                disabled={redoStack.length === 0 || studioLocked}
+                onClick={handleRedo}
+                className="inline-flex h-full items-center border-l border-white/10 px-1.5 text-[#E5DDD2] hover:bg-white/10 disabled:opacity-35"
+                title="Redo draft edit"
+                data-testid="editor-redo-button"
+              >
+                <Redo2 className="h-3.5 w-3.5" />
+              </button>
+            </div>
 
             <div className="flex h-7 items-center border border-white/15 bg-[#242126]">
               {[75, 100].map((z) => (
@@ -1846,6 +2117,24 @@ export default function SiteEditor() {
         </div>
       )}
 
+      {/* Draft Conflict Recovery Banner */}
+      {conflictError && (
+        <div
+          role="alert"
+          className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#8C2F1B] bg-[#FCECE8] px-4 py-2 text-[12px] text-[#7A2E22]"
+          data-testid="editor-conflict-banner"
+        >
+          <span>{conflictError}</span>
+          <button
+            type="button"
+            onClick={() => unlockAdminSession(editorPin, false)}
+            className="border border-[#7A2E22] bg-white px-2.5 py-1 text-[11px] font-medium text-[#7A2E22] hover:bg-[#7A2E22] hover:text-white"
+          >
+            Reload Latest Cloud Draft
+          </button>
+        </div>
+      )}
+
       {/* Main 4-in-1 Studio Workspace: Far-Left Dock + Left Drawer + Center Canvas + Right Adobe Inspector */}
       {studioLocked ? <div className="flex flex-1 items-center justify-center px-6 text-center text-[#4A3B34]"><p role="status">Unlock the Owner Editor with your Administrator PIN to view and edit the private draft.</p></div> : <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
         <div className="flex min-h-0 flex-1 overflow-hidden lg:contents">
@@ -1857,6 +2146,7 @@ export default function SiteEditor() {
             {[
               { id: "media", label: "Media", icon: ImageIcon, count: totalMediaEdits },
               { id: "text", label: "Copy", icon: Type, count: totalTextEdits },
+              ...(heritageStudio ? [{ id: "layout", label: "Layout", icon: Grid3X3, count: totalLayoutEdits }] : []),
               { id: "render3d", label: "Visuals", icon: Box, count: 0 },
               { id: "portal", label: "Portal", icon: Globe, count: 0 },
               { id: "brand", label: "Brand", icon: Palette, count: 0 },
@@ -1874,7 +2164,7 @@ export default function SiteEditor() {
                   onClick={() => {
                     if (item.id === "render3d") {
                       setCanvasStage("render3d");
-                    } else if (["media", "text", "portal", "sheets", "galleries", "revisions"].includes(item.id)) {
+                    } else if (["media", "text", "layout", "portal", "sheets", "galleries", "revisions"].includes(item.id)) {
                       setCanvasStage("site");
                     }
                     if (mode === item.id && showLeftDrawer) {
@@ -2643,14 +2933,74 @@ export default function SiteEditor() {
               </div>
             )}
 
-            {/* ── TAB 4: REVISIONS & CLOUD MEDIA LIBRARY ── */}
+            {/* ── TAB 4: HERITAGE EDITORIAL LAYOUT BUILDER ── */}
+            {mode === "layout" && heritageStudio && (
+              <HeritageLayoutPanel
+                page={activePage.id}
+                layout={layoutOverrides}
+                disabled={!adminAuthed || Boolean(busyAction)}
+                onDraft={() => {
+                  setPreviewState("draft");
+                  setCanvasStage("site");
+                }}
+              />
+            )}
+
+            {/* ── TAB 5: REVISIONS, WORKFLOW & CLOUD MEDIA LIBRARY ── */}
             {mode === "revisions" && (
               <div className="space-y-6">
-                {/* Published Revisions */}
+                {/* Isolated Preview Publication Workflow (Draft -> Review -> Approved Preview -> Preview Published) */}
+                {heritageStudio && (
+                  <div
+                    className="space-y-3 border border-[#C4AD8A] bg-[#EFE7DC]/70 p-3"
+                    data-testid="preview-workflow-panel"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-editorial-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4A3B34]">
+                        Isolated Preview Workflow
+                      </h3>
+                      <span className="border border-[#4A3B34] bg-[#4A3B34] px-1.5 py-0.5 font-mono text-[9.5px] uppercase text-[#F7F2EA]">
+                        {cloudState?.previewWorkflow?.stage || "draft"}
+                      </span>
+                    </div>
+                    <p className="text-[11px] leading-relaxed text-[#625D58]">
+                      Candidate D publication actions stay strictly inside this isolated preview environment. Production
+                      (`the-creston-hill.vercel.app`) is never altered.
+                    </p>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {[
+                        { stage: "draft", label: "1. Draft" },
+                        { stage: "review", label: "2. Review" },
+                        { stage: "approved-preview", label: "3. Approved Preview" },
+                        { stage: "preview-published", label: "4. Publish Preview" },
+                      ].map((step) => {
+                        const active = (cloudState?.previewWorkflow?.stage || "draft") === step.stage;
+                        return (
+                          <button
+                            key={step.stage}
+                            type="button"
+                            disabled={!adminAuthed || Boolean(busyAction)}
+                            onClick={() => handleWorkflowAdvance(step.stage, step.label)}
+                            className={`border px-2 py-1.5 text-left text-[10.5px] font-medium transition-colors disabled:opacity-40 ${
+                              active
+                                ? "border-[#4A3B34] bg-[#4A3B34] text-[#F7F2EA]"
+                                : "border-[#D8D0C5] bg-white text-[#4A3B34] hover:border-[#4A3B34]"
+                            }`}
+                            data-testid={`workflow-stage-${step.stage}`}
+                          >
+                            {step.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Version History & Before/After Comparison */}
                 <div>
                   <div className="mb-2.5 flex items-center justify-between">
                     <h3 className="font-editorial-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4A3B34]">
-                      Published Revisions ({cloudRevisions.length})
+                      {heritageStudio ? "Private Draft Version History" : "Published Revisions"} ({cloudRevisions.length})
                     </h3>
                     <button
                       type="button"
@@ -2659,49 +3009,90 @@ export default function SiteEditor() {
                       className="inline-flex items-center gap-1 border border-[#D8D0C5] bg-white px-2.5 py-1 text-[10.5px] text-[#4A3B34] hover:border-[#4A3B34] disabled:opacity-40"
                     >
                       <RotateCcw className="h-3 w-3" />
-                      {productionHold ? "Restore Locked (HOLD)" : "Restore Original Baseline"}
+                      {productionHold ? "Production Locked (HOLD)" : "Restore Original Baseline"}
                     </button>
                   </div>
 
                   {cloudRevisions.length === 0 ? (
                     <div className="border border-dashed border-[#D8D0C5] bg-white p-5 text-center text-[12px] text-[#625D58]">
-                      No published revisions yet. Make edits and click <strong>Publish Live</strong> to create your first cloud revision.
+                      {heritageStudio
+                        ? "Make a draft edit to automatically record timestamped revisions with before-and-after comparison."
+                        : "No published revisions yet. Make edits and click Publish Live to create your first cloud revision."}
                     </div>
                   ) : (
                     <div className="space-y-2">
-                      {cloudRevisions.map((rev, i) => (
-                        <div
-                          key={rev.revisionId}
-                          className="flex items-center justify-between gap-3 border border-[#D8D0C5] bg-white p-3"
-                        >
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-2">
-                              <p className="truncate font-editorial-sans text-[12.5px] font-medium text-[#4A3B34]">
-                                {rev.note}
-                              </p>
-                              {i === 0 && (
-                                <span className="bg-[#2C5E3B] px-1.5 py-0.5 text-[9px] uppercase tracking-[0.12em] text-white">
-                                  Live
-                                </span>
+                      {cloudRevisions.map((rev, i) => {
+                        const revTextCount =
+                          Object.keys(rev.snapshot?.text?.en || {}).length +
+                          Object.keys(rev.snapshot?.text?.th || {}).length;
+                        const revMediaCount = Object.keys(rev.snapshot?.media || {}).length;
+                        const revLayoutCount = Object.keys(rev.snapshot?.layout || {}).length;
+                        return (
+                          <div
+                            key={rev.revisionId}
+                            className="space-y-2 border border-[#D8D0C5] bg-white p-3"
+                            data-testid={`revision-item-${i}`}
+                          >
+                            <div className="flex items-center justify-between gap-3">
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-2">
+                                  <p className="truncate font-editorial-sans text-[12.5px] font-medium text-[#4A3B34]">
+                                    {rev.note}
+                                  </p>
+                                  {i === 0 && !heritageStudio && (
+                                    <span className="bg-[#2C5E3B] px-1.5 py-0.5 text-[9px] uppercase tracking-[0.12em] text-white">
+                                      Live
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="mt-0.5 font-mono text-[10px] text-[#625D58]">
+                                  {formatDate(rev.createdAt)} · {rev.author || "Owner"} · {rev.revisionId}
+                                </p>
+                              </div>
+                              {heritageStudio && (
+                                <button
+                                  type="button"
+                                  disabled={Boolean(busyAction) || !adminAuthed}
+                                  onClick={() => handleDraftRestore(rev.revisionId, rev.note)}
+                                  className="shrink-0 border border-[#4A3B34] px-2.5 py-1.5 text-[11px] font-medium text-[#4A3B34] hover:bg-[#4A3B34] hover:text-[#F7F2EA] disabled:opacity-40"
+                                >
+                                  Restore draft
+                                </button>
+                              )}
+                              {i > 0 && !productionHold && (
+                                <button
+                                  type="button"
+                                  disabled={Boolean(busyAction) || !adminAuthed}
+                                  onClick={() => handleRollback(rev.revisionId, rev.note)}
+                                  className="inline-flex shrink-0 items-center gap-1 border border-[#4A3B34] px-2.5 py-1 text-[10.5px] uppercase tracking-[0.12em] text-[#4A3B34] hover:bg-[#4A3B34] hover:text-[#F7F2EA] disabled:opacity-40"
+                                >
+                                  <RotateCcw className="h-3 w-3" />
+                                  Rollback
+                                </button>
                               )}
                             </div>
-                            <p className="mt-0.5 font-mono text-[10.5px] text-[#625D58]">
-                              {formatDate(rev.createdAt)} · {rev.revisionId}
-                            </p>
+                            <details className="border-t border-[#D8D0C5]/60 pt-1.5 text-[11px] text-[#625D58]">
+                              <summary className="cursor-pointer font-medium text-[#4A3B34]">
+                                Compare snapshot vs current draft
+                              </summary>
+                              <div className="mt-1.5 grid grid-cols-2 gap-2 bg-[#F7F2EA] p-2 font-mono text-[10px]">
+                                <div>
+                                  <p className="font-semibold text-[#4A3B34]">Revision Snapshot</p>
+                                  <p>Text edits: {revTextCount}</p>
+                                  <p>Media slots: {revMediaCount}</p>
+                                  <p>Layouts: {revLayoutCount}</p>
+                                </div>
+                                <div>
+                                  <p className="font-semibold text-[#4A3B34]">Current Working Draft</p>
+                                  <p>Text edits: {totalTextEdits}</p>
+                                  <p>Media slots: {totalMediaEdits}</p>
+                                  <p>Layouts: {totalLayoutEdits}</p>
+                                </div>
+                              </div>
+                            </details>
                           </div>
-                          {i > 0 && !productionHold && (
-                            <button
-                              type="button"
-                              disabled={Boolean(busyAction) || !adminAuthed}
-                              onClick={() => handleRollback(rev.revisionId, rev.note)}
-                              className="inline-flex shrink-0 items-center gap-1 border border-[#4A3B34] px-2.5 py-1 text-[10.5px] uppercase tracking-[0.12em] text-[#4A3B34] hover:bg-[#4A3B34] hover:text-[#F7F2EA] disabled:opacity-40"
-                            >
-                              <RotateCcw className="h-3 w-3" />
-                              Rollback
-                            </button>
-                          )}
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -3086,11 +3477,15 @@ export default function SiteEditor() {
                     : undefined
                 }
                 className={`relative h-full overflow-hidden border border-[#2D2A30] bg-white shadow-2xl transition-all duration-300 ${
-                  viewport === "mobile"
-                    ? "w-[390px] max-w-full"
-                    : viewport === "tablet"
-                      ? "w-[768px] max-w-full"
-                      : "w-full"
+                  viewport === "small-mobile"
+                    ? "w-[320px] max-w-full"
+                    : viewport === "mobile"
+                      ? "w-[390px] max-w-full"
+                      : viewport === "tablet"
+                        ? "w-[768px] max-w-full"
+                        : viewport === "laptop"
+                          ? "w-[1280px] max-w-full"
+                          : "w-[1440px] max-w-full"
                 }`}
               >
                 <iframe

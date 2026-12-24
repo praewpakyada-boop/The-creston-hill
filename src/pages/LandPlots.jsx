@@ -171,8 +171,8 @@ function TopographicContours() {
   );
 }
 
-// LAND Collection: topographic editorial spread + aerial overview, 57 plots across Zones A–G, and parcel consultation.
-export default function LandPlots() {
+// LAND Collection & Masterplan Spatial Atlas: supports distinct direct routes (/masterplan and /collections/land).
+export default function LandPlots({ variant = "masterplan" }) {
   const { lang, t, to } = useLanguage();
   const { resolveSlot, resolveGallery, visualEditMode } = useMedia();
   const l = t.land;
@@ -180,53 +180,72 @@ export default function LandPlots() {
   const ed = l.editorial;
   const infrastructure = l.infrastructure;
   const isThai = lang === "th";
+  const isLandCatalogue = variant === "land";
   const [lightboxImage, setLightboxImage] = useState(null);
   const stripGallery = resolveGallery("land.strip.gallery", lang);
   const aerialOverview = resolveSlot("land.aerial.overview", lang, { src: IMG.estateAerial, alt: l.alt });
 
-  usePageMeta(l.metaTitle, l.metaDesc, { image: MASTERPLAN_HERO_POSTER });
+  usePageMeta(
+    isLandCatalogue ? l.metaTitle : m.metaTitle || l.metaTitle,
+    isLandCatalogue ? l.metaDesc : m.metaDesc || l.metaDesc,
+    { image: MASTERPLAN_HERO_POSTER },
+  );
 
   const railChapters = isThai
     ? [
-        { id: "masterplan-top", label: "ผังแม่บท" },
-        { id: "land-collection", label: "แปลงที่ดิน" },
+        { id: "masterplan-top", label: isLandCatalogue ? "คอลเลกชันที่ดิน" : "ผังแม่บท" },
         { id: "parcel-plan", label: "ผังแปลงที่ดิน" },
+        { id: "land-collection", label: "แปลงที่ดิน" },
         { id: "land-facts", label: "ข้อมูลโครงการ" },
         { id: "underground-infrastructure", label: "ระบบใต้ดิน" },
       ]
     : [
-        { id: "masterplan-top", label: "Masterplan" },
-        { id: "land-collection", label: "Land Collection" },
-        { id: "parcel-plan", label: "Parcel Plan" },
+        { id: "masterplan-top", label: isLandCatalogue ? "Land Collection" : "Masterplan" },
+        { id: "parcel-plan", label: "Spatial Atlas" },
+        { id: "land-collection", label: "Land Catalogue" },
         { id: "land-facts", label: "Estate Overview" },
         { id: "underground-infrastructure", label: "Underground Infrastructure" },
       ];
 
   return (
-    <div id="masterplan-top" data-testid="land-page" className="bg-[#F7F2EA]">
+    <div
+      id="masterplan-top"
+      data-testid={isLandCatalogue ? "land-collection-page" : "land-page"}
+      data-route-variant={variant}
+      className="bg-[#F7F2EA]"
+    >
       <ChapterRail side="right" chapters={railChapters} />
-      {/* Full-Screen Masterplan Valley Video Hero */}
+      {/* Full-Screen Masterplan / Land Valley Video Hero */}
       <FullBleedPhotoHero
-        slotId="masterplan.hero"
-        video={MASTERPLAN_HERO_VIDEO}
-        poster={MASTERPLAN_HERO_POSTER}
-        image={MASTERPLAN_HERO_POSTER}
-        alt={m.aerial.alt}
+        slotId={isLandCatalogue ? "land.aerial.film" : "masterplan.hero"}
+        video={isLandCatalogue ? "/media/land-valley-reel.mp4?v=2" : MASTERPLAN_HERO_VIDEO}
+        poster={isLandCatalogue ? "/media/land-valley-reel-poster.jpg" : MASTERPLAN_HERO_POSTER}
+        image={isLandCatalogue ? "/media/land-valley-reel-poster.jpg" : MASTERPLAN_HERO_POSTER}
+        alt={isLandCatalogue ? l.alt : m.aerial.alt}
         objectPosition="50% 50%"
-        eyebrow={m.hero.eyebrow}
-        lines={m.hero.lines}
+        eyebrow={isLandCatalogue ? l.hero.eyebrow : m.hero.eyebrow}
+        lines={isLandCatalogue ? l.hero.lines : m.hero.lines}
         bottomScrollCue={{
-          label: isThai ? "แปลงที่ดิน" : "LAND COLLECTION",
-          href: "#land-collection",
+          label: isLandCatalogue
+            ? isThai
+              ? "สำรวจแปลงที่ดิน"
+              : "LAND CATALOGUE"
+            : isThai
+              ? "ผังแปลงที่ดิน"
+              : "SPATIAL ATLAS",
+          href: isLandCatalogue ? "#land-collection" : "#parcel-plan",
           testid: "masterplan-hero-explore",
         }}
         headerTone="light"
-        testid="masterplan-hero"
+        testid={isLandCatalogue ? "land-collection-hero" : "masterplan-hero"}
       />
 
       <DescriptorStrip />
 
-      {/* Topographic Editorial Spread (shifted below Video Hero) */}
+      {/* Spatial Atlas First on /masterplan */}
+      {!isLandCatalogue && PUBLICATION_GATES.cadastralGeometryApproved && <ParcelPlan />}
+
+      {/* Topographic Editorial Spread */}
       <section
         id="land-collection"
         className="relative scroll-mt-12 overflow-hidden border-b border-[#D8D0C5] py-16 md:py-24"
@@ -369,7 +388,7 @@ export default function LandPlots() {
         </div>
       </section>
 
-      {PUBLICATION_GATES.cadastralGeometryApproved && <ParcelPlan />}
+      {isLandCatalogue && PUBLICATION_GATES.cadastralGeometryApproved && <ParcelPlan />}
 
       {/* Aerial Spatial Overview */}
       {(!aerialOverview.empty || visualEditMode) && (

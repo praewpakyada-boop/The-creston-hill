@@ -1,3 +1,4 @@
+import EditorialSequence from "@/components/editorial/EditorialSequence";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
@@ -111,6 +112,7 @@ export default function Home({ preview = false }) {
       {/* Horizontal Descriptor Strip */}
       <DescriptorStrip />
 
+      <EditorialSequence page="home">
       {/* Section 2 — Editorial Quote Statement directly below Hero with Blended Mountain Crest Backdrop */}
       <section
         id="statement"
@@ -673,6 +675,7 @@ export default function Home({ preview = false }) {
           <CrestonChapterAccordion />
         </div>
       </section>
+      </EditorialSequence>
     </div>
   );
 }
