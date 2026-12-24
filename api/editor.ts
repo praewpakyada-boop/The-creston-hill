@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { isHeritageLayout, normalizeHeritageLayout, type HeritageLayout } from "../src/lib/heritageLayout.js";
 import { handleEditorialRewrite } from "./_lib/editorialRewrite.js";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -20,6 +21,7 @@ function isPreviewDeployment(): boolean {
   return process.env.VERCEL_ENV === "preview";
 }
 const LIVE_STUDIO_BRANCHES = new Map([
+  ["preview/heritage-editorial-20261224", "heritage-editorial-20261224"],
   ["preview/owner-live-studio-20261224", "owner-live-studio-20261224"],
   ["integration/latest-unified-20261224", "latest-unified-20261224"],
 ]);
@@ -27,6 +29,7 @@ const STUDIO_COOKIE = "ch_owner_studio";
 function liveStudio(): boolean {
   return isPreviewDeployment() && LIVE_STUDIO_BRANCHES.has(process.env.VERCEL_GIT_COMMIT_REF || "");
 }
+function heritageStudio(): boolean { return liveStudio() && process.env.VERCEL_GIT_COMMIT_REF === "preview/heritage-editorial-20261224"; }
 function studioRoot(): string {
   const namespace = LIVE_STUDIO_BRANCHES.get(process.env.VERCEL_GIT_COMMIT_REF || "");
   return `site-editor/preview/${namespace || "owner-live-studio-20261224"}`;
@@ -60,7 +63,7 @@ function seedStudio(state: SiteEditorCloudState): SiteEditorCloudState {
     focal: { x: 50, y: 50 }, zoom: 1,
     alt: { en: "Architectural details and a framed mountain view in Khao Yai", th: "รายละเอียดงานสถาปัตยกรรมและทิวเขาที่มองผ่านกรอบหน้าต่างในเขาใหญ่" }
   }};
-  return { ...state, draft: { ...draft, updatedAt: null, hasUnpublishedChanges: true }, library: [], revisions: [] };
+  return { ...state, draft: { ...draft, ...(heritageStudio() ? { layout: {} } : {}), updatedAt: null, hasUnpublishedChanges: true }, library: [], revisions: [] };
 }
 
 interface TextOverrides {
@@ -72,6 +75,7 @@ interface EditorSnapshot {
   text: TextOverrides;
   media: Record<string, any>;
   galleries: Record<string, any>;
+  layout?: HeritageLayout;
 }
 
 interface LibraryAsset {
@@ -146,6 +150,7 @@ function sanitizeSnapshot(raw: any): EditorSnapshot {
     },
     media,
     galleries,
+    ...(raw?.layout === undefined ? {} : { layout: normalizeHeritageLayout(raw.layout) }),
   };
 }
 
@@ -401,11 +406,30 @@ export default async function handler(req: any, res: any) {
     }
   }
 
+  // Isolated private draft restore, never writes published state or bypasses HOLD.
+  if (action === "restore-draft") {
+    if (!heritageStudio()) return res.status(403).json({ error: "Draft restore is available only in the Heritage preview." });
+    try {
+      const state = await readCloudState();
+      const found = state.revisions.find(r => r.revisionId === body?.revisionId);
+      if (!found) return res.status(404).json({ error: "Draft revision not found." });
+      const previous = sanitizeSnapshot(state.draft);
+      const snap = sanitizeSnapshot(found.snapshot);
+      const now = new Date().toISOString();
+      state.revisions = [{ revisionId: `draft_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`, createdAt: now, note: "Before draft restore", snapshot: previous }, ...state.revisions].slice(0, MAX_REVISIONS);
+      state.draft = { ...snap, updatedAt: now, hasUnpublishedChanges: true };
+      await writeCloudState(state);
+      return res.status(200).json({ ok: true, cloudEnabled: true, ...state });
+    } catch { return res.status(500).json({ error: "Failed to restore private draft." }); }
+  }
+
   // ── SAVE DRAFT ─────────────────────────────────────────────────────────────
   if (action === "save-draft") {
     try {
       const state = await readCloudState();
+      if (heritageStudio() && body?.layout !== undefined && !isHeritageLayout(body.layout)) return res.status(422).json({ error: "Invalid editorial section order." });
       const snap = sanitizeSnapshot(body);
+      if (heritageStudio()) snap.layout = normalizeHeritageLayout(body?.layout ?? state.draft.layout ?? {});
       if (liveStudio()) {
         const previous = state.draft.hasUnpublishedChanges ? state.draft : state.published;
         for (const lang of ["en", "th"] as const) {
@@ -414,7 +438,15 @@ export default async function handler(req: any, res: any) {
             return res.status(422).json({ error: "Locked editorial key cannot be changed: " + key });
           }
         }
-        for (const value of Object.values(snap.media)) if ([value?.fileName, value?.src].some(isExcludedMediaName)) return res.status(422).json({ error: "Excluded media asset." });
+        for (const value of Object.values(snap.media)) if ([value?.fileName, value?.src, value?.poster].some(isExcludedMediaName)) return res.status(422).json({ error: "Excluded media asset." });
+        for (const gallery of Object.values(snap.galleries)) for (const item of Array.isArray(gallery?.items) ? gallery.items : []) if ([item?.fileName, item?.src, item?.legacySrc, item?.poster].some(isExcludedMediaName)) return res.status(422).json({ error: "Excluded gallery asset." });
+      }
+      if (heritageStudio()) {
+        // Keep bounded, durable history only in the isolated draft namespace.
+        const previous = sanitizeSnapshot(state.draft);
+        if (JSON.stringify(previous) !== JSON.stringify(snap)) {
+          state.revisions = [{ revisionId: `draft_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`, createdAt: new Date().toISOString(), note: "Previous working draft", snapshot: previous }, ...state.revisions].slice(0, MAX_REVISIONS);
+        }
       }
       state.draft = {
         ...snap,

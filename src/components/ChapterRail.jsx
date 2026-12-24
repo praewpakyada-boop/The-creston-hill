@@ -8,6 +8,22 @@ import { useEffect, useState } from "react";
 export default function ChapterRail({ chapters = [], side = "right" }) {
   const [activeId, setActiveId] = useState(chapters[0]?.id || "");
   const isLeft = side === "left";
+  const [ordered, setOrdered] = useState(chapters);
+  useEffect(() => {
+    const sync = () => {
+      const next = [...chapters].sort((a, b) => {
+        const left = document.getElementById(a.id), right = document.getElementById(b.id);
+        if (!left || !right) return 0;
+        return left.compareDocumentPosition(right) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : left === right ? 0 : 1;
+      });
+      setOrdered(previous => previous.length === next.length && previous.every((item, index) => item.id === next[index].id && item.label === next[index].label) ? previous : next);
+    };
+    sync();
+    const root = document.getElementById("main");
+    const observer = new MutationObserver(sync);
+    if (root) observer.observe(root, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [chapters]);
 
   useEffect(() => {
     if (!chapters.length || typeof window === "undefined") return;
@@ -44,7 +60,7 @@ export default function ChapterRail({ chapters = [], side = "right" }) {
         isLeft ? "left-3 items-start" : "right-3 items-end"
       }`}
     >
-      {chapters.map((chapter, idx) => {
+      {ordered.map((chapter, idx) => {
         const isActive = activeId === chapter.id;
         const tick = (
           <span
@@ -74,7 +90,7 @@ export default function ChapterRail({ chapters = [], side = "right" }) {
             type="button"
             onClick={() => {
               const target = document.getElementById(chapter.id);
-              target?.scrollIntoView({ behavior: "smooth", block: "start" });
+              target?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
             }}
             aria-label={`${String(idx + 1).padStart(2, "0")} ${chapter.label}`}
             aria-current={isActive ? "true" : undefined}

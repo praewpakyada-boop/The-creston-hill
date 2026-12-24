@@ -305,3 +305,41 @@ test("unified studio refuses assets from the source preview namespace before sto
   assert.equal(result.status, 400);
   assert.equal(dispatch.mock.callCount(), 0);
 });
+
+test("Heritage preview saves and restores layout without altering published state", async () => {
+  process.env.VERCEL_ENV = "preview";
+  process.env.VERCEL_GIT_COMMIT_REF = "preview/heritage-editorial-20261224";
+  const pathname = "site-editor/preview/heritage-editorial-20261224/private-state-v3.json";
+  const baseline = stateFixture();
+  const layout = { collections: ["collections-arch", "collections-land-summary"] };
+  assert.equal((await invoke("restore-draft", { pin: null, body: {} })).status, 401);
+  assert.equal((await invoke("publish", { body: {} })).status, 423);
+  interceptRead(pathname, { status: 200, body: JSON.stringify(baseline) });
+  assert.equal((await invoke("save-draft", { body: { ...baseline.draft, layout: { collections: ["collections-arch"] } } })).status, 422);
+  interceptRead(pathname, { status: 200, body: JSON.stringify(baseline) });
+  let written: any;
+  interceptWrite(pathname, b => { written = b; });
+  const saved = await invoke("save-draft", { body: { ...baseline.draft, layout } });
+  assert.equal(saved.status, 200);
+  assert.deepEqual(written.draft.layout, layout);
+  assert.deepEqual(written.published, baseline.published);
+  assert.equal(written.revisions.length, 1);
+  const previousRevision = written.revisions[0].revisionId;
+  interceptRead(pathname, { status: 200, body: JSON.stringify(written) });
+  interceptWrite(pathname, b => { written = b; });
+  assert.equal((await invoke("restore-draft", { body: { revisionId: previousRevision } })).status, 200);
+  assert.deepEqual(written.draft.layout ?? {}, {});
+  assert.equal(written.draft.hasUnpublishedChanges, true);
+  assert.deepEqual(written.published, baseline.published);
+  agent.assertNoPendingInterceptors();
+});
+
+test("Heritage ordering only permutes approved present sections", async () => {
+  const { isHeritageLayout, sectionOrder, reorderSections } = await import("../src/lib/heritageLayout.ts");
+  assert.equal(isHeritageLayout({ home: ["home-intro", "home-intro"] }), false);
+  assert.equal(isHeritageLayout({ malicious: [] }), false);
+  const order = sectionOrder("collections", { collections: ["collections-arch", "collections-land-summary"] });
+  assert.deepEqual(reorderSections(["hero", "collections-land-summary", "fixed", "collections-arch", "footer"], order, x => x),
+    ["hero", "collections-arch", "fixed", "collections-land-summary", "footer"]);
+  assert.deepEqual(reorderSections(["hero", "collections-land-summary"], order, x => x), ["hero", "collections-land-summary"]);
+});

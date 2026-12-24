@@ -1,3 +1,4 @@
+import EditorialSequence from "@/components/editorial/EditorialSequence";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
@@ -111,6 +112,7 @@ export default function Home({ preview = false }) {
       {/* Horizontal Descriptor Strip */}
       <DescriptorStrip />
 
+      <EditorialSequence page="home">
       {/* Section 2 — Editorial Quote Statement directly below Hero with Blended Mountain Crest Backdrop */}
       <section
         id="statement"
@@ -236,7 +238,7 @@ export default function Home({ preview = false }) {
               <div className="flex items-center gap-3">
                 <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                 <p className={`eyebrow ${isThai ? "!tracking-normal" : ""}`}>
-                  {isThai ? "01 · ที่ดินและการออกแบบ" : "01 · THE LAND"}
+                  {isThai ? "ที่ดินและการออกแบบ" : "THE LAND"}
                 </p>
               </div>
               <h2
@@ -528,7 +530,7 @@ export default function Home({ preview = false }) {
             <div className="mb-5 flex items-center justify-center gap-3.5">
               <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
               <p className={`eyebrow !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
-                {isThai ? "03 · วัสดุและรายละเอียด" : "03 · MATERIALITY"}
+                {isThai ? "วัสดุและรายละเอียด" : "MATERIALITY"}
               </p>
               <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
             </div>
@@ -646,7 +648,7 @@ export default function Home({ preview = false }) {
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
               <p className={`eyebrow !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
-                {isThai ? "04 · แนวทางสถาปัตยกรรม" : "04 · ARCHITECTURE"}
+                {isThai ? "แนวทางสถาปัตยกรรม" : "ARCHITECTURE"}
               </p>
             </div>
             <h2
@@ -673,6 +675,7 @@ export default function Home({ preview = false }) {
           <CrestonChapterAccordion />
         </div>
       </section>
+      </EditorialSequence>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import EditorialSequence from "@/components/editorial/EditorialSequence";
 import { useMemo, useRef, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
@@ -212,6 +213,7 @@ export default function Lifestyles() {
       <DescriptorStrip />
 
       {/* Section 1: Morning / Afternoon / Evening Sculpted Photographic Triptych — Valley Water-Ripple Motif */}
+      <EditorialSequence page="lifestyles">
       <section
         id="lifestyles-moments"
         className="relative scroll-mt-12 overflow-hidden bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28"
@@ -411,6 +413,7 @@ export default function Lifestyles() {
         onClose={closeLightbox}
         onChange={setLightboxIndex}
       />
+      </EditorialSequence>
     </div>
   );
 }

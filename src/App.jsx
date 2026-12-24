@@ -1,3 +1,4 @@
+import "./styles/heritage.css";
 import "@/App.css";
 import "@/assets/cursor/creston-cursor.css";
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef } from "react";
@@ -91,7 +92,7 @@ function LocaleSite({ lang }) {
         <ScrollProgressBar />
         <RouteTransitionLoader />
         <Header />
-        <main id="main" ref={mainRef} className="min-h-dvh w-full overflow-x-clip">
+        <main id="main" data-heritage="" ref={mainRef} className="min-h-dvh w-full overflow-x-clip">
           <ErrorBoundary resetKey={location.pathname}>
             <Suspense fallback={<PageLoader />}>
               <PageTransition routeKey={location.pathname}>

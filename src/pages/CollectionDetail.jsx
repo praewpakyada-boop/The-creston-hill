@@ -1,3 +1,4 @@
+import EditorialSequence from "@/components/editorial/EditorialSequence";
 import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
@@ -90,6 +91,7 @@ export default function ResidenceDetail() {
       <DescriptorStrip />
 
       {/* Section 1: Completed Architectural Reference — Two-Column Editorial Information Layout */}
+      <EditorialSequence page={residence.slug}>
       <section id="residence-overview" className="container-x scroll-mt-12 py-20 md:py-28" data-testid="residence-overview">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Narrative */}
@@ -380,6 +382,7 @@ export default function ResidenceDetail() {
           onChange={setOpen}
         />
       )}
+      </EditorialSequence>
     </div>
   );
 }

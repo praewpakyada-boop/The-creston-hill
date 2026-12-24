@@ -47,6 +47,8 @@ import AdobeInspectorPanel from "@/components/editor/AdobeInspectorPanel";
 import Base44CommandPanel from "@/components/editor/Base44CommandPanel";
 import EditorialRewritePanel from "@/components/editor/EditorialRewritePanel";
 import OwnerLivePanel from "@/components/editor/OwnerLivePanel";
+import HeritageLayoutPanel from "@/components/editor/HeritageLayoutPanel";
+import { readLayoutOverrides, writeLayoutOverrides } from "@/lib/heritageLayoutClient";
 import { isExcludedMediaName, isLockedEditorialKey } from "@/lib/ownerEditorialGuard";
 import CanvaBrandKitPanel from "@/components/editor/CanvaBrandKitPanel";
 import RealMasterplanOverlay from "@/components/editor/RealMasterplanOverlay";
@@ -104,6 +106,8 @@ const EDITOR_PAGES = [
     contentKeys: ["home", "estate"],
     mediaPages: ["home"],
   },
+  { id: "estate", label: "The Estate", labelTh: "โครงการ", route: "/estate", contentKeys: ["estate"], mediaPages: ["estate"] },
+  { id: "experiences", label: "Experiences", labelTh: "ประสบการณ์", route: "/experiences", contentKeys: ["experience"], mediaPages: ["experiences"] },
   {
     id: "philosophy",
     label: "Philosophy",
@@ -301,6 +305,8 @@ export default function SiteEditor() {
   const [textOverrides, setTextOverrides] = useState(() => readTextOverrides());
   const [mediaOverrides, setMediaOverrides] = useState(() => readMediaOverrides());
   const [galleryOverrides, setGalleryOverrides] = useState(() => readGalleryOverrides());
+  const [layoutOverrides, setLayoutOverrides] = useState(readLayoutOverrides);
+  const [heritageStudio, setHeritageStudio] = useState(false);
   const [blobUrls, setBlobUrls] = useState({});
   const [canvasStage, setCanvasStage] = useState("site"); // "site" | "render3d"
   const [render3dConfig, setRender3dConfig] = useState(DEFAULT_RENDER3D_CONFIG);
@@ -370,6 +376,7 @@ export default function SiteEditor() {
     setTextOverrides(nextText);
     setMediaOverrides(nextMedia);
     setGalleryOverrides(nextGalleries);
+    setLayoutOverrides(readLayoutOverrides());
     resolveAllMediaBlobUrls(nextMedia).then(setBlobUrls);
   }, []);
 
@@ -386,6 +393,7 @@ export default function SiteEditor() {
     });
     writeMediaOverrides({ ...(source?.media || {}), ...(localMedia || {}) });
     writeGalleryOverrides({ ...(source?.galleries || {}), ...(localGalleries || {}) });
+    if (data?.studioMediaPrefix?.includes("/heritage-editorial-20261224/")) writeLayoutOverrides(source.layout || {});
   }, []);
 
   const unlockAdminSession = useCallback(
@@ -403,6 +411,7 @@ export default function SiteEditor() {
         setPrivateDraftMedia(Boolean(adminData.privateDraftMedia) || import.meta.env.VITE_OWNER_LIVE_STUDIO === "1");
         setProductionHold(adminData.productionHold !== false);
         setCloudState(adminData);
+        setHeritageStudio(Boolean(adminData?.studioMediaPrefix?.includes("/heritage-editorial-20261224/")));
         setAdminAuthed(true);
         try {
           window.sessionStorage.setItem("ch_editor_pin", trimmed);
@@ -414,6 +423,7 @@ export default function SiteEditor() {
           text: readTextOverrides(),
           media: readMediaOverrides(),
           galleries: readGalleryOverrides(),
+          ...(adminData?.studioMediaPrefix?.includes("/heritage-editorial-20261224/") ? { layout: readLayoutOverrides() } : {}),
         });
         setAutoSaveState("saved");
         if (!silent) showToast("Administrator session unlocked. Private Cloud Draft is ready.");
@@ -480,11 +490,12 @@ export default function SiteEditor() {
 
   // Real-Time Cloud Auto-Save: debounce edits 1.4s and push draft silently when unlocked
   useEffect(() => {
-    if (!cloudEnabled || !adminAuthed || !editorPin || busyAction === "uploading") return undefined;
+    if (!cloudEnabled || !adminAuthed || !editorPin || (busyAction === "uploading" || busyAction === "rollback")) return undefined;
     const snap = {
       text: textOverrides,
       media: mediaOverrides,
       galleries: galleryOverrides,
+      ...(heritageStudio ? { layout: layoutOverrides } : {}),
     };
     const hash = JSON.stringify(snap);
     if (hash === lastSyncedHashRef.current) return undefined;
@@ -509,7 +520,7 @@ export default function SiteEditor() {
         window.clearTimeout(autoSaveTimerRef.current);
       }
     };
-  }, [cloudEnabled, adminAuthed, editorPin, textOverrides, mediaOverrides, galleryOverrides, busyAction, queuedSave]);
+  }, [cloudEnabled, adminAuthed, editorPin, textOverrides, mediaOverrides, galleryOverrides, layoutOverrides, heritageStudio, busyAction, queuedSave]);
 
   const activePage = useMemo(
     () => EDITOR_PAGES.find((p) => p.id === pageId) || EDITOR_PAGES[0],
@@ -709,8 +720,9 @@ export default function SiteEditor() {
       text: readTextOverrides(),
       media: readMediaOverrides(),
       galleries: readGalleryOverrides(),
+      ...(heritageStudio ? { layout: readLayoutOverrides() } : {}),
     }),
-    [],
+    [heritageStudio],
   );
 
   // Check if any media slot still uses a local-only IndexedDB blobKey
@@ -770,6 +782,25 @@ export default function SiteEditor() {
     } finally {
       setBusyAction("");
     }
+  };
+
+  const handleDraftRestore = async (revisionId, label) => {
+    if (!heritageStudio || !adminAuthed || !window.confirm(`Restore "${label}" to the private working draft?`)) return;
+    setBusyAction("rollback");
+    window.clearTimeout(autoSaveTimerRef.current);
+    try {
+      await saveQueueRef.current;
+      const response = await fetch("/api/editor?action=restore-draft", { method: "POST", headers: { "Content-Type": "application/json", "x-editor-pin-encoded": encodeURIComponent(editorPin) }, body: JSON.stringify({ revisionId }) });
+      const updated = await response.json();
+      if (!response.ok) throw new Error(updated.error || "Draft restore failed.");
+      setCloudState(updated);
+      const snap = updated.draft;
+      writeTextOverrides(snap.text); writeMediaOverrides(snap.media); writeGalleryOverrides(snap.galleries); writeLayoutOverrides(snap.layout || {});
+      lastSyncedHashRef.current = JSON.stringify(currentSnapshot());
+      setAutoSaveState("saved"); setPreviewState("draft"); setIframeKey(k => k + 1);
+      showToast("Private draft restored. Published content is unchanged.");
+    } catch (err) { showToast(err?.message || "Draft restore failed.", "err"); }
+    finally { setBusyAction(""); }
   };
 
   const handleRollback = async (revisionId, label) => {
@@ -1115,6 +1146,7 @@ export default function SiteEditor() {
     clearAllTextOverrides();
     await clearAllMediaOverrides();
     clearAllGalleryOverrides();
+    if (heritageStudio) writeLayoutOverrides({});
     showToast("Cleared local draft edits. Click Publish Live if you also want to reset the live cloud site.");
   };
 
@@ -1863,6 +1895,7 @@ export default function SiteEditor() {
               { id: "ai", label: "AI Studio", icon: Sparkles, count: 0 },
               { id: "sheets", label: "Sheets", icon: Table2, count: 0 },
               { id: "galleries", label: "Gallery", icon: Layers, count: totalGalleryEdits },
+              ...(heritageStudio ? [{ id: "layout", label: "Layout", icon: Grid3X3, count: Object.keys(layoutOverrides).length }] : []),
               { id: "revisions", label: "Cloud", icon: History, count: cloudRevisions.length },
             ].map((item) => {
               const Icon = item.icon;
@@ -2644,13 +2677,14 @@ export default function SiteEditor() {
             )}
 
             {/* ── TAB 4: REVISIONS & CLOUD MEDIA LIBRARY ── */}
+            {mode === "layout" && heritageStudio && <HeritageLayoutPanel page={activePage.id} layout={layoutOverrides} disabled={!adminAuthed || Boolean(busyAction)} onDraft={() => { setPreviewState("draft"); setCanvasStage("site"); }} />}
             {mode === "revisions" && (
               <div className="space-y-6">
                 {/* Published Revisions */}
                 <div>
                   <div className="mb-2.5 flex items-center justify-between">
                     <h3 className="font-editorial-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4A3B34]">
-                      Published Revisions ({cloudRevisions.length})
+                      {heritageStudio ? "Private draft history" : "Published revisions"} ({cloudRevisions.length})
                     </h3>
                     <button
                       type="button"
@@ -2665,7 +2699,7 @@ export default function SiteEditor() {
 
                   {cloudRevisions.length === 0 ? (
                     <div className="border border-dashed border-[#D8D0C5] bg-white p-5 text-center text-[12px] text-[#625D58]">
-                      No published revisions yet. Make edits and click <strong>Publish Live</strong> to create your first cloud revision.
+                      {heritageStudio ? "Make a draft edit to record the previous working version automatically." : "No published revisions yet. Publish Live creates the first cloud revision."}
                     </div>
                   ) : (
                     <div className="space-y-2">
@@ -2679,7 +2713,7 @@ export default function SiteEditor() {
                               <p className="truncate font-editorial-sans text-[12.5px] font-medium text-[#4A3B34]">
                                 {rev.note}
                               </p>
-                              {i === 0 && (
+                              {i === 0 && !heritageStudio && (
                                 <span className="bg-[#2C5E3B] px-1.5 py-0.5 text-[9px] uppercase tracking-[0.12em] text-white">
                                   Live
                                 </span>
@@ -2689,6 +2723,7 @@ export default function SiteEditor() {
                               {formatDate(rev.createdAt)} · {rev.revisionId}
                             </p>
                           </div>
+                          {heritageStudio && <button type="button" disabled={Boolean(busyAction) || !adminAuthed} onClick={() => handleDraftRestore(rev.revisionId, rev.note)} className="border border-[#4A3B34] px-2.5 py-2 text-xs disabled:opacity-40">Restore draft</button>}
                           {i > 0 && !productionHold && (
                             <button
                               type="button"

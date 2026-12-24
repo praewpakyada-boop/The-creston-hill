@@ -1,3 +1,4 @@
+import EditorialSequence from "@/components/editorial/EditorialSequence";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -60,6 +61,7 @@ export default function Collections() {
       <DescriptorStrip />
 
       {/* Land Collection & Architectural Language Dual Editorial Strip — Architectural Blueprint Grid Motif */}
+      <EditorialSequence page="collections">
       <section
         id="collections-land-summary"
         className="relative scroll-mt-12 overflow-hidden border-b border-[#D8D0C5]/80 bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-16 md:py-24"
@@ -205,6 +207,7 @@ export default function Collections() {
           </Reveal>
         </section>
       )}
+      </EditorialSequence>
     </div>
   );
 }

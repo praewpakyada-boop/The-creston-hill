@@ -1,0 +1,61 @@
+/* Heritage Editorial Collection — review-only art direction.
+   All colour and type values derive from the approved identity tokens. */
+[data-heritage] {
+  --heritage-margin: clamp(24px, 5vw, 96px);
+  --heritage-section: clamp(72px, 9vw, 144px);
+}
+[data-heritage] .container-x { max-width: 1512px; padding-inline: var(--heritage-margin); }
+[data-heritage] .editorial-diamond { width: 7px; height: 7px; flex-shrink: 0; }
+[data-heritage] .editorial-diamond--small { width: 5px; height: 5px; }
+[data-heritage] [data-testid="home-quote-section"] {
+  min-height: 0; background: var(--warm-ivory); border-bottom: 0;
+}
+[data-heritage] [data-testid="home-photograph-quote"] { padding-block: var(--heritage-section); }
+[data-heritage] [data-testid="home-photograph-quote"] blockquote { max-width: 42ch; }
+[data-heritage] [data-testid="home-intro"] {
+  background: var(--pearl-ivory); padding-block: var(--heritage-section); border-bottom: 0;
+}
+[data-heritage] [data-testid="home-intro"] > svg { opacity: .12; }
+[data-heritage] [data-testid="home-intro-pillars"] { padding-block: clamp(32px, 5vw, 80px) var(--heritage-section); }
+[data-heritage] [data-testid="home-intro-pillars"] > div { background: var(--warm-ivory); box-shadow: none; border: 0; padding: 0; }
+[data-heritage] [data-testid="home-intro-pillars"] > div > div { background: transparent; border: 0; }
+[data-heritage] [data-testid="home-architectural-references"] { background: var(--warm-ivory); padding-block: var(--heritage-section); }
+[data-heritage] [data-testid="home-materiality"] { background: var(--pearl-ivory); padding-block: var(--heritage-section); }
+[data-heritage] [data-testid="legacy-intro-title"] { background: var(--pearl-ivory); padding-block: var(--heritage-section); }
+[data-heritage] [data-testid="legacy-our-role"] { background: var(--warm-ivory); }
+[data-heritage] [data-testid="estate-page"] > section:not(:first-child) { padding-block: var(--heritage-section); }
+[data-heritage] [data-testid="collections-arch"],
+[data-heritage] [data-testid="arch-lang-materials"],
+[data-heritage] [data-testid="arch-lang-principles"],
+[data-heritage] [data-testid="lifestyles-gallery"],
+[data-heritage] [data-testid="residence-completed-photography"] { padding-block: var(--heritage-section); }
+[data-heritage] [data-testid="land-facts"] { background: var(--warm-ivory); }
+[data-heritage] [data-testid="land-aerial"] { padding-block: var(--heritage-section); }
+[data-heritage] [data-testid="location-getting-here"],
+[data-heritage] [data-testid="journal-index"],
+[data-heritage] [data-testid="contact-enquiry"] { padding-block: var(--heritage-section); }
+[data-heritage] [data-testid="journal-article-body"] { padding-block: var(--heritage-section); }
+[data-heritage] [data-testid="journal-article-body"] p { line-height: 1.85; }
+[data-heritage] [data-testid="enquiry-pillars"] { padding-block: clamp(56px, 6vw, 96px); }
+[data-heritage] [data-testid="residence-overview"] { padding-block: var(--heritage-section); }
+[data-heritage] [data-testid="experience-registry"],
+[data-heritage] [data-testid="experience-references"] { padding-block: clamp(48px, 6vw, 96px); }
+[data-heritage] [data-testid="home-chapter-rail"] button > span[aria-hidden="true"] {
+  width: 5px; height: 5px; transform: rotate(45deg); border: 1px solid var(--mushroom);
+}
+[data-heritage] [data-testid="home-chapter-rail"] button[aria-current="true"] > span[aria-hidden="true"] {
+  background: var(--dark-walnut); width: 8px; height: 8px;
+}
+@media (min-width: 1024px) {
+  [data-heritage] [data-testid="collections-arch"] .collection-showcase { align-items: start; column-gap: clamp(36px, 6vw, 96px); row-gap: 64px; }
+  [data-heritage] [data-testid="collections-arch"] .collection-showcase > :nth-child(even) { margin-top: 80px; }
+  [data-heritage] [data-testid="home-materiality"] figure { box-shadow: none; }
+  [data-heritage] [data-testid="home-intro"] .container-x > div { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  [data-heritage] { --heritage-section: clamp(64px, 12vw, 88px); --heritage-margin: 24px; }
+  [data-heritage] [data-testid="home-intro-pillars"] { padding-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-heritage] { scroll-behavior: auto; }
+}

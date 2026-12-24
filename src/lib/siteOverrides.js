@@ -5,6 +5,7 @@
 // - Real-time cross-tab / iframe sync via BroadcastChannel + window events
 
 import { upload as blobUpload } from "@vercel/blob/client";
+import { normalizeHeritageLayout } from "./heritageLayout";
 
 export const TEXT_OVERRIDES_KEY = "ch_site_text_overrides_v1";
 export const MEDIA_OVERRIDES_KEY = "ch_site_media_overrides_v1";
@@ -572,6 +573,7 @@ export function exportOverridesBundle(snapshot = null) {
     text: snap.text || { en: {}, th: {} },
     media: snap.media || {},
     galleries: snap.galleries || {},
+    ...(snap.layout !== undefined ? { layout: normalizeHeritageLayout(snap.layout) } : {}),
   };
 }
 
@@ -584,6 +586,10 @@ export function importOverridesBundle(bundle) {
   }
   if (bundle.media && typeof bundle.media === "object") {
     writeMediaOverrides(bundle.media);
+  }
+  if (bundle.layout !== undefined && hasBrowser()) {
+    window.localStorage.setItem("ch_heritage_layout_v1", JSON.stringify(normalizeHeritageLayout(bundle.layout)));
+    notifyOverridesChanged("layout");
   }
   if (bundle.galleries && typeof bundle.galleries === "object") {
     writeGalleryOverrides(bundle.galleries);

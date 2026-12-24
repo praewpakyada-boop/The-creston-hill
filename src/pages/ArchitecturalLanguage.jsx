@@ -1,3 +1,4 @@
+import EditorialSequence from "@/components/editorial/EditorialSequence";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
@@ -315,6 +316,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
       {!embedded && <DescriptorStrip />}
 
       {/* Section 1: Materials — Soft Asymmetric Awwwards Architectural Monograph Gallery */}
+      <EditorialSequence page="architectural-language">
       <section className="container-x pt-6 pb-24 md:pt-8 md:pb-32" data-testid="arch-lang-materials">
         <EditorialDividerHeader label={isThai ? "วัสดุสถาปัตยกรรม" : "MATERIALS"} />
 
@@ -469,6 +471,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
           ))}
         </div>
       </section>
+      </EditorialSequence>
     </div>
   );
 }
