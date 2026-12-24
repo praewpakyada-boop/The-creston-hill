@@ -303,6 +303,7 @@ export async function uploadFileToCloud(file, pin = "") {
     }),
   });
   const regData = await regRes.json().catch(() => ({}));
+  if (!regRes.ok || !regData.ok) throw new Error(regData.error || "Media upload completed but library registration failed. No replacement applied.");
   return {
     url: blob.url,
     pathname: blob.pathname,

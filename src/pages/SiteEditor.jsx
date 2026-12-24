@@ -45,6 +45,7 @@ import { CONTENT } from "@/content";
 import { PrimaryLogo } from "@/components/Logo";
 import AdobeInspectorPanel from "@/components/editor/AdobeInspectorPanel";
 import Base44CommandPanel from "@/components/editor/Base44CommandPanel";
+import EditorialRewritePanel from "@/components/editor/EditorialRewritePanel";
 import CanvaBrandKitPanel from "@/components/editor/CanvaBrandKitPanel";
 import RealMasterplanOverlay from "@/components/editor/RealMasterplanOverlay";
 import Render3DControlPanel from "@/components/editor/Render3DControlPanel";
@@ -811,7 +812,7 @@ export default function SiteEditor() {
           setCloudState((s) => (s ? { ...s, library: uploaded.library } : s));
         }
         showToast(
-          `Uploaded "${file.name}" to Vercel Cloud CDN! Click "Publish Live" when ready for all visitors.`,
+          `Uploaded "${file.name}" to Vercel Cloud CDN. Replacement is in your draft; publication is separate.`,
         );
       } else {
         const blobKey = `slot_${activeSlot.id}_${Date.now()}`;
@@ -1694,7 +1695,7 @@ export default function SiteEditor() {
               setShowLeftDrawer(true);
             }}
             className="inline-flex h-7 items-center gap-1 rounded bg-[#2563EB] px-2.5 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-white hover:bg-[#1D4ED8]"
-            title="Open Base44 AI Studio Copilot"
+            title="Open editing tools and AI rewrite"
           >
             <Sparkles className="h-3 w-3" />
             <span>AI</span>
@@ -1831,12 +1832,12 @@ export default function SiteEditor() {
             className="flex w-[66px] shrink-0 flex-col items-center gap-1 border-r border-[#2D2A30] bg-[#161518] py-2.5 text-[#A49386]"
           >
             {[
-              { id: "media", label: "Layers", icon: ImageIcon, count: totalMediaEdits },
+              { id: "media", label: "Media", icon: ImageIcon, count: totalMediaEdits },
               { id: "text", label: "Copy", icon: Type, count: totalTextEdits },
               { id: "render3d", label: "Visuals", icon: Box, count: 0 },
               { id: "portal", label: "Portal", icon: Globe, count: 0 },
               { id: "brand", label: "Brand", icon: Palette, count: 0 },
-              { id: "ai", label: "Base44", icon: Sparkles, count: 0 },
+              { id: "ai", label: "AI", icon: Sparkles, count: 0 },
               { id: "sheets", label: "Sheets", icon: Table2, count: 0 },
               { id: "galleries", label: "Gallery", icon: Layers, count: totalGalleryEdits },
               { id: "revisions", label: "Cloud", icon: History, count: cloudRevisions.length },
@@ -2017,6 +2018,7 @@ export default function SiteEditor() {
                           )}
                         </div>
                       </div>
+                      <EditorialRewritePanel row={row} pin={editorPin} enabled={adminAuthed && cloudEnabled && productionHold} />
                     </div>
                   );
                 })}
@@ -2339,6 +2341,12 @@ export default function SiteEditor() {
 
             {/* ── TAB 2D: BASE44 AI STUDIO COPILOT & BRAND GUARD ── */}
             {mode === "ai" && (
+              <div className="space-y-3">
+                <div className="border border-[#D8D0C5] bg-white p-3">
+                  <h3 className="font-display text-lg text-[#4A3B34]">AI editorial rewrite</h3>
+                  <p className="mt-1 text-xs text-[#625D58]">Select a supported text field in Copy, then request an English or Thai suggestion. Review and apply to your draft; never publishes automatically.</p>
+                  <button type="button" className="mt-2 border border-[#4A3B34] px-3 py-1.5 text-xs text-[#4A3B34]" onClick={() => { setMode("text"); setSearch(""); setOnlyModified(false); setCanvasStage("site"); }}>Open Copy Editor</button>
+                </div>
               <Base44CommandPanel
                 activePage={activePage}
                 activeSlot={activeSlot}
@@ -2347,6 +2355,7 @@ export default function SiteEditor() {
                 onExecuteCommand={handleBase44Command}
                 onAutoFixBrand={handleAutoFixBrand}
               />
+              </div>
             )}
 
             {/* ── TAB 2B: TABLE & GOOGLE SHEETS BULK EDITOR ── */}
