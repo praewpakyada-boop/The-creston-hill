@@ -13,9 +13,9 @@ export default function Location() {
 
   usePageMeta(l.metaTitle, l.metaDesc, { image: IMG.lake });
 
-  const distances = l.gettingHere.rows.slice(1).map(({ destination, distance, time }) => ({
+  const distances = l.gettingHere.rows.slice(1).map(({ destination, distance, time }, idx) => ({
     place: destination,
-    value: distance === "–" ? time : distance,
+    value: idx === 0 ? (isThai ? "90 นาที" : "90 min") : distance === "–" ? time : distance,
   }));
 
   const addressText = isThai
@@ -46,7 +46,7 @@ export default function Location() {
         alt={isThai ? "ประตูเหล็กดัดโค้งและผนังอิฐ ทางเข้าบ้าน ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Wrought-iron arched gate and brick arrival court at The Creston Hill, Khao Yai"}
         objectPosition="50% 45%"
         eyebrow={isThai ? "ทำเลที่ตั้ง" : "LOCATION"}
-        lines={isThai ? ["หุบเขาส่วนตัว", "แห่งเขาใหญ่"] : ["IN THE FOOTHILLS", "OF KHAO YAI."]}
+        lines={isThai ? ["หุบเขาอันเงียบสงบ", "แห่งเขาใหญ่"] : ["A QUIET VALLEY", "IN KHAO YAI."]}
         bottomScrollCue={{
           label: isThai ? "การเดินทาง" : "GETTING HERE",
           href: "#getting-here",
@@ -126,8 +126,8 @@ export default function Location() {
                   </h3>
                   <p className="mt-2 max-w-[50ch] font-editorial-sans text-[14.5px] leading-[1.8] text-[#625D58]">
                     {isThai
-                      ? "เดินทางจากกรุงเทพฯ ราว 2 ชั่วโมง — ห่างจากท่าอากาศยานดอนเมือง 155 กม. และท่าอากาศยานสุวรรณภูมิ 179 กม."
-                      : "Accessible north-east from Bangkok — 155 km from Don Mueang International Airport and 179 km from Suvarnabhumi International Airport."}
+                      ? "เดินทางจากกรุงเทพฯ สะดวกสบาย — ราว 90 นาทีจากท่าอากาศยานดอนเมือง และ 179 กม. จากท่าอากาศยานสุวรรณภูมิ"
+                      : "Accessible north-east from Bangkok — approximately 90 minutes from Don Mueang International Airport and 179 km from Suvarnabhumi International Airport."}
                   </p>
                 </div>
 
