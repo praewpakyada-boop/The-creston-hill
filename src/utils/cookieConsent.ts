@@ -95,7 +95,7 @@ export function parseStoredConsent(raw: string | null | undefined): StoredCookie
     return {
       version: COOKIE_CONSENT_VERSION,
       essential: true,
-      analytics: Boolean(parsed.analytics),
+      analytics: decision !== 'rejected' && parsed.analytics === true,
       preferences: Boolean(parsed.preferences),
       media: Boolean(parsed.media),
       decision,
