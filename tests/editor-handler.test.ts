@@ -4,11 +4,12 @@
  */
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
+import { Writable } from "node:stream";
 import test, { after, afterEach, beforeEach } from "node:test";
 import { MockAgent, getGlobalDispatcher, setGlobalDispatcher } from "undici";
 import editorHandler from "../api/editor.ts";
 
-const keys = ["BLOB_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_BLOB_TOKEN", "SITE_EDITOR_PIN", "VERCEL_ENV", "VERCEL_GIT_COMMIT_REF", "VERCEL_BLOB_RETRIES", "VERCEL_BLOB_API_URL"];
+const keys = ["BLOB_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_BLOB_TOKEN", "SITE_EDITOR_PIN", "VERCEL_ENV", "VERCEL_GIT_COMMIT_REF", "VERCEL_BLOB_RETRIES", "VERCEL_BLOB_API_URL", "VERCEL_OIDC_TOKEN", "SITE_EDITOR_PRIVATE_STORE_ID", "BLOB_STORE_ID", "SITE_EDITOR_PRIVATE_WEBHOOK_PUBLIC_KEY", "AI_GATEWAY_API_KEY", "SITE_EDITOR_PREVIEW_STORE_ID", "SITE_EDITOR_PREVIEW_WEBHOOK_PUBLIC_KEY"];
 const originalEnv = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
 new Response();
 const originalDispatcher = getGlobalDispatcher();
@@ -25,6 +26,13 @@ beforeEach(() => {
   process.env.SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN = `vercel_blob_rw_privstore_${crypto.randomBytes(16).toString("hex")}`;
   delete process.env.SITE_EDITOR_PRIVATE_BLOB_TOKEN;
   process.env.SITE_EDITOR_PIN = PIN;
+  delete process.env.SITE_EDITOR_PREVIEW_STORE_ID;
+  delete process.env.SITE_EDITOR_PREVIEW_WEBHOOK_PUBLIC_KEY;
+  delete process.env.AI_GATEWAY_API_KEY;
+  delete process.env.VERCEL_OIDC_TOKEN;
+  delete process.env.SITE_EDITOR_PRIVATE_STORE_ID;
+  delete process.env.BLOB_STORE_ID;
+  delete process.env.SITE_EDITOR_PRIVATE_WEBHOOK_PUBLIC_KEY;
   process.env.VERCEL_ENV = "production";
   delete process.env.VERCEL_GIT_COMMIT_REF;
   process.env.VERCEL_BLOB_RETRIES = "0";
@@ -49,14 +57,15 @@ function stateFixture() {
   };
 }
 
-async function invoke(action: string, init: { method?: string; body?: any; pin?: string | null } = {}) {
+async function invoke(action: string, init: { method?: string; body?: any; pin?: string | null; headers?: Record<string, string> } = {}) {
   let status = 0;
   let payload: any;
-  const res = { setHeader() {}, status(c: number) { status = c; return this; }, json(v: unknown) { payload = v; return this; } };
+  const responseHeaders: Record<string, string> = {};
+  const res = { setHeader(k: string, v: string) { responseHeaders[k.toLowerCase()] = v; }, status(c: number) { status = c; return this; }, json(v: unknown) { payload = v; return this; } };
   const headers: Record<string, string> = {};
   if (init.pin !== null) headers["x-editor-pin"] = init.pin ?? PIN;
-  await editorHandler({ method: init.method || "POST", url: `/api/editor?action=${action}`, query: { action }, body: init.body, headers }, res);
-  return { status, payload };
+  await editorHandler({ method: init.method || "POST", url: `/api/editor?action=${action}`, query: { action }, body: init.body, headers: { ...headers, ...init.headers } }, res);
+  return { status, payload, headers: responseHeaders };
 }
 
 function interceptRead(path: string, reply: { status: number; body?: string }) {
@@ -303,5 +312,153 @@ test("unified studio refuses assets from the source preview namespace before sto
     url: `${privOrigin}/site-editor/preview/owner-live-studio-20261224/media/photos/test.jpg`,
   } });
   assert.equal(result.status, 400);
+  assert.equal(dispatch.mock.callCount(), 0);
+});
+
+
+function configureOidcStudio() {
+  process.env.VERCEL_ENV = "preview";
+  process.env.VERCEL_GIT_COMMIT_REF = "integration/latest-unified-20261224";
+  // Synthetic credential for the mocked SDK transport; never accepted by a real service.
+  process.env.VERCEL_OIDC_TOKEN = `test.${Buffer.from(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 })).toString("base64url")}.fixture`;
+  process.env.SITE_EDITOR_PRIVATE_STORE_ID = "store_privstore";
+  process.env.BLOB_STORE_ID = "store_pubstore";
+  delete process.env.BLOB_READ_WRITE_TOKEN;
+  delete process.env.SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN;
+}
+
+test("OIDC-only studio reads its private draft without legacy tokens or the public store", async () => {
+  configureOidcStudio();
+  interceptRead("site-editor/preview/latest-unified-20261224/private-state-v3.json", { status: 200, body: JSON.stringify(stateFixture()) });
+  const result = await invoke("admin-state", { method: "GET" });
+  assert.equal(result.status, 200);
+  assert.equal(result.payload.cloudEnabled, true);
+  assert.equal(result.payload.privateDraftMedia, true);
+  agent.assertNoPendingInterceptors();
+});
+
+
+test("OIDC draft save targets the private store and keeps the published revision unchanged", async () => {
+  configureOidcStudio();
+  const path = "site-editor/preview/latest-unified-20261224/private-state-v3.json";
+  interceptRead(path, { status: 200, body: JSON.stringify(stateFixture()) });
+  let written: any;
+  agent.get(api).intercept({ method: "PUT", path: `/?pathname=${encodeURIComponent(path)}` }).reply(opts => {
+    const headers = new Headers(opts.headers as any);
+    assert.equal(headers.get("x-vercel-blob-store-id"), "privstore");
+    written = JSON.parse(String(opts.body));
+    return { statusCode: 200, data: { pathname: path, url: `${privOrigin}/${path}`, downloadUrl: `${privOrigin}/${path}?download=1`, contentType: "application/json", contentDisposition: "inline", etag: "saved" } };
+  });
+  const result = await invoke("save-draft", { body: { text: { en: { "home.land.heading": "Draft land" }, th: { "home.land.heading": "ร่างที่ดิน" } } } });
+  assert.equal(result.status, 200);
+  assert.equal(written.draft.text.en["home.land.heading"], "Draft land");
+  assert.equal(written.published.revisionId, "rev_live");
+  assert.equal(written.published.text.en["home.title"], "Approved EN");
+  agent.assertNoPendingInterceptors();
+});
+
+test("presigned uploads require owner PIN, exact preview namespace and preview environment", async t => {
+  configureOidcStudio();
+  const dispatch = t.mock.method(agent, "dispatch");
+  const body = { type: "blob.generate-presigned-url", payload: { pathname: "site-editor/preview/latest-unified-20261224/media/photos/photo.jpg", multipart: false } };
+  assert.equal((await invoke("upload-presigned", { pin: null, body })).status, 401);
+  for (const pathname of ["site-editor/photos/photo.jpg", "site-editor/preview/owner-live-studio-20261224/media/photos/photo.jpg", "site-editor/preview/latest-unified-20261224/media/photos/ARCH-004.jpg"]) {
+    assert.equal((await invoke("upload-presigned", { body: { ...body, payload: { ...body.payload, pathname } } })).status, 400);
+  }
+  assert.equal((await invoke("upload-token", { body })).status, 400);
+  process.env.VERCEL_ENV = "production";
+  process.env.BLOB_READ_WRITE_TOKEN = `vercel_blob_rw_pubstore_${crypto.randomBytes(16).toString("hex")}`;
+  process.env.SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN = `vercel_blob_rw_privstore_${crypto.randomBytes(16).toString("hex")}`;
+  assert.equal((await invoke("upload-presigned", { body })).status, 403);
+  assert.equal(dispatch.mock.callCount(), 0);
+});
+
+test("OIDC upload delegates only bounded put access to the requested private pathname", async () => {
+  configureOidcStudio();
+  process.env.SITE_EDITOR_PRIVATE_WEBHOOK_PUBLIC_KEY = "unused-no-callback";
+  const pathname = "site-editor/preview/latest-unified-20261224/media/videos/film.mp4";
+  const before = Date.now();
+  agent.get(api).intercept({ method: "POST", path: "/signed-token" }).reply(opts => {
+    const scope = JSON.parse(String(opts.body));
+    assert.equal(new Headers(opts.headers as any).get("x-vercel-blob-store-id"), "privstore");
+    assert.equal(scope.pathname, pathname);
+    assert.deepEqual(scope.operations, ["put"]);
+    assert.equal(scope.maximumSizeInBytes, 250 * 1024 * 1024);
+    assert.ok(scope.allowedContentTypes.includes("video/mp4"));
+    assert.ok(!scope.allowedContentTypes.includes("text/html"));
+    assert.ok(scope.validUntil >= before && scope.validUntil <= Date.now() + 15 * 60 * 1000);
+    // Synthetic API response; SDK signs locally, all network is mocked.
+    return { statusCode: 200, data: { delegationToken: `${Buffer.from(JSON.stringify({ ...scope, storeId: "privstore" })).toString("base64url")}.fixture`, clientSigningToken: "fixture-key", validUntil: scope.validUntil } };
+  });
+  const result = await invoke("upload-presigned", { body: { type: "blob.generate-presigned-url", payload: { pathname, multipart: true } } });
+  assert.equal(result.status, 200);
+  assert.equal(result.payload.type, "blob.generate-presigned-url");
+  assert.ok(result.payload.presignedUrlPayload);
+  agent.assertNoPendingInterceptors();
+});
+
+test("private image/video delivery uses OIDC and forwards video range headers", async () => {
+  configureOidcStudio();
+  const statePath = "site-editor/preview/latest-unified-20261224/private-state-v3.json";
+  interceptRead(statePath, { status: 200, body: JSON.stringify(stateFixture()) });
+  const unlocked = await invoke("admin-state", { method: "GET" });
+  const cookie = unlocked.headers["set-cookie"].split(";")[0];
+  const pathname = "site-editor/preview/latest-unified-20261224/media/videos/film.mp4";
+  agent.get(privOrigin).intercept({ method: "GET", path: `/${pathname}?cache=0`, headers: { range: "bytes=0-3" } }).reply(206, "data", { headers: { "content-type": "video/mp4", "content-length": "4", "content-range": "bytes 0-3/20", "accept-ranges": "bytes", etag: "fixture", "last-modified": new Date().toUTCString() } });
+  const chunks: Buffer[] = [];
+  const res = new Writable({ write(chunk, _encoding, done) { chunks.push(Buffer.from(chunk)); done(); } }) as any;
+  const headers: Record<string, string> = {};
+  let status = 0;
+  res.setHeader = (k: string, v: string) => { headers[k.toLowerCase()] = v; };
+  res.status = (code: number) => { status = code; return res; };
+  res.json = () => { res.end(); return res; };
+  await editorHandler({ method: "GET", query: { action: "studio-media", pathname }, headers: { cookie, range: "bytes=0-3" } }, res);
+  assert.equal(status, 206);
+  assert.equal(headers["content-type"], "video/mp4");
+  assert.equal(headers["content-range"], "bytes 0-3/20");
+  assert.equal(Buffer.concat(chunks).toString(), "data");
+  agent.assertNoPendingInterceptors();
+});
+
+test("AI returns a reviewable proposal without saving or publishing any editor state", async t => {
+  configureOidcStudio();
+  const dispatch = t.mock.method(agent, "dispatch");
+  const provider = t.mock.method(globalThis, "fetch", async (url: string | URL | Request) => {
+    assert.equal(url, "https://ai-gateway.vercel.sh/v1/chat/completions");
+    return Response.json({ choices: [{ message: { content: JSON.stringify({ en: "Land shaped by nature", th: "ที่ดินที่ธรรมชาติเป็นผู้กำหนด" }) } }] });
+  });
+  const result = await invoke("ai-copy", { body: { key: "home.land.heading", en: "Private land", th: "ที่ดินส่วนตัว", instruction: "Refine both languages" } });
+  assert.equal(result.status, 200);
+  assert.equal(result.payload.key, "home.land.heading");
+  assert.equal(result.payload.en, "Land shaped by nature");
+  assert.equal(result.payload.draft, undefined);
+  assert.equal(result.payload.published, undefined);
+  assert.equal(provider.mock.callCount(), 1);
+  assert.equal(dispatch.mock.callCount(), 0, "no Blob save or publish");
+  agent.assertNoPendingInterceptors();
+});
+
+
+test("readiness preview uses only its dedicated OIDC store and never seeds production data", async () => {
+  configureOidcStudio();
+  process.env.VERCEL_GIT_COMMIT_REF = "preview/editor-readiness-20261224";
+  process.env.SITE_EDITOR_PREVIEW_STORE_ID = "store_acceptancestore";
+  const path = "site-editor/preview/editor-readiness-20261224/private-state-v3.json";
+  agent.get("https://acceptancestore.private.blob.vercel-storage.com").intercept({ method: "GET", path: `/${path}?cache=0` }).reply(404, "missing");
+  const result = await invoke("admin-state", { method: "GET" });
+  assert.equal(result.status, 200);
+  assert.equal(result.payload.published.revisionId, "baseline");
+  assert.equal(result.payload.studioMediaPrefix, "site-editor/preview/editor-readiness-20261224/media/");
+  assert.equal(result.payload.draft.media["home.hero.media"].src, "/media/home-hero-owner-20261224.mp4");
+  agent.assertNoPendingInterceptors();
+});
+
+test("readiness preview refuses to fall back to production tokens when its store is missing", async t => {
+  configureOidcStudio();
+  process.env.VERCEL_GIT_COMMIT_REF = "preview/editor-readiness-20261224";
+  process.env.SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN = `vercel_blob_rw_privstore_${crypto.randomBytes(16).toString("hex")}`;
+  const dispatch = t.mock.method(agent, "dispatch");
+  assert.equal((await invoke("admin-state", { method: "GET" })).status, 503);
+  assert.equal((await invoke("save-draft", { body: {} })).status, 503);
   assert.equal(dispatch.mock.callCount(), 0);
 });

@@ -3,8 +3,8 @@ import { handleEditorialRewrite } from "./_lib/editorialRewrite.js";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { isEditorialCandidate, validEditorialText, isExcludedMediaName, isLockedEditorialKey } from "../src/lib/ownerEditorialGuard.js";
-import { get, list, put } from "@vercel/blob";
-import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
+import { get, list, put, issueSignedToken } from "@vercel/blob";
+import { handleUpload, handleUploadPresigned, type HandleUploadBody, type HandleUploadPresignedBody } from "@vercel/blob/client";
 
 const STATE_PATHNAME = "site-editor/state.json";
 const MAX_REVISIONS = 25;
@@ -22,6 +22,7 @@ function isPreviewDeployment(): boolean {
 const LIVE_STUDIO_BRANCHES = new Map([
   ["preview/owner-live-studio-20261224", "owner-live-studio-20261224"],
   ["integration/latest-unified-20261224", "latest-unified-20261224"],
+  ["preview/editor-readiness-20261224", "editor-readiness-20261224"],
 ]);
 const STUDIO_COOKIE = "ch_owner_studio";
 function liveStudio(): boolean {
@@ -159,8 +160,23 @@ function privateToken(): string {
 function editorSecret(): string {
   return (process.env.SITE_EDITOR_PIN || "").trim();
 }
+// Keep the production credential path unchanged during preview acceptance.
+// Always name the private store explicitly: BLOB_STORE_ID is the public store.
+function isolatedReadinessPreview(): boolean {
+  return isPreviewDeployment() && process.env.VERCEL_GIT_COMMIT_REF === "preview/editor-readiness-20261224";
+}
+function privateCredentials(): { token: string } | { storeId: string } | null {
+  if (isolatedReadinessPreview()) {
+    const storeId = (process.env.SITE_EDITOR_PREVIEW_STORE_ID || "").trim();
+    return process.env.VERCEL_OIDC_TOKEN && storeId ? { storeId } : null;
+  }
+  const storeId = (process.env.SITE_EDITOR_PRIVATE_STORE_ID || "").trim();
+  if (liveStudio() && process.env.VERCEL_OIDC_TOKEN && storeId) return { storeId };
+  const token = privateToken();
+  return token ? { token } : null;
+}
 function isCloudConfigured(): boolean {
-  return Boolean(privateToken() && process.env.BLOB_READ_WRITE_TOKEN && editorSecret().length >= 24);
+  return Boolean(privateCredentials() && (liveStudio() || process.env.BLOB_READ_WRITE_TOKEN) && editorSecret().length >= 24);
 }
 function checkPin(req: any): boolean {
   const expected = editorSecret();
@@ -200,12 +216,12 @@ function normalizeState(parsed: any): SiteEditorCloudState {
   };
 }
 async function readCloudState(): Promise<SiteEditorCloudState> {
-  const token = privateToken();
-  if (token) {
+  const credentials = privateCredentials();
+  if (credentials) {
     // Preview reads its own state first, then seeds read-only from production state.
-    const paths = liveStudio() ? [studioStatePath(), PRIVATE_STATE_PATH] : isPreviewDeployment() ? [PREVIEW_PRIVATE_STATE_PATH, PRIVATE_STATE_PATH] : [PRIVATE_STATE_PATH];
+    const paths = isolatedReadinessPreview() ? [studioStatePath()] : liveStudio() ? [studioStatePath(), PRIVATE_STATE_PATH] : isPreviewDeployment() ? [PREVIEW_PRIVATE_STATE_PATH, PRIVATE_STATE_PATH] : [PRIVATE_STATE_PATH];
     for (const statePath of paths) {
-      const result = await get(statePath, { access: "private", token, useCache: false });
+      const result = await get(statePath, { access: "private", ...credentials, useCache: false });
       if (result) {
         if (result.statusCode !== 200 || !result.stream) throw new Error("Private CMS state unavailable.");
         const state = normalizeState(JSON.parse(await new Response(result.stream).text()));
@@ -213,6 +229,8 @@ async function readCloudState(): Promise<SiteEditorCloudState> {
       }
     }
   }
+  // The acceptance preview starts from the repository baseline, never production storage.
+  if (isolatedReadinessPreview()) return seedStudio(createInitialState());
   // Read-only migration fallback: preserve the existing published revision and drafts.
   // Never write another public state file. Remove the legacy blob after verified migration.
   if (!process.env.BLOB_READ_WRITE_TOKEN) return liveStudio() ? seedStudio(createInitialState()) : createInitialState();
@@ -228,12 +246,12 @@ async function writeCloudState(state: SiteEditorCloudState): Promise<void> {
   if (!isCloudConfigured()) throw new Error("Private CMS storage or editor authentication is not configured.");
   state.updatedAt = new Date().toISOString();
   await put(writableStatePath(), JSON.stringify(state), {
-    token: privateToken(),
+    ...privateCredentials()!,
     access: "private",
     contentType: "application/json",
     addRandomSuffix: false,
     allowOverwrite: true,
-    cacheControlMaxAge: 0,
+    cacheControlMaxAge: liveStudio() ? 60 : 0,
   });
 }
 
@@ -276,12 +294,13 @@ export default async function handler(req: any, res: any) {
     const pathname = String(req?.query?.pathname || "");
     if (!studioPath(pathname)) return res.status(400).json({ error: "Invalid draft asset." });
     try {
-      const { blobs } = await list({ prefix: pathname, limit: 5, token: privateToken() });
-      const asset = blobs.find(blob => blob.pathname === pathname);
-      if (!asset || !/^https:\/\/[a-z0-9-]+\.private\.blob\.vercel-storage\.com\//i.test(asset.url)) return res.status(404).json({ error: "Asset not found." });
+      const credentials = privateCredentials();
+      if (!credentials) return res.status(503).json({ error: "Private storage unavailable." });
       const range = req.headers?.range;
-      const response = await fetch(asset.url, { headers: { Authorization: "Bearer " + privateToken(), ...(typeof range === "string" && /^bytes=\d*-\d*$/.test(range) ? { Range: range } : {}) }, redirect: "error", cache: "no-store" });
-      if (![200, 206, 416].includes(response.status)) return res.status(502).json({ error: "Asset unavailable." });
+      const response = await get(pathname, { access: "private", ...credentials, useCache: false,
+        headers: typeof range === "string" && /^bytes=\d*-\d*$/.test(range) ? { Range: range } : {} });
+      if (!response) return res.status(404).json({ error: "Asset not found." });
+      if (response.statusCode !== 200 || !response.stream) return res.status(502).json({ error: "Asset unavailable." });
       const type = response.headers.get("content-type") || "";
       if (!/^(image\/(jpeg|png|webp|avif|gif)|video\/(mp4|webm|quicktime))(;|$)/i.test(type)) return res.status(415).json({ error: "Unsupported media." });
       res.setHeader("X-Content-Type-Options", "nosniff");
@@ -289,9 +308,8 @@ export default async function handler(req: any, res: any) {
       for (const name of ["content-length", "content-range", "accept-ranges"]) {
         const value = response.headers.get(name); if (value) res.setHeader(name, value);
       }
-      res.status(response.status);
-      if (!response.body) return res.end();
-      await pipeline(Readable.fromWeb(response.body as any), res);
+      res.status(response.headers.has("content-range") ? 206 : 200);
+      await pipeline(Readable.fromWeb(response.stream as any), res);
       return;
     } catch { if (!res.headersSent) return res.status(502).json({ error: "Private asset unavailable." }); return res.end(); }
   }
@@ -367,8 +385,35 @@ export default async function handler(req: any, res: any) {
     } catch { return res.status(502).json({ error: "No valid AI proposal returned. Manual editing remains available." }); }
   }
 
+  // OIDC-compatible direct uploads, restricted to the owner's isolated preview.
+  // Registration remains explicit after upload; no anonymous completion callback.
+  if (action === "upload-presigned") {
+    if (!liveStudio()) return res.status(403).json({ error: "Private uploads are preview-only." });
+    if (body?.type !== "blob.generate-presigned-url" || !studioPath(String(body?.payload?.pathname || ""))) {
+      return res.status(400).json({ error: "Invalid private preview upload." });
+    }
+    try {
+      const result = await handleUploadPresigned({
+        body: body as HandleUploadPresignedBody,
+        request: req,
+        webhookPublicKey: isolatedReadinessPreview() ? process.env.SITE_EDITOR_PREVIEW_WEBHOOK_PUBLIC_KEY : process.env.SITE_EDITOR_PRIVATE_WEBHOOK_PUBLIC_KEY,
+        getSignedToken: async (pathname) => ({
+          token: await issueSignedToken({
+            ...privateCredentials()!, pathname, operations: ["put"],
+            validUntil: Date.now() + 15 * 60 * 1000,
+            maximumSizeInBytes: 250 * 1024 * 1024,
+            allowedContentTypes: ["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif", "video/mp4", "video/webm", "video/quicktime"],
+          }),
+          urlOptions: { addRandomSuffix: true, allowOverwrite: false },
+        }),
+      });
+      return res.status(200).json(result);
+    } catch { return res.status(503).json({ error: "Private upload authorization unavailable. No replacement applied." }); }
+  }
+
   // ── CLIENT BLOB UPLOAD TOKEN (Supports large MP4/WebM videos up to 250MB) ──
   if (action === "upload-token") {
+    if (liveStudio() && !privateToken()) return res.status(400).json({ error: "Use private presigned uploads for this preview." });
     try {
       const jsonResponse = await handleUpload({
         body: body as HandleUploadBody,
@@ -526,7 +571,7 @@ export default async function handler(req: any, res: any) {
       const url = String(body?.url || "").trim();
       const pathname = String(body?.pathname || "");
       if (liveStudio() ? !studioPath(pathname) : !/^site-editor\/(photos|videos)\//.test(pathname)) return res.status(400).json({ error: "Invalid asset pathname." });
-      const { blobs } = await list({ prefix: pathname, limit: 5, ...(liveStudio() ? { token: privateToken() } : {}) });
+      const { blobs } = await list({ prefix: pathname, limit: 5, ...(liveStudio() ? privateCredentials()! : {}) });
       if (!blobs.some((blob) => blob.pathname === pathname && blob.url === url)) return res.status(400).json({ error: "Asset is not registered in this media store." });
       const state = await readCloudState();
       const asset: LibraryAsset = {

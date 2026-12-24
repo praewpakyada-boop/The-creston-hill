@@ -4,7 +4,7 @@
 // - Local instant draft cache (localStorage + IndexedDB fallback) for zero-latency live preview
 // - Real-time cross-tab / iframe sync via BroadcastChannel + window events
 
-import { upload as blobUpload } from "@vercel/blob/client";
+import { upload as blobUpload, uploadPresigned } from "@vercel/blob/client";
 
 export const TEXT_OVERRIDES_KEY = "ch_site_text_overrides_v1";
 export const MEDIA_OVERRIDES_KEY = "ch_site_media_overrides_v1";
@@ -288,10 +288,11 @@ export async function uploadFileToCloud(file, pin = "", privateDraft = false) {
   }
   const pathname = privateDraft ? `${studio.studioMediaPrefix}${isVideo ? "videos" : "photos"}/${Date.now()}-${safeName.slice(0, 180)}` : `${folder}/${Date.now()}-${safeName}`;
 
-  const blob = await blobUpload(pathname, file, {
+  const upload = privateDraft ? uploadPresigned : blobUpload;
+  const blob = await upload(pathname, file, {
     access: privateDraft ? "private" : "public",
     multipart: file.size > 10 * 1024 * 1024,
-    handleUploadUrl: "/api/editor?action=upload-token",
+    handleUploadUrl: privateDraft ? "/api/editor?action=upload-presigned" : "/api/editor?action=upload-token",
     headers: pin ? { "x-editor-pin-encoded": encodeURIComponent(pin) } : undefined,
   });
 
