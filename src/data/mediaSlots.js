@@ -30,25 +30,25 @@ export const MEDIA_PAGES = [
 
 const HOME_ARCH_DEFAULTS = {
   "creston-i": {
-    src: "/assets/creston-i-home-front.jpg",
+    src: "/assets/creston-i-grade01.jpg",
     focal: { x: 50, y: 34 },
     altEn: "Creston I completed architectural reference — stone, warm timber and pitched rooflines against Khao Yai hills",
     altTh: "แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง Creston I ท่ามกลางแนวทิวเขาใหญ่",
   },
   "creston-ii": {
-    src: "/assets/creston-ii-home-front.jpg",
+    src: "/assets/creston-ii-grade01.jpg",
     focal: { x: 50, y: 32 },
     altEn: "Creston II completed architectural reference — single-storey American Contemporary elevation framed by mature trees",
     altTh: "แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง Creston II อาคารชั้นเดียวท่ามกลางร่มไม้ใหญ่และขุนเขา",
   },
   "creston-iii": {
-    src: "/assets/creston-iii-home-front.jpg",
+    src: "/assets/creston-iii-grade01.jpg",
     focal: { x: 50, y: 30 },
     altEn: "Creston III completed architectural reference — dressed natural stone masonry and timber gable eaves",
     altTh: "แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง Creston III งานหินธรรมชาติและจั่วไม้สไตล์ American Contemporary",
   },
   "creston-iv": {
-    src: "/assets/creston-iv-lakeside-master.jpg",
+    src: "/assets/creston-iv-grade01.jpg",
     focal: { x: 52, y: 42 },
     altEn: "Creston IV completed architectural reference — authentic three-quarter lakeside perspective set against Khao Yai hills",
     altTh: "แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง Creston IV มุมมองสามส่วนริมผืนน้ำท่ามกลางทิวเขาใหญ่",
