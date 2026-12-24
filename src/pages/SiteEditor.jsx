@@ -45,6 +45,9 @@ import { CONTENT } from "@/content";
 import { PrimaryLogo } from "@/components/Logo";
 import AdobeInspectorPanel from "@/components/editor/AdobeInspectorPanel";
 import Base44CommandPanel from "@/components/editor/Base44CommandPanel";
+import EditorialRewritePanel from "@/components/editor/EditorialRewritePanel";
+import OwnerLivePanel from "@/components/editor/OwnerLivePanel";
+import { isExcludedMediaName, isLockedEditorialKey } from "@/lib/ownerEditorialGuard";
 import CanvaBrandKitPanel from "@/components/editor/CanvaBrandKitPanel";
 import RealMasterplanOverlay from "@/components/editor/RealMasterplanOverlay";
 import Render3DControlPanel from "@/components/editor/Render3DControlPanel";
@@ -273,6 +276,7 @@ export default function SiteEditor() {
   // Cloud CMS state
   const [cloudLoading, setCloudLoading] = useState(true);
   const [cloudEnabled, setCloudEnabled] = useState(false);
+  const [privateDraftMedia, setPrivateDraftMedia] = useState(true);
   const [productionHold, setProductionHold] = useState(true);
   const [cloudState, setCloudState] = useState(null);
   const [pinRequired, setPinRequired] = useState(true);
@@ -318,6 +322,12 @@ export default function SiteEditor() {
   const panoInputRef = useRef(null);
   const lastSyncedHashRef = useRef("");
   const autoSaveTimerRef = useRef(null);
+  const saveQueueRef = useRef(Promise.resolve());
+  const queuedSave = useCallback((snapshot, pin) => {
+    const task = saveQueueRef.current.catch(() => {}).then(() => saveCloudDraft(snapshot, pin));
+    saveQueueRef.current = task.catch(() => {});
+    return task;
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -390,6 +400,7 @@ export default function SiteEditor() {
       try {
         const adminData = await fetchAdminEditorState(trimmed);
         setCloudEnabled(Boolean(adminData.cloudEnabled));
+        setPrivateDraftMedia(Boolean(adminData.privateDraftMedia) || import.meta.env.VITE_OWNER_LIVE_STUDIO === "1");
         setProductionHold(adminData.productionHold !== false);
         setCloudState(adminData);
         setAdminAuthed(true);
@@ -426,6 +437,7 @@ export default function SiteEditor() {
   );
 
   const lockAdminSession = useCallback(() => {
+    if (privateDraftMedia && editorPin) void fetch("/api/editor?action=lock-session", { method: "POST", headers: { "x-editor-pin-encoded": encodeURIComponent(editorPin), "Content-Type": "application/json" }, body: "{}" }).catch(() => {});
     setAdminAuthed(false);
     setEditorPin("");
     setAuthError("");
@@ -435,7 +447,7 @@ export default function SiteEditor() {
       // ignore
     }
     showToast("Administrator session locked.");
-  }, [showToast]);
+  }, [showToast, privateDraftMedia, editorPin]);
 
   // Load public Cloud state on mount; if a session PIN exists, verify against /api/editor?action=admin-state
   const loadCloud = useCallback(async () => {
@@ -444,19 +456,19 @@ export default function SiteEditor() {
       const data = await fetchCloudEditorState(true);
       if (data) {
         setCloudEnabled(Boolean(data.cloudEnabled));
+        setPrivateDraftMedia(Boolean(data.privateDraftMedia) || import.meta.env.VITE_OWNER_LIVE_STUDIO === "1");
         setPinRequired(data.pinRequired !== false);
         setProductionHold(data.productionHold !== false);
         setCloudState(data);
-        if (data.cloudEnabled && editorPin) {
-          await unlockAdminSession(editorPin, true);
-        }
+        const savedPin = window.sessionStorage.getItem("ch_editor_pin") || "";
+        if (data.cloudEnabled && savedPin) await unlockAdminSession(savedPin, true);
       }
     } catch {
       setCloudEnabled(false);
     } finally {
       setCloudLoading(false);
     }
-  }, [editorPin, unlockAdminSession]);
+  }, [unlockAdminSession]);
 
   useEffect(() => {
     refreshLocalState();
@@ -468,7 +480,7 @@ export default function SiteEditor() {
 
   // Real-Time Cloud Auto-Save: debounce edits 1.4s and push draft silently when unlocked
   useEffect(() => {
-    if (!cloudEnabled || !adminAuthed || !editorPin) return undefined;
+    if (!cloudEnabled || !adminAuthed || !editorPin || busyAction === "uploading") return undefined;
     const snap = {
       text: textOverrides,
       media: mediaOverrides,
@@ -483,7 +495,7 @@ export default function SiteEditor() {
     setAutoSaveState("saving");
     autoSaveTimerRef.current = window.setTimeout(async () => {
       try {
-        const updated = await saveCloudDraft(snap, editorPin);
+        const updated = await queuedSave(snap, editorPin);
         lastSyncedHashRef.current = hash;
         setCloudState(updated);
         setAutoSaveState("saved");
@@ -497,7 +509,7 @@ export default function SiteEditor() {
         window.clearTimeout(autoSaveTimerRef.current);
       }
     };
-  }, [cloudEnabled, adminAuthed, editorPin, textOverrides, mediaOverrides, galleryOverrides]);
+  }, [cloudEnabled, adminAuthed, editorPin, textOverrides, mediaOverrides, galleryOverrides, busyAction, queuedSave]);
 
   const activePage = useMemo(
     () => EDITOR_PAGES.find((p) => p.id === pageId) || EDITOR_PAGES[0],
@@ -717,7 +729,7 @@ export default function SiteEditor() {
     setBusyAction("saving");
     try {
       const snap = currentSnapshot();
-      const updated = await saveCloudDraft(snap, editorPin);
+      const updated = await queuedSave(snap, editorPin);
       lastSyncedHashRef.current = JSON.stringify(snap);
       setAutoSaveState("saved");
       setCloudState(updated);
@@ -785,6 +797,8 @@ export default function SiteEditor() {
 
   const handleFileUpload = async (file) => {
     if (!file || !activeSlot) return;
+    if (privateDraftMedia && !adminAuthed) { showToast("Unlock the owner session before uploading private media.", "err"); return; }
+    if (isExcludedMediaName(file.name) || file.size > 250 * 1024 * 1024) { showToast("Excluded asset or file exceeds 250 MB.", "err"); return; }
     const isVideo = file.type.startsWith("video/") || /\.(mp4|webm|mov|m4v)$/i.test(file.name);
     const isImage = file.type.startsWith("image/") || /\.(jpe?g|png|webp|avif|gif)$/i.test(file.name);
     if (!isVideo && !isImage) {
@@ -792,11 +806,13 @@ export default function SiteEditor() {
       return;
     }
 
+    if (!activeSlot.acceptedKinds.includes(isVideo ? "video" : "image")) { showToast("This slot does not accept that media type.", "err"); return; }
     setBusyAction("uploading");
     try {
+      await saveQueueRef.current;
       const prev = mediaOverrides[activeSlot.id] || {};
       if (cloudEnabled && adminAuthed) {
-        const uploaded = await uploadFileToCloud(file, editorPin);
+        const uploaded = await uploadFileToCloud(file, editorPin, privateDraftMedia);
         setMediaOverride(activeSlot.id, {
           kind: uploaded.kind,
           blobKey: null,
@@ -811,7 +827,7 @@ export default function SiteEditor() {
           setCloudState((s) => (s ? { ...s, library: uploaded.library } : s));
         }
         showToast(
-          `Uploaded "${file.name}" to Vercel Cloud CDN! Click "Publish Live" when ready for all visitors.`,
+          `Uploaded "${file.name}" to ${privateDraftMedia ? "private draft storage" : "Vercel Cloud"}. Draft preview updated.`,
         );
       } else {
         const blobKey = `slot_${activeSlot.id}_${Date.now()}`;
@@ -838,8 +854,10 @@ export default function SiteEditor() {
   const handleApplyUrl = () => {
     if (!activeSlot || !urlInput.trim()) return;
     const trimmed = urlInput.trim();
+    if (isExcludedMediaName(trimmed) || !/^(https:\/\/|\/(?!\/))/.test(trimmed)) { showToast("Use an approved HTTPS or same-origin asset; ARCH-004/008 are excluded.", "err"); return; }
     const inferredVideo =
       urlKind === "video" || /\.(mp4|webm|mov|m4v)(\?|$)/i.test(trimmed);
+    if (!activeSlot.acceptedKinds.includes(inferredVideo ? "video" : "image")) { showToast("This slot does not accept that media type.", "err"); return; }
     const prev = mediaOverrides[activeSlot.id] || {};
     setMediaOverride(activeSlot.id, {
       kind: inferredVideo ? "video" : "image",
@@ -897,12 +915,15 @@ export default function SiteEditor() {
 
   const handleGalleryUpload = async (file) => {
     if (!file || !selectedGalleryId) return;
+    if (privateDraftMedia && !adminAuthed) { showToast("Unlock the owner session before uploading private media.", "err"); return; }
+    if (isExcludedMediaName(file.name) || file.size > 250 * 1024 * 1024 || !/^(image|video)\//.test(file.type)) { showToast("Excluded, unsupported, or oversized media.", "err"); return; }
     setBusyAction("uploading");
     try {
+      await saveQueueRef.current;
       let url;
       const isVideo = file.type.startsWith("video/") || /\.(mp4|webm|mov|m4v)$/i.test(file.name);
       if (cloudEnabled && adminAuthed) {
-        const uploaded = await uploadFileToCloud(file, editorPin);
+        const uploaded = await uploadFileToCloud(file, editorPin, privateDraftMedia);
         url = uploaded.url;
         if (uploaded.library) {
           setCloudState((s) => (s ? { ...s, library: uploaded.library } : s));
@@ -1434,6 +1455,7 @@ export default function SiteEditor() {
     clickToEdit,
   );
   const activePreview = activeSlot ? resolvePreviewMedia(activeSlot) : null;
+  const studioLocked = privateDraftMedia && !adminAuthed;
   const cloudLibrary = cloudState?.library || [];
   const cloudRevisions = cloudState?.revisions || [];
 
@@ -1630,6 +1652,7 @@ export default function SiteEditor() {
           <button
             type="button"
             onClick={handleExport}
+            disabled={studioLocked}
             className="inline-flex h-7 items-center border border-white/15 bg-[#242126] px-2 text-[#E5DDD2] hover:border-[#C4AD8A]"
             title="Export JSON backup"
           >
@@ -1638,6 +1661,7 @@ export default function SiteEditor() {
           <button
             type="button"
             onClick={() => importInputRef.current?.click()}
+            disabled={studioLocked}
             className="inline-flex h-7 items-center border border-white/15 bg-[#242126] px-2 text-[#E5DDD2] hover:border-[#C4AD8A]"
             title="Import JSON backup"
           >
@@ -1694,7 +1718,7 @@ export default function SiteEditor() {
               setShowLeftDrawer(true);
             }}
             className="inline-flex h-7 items-center gap-1 rounded bg-[#2563EB] px-2.5 font-editorial-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-white hover:bg-[#1D4ED8]"
-            title="Open Base44 AI Studio Copilot"
+            title="Open editing tools and AI rewrite"
           >
             <Sparkles className="h-3 w-3" />
             <span>AI</span>
@@ -1823,7 +1847,7 @@ export default function SiteEditor() {
       )}
 
       {/* Main 4-in-1 Studio Workspace: Far-Left Dock + Left Drawer + Center Canvas + Right Adobe Inspector */}
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
+      {studioLocked ? <div className="flex flex-1 items-center justify-center px-6 text-center text-[#4A3B34]"><p role="status">Unlock the Owner Editor with your Administrator PIN to view and edit the private draft.</p></div> : <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
         <div className="flex min-h-0 flex-1 overflow-hidden lg:contents">
           {/* FAR-LEFT WIX / CANVA ICON DOCK */}
           <nav
@@ -1831,12 +1855,12 @@ export default function SiteEditor() {
             className="flex w-[66px] shrink-0 flex-col items-center gap-1 border-r border-[#2D2A30] bg-[#161518] py-2.5 text-[#A49386]"
           >
             {[
-              { id: "media", label: "Layers", icon: ImageIcon, count: totalMediaEdits },
+              { id: "media", label: "Media", icon: ImageIcon, count: totalMediaEdits },
               { id: "text", label: "Copy", icon: Type, count: totalTextEdits },
               { id: "render3d", label: "Visuals", icon: Box, count: 0 },
               { id: "portal", label: "Portal", icon: Globe, count: 0 },
               { id: "brand", label: "Brand", icon: Palette, count: 0 },
-              { id: "ai", label: "Base44", icon: Sparkles, count: 0 },
+              { id: "ai", label: "AI Studio", icon: Sparkles, count: 0 },
               { id: "sheets", label: "Sheets", icon: Table2, count: 0 },
               { id: "galleries", label: "Gallery", icon: Layers, count: totalGalleryEdits },
               { id: "revisions", label: "Cloud", icon: History, count: cloudRevisions.length },
@@ -1976,6 +2000,7 @@ export default function SiteEditor() {
                             <textarea
                               rows={3}
                               value={row.currentEn}
+                              disabled={privateDraftMedia && isLockedEditorialKey(row.path)}
                               onChange={(e) =>
                                 setTextOverride("en", row.path, e.target.value, row.defaultEn)
                               }
@@ -1985,6 +2010,7 @@ export default function SiteEditor() {
                             <input
                               type="text"
                               value={row.currentEn}
+                              disabled={privateDraftMedia && isLockedEditorialKey(row.path)}
                               onChange={(e) =>
                                 setTextOverride("en", row.path, e.target.value, row.defaultEn)
                               }
@@ -2000,6 +2026,7 @@ export default function SiteEditor() {
                             <textarea
                               rows={3}
                               value={row.currentTh}
+                              disabled={privateDraftMedia && isLockedEditorialKey(row.path)}
                               onChange={(e) =>
                                 setTextOverride("th", row.path, e.target.value, row.defaultTh)
                               }
@@ -2009,6 +2036,7 @@ export default function SiteEditor() {
                             <input
                               type="text"
                               value={row.currentTh}
+                              disabled={privateDraftMedia && isLockedEditorialKey(row.path)}
                               onChange={(e) =>
                                 setTextOverride("th", row.path, e.target.value, row.defaultTh)
                               }
@@ -2017,6 +2045,7 @@ export default function SiteEditor() {
                           )}
                         </div>
                       </div>
+                      <EditorialRewritePanel row={row} pin={editorPin} enabled={adminAuthed && cloudEnabled && productionHold} />
                     </div>
                   );
                 })}
@@ -2339,6 +2368,13 @@ export default function SiteEditor() {
 
             {/* ── TAB 2D: BASE44 AI STUDIO COPILOT & BRAND GUARD ── */}
             {mode === "ai" && (
+              <div className="space-y-3">
+                <div className="border border-[#D8D0C5] bg-white p-3">
+                  <h3 className="font-display text-lg text-[#4A3B34]">AI editorial rewrite</h3>
+                  <p className="mt-1 text-xs text-[#625D58]">Select a supported text field in Copy, then request an English or Thai suggestion. Review and apply to your draft; never publishes automatically.</p>
+                  <button type="button" className="mt-2 border border-[#4A3B34] px-3 py-1.5 text-xs text-[#4A3B34]" onClick={() => { setMode("text"); setSearch(""); setOnlyModified(false); setCanvasStage("site"); }}>Open Copy Editor</button>
+                </div>
+              {privateDraftMedia && <OwnerLivePanel adminAuthed={adminAuthed} editorPin={editorPin} activePage={activePage} textOverrides={textOverrides} showToast={showToast} onDraft={() => { setPreviewState("draft"); setCanvasStage("site"); }} />}
               <Base44CommandPanel
                 activePage={activePage}
                 activeSlot={activeSlot}
@@ -2347,6 +2383,7 @@ export default function SiteEditor() {
                 onExecuteCommand={handleBase44Command}
                 onAutoFixBrand={handleAutoFixBrand}
               />
+              </div>
             )}
 
             {/* ── TAB 2B: TABLE & GOOGLE SHEETS BULK EDITOR ── */}
@@ -2453,6 +2490,7 @@ export default function SiteEditor() {
                             <textarea
                               rows={2}
                               value={row.currentEn}
+                              disabled={privateDraftMedia && isLockedEditorialKey(row.path)}
                               onChange={(e) =>
                                 setTextOverride("en", row.path, e.target.value, row.defaultEn)
                               }
@@ -2463,6 +2501,7 @@ export default function SiteEditor() {
                             <textarea
                               rows={2}
                               value={row.currentTh}
+                              disabled={privateDraftMedia && isLockedEditorialKey(row.path)}
                               onChange={(e) =>
                                 setTextOverride("th", row.path, e.target.value, row.defaultTh)
                               }
@@ -3097,7 +3136,7 @@ export default function SiteEditor() {
             />
           </aside>
         )}
-      </div>
+      </div>}
     </div>
   );
 }

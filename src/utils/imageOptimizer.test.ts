@@ -30,3 +30,12 @@ test('builds imgix auto-format WebP URLs and responsive srcSet', () => {
   const url = buildCdnImageUrl('/assets/estate-lake.webp', 1200, 'imgix', 'https://creston.imgix.net');
   assert.equal(url, 'https://creston.imgix.net/assets/estate-lake.webp?auto=format,compress&q=82&w=1200&fit=max');
 });
+
+
+test('private studio media stays same-origin even with an image CDN configured', () => {
+  const src = '/api/editor?action=studio-media&pathname=site-editor%2Fpreview%2Flatest-unified-20261224%2Fmedia%2Fphotos%2Ftest.jpg';
+  for (const provider of ['cloudinary', 'imgix']) {
+    const result = resolveOptimizedImage(src, { w: 1600, h: 900 }, { provider, base: 'https://cdn.example.test' });
+    assert.deepEqual(result, { src });
+  }
+});

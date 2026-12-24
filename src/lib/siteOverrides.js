@@ -277,14 +277,20 @@ export async function rollbackCloudRevision(revisionId, pin = "") {
   return data;
 }
 
-export async function uploadFileToCloud(file, pin = "") {
+export async function uploadFileToCloud(file, pin = "", privateDraft = false) {
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
   const isVideo = file.type.startsWith("video/") || /\.(mp4|webm|mov|m4v)$/i.test(file.name);
   const folder = isVideo ? "site-editor/videos" : "site-editor/photos";
-  const pathname = `${folder}/${Date.now()}-${safeName}`;
+  // Resolve the server-selected namespace; never upload into another preview's draft.
+  const studio = privateDraft ? await fetchAdminEditorState(pin) : null;
+  if (privateDraft && (!studio?.privateDraftMedia || !studio?.studioMediaPrefix)) {
+    throw new Error("Private draft storage is unavailable for this preview.");
+  }
+  const pathname = privateDraft ? `${studio.studioMediaPrefix}${isVideo ? "videos" : "photos"}/${Date.now()}-${safeName.slice(0, 180)}` : `${folder}/${Date.now()}-${safeName}`;
 
   const blob = await blobUpload(pathname, file, {
-    access: "public",
+    access: privateDraft ? "private" : "public",
+    multipart: file.size > 10 * 1024 * 1024,
     handleUploadUrl: "/api/editor?action=upload-token",
     headers: pin ? { "x-editor-pin-encoded": encodeURIComponent(pin) } : undefined,
   });
@@ -303,8 +309,9 @@ export async function uploadFileToCloud(file, pin = "") {
     }),
   });
   const regData = await regRes.json().catch(() => ({}));
+  if (!regRes.ok || !regData.ok || !regData?.asset?.url) throw new Error(regData.error || "Media upload completed but library registration failed. No replacement applied.");
   return {
-    url: blob.url,
+    url: regData.asset.url,
     pathname: blob.pathname,
     kind: isVideo ? "video" : "image",
     mime: file.type || (isVideo ? "video/mp4" : "image/jpeg"),

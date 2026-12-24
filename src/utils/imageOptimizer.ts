@@ -50,6 +50,10 @@ export function resolveOptimizedImage(
   meta?: { w?: number; h?: number; s?: string },
   envOverride?: { provider?: string; base?: string },
 ): OptimizedImageSource {
+  if (src.startsWith('/api/editor?') && new URLSearchParams(src.split('?')[1]).get('action') === 'studio-media') {
+    return { src };
+  }
+
   const rawProvider = (envOverride?.provider ?? import.meta.env?.VITE_IMAGE_CDN_PROVIDER ?? '').trim().toLowerCase();
   const cdnBase = (envOverride?.base ?? import.meta.env?.VITE_IMAGE_CDN_BASE ?? '').trim();
 
