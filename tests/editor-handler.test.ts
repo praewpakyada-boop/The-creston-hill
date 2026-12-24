@@ -218,3 +218,22 @@ test("encoded Unicode PIN is verified without exposing credentials", async () =>
   }
   agent.assertNoPendingInterceptors();
 });
+
+
+test("AI rewrite rejects unauthenticated and production requests before provider access", async (t) => {
+  const dispatch = t.mock.method(agent, "dispatch");
+  const body = { key: "home.hero.lead", lang: "th", source: "ที่ดินเขาใหญ่", instruction: "" };
+  assert.equal((await invoke("ai-rewrite", { pin: null, body })).status, 401);
+  assert.equal((await invoke("ai-rewrite", { body })).status, 403);
+  process.env.VERCEL_ENV = "preview";
+  assert.equal((await invoke("ai-rewrite", { body: { ...body, key: "nav.home" } })).status, 400);
+  assert.equal(dispatch.mock.callCount(), 0);
+});
+test("AI rewrite input and output policy protects locked fields and facts", async () => {
+  const { parseRewrite, validateRewrite } = await import("../api/_lib/editorialRewrite.ts");
+  assert.ok(parseRewrite({ key: "home.hero.lead", lang: "en", source: "Private land", instruction: "" }));
+  assert.equal(parseRewrite({ key: "legal.privacy", lang: "en", source: "Private land", instruction: "" }), null);
+  assert.equal(validateRewrite("4 references", "5 references"), null);
+  assert.equal(validateRewrite("Private land", "Luxury villa for sale"), null);
+  assert.equal(validateRewrite("Private land", "Private land in Khao Yai"), "Private land in Khao Yai");
+});
