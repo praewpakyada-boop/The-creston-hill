@@ -74,7 +74,7 @@ body,
   padding-inline: var(--heritage-margin);
 }
 
-/* Refined Diamond Ornaments (Editorial Chapter Markers) */
+/* Refined Diamond Ornaments — 4-Variant Architectural Monograph Family */
 [data-heritage] .editorial-diamond {
   width: var(--heritage-diamond);
   height: var(--heritage-diamond);
@@ -89,6 +89,57 @@ body,
   transform: rotate(45deg);
   flex-shrink: 0;
   border-radius: 0;
+}
+
+[data-heritage] .editorial-diamond--outline {
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  border: 1px solid var(--champagne-stone);
+  background: transparent;
+  border-radius: 0;
+}
+
+[data-heritage] .editorial-diamond--double {
+  position: relative;
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  border: 1px solid var(--champagne-stone);
+  background: transparent;
+}
+
+[data-heritage] .editorial-diamond--double::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid var(--champagne-stone);
+}
+
+[data-heritage] .editorial-diamond-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+[data-heritage] .editorial-diamond-rule::before,
+[data-heritage] .editorial-diamond-rule::after {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background: var(--champagne-stone);
+  opacity: 0.65;
+}
+
+[data-heritage] .editorial-diamond-triple {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
 /* Square-Edge Architectural Photography Discipline (Zero Decorative Arches / Blobby Corners) */
