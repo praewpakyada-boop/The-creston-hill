@@ -8,7 +8,7 @@ import test, { after, afterEach, beforeEach } from "node:test";
 import { MockAgent, getGlobalDispatcher, setGlobalDispatcher } from "undici";
 import editorHandler from "../api/editor.ts";
 
-const keys = ["BLOB_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_BLOB_TOKEN", "SITE_EDITOR_PIN", "VERCEL_ENV", "VERCEL_BLOB_RETRIES", "VERCEL_BLOB_API_URL"];
+const keys = ["BLOB_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_BLOB_TOKEN", "SITE_EDITOR_PIN", "VERCEL_ENV", "VERCEL_GIT_COMMIT_REF", "VERCEL_BLOB_RETRIES", "VERCEL_BLOB_API_URL"];
 const originalEnv = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
 new Response();
 const originalDispatcher = getGlobalDispatcher();
@@ -202,4 +202,35 @@ test("preview deployments write drafts to an isolated path and only read product
   assert.equal(written.draft.text.en["home.title"], "Preview draft");
   assert.equal(written.published.text.en["home.title"], "Approved EN", "seeded read-only from production");
   agent.assertNoPendingInterceptors(); // no PUT to the production pathname was intercepted or made
+});
+
+test("isolated live studio seeds latest hero and writes only to its own private draft", async () => {
+  process.env.VERCEL_ENV = "preview";
+  process.env.VERCEL_GIT_COMMIT_REF = "preview/owner-live-studio-20261224";
+  const path = "site-editor/preview/owner-live-studio-20261224/private-state-v3.json";
+  interceptRead(path, { status: 404, body: "Not found" });
+  interceptRead("site-editor/private-state-v3.json", { status: 200, body: JSON.stringify(stateFixture()) });
+  const start = await invoke("admin-state", { method: "GET" });
+  assert.equal(start.status, 200);
+  assert.equal(start.payload.privateDraftMedia, true);
+  assert.equal(start.payload.productionHold, true);
+  assert.equal(start.payload.draft.media["home.hero.media"].src, "/media/home-hero-owner-20261224.mp4");
+  interceptRead(path, { status: 404, body: "Not found" });
+  interceptRead("site-editor/private-state-v3.json", { status: 200, body: JSON.stringify(stateFixture()) });
+  let written: any;
+  interceptWrite(path, b => { written = b; });
+  const saved = await invoke("save-draft", { body: { ...start.payload.draft } });
+  assert.equal(saved.status, 200);
+  assert.equal(written.published.revisionId, "rev_live");
+  assert.equal(written.draft.media["home.hero.media"].src, "/media/home-hero-owner-20261224.mp4");
+  agent.assertNoPendingInterceptors();
+});
+
+test("AI and private draft media reject anonymous access; locked copy and publish remain blocked", async () => {
+  process.env.VERCEL_ENV = "preview";
+  process.env.VERCEL_GIT_COMMIT_REF = "preview/owner-live-studio-20261224";
+  assert.equal((await invoke("ai-copy", { pin: null })).status, 401);
+  assert.equal((await invoke("studio-media", { method: "GET", pin: null })).status, 401);
+  assert.equal((await invoke("ai-copy", { body: { key: "nav.home", en: "Home", th: "หน้าแรก", instruction: "Rewrite" } })).status, 400);
+  assert.equal((await invoke("publish", { body: {} })).status, 423);
 });

@@ -277,14 +277,15 @@ export async function rollbackCloudRevision(revisionId, pin = "") {
   return data;
 }
 
-export async function uploadFileToCloud(file, pin = "") {
+export async function uploadFileToCloud(file, pin = "", privateDraft = false) {
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
   const isVideo = file.type.startsWith("video/") || /\.(mp4|webm|mov|m4v)$/i.test(file.name);
   const folder = isVideo ? "site-editor/videos" : "site-editor/photos";
-  const pathname = `${folder}/${Date.now()}-${safeName}`;
+  const pathname = privateDraft ? `site-editor/preview/owner-live-studio-20261224/media/${isVideo ? "videos" : "photos"}/${Date.now()}-${safeName.slice(0, 180)}` : `${folder}/${Date.now()}-${safeName}`;
 
   const blob = await blobUpload(pathname, file, {
-    access: "public",
+    access: privateDraft ? "private" : "public",
+    multipart: file.size > 10 * 1024 * 1024,
     handleUploadUrl: "/api/editor?action=upload-token",
     headers: pin ? { "x-editor-pin": pin } : undefined,
   });
@@ -303,8 +304,9 @@ export async function uploadFileToCloud(file, pin = "") {
     }),
   });
   const regData = await regRes.json().catch(() => ({}));
+  if (!regRes.ok || !regData?.asset?.url) throw new Error(regData?.error || "Asset registration failed.");
   return {
-    url: blob.url,
+    url: regData.asset.url,
     pathname: blob.pathname,
     kind: isVideo ? "video" : "image",
     mime: file.type || (isVideo ? "video/mp4" : "image/jpeg"),
