@@ -13,6 +13,8 @@ export default function Enquiry() {
   const c = t.contact;
   const [params] = useSearchParams();
   const asked = params.get("interest") || params.get("intent");
+  const rawPlot = params.get("plot") || "";
+  const initialPlot = /^[A-G](?:[1-3]-)?\d{1,2}$/i.test(rawPlot.trim()) ? rawPlot.trim().toUpperCase() : "";
   const initialInterest = normalizeInterest(asked);
   usePageMeta(c.metaTitle, c.metaDesc, { image: "/assets/enquiry-gate-hero.jpg" });
 
@@ -210,7 +212,7 @@ export default function Enquiry() {
                     {isThai ? "ฝากข้อความเพื่อให้นัดหมาย" : "We are here for you"}
                   </h2>
                   <div className="mt-8">
-                    <EnquiryForm initialInterest={initialInterest} />
+                    <EnquiryForm initialInterest={initialInterest} initialPlot={initialPlot} />
                   </div>
                   </div>
                 </div>

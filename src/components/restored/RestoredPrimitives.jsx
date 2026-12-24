@@ -40,9 +40,7 @@ export function DescriptorStrip({ items = null, className = "" }) {
           >
             {label}
           </span>
-          <span aria-hidden="true" className="text-[10px] text-[#C4AD8A]">
-            ·
-          </span>
+          <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
         </div>
       ))}
     </div>
@@ -67,9 +65,7 @@ export function DescriptorStrip({ items = null, className = "" }) {
                 {label}
               </span>
               {idx < labels.length - 1 && (
-                <span aria-hidden="true" className="text-[10px] text-[#C4AD8A]">
-                  ·
-                </span>
+                <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
               )}
             </div>
           ))}
