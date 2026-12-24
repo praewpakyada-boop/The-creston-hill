@@ -186,17 +186,6 @@ export default function Footer() {
                   </span>
                 ))}
               </p>
-              <p
-                className={`mt-2 flex items-center gap-2 font-editorial-sans text-[11.5px] text-[#C4AD8A] ${
-                  isThai ? "tracking-normal" : "tracking-[0.12em]"
-                }`}
-                data-testid="footer-philosophy-signature"
-              >
-                <span aria-hidden="true" className="inline-block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
-                <span>
-                  {isThai ? "ความสงบคือที่สุดของความมีระดับ" : "Serenity Is the Ultimate Sophistication."}
-                </span>
-              </p>
             </div>
           </div>
 

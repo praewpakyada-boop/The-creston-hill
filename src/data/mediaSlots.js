@@ -28,9 +28,42 @@ export const MEDIA_PAGES = [
   { id: "banners", labelEn: "Shared Appointment Banners", labelTh: "แบนเนอร์นัดหมายส่วนกลาง", route: "/" },
 ];
 
+const HOME_ARCH_DEFAULTS = {
+  "creston-i": {
+    src: "/assets/creston-i-home-front.jpg",
+    focal: { x: 50, y: 34 },
+    altEn: "Creston I completed architectural reference — stone, warm timber and pitched rooflines against Khao Yai hills",
+    altTh: "แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง Creston I ท่ามกลางแนวทิวเขาใหญ่",
+  },
+  "creston-ii": {
+    src: "/assets/creston-ii-home-front.jpg",
+    focal: { x: 50, y: 32 },
+    altEn: "Creston II completed architectural reference — single-storey American Contemporary elevation framed by mature trees",
+    altTh: "แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง Creston II อาคารชั้นเดียวท่ามกลางร่มไม้ใหญ่และขุนเขา",
+  },
+  "creston-iii": {
+    src: "/assets/creston-iii-home-front.jpg",
+    focal: { x: 50, y: 30 },
+    altEn: "Creston III completed architectural reference — dressed natural stone masonry and timber gable eaves",
+    altTh: "แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง Creston III งานหินธรรมชาติและจั่วไม้สไตล์ American Contemporary",
+  },
+  "creston-iv": {
+    src: "/assets/creston-iv-lakeside-master.jpg",
+    focal: { x: 52, y: 42 },
+    altEn: "Creston IV completed architectural reference — authentic three-quarter lakeside perspective set against Khao Yai hills",
+    altTh: "แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง Creston IV มุมมองสามส่วนริมผืนน้ำท่ามกลางทิวเขาใหญ่",
+  },
+};
+
 export const MEDIA_SLOTS = [
   ...RESIDENCES.map(({ slug }) => {
     const name = `Creston ${slug.slice("creston-".length).toUpperCase()}`;
+    const preset = HOME_ARCH_DEFAULTS[slug] || {
+      src: `/assets/${slug}-home-front.jpg`,
+      focal: { x: 50, y: 36 },
+      altEn: `${name} completed architectural reference`,
+      altTh: `แบบอ้างอิงทางสถาปัตยกรรมที่สร้างจริง ${name}`,
+    };
     return {
       id: `home.architecture.${slug}`,
       page: "home",
@@ -40,9 +73,9 @@ export const MEDIA_SLOTS = [
       aspectRatio: "16:9",
       essential: false,
       defaultKind: "image",
-      defaultSrc: `/assets/${slug}-home-front.jpg`,
-      defaultFocal: { x: 50, y: 50 },
-      defaultAlt: { en: `${name} front elevation`, th: `ด้านหน้าบ้าน ${name}` },
+      defaultSrc: preset.src,
+      defaultFocal: preset.focal,
+      defaultAlt: { en: preset.altEn, th: preset.altTh },
     };
   }),
   // ── HOMEPAGE ────────────────────────────────────────────────────────────────

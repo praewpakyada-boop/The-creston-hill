@@ -1494,11 +1494,11 @@ const en = {
       "alt": "Golden hour light over the misty valley hills and tranquil lake at The Creston Hill, Khao Yai"
     },
     "taglineLines": [
-      "Where Nature Shapes",
-      "a Finer Life."
+      "Serenity Is the Ultimate",
+      "Sophistication."
     ],
     "logo": "THE CRESTON HILL",
-    "tagline": "Where Nature Shapes a Finer Life.",
+    "tagline": "Serenity Is the Ultimate Sophistication.",
     "locationLine": "KHAO YAI · THAILAND",
     "explore": "Explore the estate",
     "contact": "Estate advisory team",

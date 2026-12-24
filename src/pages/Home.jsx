@@ -677,6 +677,16 @@ export default function Home({ preview = false }) {
         <div className="mt-14 w-full">
           <CrestonChapterAccordion />
         </div>
+
+        {/* Mandatory Architectural-Reference Disclaimer (Land-Only Business Model) */}
+        <div className="container-x mt-8 text-left">
+          <p
+            className="max-w-3xl font-editorial-sans text-[13px] leading-[1.72] text-[#625D58]"
+            data-testid="home-architectural-references-disclaimer"
+          >
+            {h.architecturalReferences.note}
+          </p>
+        </div>
       </section>
       </EditorialSequence>
     </div>

@@ -49,6 +49,30 @@
   border-radius: 0;
 }
 
+/* Luminous Architectural Editorial Non-Destructive Grading — Four Perspectives on Home (Creston I–IV)
+   Tames oversaturated skies, neon greens & orange HDR cast into soft mist-blue skies,
+   muted olive Khao Yai foliage, luminous highlights, soft walnut shadows & authentic stone/timber tones. */
+[data-heritage] .heritage-arch-plate-img {
+  border-radius: 0;
+  filter: saturate(0.73) contrast(0.93) brightness(1.04) sepia(0.07);
+}
+
+[data-heritage] .heritage-arch-plate-img[data-arch-grade="creston-i"] {
+  filter: saturate(0.71) contrast(0.92) brightness(1.04) sepia(0.08);
+}
+
+[data-heritage] .heritage-arch-plate-img[data-arch-grade="creston-ii"] {
+  filter: saturate(0.70) contrast(0.92) brightness(1.04) sepia(0.06);
+}
+
+[data-heritage] .heritage-arch-plate-img[data-arch-grade="creston-iii"] {
+  filter: saturate(0.74) contrast(0.93) brightness(1.04) sepia(0.07);
+}
+
+[data-heritage] .heritage-arch-plate-img[data-arch-grade="creston-iv"] {
+  filter: saturate(0.75) contrast(0.94) brightness(1.03) sepia(0.06);
+}
+
 /* Editorial Spacing Presets controlled by Owner Live Studio */
 [data-heritage] [data-heritage-spacing="compact"] {
   --heritage-section: var(--heritage-section-compact);

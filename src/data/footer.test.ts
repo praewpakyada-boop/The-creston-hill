@@ -22,7 +22,7 @@ test('footer navigation has exact six labels in exact order mapped to existing r
 });
 
 test('footer tagline matches exact editorial copy', () => {
-  assert.equal(en.footer.tagline, 'Where Nature Shapes a Finer Life.');
+  assert.equal(en.footer.tagline, 'Serenity Is the Ultimate Sophistication.');
 });
 
 test('contact data contains exact verified telephone, email, Google Maps, and Facebook destinations', () => {
