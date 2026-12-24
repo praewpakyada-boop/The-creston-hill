@@ -437,7 +437,7 @@
   color: #625d58;
 }
 
-/* ── FUTURISTIC SPATIAL VIEWPORT & HUD ────────────────────────────────────── */
+/* ── INTEGRATED ARCHITECTURAL ATLAS STAGE (FLUSH TOP-TO-BOTTOM) ───────────── */
 .mapColumn {
   display: flex;
   flex-direction: column;
@@ -446,6 +446,9 @@
 
 .stage {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   overflow: hidden;
   transition: background-color 320ms ease, border-color 320ms ease;
 }
@@ -461,18 +464,35 @@
   background-image: var(--heritage-texture-light, none);
   background-size: var(--heritage-texture-size, 256px 256px);
   border: 1px solid #c4ad8a;
-  box-shadow: inset 0 0 0 6px #efe7dc, inset 0 0 0 7px #d8d0c5;
 }
 
-.hudTopLeft {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 3;
+.atlasHeader {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.stageCad .atlasHeader {
+  background: rgba(24, 19, 16, 0.72);
+  border-bottom: 1px solid rgba(196, 173, 138, 0.22);
+}
+
+.stagePaper .atlasHeader {
+  background-color: #efe7dc;
+  background-image: var(--heritage-texture-light, none);
+  background-size: var(--heritage-texture-size, 256px 256px);
+  border-bottom: 1px solid #d8d0c5;
+}
+
+.atlasHeaderLeft,
+.atlasHeaderRight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
 .modeSwitch {
@@ -482,15 +502,13 @@
 }
 
 .stageCad .modeSwitch {
-  background: rgba(24, 19, 16, 0.84);
-  border: 1px solid rgba(196, 173, 138, 0.4);
-  backdrop-filter: blur(8px);
+  background: rgba(24, 19, 16, 0.88);
+  border: 1px solid rgba(196, 173, 138, 0.42);
 }
 
 .stagePaper .modeSwitch {
-  background: rgba(247, 242, 234, 0.94);
-  border: 1px solid #d8d0c5;
-  backdrop-filter: blur(8px);
+  background: #f7f2ea;
+  border: 1px solid #c4ad8a;
 }
 
 .modeButton {
@@ -498,7 +516,7 @@
   align-items: center;
   gap: 6px;
   min-height: 30px;
-  padding: 4px 11px;
+  padding: 4px 12px;
   border: 0;
   background: transparent;
   font-family: var(--font-editorial-sans, Arial, sans-serif);
@@ -539,52 +557,41 @@
 .mapTag {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  padding: 6px 12px;
+  padding: 0 4px;
   pointer-events: none;
 }
 
 .stageCad .mapTag {
-  background: rgba(24, 19, 16, 0.72);
-  border: 1px solid rgba(247, 242, 234, 0.14);
-  color: rgba(247, 242, 234, 0.72);
-  backdrop-filter: blur(6px);
+  color: rgba(247, 242, 234, 0.56);
 }
 
 .stagePaper .mapTag {
-  background: rgba(247, 242, 234, 0.92);
-  border: 1px solid #d8d0c5;
-  color: #625d58;
+  color: #81736a;
 }
 
 .compass {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 2;
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   pointer-events: none;
 }
 
 .stageCad .compass {
   background: rgba(24, 19, 16, 0.78);
-  border: 1px solid rgba(196, 173, 138, 0.36);
-  backdrop-filter: blur(6px);
+  border: 1px solid rgba(196, 173, 138, 0.34);
 }
 
 .stagePaper .compass {
-  background: rgba(247, 242, 234, 0.92);
+  background: #f7f2ea;
   border: 1px solid #d8d0c5;
 }
 
 .compassN {
   font-family: var(--font-display, Georgia, serif);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1;
   letter-spacing: 0.08em;
 }
@@ -598,18 +605,46 @@
 }
 
 .compassNeedle {
-  margin-top: 4px;
+  margin-top: 3px;
   width: 1px;
-  height: 13px;
+  height: 10px;
   background: linear-gradient(180deg, #c4ad8a 0%, rgba(196, 173, 138, 0.25) 100%);
 }
 
-.hudBottomLeft {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  z-index: 2;
-  pointer-events: none;
+.canvasWrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 1.8vw, 24px);
+  min-height: 560px;
+}
+
+.atlasFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+}
+
+.stageCad .atlasFooter {
+  background: rgba(24, 19, 16, 0.72);
+  border-top: 1px solid rgba(196, 173, 138, 0.22);
+}
+
+.stagePaper .atlasFooter {
+  background-color: #efe7dc;
+  background-image: var(--heritage-texture-light, none);
+  background-size: var(--heritage-texture-size, 256px 256px);
+  border-top: 1px solid #d8d0c5;
+}
+
+.atlasFooterLeft {
+  display: inline-flex;
+  align-items: center;
 }
 
 .hoverBadge,
@@ -617,42 +652,36 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
-  padding: 6px 13px;
   font-family: var(--font-editorial-sans, Arial, sans-serif);
   font-size: 10.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  backdrop-filter: blur(8px);
 }
 
 .stageCad .hoverBadge {
-  background: rgba(24, 19, 16, 0.9);
-  border: 1px solid rgba(196, 173, 138, 0.65);
   color: #f7f2ea;
 }
 
 .stageCad .telemetryPill {
-  background: rgba(24, 19, 16, 0.72);
-  border: 1px solid rgba(247, 242, 234, 0.14);
   color: rgba(247, 242, 234, 0.72);
 }
 
 .stagePaper .hoverBadge {
-  background: rgba(74, 59, 52, 0.92);
-  border: 1px solid #4a3b34;
-  color: #f7f2ea;
+  color: #4a3b34;
+  font-weight: 500;
 }
 
 .stagePaper .telemetryPill {
-  background: rgba(247, 242, 234, 0.92);
-  border: 1px solid #d8d0c5;
   color: #625d58;
 }
 
 .badgePlotId {
   color: #c4ad8a;
   font-weight: 600;
+}
+
+.stagePaper .badgePlotId {
+  color: #4a3b34;
 }
 
 .badgeSep {
@@ -671,8 +700,9 @@
 .map {
   display: block;
   width: 100%;
-  aspect-ratio: 1116 / 860;
-  max-height: 76vh;
+  height: 100%;
+  min-height: 540px;
+  max-height: 760px;
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -782,10 +812,6 @@
 
 /* ── ZOOM CONSOLE ─────────────────────────────────────────────────────────── */
 .controls {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  z-index: 2;
   display: flex;
   gap: 6px;
   align-items: center;
@@ -795,14 +821,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 52px;
-  min-height: 36px;
-  padding: 0 10px;
+  min-width: 48px;
+  min-height: 34px;
+  padding: 0 8px;
   font-family: var(--font-editorial-sans, Arial, sans-serif);
   font-size: 10.5px;
   letter-spacing: 0.12em;
   font-variant-numeric: tabular-nums;
-  backdrop-filter: blur(8px);
 }
 
 .stageCad .zoomReadout {
@@ -812,18 +837,17 @@
 }
 
 .stagePaper .zoomReadout {
-  background: rgba(247, 242, 234, 0.94);
+  background: #f7f2ea;
   border: 1px solid #d8d0c5;
   color: #625d58;
 }
 
 .controls button {
-  min-width: 36px;
-  min-height: 36px;
-  padding: 0 11px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0 10px;
   font-size: 15px;
   cursor: pointer;
-  backdrop-filter: blur(8px);
   transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
@@ -841,7 +865,7 @@
 
 .stagePaper .controls button {
   border: 1px solid #d8d0c5;
-  background: rgba(247, 242, 234, 0.94);
+  background: #f7f2ea;
   color: #4a3b34;
 }
 
@@ -859,9 +883,9 @@
 }
 
 .help {
-  margin: 12px 0 0;
-  font-size: 12px;
-  line-height: 1.65;
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
 }
 
 .sectionCad .help {
@@ -901,8 +925,13 @@
   .layout {
     grid-template-columns: 1fr;
   }
+  .canvasWrap {
+    min-height: 0;
+    padding: 8px;
+  }
   .map {
-    aspect-ratio: 1116 / 1190;
+    min-height: 0;
+    aspect-ratio: 1110 / 1218;
     max-height: none;
   }
   .mapTag {

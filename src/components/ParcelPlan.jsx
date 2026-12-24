@@ -4,18 +4,18 @@ import { useLanguage } from "@/context/LanguageContext";
 import { PARCEL_ZONES } from "@/data/parcelPlan";
 import styles from "./ParcelPlan.module.css";
 
-const FULL_VIEW = { x: 420, y: 35, w: 1116, h: 1190 };
+const FULL_VIEW = { x: 425, y: 18, w: 1110, h: 1218 };
 
 /** Refined Khao Yai Botanical Estate palette harmonised with Nine Architectural Neutrals. */
 const ZONE_MINERAL_TONE = {
-  a: "#CBC7A2",
-  b: "#AEC2C4",
-  c: "#CFC9B8",
-  d: "#BCC5A4",
-  e1: "#C4BC82",
-  e2: "#CCC794",
-  f: "#DDD7CC",
-  g: "#C5CCB6",
+  a: "#C6C193",
+  b: "#A3BCC0",
+  c: "#C9C2AE",
+  d: "#B0BC95",
+  e1: "#C0B774",
+  e2: "#C8C287",
+  f: "#D7D1C5",
+  g: "#BAC4AA",
 };
 
 const ALL_PLOTS = PARCEL_ZONES.flatMap((zone) =>
@@ -346,222 +346,228 @@ export default function ParcelPlan() {
             <p className={styles.note}>{c.note}</p>
           </aside>
 
-          {/* Futuristic Spatial CAD Viewport */}
+          {/* Unobstructed Architectural Atlas Frame — Flush Swiss Height Alignment */}
           <div className={styles.mapColumn}>
             <div className={`${styles.stage} ${isCad ? styles.stageCad : styles.stagePaper}`}>
-              {/* Top-Left Interactive Mode Switcher HUD */}
-              <div className={styles.hudTopLeft}>
-                <div className={styles.modeSwitch} role="group" aria-label="Atlas render mode" data-testid="atlas-mode-switch">
-                  <button
-                    type="button"
-                    aria-pressed={!isCad}
-                    onClick={() => setAtlasMode("paper")}
-                    className={styles.modeButton}
-                    data-testid="atlas-mode-paper"
-                  >
-                    <span className={styles.modeDot} aria-hidden="true" />
-                    <span>{c.modePaper}</span>
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={isCad}
-                    onClick={() => setAtlasMode("cad")}
-                    className={styles.modeButton}
-                    data-testid="atlas-mode-cad"
-                  >
-                    <span>{c.modeCad}</span>
-                  </button>
+              {/* Integrated Top Architectural Bar (Zero overlap with ZONE G / ZONE B) */}
+              <div className={styles.atlasHeader}>
+                <div className={styles.atlasHeaderLeft}>
+                  <div className={styles.modeSwitch} role="group" aria-label="Atlas render mode" data-testid="atlas-mode-switch">
+                    <button
+                      type="button"
+                      aria-pressed={!isCad}
+                      onClick={() => setAtlasMode("paper")}
+                      className={styles.modeButton}
+                      data-testid="atlas-mode-paper"
+                    >
+                      <span className={styles.modeDot} aria-hidden="true" />
+                      <span>{c.modePaper}</span>
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={isCad}
+                      onClick={() => setAtlasMode("cad")}
+                      className={styles.modeButton}
+                      data-testid="atlas-mode-cad"
+                    >
+                      <span>{c.modeCad}</span>
+                    </button>
+                  </div>
+                  <span className={styles.mapTag}>{c.map}</span>
                 </div>
-                <span className={styles.mapTag}>{c.map}</span>
-              </div>
 
-              {/* Architectural North Compass HUD */}
-              <div className={styles.compass} aria-hidden="true">
-                <span className={styles.compassN}>N</span>
-                <span className={styles.compassNeedle} />
-              </div>
-
-              {/* Live Spatial Telemetry / Selection Badge */}
-              <div className={styles.hudBottomLeft} aria-hidden="true">
-                {activeFocus ? (
-                  <div className={styles.hoverBadge}>
-                    <span
-                      className={styles.miniSwatch}
-                      style={{ backgroundColor: activeFocus.colour }}
-                    />
-                    <span className={styles.badgePlotId}>{activeFocus.id}</span>
-                    <span className={styles.badgeSep}>·</span>
-                    <span>
-                      {c.zone} {activeFocus.zoneLabel}
+                <div className={styles.atlasHeaderRight}>
+                  <div className={styles.controls}>
+                    <span className={styles.zoomReadout} aria-hidden="true">
+                      {zoomPercent}%
                     </span>
+                    <button type="button" aria-label={c.zoomIn} onClick={() => zoom(0.75)}>
+                      +
+                    </button>
+                    <button type="button" aria-label={c.zoomOut} onClick={() => zoom(1.33)}>
+                      −
+                    </button>
+                    <button type="button" className={styles.reset} onClick={() => selectZone(null)}>
+                      {c.reset}
+                    </button>
                   </div>
-                ) : (
-                  <div className={styles.telemetryPill}>
-                    <span className={styles.livePulse} />
-                    <span>{c.telemetry}</span>
+                  <div className={styles.compass} aria-hidden="true" title="North">
+                    <span className={styles.compassN}>N</span>
+                    <span className={styles.compassNeedle} />
                   </div>
-                )}
+                </div>
               </div>
 
-              <svg
-                className={styles.map}
-                viewBox={[view.x, view.y, view.w, view.h].join(" ")}
-                role="img"
-                aria-label={c.map}
-                onPointerDown={startDrag}
-                onPointerMove={moveDrag}
-                onPointerUp={endDrag}
-                onPointerCancel={endDrag}
-                onLostPointerCapture={endDrag}
-              >
-                {/* Architectural CAD Coordinate Grid (Subtle Spatial Precision) */}
-                <g className={styles.cadGrid} pointerEvents="none" aria-hidden="true">
-                  {CAD_GRID_XS.map((gx) => (
-                    <line key={`gx-${gx}`} x1={gx} y1="35" x2={gx} y2="1225" vectorEffect="non-scaling-stroke" />
-                  ))}
-                  {CAD_GRID_YS.map((gy) => (
-                    <line key={`gy-${gy}`} x1="420" y1={gy} x2="1536" y2={gy} vectorEffect="non-scaling-stroke" />
-                  ))}
-                  {CAD_GRID_XS.map((gx) =>
-                    CAD_GRID_YS.map((gy) => (
-                      <path
-                        key={`cross-${gx}-${gy}`}
-                        d={`M ${gx - 6} ${gy} L ${gx + 6} ${gy} M ${gx} ${gy - 6} L ${gx} ${gy + 6}`}
-                        className={styles.cadCross}
-                        vectorEffect="non-scaling-stroke"
-                      />
-                    )),
-                  )}
-                </g>
+              {/* Pure Unobstructed Interactive Valley Canvas */}
+              <div className={styles.canvasWrap}>
+                <svg
+                  className={styles.map}
+                  viewBox={[view.x, view.y, view.w, view.h].join(" ")}
+                  preserveAspectRatio="xMidYMid meet"
+                  role="img"
+                  aria-label={c.map}
+                  onPointerDown={startDrag}
+                  onPointerMove={moveDrag}
+                  onPointerUp={endDrag}
+                  onPointerCancel={endDrag}
+                  onLostPointerCapture={endDrag}
+                >
+                  {/* Architectural CAD Coordinate Grid */}
+                  <g className={styles.cadGrid} pointerEvents="none" aria-hidden="true">
+                    {CAD_GRID_XS.map((gx) => (
+                      <line key={`gx-${gx}`} x1={gx} y1="18" x2={gx} y2="1236" vectorEffect="non-scaling-stroke" />
+                    ))}
+                    {CAD_GRID_YS.map((gy) => (
+                      <line key={`gy-${gy}`} x1="425" y1={gy} x2="1535" y2={gy} vectorEffect="non-scaling-stroke" />
+                    ))}
+                    {CAD_GRID_XS.map((gx) =>
+                      CAD_GRID_YS.map((gy) => (
+                        <path
+                          key={`cross-${gx}-${gy}`}
+                          d={`M ${gx - 6} ${gy} L ${gx + 6} ${gy} M ${gx} ${gy - 6} L ${gx} ${gy + 6}`}
+                          className={styles.cadCross}
+                          vectorEffect="non-scaling-stroke"
+                        />
+                      )),
+                    )}
+                  </g>
 
-                {/* Authentic Masterplan Plate (Luxury Botanical Estate Atlas or Spatial CAD Dark) */}
-                <image
-                  href={isCad ? "/assets/creston-parcel-plan-dark.webp?v=2" : "/assets/creston-parcel-plan-editorial.webp?v=2"}
-                  width="1536"
-                  height="1330"
-                />
+                  {/* Authentic Masterplan Plate (Rich Botanical Estate Atlas or Spatial CAD Dark) */}
+                  <image
+                    href={isCad ? "/assets/creston-parcel-plan-dark.webp?v=3" : "/assets/creston-parcel-plan-editorial.webp?v=3"}
+                    width="1536"
+                    height="1330"
+                  />
 
-                {/* Subtle Spatial Beacon Nodes for all 57 Plots */}
-                {ALL_PLOTS.map((plot) => {
-                  const isInActiveZone = !zone || zone.key === plot.zone;
-                  const isHovered = hoveredId === plot.id;
-                  const isSelected = selectedId === plot.id;
-                  return (
-                    <g key={`beacon-${plot.id}`} pointerEvents="none">
-                      <circle
-                        cx={plot.x}
-                        cy={plot.y}
-                        r={isSelected ? 5 : isHovered ? 6.5 : isInActiveZone && zone ? 4.5 : 3}
-                        className={
-                          isSelected
-                            ? styles.beaconSelected
-                            : isHovered
-                              ? styles.beaconHover
-                              : isInActiveZone && zone
-                                ? styles.beaconZone
-                                : styles.beaconIdle
-                        }
-                        style={{ fill: isSelected || isHovered ? "#F7F2EA" : plot.colour }}
-                      />
-                    </g>
-                  );
-                })}
-
-                {/* Active Zone Highlight Rings + Floating Crisp Plot IDs */}
-                {zone &&
-                  zone.plots.map((plot) => {
-                    const isSel = selectedId === plot.id;
+                  {/* Subtle Spatial Beacon Nodes for all 57 Plots */}
+                  {ALL_PLOTS.map((plot) => {
+                    const isInActiveZone = !zone || zone.key === plot.zone;
+                    const isHovered = hoveredId === plot.id;
+                    const isSelected = selectedId === plot.id;
                     return (
-                      <g key={`zone-ring-${plot.id}`} pointerEvents="none">
+                      <g key={`beacon-${plot.id}`} pointerEvents="none">
                         <circle
                           cx={plot.x}
                           cy={plot.y}
-                          r={Math.max(15, view.w / 60)}
-                          className={styles.zoneHighlight}
-                          vectorEffect="non-scaling-stroke"
+                          r={isSelected ? 5 : isHovered ? 6.5 : isInActiveZone && zone ? 4.5 : 3}
+                          className={
+                            isSelected
+                              ? styles.beaconSelected
+                              : isHovered
+                                ? styles.beaconHover
+                                : isInActiveZone && zone
+                                  ? styles.beaconZone
+                                  : styles.beaconIdle
+                          }
+                          style={{ fill: isSelected || isHovered ? (isCad ? "#F7F2EA" : "#4A3B34") : plot.colour }}
                         />
-                        {!isSel && (
-                          <text
-                            x={plot.x}
-                            y={plot.y - Math.max(19, view.w / 48)}
-                            textAnchor="middle"
-                            className={styles.zonePlotTag}
-                            style={{ fontSize: `${Math.max(9.5, view.w / 62)}px` }}
-                          >
-                            {plot.id}
-                          </text>
-                        )}
                       </g>
                     );
                   })}
 
-                {/* Interactive Plot Hit Targets */}
-                {ALL_PLOTS.map((plot) => (
-                  <circle
-                    key={plot.id}
-                    cx={plot.x}
-                    cy={plot.y}
-                    r="23"
-                    className={styles.hit}
-                    onPointerDown={(event) => event.stopPropagation()}
-                    onPointerEnter={() => setHoveredId(plot.id)}
-                    onPointerLeave={() => setHoveredId((prev) => (prev === plot.id ? null : prev))}
-                    onClick={() => selectPlot(plot)}
-                    aria-hidden="true"
-                  >
-                    <title>{plot.id}</title>
-                  </circle>
-                ))}
+                  {/* Active Zone Highlight Rings + Floating Crisp Plot IDs */}
+                  {zone &&
+                    zone.plots.map((plot) => {
+                      const isSel = selectedId === plot.id;
+                      return (
+                        <g key={`zone-ring-${plot.id}`} pointerEvents="none">
+                          <circle
+                            cx={plot.x}
+                            cy={plot.y}
+                            r={Math.max(15, view.w / 60)}
+                            className={styles.zoneHighlight}
+                            vectorEffect="non-scaling-stroke"
+                          />
+                          {!isSel && (
+                            <text
+                              x={plot.x}
+                              y={plot.y - Math.max(19, view.w / 48)}
+                              textAnchor="middle"
+                              className={styles.zonePlotTag}
+                              style={{ fontSize: `${Math.max(9.5, view.w / 62)}px` }}
+                            >
+                              {plot.id}
+                            </text>
+                          )}
+                        </g>
+                      );
+                    })}
 
-                {/* Futuristic Animated Targeting Reticle on Selected Plot */}
-                {selected && (
-                  <g className={styles.markerGroup} pointerEvents="none">
+                  {/* Interactive Plot Hit Targets */}
+                  {ALL_PLOTS.map((plot) => (
                     <circle
-                      cx={selected.x}
-                      cy={selected.y}
-                      r={Math.max(28, view.w / 28)}
-                      className={styles.reticleOuter}
-                      vectorEffect="non-scaling-stroke"
-                    />
-                    <circle
-                      cx={selected.x}
-                      cy={selected.y}
-                      r={Math.max(15, view.w / 48)}
-                      className={styles.marker}
-                      vectorEffect="non-scaling-stroke"
-                    />
-                    {/* 4 Precision Architectural Crosshair Ticks */}
-                    <path
-                      d={[
-                        `M ${selected.x - Math.max(36, view.w / 22)} ${selected.y} L ${selected.x - Math.max(19, view.w / 40)} ${selected.y}`,
-                        `M ${selected.x + Math.max(19, view.w / 40)} ${selected.y} L ${selected.x + Math.max(36, view.w / 22)} ${selected.y}`,
-                        `M ${selected.x} ${selected.y - Math.max(36, view.w / 22)} L ${selected.x} ${selected.y - Math.max(19, view.w / 40)}`,
-                        `M ${selected.x} ${selected.y + Math.max(19, view.w / 40)} L ${selected.x} ${selected.y + Math.max(36, view.w / 22)}`,
-                      ].join(" ")}
-                      className={styles.reticleTicks}
-                      vectorEffect="non-scaling-stroke"
-                    />
-                  </g>
-                )}
-              </svg>
+                      key={plot.id}
+                      cx={plot.x}
+                      cy={plot.y}
+                      r="23"
+                      className={styles.hit}
+                      onPointerDown={(event) => event.stopPropagation()}
+                      onPointerEnter={() => setHoveredId(plot.id)}
+                      onPointerLeave={() => setHoveredId((prev) => (prev === plot.id ? null : prev))}
+                      onClick={() => selectPlot(plot)}
+                      aria-hidden="true"
+                    >
+                      <title>{plot.id}</title>
+                    </circle>
+                  ))}
 
-              {/* Sleek Architectural Zoom Console */}
-              <div className={styles.controls}>
-                <span className={styles.zoomReadout} aria-hidden="true">
-                  {zoomPercent}%
-                </span>
-                <button type="button" aria-label={c.zoomIn} onClick={() => zoom(0.75)}>
-                  +
-                </button>
-                <button type="button" aria-label={c.zoomOut} onClick={() => zoom(1.33)}>
-                  −
-                </button>
-                <button type="button" className={styles.reset} onClick={() => selectZone(null)}>
-                  {c.reset}
-                </button>
+                  {/* Animated Architectural Targeting Reticle on Selected Plot */}
+                  {selected && (
+                    <g className={styles.markerGroup} pointerEvents="none">
+                      <circle
+                        cx={selected.x}
+                        cy={selected.y}
+                        r={Math.max(28, view.w / 28)}
+                        className={styles.reticleOuter}
+                        vectorEffect="non-scaling-stroke"
+                      />
+                      <circle
+                        cx={selected.x}
+                        cy={selected.y}
+                        r={Math.max(15, view.w / 48)}
+                        className={styles.marker}
+                        vectorEffect="non-scaling-stroke"
+                      />
+                      <path
+                        d={[
+                          `M ${selected.x - Math.max(36, view.w / 22)} ${selected.y} L ${selected.x - Math.max(19, view.w / 40)} ${selected.y}`,
+                          `M ${selected.x + Math.max(19, view.w / 40)} ${selected.y} L ${selected.x + Math.max(36, view.w / 22)} ${selected.y}`,
+                          `M ${selected.x} ${selected.y - Math.max(36, view.w / 22)} L ${selected.x} ${selected.y - Math.max(19, view.w / 40)}`,
+                          `M ${selected.x} ${selected.y + Math.max(19, view.w / 40)} L ${selected.x} ${selected.y + Math.max(36, view.w / 22)}`,
+                        ].join(" ")}
+                        className={styles.reticleTicks}
+                        vectorEffect="non-scaling-stroke"
+                      />
+                    </g>
+                  )}
+                </svg>
+              </div>
+
+              {/* Integrated Bottom Spatial Telemetry Strip */}
+              <div className={styles.atlasFooter}>
+                <div className={styles.atlasFooterLeft} aria-hidden="true">
+                  {activeFocus ? (
+                    <span className={styles.hoverBadge}>
+                      <span
+                        className={styles.miniSwatch}
+                        style={{ backgroundColor: activeFocus.colour }}
+                      />
+                      <span className={styles.badgePlotId}>{activeFocus.id}</span>
+                      <span className={styles.badgeSep}>·</span>
+                      <span>
+                        {c.zone} {activeFocus.zoneLabel}
+                      </span>
+                    </span>
+                  ) : (
+                    <span className={styles.telemetryPill}>
+                      <span className={styles.livePulse} />
+                      <span>{c.telemetry}</span>
+                    </span>
+                  )}
+                </div>
+                <p className={styles.help}>{c.help}</p>
               </div>
             </div>
-            <p className={styles.help}>{c.help}</p>
           </div>
         </div>
       </div>
