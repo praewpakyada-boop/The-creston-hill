@@ -173,11 +173,12 @@ test('Grep acceptance & structural guards (approved-baseline exceptions pinned t
 
   // Strict sequential Homepage order
   const homeSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/Home.jsx'), 'utf8');
-  // Approved baseline homepage order (db42496).
+  // Owner-approved homepage order: 01 · The Land & Estate Index precedes the Editorial Quote & Panoramic Plate.
   const homeTokens = [
     '<HomeHero />',
-    'data-testid="home-photograph"',
     'data-testid="home-intro"',
+    'data-testid="home-quote-section"',
+    'data-testid="home-photograph"',
     'data-testid="home-legacy"',
     'data-testid="home-architectural-references"',
   ];

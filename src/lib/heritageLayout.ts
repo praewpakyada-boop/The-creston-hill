@@ -8,9 +8,9 @@
 
 export const HERITAGE_SECTIONS: Readonly<Record<string, readonly string[]>> = Object.freeze({
   home: [
+    "home-intro",
     "home-quote-section",
     "home-photograph",
-    "home-intro",
     "home-intro-pillars",
     "home-legacy",
     "home-materiality",

@@ -89,16 +89,16 @@ export default function Home({ preview = false }) {
   const homeChapters = isThai
     ? [
         { id: "hero-top", label: "หน้าแรก" },
-        { id: "statement", label: "แนวคิด" },
         { id: "vision", label: "ที่ดิน" },
+        { id: "statement", label: "แนวคิด" },
         { id: "legacy", label: "หุบเขาเขาใหญ่" },
         { id: "materiality", label: "วัสดุ" },
         { id: "architectural-references", label: "สถาปัตยกรรม" },
       ]
     : [
         { id: "hero-top", label: "Estate" },
-        { id: "statement", label: "Statement" },
         { id: "vision", label: "The Land" },
+        { id: "statement", label: "Statement" },
         { id: "legacy", label: "The Wider Valley" },
         { id: "materiality", label: "Materiality" },
         { id: "architectural-references", label: "Architecture" },
@@ -113,94 +113,6 @@ export default function Home({ preview = false }) {
       <DescriptorStrip />
 
       <EditorialSequence page="home">
-      {/* Section 2 — Editorial Quote Statement directly below Hero with Blended Mountain Crest Backdrop */}
-      <section
-        id="statement"
-        className="relative flex min-h-[75svh] snap-start items-center justify-center overflow-hidden border-b border-[#D8D0C5] bg-[#EFE7DC]"
-        data-testid="home-quote-section"
-      >
-        {/* Sculpted Creston Hill Mountain Crest Architectural Watermark — centered behind the quote */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none px-4"
-        >
-          <div className="relative flex w-full max-w-[1320px] items-center justify-center">
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse 68% 58% at 50% 50%, rgba(196,173,138,0.16) 0%, rgba(239,231,220,0.05) 54%, rgba(243,236,226,0) 78%)",
-              }}
-            />
-            <img
-              src={logoMarkMask}
-              alt=""
-              className="relative w-[min(1180px,92vw)] object-contain opacity-[0.065] mix-blend-multiply"
-              style={{
-                WebkitMaskImage:
-                  "linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.95) 64%, rgba(0,0,0,0.22) 100%)",
-                maskImage:
-                  "linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.95) 64%, rgba(0,0,0,0.22) 100%)",
-              }}
-            />
-          </div>
-        </div>
-
-        <Reveal
-          className="relative z-10 w-full px-6 py-24 text-center md:py-32"
-          data-testid="home-photograph-quote"
-        >
-          <div className="mx-auto flex max-w-4xl flex-col items-center">
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={EDITORIAL_VIEWPORT}
-              transition={reduce ? { duration: 0 } : { duration: 0.75, ease: EDITORIAL_EASE }}
-              className="mb-8"
-              data-testid="home-quote-logo"
-            >
-              <PrimaryLogo className="h-16 w-auto md:h-20" />
-            </motion.div>
-            <blockquote
-              className={`text-balance font-display text-[clamp(26px,3.4vw,44px)] font-light text-[#3A2E28] ${
-                isThai ? "not-italic leading-[1.52] tracking-normal" : "italic leading-[1.24]"
-              }`}
-            >
-              {isThai ? EDITORIAL_QUOTE.th : EDITORIAL_QUOTE.en}
-            </blockquote>
-            <p className={`eyebrow mt-8 !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
-              {isThai ? "เขาใหญ่ · ประเทศไทย" : "KHAO YAI · THAILAND"}
-            </p>
-            <span
-              aria-hidden="true"
-              className="mt-10 block editorial-diamond bg-[#C4AD8A]"
-            />
-          </div>
-        </Reveal>
-      </section>
-
-      {/* Section 3 — Panoramic Estate Video Plate */}
-      <section className="snap-start bg-[#F7F2EA]" data-testid="home-photograph">
-        {!estatePhoto.empty && estatePhoto.src ? (
-          <ImageReveal as="figure" className="relative">
-            <ParallaxFrame className="aspect-[4/3] bg-[#D8D0C5] sm:aspect-[16/9] lg:aspect-[2.2/1]" range={5}>
-              <EditableMediaElement
-                slotId="home.estate.photograph"
-                fallbackSrc="/media/home-estate-plate.mp4"
-                fallbackPoster="/assets/estate-valley-sunset.jpg"
-                fallbackAlt={h.photograph.alt}
-                fallbackPosition="50% 54%"
-                className="h-full w-full object-cover"
-              />
-            </ParallaxFrame>
-          </ImageReveal>
-        ) : visualEditMode ? (
-          <div className="container-x py-6">
-            <EmptySlotAdminPlaceholder slotId="home.estate.photograph" className="aspect-[2.15/1]" />
-          </div>
-        ) : null}
-      </section>
-
       {/* 01 / THE LAND — Sculpted Valley Horizon Backdrop & Double-Framed Estate Directory */}
       <section
         id="vision"
@@ -382,6 +294,94 @@ export default function Home({ preview = false }) {
             </Reveal>
           </div>
         </div>
+      </section>
+
+      {/* Section 2 — Editorial Quote Statement with Blended Mountain Crest Backdrop */}
+      <section
+        id="statement"
+        className="relative flex min-h-[75svh] snap-start items-center justify-center overflow-hidden border-b border-[#D8D0C5] bg-[#EFE7DC]"
+        data-testid="home-quote-section"
+      >
+        {/* Sculpted Creston Hill Mountain Crest Architectural Watermark — centered behind the quote */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none px-4"
+        >
+          <div className="relative flex w-full max-w-[1320px] items-center justify-center">
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 68% 58% at 50% 50%, rgba(196,173,138,0.16) 0%, rgba(239,231,220,0.05) 54%, rgba(243,236,226,0) 78%)",
+              }}
+            />
+            <img
+              src={logoMarkMask}
+              alt=""
+              className="relative w-[min(1180px,92vw)] object-contain opacity-[0.065] mix-blend-multiply"
+              style={{
+                WebkitMaskImage:
+                  "linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.95) 64%, rgba(0,0,0,0.22) 100%)",
+                maskImage:
+                  "linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.95) 64%, rgba(0,0,0,0.22) 100%)",
+              }}
+            />
+          </div>
+        </div>
+
+        <Reveal
+          className="relative z-10 w-full px-6 py-24 text-center md:py-32"
+          data-testid="home-photograph-quote"
+        >
+          <div className="mx-auto flex max-w-4xl flex-col items-center">
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={EDITORIAL_VIEWPORT}
+              transition={reduce ? { duration: 0 } : { duration: 0.75, ease: EDITORIAL_EASE }}
+              className="mb-8"
+              data-testid="home-quote-logo"
+            >
+              <PrimaryLogo className="h-16 w-auto md:h-20" />
+            </motion.div>
+            <blockquote
+              className={`text-balance font-display text-[clamp(26px,3.4vw,44px)] font-light text-[#3A2E28] ${
+                isThai ? "not-italic leading-[1.52] tracking-normal" : "italic leading-[1.24]"
+              }`}
+            >
+              {isThai ? EDITORIAL_QUOTE.th : EDITORIAL_QUOTE.en}
+            </blockquote>
+            <p className={`eyebrow mt-8 !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
+              {isThai ? "เขาใหญ่ · ประเทศไทย" : "KHAO YAI · THAILAND"}
+            </p>
+            <span
+              aria-hidden="true"
+              className="mt-10 block editorial-diamond bg-[#C4AD8A]"
+            />
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Section 3 — Panoramic Estate Video Plate */}
+      <section className="snap-start bg-[#F7F2EA]" data-testid="home-photograph">
+        {!estatePhoto.empty && estatePhoto.src ? (
+          <ImageReveal as="figure" className="relative">
+            <ParallaxFrame className="aspect-[4/3] bg-[#D8D0C5] sm:aspect-[16/9] lg:aspect-[2.2/1]" range={5}>
+              <EditableMediaElement
+                slotId="home.estate.photograph"
+                fallbackSrc="/media/home-estate-plate.mp4"
+                fallbackPoster="/assets/estate-valley-sunset.jpg"
+                fallbackAlt={h.photograph.alt}
+                fallbackPosition="50% 54%"
+                className="h-full w-full object-cover"
+              />
+            </ParallaxFrame>
+          </ImageReveal>
+        ) : visualEditMode ? (
+          <div className="container-x py-6">
+            <EmptySlotAdminPlaceholder slotId="home.estate.photograph" className="aspect-[2.15/1]" />
+          </div>
+        ) : null}
       </section>
 
       {/* Quiet Monograph Brand Introduction Panel — Flat Warm Ivory & Limestone Hairlines */}
