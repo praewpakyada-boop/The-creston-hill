@@ -660,23 +660,30 @@ export default function Legacy() {
         >
           <div className="container-x">
             <Reveal className="mx-auto max-w-3xl text-center">
-              <span className="block font-display text-[64px] font-light leading-none text-[#A49386] md:text-[78px]">
-                V
-              </span>
-              <div className="mt-5 flex items-center justify-center gap-3.5">
-                <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
-                <p
-                  className={`font-editorial-sans text-[#625D58] ${
-                    isThai ? "text-[13px] tracking-normal" : "text-[10.5px] uppercase tracking-[0.22em]"
-                  }`}
+              <div
+                className="relative mx-auto inline-flex items-center justify-center py-1"
+                data-testid="legacy-chapter-v-monogram"
+              >
+                <span
+                  aria-hidden="true"
+                  className="block select-none font-display text-[88px] font-light leading-none text-[#A49386]/40 md:text-[108px]"
                 >
-                  {dims.permanence.eyebrow}
+                  V
+                </span>
+                <p
+                  className={` absolute inset-0 flex items-center justify-center font-editorial-sans font-medium text-[#4A3B34] ${
+                    isThai
+                      ? "pl-[0.08em] text-[13.5px] tracking-[0.08em]"
+                      : "pl-[0.34em] text-[11px] uppercase tracking-[0.34em]"
+                  }`}
+                  style={{ textShadow: "0 0 14px #F7F2EA, 0 0 6px #F7F2EA" }}
+                >
+                  {isThai ? "บทที่" : "CHAPTER"}
                 </p>
-                <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
               </div>
               <h2
                 id="chapter-v-heading"
-                className={`mt-5 font-display font-light text-[#4A3B34] ${
+                className={`mt-3 font-display font-light text-[#4A3B34] ${
                   isThai
                     ? "text-[clamp(30px,3.6vw,48px)] leading-[1.32] tracking-normal"
                     : "text-[clamp(38px,4.4vw,62px)] leading-[1.06]"

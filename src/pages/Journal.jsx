@@ -71,7 +71,6 @@ export default function Journal() {
         image={JOURNAL_INDEX_HERO}
         alt={j.hero.alt}
         objectPosition="50% 50%"
-        eyebrow={j.hero.eyebrow}
         lines={j.hero.lines}
         bottomScrollCue={{
           label: isThai ? "อ่านบันทึก" : "THE JOURNAL",
