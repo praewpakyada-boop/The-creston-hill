@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { isSiteGateUnlocked } from "./_site-gate/handlers.js";
 import { isHeritageLayout, normalizeHeritageLayout, type HeritageLayout } from "../src/lib/heritageLayout.js";
 import {
   buildBrandDimensionPromptGuidance,
@@ -432,8 +433,14 @@ export default async function handler(req: any, res: any) {
     }
   }
 
-  // Public readers receive only published snapshot (plus isolated previewPublished in preview), never draft or revision history.
+  // Published content is public only when the site gate is disabled. Keep this
+  // check at the handler boundary as well as in routing middleware.
   if (req.method === "GET" && action === "state") {
+    res.setHeader("Vary", "Cookie");
+    if (!isSiteGateUnlocked(req)) {
+      return res.status(401).json({ error: "Pre-publication access password required." });
+    }
+    // Site access never grants access to drafts, revisions or administrator actions.
     try {
       const state = await readCloudState(req);
       return res.status(200).json({

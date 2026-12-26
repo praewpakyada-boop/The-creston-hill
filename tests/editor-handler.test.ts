@@ -7,8 +7,10 @@ import crypto from "node:crypto";
 import test, { after, afterEach, beforeEach } from "node:test";
 import { MockAgent, getGlobalDispatcher, setGlobalDispatcher } from "undici";
 import editorHandler from "../api/editor.ts";
+import { createSiteGateToken, SITE_GATE_COOKIE_NAME } from "../src/utils/siteGate.ts";
 
-const keys = ["BLOB_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_BLOB_TOKEN", "SITE_EDITOR_PIN", "VERCEL_ENV", "VERCEL_GIT_COMMIT_REF", "VERCEL_BLOB_RETRIES", "VERCEL_BLOB_API_URL"];
+const gateKeys = ["SITE_ACCESS_PASSWORD", "SITE_PASSWORD", "SITE_ACCESS_SECRET", "SITE_ACCESS_ENABLED"];
+const keys = [...gateKeys, "BLOB_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN", "SITE_EDITOR_PRIVATE_BLOB_TOKEN", "SITE_EDITOR_PIN", "VERCEL_ENV", "VERCEL_GIT_COMMIT_REF", "VERCEL_BLOB_RETRIES", "VERCEL_BLOB_API_URL"];
 const originalEnv = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
 new Response();
 const originalDispatcher = getGlobalDispatcher();
@@ -21,6 +23,7 @@ const PIN = crypto.randomBytes(24).toString("hex");
 const privOrigin = "https://privstore.private.blob.vercel-storage.com";
 const api = "https://blob.vercel-storage.com";
 beforeEach(() => {
+  for (const key of gateKeys) delete process.env[key];
   process.env.BLOB_READ_WRITE_TOKEN = `vercel_blob_rw_pubstore_${crypto.randomBytes(16).toString("hex")}`;
   process.env.SITE_EDITOR_PRIVATE_READ_WRITE_TOKEN = `vercel_blob_rw_privstore_${crypto.randomBytes(16).toString("hex")}`;
   delete process.env.SITE_EDITOR_PRIVATE_BLOB_TOKEN;
@@ -49,11 +52,12 @@ function stateFixture() {
   };
 }
 
-async function invoke(action: string, init: { method?: string; body?: any; pin?: string | null } = {}) {
+async function invoke(action: string, init: { method?: string; body?: any; pin?: string | null; cookie?: string } = {}) {
   let status = 0;
   let payload: any;
   const res = { setHeader() {}, status(c: number) { status = c; return this; }, json(v: unknown) { payload = v; return this; } };
   const headers: Record<string, string> = {};
+  if (init.cookie) headers.cookie = init.cookie;
   if (init.pin !== null) headers["x-editor-pin"] = init.pin ?? PIN;
   await editorHandler({ method: init.method || "POST", url: `/api/editor?action=${action}`, query: { action }, body: init.body, headers }, res);
   return { status, payload };
@@ -78,6 +82,44 @@ test("public readers receive only the published snapshot", async () => {
   assert.equal(r.payload.draft, undefined);
   assert.equal(r.payload.productionHold, false);
   assert.equal(r.payload.pinRequired, true);
+  agent.assertNoPendingInterceptors();
+});
+
+test("configured site gate blocks CMS state before storage, even with an admin PIN", async (t) => {
+  const dispatch = t.mock.method(agent, "dispatch");
+  process.env.SITE_ACCESS_PASSWORD = "synthetic-site-password";
+  for (const cookie of [undefined, `${SITE_GATE_COOKIE_NAME}=invalid`]) {
+    const r = await invoke("state", { method: "GET", cookie });
+    assert.equal(r.status, 401);
+    assert.equal(r.payload.published, undefined);
+  }
+  assert.equal(dispatch.mock.callCount(), 0);
+});
+
+test("unlocked site readers receive published state but no administrator access", async () => {
+  process.env.SITE_ACCESS_PASSWORD = "synthetic-site-password";
+  process.env.SITE_ACCESS_SECRET = "synthetic-site-secret";
+  const cookie = `${SITE_GATE_COOKIE_NAME}=${createSiteGateToken(process.env.SITE_ACCESS_PASSWORD, process.env.SITE_ACCESS_SECRET)}`;
+  interceptRead("site-editor/private-state-v3.json", { status: 200, body: JSON.stringify(stateFixture()) });
+  const r = await invoke("state", { method: "GET", pin: null, cookie });
+  assert.equal(r.status, 200);
+  assert.equal(r.payload.published.text.en["home.title"], "Approved EN");
+  assert.equal(r.payload.draft, undefined);
+  assert.equal((await invoke("admin-state", { method: "GET", pin: null, cookie })).status, 401);
+  agent.assertNoPendingInterceptors();
+});
+
+test("CMS state respects forced-on, legacy password and explicit public-release settings", async (t) => {
+  const dispatch = t.mock.method(agent, "dispatch");
+  process.env.SITE_ACCESS_ENABLED = "true";
+  assert.equal((await invoke("state", { method: "GET", pin: null })).status, 401);
+  delete process.env.SITE_ACCESS_ENABLED;
+  process.env.SITE_PASSWORD = "synthetic-legacy-password";
+  assert.equal((await invoke("state", { method: "GET", pin: null })).status, 401);
+  assert.equal(dispatch.mock.callCount(), 0);
+  process.env.SITE_ACCESS_ENABLED = "false";
+  interceptRead("site-editor/private-state-v3.json", { status: 200, body: JSON.stringify(stateFixture()) });
+  assert.equal((await invoke("state", { method: "GET", pin: null })).status, 200);
   agent.assertNoPendingInterceptors();
 });
 

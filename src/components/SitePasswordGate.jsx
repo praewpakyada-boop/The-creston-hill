@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Eye, EyeOff, Lock } from "lucide-react";
 import { PrimaryLogo } from "@/components/Logo";
+import { readSiteGateStatus } from "@/utils/siteGateStatus";
 
 const COPY = {
   en: {
@@ -46,7 +47,7 @@ const COPY = {
 };
 
 export default function SitePasswordGate({ children }) {
-  const [status, setStatus] = useState({ checked: false, enabled: false, unlocked: true });
+  const [status, setStatus] = useState({ checked: false, enabled: true, unlocked: false });
   const [lang, setLang] = useState(() =>
     typeof window !== "undefined" && window.location.pathname.startsWith("/th") ? "th" : "en",
   );
@@ -63,24 +64,7 @@ export default function SitePasswordGate({ children }) {
   const c = COPY[lang];
 
   const fetchStatus = useCallback(async () => {
-    try {
-      const res = await fetch("/api/site-gate/status", {
-        credentials: "same-origin",
-        cache: "no-store",
-      });
-      if (!res.ok) {
-        setStatus({ checked: true, enabled: false, unlocked: true });
-        return;
-      }
-      const data = await res.json();
-      setStatus({
-        checked: true,
-        enabled: Boolean(data?.enabled),
-        unlocked: Boolean(data?.unlocked),
-      });
-    } catch {
-      setStatus({ checked: true, enabled: false, unlocked: true });
-    }
+    setStatus(await readSiteGateStatus());
   }, []);
 
   useEffect(() => {
