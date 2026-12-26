@@ -93,3 +93,11 @@ test('shouldShowConsentBanner returns true only when no valid consent is stored'
   assert.equal(shouldShowConsentBanner(null), true);
   assert.equal(shouldShowConsentBanner(rejectNonEssentialConsent()), false);
 });
+
+test('stored analytics opt-in requires literal true and never overrides a rejection', () => {
+  for (const analytics of [undefined, null, false, 'true', 'false', 1, {}]) {
+    assert.equal(parseStoredConsent(JSON.stringify({ ...acceptAllConsent(), analytics }))?.analytics, false);
+  }
+  assert.equal(parseStoredConsent(JSON.stringify({ ...rejectNonEssentialConsent(), analytics: true }))?.analytics, false);
+  assert.equal(parseStoredConsent(serializeConsent(saveCustomConsent({ analytics: true })))?.analytics, true);
+});

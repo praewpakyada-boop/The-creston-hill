@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import {
   COOKIE_CONSENT_STORAGE_KEY,
   acceptAllConsent,
@@ -32,6 +32,19 @@ function writeConsentToStorage(consent) {
 export function CookieConsentProvider({ children }) {
   const [consent, setConsent] = useState(() => readConsentFromStorage());
   const [preferencesOpen, setPreferencesOpen] = useState(false);
+  const latestConsent = useRef(consent);
+  const analyticsActive = useRef(false);
+
+  useEffect(() => {
+    analyticsActive.current = true;
+    return () => { analyticsActive.current = false; };
+  }, []);
+
+  // The SDK script survives component unmounts. Its retained callback must read
+  // current consent, not the opt-in value captured when the script first loaded.
+  const filterAnalyticsEvent = useCallback((event) => (
+    analyticsActive.current && latestConsent.current?.analytics === true ? event : null
+  ), []);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -43,6 +56,8 @@ export function CookieConsentProvider({ children }) {
   }, [consent]);
 
   const persist = useCallback((next) => {
+    // Revoke immediately, even before React commits or if storage is unavailable.
+    latestConsent.current = next;
     writeConsentToStorage(next);
     setConsent(next);
     setPreferencesOpen(false);
@@ -64,6 +79,7 @@ export function CookieConsentProvider({ children }) {
   const value = useMemo(
     () => ({
       consent,
+      filterAnalyticsEvent,
       bannerVisible: shouldShowConsentBanner(consent) && !preferencesOpen,
       preferencesOpen,
       acceptAll,
@@ -74,6 +90,7 @@ export function CookieConsentProvider({ children }) {
     }),
     [
       consent,
+      filterAnalyticsEvent,
       preferencesOpen,
       acceptAll,
       rejectNonEssential,
