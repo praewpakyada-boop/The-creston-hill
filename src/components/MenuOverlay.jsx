@@ -81,7 +81,7 @@ export default function MenuOverlay({ open, onClose }) {
           <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-6 py-12 sm:px-9 lg:px-12">
             <nav aria-label={t.nav.index}>
               <ul className="space-y-5">
-                {PRIMARY_NAV.filter((item) => item.key !== "journal" || isJournalLive()).map((item) => (
+                {PRIMARY_NAV.filter((item) => item.key !== "enquiry" && (item.key !== "journal" || isJournalLive())).map((item) => (
                   <li key={item.key}>
                     <NavLink
                       to={to(item.path)}
@@ -121,6 +121,27 @@ export default function MenuOverlay({ open, onClose }) {
                           <span aria-hidden="true" className="inline-block bg-[#C4AD8A]/80 editorial-diamond editorial-diamond--small" />
                           <span>{t.land.editorial.landNavLabel}</span>
                         </NavLink>
+                        {[
+                          { slug: "creston-i", label: "Creston I" },
+                          { slug: "creston-ii", label: "Creston II" },
+                          { slug: "creston-iii", label: "Creston III" },
+                          { slug: "creston-iv", label: "Creston IV" },
+                        ].map((refItem) => (
+                          <NavLink
+                            key={refItem.slug}
+                            to={to(`/collections/${refItem.slug}`)}
+                            onClick={onClose}
+                            className={({ isActive }) =>
+                              `inline-flex min-h-[36px] items-center gap-2.5 font-editorial-sans text-[12px] font-normal transition-colors duration-300 ${
+                                isThai ? "leading-[1.6] tracking-normal" : "uppercase tracking-[0.18em]"
+                              } ${isActive ? "text-[#C4AD8A]" : "text-[#F4EFEA]/72 hover:text-[#F4EFEA]"}`
+                            }
+                            data-testid={`menu-${refItem.slug}-link`}
+                          >
+                            <span aria-hidden="true" className="inline-block bg-[#C4AD8A]/60 editorial-diamond editorial-diamond--small" />
+                            <span>{refItem.label}</span>
+                          </NavLink>
+                        ))}
                         <NavLink
                           to={to("/collections/architectural-language")}
                           onClick={onClose}
@@ -150,7 +171,7 @@ export default function MenuOverlay({ open, onClose }) {
                 }`}
                 data-testid="menu-enquire-link"
               >
-                <span>{isThai ? "สอบถามข้อมูล →" : "ENQUIRE →"}</span>
+                <span>{t.nav.enquiry}</span>
               </Link>
 
               <Link

@@ -1,9 +1,9 @@
-import { useState } from "react";
+import EditorialSequence from "@/components/editorial/EditorialSequence";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import usePageMeta from "@/hooks/usePageMeta";
-import ResidenceCard from "@/components/ResidenceCard";
+import LookbookResidenceSpreads from "@/components/LookbookResidenceSpreads";
 import ChapterRail from "@/components/ChapterRail";
 import { Reveal } from "@/components/motion";
 import {
@@ -11,7 +11,6 @@ import {
   EditorialDividerHeader,
   FullBleedPhotoHero,
 } from "@/components/restored/RestoredPrimitives";
-import { RESIDENCES } from "@/data/estate";
 import { SLOTS_BY_ID } from "@/data/mediaSlots";
 
 const collectionsHero = SLOTS_BY_ID["collections.hero"];
@@ -20,20 +19,25 @@ export default function Collections() {
   const { lang, t, to } = useLanguage();
   const isThai = lang === "th";
   const r = t.residences;
-  const [filter, setFilter] = useState("all");
 
   usePageMeta(r.metaTitle, r.metaDesc, { image: collectionsHero.defaultPoster });
-
-  const showArch = filter === "all" || filter === "arch";
 
   const railChapters = isThai
     ? [
         { id: "collections-top", label: "คอลเลกชัน" },
         { id: "collections-land-summary", label: "ที่ดินและสถาปัตยกรรม" },
+        { id: "lookbook-creston-i", label: "Creston I" },
+        { id: "lookbook-creston-ii", label: "Creston II" },
+        { id: "lookbook-creston-iii", label: "Creston III" },
+        { id: "lookbook-creston-iv", label: "Creston IV" },
       ]
     : [
         { id: "collections-top", label: "Collections" },
         { id: "collections-land-summary", label: "Land & Architecture" },
+        { id: "lookbook-creston-i", label: "Creston I" },
+        { id: "lookbook-creston-ii", label: "Creston II" },
+        { id: "lookbook-creston-iii", label: "Creston III" },
+        { id: "lookbook-creston-iv", label: "Creston IV" },
       ];
 
   return (
@@ -60,9 +64,10 @@ export default function Collections() {
       <DescriptorStrip />
 
       {/* Land Collection & Architectural Language Dual Editorial Strip — Architectural Blueprint Grid Motif */}
+      <EditorialSequence page="collections">
       <section
         id="collections-land-summary"
-        className="relative scroll-mt-12 overflow-hidden border-b border-[#D8D0C5]/80 bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-16 md:py-24"
+        className="relative scroll-mt-12 overflow-hidden border-b border-[#D8D0C5]/80 bg-[#F7F2EA] py-16 md:py-24"
         data-testid="collections-land-summary"
       >
         {/* Collections Signature Motif: Architectural Elevation & Proportion Drafting Lines */}
@@ -83,8 +88,8 @@ export default function Collections() {
 
         <div className="container-x relative">
           <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:gap-9">
-            <Reveal className="group border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A]">
-              <div className="flex h-full flex-col border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 text-left md:p-10">
+            <Reveal className="group border border-[#D8D0C5] bg-[#EFE7DC] p-2 transition-colors duration-400 hover:border-[#C4AD8A]">
+              <div className="flex h-full flex-col border border-[#D8D0C5]/80 bg-[#F7F2EA] p-7 text-left md:p-10">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-2.5">
                     <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
@@ -113,8 +118,8 @@ export default function Collections() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.08} className="group border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A]">
-              <div className="flex h-full flex-col border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 text-left md:p-10">
+            <Reveal delay={0.08} className="group border border-[#D8D0C5] bg-[#EFE7DC] p-2 transition-colors duration-400 hover:border-[#C4AD8A]">
+              <div className="flex h-full flex-col border border-[#D8D0C5]/80 bg-[#F7F2EA] p-7 text-left md:p-10">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-2.5">
                     <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
@@ -150,45 +155,22 @@ export default function Collections() {
         </div>
       </section>
 
-      {/* ARCHITECTURAL REFERENCES: Creston I–IV */}
-      {showArch && (
-        <section className="collection-wrapper container-x py-20 md:py-28" data-testid="collections-arch">
+      {/* ARCHITECTURAL REFERENCES: Creston I–IV — Property Lookbook Editorial Spreads */}
+      <section className="collection-wrapper container-x py-20 md:py-28" data-testid="collections-arch">
           <EditorialDividerHeader label={r.arch.eyebrow} />
-          <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
-            <Reveal className="max-w-2xl text-left">
-              <h2 className="display-lg text-[#4A3B34]">{r.arch.heading}</h2>
-              <p className="lead mt-4">{r.arch.sub}</p>
-            </Reveal>
-            <div className="flex flex-wrap gap-2" role="group" aria-label={r.filters.all}>
-              {["all", "arch"].map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setFilter(key)}
-                  aria-pressed={filter === key}
-                  className={`min-h-[40px] border px-4 py-2 font-editorial-sans text-[11px] transition-colors ${
-                    isThai ? "text-[13px] tracking-normal" : "uppercase tracking-[0.18em]"
-                  } ${
-                    filter === key
-                      ? "border-[#4A3B34] bg-[#4A3B34] text-[#F7F2EA]"
-                      : "border-[#D8D0C5] text-[#625D58] hover:border-[#4A3B34]"
-                  }`}
-                >
-                  {r.filters[key]}
-                </button>
-              ))}
+
+          <div className="mt-10">
+            <LookbookResidenceSpreads />
+          </div>
+
+          <Reveal y={14} delay={0.08} className="mt-20 text-center">
+            <div aria-hidden="true" className="mb-6 flex justify-center">
+              <span className="editorial-diamond-triple">
+                <span className="editorial-diamond editorial-diamond--small bg-[#C4AD8A]/75" />
+                <span className="editorial-diamond--double" />
+                <span className="editorial-diamond editorial-diamond--small bg-[#C4AD8A]/75" />
+              </span>
             </div>
-          </div>
-
-          <div className="collection-showcase mt-12">
-            {RESIDENCES.map((res, i) => (
-              <Reveal key={res.key} delay={(i % 2) * 0.08} className="w-full">
-                <ResidenceCard residence={res} aspect="aspect-[4/3]" sizes="(min-width: 768px) 46vw, 100vw" />
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal y={14} delay={0.08} className="mt-16 text-center">
             <p
               className={`font-display text-[24px] font-light text-[#4A3B34] sm:text-[28px] ${
                 isThai ? "not-italic" : "italic"
@@ -204,7 +186,7 @@ export default function Collections() {
             </p>
           </Reveal>
         </section>
-      )}
+      </EditorialSequence>
     </div>
   );
 }

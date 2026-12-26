@@ -45,7 +45,7 @@ export default function HomeHero() {
     kind: "video",
     src: HERO_VIDEO_MP4,
     poster: HERO_POSTER,
-    objectPosition: "50% 42%",
+    objectPosition: "50% 38%",
   });
   const hasHeroMedia = !heroMedia.empty && Boolean(heroMedia.src);
   const heroIsVideo = hasHeroMedia && heroMedia.kind === "video";

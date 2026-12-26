@@ -1,3 +1,4 @@
+import EditorialSequence from "@/components/editorial/EditorialSequence";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
@@ -194,7 +195,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
       {/* Architectural Arch Portal with Centered Copy Below when embedded inside Philosophy; Full-Bleed when standalone */}
       {embedded ? (
         <section
-          className="w-full bg-gradient-to-b from-[#EFE7DC] via-[#EFE7DC] to-[#F7F2EA] px-4 pt-16 pb-8 sm:px-8 md:pt-24 md:pb-12"
+          className="w-full bg-[#EFE7DC] px-4 pt-16 pb-8 sm:px-8 md:pt-24 md:pb-12"
           data-testid="architectural-language-hero"
         >
           <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center">
@@ -208,19 +209,20 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
               <motion.div
                 animate={reduce ? undefined : { rotateX: tilt.rx * 0.55, rotateY: tilt.ry * 0.55 }}
                 transition={{ type: "spring", stiffness: 120, damping: 18, mass: 0.6 }}
-                className="relative mx-auto h-[58svh] w-full overflow-hidden rounded-t-[999px] bg-[#2E2520] shadow-[0_42px_100px_-34px_rgba(42,32,26,0.48)] will-change-transform sm:h-[68svh] lg:h-[78svh]"
+                className="relative mx-auto h-[58svh] w-full overflow-hidden rounded-none border border-[#D8D0C5] bg-[#2E2520] will-change-transform sm:h-[68svh] lg:h-[78svh]"
                 style={{ transformStyle: "preserve-3d" }}
               >
                 <ParallaxFrame className="h-full w-full" range={6}>
                   <EditableMediaElement
                     slotId="archlang.hero"
-                    fallbackSrc="/assets/arch-language-detail-master.jpg"
+                    fallbackSrc="/media/arch-language-hero.mp4"
+                    fallbackPoster="/media/arch-language-hero.jpg"
                     fallbackAlt={
                       isThai
-                        ? "รายละเอียดงานหินธรรมชาติ ไม้ชายคา และโคมไฟสีบรอนซ์ ณ เดอะ เครสตัน ฮิลล์"
-                        : "Architectural stone masonry, warm timber eaves and bronze lantern at The Creston Hill, Khao Yai"
+                        ? "รายละเอียดงานหินธรรมชาติ ไม้ชายคา และกรอบทิวเขา ณ เดอะ เครสตัน ฮิลล์"
+                        : "Architectural stone masonry, warm timber eaves and framed Khao Yai valley view at The Creston Hill"
                     }
-                    fallbackPosition="50% 35%"
+                    fallbackPosition="50% 42%"
                     sizes="(min-width: 1440px) 1440px, 100vw"
                     className="h-full w-full object-cover [image-rendering:high-quality]"
                   />
@@ -283,13 +285,15 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
       ) : (
         <FullBleedPhotoHero
           slotId="archlang.hero"
-          image="/assets/arch-language-detail-master.jpg"
+          video="/media/arch-language-hero.mp4"
+          poster="/media/arch-language-hero.jpg"
+          image="/media/arch-language-hero.jpg"
           alt={
             isThai
-              ? "สถาปัตยกรรม American Contemporary หินธรรมชาติและไม้ ณ เดอะ เครสตัน ฮิลล์"
-              : "Completed American Contemporary stone and timber residence at The Creston Hill, Khao Yai"
+              ? "รายละเอียดงานหินธรรมชาติ ไม้ชายคา และทิวเขาที่มองผ่านกรอบหน้าต่าง ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่"
+              : "Architectural stone, warm timber joinery and framed Khao Yai mountain view at The Creston Hill"
           }
-          objectPosition="50% 45%"
+          objectPosition="50% 42%"
           eyebrow={isThai ? "IV · ภาษาสถาปัตยกรรม" : "IV · ARCHITECTURAL LANGUAGE"}
           lines={
             isThai
@@ -315,6 +319,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
       {!embedded && <DescriptorStrip />}
 
       {/* Section 1: Materials — Soft Asymmetric Awwwards Architectural Monograph Gallery */}
+      <EditorialSequence page="architectural-language">
       <section className="container-x pt-6 pb-24 md:pt-8 md:pb-32" data-testid="arch-lang-materials">
         <EditorialDividerHeader label={isThai ? "วัสดุสถาปัตยกรรม" : "MATERIALS"} />
 
@@ -438,12 +443,16 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
       <section className="container-x pb-24 pt-6 md:pb-32" data-testid="arch-lang-principles">
         <EditorialDividerHeader label={isThai ? "สี่หลักการสำคัญ" : "FOUR PRINCIPLES"} />
 
-        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid grid-cols-1 border border-[#D8D0C5] bg-[#EFE7DC] sm:grid-cols-2 lg:grid-cols-4">
           {principles.map((p, idx) => (
             <Reveal
               key={p.icon}
               delay={idx * 0.06}
-              className="group relative flex flex-col items-center border border-[#D8D0C5] bg-gradient-to-b from-[#FAF6EF] to-[#F3ECE2] px-6 py-9 text-center shadow-[0_18px_48px_-34px_rgba(74,59,52,0.22)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_28px_64px_-34px_rgba(74,59,52,0.28)]"
+              className={`group relative flex flex-col items-center bg-[#F7F2EA] px-6 py-10 text-center transition-colors duration-300 hover:bg-[#EFE7DC]/55 ${
+                idx > 0 ? "border-t border-[#D8D0C5] sm:border-t-0" : ""
+              } ${idx % 2 === 1 ? "sm:border-l sm:border-[#D8D0C5]" : ""} ${
+                idx >= 2 ? "sm:border-t sm:border-[#D8D0C5] lg:border-t-0" : ""
+              } ${idx > 0 ? "lg:border-l lg:border-[#D8D0C5]" : ""}`}
             >
               <span className="mb-4 font-display text-[13px] font-light tracking-[0.2em] text-[#A49386] tabular-nums">
                 {String(idx + 1).padStart(2, "0")}
@@ -469,6 +478,7 @@ export function ArchitecturalLanguageSection({ embedded = false }) {
           ))}
         </div>
       </section>
+      </EditorialSequence>
     </div>
   );
 }

@@ -46,6 +46,7 @@ export const JOURNAL_ARTICLES = [
     excerpt_th:
       "สำรวจแนวคิดการออกแบบที่ผสานสัดส่วนอันอบอุ่น หินธรรมชาติ และแนวหลังคาทรงจั่ว เพื่อให้บ้านแต่ละหลังกลมกลืนกับทิวเขาโดยรอบ",
     category: "architecture",
+    brand_dimensions: ["the-architecture", "the-individuality", "the-environment"],
     published_date: "2026-11-01",
     author: "The Creston Hill",
     hero_image: "/assets/journal-art-1-hero.jpg",
@@ -76,6 +77,7 @@ export const JOURNAL_ARTICLES = [
     excerpt_th:
       "ก่อนที่เส้นสายแรกของแบบบ้านจะถูกร่างลงบนกระดาษ ทิศทาง ระดับความสูง และความสงบของผืนดิน คือสิ่งที่กำหนดบุคลิกของบ้าน",
     category: "land",
+    brand_dimensions: ["the-land", "the-permanence", "the-environment"],
     published_date: "2026-11-01",
     author: "The Creston Hill",
     hero_image: "/assets/journal-art-2-hero.jpg",
@@ -99,32 +101,33 @@ export const JOURNAL_ARTICLES = [
   },
   {
     slug: "days-set-by-the-valleys-light",
-    title_en: "Days Set by the Valley's Light: The Quiet Luxury of Unhurried Time",
-    title_th: "วันเวลาที่ดำเนินไปตามแสงของหุบเขา: ความหรูหราที่แท้จริงของจังหวะชีวิตอันเนิบช้า",
+    title_en: "Days Set by the Valley's Light: Quiet Residential Living in Unhurried Time",
+    title_th: "วันเวลาที่ดำเนินไปตามแสงของหุบเขา: ความสงบงามของจังหวะชีวิตที่เป็นของตัวเอง",
     excerpt_en:
       "Step away from the urgency of Bangkok into a highland rhythm measured by morning mist, sunlit terraces and fireside evenings.",
     excerpt_th:
       "ก้าวออกจากความเร่งรีบของกรุงเทพฯ สู่จังหวะชีวิตท่ามกลางขุนเขา ที่วัดคุณค่าด้วยสายหมอกยามเช้า ระเบียงรับแสง และค่ำคืนข้างเตาผิง",
     category: "living",
+    brand_dimensions: ["the-environment", "the-permanence"],
     published_date: "2026-11-01",
     author: "The Creston Hill",
     hero_image: "/assets/journal-art-3-hero.jpg",
     image_is_illustrative: false,
     read_time_minutes: 2,
     body_en: [
-      "True luxury today is rarely defined by excess; more often, it is measured in space, stillness and the calm to set one's own pace. Reached from Bangkok along Mittraphap Road (Highway 2), yet worlds apart in atmosphere, life at The Creston Hill unfolds according to the shifting light of the Khao Yai foothills.",
+      "Quiet residential living today is rarely defined by excess; more often, it is measured in space, stillness and the calm to set one's own pace. Reached from Bangkok along Mittraphap Road (Highway 2), yet worlds apart in atmosphere, life at The Creston Hill unfolds according to the shifting light of the Khao Yai foothills.",
       "Morning arrives softly here. Before the sun crests the forested ridges, a veil of cool highland mist lingers above the valley. Step onto a sheltered veranda with a warm cup of coffee, and the only sounds are birdsong in the groves and the rustle of leaves along the tree-lined lanes.",
       "Afternoon invites breathing room. Green corridors and open grounds wind quietly across the valley, with time for unhurried walks, quiet reading, or a long family lunch, in a home built, like Creston I–IV, to open onto its garden and pool terrace.",
-      "Evening brings a crisp chill. As the ridges soften into twilight, a fireplace—a feature of all four Creston references—becomes the natural gathering point: a place for unhurried conversation beneath stars rarely seen in the city. Here, weekends do not feel like fleeting escapes; they become a restorative way of living.",
+      "Evening brings a crisp chill. As the ridges soften into twilight, a fireplace—a feature of all four Creston references—becomes the natural gathering point: a place for unhurried conversation beneath stars rarely seen in the city. Here, days in the valley do not feel like temporary stays; they form an enduring residential way of living.",
     ],
     body_th: [
-      "นิยามของความหรูหราในยุคปัจจุบันไม่ได้วัดกันที่ความฟุ่มเฟือยอีกต่อไป แต่วัดกันที่ \"พื้นที่ว่าง\" \"ความเงียบสงบ\" และ \"การได้ใช้ชีวิตในจังหวะเวลาของตัวเอง\" เดินทางจากกรุงเทพฯ ผ่านถนนมิตรภาพ (ทางหลวงหมายเลข 2) ทว่าให้บรรยากาศที่แตกต่างราวกับอยู่อีกโลกหนึ่ง ชีวิตที่เดอะ เครสตัน ฮิลล์ ดำเนินไปตามแสงที่เปลี่ยนไปในแต่ละช่วงเวลาของเชิงเขาใหญ่",
+      "ความสงบงามของการอยู่อาศัยในยุคปัจจุบันไม่ได้วัดกันที่ความฟุ่มเฟือยอีกต่อไป แต่วัดกันที่ \"พื้นที่ว่าง\" \"ความเงียบสงบ\" และ \"การได้ใช้ชีวิตในจังหวะเวลาของตัวเอง\" เดินทางจากกรุงเทพฯ ผ่านถนนมิตรภาพ (ทางหลวงหมายเลข 2) ทว่าให้บรรยากาศที่แตกต่างราวกับอยู่อีกโลกหนึ่ง ชีวิตที่เดอะ เครสตัน ฮิลล์ ดำเนินไปตามแสงที่เปลี่ยนไปในแต่ละช่วงเวลาของเชิงเขาใหญ่",
       "ยามเช้า เริ่มต้นอย่างนุ่มนวล ก่อนที่แสงอาทิตย์จะพ้นแนวสันเขาป่าไม้ ม่านหมอกเย็นสบายจะลอยอ้อยอิ่งอยู่เหนือหุบเขา การก้าวออกไปยืนบนเฉลียงพร้อมกาแฟอุ่น ๆ สักแก้ว มีเพียงเสียงนกร้องในแนวไม้และเสียงใบไม้ไหวตามถนนร่มรื่นเป็นเพื่อนยามเช้า",
       "ยามบ่าย คือช่วงเวลาแห่งการหายใจได้อย่างเต็มปอด สวนและแนวพื้นที่สีเขียวเชื่อมโยงทั่วหุบเขาอย่างสงบ ให้เวลาสำหรับการเดินเล่น อ่านหนังสือ หรือมื้อกลางวันยาว ๆ กับครอบครัว ในบ้านที่ออกแบบให้เปิดออกสู่สวนและระเบียงสระว่ายน้ำ แบบเดียวกับ Creston I–IV",
-      "ยามเย็น อากาศเย็นสบายเริ่มโอบล้อมหุบเขา เมื่อแนวสันเขาค่อย ๆ เลือนหายไปในแสงสนธยา เตาผิง ซึ่งเป็นองค์ประกอบของบ้านอ้างอิง Creston ทั้ง 4 หลัง กลายเป็นจุดรวมตัวของครอบครัว เป็นพื้นที่สำหรับบทสนทนาใต้ท้องฟ้าที่พร่างพราวไปด้วยดวงดาวซึ่งหาดูได้ยากในเมืองใหญ่ ที่นี่ วันหยุดสุดสัปดาห์จึงไม่ใช่แค่การหลีกหนีความวุ่นวายชั่วคราว แต่คือวิถีชีวิตที่ช่วยฟื้นฟูจิตใจได้อย่างแท้จริง",
+      "ยามเย็น อากาศเย็นสบายเริ่มโอบล้อมหุบเขา เมื่อแนวสันเขาค่อย ๆ เลือนหายไปในแสงสนธยา เตาผิง ซึ่งเป็นองค์ประกอบของบ้านอ้างอิง Creston ทั้ง 4 หลัง กลายเป็นจุดรวมตัวของครอบครัว เป็นพื้นที่สำหรับบทสนทนาใต้ท้องฟ้าที่พร่างพราวไปด้วยดวงดาวซึ่งหาดูได้ยากในเมืองใหญ่ ที่นี่ เวลาในหุบเขาจึงไม่ใช่เพียงการพักผ่อนชั่วคราว แต่คือวิถีชีวิตของการอยู่อาศัยอย่างแท้จริง",
     ],
-    pull_quote_en: "Weekends do not feel like fleeting escapes; they become a restorative way of living.",
-    pull_quote_th: "วันหยุดสุดสัปดาห์จึงไม่ใช่แค่การหลีกหนีความวุ่นวายชั่วคราว แต่คือวิถีชีวิตที่ช่วยฟื้นฟูจิตใจ",
+    pull_quote_en: "Days in the valley do not feel like temporary stays; they form an enduring way of living.",
+    pull_quote_th: "เวลาในหุบเขาไม่ใช่เพียงการพักผ่อนชั่วคราว แต่คือวิถีชีวิตของการอยู่อาศัยอย่างแท้จริง",
     status: "published",
   },
 ];

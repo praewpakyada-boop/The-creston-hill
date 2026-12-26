@@ -71,7 +71,6 @@ export default function Journal() {
         image={JOURNAL_INDEX_HERO}
         alt={j.hero.alt}
         objectPosition="50% 50%"
-        eyebrow={j.hero.eyebrow}
         lines={j.hero.lines}
         bottomScrollCue={{
           label: isThai ? "อ่านบันทึก" : "THE JOURNAL",
@@ -87,16 +86,16 @@ export default function Journal() {
       {/* Article Index — Editorial Monograph Folio Motif */}
       <section
         id="journal-index"
-        className="relative overflow-hidden bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-20 md:py-28"
+        className="relative overflow-hidden bg-[#F7F2EA] py-20 md:py-28"
         data-testid="journal-index"
       >
-        {/* Journal Signature Motif: Editorial Folio Margin Rules & Spine Hairlines */}
+        {/* Journal Signature Motif: Quiet Folio Margin Rules */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 760"
           fill="none"
           preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.42]"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]"
         >
           <line x1="120" y1="0" x2="120" y2="760" stroke="#D8D0C5" strokeWidth="0.7" />
           <line x1="1320" y1="0" x2="1320" y2="760" stroke="#D8D0C5" strokeWidth="0.7" />
@@ -139,13 +138,13 @@ export default function Journal() {
             })}
           </div>
 
-          {/* Featured Lead Article — Double-Framed Sculpted Monograph Spread */}
+          {/* Featured Lead Article — Double-Framed Monograph Spread */}
           {featured && (
             <Reveal className="mt-12 md:mt-16" data-testid="journal-featured">
-              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2.5 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#C4AD8A]">
+              <div className="border border-[#D8D0C5] bg-[#EFE7DC] p-2 transition-colors duration-400 hover:border-[#C4AD8A]">
                 <Link
                   to={to(`/journal/${featured.slug}`)}
-                  className="group grid items-center gap-8 border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-5 text-left sm:p-8 lg:grid-cols-12 lg:gap-12"
+                  className="group grid items-center gap-8 border border-[#D8D0C5]/80 bg-[#F7F2EA] p-5 text-left sm:p-8 lg:grid-cols-12 lg:gap-12"
                   data-testid={`journal-card-${featured.slug}`}
                 >
                   <div className="lg:col-span-7">
@@ -205,7 +204,7 @@ export default function Journal() {
                 <Reveal key={article.slug} delay={(idx % 2) * 0.06} className="text-left">
                   <Link
                     to={to(`/journal/${article.slug}`)}
-                    className="group flex h-full flex-col border border-[#D8D0C5] bg-gradient-to-b from-[#FAF6EF] to-[#F3ECE2] p-5 shadow-[0_22px_56px_-36px_rgba(74,59,52,0.22)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#C4AD8A] hover:shadow-[0_30px_70px_-34px_rgba(74,59,52,0.28)] sm:p-6"
+                    className="group flex h-full flex-col border border-[#D8D0C5] bg-[#EFE7DC]/45 p-5 transition-colors duration-400 hover:border-[#C4AD8A] sm:p-6"
                     data-testid={`journal-card-${article.slug}`}
                   >
                     {(() => {

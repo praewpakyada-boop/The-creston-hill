@@ -1,3 +1,4 @@
+import EditorialSequence from "@/components/editorial/EditorialSequence";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -53,6 +54,7 @@ export default function Experiences() {
         </p>
       </PageHero>
 
+      <EditorialSequence page="experiences">
       <section className="container-x pb-24 md:pb-32" data-testid="experience-registry">
         <Reveal className="max-w-2xl">
           <p className="eyebrow">{x.gate.eyebrow}</p>
@@ -209,6 +211,7 @@ export default function Experiences() {
           </div>
         </Reveal>
       </section>
+      </EditorialSequence>
     </div>
   );
 }

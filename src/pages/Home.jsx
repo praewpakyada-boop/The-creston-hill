@@ -1,11 +1,12 @@
+import EditorialSequence from "@/components/editorial/EditorialSequence";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Compass, Layers, Trees } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useMedia } from "@/context/MediaContext";
 import usePageMeta from "@/hooks/usePageMeta";
 import HomeHero from "@/components/HomeHero";
+import { PrimaryLogo } from "@/components/Logo";
 import ChapterRail from "@/components/ChapterRail";
 import CrestonChapterAccordion from "@/components/CrestonChapterAccordion";
 import Img from "@/components/Img";
@@ -88,16 +89,16 @@ export default function Home({ preview = false }) {
   const homeChapters = isThai
     ? [
         { id: "hero-top", label: "หน้าแรก" },
-        { id: "statement", label: "แนวคิด" },
         { id: "vision", label: "ที่ดิน" },
+        { id: "statement", label: "แนวคิด" },
         { id: "legacy", label: "หุบเขาเขาใหญ่" },
         { id: "materiality", label: "วัสดุ" },
         { id: "architectural-references", label: "สถาปัตยกรรม" },
       ]
     : [
         { id: "hero-top", label: "Estate" },
-        { id: "statement", label: "Statement" },
         { id: "vision", label: "The Land" },
+        { id: "statement", label: "Statement" },
         { id: "legacy", label: "The Wider Valley" },
         { id: "materiality", label: "Materiality" },
         { id: "architectural-references", label: "Architecture" },
@@ -111,96 +112,11 @@ export default function Home({ preview = false }) {
       {/* Horizontal Descriptor Strip */}
       <DescriptorStrip />
 
-      {/* Section 2 — Editorial Quote Statement directly below Hero with Blended Mountain Crest Backdrop */}
-      <section
-        id="statement"
-        className="relative flex min-h-[75svh] snap-start items-center justify-center overflow-hidden border-b border-[#D8D0C5] bg-gradient-to-b from-[#EFE7DC] to-[#F3ECE2]"
-        data-testid="home-quote-section"
-      >
-        {/* Sculpted Creston Hill Mountain Crest Architectural Watermark — centered behind the quote */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none px-4"
-        >
-          <div className="relative flex w-full max-w-[1320px] items-center justify-center">
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse 68% 58% at 50% 50%, rgba(196,173,138,0.16) 0%, rgba(239,231,220,0.05) 54%, rgba(243,236,226,0) 78%)",
-              }}
-            />
-            <img
-              src={logoMarkMask}
-              alt=""
-              className="relative w-[min(1180px,92vw)] object-contain opacity-[0.065] mix-blend-multiply"
-              style={{
-                WebkitMaskImage:
-                  "linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.95) 64%, rgba(0,0,0,0.22) 100%)",
-                maskImage:
-                  "linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.95) 64%, rgba(0,0,0,0.22) 100%)",
-              }}
-            />
-          </div>
-        </div>
-
-        <Reveal
-          className="relative z-10 w-full px-6 py-24 text-center md:py-32"
-          data-testid="home-photograph-quote"
-        >
-          <div className="mx-auto flex max-w-4xl flex-col items-center">
-            <motion.span
-              aria-hidden="true"
-              initial={reduce ? false : { scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={EDITORIAL_VIEWPORT}
-              transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EDITORIAL_EASE }}
-              className="mb-10 block bg-[#C4AD8A] editorial-diamond"
-            />
-            <blockquote
-              className={`text-balance font-display text-[clamp(26px,3.4vw,44px)] font-light text-[#3A2E28] ${
-                isThai ? "not-italic leading-[1.52] tracking-normal" : "italic leading-[1.24]"
-              }`}
-            >
-              {isThai ? EDITORIAL_QUOTE.th : EDITORIAL_QUOTE.en}
-            </blockquote>
-            <p className={`eyebrow mt-8 !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
-              {isThai ? "เดอะ เครสตัน ฮิลล์ · เขาใหญ่" : "THE CRESTON HILL · KHAO YAI"}
-            </p>
-            <span
-              aria-hidden="true"
-              className="mt-10 block editorial-diamond bg-[#C4AD8A]"
-            />
-          </div>
-        </Reveal>
-      </section>
-
-      {/* Section 3 — Panoramic Estate Video Plate */}
-      <section className="snap-start bg-[#F7F2EA]" data-testid="home-photograph">
-        {!estatePhoto.empty && estatePhoto.src ? (
-          <ImageReveal as="figure" className="relative">
-            <ParallaxFrame className="aspect-[4/3] bg-[#D8D0C5] sm:aspect-[16/9] lg:aspect-[2.2/1]" range={5}>
-              <EditableMediaElement
-                slotId="home.estate.photograph"
-                fallbackSrc="/media/home-estate-plate.mp4"
-                fallbackPoster="/assets/estate-valley-sunset.jpg"
-                fallbackAlt={h.photograph.alt}
-                fallbackPosition="50% 54%"
-                className="h-full w-full object-cover"
-              />
-            </ParallaxFrame>
-          </ImageReveal>
-        ) : visualEditMode ? (
-          <div className="container-x py-6">
-            <EmptySlotAdminPlaceholder slotId="home.estate.photograph" className="aspect-[2.15/1]" />
-          </div>
-        ) : null}
-      </section>
-
+      <EditorialSequence page="home">
       {/* 01 / THE LAND — Sculpted Valley Horizon Backdrop & Double-Framed Estate Directory */}
       <section
         id="vision"
-        className="relative scroll-mt-24 snap-start overflow-hidden border-b border-[#D8D0C5]/80 bg-gradient-to-b from-[#F7F2EA] via-[#F4EDE3] to-[#F7F2EA] py-24 md:py-36"
+        className="relative scroll-mt-24 snap-start overflow-hidden border-b border-[#D8D0C5]/80 bg-[#F7F2EA] py-24 md:py-36"
         data-testid="home-intro"
       >
         {/* Home Signature Motif: Layered Khao Yai Ridgeline & Horizon Drafting Hairlines */}
@@ -284,10 +200,10 @@ export default function Home({ preview = false }) {
               </div>
             </Reveal>
 
-            {/* Right Double-Framed Sculpted Estate Directory — Interactive Hover-Preview Index */}
+            {/* Right Double-Framed Architectural Estate Directory — Interactive Hover-Preview Index */}
             <Reveal delay={0.08} className="relative lg:col-span-5 lg:col-start-8">
-              <div className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.26)]">
-                <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-7 backdrop-blur-xs sm:p-9">
+              <div className="border border-[#D8D0C5] bg-[#EFE7DC] p-2">
+                <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA] p-7 sm:p-9">
                   <div className="flex items-center gap-2.5">
                     <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                     <p
@@ -380,52 +296,138 @@ export default function Home({ preview = false }) {
         </div>
       </section>
 
-      {/* Double-Framed Sculpted Warm Ivory Brand Introduction Panel */}
+      {/* Section 2 — Editorial Quote Statement with Blended Mountain Crest Backdrop */}
+      <section
+        id="statement"
+        className="relative flex min-h-[75svh] snap-start items-center justify-center overflow-hidden border-b border-[#D8D0C5] bg-[#EFE7DC]"
+        data-testid="home-quote-section"
+      >
+        {/* Sculpted Creston Hill Mountain Crest Architectural Watermark — centered behind the quote */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none px-4"
+        >
+          <div className="relative flex w-full max-w-[1320px] items-center justify-center">
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 68% 58% at 50% 50%, rgba(196,173,138,0.16) 0%, rgba(239,231,220,0.05) 54%, rgba(243,236,226,0) 78%)",
+              }}
+            />
+            <img
+              src={logoMarkMask}
+              alt=""
+              className="relative w-[min(1180px,92vw)] object-contain opacity-[0.065] mix-blend-multiply"
+              style={{
+                WebkitMaskImage:
+                  "linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.95) 64%, rgba(0,0,0,0.22) 100%)",
+                maskImage:
+                  "linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.95) 64%, rgba(0,0,0,0.22) 100%)",
+              }}
+            />
+          </div>
+        </div>
+
+        <Reveal
+          className="relative z-10 w-full px-6 py-24 text-center md:py-32"
+          data-testid="home-photograph-quote"
+        >
+          <div className="mx-auto flex max-w-4xl flex-col items-center">
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={EDITORIAL_VIEWPORT}
+              transition={reduce ? { duration: 0 } : { duration: 0.75, ease: EDITORIAL_EASE }}
+              className="mb-8"
+              data-testid="home-quote-logo"
+            >
+              <PrimaryLogo className="h-16 w-auto md:h-20" />
+            </motion.div>
+            <blockquote
+              className={`text-balance font-display text-[clamp(26px,3.4vw,44px)] font-light text-[#3A2E28] ${
+                isThai ? "not-italic leading-[1.52] tracking-normal" : "italic leading-[1.24]"
+              }`}
+            >
+              {isThai ? EDITORIAL_QUOTE.th : EDITORIAL_QUOTE.en}
+            </blockquote>
+            <p className={`eyebrow mt-8 !text-[#564D47] ${isThai ? "!tracking-normal" : ""}`}>
+              {isThai ? "เขาใหญ่ · ประเทศไทย" : "KHAO YAI · THAILAND"}
+            </p>
+            <span
+              aria-hidden="true"
+              className="mt-10 block editorial-diamond bg-[#C4AD8A]"
+            />
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Section 3 — Panoramic Estate Video Plate */}
+      <section className="snap-start bg-[#F7F2EA]" data-testid="home-photograph">
+        {!estatePhoto.empty && estatePhoto.src ? (
+          <ImageReveal as="figure" className="relative">
+            <ParallaxFrame className="aspect-[4/3] bg-[#D8D0C5] sm:aspect-[16/9] lg:aspect-[2.2/1]" range={5}>
+              <EditableMediaElement
+                slotId="home.estate.photograph"
+                fallbackSrc="/media/home-estate-plate.mp4"
+                fallbackPoster="/assets/estate-valley-sunset.jpg"
+                fallbackAlt={h.photograph.alt}
+                fallbackPosition="50% 54%"
+                className="h-full w-full object-cover"
+              />
+            </ParallaxFrame>
+          </ImageReveal>
+        ) : visualEditMode ? (
+          <div className="container-x py-6">
+            <EmptySlotAdminPlaceholder slotId="home.estate.photograph" className="aspect-[2.15/1]" />
+          </div>
+        ) : null}
+      </section>
+
+      {/* Quiet Monograph Brand Introduction Panel — Flat Warm Ivory & Limestone Hairlines */}
       <section className="container-x snap-start py-20 md:py-28" data-testid="home-intro-pillars">
         <Reveal
-          delay={0.1}
-          className="relative border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 text-left shadow-[0_32px_80px_-42px_rgba(74,59,52,0.22)]"
+          delay={0.08}
+          className="relative border border-[#D8D0C5] bg-[#EFE7DC] p-2 text-left"
         >
-          <div className="border border-[#D8D0C5]/75 bg-[#EFE7DC]/85 px-6 py-11 sm:px-11 sm:py-15">
-            <div className="grid items-start gap-8 border-b border-[#D8D0C5] pb-10 lg:grid-cols-12 lg:gap-12">
+          <div className="border border-[#D8D0C5]/85 bg-[#F7F2EA]/75 px-6 py-12 sm:px-12 sm:py-16">
+            <div className="grid items-start gap-8 border-b border-[#D8D0C5] pb-11 lg:grid-cols-12 lg:gap-14">
               <blockquote
                 className={`font-display text-[clamp(24px,2.5vw,34px)] font-light text-[#4A3B34] lg:col-span-6 ${
-                  isThai ? "not-italic leading-[1.45] tracking-normal" : "italic leading-[1.25]"
+                  isThai ? "not-italic leading-[1.48] tracking-normal" : "italic leading-[1.26]"
                 }`}
               >
                 {isThai
                   ? "บ้านหนึ่งหลังเริ่มต้นขึ้นก่อนลงเสาเข็ม — จากความเข้าใจในผืนดิน แสงธรรมชาติ และวิถีชีวิตที่อยากใช้ในแต่ละวัน"
                   : "A home begins long before its foundations are laid — with an understanding of the land and the life that will unfold there."}
               </blockquote>
-              <p className="font-editorial-sans text-[15px] leading-[1.82] text-[#625D58] lg:col-span-5 lg:col-start-8">
+              <p className="font-editorial-sans text-[15.5px] leading-[1.86] text-[#625D58] lg:col-span-5 lg:col-start-8">
                 {isThai
                   ? "บ้านทุกหลังออกแบบภายใต้ธีมและแนวทางสถาปัตยกรรม American Contemporary เดียวกัน เพื่อรักษาทัศนียภาพและบรรยากาศสงบของทั้งหุบเขาเขาใหญ่"
-                  : "Every residence is shaped within one unified American Contemporary architectural theme, protecting the stillness, horizon, and enduring value of the entire valley."}
+                  : "Every residence is shaped within one unified American Contemporary architectural theme, protecting the stillness, horizon, and enduring character of the entire valley."}
               </p>
             </div>
 
-            <ol className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-0">
+            <ol className="mt-11 grid grid-cols-1 gap-9 md:grid-cols-3 md:gap-0">
               {h.intro.pillars.map((pillar, i) => {
-                const PillarIcon = [Compass, Layers, Trees][i] || Compass;
+                const roman = ["I", "II", "III"][i] || String(i + 1);
                 return (
                   <li
                     key={pillar.title}
-                    className={`group relative transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 ${
-                      i > 0 ? "border-t border-[#D8D0C5] pt-8 md:border-l md:border-t-0 md:pl-8 md:pt-0" : ""
-                    } ${i < h.intro.pillars.length - 1 ? "md:pr-8" : ""}`}
+                    className={`group relative ${
+                      i > 0 ? "border-t border-[#D8D0C5] pt-8 md:border-l md:border-t-0 md:pl-9 md:pt-0" : ""
+                    } ${i < h.intro.pillars.length - 1 ? "md:pr-9" : ""}`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-display text-[30px] font-light leading-none text-[#81736A] transition-colors duration-300 group-hover:text-[#4A3B34]">
-                        {String(i + 1).padStart(2, "0")}
+                    <div className="flex items-center gap-3.5">
+                      <span className="font-display text-[32px] font-light leading-none text-[#81736A] transition-colors duration-400 group-hover:text-[#4A3B34]">
+                        {roman}
                       </span>
-                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8D0C5] bg-[#F7F2EA]/70 text-[#81736A] transition-all duration-300 group-hover:border-[#C4AD8A] group-hover:bg-[#F7F2EA] group-hover:text-[#4A3B34]">
-                        <PillarIcon className="h-4 w-4" strokeWidth={1.35} aria-hidden="true" />
-                      </span>
+                      <span aria-hidden="true" className="block bg-[#C4AD8A] editorial-diamond editorial-diamond--small" />
                     </div>
-                    <h3 className="mt-5 font-display text-[23px] font-light leading-snug text-[#4A3B34]">
+                    <h3 className="mt-5 font-display text-[24px] font-light leading-snug text-[#4A3B34]">
                       {pillar.title}
                     </h3>
-                    <p className="mt-2 font-editorial-sans text-[13.5px] leading-[1.7] text-[#625D58]">
+                    <p className="mt-2.5 font-editorial-sans text-[14px] leading-[1.76] text-[#625D58]">
                       {pillar.subtitle}
                     </p>
                   </li>
@@ -638,7 +640,7 @@ export default function Home({ preview = false }) {
       {/* 04 / ARCHITECTURE — FOUR PERSPECTIVES ON HOME (CRESTON I–IV) */}
       <section
         id="architectural-references"
-        className="bg-gradient-to-b from-[#F7F2EA] via-[#F4EDE3] to-[#F7F2EA] pt-14 pb-20 md:pt-20 md:pb-24"
+        className="bg-[#EFE7DC] pt-14 pb-20 md:pt-20 md:pb-24"
         data-testid="home-architectural-references"
       >
         <div className="container-x">
@@ -672,7 +674,18 @@ export default function Home({ preview = false }) {
         <div className="mt-14 w-full">
           <CrestonChapterAccordion />
         </div>
+
+        {/* Mandatory Architectural-Reference Disclaimer (Land-Only Business Model) */}
+        <div className="container-x mt-8 text-left">
+          <p
+            className="max-w-3xl font-editorial-sans text-[13px] leading-[1.72] text-[#625D58]"
+            data-testid="home-architectural-references-disclaimer"
+          >
+            {h.architecturalReferences.note}
+          </p>
+        </div>
       </section>
+      </EditorialSequence>
     </div>
   );
 }

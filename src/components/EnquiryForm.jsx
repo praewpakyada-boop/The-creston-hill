@@ -21,13 +21,17 @@ export function normalizeInterest(value) {
   return "";
 }
 
-const blank = (interest) => ({
+const blank = (interest, plot = "", isThai = false) => ({
   name: "",
   email: "",
   phone: "",
   interest: normalizeInterest(interest),
   preferredDate: "",
-  message: "",
+  message: plot
+    ? isThai
+      ? `สอบถามรายละเอียดแปลงที่ดิน ${plot} ณ เดอะ เครสตัน ฮิลล์`
+      : `Enquiring regarding Plot ${plot} at The Creston Hill.`
+    : "",
   consent: false,
   marketingConsent: false,
 });
@@ -64,11 +68,11 @@ function Field({ id, label, hint, error, isThai = false, children }) {
   );
 }
 
-export default function EnquiryForm({ initialInterest = "land" }) {
+export default function EnquiryForm({ initialInterest = "land", initialPlot = "" }) {
   const { t, lang, to } = useLanguage();
   const isThai = lang === "th";
   const f = t.contact.form;
-  const [form, setForm] = useState(() => blank(initialInterest));
+  const [form, setForm] = useState(() => blank(initialInterest, initialPlot, isThai));
   const [touched, setTouched] = useState({});
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | sent | failed

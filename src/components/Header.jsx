@@ -443,14 +443,25 @@ export default function Header() {
           )}
         </NavLink>
         <div className="pointer-events-none invisible absolute left-0 top-full z-40 pt-3 opacity-0 transition-all duration-200 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
-          <ul className="min-w-[190px] border border-[#D8D0C5] bg-[#F7F2EA] py-2 text-left text-[#4A3B34] shadow-[0_16px_36px_-16px_rgba(74,59,52,0.22)]">
+          <ul className="min-w-[228px] border border-[#D8D0C5] bg-[#F7F2EA] py-2 text-left text-[#4A3B34] shadow-[0_16px_36px_-16px_rgba(74,59,52,0.22)]">
             {[
+              { path: "/collections/land", label: isThai ? "คอลเลกชันที่ดิน" : "Land Collection", dividerAfter: true },
               { path: "/collections/creston-i", label: "Creston I" },
               { path: "/collections/creston-ii", label: "Creston II" },
               { path: "/collections/creston-iii", label: "Creston III" },
               { path: "/collections/creston-iv", label: "Creston IV" },
+              { path: "/collections/architectural-language", label: isThai ? "ภาษาสถาปัตยกรรม" : "Architectural Language", dividerBefore: true },
             ].map((sub) => (
-              <li key={sub.path}>
+              <li
+                key={sub.path}
+                className={
+                  sub.dividerBefore
+                    ? "mt-1 border-t border-[#D8D0C5]/80 pt-1"
+                    : sub.dividerAfter
+                      ? "mb-1 border-b border-[#D8D0C5]/80 pb-1"
+                      : ""
+                }
+              >
                 <Link
                   to={to(sub.path)}
                   className={`block px-5 py-2.5 font-editorial-sans text-[#4A3B34] transition-colors duration-150 hover:bg-[#EFE7DC] ${

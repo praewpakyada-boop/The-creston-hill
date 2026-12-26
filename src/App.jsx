@@ -1,4 +1,5 @@
 import "@/App.css";
+import "@/styles/heritage.css";
 import "@/assets/cursor/creston-cursor.css";
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useParams, Navigate } from "react-router-dom";
@@ -44,6 +45,11 @@ const SiteEditor = lazy(() => import("@/pages/SiteEditor"));
 const Privacy = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Privacy })));
 const Terms = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Terms })));
 const NotFound = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.NotFound })));
+
+function isLocalTelemetryHost() {
+  if (typeof window === "undefined") return true;
+  return /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(window.location.hostname);
+}
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -101,9 +107,9 @@ function LocaleSite({ lang }) {
                 <Route path="immersive" element={<Moved path="/" />} />
                 <Route path="estate" element={<Estate />} />
                 <Route path="legacy" element={<Legacy />} />
-                <Route path="masterplan" element={<LandPlots />} />
+                <Route path="masterplan" element={<LandPlots variant="masterplan" />} />
                 <Route path="collections" element={<Collections />} />
-                <Route path="collections/land" element={<Moved path="/masterplan" />} />
+                <Route path="collections/land" element={<LandPlots variant="land" />} />
                 <Route path="collections/architectural-language" element={<ArchitecturalLanguage />} />
                 <Route path="architectural-language" element={<Moved path="/collections/architectural-language" />} />
                 <Route path="collections/:key" element={<CollectionDetail />} />
@@ -147,8 +153,10 @@ function App() {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
-    // Candidate C Motion Standard: Native scroll only (no scroll hijacking).
+    // Candidate D Motion Standard: Native scroll only (no scroll hijacking).
   }, []);
+
+  const showVercelTelemetry = !isLocalTelemetryHost();
 
   return (
     <MotionConfig reducedMotion="user">
@@ -158,7 +166,10 @@ function App() {
             <BrowserRouter>
               <Preloader />
               <ScrollToTop />
-              <div className="min-h-dvh w-full overflow-x-clip bg-canvas font-body text-walnut">
+              <div
+                data-heritage="candidate-d"
+                className="min-h-dvh w-full overflow-x-clip bg-canvas font-body text-walnut"
+              >
                 <Routes>
                   <Route
                     path="/admin/media"
@@ -178,7 +189,19 @@ function App() {
                       <LanguageProvider lang="en">
                         <ErrorBoundary resetKey="/edit">
                           <Suspense fallback={<PageLoader />}>
-                            <SiteEditor />
+                            <SiteEditor initialLang="en" />
+                          </Suspense>
+                        </ErrorBoundary>
+                      </LanguageProvider>
+                    }
+                  />
+                  <Route
+                    path="/th/edit"
+                    element={
+                      <LanguageProvider lang="th">
+                        <ErrorBoundary resetKey="/th/edit">
+                          <Suspense fallback={<PageLoader />}>
+                            <SiteEditor initialLang="th" />
                           </Suspense>
                         </ErrorBoundary>
                       </LanguageProvider>

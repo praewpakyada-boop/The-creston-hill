@@ -13,9 +13,20 @@ export default function Location() {
 
   usePageMeta(l.metaTitle, l.metaDesc, { image: IMG.lake });
 
-  const distances = l.gettingHere.rows.slice(1).map(({ destination, distance, time }) => ({
+  const distances = l.gettingHere.rows.slice(1).map(({ destination, distance, time }, idx) => ({
     place: destination,
-    value: distance === "–" ? time : distance,
+    value:
+      idx === 0
+        ? isThai
+          ? "ประมาณ 90 นาที"
+          : "approx. 90 min"
+        : idx === 1
+          ? isThai
+            ? "ประมาณ 120 นาที"
+            : "approx. 120 min"
+          : distance === "–"
+            ? time
+            : distance,
   }));
 
   const addressText = isThai
@@ -46,7 +57,7 @@ export default function Location() {
         alt={isThai ? "ประตูเหล็กดัดโค้งและผนังอิฐ ทางเข้าบ้าน ณ เดอะ เครสตัน ฮิลล์ เขาใหญ่" : "Wrought-iron arched gate and brick arrival court at The Creston Hill, Khao Yai"}
         objectPosition="50% 45%"
         eyebrow={isThai ? "ทำเลที่ตั้ง" : "LOCATION"}
-        lines={isThai ? ["หุบเขาส่วนตัว", "แห่งเขาใหญ่"] : ["IN THE FOOTHILLS", "OF KHAO YAI."]}
+        lines={isThai ? ["หุบเขาอันเงียบสงบ", "แห่งเขาใหญ่"] : ["A QUIET VALLEY", "IN KHAO YAI."]}
         bottomScrollCue={{
           label: isThai ? "การเดินทาง" : "GETTING HERE",
           href: "#getting-here",
@@ -62,16 +73,16 @@ export default function Location() {
       {/* Sculpted Travelling to The Creston Hill — Compass & Cartographic Coordinate Motif */}
       <section
         id="getting-here"
-        className="relative overflow-hidden bg-gradient-to-b from-[#F7F2EA] via-[#F3ECE2] to-[#F7F2EA] py-24 md:py-32 lg:py-36"
+        className="relative overflow-hidden bg-[#F7F2EA] py-24 md:py-32 lg:py-36"
         data-testid="location-getting-here"
       >
-        {/* Location Signature Motif: Architectural Compass Rose & Coordinate Hairlines */}
+        {/* Location Signature Motif: Quiet Architectural Compass Hairlines */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 760"
           fill="none"
           preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.42]"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.16]"
         >
           <circle cx="1160" cy="210" r="240" stroke="#D8D0C5" strokeWidth="0.8" />
           <circle cx="1160" cy="210" r="175" stroke="#C4AD8A" strokeWidth="0.75" strokeDasharray="4 7" />
@@ -85,7 +96,7 @@ export default function Location() {
             {/* Left: Double-Framed Sculpted Cartography Plate */}
             <Reveal className="lg:col-span-6">
               <div
-                className="border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2.5 shadow-[0_32px_80px_-42px_rgba(74,59,52,0.28)]"
+                className="border border-[#D8D0C5] bg-[#EFE7DC] p-2"
                 data-motion-exclude="true"
               >
                 <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA] p-1">
@@ -126,8 +137,8 @@ export default function Location() {
                   </h3>
                   <p className="mt-2 max-w-[50ch] font-editorial-sans text-[14.5px] leading-[1.8] text-[#625D58]">
                     {isThai
-                      ? "เดินทางจากกรุงเทพฯ ราว 2 ชั่วโมง — ห่างจากท่าอากาศยานดอนเมือง 155 กม. และท่าอากาศยานสุวรรณภูมิ 179 กม."
-                      : "Accessible north-east from Bangkok — 155 km from Don Mueang International Airport and 179 km from Suvarnabhumi International Airport."}
+                      ? "เดินทางจากกรุงเทพฯ สะดวกสบาย — ประมาณ 90 นาทีจากท่าอากาศยานดอนเมือง และประมาณ 120 นาทีจากท่าอากาศยานสุวรรณภูมิ"
+                      : "Accessible north-east from Bangkok — approximately 90 minutes from Don Mueang International Airport and approximately 120 minutes from Suvarnabhumi International Airport."}
                   </p>
                 </div>
 
@@ -141,9 +152,9 @@ export default function Location() {
                 </div>
               </div>
 
-              {/* Sculpted Double-Framed Distance & Address Ledger Card */}
-              <div className="mt-8 border border-[#D8D0C5] bg-gradient-to-br from-[#F3ECE2] via-[#EFE7DC] to-[#EAE0D2] p-2 shadow-[0_28px_72px_-40px_rgba(74,59,52,0.24)]">
-                <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA]/90 p-6 sm:p-8">
+              {/* Double-Framed Distance & Address Ledger */}
+              <div className="mt-8 border border-[#D8D0C5] bg-[#EFE7DC] p-2">
+                <div className="border border-[#D8D0C5]/80 bg-[#F7F2EA] p-6 sm:p-8">
                   <dl className="divide-y divide-[#D8D0C5]/80" data-testid="location-distances-table">
                     {distances.map((row) => (
                       <div key={row.place} className="group flex items-baseline justify-between gap-4 py-3 first:pt-0">
